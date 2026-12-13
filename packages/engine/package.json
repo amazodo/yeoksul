@@ -1,0 +1,13 @@
+{
+  "name": "@yeoksul/engine",
+  "version": "0.0.0",
+  "private": true,
+  "description": "사주 계산 엔진 (순수 TypeScript): 만세력, 시간 보정, 4주 산출",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

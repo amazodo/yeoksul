@@ -1,0 +1,13 @@
+{
+  "name": "@yeoksul/knowledge",
+  "version": "0.0.0",
+  "private": true,
+  "description": "지식 데이터: 용어집, 기초 테이블, 학파 프로파일 (YAML 원본 + Zod 스키마, 자료 ID로 출처 연결)",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  }
+}

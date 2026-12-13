@@ -1,0 +1,91 @@
+# 05. 개발용 데이터·원문 DB·오픈소스
+
+> 사주 계산 엔진과 지식 베이스를 만들 때 쓸 **공공 데이터, 고전 원문 DB, 참고 오픈소스**입니다.
+> 계산 결과의 정답(골든 테스트 기준값)은 공공 데이터(한국천문연구원)를 우선합니다.
+
+[← 자료 목록으로](README.md)
+
+---
+
+## 1. 역법·절기 (한국천문연구원)
+
+| ID | 자료 | 제공 내용 | 활용 | 링크 | 비고 |
+| --- | --- | --- | --- | --- | --- |
+| DV-D01 | 한국천문연구원_음양력 정보 (OpenAPI) | 음력↔양력 변환, 윤달, **간지(세차·월·일진)**, 율리우스적일 | 음양력 변환과 일주 간지 검증 | [공공데이터포털](https://www.data.go.kr/data/15012679/openapi.do) | JSON·XML, 자동승인, 이용허락범위 제한 없음 |
+| DV-D02 | 한국천문연구원_특일 정보 (OpenAPI) | 국경일·공휴일·기념일·**24절기**·잡절 | 절기 날짜 검증 | [공공데이터포털](https://www.data.go.kr/data/15012690/openapi.do) | REST/XML, 무료, 개발계정 트래픽 10,000 |
+| DV-D03 | 한국천문연구원_출몰시각 정보 (OpenAPI) | 지역별 해·달 출몰 시각 | 진태양시 보정 검증 참고 | [공공데이터포털](https://www.data.go.kr/data/15012688/openapi.do) | 제공 항목은 명세 확인 |
+| DV-D04 | KASI 천문우주정보 — 달력자료 | 연도별 월력, 절기 시각 | **절입 시각(분 단위) 대조** | [astro.kasi.re.kr](https://astro.kasi.re.kr/life/post/calendarData) | 공식 발표 자료는 아님(공식은 월력요항) |
+| DV-D05 | KASI 천문우주정보 — OpenAPI 안내 | KASI 제공 API 목록과 이용 조건 | API 선택 | [astro.kasi.re.kr](https://astro.kasi.re.kr/information/pageView/31) | |
+
+> 특일 정보 API의 24절기는 **날짜** 위주입니다. 사주에 필요한 **절입 시각(시·분)**은 DV-D04로 대조하거나, 천문 계산(태양 황경)으로 직접 구해야 합니다.
+
+---
+
+## 2. 표준시·서머타임 이력
+
+| ID | 자료 | 내용 | 링크 |
+| --- | --- | --- | --- |
+| DV-D06 | Time in South Korea (Wikipedia) | 한국 표준시 변경 이력(UTC+8:30 / UTC+9)과 서머타임 기간 | [Wikipedia](https://en.wikipedia.org/wiki/Time_in_South_Korea) |
+| DV-D07 | timeanddate — South Korea 시간 변경 | 연도별 서머타임 시작·종료 일시 (예: 1987년 5/10~10/11, 1988년 5/8~10/9) | [timeanddate](https://www.timeanddate.com/time/change/south-korea?year=1988) |
+| DV-D08 | 국가기록원 — 서머타임 | 1987~1988년 올림픽 대비 재시행, 1989년 폐지령안 기록 | [국가기록원](https://theme.archives.go.kr/next/koreaOfRecord/summerTime.do) |
+| DV-D09 | 표준시·서머타임 관련 학술발표 | 표준시가 태양시보다 약 30분 빠른 기간에는 1987·1988년 외 서머타임 미시행 | [KoreaScience PDF](https://koreascience.or.kr/article/CFKO200223421081329.pdf) |
+
+> 서머타임 시작일은 자료마다 하루 정도 차이가 있습니다(예: 1948년 5/31 vs 6/1). 엔진에는 **출처 ID와 함께** 구간 테이블로 넣고, 경계일 출생자에게는 안내 문구를 보여주는 방식을 검토합니다. 상세 논문은 CM-P08 참고.
+> 시간대 데이터는 IANA tz database의 `Asia/Seoul`도 함께 대조합니다.
+
+---
+
+## 3. 한자·인명용 한자 (성명학용)
+
+| ID | 자료 | 내용 | 링크 | 비고 |
+| --- | --- | --- | --- | --- |
+| DV-D10 | 대법원 전자가족관계등록시스템 — 인명용 한자 조회 | 이름에 쓸 수 있는 한자 공식 목록 | [efamily.scourt.go.kr](https://efamily.scourt.go.kr/) | 최종 기준 |
+| DV-D11 | 법률신문 — 인명용 한자 확대 기사 | 인명용 한자 8,319자 → 9,389자 확대 | [법률신문](https://www.lawtimes.co.kr/news/198522) | 시행 시점은 원문 확인 |
+| DV-D12 | Unicode UAX #38 (Unihan Database) | 한자별 총획수(`kTotalStrokes`), 부수·획수 정보 | [unicode.org](https://unicode.org/reports/tr38/) | `kRSKangXi` 제거 제안 있음([L2/22-195](https://www.unicode.org/L2/L2022/22195-remove-krskangxi.pdf)) |
+
+> Unihan의 획수는 **필획 기준**이라 성명학의 **원획법**(氵→水 4획 등)과 다릅니다. 부수 원획 환산 테이블을 따로 만들어야 하며, NM-P02(강희자전 원획법)와 NM-C02(틀리기 쉬운 획수)를 근거로 검증합니다.
+
+---
+
+## 4. 고전 원문 DB
+
+| ID | 자료 | 내용 | 링크 | 비고 |
+| --- | --- | --- | --- | --- |
+| DV-D13 | 中國哲學書電子化計劃 (ctext.org) — 『周易』 | 64괘 경문, 십익(계사전·상전·설괘전 등), Legge 영역 병기. **CTP API·OAI-PMH 제공** | [周易](https://ctext.org/book-of-changes/zh) · [도구·API](https://ctext.org/tools/zh) | 이용 조건은 사이트 확인 |
+| DV-D14 | 維基文庫 — 『淵海子平大全』 | 연해자평 원문 | [zh.wikisource](https://zh.wikisource.org/zh-hant/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8) | 미완성(일부만 입력) |
+
+---
+
+## 5. 참고 오픈소스 (만세력·사주 계산)
+
+> 코드 품질·정확도·라이선스는 **검증하지 않았습니다**. 구현 방식 참고와 결과 대조용이며, 코드를 가져다 쓸 경우 라이선스를 먼저 확인합니다.
+> 설명은 각 저장소의 소개 문구를 옮긴 것입니다.
+
+| ID | 저장소 | 언어 | 소개 | 링크 |
+| --- | --- | --- | --- | --- |
+| DV-D15 | 6tail/lunar-javascript (+ lunar-typescript) | JS / TS | 공력·농력·불력·도력 달력 도구, 의존성 없음. `EightChar`(八字)·오행·십신 지원. MIT | [GitHub](https://github.com/6tail/lunar-javascript) · [TS판 (Gitee)](https://gitee.com/6tail/lunar-typescript) · [API 문서](https://6tail.cn/calendar/api.html) |
+| DV-D16 | yhj1024/manseryeok | TS | 양음력 변환, 사주팔자 계산, 택일 | [GitHub](https://github.com/yhj1024/manseryeok) |
+| DV-D17 | devgyurak/pysaju | Python | 음양력 변환·24절기·십신·대운·**진태양시**, 의존성 0. **KASI 음력 자료 + VSOP87 천문 계산** 기반 | [GitHub](https://github.com/devgyurak/pysaju) |
+| DV-D18 | jaeyeonling/saju | Kotlin | 한국 사주 만세력 라이브러리. 자체 천문엔진 + **학파 확장 포인트** | [GitHub](https://github.com/jaeyeonling/saju) |
+| DV-D19 | sungheeyoon/saju | - | 천문 계산·시간대 보정을 순수 함수로 분리, 서버 없이 브라우저에서 실행 | [GitHub](https://github.com/sungheeyoon/saju) |
+| DV-D20 | syp-del/saju | - | 천문 계산으로 절기와 삭을 직접 구하는 만세력. 총운·연운·월운·가족 궁합 | [GitHub](https://github.com/syp-del/saju) |
+| DV-D21 | 0ssw1/sajupy | Python | 사주팔자 만세력 계산 라이브러리 | [GitHub](https://github.com/0ssw1/sajupy) |
+| DV-D22 | @publicdata/lunar-solar | JS (npm) | KASI 음양력 API 래퍼 (내장 테스트 키는 평가용) | [npm](https://www.npmjs.com/package/@publicdata/lunar-solar) |
+
+### 추가 수집 (2026-12-13, Q2 검토 중)
+
+| ID | 자료 | 내용 | 링크 | 비고 |
+| --- | --- | --- | --- | --- |
+| DV-D23 | 한국천문연구원 음양력 변환 페이지 | 양력 입력 범위 -59-02-13 ~ 2050-12-31, 율리우스적일 1699554 ~ 2470172 | [astro.kasi.re.kr](https://astro.kasi.re.kr/life/pageView/8) | **음양력 공식 기준의 상한 근거** |
+| DV-D24 | IANA tz database (`Asia/Seoul`) | 표준시 변경·서머타임 전이 일시 | [IANA](https://www.iana.org/time-zones) | PLAN T1.6에서 전이 일시 확정용 |
+| DV-D25 | astronomy-engine | VSOP87·NOVAS 기반 천문 계산, TypeScript 원본, 브라우저·Node 빌드. `SearchSunLongitude`(태양이 특정 황경에 도달하는 시각 탐색) 제공. 정확도 ±1각분 목표 (검색 요약 기준) | [GitHub](https://github.com/cosinekitty/astronomy) · [npm](https://www.npmjs.com/package/astronomy-engine) | PLAN T1.3 비교 후보 |
+| DV-D26 | korean-lunar-calendar | KASI 기준 음양력 변환. 양력 1000-02-13 ~ 2050-12-31, 음력 1000-01-01 ~ 2050-11-18 (검색 요약 기준) | [GitHub](https://github.com/usingsky/korean_lunar_calendar_js) | |
+| DV-D27 | kor-lunar | 1890~2050년, KASI 공개 데이터(2025-05-20 기준) (검색 요약 기준) | [GitHub](https://github.com/kahyou22/kor-lunar-js) | |
+| DV-D28 | manseryeok 2.0.0 (npm) | 음력 KASI 1391~2049 + 천문 계산 2050~2100, 절기표 1800~2300(KASI 대조), 표준시·서머타임 IANA(1908~), 1908년 이전은 KST로 간주, 경도 보정 `(경도 − 135°) × 4분`. MIT | [README](https://cdn.jsdelivr.net/npm/manseryeok@2.0.0/README.en.md) | DV-D16과 같은 프로젝트인지 미확인 |
+
+### 오픈소스에서 확인한 구현 동향 (검색 결과 요약)
+
+- 절기 시각은 표로 고정하거나 근사식을 쓰면 **절입일 근처 출생에서 오판**이 생기므로, 태양 황경을 천문 공식(VSOP87, Meeus 『Astronomical Algorithms』)으로 계산하는 방식이 늘고 있습니다.
+- 검증은 KASI 발표값과 대조하는 방식이 일반적이며, 절입 직전·직후 출생에는 경고를 띄우는 구현도 있습니다.
+- 진태양시, 서머타임, 자시 처리는 절기 계산과 별도 모듈로 분리합니다.
+- 6tail/lunar-javascript는 중국 역법 기준 라이브러리이므로 한국 표준시·서머타임 처리는 별도로 검증해야 합니다.

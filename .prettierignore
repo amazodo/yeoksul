@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.next/
+coverage/
+pnpm-lock.yaml
+packages/*/src/generated/
+
+# 문서·자료는 사람이 직접 서식을 관리한다
+*.md
+docs/
+resource/

@@ -1,0 +1,33 @@
+# 의존성
+node_modules/
+
+# 비밀 정보 — 절대 커밋하지 않는다
+.env
+.env.*
+!.env.example
+# 공공데이터포털 활용신청 자료 (인증키가 평문으로 들어 있음). 키를 뺀 요약은 docs/kasi-openapi.md
+docs/공공데이터포털/
+
+# 빌드·캐시 산출물
+dist/
+.next/
+out/
+coverage/
+*.tsbuildinfo
+.turbo/
+.vite/
+
+# 로그
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS·편집기
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Claude Code 로컬 설정
+.claude/settings.local.json
