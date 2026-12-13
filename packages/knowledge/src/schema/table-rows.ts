@@ -1,8 +1,27 @@
 import type { z } from 'zod';
 
+import {
+  earthlyBranchRowSchema,
+  fiveElementRowSchema,
+  heavenlyStemRowSchema,
+  solarTermRowSchema,
+} from './rows/ganji';
+
 /**
  * 테이블 ID → 행 스키마 등록부.
  * 등록되지 않은 테이블 문서는 검증에서 실패한다(UNREGISTERED_TABLE).
- * T0.4~T0.10에서 테이블을 추가할 때 defineRowSchema()로 만든 스키마를 여기에 등록한다.
+ * 새 테이블은 rows/ 아래에 defineRowSchema()로 스키마를 만든 뒤 여기에 등록한다.
  */
-export const TABLE_ROW_SCHEMAS: Readonly<Record<string, z.ZodType>> = {};
+export const TABLE_ROW_SCHEMAS = {
+  'heavenly-stems': heavenlyStemRowSchema,
+  'earthly-branches': earthlyBranchRowSchema,
+  'five-elements': fiveElementRowSchema,
+  'solar-terms': solarTermRowSchema,
+} satisfies Readonly<Record<string, z.ZodType>>;
+
+export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
+
+/** 테이블 ID → 행 타입 */
+export type TableRowTypes = {
+  [K in TableId]: z.output<(typeof TABLE_ROW_SCHEMAS)[K]>;
+};

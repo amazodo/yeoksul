@@ -1,0 +1,145 @@
+# 24절기 — 태양황경·절/중기·속한 달
+kind: table
+id: solar-terms
+title: 24절기
+description: '입춘(315°)부터 15°마다 하나씩. 절(節)은 그 달의 시작이고, 중기(中氣)는 앞 절기와 같은 달에 속한다. 사주의 연주는 입춘, 월주는 12절로 나눈다(PRD FR-CAL-05·06).'
+sources:
+  - { id: CM-D05, locator: '「24절기」 표, 「무중치윤법」 절의 《칠정산내편》 인용' }
+  - { id: DV-D02, locator: '활용가이드 응답 예시 (경칩 345°, 춘분 0°)' }
+rows:
+  - { order: 1, id: ipchun, korean: 입춘, hanja: 立春, longitude: 315, kind: jeol, monthBranch: 寅 }
+  - { order: 2, id: usu, korean: 우수, hanja: 雨水, longitude: 330, kind: junggi, monthBranch: 寅 }
+  - {
+      order: 3,
+      id: gyeongchip,
+      korean: 경칩,
+      hanja: 驚蟄,
+      longitude: 345,
+      kind: jeol,
+      monthBranch: 卯,
+    }
+  - {
+      order: 4,
+      id: chunbun,
+      korean: 춘분,
+      hanja: 春分,
+      longitude: 0,
+      kind: junggi,
+      monthBranch: 卯,
+    }
+  - {
+      order: 5,
+      id: cheongmyeong,
+      korean: 청명,
+      hanja: 淸明,
+      longitude: 15,
+      kind: jeol,
+      monthBranch: 辰,
+    }
+  - { order: 6, id: gogu, korean: 곡우, hanja: 穀雨, longitude: 30, kind: junggi, monthBranch: 辰 }
+  - { order: 7, id: ipha, korean: 입하, hanja: 立夏, longitude: 45, kind: jeol, monthBranch: 巳 }
+  - { order: 8, id: soman, korean: 소만, hanja: 小滿, longitude: 60, kind: junggi, monthBranch: 巳 }
+  - {
+      order: 9,
+      id: mangjong,
+      korean: 망종,
+      hanja: 芒種,
+      longitude: 75,
+      kind: jeol,
+      monthBranch: 午,
+    }
+  - { order: 10, id: haji, korean: 하지, hanja: 夏至, longitude: 90, kind: junggi, monthBranch: 午 }
+  - { order: 11, id: soseo, korean: 소서, hanja: 小暑, longitude: 105, kind: jeol, monthBranch: 未 }
+  - {
+      order: 12,
+      id: daeseo,
+      korean: 대서,
+      hanja: 大暑,
+      longitude: 120,
+      kind: junggi,
+      monthBranch: 未,
+    }
+  - { order: 13, id: ipchu, korean: 입추, hanja: 立秋, longitude: 135, kind: jeol, monthBranch: 申 }
+  - {
+      order: 14,
+      id: cheoseo,
+      korean: 처서,
+      hanja: 處暑,
+      longitude: 150,
+      kind: junggi,
+      monthBranch: 申,
+    }
+  - {
+      order: 15,
+      id: baengno,
+      korean: 백로,
+      hanja: 白露,
+      longitude: 165,
+      kind: jeol,
+      monthBranch: 酉,
+    }
+  - {
+      order: 16,
+      id: chubun,
+      korean: 추분,
+      hanja: 秋分,
+      longitude: 180,
+      kind: junggi,
+      monthBranch: 酉,
+    }
+  - { order: 17, id: hallo, korean: 한로, hanja: 寒露, longitude: 195, kind: jeol, monthBranch: 戌 }
+  - {
+      order: 18,
+      id: sanggang,
+      korean: 상강,
+      hanja: 霜降,
+      longitude: 210,
+      kind: junggi,
+      monthBranch: 戌,
+    }
+  - {
+      order: 19,
+      id: ipdong,
+      korean: 입동,
+      hanja: 立冬,
+      longitude: 225,
+      kind: jeol,
+      monthBranch: 亥,
+    }
+  - {
+      order: 20,
+      id: soseol,
+      korean: 소설,
+      hanja: 小雪,
+      longitude: 240,
+      kind: junggi,
+      monthBranch: 亥,
+    }
+  - {
+      order: 21,
+      id: daeseol,
+      korean: 대설,
+      hanja: 大雪,
+      longitude: 255,
+      kind: jeol,
+      monthBranch: 子,
+    }
+  - {
+      order: 22,
+      id: dongji,
+      korean: 동지,
+      hanja: 冬至,
+      longitude: 270,
+      kind: junggi,
+      monthBranch: 子,
+    }
+  - { order: 23, id: sohan, korean: 소한, hanja: 小寒, longitude: 285, kind: jeol, monthBranch: 丑 }
+  - {
+      order: 24,
+      id: daehan,
+      korean: 대한,
+      hanja: 大寒,
+      longitude: 300,
+      kind: junggi,
+      monthBranch: 丑,
+    }

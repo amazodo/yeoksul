@@ -1,0 +1,156 @@
+# 지지 — 순서·읽기·띠·음양·오행·시진·월
+kind: table
+id: earthly-branches
+title: 지지
+description: '지지 12개. 월 순서는 절기 기준으로 寅월(입춘~)이 1이다. 그 달을 여는 절기는 《칠정산내편》의 12절-월 대응(CM-D05)과 음력월-지지 대응(CM-D02)을 맞춘 것이다.'
+sources:
+  - { id: CM-D02, locator: '「지지가 나타내는 의미」 표' }
+  - { id: SJ-P18, locator: 'p.207~208 (『명리약언』 인용: 지지별 오행)' }
+  - { id: SJ-P17, locator: 'p.263 (寅月 = 正月)' }
+  - { id: CM-D05, locator: '「무중치윤법」 절의 《칠정산내편》 인용 (12절과 1~12월)' }
+  - { id: CM-P04, locator: '초록 (자시 초각 23시)' }
+rows:
+  - {
+      order: 1,
+      branch: 子,
+      korean: 자,
+      animal: 쥐,
+      yinYang: yang,
+      element: water,
+      hourStart: '23:00',
+      hourEnd: '01:00',
+      monthOrder: 11,
+      monthStartTerm: daeseol,
+    }
+  - {
+      order: 2,
+      branch: 丑,
+      korean: 축,
+      animal: 소,
+      yinYang: yin,
+      element: earth,
+      hourStart: '01:00',
+      hourEnd: '03:00',
+      monthOrder: 12,
+      monthStartTerm: sohan,
+    }
+  - {
+      order: 3,
+      branch: 寅,
+      korean: 인,
+      animal: 호랑이,
+      yinYang: yang,
+      element: wood,
+      hourStart: '03:00',
+      hourEnd: '05:00',
+      monthOrder: 1,
+      monthStartTerm: ipchun,
+    }
+  - {
+      order: 4,
+      branch: 卯,
+      korean: 묘,
+      animal: 토끼,
+      yinYang: yin,
+      element: wood,
+      hourStart: '05:00',
+      hourEnd: '07:00',
+      monthOrder: 2,
+      monthStartTerm: gyeongchip,
+    }
+  - {
+      order: 5,
+      branch: 辰,
+      korean: 진,
+      animal: 용,
+      yinYang: yang,
+      element: earth,
+      hourStart: '07:00',
+      hourEnd: '09:00',
+      monthOrder: 3,
+      monthStartTerm: cheongmyeong,
+    }
+  - {
+      order: 6,
+      branch: 巳,
+      korean: 사,
+      animal: 뱀,
+      yinYang: yin,
+      element: fire,
+      hourStart: '09:00',
+      hourEnd: '11:00',
+      monthOrder: 4,
+      monthStartTerm: ipha,
+    }
+  - {
+      order: 7,
+      branch: 午,
+      korean: 오,
+      animal: 말,
+      yinYang: yang,
+      element: fire,
+      hourStart: '11:00',
+      hourEnd: '13:00',
+      monthOrder: 5,
+      monthStartTerm: mangjong,
+    }
+  - {
+      order: 8,
+      branch: 未,
+      korean: 미,
+      animal: 양,
+      yinYang: yin,
+      element: earth,
+      hourStart: '13:00',
+      hourEnd: '15:00',
+      monthOrder: 6,
+      monthStartTerm: soseo,
+    }
+  - {
+      order: 9,
+      branch: 申,
+      korean: 신,
+      animal: 원숭이,
+      yinYang: yang,
+      element: metal,
+      hourStart: '15:00',
+      hourEnd: '17:00',
+      monthOrder: 7,
+      monthStartTerm: ipchu,
+    }
+  - {
+      order: 10,
+      branch: 酉,
+      korean: 유,
+      animal: 닭,
+      yinYang: yin,
+      element: metal,
+      hourStart: '17:00',
+      hourEnd: '19:00',
+      monthOrder: 8,
+      monthStartTerm: baengno,
+    }
+  - {
+      order: 11,
+      branch: 戌,
+      korean: 술,
+      animal: 개,
+      yinYang: yang,
+      element: earth,
+      hourStart: '19:00',
+      hourEnd: '21:00',
+      monthOrder: 9,
+      monthStartTerm: hallo,
+    }
+  - {
+      order: 12,
+      branch: 亥,
+      korean: 해,
+      animal: 돼지,
+      yinYang: yin,
+      element: water,
+      hourStart: '21:00',
+      hourEnd: '23:00',
+      monthOrder: 10,
+      monthStartTerm: ipdong,
+    }

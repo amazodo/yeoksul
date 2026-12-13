@@ -12,9 +12,6 @@ export const SOURCE_ID_BODY = '(?:CM|SJ|IC|NM|OT|DV)-[BPCLD]\\d{2}';
 /** 자료 ID 전체 일치 패턴 (예: SJ-P18) */
 export const SOURCE_ID_PATTERN = new RegExp(`^${SOURCE_ID_BODY}$`);
 
-/** 테이블 변형을 지정하지 않았을 때의 이름 */
-export const DEFAULT_VARIANT = 'default';
-
 /** 소문자 kebab-case ID */
 export const kebabIdSchema = z
   .string()

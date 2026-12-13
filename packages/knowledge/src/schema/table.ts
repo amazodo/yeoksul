@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
-import { DEFAULT_VARIANT, kebabIdSchema, provenanceShape, rowProvenanceShape } from './common';
+import { kebabIdSchema, provenanceShape, rowProvenanceShape } from './common';
+import { DEFAULT_VARIANT } from './constants';
 
 /**
  * 테이블 문서. 같은 테이블이라도 문헌·학파별로 값이 다르면 variant로 구분한다

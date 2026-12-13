@@ -1,0 +1,20 @@
+# 천간 — 순서·읽기·음양·오행
+kind: table
+id: heavenly-stems
+title: 천간
+description: '천간 10개. 양간(甲丙戊庚壬)과 음간(乙丁己辛癸)이 번갈아 오고, 두 개씩 같은 오행을 이룬다.'
+sources:
+  - { id: CM-D01, locator: '「각 요소와의 관련」 표, 「십간표」' }
+  - { id: SJ-P17, locator: 'p.271~272 (양간·음간 구분)' }
+  - { id: SJ-P18, locator: 'p.207~208 (『명리약언』 인용: 천간별 오행)' }
+rows:
+  - { order: 1, stem: 甲, korean: 갑, yinYang: yang, element: wood }
+  - { order: 2, stem: 乙, korean: 을, yinYang: yin, element: wood }
+  - { order: 3, stem: 丙, korean: 병, yinYang: yang, element: fire }
+  - { order: 4, stem: 丁, korean: 정, yinYang: yin, element: fire }
+  - { order: 5, stem: 戊, korean: 무, yinYang: yang, element: earth }
+  - { order: 6, stem: 己, korean: 기, yinYang: yin, element: earth }
+  - { order: 7, stem: 庚, korean: 경, yinYang: yang, element: metal }
+  - { order: 8, stem: 辛, korean: 신, yinYang: yin, element: metal }
+  - { order: 9, stem: 壬, korean: 임, yinYang: yang, element: water }
+  - { order: 10, stem: 癸, korean: 계, yinYang: yin, element: water }

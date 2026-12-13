@@ -1286,7 +1286,573 @@ export const KNOWLEDGE: KnowledgeBundle = {
       ]
     }
   ],
-  "tables": [],
+  "tables": [
+    {
+      "kind": "table",
+      "id": "earthly-branches",
+      "variant": "default",
+      "title": "지지",
+      "description": "지지 12개. 월 순서는 절기 기준으로 寅월(입춘~)이 1이다. 그 달을 여는 절기는 《칠정산내편》의 12절-월 대응(CM-D05)과 음력월-지지 대응(CM-D02)을 맞춘 것이다.",
+      "rows": [
+        {
+          "order": 1,
+          "branch": "子",
+          "korean": "자",
+          "animal": "쥐",
+          "yinYang": "yang",
+          "element": "water",
+          "hourStart": "23:00",
+          "hourEnd": "01:00",
+          "monthOrder": 11,
+          "monthStartTerm": "daeseol"
+        },
+        {
+          "order": 2,
+          "branch": "丑",
+          "korean": "축",
+          "animal": "소",
+          "yinYang": "yin",
+          "element": "earth",
+          "hourStart": "01:00",
+          "hourEnd": "03:00",
+          "monthOrder": 12,
+          "monthStartTerm": "sohan"
+        },
+        {
+          "order": 3,
+          "branch": "寅",
+          "korean": "인",
+          "animal": "호랑이",
+          "yinYang": "yang",
+          "element": "wood",
+          "hourStart": "03:00",
+          "hourEnd": "05:00",
+          "monthOrder": 1,
+          "monthStartTerm": "ipchun"
+        },
+        {
+          "order": 4,
+          "branch": "卯",
+          "korean": "묘",
+          "animal": "토끼",
+          "yinYang": "yin",
+          "element": "wood",
+          "hourStart": "05:00",
+          "hourEnd": "07:00",
+          "monthOrder": 2,
+          "monthStartTerm": "gyeongchip"
+        },
+        {
+          "order": 5,
+          "branch": "辰",
+          "korean": "진",
+          "animal": "용",
+          "yinYang": "yang",
+          "element": "earth",
+          "hourStart": "07:00",
+          "hourEnd": "09:00",
+          "monthOrder": 3,
+          "monthStartTerm": "cheongmyeong"
+        },
+        {
+          "order": 6,
+          "branch": "巳",
+          "korean": "사",
+          "animal": "뱀",
+          "yinYang": "yin",
+          "element": "fire",
+          "hourStart": "09:00",
+          "hourEnd": "11:00",
+          "monthOrder": 4,
+          "monthStartTerm": "ipha"
+        },
+        {
+          "order": 7,
+          "branch": "午",
+          "korean": "오",
+          "animal": "말",
+          "yinYang": "yang",
+          "element": "fire",
+          "hourStart": "11:00",
+          "hourEnd": "13:00",
+          "monthOrder": 5,
+          "monthStartTerm": "mangjong"
+        },
+        {
+          "order": 8,
+          "branch": "未",
+          "korean": "미",
+          "animal": "양",
+          "yinYang": "yin",
+          "element": "earth",
+          "hourStart": "13:00",
+          "hourEnd": "15:00",
+          "monthOrder": 6,
+          "monthStartTerm": "soseo"
+        },
+        {
+          "order": 9,
+          "branch": "申",
+          "korean": "신",
+          "animal": "원숭이",
+          "yinYang": "yang",
+          "element": "metal",
+          "hourStart": "15:00",
+          "hourEnd": "17:00",
+          "monthOrder": 7,
+          "monthStartTerm": "ipchu"
+        },
+        {
+          "order": 10,
+          "branch": "酉",
+          "korean": "유",
+          "animal": "닭",
+          "yinYang": "yin",
+          "element": "metal",
+          "hourStart": "17:00",
+          "hourEnd": "19:00",
+          "monthOrder": 8,
+          "monthStartTerm": "baengno"
+        },
+        {
+          "order": 11,
+          "branch": "戌",
+          "korean": "술",
+          "animal": "개",
+          "yinYang": "yang",
+          "element": "earth",
+          "hourStart": "19:00",
+          "hourEnd": "21:00",
+          "monthOrder": 9,
+          "monthStartTerm": "hallo"
+        },
+        {
+          "order": 12,
+          "branch": "亥",
+          "korean": "해",
+          "animal": "돼지",
+          "yinYang": "yin",
+          "element": "water",
+          "hourStart": "21:00",
+          "hourEnd": "23:00",
+          "monthOrder": 10,
+          "monthStartTerm": "ipdong"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CM-D02",
+          "locator": "「지지가 나타내는 의미」 표"
+        },
+        {
+          "id": "SJ-P18",
+          "locator": "p.207~208 (『명리약언』 인용: 지지별 오행)"
+        },
+        {
+          "id": "SJ-P17",
+          "locator": "p.263 (寅月 = 正月)"
+        },
+        {
+          "id": "CM-D05",
+          "locator": "「무중치윤법」 절의 《칠정산내편》 인용 (12절과 1~12월)"
+        },
+        {
+          "id": "CM-P04",
+          "locator": "초록 (자시 초각 23시)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "five-elements",
+      "variant": "default",
+      "title": "오행",
+      "description": "상생은 목→화→토→금→수→목, 상극은 목→토→수→화→금→목 순서다.",
+      "rows": [
+        {
+          "element": "wood",
+          "korean": "목",
+          "hanja": "木",
+          "generates": "fire",
+          "controls": "earth"
+        },
+        {
+          "element": "fire",
+          "korean": "화",
+          "hanja": "火",
+          "generates": "earth",
+          "controls": "metal"
+        },
+        {
+          "element": "earth",
+          "korean": "토",
+          "hanja": "土",
+          "generates": "metal",
+          "controls": "water"
+        },
+        {
+          "element": "metal",
+          "korean": "금",
+          "hanja": "金",
+          "generates": "water",
+          "controls": "wood"
+        },
+        {
+          "element": "water",
+          "korean": "수",
+          "hanja": "水",
+          "generates": "wood",
+          "controls": "fire"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CM-D04",
+          "locator": "「구성」 절"
+        },
+        {
+          "id": "CM-D06",
+          "locator": "卷二 「論相生」·「論相剋」"
+        }
+      ],
+      "references": [
+        {
+          "id": "CM-B01"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "heavenly-stems",
+      "variant": "default",
+      "title": "천간",
+      "description": "천간 10개. 양간(甲丙戊庚壬)과 음간(乙丁己辛癸)이 번갈아 오고, 두 개씩 같은 오행을 이룬다.",
+      "rows": [
+        {
+          "order": 1,
+          "stem": "甲",
+          "korean": "갑",
+          "yinYang": "yang",
+          "element": "wood"
+        },
+        {
+          "order": 2,
+          "stem": "乙",
+          "korean": "을",
+          "yinYang": "yin",
+          "element": "wood"
+        },
+        {
+          "order": 3,
+          "stem": "丙",
+          "korean": "병",
+          "yinYang": "yang",
+          "element": "fire"
+        },
+        {
+          "order": 4,
+          "stem": "丁",
+          "korean": "정",
+          "yinYang": "yin",
+          "element": "fire"
+        },
+        {
+          "order": 5,
+          "stem": "戊",
+          "korean": "무",
+          "yinYang": "yang",
+          "element": "earth"
+        },
+        {
+          "order": 6,
+          "stem": "己",
+          "korean": "기",
+          "yinYang": "yin",
+          "element": "earth"
+        },
+        {
+          "order": 7,
+          "stem": "庚",
+          "korean": "경",
+          "yinYang": "yang",
+          "element": "metal"
+        },
+        {
+          "order": 8,
+          "stem": "辛",
+          "korean": "신",
+          "yinYang": "yin",
+          "element": "metal"
+        },
+        {
+          "order": 9,
+          "stem": "壬",
+          "korean": "임",
+          "yinYang": "yang",
+          "element": "water"
+        },
+        {
+          "order": 10,
+          "stem": "癸",
+          "korean": "계",
+          "yinYang": "yin",
+          "element": "water"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CM-D01",
+          "locator": "「각 요소와의 관련」 표, 「십간표」"
+        },
+        {
+          "id": "SJ-P17",
+          "locator": "p.271~272 (양간·음간 구분)"
+        },
+        {
+          "id": "SJ-P18",
+          "locator": "p.207~208 (『명리약언』 인용: 천간별 오행)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "solar-terms",
+      "variant": "default",
+      "title": "24절기",
+      "description": "입춘(315°)부터 15°마다 하나씩. 절(節)은 그 달의 시작이고, 중기(中氣)는 앞 절기와 같은 달에 속한다. 사주의 연주는 입춘, 월주는 12절로 나눈다(PRD FR-CAL-05·06).",
+      "rows": [
+        {
+          "order": 1,
+          "id": "ipchun",
+          "korean": "입춘",
+          "hanja": "立春",
+          "longitude": 315,
+          "kind": "jeol",
+          "monthBranch": "寅"
+        },
+        {
+          "order": 2,
+          "id": "usu",
+          "korean": "우수",
+          "hanja": "雨水",
+          "longitude": 330,
+          "kind": "junggi",
+          "monthBranch": "寅"
+        },
+        {
+          "order": 3,
+          "id": "gyeongchip",
+          "korean": "경칩",
+          "hanja": "驚蟄",
+          "longitude": 345,
+          "kind": "jeol",
+          "monthBranch": "卯"
+        },
+        {
+          "order": 4,
+          "id": "chunbun",
+          "korean": "춘분",
+          "hanja": "春分",
+          "longitude": 0,
+          "kind": "junggi",
+          "monthBranch": "卯"
+        },
+        {
+          "order": 5,
+          "id": "cheongmyeong",
+          "korean": "청명",
+          "hanja": "淸明",
+          "longitude": 15,
+          "kind": "jeol",
+          "monthBranch": "辰"
+        },
+        {
+          "order": 6,
+          "id": "gogu",
+          "korean": "곡우",
+          "hanja": "穀雨",
+          "longitude": 30,
+          "kind": "junggi",
+          "monthBranch": "辰"
+        },
+        {
+          "order": 7,
+          "id": "ipha",
+          "korean": "입하",
+          "hanja": "立夏",
+          "longitude": 45,
+          "kind": "jeol",
+          "monthBranch": "巳"
+        },
+        {
+          "order": 8,
+          "id": "soman",
+          "korean": "소만",
+          "hanja": "小滿",
+          "longitude": 60,
+          "kind": "junggi",
+          "monthBranch": "巳"
+        },
+        {
+          "order": 9,
+          "id": "mangjong",
+          "korean": "망종",
+          "hanja": "芒種",
+          "longitude": 75,
+          "kind": "jeol",
+          "monthBranch": "午"
+        },
+        {
+          "order": 10,
+          "id": "haji",
+          "korean": "하지",
+          "hanja": "夏至",
+          "longitude": 90,
+          "kind": "junggi",
+          "monthBranch": "午"
+        },
+        {
+          "order": 11,
+          "id": "soseo",
+          "korean": "소서",
+          "hanja": "小暑",
+          "longitude": 105,
+          "kind": "jeol",
+          "monthBranch": "未"
+        },
+        {
+          "order": 12,
+          "id": "daeseo",
+          "korean": "대서",
+          "hanja": "大暑",
+          "longitude": 120,
+          "kind": "junggi",
+          "monthBranch": "未"
+        },
+        {
+          "order": 13,
+          "id": "ipchu",
+          "korean": "입추",
+          "hanja": "立秋",
+          "longitude": 135,
+          "kind": "jeol",
+          "monthBranch": "申"
+        },
+        {
+          "order": 14,
+          "id": "cheoseo",
+          "korean": "처서",
+          "hanja": "處暑",
+          "longitude": 150,
+          "kind": "junggi",
+          "monthBranch": "申"
+        },
+        {
+          "order": 15,
+          "id": "baengno",
+          "korean": "백로",
+          "hanja": "白露",
+          "longitude": 165,
+          "kind": "jeol",
+          "monthBranch": "酉"
+        },
+        {
+          "order": 16,
+          "id": "chubun",
+          "korean": "추분",
+          "hanja": "秋分",
+          "longitude": 180,
+          "kind": "junggi",
+          "monthBranch": "酉"
+        },
+        {
+          "order": 17,
+          "id": "hallo",
+          "korean": "한로",
+          "hanja": "寒露",
+          "longitude": 195,
+          "kind": "jeol",
+          "monthBranch": "戌"
+        },
+        {
+          "order": 18,
+          "id": "sanggang",
+          "korean": "상강",
+          "hanja": "霜降",
+          "longitude": 210,
+          "kind": "junggi",
+          "monthBranch": "戌"
+        },
+        {
+          "order": 19,
+          "id": "ipdong",
+          "korean": "입동",
+          "hanja": "立冬",
+          "longitude": 225,
+          "kind": "jeol",
+          "monthBranch": "亥"
+        },
+        {
+          "order": 20,
+          "id": "soseol",
+          "korean": "소설",
+          "hanja": "小雪",
+          "longitude": 240,
+          "kind": "junggi",
+          "monthBranch": "亥"
+        },
+        {
+          "order": 21,
+          "id": "daeseol",
+          "korean": "대설",
+          "hanja": "大雪",
+          "longitude": 255,
+          "kind": "jeol",
+          "monthBranch": "子"
+        },
+        {
+          "order": 22,
+          "id": "dongji",
+          "korean": "동지",
+          "hanja": "冬至",
+          "longitude": 270,
+          "kind": "junggi",
+          "monthBranch": "子"
+        },
+        {
+          "order": 23,
+          "id": "sohan",
+          "korean": "소한",
+          "hanja": "小寒",
+          "longitude": 285,
+          "kind": "jeol",
+          "monthBranch": "丑"
+        },
+        {
+          "order": 24,
+          "id": "daehan",
+          "korean": "대한",
+          "hanja": "大寒",
+          "longitude": 300,
+          "kind": "junggi",
+          "monthBranch": "丑"
+        }
+      ],
+      "sources": [
+        {
+          "id": "CM-D05",
+          "locator": "「24절기」 표, 「무중치윤법」 절의 《칠정산내편》 인용"
+        },
+        {
+          "id": "DV-D02",
+          "locator": "활용가이드 응답 예시 (경칩 345°, 춘분 0°)"
+        }
+      ],
+      "references": []
+    }
+  ],
   "ruleCards": [],
   "schoolProfiles": []
 };

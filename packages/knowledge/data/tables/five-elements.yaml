@@ -1,0 +1,15 @@
+# 오행 — 상생(낳음)·상극(누름)
+kind: table
+id: five-elements
+title: 오행
+description: '상생은 목→화→토→금→수→목, 상극은 목→토→수→화→금→목 순서다.'
+sources:
+  - { id: CM-D04, locator: '「구성」 절' }
+  - { id: CM-D06, locator: '卷二 「論相生」·「論相剋」' }
+references: [CM-B01]
+rows:
+  - { element: wood, korean: 목, hanja: 木, generates: fire, controls: earth }
+  - { element: fire, korean: 화, hanja: 火, generates: earth, controls: metal }
+  - { element: earth, korean: 토, hanja: 土, generates: metal, controls: water }
+  - { element: metal, korean: 금, hanja: 金, generates: water, controls: wood }
+  - { element: water, korean: 수, hanja: 水, generates: wood, controls: fire }

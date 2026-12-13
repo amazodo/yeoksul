@@ -1,7 +1,17 @@
 /**
- * 지식 데이터 패키지의 공개 진입점.
- * - 데이터: 검증을 통과해 생성된 KNOWLEDGE (브라우저에서 그대로 사용)
+ * 지식 데이터 패키지의 공개 진입점 (브라우저에서도 사용).
+ * - 데이터: 검증을 통과해 생성된 KNOWLEDGE, 타입이 붙은 테이블 조회 getTableRows
+ * - 상수: 천간·지지·오행 등 기호 어휘 (Zod 없음)
  * - 타입: 스키마에서 나온 타입만 내보낸다 (Zod 런타임은 '@yeoksul/knowledge/schema'에서)
  */
 export { KNOWLEDGE } from './generated/knowledge';
-export type * from './schema';
+export { getTableRows } from './tables';
+export * from './schema/constants';
+export type * from './schema/common';
+export type * from './schema/document';
+export type * from './schema/glossary';
+export type * from './schema/rows/ganji';
+export type * from './schema/rule-card';
+export type * from './schema/school-profile';
+export type * from './schema/table';
+export type * from './schema/table-rows';
