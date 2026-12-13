@@ -36,6 +36,8 @@ export default defineConfig(
     rules: {
       // any 금지
       '@typescript-eslint/no-explicit-any': 'error',
+      // console 금지: 앱 로그는 로깅 라이브러리, CLI 출력은 process.stdout/stderr
+      'no-console': 'error',
       // 매직 넘버 금지: 의미 있는 이름의 상수로 정의한다
       'no-magic-numbers': 'off',
       '@typescript-eslint/no-magic-numbers': [
@@ -73,6 +75,25 @@ export default defineConfig(
         { selector: 'enumMember', format: ['PascalCase', 'UPPER_CASE'] },
         { selector: 'objectLiteralProperty', format: null },
         { selector: 'import', format: null },
+      ],
+    },
+  },
+  {
+    // 패키지 소스는 브라우저에서도 실행되므로 Node 전용 모듈을 쓰지 않는다 (파일 입출력은 scripts/에서)
+    files: ['packages/*/src/**/*.ts'],
+    ignores: ['**/*.test.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            {
+              regex: '^(node:|fs$|path$|url$|os$|child_process$)',
+              message:
+                '패키지 소스(src)에서는 Node 전용 모듈을 쓰지 않습니다. scripts/로 옮기세요.',
+            },
+          ],
+        },
       ],
     },
   },

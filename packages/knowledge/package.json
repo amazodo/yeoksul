@@ -2,12 +2,24 @@
   "name": "@yeoksul/knowledge",
   "version": "0.0.0",
   "private": true,
-  "description": "지식 데이터: 용어집, 기초 테이블, 학파 프로파일 (YAML 원본 + Zod 스키마, 자료 ID로 출처 연결)",
+  "description": "지식 데이터: 용어집, 기초 테이블, 규칙 카드, 학파 프로파일 (YAML 원본 + Zod 스키마, 자료 ID로 출처 연결)",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./schema": "./src/schema/index.ts",
+    "./validation": "./src/validation/index.ts"
   },
   "scripts": {
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "check": "tsx scripts/knowledge-cli.ts",
+    "generate": "tsx scripts/knowledge-cli.ts --write"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "tsx": "^4.23.15"
   }
 }

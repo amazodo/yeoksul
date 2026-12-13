@@ -183,10 +183,9 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/ROADMAP.md` | 단계별 마일스톤 — **언제, 어떤 순서로** | 📝 초안 0.1 (검토 대기) |
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | 📝 제안 (확정 대기) |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
-| `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1 완료 |
+| `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1·T0.2 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
-| `docs/tasks/` | TASK별 명세와 검증 기록 | ⏳ 예정 |
 
 ### 6.2 TASK 수행 절차
 
@@ -233,6 +232,9 @@ pnpm check               # lint → typecheck → test → format:check 전체 �
 | `pnpm typecheck` | TypeScript 타입 검사 (전 패키지) |
 | `pnpm test` | Vitest 단위 테스트 |
 | `pnpm format` | Prettier 자동 정리 |
+| `pnpm knowledge:check` | 지식 데이터 검증 (출처 자료 ID·스키마·참조) + 생성 파일 최신 여부 |
+| `pnpm knowledge:generate` | 지식 데이터 YAML → `packages/knowledge/src/generated/knowledge.ts` 생성 |
+| `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
 
@@ -279,7 +281,8 @@ yeoksul/
 - [x] PLAN 초안 작성 (`docs/PLAN.md` 0.1 — Phase 0·1)
 - [ ] PRD·ROADMAP·PLAN 확정, Q2·Q4·Q6 확정
 - [x] T0.1 저장소·개발 환경 구성 ([기록](docs/tasks/T0.1-repo-setup.md))
-- [ ] T0.2 지식 데이터 스키마와 검증 도구
+- [x] T0.2 지식 데이터 스키마와 검증 도구 ([기록](docs/tasks/T0.2-knowledge-schema.md))
+- [ ] T0.3 용어집 1차
 
 ### 확정된 결정 사항
 

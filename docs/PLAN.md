@@ -145,6 +145,7 @@ yeoksul/
 - 작업: Zod 스키마 정의 — 자료 ID 형식(`CM|SJ|IC|NM|OT|DV` + `-` + `B|P|C|L|D` + 두 자리 숫자), 테이블 행 공통 필드(`sources`, `references`, `note`), 용어집, 규칙 카드(조건 → 결과, 학파, 출처), 학파 프로파일
 - 작업: 검증 스크립트 — YAML 로드 → 스키마 검증 → `sources`의 ID가 `resource/*.md`에 실제로 있는지 확인 → TS 생성
 - 완료 조건: 잘못된 ID, 없는 ID, `sources` 누락을 각각 잡아내는 테스트 통과
+- 결과: ✅ 완료 — [T0.2 기록](tasks/T0.2-knowledge-schema.md), [ADR-0002](adr/0002-knowledge-data-pipeline.md)
 
 **T0.3 용어집 1차**
 - 범위: Phase 0~2에서 쓰는 용어 — 간지, 오행, 십신, 지장간(여기·중기·본기, 사령), 12운성, 합·충·형·파·해, 공망, 신살 1군, 절기·절입, 진태양시, 정자시·야자시

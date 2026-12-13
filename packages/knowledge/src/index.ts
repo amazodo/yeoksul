@@ -1,5 +1,7 @@
 /**
  * 지식 데이터 패키지의 공개 진입점.
- * 스키마(Zod)와 YAML에서 생성한 테이블은 Phase 0(T0.2~)에서 여기에 추가한다.
+ * - 데이터: 검증을 통과해 생성된 KNOWLEDGE (브라우저에서 그대로 사용)
+ * - 타입: 스키마에서 나온 타입만 내보낸다 (Zod 런타임은 '@yeoksul/knowledge/schema'에서)
  */
-export const KNOWLEDGE_PACKAGE_NAME = '@yeoksul/knowledge';
+export { KNOWLEDGE } from './generated/knowledge';
+export type * from './schema';
