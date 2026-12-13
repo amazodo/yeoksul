@@ -1,0 +1,85 @@
+# 십신 — 일간 기준 오행 관계 × 음양 일치 여부
+kind: table
+id: ten-gods
+title: 십신(십성)
+description: '일간을 기준으로 다른 글자와의 오행 관계(같음·일간이 생함·일간이 극함·일간을 극함·일간을 생함)와 음양이 같은지에 따라 열 가지로 나눈다. 음양이 같으면 비견·식신·편재·편관·편인, 다르면 겁재·상관·정재·정관·정인이다.'
+sources:
+  - { id: SJ-P36, locator: 'p.26~27 (십성의 개념과 성립)' }
+  - { id: CM-D07, locator: '「십성의 분류」 표' }
+rows:
+  - id: bigyeon
+    korean: 비견
+    hanja: 比肩
+    group: bigeop
+    groupKorean: 비겁
+    relation: same
+    samePolarity: true
+  - id: geopjae
+    korean: 겁재
+    hanja: 劫財
+    group: bigeop
+    groupKorean: 비겁
+    relation: same
+    samePolarity: false
+  - id: siksin
+    korean: 식신
+    hanja: 食神
+    group: siksang
+    groupKorean: 식상
+    relation: iGenerate
+    samePolarity: true
+  - id: sanggwan
+    korean: 상관
+    hanja: 傷官
+    group: siksang
+    groupKorean: 식상
+    relation: iGenerate
+    samePolarity: false
+  - id: pyeonjae
+    korean: 편재
+    hanja: 偏財
+    group: jaeseong
+    groupKorean: 재성
+    relation: iControl
+    samePolarity: true
+  - id: jeongjae
+    korean: 정재
+    hanja: 正財
+    group: jaeseong
+    groupKorean: 재성
+    relation: iControl
+    samePolarity: false
+  - id: pyeongwan
+    korean: 편관
+    hanja: 偏官
+    group: gwanseong
+    groupKorean: 관성
+    relation: controlsMe
+    samePolarity: true
+    aliases: [칠살(七殺)]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27 (십성의 개념과 성립)' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+      - { id: SJ-P07, locator: 'p.68 (팔정격의 칠살격)' }
+      - { id: DV-D15, locator: 'lunar.js LunarUtil.SHI_SHEN의 qiSha 항목' }
+  - id: jeonggwan
+    korean: 정관
+    hanja: 正官
+    group: gwanseong
+    groupKorean: 관성
+    relation: controlsMe
+    samePolarity: false
+  - id: pyeonin
+    korean: 편인
+    hanja: 偏印
+    group: inseong
+    groupKorean: 인성
+    relation: generatesMe
+    samePolarity: true
+  - id: jeongin
+    korean: 정인
+    hanja: 正印
+    group: inseong
+    groupKorean: 인성
+    relation: generatesMe
+    samePolarity: false

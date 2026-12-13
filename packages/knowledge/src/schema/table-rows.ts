@@ -6,6 +6,7 @@ import {
   heavenlyStemRowSchema,
   solarTermRowSchema,
 } from './rows/ganji';
+import { tenGodRowSchema } from './rows/ten-gods';
 
 /**
  * 테이블 ID → 행 스키마 등록부.
@@ -17,6 +18,7 @@ export const TABLE_ROW_SCHEMAS = {
   'earthly-branches': earthlyBranchRowSchema,
   'five-elements': fiveElementRowSchema,
   'solar-terms': solarTermRowSchema,
+  'ten-gods': tenGodRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

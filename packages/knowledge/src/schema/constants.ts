@@ -34,11 +34,44 @@ export const YIN_YANG = ['yang', 'yin'] as const;
 /** 절기 종류: 절(節, 달의 시작) / 중기(中氣) — 출처: CM-D05 */
 export const SOLAR_TERM_KINDS = ['jeol', 'junggi'] as const;
 
+/** 십신 10종 ID — 출처: SJ-P36 p.26~27, CM-D07. 속성은 ten-gods 테이블 */
+export const TEN_GODS = [
+  'bigyeon',
+  'geopjae',
+  'siksin',
+  'sanggwan',
+  'pyeonjae',
+  'jeongjae',
+  'pyeongwan',
+  'jeonggwan',
+  'pyeonin',
+  'jeongin',
+] as const;
+
+/** 십신 묶음: 비겁 / 식상 / 재성 / 관성 / 인성 — 출처: CM-D07 */
+export const TEN_GOD_GROUPS = ['bigeop', 'siksang', 'jaeseong', 'gwanseong', 'inseong'] as const;
+
+/**
+ * 일간 기준 오행 관계 — 출처: CM-D07 「십성의 분류」 (동일·가생·가극·피극·피생)
+ * same: 같은 오행 / iGenerate: 일간이 생함 / iControl: 일간이 극함 /
+ * controlsMe: 일간을 극함 / generatesMe: 일간을 생함
+ */
+export const ELEMENT_RELATIONS = [
+  'same',
+  'iGenerate',
+  'iControl',
+  'controlsMe',
+  'generatesMe',
+] as const;
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
 export type YinYang = (typeof YIN_YANG)[number];
 export type SolarTermKind = (typeof SOLAR_TERM_KINDS)[number];
+export type TenGod = (typeof TEN_GODS)[number];
+export type TenGodGroup = (typeof TEN_GOD_GROUPS)[number];
+export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 
 /** 원 한 바퀴 각도 */
 export const FULL_CIRCLE_DEGREES = 360;

@@ -267,12 +267,30 @@ export const KNOWLEDGE: KnowledgeBundle = {
           "related": [
             "ilgan",
             "ohaeng",
-            "gyeokguk"
+            "gyeokguk",
+            "bigyeon",
+            "geopjae",
+            "siksin",
+            "sanggwan",
+            "pyeonjae",
+            "jeongjae",
+            "pyeongwan",
+            "jeonggwan",
+            "pyeonin",
+            "jeongin"
           ],
           "sources": [
             {
               "id": "SJ-P07",
               "locator": "p.62, p.67~68"
+            },
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
             }
           ],
           "references": []
@@ -1043,6 +1061,273 @@ export const KNOWLEDGE: KnowledgeBundle = {
             {
               "id": "SJ-P23",
               "locator": "초록"
+            }
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "kind": "glossary",
+      "id": "ten-gods-terms",
+      "title": "십신 용어",
+      "entries": [
+        {
+          "id": "bigyeon",
+          "term": "비견",
+          "hanja": "比肩",
+          "easy": "일간(나)과 오행도 같고 음양도 같은 글자입니다. 나와 같은 기운을 나타냅니다.",
+          "expert": "일간과 같은 오행이면서 음양이 같은 십성이다. 겁재와 함께 비겁으로 묶인다.",
+          "related": [
+            "sipseong",
+            "geopjae"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "geopjae",
+          "term": "겁재",
+          "hanja": "劫財",
+          "easy": "일간(나)과 오행은 같지만 음양이 다른 글자입니다.",
+          "expert": "일간과 오행은 같고 음양이 다른 십성이다. 비견과 함께 비겁으로 묶인다. 『자평삼명통변연원』의 십신 목록에서는 패재(양인)라는 이름으로 나온다.",
+          "related": [
+            "sipseong",
+            "bigyeon",
+            "yangin"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P34",
+              "locator": "초록"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "siksin",
+          "term": "식신",
+          "hanja": "食神",
+          "easy": "일간(나)이 생해 주는 오행 가운데, 음양이 나와 같은 글자입니다.",
+          "expert": "일간이 생하는 오행이면서 음양이 같은 십성이다. 상관과 함께 식상으로 묶인다. 자평명리 격국론에서 식신격은 팔정격 가운데 사길신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "sanggwan",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "sanggwan",
+          "term": "상관",
+          "hanja": "傷官",
+          "easy": "일간(나)이 생해 주는 오행 가운데, 음양이 나와 다른 글자입니다.",
+          "expert": "일간이 생하는 오행이면서 음양이 다른 십성이다. 식신과 함께 식상으로 묶인다. 자평명리 격국론에서 상관격은 팔정격 가운데 사흉신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "siksin",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "pyeonjae",
+          "term": "편재",
+          "hanja": "偏財",
+          "easy": "일간(나)이 누르는(극하는) 오행 가운데, 음양이 나와 같은 글자입니다.",
+          "expert": "일간이 극하는 오행이면서 음양이 같은 십성이다. 정재와 함께 재성으로 묶인다.",
+          "related": [
+            "sipseong",
+            "jeongjae"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "jeongjae",
+          "term": "정재",
+          "hanja": "正財",
+          "easy": "일간(나)이 누르는(극하는) 오행 가운데, 음양이 나와 다른 글자입니다.",
+          "expert": "일간이 극하는 오행이면서 음양이 다른 십성이다. 편재와 함께 재성으로 묶인다. 자평명리 격국론에서 재격은 팔정격 가운데 사길신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "pyeonjae",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "pyeongwan",
+          "term": "편관(칠살)",
+          "hanja": "偏官·七殺",
+          "easy": "일간(나)을 누르는(극하는) 오행 가운데, 음양이 나와 같은 글자입니다. 칠살이라고도 부릅니다.",
+          "expert": "일간을 극하는 오행이면서 음양이 같은 십성이다. 정관과 함께 관성으로 묶인다. 자평명리 팔정격에는 칠살격이라는 이름으로 사흉신류에 들어 있다.",
+          "related": [
+            "sipseong",
+            "jeonggwan",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "jeonggwan",
+          "term": "정관",
+          "hanja": "正官",
+          "easy": "일간(나)을 누르는(극하는) 오행 가운데, 음양이 나와 다른 글자입니다.",
+          "expert": "일간을 극하는 오행이면서 음양이 다른 십성이다. 편관과 함께 관성으로 묶인다. 자평명리 격국론에서 정관격은 팔정격 가운데 사길신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "pyeongwan",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "pyeonin",
+          "term": "편인",
+          "hanja": "偏印",
+          "easy": "일간(나)을 생해 주는 오행 가운데, 음양이 나와 같은 글자입니다.",
+          "expert": "일간을 생하는 오행이면서 음양이 같은 십성이다. 정인과 함께 인성으로 묶인다. 자평명리 격국론에서 편인격은 팔정격 가운데 사흉신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "jeongin",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "jeongin",
+          "term": "정인",
+          "hanja": "正印",
+          "easy": "일간(나)을 생해 주는 오행 가운데, 음양이 나와 다른 글자입니다.",
+          "expert": "일간을 생하는 오행이면서 음양이 다른 십성이다. 편인과 함께 인성으로 묶인다. 자평명리 격국론에서 정인격은 팔정격 가운데 사길신류로 분류된다.",
+          "related": [
+            "sipseong",
+            "pyeonin",
+            "gyeokguk"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
             }
           ],
           "references": []
@@ -1848,6 +2133,146 @@ export const KNOWLEDGE: KnowledgeBundle = {
         {
           "id": "DV-D02",
           "locator": "활용가이드 응답 예시 (경칩 345°, 춘분 0°)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "ten-gods",
+      "variant": "default",
+      "title": "십신(십성)",
+      "description": "일간을 기준으로 다른 글자와의 오행 관계(같음·일간이 생함·일간이 극함·일간을 극함·일간을 생함)와 음양이 같은지에 따라 열 가지로 나눈다. 음양이 같으면 비견·식신·편재·편관·편인, 다르면 겁재·상관·정재·정관·정인이다.",
+      "rows": [
+        {
+          "id": "bigyeon",
+          "korean": "비견",
+          "hanja": "比肩",
+          "group": "bigeop",
+          "groupKorean": "비겁",
+          "relation": "same",
+          "samePolarity": true,
+          "aliases": []
+        },
+        {
+          "id": "geopjae",
+          "korean": "겁재",
+          "hanja": "劫財",
+          "group": "bigeop",
+          "groupKorean": "비겁",
+          "relation": "same",
+          "samePolarity": false,
+          "aliases": []
+        },
+        {
+          "id": "siksin",
+          "korean": "식신",
+          "hanja": "食神",
+          "group": "siksang",
+          "groupKorean": "식상",
+          "relation": "iGenerate",
+          "samePolarity": true,
+          "aliases": []
+        },
+        {
+          "id": "sanggwan",
+          "korean": "상관",
+          "hanja": "傷官",
+          "group": "siksang",
+          "groupKorean": "식상",
+          "relation": "iGenerate",
+          "samePolarity": false,
+          "aliases": []
+        },
+        {
+          "id": "pyeonjae",
+          "korean": "편재",
+          "hanja": "偏財",
+          "group": "jaeseong",
+          "groupKorean": "재성",
+          "relation": "iControl",
+          "samePolarity": true,
+          "aliases": []
+        },
+        {
+          "id": "jeongjae",
+          "korean": "정재",
+          "hanja": "正財",
+          "group": "jaeseong",
+          "groupKorean": "재성",
+          "relation": "iControl",
+          "samePolarity": false,
+          "aliases": []
+        },
+        {
+          "id": "pyeongwan",
+          "korean": "편관",
+          "hanja": "偏官",
+          "group": "gwanseong",
+          "groupKorean": "관성",
+          "relation": "controlsMe",
+          "samePolarity": true,
+          "aliases": [
+            "칠살(七殺)"
+          ],
+          "sources": [
+            {
+              "id": "SJ-P36",
+              "locator": "p.26~27 (십성의 개념과 성립)"
+            },
+            {
+              "id": "CM-D07",
+              "locator": "「십성의 분류」 표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68 (팔정격의 칠살격)"
+            },
+            {
+              "id": "DV-D15",
+              "locator": "lunar.js LunarUtil.SHI_SHEN의 qiSha 항목"
+            }
+          ]
+        },
+        {
+          "id": "jeonggwan",
+          "korean": "정관",
+          "hanja": "正官",
+          "group": "gwanseong",
+          "groupKorean": "관성",
+          "relation": "controlsMe",
+          "samePolarity": false,
+          "aliases": []
+        },
+        {
+          "id": "pyeonin",
+          "korean": "편인",
+          "hanja": "偏印",
+          "group": "inseong",
+          "groupKorean": "인성",
+          "relation": "generatesMe",
+          "samePolarity": true,
+          "aliases": []
+        },
+        {
+          "id": "jeongin",
+          "korean": "정인",
+          "hanja": "正印",
+          "group": "inseong",
+          "groupKorean": "인성",
+          "relation": "generatesMe",
+          "samePolarity": false,
+          "aliases": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P36",
+          "locator": "p.26~27 (십성의 개념과 성립)"
+        },
+        {
+          "id": "CM-D07",
+          "locator": "「십성의 분류」 표"
         }
       ],
       "references": []

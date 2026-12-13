@@ -116,9 +116,26 @@ entries:
     hanja: 十星·十神
     easy: '일간(나)과 다른 글자 사이의 관계를 관·인·재·식·비 같은 이름으로 나눈 것입니다.'
     expert: '신법이 일간 중심의 음양오행 생극 관계를 술어로 체계화한 개념이다. 일간을 기준으로 나머지 간지가 관(官)·인(印)·재(財)·식(食)·비(比) 등의 성질을 가지며, 자평명리는 특히 관과 재를 중시했다. 고법이 신살로 보던 관계를 신법은 십성으로 본다.'
-    related: [ilgan, ohaeng, gyeokguk]
+    related:
+      [
+        ilgan,
+        ohaeng,
+        gyeokguk,
+        bigyeon,
+        geopjae,
+        siksin,
+        sanggwan,
+        pyeonjae,
+        jeongjae,
+        pyeongwan,
+        jeonggwan,
+        pyeonin,
+        jeongin,
+      ]
     sources:
       - { id: SJ-P07, locator: 'p.62, p.67~68' }
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
 
   - id: wollyeong
     term: 월령

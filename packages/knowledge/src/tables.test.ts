@@ -7,7 +7,10 @@ import {
   SOLAR_TERM_COUNT,
   SOLAR_TERM_INTERVAL_DEGREES,
   STEMS,
+  TEN_GOD_GROUPS,
+  TEN_GODS,
 } from './schema/constants';
+import { KNOWLEDGE } from './generated/knowledge';
 import { getTableRows } from './tables';
 
 const stems = getTableRows('heavenly-stems');
@@ -128,6 +131,37 @@ describe('오행 테이블', () => {
       expect(row.generates).toBe(next);
       expect(row.controls).toBe(afterNext);
     });
+  });
+});
+
+describe('십신 테이블', () => {
+  const tenGods = getTableRows('ten-gods');
+
+  it('ID 순서가 기호 어휘(TEN_GODS)와 같고, 오행 관계 × 음양 일치 조합이 모두 다르다', () => {
+    expect(tenGods.map((row) => row.id)).toEqual([...TEN_GODS]);
+    const keys = tenGods.map((row) => `${row.relation}:${String(row.samePolarity)}`);
+    expect(new Set(keys).size).toBe(TEN_GODS.length);
+  });
+
+  it('묶음마다 두 개씩, 같은 오행 관계에서 음양 같음·다름으로 나뉜다', () => {
+    for (const group of TEN_GOD_GROUPS) {
+      const members = tenGods.filter((row) => row.group === group);
+      expect(members).toHaveLength(2);
+      expect(new Set(members.map((row) => row.relation)).size).toBe(1);
+      expect(members.map((row) => row.samePolarity).sort()).toEqual([false, true]);
+    }
+  });
+
+  it('음양이 같은 쪽은 비견·식신·편재·편관·편인이다 (SJ-P36)', () => {
+    const same = tenGods.filter((row) => row.samePolarity).map((row) => row.korean);
+    expect(same).toEqual(['비견', '식신', '편재', '편관', '편인']);
+  });
+
+  it('용어집에 십신 10종 항목이 모두 있다', () => {
+    const glossaryIds = new Set(
+      KNOWLEDGE.glossaries.flatMap((glossary) => glossary.entries.map((entry) => entry.id)),
+    );
+    expect(TEN_GODS.filter((id) => !glossaryIds.has(id))).toEqual([]);
   });
 });
 

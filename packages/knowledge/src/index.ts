@@ -11,6 +11,7 @@ export type * from './schema/common';
 export type * from './schema/document';
 export type * from './schema/glossary';
 export type * from './schema/rows/ganji';
+export type * from './schema/rows/ten-gods';
 export type * from './schema/rule-card';
 export type * from './schema/school-profile';
 export type * from './schema/table';

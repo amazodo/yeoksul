@@ -3,6 +3,7 @@ export * from './constants';
 export * from './document';
 export * from './glossary';
 export * from './rows/ganji';
+export * from './rows/ten-gods';
 export * from './rule-card';
 export * from './school-profile';
 export * from './table';
