@@ -90,13 +90,13 @@
 
 | ID | 제목 | 저자 | 학술지 · 연도 | 핵심 내용 | 출처 |
 | --- | --- | --- | --- | --- | --- |
-| SJ-P08 | 명리학 격국용신론의 근원적 고찰 | 이수동 | 도교문화연구 52, 2020 | 격국용신론이 월령사상+음양오행설로 형성된 과정. 순용·역용 원리 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002593568) · [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09352829) |
+| SJ-P08 | 명리학 격국용신론의 근원적 고찰 | 이수동 | 도교문화연구 52, 2020, pp.219-250 (DOI 10.38113/jstc.2020.05.52.219) | 격국용신론이 월령사상+음양오행설로 형성된 과정. 순용·역용 원리 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002593568) · [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE09352829) |
 | SJ-P09 | 『자평진전』 격국·용신의 부귀론 연구 | 이수동 | 동방문화와 사상 9, 2020 | 순용·역용 격국·용신을 부귀 관점에서 분석 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002669647) |
 | SJ-P10 | 『자평진전』의 용신 고찰 | 이명재 | 동방문화와 사상 12, 2022 | 북송~청대 원전의 **용신 용어 혼란** 정리 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002857934) |
 | SJ-P11 | 『적천수천미』 명조에 나타난 임철초 용신법의 적용 방식과 구조적 특성 | 장호갑 | 한국콘텐츠학회논문지 25(10), 2025 | **명조 512개** 분석으로 억부·조후·격국법의 실제 적용 양상 확인 → **검증 데이터셋 후보** | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003259337) |
-| SJ-P12 | 『궁통보감』에서 용신의 의미와 <희용제요> — 甲木과 庚金을 중심으로 | 진영아·최정준 | 동방문화와 사상 12, 2022 | 궁통보감의 조후 용신 해석 검증 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002857929) |
+| SJ-P12 | 『궁통보감』에서 용신의 의미와 <희용제요> — 甲木과 庚金을 중심으로 | 진영아·최정준 | 동방문화와 사상 12, 2022, pp.7-33 (DOI 10.35203/EACT.2022.12.7) | 궁통보감의 조후 용신 해석 검증 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002857929) |
 | SJ-P13 | 『자평진전』 겸격(兼格)의 주체 선정에 관한 연구 | - | (ScienceON 수록), 2023 | 지장간에서 투간된 천간의 기세와 겸격 판단 | [ScienceON](https://scienceon.kisti.re.kr/srch/selectPORSrchArticle.do?cn=JAKO202322943244782) |
-| SJ-P14 | 명리학 천간합충(天干合沖)이론의 활용에 대한 고찰 — 심리·용신·성명을 중심으로 | 이재승 | 인문사회21 12(3), 2021 | 천간 합충이 용신 도출에 미치는 영향 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002726914) |
+| SJ-P14 | 명리학 천간합충(天干合沖)이론의 활용에 대한 고찰 — 심리·용신·성명을 중심으로 | 이재승 | 인문사회21 12(3), 2021, pp.2363-2378 | 천간 합충이 용신 도출에 미치는 영향 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002726914) |
 | SJ-P15 | 醫易을 명리학에 적용한 『命理正宗』의 「病藥說」 연구 | - | (학지사·교보 스콜라) | 장남의 병약설: 사주를 인체에 비유해 병과 약을 찾는 간명 | [스콜라](https://scholar.kyobobook.co.kr/article/detail/4010028567207) |
 
 ### 2-3. 지장간·12운성·신살·월령
@@ -106,8 +106,8 @@
 | SJ-P16 | 명리학에서 지장간의 천간(天干) 구성과 일수(日數) 배속 고찰 | 최산태·김만태 | 인문사회21 11(3), 2020 | 생지·왕지·고지별 여기·중기·본기 **일수 배속 원리** → 지장간 테이블 근거 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002596264) · [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE10745255) |
 | SJ-P17 | 천지인 삼재사상(三才思想)에서 인원(人元)에 관한 고찰 — 지장간(支藏干)의 구성원리를 중심으로 | 강성인 | 정신문화연구(현 『한국학』) 39(4), 2016, pp.255-280 (DOI 10.25024/ksq.39.4.201612.255) | **『연해자평』 월률분야지도 원문 표**, 『자평삼명통변연원』 지지조화도 표, 문헌별 亥의 戊 배정 차이, 지장간 구성 원리 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002171967) · [원문 PDF](https://accesson.kr/ksq/assets/pdf/41011/journal-39-4-255.pdf) |
 | SJ-P18 | 인원용사(人元用事)의 연원에 관한 연구 | 최원호·김나현·김기승 | 산업진흥연구 9(1), 2024, pp.203-212 (DOI 10.21186/IPR.2024.9.1.203) | **현대 보편 지장간 일수표**(<표Ⅱ-1>), 문헌별 1년 합계(372·360·356일), 사령파 vs 투간파. 결론: 사령보다 **투간·회합으로 취격**하는 것이 더 논리적 | [KoreaScience](https://www.koreascience.kr/article/JAKO202408861397887.page) · [원문 PDF](https://www.koreascience.kr/article/JAKO202408861397887.pdf) |
-| SJ-P19 | 사시(四時) 월령(月令)의 명리학적 수용에 관한 고찰 | 김만태 | 정신문화연구 37(3), 2014 | 월령 사상과 오행 배속, 월지장간·월률분야로의 확장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001909378) |
-| SJ-P20 | 十二運星과 陽順陰逆의 상관성에 대하여 — 사주명리를 중심으로 | 김계성 | 동양학 65, 2016 | 음간 역행(음생양사) 논쟁. 음포태 체계 자체는 타당하다는 입장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002159756) · [KISS](https://kiss.kstudy.com/thesis/thesis-view.asp?key=3478386) |
+| SJ-P19 | 사시(四時) 월령(月令)의 명리학적 수용에 관한 고찰 | 김만태 | 한국학(구 정신문화연구) 37(3), 2014, pp.94-117 (DOI 10.25024/ksq.37.3.201409.94) | 월령 사상과 오행 배속, 월지장간·월률분야로의 확장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001909378) |
+| SJ-P20 | 十二運星과 陽順陰逆의 상관성에 대하여 — 사주명리를 중심으로 | 김계성 | 동양학 65, 2016, pp.125-146 (DOI 10.17320/orient.2016..65.125) | 음간 역행(음생양사) 논쟁. 음포태 체계 자체는 타당하다는 입장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002159756) · [KISS](https://kiss.kstudy.com/thesis/thesis-view.asp?key=3478386) |
 | SJ-P21 | 십이운성의 음양순역과 화토동궁에 관한 이론적 고찰 | 최산태·김만태 | 동양문화연구 34, 2021 | 12운성의 음양순역·토(土) 배속 문제 | [RISS](https://m.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=067eebade993f9a8b36097776a77e665) |
 | SJ-P22 | (12운성 음양동생동사설 관련 연구) | - | 산업진흥연구 5(3), 2020 (DOI 10.21186/IPR.2020.5.3.135) | 『정선명리약언』 계열의 음양동생동사설 vs 음생양사. 12운성은 주로 일본에서 활용되고 중국에서는 잘 쓰지 않는다는 설명 | [KoreaScience PDF](https://koreascience.kr/article/JAKO202024063317482.pdf) |
 | SJ-P23 | 사주명리의 주요 신살(神殺)에 관한 고찰 | 김만태 | 역사와 융합 9(1) 통권 24호, 2025, pp.243-275 (DOI 10.55793/jkhc.2025.24.243) | 주요 신살: 천을귀인·삼재·역마·도화·망신·조객·상문·원진·백호·공망·십악대패·괴강과 각 도출 원리 (초록 기준) | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003175177) |

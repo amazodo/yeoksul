@@ -1,0 +1,45 @@
+# 격국·용신 용어 — 학파 프로파일(억부 기본 + 조후 병기, 격국은 전문가 모드)에 쓰이는 개념
+kind: glossary
+id: gyeokguk-yongsin
+title: 격국·용신 용어
+entries:
+  - id: gyeokguk
+    term: 격국
+    hanja: 格局
+    easy: '사주의 짜임새를 몇 가지 유형으로 나눈 것입니다. 주로 태어난 달의 기운을 중심으로 정합니다.'
+    expert: '자평명리는 월령과 십성을 중심으로 정관격·정인격·재격·식신격(사길신)과 칠살격·상관격·편인격·양인격(사흉신)의 팔정격, 그리고 변격·외격을 두었다. 월지 지장간 가운데 천간에 투출한 것으로 정하는 투간파와 사령으로 정하는 사령파가 있다. 격국용신론은 사시의 명령을 받아들인 이론이라는 연구가 있다.'
+    related: [yongsin, tugan, saryeong, wollyeong, sipseong]
+    sources:
+      - { id: SJ-P07, locator: 'p.68' }
+      - { id: SJ-P18, locator: 'p.204' }
+      - { id: SJ-P08, locator: '초록' }
+
+  - id: yongsin
+    term: 용신
+    hanja: 用神
+    easy: '사주에서 균형을 맞추기 위해 필요한 기운입니다.'
+    expert: '일간의 역량을 헤아려 음양의 균형과 오행의 조화를 기준으로 정한다. 정하는 방법으로 억부·통관·조후·병약 등이 있다. 이 서비스는 억부를 기본으로 하고 조후를 함께 보여 주며, 격국은 전문가 모드에서 보여 준다.'
+    related: [eokbu, johu, gyeokguk]
+    sources:
+      - { id: SJ-P12, locator: '초록' }
+      - { id: SJ-P08, locator: '초록' }
+
+  - id: eokbu
+    term: 억부
+    hanja: 抑扶
+    easy: '일간의 힘이 강하면 덜어 주고 약하면 도와 균형을 맞추는 쪽으로 용신을 정하는 방법입니다. 이 서비스의 기본 방법입니다.'
+    expert: '『적천수』 계열이 취하는 용신법 가운데 하나로 꼽힌다. 이름은 누를 억(抑)과 도울 부(扶)에서 왔다.'
+    related: [yongsin, johu]
+    sources:
+      - { id: SJ-P12, locator: '초록' }
+    references: [SJ-B03, SJ-P11]
+
+  - id: johu
+    term: 조후
+    hanja: 調候
+    easy: '태어난 달(계절)에 따라 일간에게 필요한 기운을 정하는 방법입니다. 이 서비스는 억부와 함께 보여 줍니다.'
+    expert: '『궁통보감』은 십간을 열두 달에 배치해 주용신과 보좌용신을 두며, 조후용신을 기반으로 하되 오행의 기능적 역할도 함께 본다. 예를 들어 가을 甲木은 계절로 보면 庚金을, 기능으로 보면 丁火를 먼저 쓴다는 해석이 제시된다.'
+    related: [yongsin, eokbu, wollyeong]
+    sources:
+      - { id: SJ-P12, locator: '초록' }
+    references: [SJ-B11, SJ-B12]

@@ -33,10 +33,10 @@
 
 | ID | 제목 | 저자 | 학술지 · 연도 | 핵심 내용 | 출처 |
 | --- | --- | --- | --- | --- | --- |
-| CM-P01 | 역서류(曆書類)의 시진(時辰) 적용에 관한 연구 | - | 문화와융합 | 평균태양시 사용 시 한 시진 기준 최대 22분 내외 오차. 진태양시+지방시로 12시진을 정한 뒤 둔시법 적용 제안 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002769296) |
-| CM-P02 | 역법에서의 시진(時辰) 설정에 대한 타당성 논의 | 이청하·신순옥 | 산업진흥연구 8(2), 2023 (DOI 10.21186/IPR.2023.8.2.119) | 출생지 경도 기준 진태양시 사용, 야자시·정자시 중 **정자시 적용** 주장 (기문둔갑 포국 사례로 검증) | [KISS](https://kiss.kstudy.com/Detail/Ar?key=4018192) · [KoreaScience](https://koreascience.kr/article/JAKO202317262225360.do) |
-| CM-P03 | 동서양 각국의 진태양시 보정에 관한 연구 | 최원호 | 산업진흥연구 8(3), 2023, pp.137-152 | 해외 출생자는 출생지 현지 표준시 기준이 타당. 국가별·도시별 표준시와 진태양시 차이 환산 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002985374) |
-| CM-P04 | 명리학에서 시간(時間)에 관한 논점 고찰 — 자시(子時)를 중심으로 | 김만태 | 원불교사상과 종교문화, 2014 | 천문학적으로는 야자시설이 타당하나, 간지력법은 점성술적 의미가 강해 명리학에는 **정자시설**이 더 맞다는 결론 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001867073) · [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE02479023) |
+| CM-P01 | 역서류(曆書類)의 시진(時辰) 적용에 관한 연구 | 이수동 | 문화와융합 43(10) 통권 86호, 2021, pp.661-680 | 평균태양시 사용 시 한 시진 기준 최대 22분 내외 오차. 진태양시+지방시로 12시진을 정한 뒤 둔시법 적용 제안 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002769296) |
+| CM-P02 | 역법에서의 시진(時辰) 설정에 대한 타당성 논의 | 이청하·신순옥 | 산업진흥연구 8(2), 2023, pp.119-132 (DOI 10.21186/IPR.2023.8.2.119) | 출생지 경도 기준 진태양시 사용, 야자시·정자시 중 **정자시 적용** 주장 (기문둔갑 포국 사례로 검증) | [KISS](https://kiss.kstudy.com/Detail/Ar?key=4018192) · [KoreaScience](https://koreascience.kr/article/JAKO202317262225360.do) |
+| CM-P03 | 동서양 각국의 진태양시 보정에 관한 연구 | 최원호 | 산업진흥연구 8(3), 2023, pp.137-152 (DOI 10.21186/IPR.2023.8.3.137) | 해외 출생자는 출생지 현지 표준시 기준이 타당. 국가별·도시별 표준시와 진태양시 차이 환산 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART002985374) |
+| CM-P04 | 명리학에서 시간(時間)에 관한 논점 고찰 — 자시(子時)를 중심으로 | 김만태·신동현 | 원불교사상과 종교문화 59, 2014, pp.429-468 | 천문학적으로는 야자시설이 타당하나, 간지력법은 점성술적 의미가 강해 명리학에는 **정자시설**이 더 맞다는 결론 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART001867073) · [DBpia](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE02479023) |
 
 ### 역법·절기·대운 계산
 

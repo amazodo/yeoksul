@@ -1,0 +1,117 @@
+# 지장간 용어 — 지지 속에 숨은 천간과 그 날수 배속
+kind: glossary
+id: hidden-stems-terms
+title: 지장간 용어
+entries:
+  - id: jijanggan
+    term: 지장간
+    hanja: 支藏干
+    easy: '지지 속에 숨어 있는 천간입니다. 하나의 지지는 여러 기운을 함께 품고 있어, 그 기운을 천간으로 나타냅니다.'
+    expert: '지지장간·지지암장의 준말로, 삼원론에서 천원(천간)·지원(지지)과 함께 인원(人元)이 된다. 월지에 있는 것을 월률분야, 다른 지지에 있는 것을 인원용사라 한다. 고법은 납음오행을 인원으로 썼으나 신법은 지장간을 인원으로 바꾸었다. 문헌마다 구성과 날수 배속이 다르며, 이 서비스는 현대 보편표를 기본으로 한다.'
+    related: [yeogi, junggi, jeonggi, saryeong, wollyul-bunya, inwon-yongsa]
+    sources:
+      - { id: SJ-P17, locator: 'p.256' }
+      - { id: SJ-P07, locator: 'p.62, p.67~68' }
+      - { id: SJ-P18, locator: 'p.204, <표Ⅱ-1> p.209' }
+      - { id: SJ-P19, locator: '초록' }
+
+  - id: yeogi
+    term: 여기
+    hanja: 餘氣
+    easy: '지장간 가운데 지난달의 기운이 남아 있는 부분입니다.'
+    expert: '전월 지지의 오행과 같은 오행의 천간을 배치한 것으로, 전월의 여분이 되는 기다. 예를 들어 寅월의 戊土는 丑월의 여기다. 현대 보편표에서 寅·申·巳·亥의 여기는 戊土 7일이지만, 寅·申은 앞 달(丑·未)을 따라 己土가 더 논리적이라는 주장도 있다.'
+    related: [jijanggan, junggi, jeonggi]
+    sources:
+      - { id: SJ-P17, locator: 'p.263, p.272' }
+      - { id: SJ-P18, locator: 'p.209~210' }
+
+  - id: junggi
+    term: 중기
+    hanja: 中氣
+    easy: '지장간 가운데 가운데 자리의 기운으로, 삼합이나 다가올 계절과 관련된 기운입니다.'
+    expert: '삼합화국(三合化局)의 오행에 해당하는 천간을 배치한 것이다. 사맹지(寅·巳·申·亥)의 중기는 다음 계절의 양간으로, 그 양간의 장생지가 된다. 子·卯·酉에는 중기가 없다. 다만 구성 원리로는 본기만 둔다고 설명하는 반면(SJ-P17), 현대 보편표는 여기(壬·甲·庚) 10일과 본기 20일을 배정한다(SJ-P18).'
+    related: [jijanggan, samhap, yeogi, jeonggi]
+    sources:
+      - { id: SJ-P17, locator: 'p.272' }
+      - { id: SJ-P18, locator: '<표Ⅱ-1> p.209' }
+
+  - id: jeonggi
+    term: 정기(본기)
+    hanja: 正氣·本氣
+    easy: '지장간 가운데 그 지지의 본래 기운이며, 가장 많은 날 동안 힘을 씁니다.'
+    expert: '지지의 오행과 같은 오행의 천간을 배치한 것이다. 각 지지에 소장된 오행 가운데 가장 많은 날을 주관하는 기가 본기로, 예를 들어 寅월은 16일을 주관하는 甲木이 본기다. 『명리약언』은 날수로 나누지 말고 본기를 위주로 보라고 했다.'
+    related: [jijanggan, yeogi, junggi]
+    sources:
+      - { id: SJ-P17, locator: 'p.263, p.272' }
+      - { id: SJ-P18, locator: 'p.208' }
+
+  - id: saryeong
+    term: 사령
+    hanja: 司令
+    easy: '한 달 안에서 날짜에 따라 지장간 가운데 어느 천간이 힘을 맡는지를 말합니다.'
+    expert: '예를 들어 寅월은 초반 7일 戊土, 다음 7일 丙火, 나머지 16일 甲木이 사령한다. 『연해자평』은 子월 1~10일 출생은 壬水, 11~30일 출생은 癸水를 취하라고 했다. 사령으로 격을 취하는 사령파(『연해자평』·『적천수천미』)와 투간으로 취하는 투간파(『자평진전』)가 있다.'
+    related: [jijanggan, tugan, wollyul-bunya, jeorip]
+    sources:
+      - { id: SJ-P17, locator: 'p.263' }
+      - { id: SJ-P18, locator: 'p.204, p.206' }
+
+  - id: wollyul-bunya
+    term: 월률분야
+    hanja: 月律分野
+    easy: '태어난 달의 지지(월지)에 숨은 천간들이 그 달을 며칠씩 나누어 맡는지를 정한 표입니다.'
+    expert: '월지의 지장간을 가리킨다. 『연해자평』 월률분야지도는 달마다 31일씩 1년 372일을 배정했고, 『삼명통회』(360·356일), 『적천수천미』(360일), 현대 보편표(360일) 등 문헌마다 날수가 다르다. 배속된 날수가 역법과 맞지 않는다는 비판도 있다.'
+    related: [saryeong, inwon-yongsa, jijanggan]
+    sources:
+      - { id: SJ-P17, locator: 'p.256, 표1 p.259' }
+      - { id: SJ-P18, locator: 'p.206~210' }
+
+  - id: inwon-yongsa
+    term: 인원용사
+    hanja: 人元用事
+    easy: '태어난 달 이외의 지지(해·날·시의 지지)에 숨은 천간을 말합니다.'
+    expert: '월률분야가 월지에 한정된다면 인원용사는 월지를 제외한 연·일·시지에 적용하는 지장간이다. 열두 지지의 지장간은 모두 월률분야가 될 수도, 인원용사가 될 수도 있다. 지장간의 날수 배속 전반을 인원용사라는 이름으로 논하기도 한다.'
+    related: [wollyul-bunya, jijanggan]
+    sources:
+      - { id: SJ-P17, locator: 'p.256' }
+      - { id: SJ-P18, locator: 'p.207' }
+
+  - id: tugan
+    term: 투간(투출)
+    hanja: 透干·透出
+    easy: '지지 속에 숨은 천간이 사주의 천간 자리에도 드러나 있는 것입니다.'
+    expert: '『자평진전』은 월지 지장간 가운데 천간으로 투출한 것으로 격을 정한다(투간파). 날수 배속이 역법과 맞지 않으므로 사령보다 투간·회합으로 격을 취하는 것이 더 논리적이라는 연구가 있다. 이 서비스의 격국 기본 기준은 투간이다.'
+    related: [saryeong, gyeokguk, jijanggan]
+    sources:
+      - { id: SJ-P18, locator: 'p.204, p.210' }
+      - { id: SJ-P08, locator: '초록' }
+
+  - id: saengji-wangji-goji
+    term: 생지·왕지·고지(사맹·사중·사고)
+    hanja: 生地·旺地·庫地
+    easy: '열두 지지를 세 무리로 나눈 것입니다. 계절이 시작되는 寅·巳·申·亥, 계절이 한창인 子·午·卯·酉, 계절이 끝나는 辰·戌·丑·未입니다.'
+    expert: '사맹지(寅·巳·申·亥)는 여기 戊土, 다음 계절의 양간(중기), 해당 계절의 양간(본기)을 품는다. 사중지(子·午·卯·酉)는 구성 원리상 본기만 두되 午는 화토동궁설로 丁·己를 품으며, 현대 보편표는 子·卯·酉에 여기도 10일씩 배정한다. 사고지(辰·戌·丑·未)는 전 계절의 고지, 해당 계절의 여기, 토의 본기를 품는다. 지장간 날수 배속을 이 세 무리로 나누어 설명하는 연구도 있다.'
+    related: [jijanggan, towang-sagye, hwato-donggung]
+    sources:
+      - { id: SJ-P17, locator: 'p.271~273, 표7' }
+      - { id: SJ-P18, locator: '<표Ⅱ-1> p.209' }
+      - { id: SJ-P16, locator: '초록' }
+
+  - id: towang-sagye
+    term: 토왕사계
+    hanja: 土旺四季
+    easy: '흙(土)의 기운은 따로 계절을 갖지 않고, 네 계절의 끝마다 18일씩 힘을 쓴다는 생각입니다.'
+    expert: '『백호통의』는 토가 사계절에 각 18일씩 왕하다고 했다. 1년 360일을 오행으로 나눈 72일을 넷으로 나눈 값이다. 지장간에서 辰·戌·丑·未의 토(본기)가 모두 18일로 되어 있는 것이 이 설과 일치한다.'
+    related: [ohaeng, saengji-wangji-goji]
+    sources:
+      - { id: SJ-P17, locator: 'p.264~265' }
+      - { id: SJ-P18, locator: 'p.205' }
+
+  - id: hwato-donggung
+    term: 화토동궁
+    hanja: 火土同宮
+    easy: '불(火)과 흙(土)을 한집에 있는 같은 무리로 보는 생각입니다. 午의 지장간에 己土가 들어가는 근거로 쓰입니다.'
+    expert: '子·午·卯·酉 가운데 午만 丁·己 두 천간을 품는 이유로 화토동궁설이 제시된다. 亥에 戊土를 넣지 않는 문헌의 근거로 언급되기도 한다. 반면 午의 己土는 논리적 근거가 미약하다는 비판도 있다.'
+    related: [saengji-wangji-goji, jijanggan]
+    sources:
+      - { id: SJ-P17, locator: 'p.260, p.271' }
+      - { id: SJ-P18, locator: 'p.210' }

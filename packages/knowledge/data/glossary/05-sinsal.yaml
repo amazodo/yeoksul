@@ -1,0 +1,95 @@
+# 신살 용어 — 신살 일반과 1군 8종 (Q6 결정)
+# 신살은 핵심 해석과 분리된 참고 정보로만 쓴다 (PRD FR-CHART-08). 출처로 확인되지 않은 해석은 쓰지 않는다.
+kind: glossary
+id: sinsal-terms
+title: 신살 용어
+entries:
+  - id: sinsal
+    term: 신살
+    hanja: 神殺·神煞
+    easy: '사주의 특정 글자 조합에 붙는 전통적인 이름표로, 좋은 뜻(길신)과 조심할 뜻(흉살)이 있습니다. 이 서비스는 참고 정보로만 보여 줍니다.'
+    expert: '천을귀인 같은 길신류와 괴강 같은 흉살류를 함께 일컫는다. 명리학에서만 100여 종이 넘어 모두 적용하기 어렵다. 고법에서는 중요한 간명 요소였으나 신법에서는 논리적 오류를 지적받으며 지위가 낮아졌다. 『연해자평』·『명리정종』·『삼명통회』는 신살을 긍정하고, 『명리약언』·『자평진전』·『적천수천미』는 부정한다. 신살은 사주 배합에 따른 보조 역할로 보아야 한다는 견해가 있다.'
+    related: [cheoneul-gwiin, yeokma, dohwa, hwagae, yangin, goegang, baekho, wonjin, gongmang]
+    sources:
+      - { id: SJ-P07, locator: 'p.65, p.69~70' }
+      - { id: SJ-P24, locator: '초록' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: cheoneul-gwiin
+    term: 천을귀인
+    hanja: 天乙貴人
+    easy: '대표적인 길신(좋은 뜻의 신살)입니다. 일간을 기준으로 특정 지지가 있으면 붙습니다.'
+    expert: '대표적인 길신이다. 고법은 연간을, 신법은 일간을 기준으로 삼는다고 보는 것이 타당하다는 연구가 있다. 선후천팔괘와 천간합의 관계에서 도출된다. 이 서비스는 일간 기준을 기본으로 하고, 전문가 모드에서 연간 기준을 함께 보여 준다.'
+    related: [sinsal]
+    sources:
+      - { id: SJ-P07, locator: 'p.69~70' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: yeokma
+    term: 역마
+    hanja: 驛馬
+    easy: '寅·申·巳·亥에 나타나는 신살로, 고전에서는 길신으로 분류합니다. 이름은 역참의 말(驛馬)에서 왔습니다.'
+    expert: '寅申巳亥조의 대표 길신이다. 생년 또는 생일 지지의 삼합과 12운성의 관계에서 도출된다. 이 서비스는 일지 삼합 기준을 기본으로 하고, 연지 기준을 함께 보여 준다.'
+    related: [sinsal, samhap]
+    sources:
+      - { id: SJ-P07, locator: 'p.65' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: dohwa
+    term: 도화(함지)
+    hanja: 桃花·咸池
+    easy: '子·午·卯·酉에 나타나는 신살입니다. 함지살이라고도 합니다.'
+    expert: '子午卯酉조에 속하는 신살로 함지살이라고도 한다. 생년 또는 생일 지지의 삼합과 12운성의 관계에서 도출되며, 현대 명리에서는 일지를 기준으로 다른 지지의 도화를 찾는 경우가 많다.'
+    related: [sinsal, samhap]
+    sources:
+      - { id: SJ-P07, locator: 'p.65, p.70' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: hwagae
+    term: 화개
+    hanja: 華蓋
+    easy: '辰·戌·丑·未에 나타나는 신살입니다.'
+    expert: '辰戌丑未조에 속하는 대표 신살로, 같은 조에 백호·반안·천살·월살이 함께 분류된다.'
+    related: [sinsal, baekho]
+    sources:
+      - { id: SJ-P07, locator: 'p.65' }
+
+  - id: yangin
+    term: 양인
+    hanja: 羊刃
+    easy: '子·午·卯·酉에 나타나는 신살로, 고전에서는 격국의 하나(양인격)로도 다룹니다.'
+    expert: '子午卯酉조에 속하는 신살이며, 서자평이 간명에 활용한 신살 가운데 하나다. 자평명리 격국론에서는 양인격이 팔정격 가운데 사흉신류로 분류된다.'
+    related: [sinsal, gyeokguk]
+    sources:
+      - { id: SJ-P07, locator: 'p.65, p.68' }
+
+  - id: goegang
+    term: 괴강
+    hanja: 魁罡
+    easy: '흉살로 분류되는 신살입니다. 신살은 보조 지표이므로 이것만으로 좋고 나쁨을 판단하지 않습니다.'
+    expert: '서자평이 활용한 신살이며 흉살류의 예로 꼽힌다. 천간합과 연관된 오기경천·오운의 관계에서 도출된다는 연구가 있다. 시대가 달라진 만큼 흉살의 의미는 달리 해석해야 한다는 견해도 있다.'
+    related: [sinsal]
+    sources:
+      - { id: SJ-P07, locator: 'p.68~69' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: baekho
+    term: 백호
+    hanja: 白虎
+    easy: '흉살로 분류되는 신살이며 辰·戌·丑·未와 관련됩니다. 신살은 보조 지표이므로 이것만으로 좋고 나쁨을 판단하지 않습니다.'
+    expert: '辰戌丑未조에 속하는 신살이다. 후천팔괘에 중궁을 더한 구궁과 육십갑자의 배속 관계에서 도출된다는 연구가 있다.'
+    related: [sinsal, hwagae]
+    sources:
+      - { id: SJ-P07, locator: 'p.65' }
+      - { id: SJ-P23, locator: '초록' }
+    references: [SJ-P31]
+
+  - id: wonjin
+    term: 원진
+    hanja: 元嗔·怨嗔
+    easy: '두 지지 사이의 꺼리는 관계를 나타내는 신살입니다.'
+    expert: '서자평이 간명에 활용한 신살 가운데 하나다. 생일 지지의 삼합과 지지충의 관계에서 도출된다는 연구가 있다.'
+    related: [sinsal, chung]
+    sources:
+      - { id: SJ-P07, locator: 'p.68' }
+      - { id: SJ-P23, locator: '초록' }

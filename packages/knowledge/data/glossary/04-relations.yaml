@@ -1,0 +1,65 @@
+# 관계 용어 — 운성·합·충·공망
+kind: glossary
+id: relations
+title: 관계 용어
+entries:
+  - id: sibi-unseong
+    term: 12운성(십이운성)
+    hanja: 十二運星
+    easy: '천간의 기운이 열두 지지를 지나며 태어나고, 자라고, 왕성해지고, 쇠하는 흐름을 열두 단계로 나타낸 것입니다.'
+    expert: '오행이 열두 생사(生死)의 자리를 돈다는 사고에서 나왔으며, 『회남자』에서 지지삼합 이론과 함께 처음 나타났다. 생·관·왕·쇠·묘 같은 단계가 지장간·지지삼합과 서로 연관된다. 고법은 연간(녹)을, 신법은 일간을 기준으로 본다. 음간을 거꾸로 셀지(음생양사), 양간과 함께 볼지(동생동사)를 두고 논쟁이 있다.'
+    related: [eumsaeng-yangsa, samhap, jijanggan]
+    sources:
+      - { id: SJ-P17, locator: 'p.264' }
+      - { id: SJ-P07, locator: 'p.69~70' }
+      - { id: SJ-P20, locator: '초록' }
+
+  - id: eumsaeng-yangsa
+    term: 음생양사(양순음역)
+    hanja: 陰生陽死·陽順陰逆
+    easy: '12운성을 셀 때 양의 천간은 순서대로, 음의 천간은 거꾸로 세는 방식입니다. 이 서비스의 기본값입니다.'
+    expert: '음간의 12운성이 양간과 반대 방향으로 진행한다고 보는 설이다. 음간 역행에 보이는 오류는 고전이 이치를 정확히 설명하지 못한 데서 비롯된 것이며 음포태 자체가 잘못된 것은 아니라는 연구가 있다. 음양이 함께 나고 함께 죽는다는 동생동사설과 지금도 논쟁 중이다.'
+    related: [sibi-unseong, eumyang]
+    sources:
+      - { id: SJ-P20, locator: '초록' }
+      - { id: SJ-P07, locator: 'p.70' }
+    references: [SJ-P21, SJ-P22]
+
+  - id: samhap
+    term: 삼합
+    hanja: 三合
+    easy: '세 지지가 모여 하나의 오행 기운을 이루는 관계입니다.'
+    expert: '지지삼합의 생(生)·왕(旺)·묘(墓)는 지장간의 골간이 되며, 지장간의 중기는 삼합화국의 오행에 해당하는 천간이다. 역마·도화 같은 신살은 생년 또는 생일 지지의 삼합과 12운성의 관계에서 도출된다.'
+    related: [junggi, sibi-unseong, yeokma, dohwa]
+    sources:
+      - { id: SJ-P17, locator: 'p.264, p.272' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: cheongan-hap
+    term: 천간합(합화)
+    hanja: 天干合·合化
+    easy: '두 천간이 서로 끌어당겨 묶이는 관계입니다. 조건이 맞으면 묶인 천간이 다른 오행으로 바뀌기도 합니다(합화).'
+    expert: '합은 화합·친근감 같은 성질로 해석되며, 천간합으로 오행이 변하는 것을 합화라 한다. 하나를 둘이 다투는 쟁합·분합이나 거리가 먼 요합은 합화가 어렵고, 지지의 록·왕에 뿌리를 둔 천간은 합에 잘 응하지 않는다는 연구가 있다. 합화가 성립하면 용신 판단도 달라질 수 있다.'
+    related: [chung, yongsin]
+    sources:
+      - { id: SJ-P14, locator: '초록' }
+
+  - id: chung
+    term: 충
+    hanja: 沖
+    easy: '두 글자가 서로 부딪히는 관계입니다. 변화나 움직임이 생기기 쉬운 것으로 봅니다.'
+    expert: '천간충은 불화·변동 같은 성질로 해석된다. 지지 사이에도 충이 있으며, 원진은 생일 지지의 삼합과 지지충의 관계에서 도출된다. 한 천간에 합과 충이 함께 걸리면 둘 다 풀릴 수 있다는 연구가 있다.'
+    related: [cheongan-hap, wonjin]
+    sources:
+      - { id: SJ-P14, locator: '초록' }
+      - { id: SJ-P23, locator: '초록' }
+
+  - id: gongmang
+    term: 공망
+    hanja: 空亡
+    easy: "천간 10개와 지지 12개를 짝지을 때 짝을 얻지 못하고 남는 두 지지를 말합니다. '비어 있다'는 뜻입니다."
+    expert: '천간과 지지가 육십갑자를 만드는 과정에서 도출되는 개념이다. 고법에서 신살과 함께 쓰였고 서자평도 간명에 활용했으나, 기준의 변화는 모호하다. 이 서비스는 원국 분석의 참고 항목으로 표시한다.'
+    related: [ganji, sinsal]
+    sources:
+      - { id: SJ-P23, locator: '초록' }
+      - { id: SJ-P07, locator: 'p.65, p.68, p.70' }

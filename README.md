@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | 📝 제안 (확정 대기) |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1·T0.2 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.3 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -282,7 +282,8 @@ yeoksul/
 - [ ] PRD·ROADMAP·PLAN 확정, Q2·Q4·Q6 확정
 - [x] T0.1 저장소·개발 환경 구성 ([기록](docs/tasks/T0.1-repo-setup.md))
 - [x] T0.2 지식 데이터 스키마와 검증 도구 ([기록](docs/tasks/T0.2-knowledge-schema.md))
-- [ ] T0.3 용어집 1차
+- [x] T0.3 용어집 1차 — 53개 항목 ([기록](docs/tasks/T0.3-glossary.md))
+- [ ] T0.4 간지·오행 기초 테이블
 
 ### 확정된 결정 사항
 
