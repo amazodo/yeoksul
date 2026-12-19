@@ -6,6 +6,7 @@ import {
   heavenlyStemRowSchema,
   solarTermRowSchema,
 } from './rows/ganji';
+import { hiddenStemRowSchema } from './rows/hidden-stems';
 import { tenGodRowSchema } from './rows/ten-gods';
 
 /**
@@ -19,6 +20,7 @@ export const TABLE_ROW_SCHEMAS = {
   'five-elements': fiveElementRowSchema,
   'solar-terms': solarTermRowSchema,
   'ten-gods': tenGodRowSchema,
+  'hidden-stems': hiddenStemRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

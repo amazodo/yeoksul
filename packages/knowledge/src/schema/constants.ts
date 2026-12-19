@@ -64,6 +64,19 @@ export const ELEMENT_RELATIONS = [
   'generatesMe',
 ] as const;
 
+/** 지장간 역할: 여기 / 중기 / 정기(본기) — 출처: SJ-P17 p.272 */
+export const HIDDEN_STEM_ROLES = ['yeogi', 'junggi', 'jeonggi'] as const;
+
+/**
+ * 지장간 테이블 변형 (Q4 결정)
+ * modern-common: 현대 보편표 (기본, SJ-P18 <표Ⅱ-1>)
+ * yeonhae-japyeong: 『연해자평』 월률분야지도 (대안, SJ-P17 표4)
+ */
+export const HIDDEN_STEMS_VARIANTS = ['modern-common', 'yeonhae-japyeong'] as const;
+
+/** 지장간 기본 변형 (Q4) */
+export const DEFAULT_HIDDEN_STEMS_VARIANT = 'modern-common';
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
@@ -72,6 +85,8 @@ export type SolarTermKind = (typeof SOLAR_TERM_KINDS)[number];
 export type TenGod = (typeof TEN_GODS)[number];
 export type TenGodGroup = (typeof TEN_GOD_GROUPS)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
+export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];
+export type HiddenStemsVariant = (typeof HIDDEN_STEMS_VARIANTS)[number];
 
 /** 원 한 바퀴 각도 */
 export const FULL_CIRCLE_DEGREES = 360;

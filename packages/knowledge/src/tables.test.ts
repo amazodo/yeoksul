@@ -165,6 +165,77 @@ describe('십신 테이블', () => {
   });
 });
 
+describe('지장간 테이블', () => {
+  const MODERN_MONTH_DAYS = 30;
+  const EARTH_JEONGGI_DAYS = 18;
+  const modern = getTableRows('hidden-stems', 'modern-common');
+  const yeonhae = getTableRows('hidden-stems', 'yeonhae-japyeong');
+
+  /** 지지 하나의 사령 일수 합 */
+  const daysOf = (row: (typeof modern)[number]) =>
+    row.stems.reduce((sum, item) => sum + item.days, 0);
+
+  /** 천간 → 오행 */
+  const elementOf = (stem: string) => stems.find((row) => row.stem === stem)?.element;
+
+  it('두 변형 모두 지지 순서(子~亥)이고 지지마다 30일이다', () => {
+    for (const table of [modern, yeonhae]) {
+      expect(table.map((row) => row.branch)).toEqual([...BRANCHES]);
+      for (const row of table) expect(daysOf(row)).toBe(MODERN_MONTH_DAYS);
+    }
+  });
+
+  it('현대 보편표의 천간별 합계가 SJ-P18 <표Ⅱ-2>와 같다 (甲33 乙32 丙33 丁22 戊64 己46 庚33 辛32 壬33 癸32)', () => {
+    const totals = new Map<string, number>();
+    for (const row of modern) {
+      for (const item of row.stems) totals.set(item.stem, (totals.get(item.stem) ?? 0) + item.days);
+    }
+    expect(STEMS.map((stem) => totals.get(stem))).toEqual([33, 32, 33, 22, 64, 46, 33, 32, 33, 32]);
+  });
+
+  it('현대 보편표의 오행별 합계는 목65·화55·토110·금65·수65, 합계 360일이다', () => {
+    const totals = new Map<string, number>();
+    for (const row of modern) {
+      for (const item of row.stems) {
+        const element = elementOf(item.stem) ?? 'unknown';
+        totals.set(element, (totals.get(element) ?? 0) + item.days);
+      }
+    }
+    expect(FIVE_ELEMENTS.map((element) => totals.get(element))).toEqual([65, 55, 110, 65, 65]);
+    expect([...totals.values()].reduce((sum, days) => sum + days, 0)).toBe(
+      MODERN_MONTH_DAYS * BRANCHES.length,
+    );
+  });
+
+  it('『연해자평』 표의 亥월은 戊7·甲5·壬18이다 (SJ-P17 본문 p.271)', () => {
+    const hai = yeonhae.find((row) => row.branch === '亥');
+    expect(hai?.stems.map((item) => `${item.stem}${String(item.days)}`)).toEqual([
+      '戊7',
+      '甲5',
+      '壬18',
+    ]);
+  });
+
+  it('두 변형 모두 辰·戌·丑·未의 정기는 토(土) 18일이다 (토왕사계, SJ-P17 p.265)', () => {
+    for (const table of [modern, yeonhae]) {
+      for (const row of table.filter((item) => '辰戌丑未'.includes(item.branch))) {
+        const main = row.stems.find((item) => item.role === 'jeonggi');
+        expect(elementOf(main?.stem ?? '')).toBe('earth');
+        expect(main?.days).toBe(EARTH_JEONGGI_DAYS);
+      }
+    }
+  });
+
+  it('두 변형의 날수가 다른 지지는 巳·申·亥뿐이다', () => {
+    const signature = (row: (typeof modern)[number]) =>
+      row.stems.map((item) => `${item.stem}${String(item.days)}`).join(',');
+    const different = modern
+      .filter((row, index) => signature(row) !== signature(yeonhae[index] ?? row))
+      .map((row) => row.branch);
+    expect(different).toEqual(['巳', '申', '亥']);
+  });
+});
+
 describe('getTableRows', () => {
   it('없는 변형을 요청하면 오류를 낸다', () => {
     expect(() => getTableRows('heavenly-stems', 'no-such-variant')).toThrow(

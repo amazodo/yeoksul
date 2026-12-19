@@ -1903,6 +1903,508 @@ export const KNOWLEDGE: KnowledgeBundle = {
     },
     {
       "kind": "table",
+      "id": "hidden-stems",
+      "variant": "modern-common",
+      "title": "지장간 (현대 보편표)",
+      "description": "현대에 보편적으로 쓰이는 지장간 날짜 배속. 달마다 30일, 1년 360일. 앞 천간부터 사령하며 마지막(정기)이 남은 기간을 맡는다.",
+      "rows": [
+        {
+          "branch": "子",
+          "stems": [
+            {
+              "stem": "壬",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "癸",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ],
+          "note": "지장간 구성 원리로는 본기 癸만 둔다는 설명도 있다 (SJ-P17 p.272)."
+        },
+        {
+          "branch": "丑",
+          "stems": [
+            {
+              "stem": "癸",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "辛",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "己",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "寅",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "丙",
+              "role": "junggi",
+              "days": 7
+            },
+            {
+              "stem": "甲",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ],
+          "note": "앞 달이 丑이므로 여기는 己土가 더 논리적이라는 주장이 있다 (SJ-P18 p.210)."
+        },
+        {
+          "branch": "卯",
+          "stems": [
+            {
+              "stem": "甲",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "乙",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ]
+        },
+        {
+          "branch": "辰",
+          "stems": [
+            {
+              "stem": "乙",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "癸",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "戊",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "巳",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "庚",
+              "role": "junggi",
+              "days": 7
+            },
+            {
+              "stem": "丙",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ]
+        },
+        {
+          "branch": "午",
+          "stems": [
+            {
+              "stem": "丙",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "己",
+              "role": "junggi",
+              "days": 10
+            },
+            {
+              "stem": "丁",
+              "role": "jeonggi",
+              "days": 10
+            }
+          ],
+          "note": "己는 화토동궁설로 설명되나(SJ-P17 p.271) 근거가 미약하다는 비판이 있다 (SJ-P18 p.210)."
+        },
+        {
+          "branch": "未",
+          "stems": [
+            {
+              "stem": "丁",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "乙",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "己",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "申",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "壬",
+              "role": "junggi",
+              "days": 7
+            },
+            {
+              "stem": "庚",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ],
+          "note": "앞 달이 未이므로 여기는 己土가 더 논리적이라는 주장이 있다 (SJ-P18 p.210)."
+        },
+        {
+          "branch": "酉",
+          "stems": [
+            {
+              "stem": "庚",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "辛",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ]
+        },
+        {
+          "branch": "戌",
+          "stems": [
+            {
+              "stem": "辛",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "丁",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "戊",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "亥",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "甲",
+              "role": "junggi",
+              "days": 7
+            },
+            {
+              "stem": "壬",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ],
+          "note": "『연해자평』 「우지지장둔가」·『자평삼명통변연원』 「지지조화도」는 亥에 戊를 두지 않는다 (SJ-P17 p.260, p.271)."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P18",
+          "locator": "<표Ⅱ-1> p.209 (보편적으로 쓰이는 지장간의 날짜)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "hidden-stems",
+      "variant": "yeonhae-japyeong",
+      "title": "지장간 (『연해자평』 월률분야지도)",
+      "description": "『연해자평』 「월률분야지도」의 지장간과 사령 일수를 일 단위로 정리한 표. 원문은 분(分) 단위까지 있어 달마다 31일(1년 372일)이지만(SJ-P18 p.206), 여기서는 일 단위 정리표를 쓴다. 앞 천간부터 사령하며 마지막(정기)이 남은 기간을 맡는다.",
+      "rows": [
+        {
+          "branch": "子",
+          "stems": [
+            {
+              "stem": "壬",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "癸",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ]
+        },
+        {
+          "branch": "丑",
+          "stems": [
+            {
+              "stem": "癸",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "辛",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "己",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "寅",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "丙",
+              "role": "junggi",
+              "days": 7
+            },
+            {
+              "stem": "甲",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ]
+        },
+        {
+          "branch": "卯",
+          "stems": [
+            {
+              "stem": "甲",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "乙",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ]
+        },
+        {
+          "branch": "辰",
+          "stems": [
+            {
+              "stem": "乙",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "癸",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "戊",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "巳",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 5
+            },
+            {
+              "stem": "庚",
+              "role": "junggi",
+              "days": 9
+            },
+            {
+              "stem": "丙",
+              "role": "jeonggi",
+              "days": 16
+            }
+          ]
+        },
+        {
+          "branch": "午",
+          "stems": [
+            {
+              "stem": "丙",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "己",
+              "role": "junggi",
+              "days": 10
+            },
+            {
+              "stem": "丁",
+              "role": "jeonggi",
+              "days": 10
+            }
+          ],
+          "note": "같은 논문의 표1(p.259)은 己를 九日二分半으로, 정리표인 표4(p.263)는 10일로 적었다. 표4를 따른다."
+        },
+        {
+          "branch": "未",
+          "stems": [
+            {
+              "stem": "丁",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "乙",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "己",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "申",
+          "stems": [
+            {
+              "stem": "己",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 3
+            },
+            {
+              "stem": "壬",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "庚",
+              "role": "jeonggi",
+              "days": 17
+            }
+          ],
+          "note": "지장간이 넷이다. 원문에 역할 표기가 없어 己·戊를 여기, 壬을 중기(申子辰 삼합 수), 庚을 정기로 둔다."
+        },
+        {
+          "branch": "酉",
+          "stems": [
+            {
+              "stem": "庚",
+              "role": "yeogi",
+              "days": 10
+            },
+            {
+              "stem": "辛",
+              "role": "jeonggi",
+              "days": 20
+            }
+          ]
+        },
+        {
+          "branch": "戌",
+          "stems": [
+            {
+              "stem": "辛",
+              "role": "yeogi",
+              "days": 9
+            },
+            {
+              "stem": "丁",
+              "role": "junggi",
+              "days": 3
+            },
+            {
+              "stem": "戊",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ]
+        },
+        {
+          "branch": "亥",
+          "stems": [
+            {
+              "stem": "戊",
+              "role": "yeogi",
+              "days": 7
+            },
+            {
+              "stem": "甲",
+              "role": "junggi",
+              "days": 5
+            },
+            {
+              "stem": "壬",
+              "role": "jeonggi",
+              "days": 18
+            }
+          ],
+          "note": "본문 p.271도 \"亥月에 戊土가 30일 중 7일\"(戊7·甲5·壬18)로 적었다. 같은 『연해자평』의 「우지지장둔가」는 亥에 戊를 두지 않는다."
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P17",
+          "locator": "표4 p.263 (월률분야지도의 지장간), 표1 p.259 (월률분야지도)"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-B01"
+        },
+        {
+          "id": "SJ-B02"
+        }
+      ]
+    },
+    {
+      "kind": "table",
       "id": "solar-terms",
       "variant": "default",
       "title": "24절기",

@@ -179,12 +179,12 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `README.md` | 프로젝트 개요와 방향 | ✅ 작성 |
 | `resource/` | 분야별 역술 자료 목록 (출처·자료 ID 포함) | ✅ 1차 수집 |
 | `docs/prd-direction-review.md` | PRD 작성 방향과 개발 단계 검토 | ✅ 작성 (결정 완료) |
-| `docs/PRD.md` | 요구사항 정의 — **무엇을, 왜** 만드는가 | 📝 초안 0.3 (검토 대기) |
+| `docs/PRD.md` | 요구사항 정의 — **무엇을, 왜** 만드는가 | 📝 초안 0.4 (검토 대기) |
 | `docs/ROADMAP.md` | 단계별 마일스톤 — **언제, 어떤 순서로** | 📝 초안 0.1 (검토 대기) |
-| `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | 📝 제안 (확정 대기) |
+| `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.5 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.6 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -285,7 +285,8 @@ yeoksul/
 - [x] T0.3 용어집 1차 — 53개 항목 ([기록](docs/tasks/T0.3-glossary.md))
 - [x] T0.4 간지·오행 기초 테이블 — 천간·지지·오행·24절기 + 육십갑자 엔진 모듈 ([기록](docs/tasks/T0.4-ganji-tables.md))
 - [x] T0.5 십신 대응 규칙 — 독립 대조표 2개와 100/100 일치 ([기록](docs/tasks/T0.5-ten-gods.md))
-- [ ] T0.6 지장간 테이블
+- [x] T0.6 지장간 테이블 — 현대 보편표·『연해자평』 + 사령·지지 십신 ([기록](docs/tasks/T0.6-hidden-stems.md))
+- [ ] T0.7 12운성 테이블
 
 ### 확정된 결정 사항
 

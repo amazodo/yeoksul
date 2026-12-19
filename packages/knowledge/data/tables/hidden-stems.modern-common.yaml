@@ -1,0 +1,71 @@
+# 지장간 — 현대 보편표 (Q4 기본 변형)
+kind: table
+id: hidden-stems
+variant: modern-common
+title: 지장간 (현대 보편표)
+description: '현대에 보편적으로 쓰이는 지장간 날짜 배속. 달마다 30일, 1년 360일. 앞 천간부터 사령하며 마지막(정기)이 남은 기간을 맡는다.'
+sources:
+  - { id: SJ-P18, locator: '<표Ⅱ-1> p.209 (보편적으로 쓰이는 지장간의 날짜)' }
+rows:
+  - branch: 子
+    stems:
+      - { stem: 壬, role: yeogi, days: 10 }
+      - { stem: 癸, role: jeonggi, days: 20 }
+    note: '지장간 구성 원리로는 본기 癸만 둔다는 설명도 있다 (SJ-P17 p.272).'
+  - branch: 丑
+    stems:
+      - { stem: 癸, role: yeogi, days: 9 }
+      - { stem: 辛, role: junggi, days: 3 }
+      - { stem: 己, role: jeonggi, days: 18 }
+  - branch: 寅
+    stems:
+      - { stem: 戊, role: yeogi, days: 7 }
+      - { stem: 丙, role: junggi, days: 7 }
+      - { stem: 甲, role: jeonggi, days: 16 }
+    note: '앞 달이 丑이므로 여기는 己土가 더 논리적이라는 주장이 있다 (SJ-P18 p.210).'
+  - branch: 卯
+    stems:
+      - { stem: 甲, role: yeogi, days: 10 }
+      - { stem: 乙, role: jeonggi, days: 20 }
+  - branch: 辰
+    stems:
+      - { stem: 乙, role: yeogi, days: 9 }
+      - { stem: 癸, role: junggi, days: 3 }
+      - { stem: 戊, role: jeonggi, days: 18 }
+  - branch: 巳
+    stems:
+      - { stem: 戊, role: yeogi, days: 7 }
+      - { stem: 庚, role: junggi, days: 7 }
+      - { stem: 丙, role: jeonggi, days: 16 }
+  - branch: 午
+    stems:
+      - { stem: 丙, role: yeogi, days: 10 }
+      - { stem: 己, role: junggi, days: 10 }
+      - { stem: 丁, role: jeonggi, days: 10 }
+    note: '己는 화토동궁설로 설명되나(SJ-P17 p.271) 근거가 미약하다는 비판이 있다 (SJ-P18 p.210).'
+  - branch: 未
+    stems:
+      - { stem: 丁, role: yeogi, days: 9 }
+      - { stem: 乙, role: junggi, days: 3 }
+      - { stem: 己, role: jeonggi, days: 18 }
+  - branch: 申
+    stems:
+      - { stem: 戊, role: yeogi, days: 7 }
+      - { stem: 壬, role: junggi, days: 7 }
+      - { stem: 庚, role: jeonggi, days: 16 }
+    note: '앞 달이 未이므로 여기는 己土가 더 논리적이라는 주장이 있다 (SJ-P18 p.210).'
+  - branch: 酉
+    stems:
+      - { stem: 庚, role: yeogi, days: 10 }
+      - { stem: 辛, role: jeonggi, days: 20 }
+  - branch: 戌
+    stems:
+      - { stem: 辛, role: yeogi, days: 9 }
+      - { stem: 丁, role: junggi, days: 3 }
+      - { stem: 戊, role: jeonggi, days: 18 }
+  - branch: 亥
+    stems:
+      - { stem: 戊, role: yeogi, days: 7 }
+      - { stem: 甲, role: junggi, days: 7 }
+      - { stem: 壬, role: jeonggi, days: 16 }
+    note: '『연해자평』 「우지지장둔가」·『자평삼명통변연원』 「지지조화도」는 亥에 戊를 두지 않는다 (SJ-P17 p.260, p.271).'
