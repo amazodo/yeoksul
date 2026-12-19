@@ -689,10 +689,11 @@ export const KNOWLEDGE: KnowledgeBundle = {
           "term": "화토동궁",
           "hanja": "火土同宮",
           "easy": "불(火)과 흙(土)을 한집에 있는 같은 무리로 보는 생각입니다. 午의 지장간에 己土가 들어가는 근거로 쓰입니다.",
-          "expert": "子·午·卯·酉 가운데 午만 丁·己 두 천간을 품는 이유로 화토동궁설이 제시된다. 亥에 戊土를 넣지 않는 문헌의 근거로 언급되기도 한다. 반면 午의 己土는 논리적 근거가 미약하다는 비판도 있다.",
+          "expert": "子·午·卯·酉 가운데 午만 丁·己 두 천간을 품는 이유로 화토동궁설이 제시된다. 亥에 戊土를 넣지 않는 문헌의 근거로 언급되기도 한다. 반면 午의 己土는 논리적 근거가 미약하다는 비판도 있다. 12운성에서는 신법(자평학)이 화토동궁(戊는 丙, 己는 丁과 같음)을, 고법(삼명학)이 수토동궁(戊는 壬, 己는 癸와 같음)을 주장하며, 현대 명리학은 화토동궁이 다수설이다.",
           "related": [
             "saengji-wangji-goji",
-            "jijanggan"
+            "jijanggan",
+            "sibi-unseong"
           ],
           "sources": [
             {
@@ -702,6 +703,10 @@ export const KNOWLEDGE: KnowledgeBundle = {
             {
               "id": "SJ-P18",
               "locator": "p.210"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.143"
             }
           ],
           "references": []
@@ -718,11 +723,15 @@ export const KNOWLEDGE: KnowledgeBundle = {
           "term": "12운성(십이운성)",
           "hanja": "十二運星",
           "easy": "천간의 기운이 열두 지지를 지나며 태어나고, 자라고, 왕성해지고, 쇠하는 흐름을 열두 단계로 나타낸 것입니다.",
-          "expert": "오행이 열두 생사(生死)의 자리를 돈다는 사고에서 나왔으며, 『회남자』에서 지지삼합 이론과 함께 처음 나타났다. 생·관·왕·쇠·묘 같은 단계가 지장간·지지삼합과 서로 연관된다. 고법은 연간(녹)을, 신법은 일간을 기준으로 본다. 음간을 거꾸로 셀지(음생양사), 양간과 함께 볼지(동생동사)를 두고 논쟁이 있다.",
+          "expert": "오행이 열두 생사(生死)의 자리를 돈다는 사고에서 나왔으며, 『회남자』에서 지지삼합 이론과 함께 처음 나타났다. 장생·목욕·관대·건록·제왕·쇠·병·사·묘·절·태·양의 순서로 돌며, 생·관·왕·쇠·묘 같은 단계가 지장간·지지삼합과 서로 연관된다. 고법은 연간(녹)을, 신법은 일간을 기준으로 본다. 음간을 거꾸로 셀지(음생양사), 양간과 함께 볼지(동생동사), 토를 화에 붙일지(화토동궁) 수에 붙일지(수토동궁)를 두고 학파가 갈린다. 신살처럼 자체 길흉이 통변에 결정적이지 않은 보조적 간법이며, 판단의 원칙은 격국과 용신이라는 견해가 있다.",
           "related": [
             "eumsaeng-yangsa",
+            "hwato-donggung",
             "samhap",
-            "jijanggan"
+            "jijanggan",
+            "unseong-jangsaeng",
+            "unseong-jewang",
+            "unseong-myo"
           ],
           "sources": [
             {
@@ -732,6 +741,10 @@ export const KNOWLEDGE: KnowledgeBundle = {
             {
               "id": "SJ-P07",
               "locator": "p.69~70"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141~143"
             },
             {
               "id": "SJ-P20",
@@ -745,12 +758,16 @@ export const KNOWLEDGE: KnowledgeBundle = {
           "term": "음생양사(양순음역)",
           "hanja": "陰生陽死·陽順陰逆",
           "easy": "12운성을 셀 때 양의 천간은 순서대로, 음의 천간은 거꾸로 세는 방식입니다. 이 서비스의 기본값입니다.",
-          "expert": "음간의 12운성이 양간과 반대 방향으로 진행한다고 보는 설이다. 음간 역행에 보이는 오류는 고전이 이치를 정확히 설명하지 못한 데서 비롯된 것이며 음포태 자체가 잘못된 것은 아니라는 연구가 있다. 음양이 함께 나고 함께 죽는다는 동생동사설과 지금도 논쟁 중이다.",
+          "expert": "음간의 12운성이 양간과 반대 방향으로 진행한다고 보는 설이다. 양간이 사(死)가 되는 자리에서 같은 오행의 음간이 장생하고(陽死陰生), 양간이 건록일 때 음간은 제왕이 된다. 『연해자평』 「논천간생왕사절」이 이를 제시했고, 『정선명리약언』은 음양을 나누지 않는 음양동생동사설을 주장했다. 음간 역행에 보이는 오류는 고전이 이치를 정확히 설명하지 못한 데서 비롯된 것이며 음포태 자체가 잘못된 것은 아니라는 연구가 있다.",
           "related": [
             "sibi-unseong",
             "eumyang"
           ],
           "sources": [
+            {
+              "id": "SJ-P22",
+              "locator": "p.141~142"
+            },
             {
               "id": "SJ-P20",
               "locator": "초록"
@@ -763,9 +780,6 @@ export const KNOWLEDGE: KnowledgeBundle = {
           "references": [
             {
               "id": "SJ-P21"
-            },
-            {
-              "id": "SJ-P22"
             }
           ]
         },
@@ -1564,6 +1578,290 @@ export const KNOWLEDGE: KnowledgeBundle = {
             {
               "id": "DV-D28",
               "locator": "README 진태양시 옵션"
+            }
+          ],
+          "references": []
+        }
+      ]
+    },
+    {
+      "kind": "glossary",
+      "id": "twelve-stages-terms",
+      "title": "12운성 단계 용어",
+      "entries": [
+        {
+          "id": "unseong-jangsaeng",
+          "term": "장생",
+          "hanja": "長生",
+          "easy": "새로 태어나 시작하는 단계입니다.",
+          "expert": "12운성의 첫째 단계다. 기본 변형(음생양사·화토동궁)에서 甲은 亥, 丙·戊는 寅, 庚은 巳, 壬은 申에서 장생하고, 음간은 같은 오행 양간이 사(死)가 되는 자리(乙 午, 丁·己 酉, 辛 子, 癸 卯)에서 장생한다.",
+          "related": [
+            "sibi-unseong",
+            "eumsaeng-yangsa",
+            "unseong-mogyok"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절, 조견표"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141~142 (각주 102 원문)"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-mogyok",
+          "term": "목욕",
+          "hanja": "沐浴",
+          "easy": "몸을 씻는 단계로, 낡은 것을 씻어 내고 깨끗해지는 때입니다.",
+          "expert": "12운성의 둘째 단계다. 예를 들어 火(丙)는 卯에서 목욕한다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-jangsaeng",
+            "unseong-gwandae"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-gwandae",
+          "term": "관대",
+          "hanja": "冠帶",
+          "easy": "갓을 쓰고 띠를 매는 단계로, 성숙해 가는 때입니다.",
+          "expert": "12운성의 셋째 단계다. 예를 들어 火(丙)는 辰에서 관대한다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-mogyok",
+            "unseong-geollok"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-geollok",
+          "term": "건록(임관)",
+          "hanja": "建祿·臨官",
+          "easy": "녹(봉록)을 받는 단계로, 스스로 힘을 갖추는 때입니다.",
+          "expert": "12운성의 넷째 단계로 임관이라고도 한다. 예를 들어 火(丙)는 巳에서 건록한다. 양간이 건록인 지지에서 같은 오행의 음간은 제왕이 된다(陽臨官則陰帝旺).",
+          "related": [
+            "sibi-unseong",
+            "unseong-gwandae",
+            "unseong-jewang"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141~142 (각주 102 원문)"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-jewang",
+          "term": "제왕",
+          "hanja": "帝旺",
+          "easy": "가장 왕성한 절정의 단계입니다.",
+          "expert": "12운성의 다섯째 단계다. 예를 들어 火(丙)는 午에서 제왕한다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-geollok",
+            "unseong-soe"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-soe",
+          "term": "쇠",
+          "hanja": "衰",
+          "easy": "왕성함이 줄어들기 시작하는 단계입니다.",
+          "expert": "12운성의 여섯째 단계다. 예를 들어 火(丙)는 未에서 쇠한다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-jewang",
+            "unseong-byeong"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-byeong",
+          "term": "병",
+          "hanja": "病",
+          "easy": "기운이 약해져 문제가 생기기 쉬운 단계입니다.",
+          "expert": "12운성의 일곱째 단계다. 예를 들어 火(丙)는 申에서 병이 된다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-soe",
+            "unseong-sa"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-sa",
+          "term": "사",
+          "hanja": "死",
+          "easy": "기운이 다해 힘이 고갈된 단계입니다.",
+          "expert": "12운성의 여덟째 단계다. 예를 들어 火(丙)는 酉에서 사가 된다. 음생양사에서는 양간이 사가 되는 자리에서 같은 오행의 음간이 장생한다(陽死陰生).",
+          "related": [
+            "sibi-unseong",
+            "unseong-byeong",
+            "unseong-myo",
+            "eumsaeng-yangsa"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141~142 (각주 102 원문)"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-myo",
+          "term": "묘",
+          "hanja": "墓",
+          "easy": "무덤에 들어 쉬는 단계로, 휴식의 때입니다.",
+          "expert": "12운성의 아홉째 단계로 장이라고도 한다. 예를 들어 火(丙)는 戌에서 묘가 된다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-sa",
+            "unseong-jeol"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-jeol",
+          "term": "절",
+          "hanja": "絶",
+          "easy": "지난 것이 끊어지고 정리되는 단계입니다.",
+          "expert": "12운성의 열째 단계로 포라고도 한다. 예를 들어 火(丙)는 亥에서 절이 된다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-myo",
+            "unseong-tae"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-tae",
+          "term": "태",
+          "hanja": "胎",
+          "easy": "아직 드러나지 않은 작은 가능성이 생기는 단계입니다.",
+          "expert": "12운성의 열한째 단계다. 예를 들어 火(丙)는 子에서 태가 된다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-jeol",
+            "unseong-yang"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
+            }
+          ],
+          "references": []
+        },
+        {
+          "id": "unseong-yang",
+          "term": "양",
+          "hanja": "養",
+          "easy": "작은 가능성이 자라나는 단계로, 다시 장생으로 이어집니다.",
+          "expert": "12운성의 마지막 단계다. 예를 들어 火(丙)는 丑에서 양이 되고, 다음 지지 寅에서 다시 장생한다.",
+          "related": [
+            "sibi-unseong",
+            "unseong-tae",
+            "unseong-jangsaeng"
+          ],
+          "sources": [
+            {
+              "id": "CM-D08",
+              "locator": "「종류」 절"
+            },
+            {
+              "id": "SJ-P22",
+              "locator": "p.141"
             }
           ],
           "references": []
@@ -2775,6 +3073,342 @@ export const KNOWLEDGE: KnowledgeBundle = {
         {
           "id": "CM-D07",
           "locator": "「십성의 분류」 표"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "twelve-stage-names",
+      "variant": "default",
+      "title": "12운성 단계",
+      "description": "천간의 기운이 지지를 만나 장생에서 양까지 열두 단계로 성하고 쇠하기를 거듭한다. 만물의 생성 과정과 사람의 성장·노쇠에 빗댄 것이다.",
+      "rows": [
+        {
+          "order": 1,
+          "id": "jangsaeng",
+          "korean": "장생",
+          "hanja": "長生",
+          "aliases": []
+        },
+        {
+          "order": 2,
+          "id": "mogyok",
+          "korean": "목욕",
+          "hanja": "沐浴",
+          "aliases": []
+        },
+        {
+          "order": 3,
+          "id": "gwandae",
+          "korean": "관대",
+          "hanja": "冠帶",
+          "aliases": []
+        },
+        {
+          "order": 4,
+          "id": "geollok",
+          "korean": "건록",
+          "hanja": "建祿",
+          "aliases": [
+            "임관(臨官)"
+          ],
+          "note": "위키백과(CM-D08)는 乾祿으로 적었으나 SJ-P22 원문 인용과 DV-D15는 臨官(临官), SJ-P22 본문은 建祿이다."
+        },
+        {
+          "order": 5,
+          "id": "jewang",
+          "korean": "제왕",
+          "hanja": "帝旺",
+          "aliases": []
+        },
+        {
+          "order": 6,
+          "id": "soe",
+          "korean": "쇠",
+          "hanja": "衰",
+          "aliases": []
+        },
+        {
+          "order": 7,
+          "id": "byeong",
+          "korean": "병",
+          "hanja": "病",
+          "aliases": []
+        },
+        {
+          "order": 8,
+          "id": "sa",
+          "korean": "사",
+          "hanja": "死",
+          "aliases": []
+        },
+        {
+          "order": 9,
+          "id": "myo",
+          "korean": "묘",
+          "hanja": "墓",
+          "aliases": [
+            "장"
+          ]
+        },
+        {
+          "order": 10,
+          "id": "jeol",
+          "korean": "절",
+          "hanja": "絶",
+          "aliases": [
+            "포"
+          ]
+        },
+        {
+          "order": 11,
+          "id": "tae",
+          "korean": "태",
+          "hanja": "胎",
+          "aliases": []
+        },
+        {
+          "order": 12,
+          "id": "yang",
+          "korean": "양",
+          "hanja": "養",
+          "aliases": []
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P22",
+          "locator": "p.141 (단계 이름·순서·다른 이름)"
+        },
+        {
+          "id": "CM-D08",
+          "locator": "「종류」 절"
+        },
+        {
+          "id": "DV-D15",
+          "locator": "lunar.js LunarUtil.CHANG_SHENG 배열 순서"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "twelve-stages",
+      "variant": "same-birth-death",
+      "title": "12운성 (음양동생동사)",
+      "description": "『정선명리약언』의 음양동생동사설: 음양을 나누지 않고 오행만으로 생왕사절을 보므로, 음간도 같은 오행의 양간과 같은 지지에서 장생하고 순행한다. 토는 신법 다수설인 화토동궁(丙과 같음)을 적용한다 — 『정선명리약언』의 토 배속은 원문으로 확인하지 못했다.",
+      "rows": [
+        {
+          "stem": "甲",
+          "birthBranch": "亥",
+          "direction": "forward"
+        },
+        {
+          "stem": "乙",
+          "birthBranch": "亥",
+          "direction": "forward"
+        },
+        {
+          "stem": "丙",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "丁",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "戊",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "己",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "庚",
+          "birthBranch": "巳",
+          "direction": "forward"
+        },
+        {
+          "stem": "辛",
+          "birthBranch": "巳",
+          "direction": "forward"
+        },
+        {
+          "stem": "壬",
+          "birthBranch": "申",
+          "direction": "forward"
+        },
+        {
+          "stem": "癸",
+          "birthBranch": "申",
+          "direction": "forward"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P22",
+          "locator": "p.142 (『정선명리약언』 음양동생동사설), p.143 (신법 화토동궁 다수설)"
+        },
+        {
+          "id": "SJ-P07",
+          "locator": "p.70 (동생동사와 음생양사 논쟁)"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-P20"
+        },
+        {
+          "id": "SJ-P21"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "twelve-stages",
+      "variant": "yin-reverse",
+      "title": "12운성 (음생양사·화토동궁)",
+      "description": "양간은 장생 지지부터 순행, 음간은 역행한다. 양간이 사(死)가 되는 자리에서 같은 오행의 음간이 장생한다(陽死陰生). 토는 화에 붙여 戊는 丙, 己는 丁과 같다(화토동궁, 신법 자평학의 다수설).",
+      "rows": [
+        {
+          "stem": "甲",
+          "birthBranch": "亥",
+          "direction": "forward"
+        },
+        {
+          "stem": "乙",
+          "birthBranch": "午",
+          "direction": "backward"
+        },
+        {
+          "stem": "丙",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "丁",
+          "birthBranch": "酉",
+          "direction": "backward"
+        },
+        {
+          "stem": "戊",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "己",
+          "birthBranch": "酉",
+          "direction": "backward"
+        },
+        {
+          "stem": "庚",
+          "birthBranch": "巳",
+          "direction": "forward"
+        },
+        {
+          "stem": "辛",
+          "birthBranch": "子",
+          "direction": "backward"
+        },
+        {
+          "stem": "壬",
+          "birthBranch": "申",
+          "direction": "forward"
+        },
+        {
+          "stem": "癸",
+          "birthBranch": "卯",
+          "direction": "backward"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P22",
+          "locator": "p.141~143 (『협길통의』 원문 인용 각주 102, 『연해자평』 음생양사, 신법 화토동궁)"
+        },
+        {
+          "id": "CM-D08",
+          "locator": "천간별 조견표, 화토동법"
+        },
+        {
+          "id": "SJ-P17",
+          "locator": "p.272 (寅은 丙·戊의 장생지, 화토동궁설)"
+        },
+        {
+          "id": "SJ-P07",
+          "locator": "p.69 (甲은 亥에서 장생)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "twelve-stages",
+      "variant": "yin-reverse-water-earth",
+      "title": "12운성 (음생양사·수토동궁)",
+      "description": "고법(삼명학)과 『천기대요』 장생법의 입장. 음생양사는 기본과 같고, 토를 수에 붙여 戊는 壬과 같이 申에서 장생·순행하고, 己는 癸와 같이 卯에서 장생·역행한다.",
+      "rows": [
+        {
+          "stem": "甲",
+          "birthBranch": "亥",
+          "direction": "forward"
+        },
+        {
+          "stem": "乙",
+          "birthBranch": "午",
+          "direction": "backward"
+        },
+        {
+          "stem": "丙",
+          "birthBranch": "寅",
+          "direction": "forward"
+        },
+        {
+          "stem": "丁",
+          "birthBranch": "酉",
+          "direction": "backward"
+        },
+        {
+          "stem": "戊",
+          "birthBranch": "申",
+          "direction": "forward"
+        },
+        {
+          "stem": "己",
+          "birthBranch": "卯",
+          "direction": "backward"
+        },
+        {
+          "stem": "庚",
+          "birthBranch": "巳",
+          "direction": "forward"
+        },
+        {
+          "stem": "辛",
+          "birthBranch": "子",
+          "direction": "backward"
+        },
+        {
+          "stem": "壬",
+          "birthBranch": "申",
+          "direction": "forward"
+        },
+        {
+          "stem": "癸",
+          "birthBranch": "卯",
+          "direction": "backward"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-P22",
+          "locator": "p.141 (『천기대요』 장생법: 戊土壬水 장생 申, 己土癸水 장생 卯), p.143 (고법 수토동궁)"
         }
       ],
       "references": []

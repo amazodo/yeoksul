@@ -1,0 +1,21 @@
+# 12운성 시작점 — 음양동생동사 (대안 변형)
+kind: table
+id: twelve-stages
+variant: same-birth-death
+title: 12운성 (음양동생동사)
+description: '『정선명리약언』의 음양동생동사설: 음양을 나누지 않고 오행만으로 생왕사절을 보므로, 음간도 같은 오행의 양간과 같은 지지에서 장생하고 순행한다. 토는 신법 다수설인 화토동궁(丙과 같음)을 적용한다 — 『정선명리약언』의 토 배속은 원문으로 확인하지 못했다.'
+sources:
+  - { id: SJ-P22, locator: 'p.142 (『정선명리약언』 음양동생동사설), p.143 (신법 화토동궁 다수설)' }
+  - { id: SJ-P07, locator: 'p.70 (동생동사와 음생양사 논쟁)' }
+references: [SJ-P20, SJ-P21]
+rows:
+  - { stem: 甲, birthBranch: 亥, direction: forward }
+  - { stem: 乙, birthBranch: 亥, direction: forward }
+  - { stem: 丙, birthBranch: 寅, direction: forward }
+  - { stem: 丁, birthBranch: 寅, direction: forward }
+  - { stem: 戊, birthBranch: 寅, direction: forward }
+  - { stem: 己, birthBranch: 寅, direction: forward }
+  - { stem: 庚, birthBranch: 巳, direction: forward }
+  - { stem: 辛, birthBranch: 巳, direction: forward }
+  - { stem: 壬, birthBranch: 申, direction: forward }
+  - { stem: 癸, birthBranch: 申, direction: forward }

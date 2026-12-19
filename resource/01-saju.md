@@ -109,13 +109,13 @@
 | SJ-P19 | 사시(四時) 월령(月令)의 명리학적 수용에 관한 고찰 | 김만태 | 한국학(구 정신문화연구) 37(3), 2014, pp.94-117 (DOI 10.25024/ksq.37.3.201409.94) | 월령 사상과 오행 배속, 월지장간·월률분야로의 확장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART001909378) |
 | SJ-P20 | 十二運星과 陽順陰逆의 상관성에 대하여 — 사주명리를 중심으로 | 김계성 | 동양학 65, 2016, pp.125-146 (DOI 10.17320/orient.2016..65.125) | 음간 역행(음생양사) 논쟁. 음포태 체계 자체는 타당하다는 입장 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002159756) · [KISS](https://kiss.kstudy.com/thesis/thesis-view.asp?key=3478386) |
 | SJ-P21 | 십이운성의 음양순역과 화토동궁에 관한 이론적 고찰 | 최산태·김만태 | 동양문화연구 34, 2021 | 12운성의 음양순역·토(土) 배속 문제 | [RISS](https://m.riss.kr/search/detail/DetailView.do?p_mat_type=1a0202e37d52c72d&control_no=067eebade993f9a8b36097776a77e665) |
-| SJ-P22 | (12운성 음양동생동사설 관련 연구) | - | 산업진흥연구 5(3), 2020 (DOI 10.21186/IPR.2020.5.3.135) | 『정선명리약언』 계열의 음양동생동사설 vs 음생양사. 12운성은 주로 일본에서 활용되고 중국에서는 잘 쓰지 않는다는 설명 | [KoreaScience PDF](https://koreascience.kr/article/JAKO202024063317482.pdf) |
+| SJ-P22 | 『協吉通義』 本原一의 5行에 관한 연구 | 권영수·김기승 | 산업진흥연구 5(3), 2020, pp.135-144 (DOI 10.21186/IPR.2020.5.3.135) | **12운성**: 12단계 순서와 별칭(p.141), 『천기대요』 장생법, 『협길통의』 원문 "陽死陰生·陽臨官則陰帝旺", 『정선명리약언』 음양동생동사설 vs 『연해자평』 음생양사(p.142), 고법 수토동궁 vs 신법 화토동궁(p.143). 12운성은 보조적 간법 (원문 확인) | [KoreaScience PDF](https://koreascience.kr/article/JAKO202024063317482.pdf) |
 | SJ-P23 | 사주명리의 주요 신살(神殺)에 관한 고찰 | 김만태 | 역사와 융합 9(1) 통권 24호, 2025, pp.243-275 (DOI 10.55793/jkhc.2025.24.243) | 주요 신살: 천을귀인·삼재·역마·도화·망신·조객·상문·원진·백호·공망·십악대패·괴강과 각 도출 원리 (초록 기준) | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003175177) |
 | SJ-P24 | 아베 타이잔 『사주추명학』의 신살 활용 고찰 | 최정혜 | 역사와 융합 9(4) 통권 27호, 2025, pp.243-267 (DOI 10.55793/jkhc.2025.27.243) | 『연해자평』·『명리정종』·『삼명통회』는 신살 긍정, 『명리약언』·『자평진전』·『적천수천미』는 부정. 아베는 신살을 **보조 역할**로 봄 → **신살 표시 정책 근거** | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003234299) |
 | SJ-P25 | 『四柱命理學』에서 삼원사상의 人元論 연구 | 이옥화 | 동양철학연구 110, 2022 | 천원·지원·인원(지장간) 삼원 구조 | [KCI](https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002845853) |
 | SJ-P26 | 사주 명리 근묘화실론(根苗花實論) 연구 — 원국의 시간구조와 대운론의 상보적 관계 | - | (KCI 등재) | 연·월·일·시주의 시간 구조와 대운의 관계 | [KCI](https://www.kci.go.kr/kciportal/ci/sereArticleSearch/ciSereArtiView.kci?sereArticleSearchBean.artiId=ART003371607) |
 
-> SJ-P21, SJ-P22의 제목은 검색 결과 요약을 바탕으로 적었습니다. 정확한 제목은 링크에서 확인이 필요합니다.
+> SJ-P21의 제목은 검색 결과 요약을 바탕으로 적었습니다. 정확한 제목은 링크에서 확인이 필요합니다. (SJ-P22는 2026-12-20 원문으로 제목 정정)
 
 ### 2-4. 실증·응용·AI
 

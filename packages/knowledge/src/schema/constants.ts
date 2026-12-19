@@ -77,6 +77,40 @@ export const HIDDEN_STEMS_VARIANTS = ['modern-common', 'yeonhae-japyeong'] as co
 /** 지장간 기본 변형 (Q4) */
 export const DEFAULT_HIDDEN_STEMS_VARIANT = 'modern-common';
 
+/** 12운성 12단계 (순서대로) — 출처: SJ-P22 p.141, CM-D08. 속성은 twelve-stage-names 테이블 */
+export const TWELVE_STAGES = [
+  'jangsaeng',
+  'mogyok',
+  'gwandae',
+  'geollok',
+  'jewang',
+  'soe',
+  'byeong',
+  'sa',
+  'myo',
+  'jeol',
+  'tae',
+  'yang',
+] as const;
+
+/** 12운성 진행 방향: 지지 순서대로(순행) / 거꾸로(역행) */
+export const STAGE_DIRECTIONS = ['forward', 'backward'] as const;
+
+/**
+ * 12운성 테이블 변형 — 출처: SJ-P22 p.141~143
+ * yin-reverse: 음생양사 + 화토동궁 (기본, 『연해자평』·자평학 다수설)
+ * same-birth-death: 음양동생동사 + 화토동궁 (『정선명리약언』)
+ * yin-reverse-water-earth: 음생양사 + 수토동궁 (고법 삼명학, 『천기대요』)
+ */
+export const TWELVE_STAGES_VARIANTS = [
+  'yin-reverse',
+  'same-birth-death',
+  'yin-reverse-water-earth',
+] as const;
+
+/** 12운성 기본 변형 */
+export const DEFAULT_TWELVE_STAGES_VARIANT = 'yin-reverse';
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
@@ -87,6 +121,9 @@ export type TenGodGroup = (typeof TEN_GOD_GROUPS)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];
 export type HiddenStemsVariant = (typeof HIDDEN_STEMS_VARIANTS)[number];
+export type TwelveStage = (typeof TWELVE_STAGES)[number];
+export type StageDirection = (typeof STAGE_DIRECTIONS)[number];
+export type TwelveStagesVariant = (typeof TWELVE_STAGES_VARIANTS)[number];
 
 /** 원 한 바퀴 각도 */
 export const FULL_CIRCLE_DEGREES = 360;

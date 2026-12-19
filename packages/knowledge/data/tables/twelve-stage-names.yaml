@@ -1,0 +1,27 @@
+# 12운성 단계 이름 — 순서·한자·다른 이름
+kind: table
+id: twelve-stage-names
+title: 12운성 단계
+description: '천간의 기운이 지지를 만나 장생에서 양까지 열두 단계로 성하고 쇠하기를 거듭한다. 만물의 생성 과정과 사람의 성장·노쇠에 빗댄 것이다.'
+sources:
+  - { id: SJ-P22, locator: 'p.141 (단계 이름·순서·다른 이름)' }
+  - { id: CM-D08, locator: '「종류」 절' }
+  - { id: DV-D15, locator: 'lunar.js LunarUtil.CHANG_SHENG 배열 순서' }
+rows:
+  - { order: 1, id: jangsaeng, korean: 장생, hanja: 長生 }
+  - { order: 2, id: mogyok, korean: 목욕, hanja: 沐浴 }
+  - { order: 3, id: gwandae, korean: 관대, hanja: 冠帶 }
+  - order: 4
+    id: geollok
+    korean: 건록
+    hanja: 建祿
+    aliases: [임관(臨官)]
+    note: '위키백과(CM-D08)는 乾祿으로 적었으나 SJ-P22 원문 인용과 DV-D15는 臨官(临官), SJ-P22 본문은 建祿이다.'
+  - { order: 5, id: jewang, korean: 제왕, hanja: 帝旺 }
+  - { order: 6, id: soe, korean: 쇠, hanja: 衰 }
+  - { order: 7, id: byeong, korean: 병, hanja: 病 }
+  - { order: 8, id: sa, korean: 사, hanja: 死 }
+  - { order: 9, id: myo, korean: 묘, hanja: 墓, aliases: [장] }
+  - { order: 10, id: jeol, korean: 절, hanja: 絶, aliases: [포] }
+  - { order: 11, id: tae, korean: 태, hanja: 胎 }
+  - { order: 12, id: yang, korean: 양, hanja: 養 }

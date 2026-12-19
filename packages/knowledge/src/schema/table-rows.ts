@@ -8,6 +8,7 @@ import {
 } from './rows/ganji';
 import { hiddenStemRowSchema } from './rows/hidden-stems';
 import { tenGodRowSchema } from './rows/ten-gods';
+import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
 
 /**
  * 테이블 ID → 행 스키마 등록부.
@@ -21,6 +22,8 @@ export const TABLE_ROW_SCHEMAS = {
   'solar-terms': solarTermRowSchema,
   'ten-gods': tenGodRowSchema,
   'hidden-stems': hiddenStemRowSchema,
+  'twelve-stage-names': twelveStageNameRowSchema,
+  'twelve-stages': twelveStageStartRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

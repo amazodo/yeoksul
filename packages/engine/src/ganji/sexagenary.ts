@@ -1,5 +1,7 @@
 import { BRANCHES, STEMS, type Branch, type Stem } from '@yeoksul/knowledge';
 
+import { itemAt, positiveModulo } from '../util/math';
+
 /** 육십갑자 길이: 천간 10개와 지지 12개의 최소공배수 */
 export const SEXAGENARY_CYCLE_LENGTH = 60;
 
@@ -8,20 +10,6 @@ export interface Ganji {
   index: number;
   stem: Stem;
   branch: Branch;
-}
-
-/** 음수에도 0 이상의 나머지를 돌려준다 */
-function positiveModulo(value: number, divisor: number): number {
-  return ((value % divisor) + divisor) % divisor;
-}
-
-/** 배열의 index번째 값 (범위를 벗어나면 오류) */
-function itemAt<T>(items: readonly T[], index: number): T {
-  const item = items[index];
-  if (item === undefined) {
-    throw new RangeError(`범위를 벗어난 순번입니다: ${String(index)}`);
-  }
-  return item;
 }
 
 /**

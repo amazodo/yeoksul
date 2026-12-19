@@ -1,0 +1,22 @@
+# 12운성 시작점 — 음생양사 + 수토동궁 (대안 변형)
+kind: table
+id: twelve-stages
+variant: yin-reverse-water-earth
+title: 12운성 (음생양사·수토동궁)
+description: '고법(삼명학)과 『천기대요』 장생법의 입장. 음생양사는 기본과 같고, 토를 수에 붙여 戊는 壬과 같이 申에서 장생·순행하고, 己는 癸와 같이 卯에서 장생·역행한다.'
+sources:
+  - {
+      id: SJ-P22,
+      locator: 'p.141 (『천기대요』 장생법: 戊土壬水 장생 申, 己土癸水 장생 卯), p.143 (고법 수토동궁)',
+    }
+rows:
+  - { stem: 甲, birthBranch: 亥, direction: forward }
+  - { stem: 乙, birthBranch: 午, direction: backward }
+  - { stem: 丙, birthBranch: 寅, direction: forward }
+  - { stem: 丁, birthBranch: 酉, direction: backward }
+  - { stem: 戊, birthBranch: 申, direction: forward }
+  - { stem: 己, birthBranch: 卯, direction: backward }
+  - { stem: 庚, birthBranch: 巳, direction: forward }
+  - { stem: 辛, birthBranch: 子, direction: backward }
+  - { stem: 壬, birthBranch: 申, direction: forward }
+  - { stem: 癸, birthBranch: 卯, direction: backward }

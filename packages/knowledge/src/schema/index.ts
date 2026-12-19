@@ -5,6 +5,7 @@ export * from './glossary';
 export * from './rows/ganji';
 export * from './rows/hidden-stems';
 export * from './rows/ten-gods';
+export * from './rows/twelve-stages';
 export * from './rule-card';
 export * from './school-profile';
 export * from './table';

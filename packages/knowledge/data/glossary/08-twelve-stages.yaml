@@ -1,0 +1,124 @@
+# 12운성 12단계 — T0.3에서 미룬 항목 (T0.7). 보기는 火(丙)의 진행(SJ-P22 p.141)을 쓴다.
+kind: glossary
+id: twelve-stages-terms
+title: 12운성 단계 용어
+entries:
+  - id: unseong-jangsaeng
+    term: 장생
+    hanja: 長生
+    easy: '새로 태어나 시작하는 단계입니다.'
+    expert: '12운성의 첫째 단계다. 기본 변형(음생양사·화토동궁)에서 甲은 亥, 丙·戊는 寅, 庚은 巳, 壬은 申에서 장생하고, 음간은 같은 오행 양간이 사(死)가 되는 자리(乙 午, 丁·己 酉, 辛 子, 癸 卯)에서 장생한다.'
+    related: [sibi-unseong, eumsaeng-yangsa, unseong-mogyok]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절, 조견표' }
+      - { id: SJ-P22, locator: 'p.141~142 (각주 102 원문)' }
+
+  - id: unseong-mogyok
+    term: 목욕
+    hanja: 沐浴
+    easy: '몸을 씻는 단계로, 낡은 것을 씻어 내고 깨끗해지는 때입니다.'
+    expert: '12운성의 둘째 단계다. 예를 들어 火(丙)는 卯에서 목욕한다.'
+    related: [sibi-unseong, unseong-jangsaeng, unseong-gwandae]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-gwandae
+    term: 관대
+    hanja: 冠帶
+    easy: '갓을 쓰고 띠를 매는 단계로, 성숙해 가는 때입니다.'
+    expert: '12운성의 셋째 단계다. 예를 들어 火(丙)는 辰에서 관대한다.'
+    related: [sibi-unseong, unseong-mogyok, unseong-geollok]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-geollok
+    term: 건록(임관)
+    hanja: 建祿·臨官
+    easy: '녹(봉록)을 받는 단계로, 스스로 힘을 갖추는 때입니다.'
+    expert: '12운성의 넷째 단계로 임관이라고도 한다. 예를 들어 火(丙)는 巳에서 건록한다. 양간이 건록인 지지에서 같은 오행의 음간은 제왕이 된다(陽臨官則陰帝旺).'
+    related: [sibi-unseong, unseong-gwandae, unseong-jewang]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141~142 (각주 102 원문)' }
+
+  - id: unseong-jewang
+    term: 제왕
+    hanja: 帝旺
+    easy: '가장 왕성한 절정의 단계입니다.'
+    expert: '12운성의 다섯째 단계다. 예를 들어 火(丙)는 午에서 제왕한다.'
+    related: [sibi-unseong, unseong-geollok, unseong-soe]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-soe
+    term: 쇠
+    hanja: 衰
+    easy: '왕성함이 줄어들기 시작하는 단계입니다.'
+    expert: '12운성의 여섯째 단계다. 예를 들어 火(丙)는 未에서 쇠한다.'
+    related: [sibi-unseong, unseong-jewang, unseong-byeong]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-byeong
+    term: 병
+    hanja: 病
+    easy: '기운이 약해져 문제가 생기기 쉬운 단계입니다.'
+    expert: '12운성의 일곱째 단계다. 예를 들어 火(丙)는 申에서 병이 된다.'
+    related: [sibi-unseong, unseong-soe, unseong-sa]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-sa
+    term: 사
+    hanja: 死
+    easy: '기운이 다해 힘이 고갈된 단계입니다.'
+    expert: '12운성의 여덟째 단계다. 예를 들어 火(丙)는 酉에서 사가 된다. 음생양사에서는 양간이 사가 되는 자리에서 같은 오행의 음간이 장생한다(陽死陰生).'
+    related: [sibi-unseong, unseong-byeong, unseong-myo, eumsaeng-yangsa]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141~142 (각주 102 원문)' }
+
+  - id: unseong-myo
+    term: 묘
+    hanja: 墓
+    easy: '무덤에 들어 쉬는 단계로, 휴식의 때입니다.'
+    expert: '12운성의 아홉째 단계로 장이라고도 한다. 예를 들어 火(丙)는 戌에서 묘가 된다.'
+    related: [sibi-unseong, unseong-sa, unseong-jeol]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-jeol
+    term: 절
+    hanja: 絶
+    easy: '지난 것이 끊어지고 정리되는 단계입니다.'
+    expert: '12운성의 열째 단계로 포라고도 한다. 예를 들어 火(丙)는 亥에서 절이 된다.'
+    related: [sibi-unseong, unseong-myo, unseong-tae]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-tae
+    term: 태
+    hanja: 胎
+    easy: '아직 드러나지 않은 작은 가능성이 생기는 단계입니다.'
+    expert: '12운성의 열한째 단계다. 예를 들어 火(丙)는 子에서 태가 된다.'
+    related: [sibi-unseong, unseong-jeol, unseong-yang]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }
+
+  - id: unseong-yang
+    term: 양
+    hanja: 養
+    easy: '작은 가능성이 자라나는 단계로, 다시 장생으로 이어집니다.'
+    expert: '12운성의 마지막 단계다. 예를 들어 火(丙)는 丑에서 양이 되고, 다음 지지 寅에서 다시 장생한다.'
+    related: [sibi-unseong, unseong-tae, unseong-jangsaeng]
+    sources:
+      - { id: CM-D08, locator: '「종류」 절' }
+      - { id: SJ-P22, locator: 'p.141' }

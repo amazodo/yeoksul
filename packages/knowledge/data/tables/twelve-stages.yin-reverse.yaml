@@ -1,0 +1,25 @@
+# 12운성 시작점 — 음생양사 + 화토동궁 (기본 변형)
+kind: table
+id: twelve-stages
+variant: yin-reverse
+title: 12운성 (음생양사·화토동궁)
+description: '양간은 장생 지지부터 순행, 음간은 역행한다. 양간이 사(死)가 되는 자리에서 같은 오행의 음간이 장생한다(陽死陰生). 토는 화에 붙여 戊는 丙, 己는 丁과 같다(화토동궁, 신법 자평학의 다수설).'
+sources:
+  - {
+      id: SJ-P22,
+      locator: 'p.141~143 (『협길통의』 원문 인용 각주 102, 『연해자평』 음생양사, 신법 화토동궁)',
+    }
+  - { id: CM-D08, locator: '천간별 조견표, 화토동법' }
+  - { id: SJ-P17, locator: 'p.272 (寅은 丙·戊의 장생지, 화토동궁설)' }
+  - { id: SJ-P07, locator: 'p.69 (甲은 亥에서 장생)' }
+rows:
+  - { stem: 甲, birthBranch: 亥, direction: forward }
+  - { stem: 乙, birthBranch: 午, direction: backward }
+  - { stem: 丙, birthBranch: 寅, direction: forward }
+  - { stem: 丁, birthBranch: 酉, direction: backward }
+  - { stem: 戊, birthBranch: 寅, direction: forward }
+  - { stem: 己, birthBranch: 酉, direction: backward }
+  - { stem: 庚, birthBranch: 巳, direction: forward }
+  - { stem: 辛, birthBranch: 子, direction: backward }
+  - { stem: 壬, birthBranch: 申, direction: forward }
+  - { stem: 癸, birthBranch: 卯, direction: backward }

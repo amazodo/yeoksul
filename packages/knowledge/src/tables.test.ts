@@ -9,6 +9,8 @@ import {
   STEMS,
   TEN_GOD_GROUPS,
   TEN_GODS,
+  TWELVE_STAGES,
+  TWELVE_STAGES_VARIANTS,
 } from './schema/constants';
 import { KNOWLEDGE } from './generated/knowledge';
 import { getTableRows } from './tables';
@@ -233,6 +235,38 @@ describe('지장간 테이블', () => {
       .filter((row, index) => signature(row) !== signature(yeonhae[index] ?? row))
       .map((row) => row.branch);
     expect(different).toEqual(['巳', '申', '亥']);
+  });
+});
+
+describe('12운성 테이블', () => {
+  it('단계 이름 순서가 기호 어휘(TWELVE_STAGES)와 같다', () => {
+    const names = getTableRows('twelve-stage-names');
+    expect(names.map((row) => row.id)).toEqual([...TWELVE_STAGES]);
+    expect(names.map((row) => row.order)).toEqual(names.map((_, index) => index + 1));
+  });
+
+  it('세 변형 모두 천간 순서(甲~癸)로 10행이다', () => {
+    for (const variant of TWELVE_STAGES_VARIANTS) {
+      expect(getTableRows('twelve-stages', variant).map((row) => row.stem)).toEqual([...STEMS]);
+    }
+  });
+
+  it('음생양사 변형은 양간 순행·음간 역행, 동생동사 변형은 모두 순행이다', () => {
+    for (const variant of ['yin-reverse', 'yin-reverse-water-earth'] as const) {
+      getTableRows('twelve-stages', variant).forEach((row, index) => {
+        expect(row.direction).toBe(index % 2 === 0 ? 'forward' : 'backward');
+      });
+    }
+    for (const row of getTableRows('twelve-stages', 'same-birth-death')) {
+      expect(row.direction).toBe('forward');
+    }
+  });
+
+  it('용어집에 12단계 항목이 모두 있다 (unseong-단계ID)', () => {
+    const glossaryIds = new Set(
+      KNOWLEDGE.glossaries.flatMap((glossary) => glossary.entries.map((entry) => entry.id)),
+    );
+    expect(TWELVE_STAGES.filter((id) => !glossaryIds.has(`unseong-${id}`))).toEqual([]);
   });
 });
 
