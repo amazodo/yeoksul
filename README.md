@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.9 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.10 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -289,7 +289,8 @@ yeoksul/
 - [x] T0.7 12운성 테이블 — 음생양사 기본 + 대안 2개, 독립 대조표 2개와 120/120 일치 ([기록](docs/tasks/T0.7-twelve-stages.md))
 - [x] T0.8 합·충·형·파·해·원진 테이블 — 테이블 10종, 학파 차이(천간충 범위·형 이름·파 4/6쌍·원진/元辰) 기록 ([기록](docs/tasks/T0.8-relations.md))
 - [x] T0.9 공망 규칙 — 60갑자 60/60 대조, 일주 기준·연주 병기 ([기록](docs/tasks/T0.9-gongmang.md))
-- [ ] T0.10 신살 1군 산출 규칙
+- [x] T0.10 신살 1군 산출 규칙 — 8종 산출표·기준·길흉 분류, 원문·구현 대조 ([기록](docs/tasks/T0.10-sinsal.md))
+- [ ] T0.11 기본 학파 프로파일
 
 ### 확정된 결정 사항
 

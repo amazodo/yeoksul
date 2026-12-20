@@ -16,6 +16,12 @@ import {
   stemCombinationRowSchema,
   stemPairRowSchema,
 } from './rows/relations';
+import {
+  cheoneulGwiinRowSchema,
+  sinsalRowSchema,
+  stemBranchRowSchema,
+  threeCombinationSinsalRowSchema,
+} from './rows/sinsal';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
 
@@ -43,6 +49,12 @@ export const TABLE_ROW_SCHEMAS = {
   'branch-destructions': branchPairRowSchema,
   'branch-harms': branchPairRowSchema,
   'branch-wonjin': branchPairRowSchema,
+  sinsal: sinsalRowSchema,
+  'sinsal-cheoneul-gwiin': cheoneulGwiinRowSchema,
+  'sinsal-by-three-combination': threeCombinationSinsalRowSchema,
+  'sinsal-yangin': stemBranchRowSchema,
+  'sinsal-goegang': stemBranchRowSchema,
+  'sinsal-baekho': stemBranchRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

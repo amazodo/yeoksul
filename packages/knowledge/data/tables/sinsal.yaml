@@ -1,0 +1,101 @@
+# 1군 신살 정의 (Q6) — 이름, 길흉 분류, 찾는 기준, 산출표
+kind: table
+id: sinsal
+title: 1군 신살
+description: '원국 참고 정보로 표시하는 1군 신살 8종. 기준은 일간·일지를 기본으로 하고 연간·연지를 병기한다(Q6). 고법은 천을귀인을 연간, 12신살을 연지 삼합으로 보았고 신법에서 일간·일지로 옮겨 갔다. 『연해자평』·『명리정종』·『삼명통회』는 신살을 긍정했고 『명리약언』·『자평진전』·『적천수천미』는 부정했으므로, 신살은 핵심 해석과 분리된 보조 지표로만 쓴다. 길흉 분류의 mixed는 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다른 경우다.'
+sources:
+  - {
+      id: SJ-P07,
+      locator: 'p.65 (지지 조별 대표 신살), p.68 (서자평의 신살), p.69~70 (길신류·흉살류, 고법→신법의 기준 변화)',
+    }
+  - { id: SJ-P24, locator: '초록 (고전별 입장, 보조 역할)' }
+  - { id: SJ-P23, locator: '초록 (주요 신살과 도출 원리)' }
+rows:
+  - id: cheoneul-gwiin
+    korean: 천을귀인
+    hanja: 天乙貴人
+    nature: auspicious
+    basis: day-stem
+    alternateBasis: year-stem
+    table: sinsal-cheoneul-gwiin
+    note: '『삼명통회』: 명리에서 가장 길한 신(三命中最吉之神). 공망·사절이면 힘을 잃는다.'
+    sources:
+      - { id: DV-D29, locator: '卷三 「論天乙貴人」' }
+      - { id: SJ-P07, locator: 'p.69 (길신류), p.70 (연간 → 일간)' }
+  - id: yeokma
+    korean: 역마
+    hanja: 驛馬
+    nature: mixed
+    basis: day-branch
+    alternateBasis: year-branch
+    table: sinsal-by-three-combination
+    note: '『삼명통회』는 기쁜 일을 일으키는 신(喜慶之神)이라 하되 사절·충이면 떠돌게 된다고 했다. SJ-P07은 寅申巳亥조의 길신으로, SJ-P23은 흔한 흉살로 꼽았다.'
+    sources:
+      - { id: DV-D29, locator: '卷三 「論驛馬」' }
+      - { id: SJ-P07, locator: 'p.65' }
+      - { id: SJ-P23, locator: '초록' }
+  - id: dohwa
+    korean: 도화(함지)
+    hanja: 桃花·咸池
+    nature: inauspicious
+    basis: day-branch
+    alternateBasis: year-branch
+    table: sinsal-by-three-combination
+    note: '『삼명통회』: 일명 패신·도화살, 길한 징조가 아니다(非為吉兆). 현대에는 일지를 기준으로 다른 지지의 도화를 찾는다(SJ-P07 p.70).'
+    sources:
+      - { id: DV-D29, locator: '卷二 「論咸池」' }
+      - { id: SJ-P07, locator: 'p.65, p.70' }
+      - { id: SJ-P23, locator: '초록' }
+  - id: hwagae
+    korean: 화개
+    hanja: 華蓋
+    nature: mixed
+    basis: day-branch
+    alternateBasis: year-branch
+    table: sinsal-by-three-combination
+    note: '『삼명통회』는 외로움·승도(孤寡·僧道)와 맑고 귀함(清貴)·술예를 함께 들어 조건에 따라 나누었다.'
+    sources:
+      - { id: DV-D29, locator: '卷二 「論將星華葢」' }
+      - { id: SJ-P07, locator: 'p.65' }
+  - id: yangin
+    korean: 양인
+    hanja: 羊刃
+    nature: mixed
+    basis: day-stem
+    table: sinsal-yangin
+    note: '『삼명통회』는 녹이 지나쳐 생긴 날(刃)로 다치게 하는 기운이라 하면서도, 관인이 도우면 길하다고 했다.'
+    sources:
+      - { id: DV-D29, locator: '卷三 「論羊刃」' }
+      - { id: SJ-P07, locator: 'p.65, p.68' }
+  - id: goegang
+    korean: 괴강
+    hanja: 魁罡
+    nature: mixed
+    basis: day-pillar
+    table: sinsal-goegang
+    note: 'SJ-P07은 흉살류로 분류했다. 『삼명통회』는 괴강일이 신왕하면 크게 귀하고, 재관을 보거나 형충이 겹치면 흉하다고 했다.'
+    sources:
+      - { id: DV-D29, locator: '卷六 「魁罡」' }
+      - { id: SJ-P07, locator: 'p.68~69' }
+  - id: baekho
+    korean: 백호
+    hanja: 白虎
+    nature: inauspicious
+    basis: each-pillar
+    table: sinsal-baekho
+    note: '辰戌丑未조의 신살로, 흉살로 분류된다.'
+    sources:
+      - { id: SJ-P07, locator: 'p.65' }
+      - { id: SJ-L06 }
+    references: [SJ-P31, SJ-P32]
+  - id: wonjin
+    korean: 원진
+    hanja: 怨嗔·元辰
+    nature: inauspicious
+    basis: day-branch
+    alternateBasis: year-branch
+    table: branch-wonjin
+    note: '민간에서는 띠(연지) 궁합으로 많이 보지만, 일지의 원진이 더 영향이 크다고 유추하는 연구가 있다(SJ-P38 p.147).'
+    sources:
+      - { id: SJ-P38, locator: 'p.145~147' }
+      - { id: SJ-P07, locator: 'p.68' }

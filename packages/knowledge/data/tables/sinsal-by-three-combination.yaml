@@ -1,0 +1,17 @@
+# 삼합 기준 신살 — 역마·도화(함지)·화개
+kind: table
+id: sinsal-by-three-combination
+title: 삼합 기준 신살 (역마·도화·화개)
+description: '기준 지지(기본 일지, 병기 연지)가 속한 삼합 국에서 찾는다. 역마는 삼합 생지를 충하는 지지, 도화(함지)는 그 오행이 목욕하는 지지("五行沐浴之地名咸池"), 화개는 삼합의 묘지(고)다("三合底處得庫謂之華葢"). 셋 모두 삼합 오행의 12운성과 연관되어 역마는 병(病), 도화는 목욕, 화개는 묘 자리에 놓인다. element는 삼합 국의 오행(branch-three-combinations).'
+sources:
+  - {
+      id: DV-D29,
+      locator: '卷三 「論驛馬」(申子辰人馬在寅 등), 卷二 「論咸池」, 卷二 「論將星華葢」',
+    }
+  - { id: SJ-P23, locator: '초록 (삼합과 십이운성의 관계에서 도출)' }
+  - { id: SJ-P07, locator: 'p.65 (寅申巳亥조 역마, 子午卯酉조 도화, 辰戌丑未조 화개)' }
+rows:
+  - { element: wood, yeokma: 巳, dohwa: 子, hwagae: 未 }
+  - { element: fire, yeokma: 申, dohwa: 卯, hwagae: 戌 }
+  - { element: metal, yeokma: 亥, dohwa: 午, hwagae: 丑 }
+  - { element: water, yeokma: 寅, dohwa: 酉, hwagae: 辰 }

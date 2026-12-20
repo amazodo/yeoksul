@@ -1,0 +1,25 @@
+# 천을귀인 — 천간별 양귀·음귀 지지
+kind: table
+id: sinsal-cheoneul-gwiin
+title: 천을귀인
+description: '천간마다 귀인 지지가 둘이다(甲戊庚 丑未, 乙己 子申, 丙丁 亥酉, 辛 寅午, 壬癸 卯巳). 『삼명통회』는 구결 "甲戊庚牛羊 … 六辛逢馬虎"를 들고, 先天坤의 子에서 시작하는 양귀(陽貴)와 後天坤의 申에서 시작하는 음귀(陰貴)로 나누어 설명한다. 이 서비스는 두 지지를 모두 표시한다. 양귀·음귀를 낮·밤이나 동지·하지로 나누어 하나만 쓰는 설도 소개되어 있다. 선후천팔괘와 천간합의 관계에서 도출된다는 연구가 있다.'
+sources:
+  - { id: DV-D29, locator: '卷三 「論天乙貴人」 (구결, 陽貴·陰貴, 晝夜貴 이설)' }
+  - { id: SJ-P23, locator: '초록 (선후천팔괘와 천간합에서 도출)' }
+rows:
+  - { stem: 甲, yangBranch: 未, yinBranch: 丑 }
+  - { stem: 乙, yangBranch: 申, yinBranch: 子 }
+  - { stem: 丙, yangBranch: 酉, yinBranch: 亥 }
+  - { stem: 丁, yangBranch: 亥, yinBranch: 酉 }
+  - { stem: 戊, yangBranch: 丑, yinBranch: 未 }
+  - { stem: 己, yangBranch: 子, yinBranch: 申 }
+  - stem: 庚
+    yangBranch: 丑
+    yinBranch: 未
+    note: '庚을 寅午(馬虎)로 보는 구현(DV-D17 옵션)이 있으나 그 근거 문헌은 확인하지 못했다. 『삼명통회』 구결은 "甲戊庚牛羊"이다.'
+  - { stem: 辛, yangBranch: 寅, yinBranch: 午 }
+  - { stem: 壬, yangBranch: 卯, yinBranch: 巳 }
+  - stem: 癸
+    yangBranch: 巳
+    yinBranch: 卯
+    note: '『삼명통회』 원문의 癸 음귀 부분은 판독되지 않는 글자가 있어 확인하지 못했다. 짝은 壬과 같은 卯巳이다.'

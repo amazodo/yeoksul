@@ -1,0 +1,14 @@
+# 양인 — 양간만 (기본 변형, 자평의 설)
+kind: table
+id: sinsal-yangin
+variant: yang-stems
+title: 양인 (양간만)
+description: '양인은 녹(건록) 바로 다음 지지에 있다("羊刃常居祿前一辰"). 양간에서는 12운성의 제왕 자리와 같다. 『삼명통회』가 전하는 자평의 설은 다섯 양간에만 양인이 있고 음간에는 없다고 한다("陽干有刃 陰干無刃").'
+sources:
+  - { id: DV-D29, locator: '卷三 「論羊刃」 (祿前一辰, 子平 설, 正位), 「論十干祿」 (戊午伏羊刃)' }
+rows:
+  - { stem: 甲, branch: 卯 }
+  - { stem: 丙, branch: 午 }
+  - { stem: 戊, branch: 午 }
+  - { stem: 庚, branch: 酉 }
+  - { stem: 壬, branch: 子 }

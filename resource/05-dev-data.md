@@ -53,7 +53,7 @@
 | --- | --- | --- | --- | --- |
 | DV-D13 | 中國哲學書電子化計劃 (ctext.org) — 『周易』 | 64괘 경문, 십익(계사전·상전·설괘전 등), Legge 영역 병기. **CTP API·OAI-PMH 제공** | [周易](https://ctext.org/book-of-changes/zh) · [도구·API](https://ctext.org/tools/zh) | 이용 조건은 사이트 확인 |
 | DV-D14 | 維基文庫 — 『淵海子平大全』 | 연해자평 원문 | [zh.wikisource](https://zh.wikisource.org/zh-hant/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8) | 미완성(일부만 입력). 「淵海子平」 문서로 넘어감. 지지 형·파·해 편은 입력되어 있지 않음 (2026-12-20 확인) |
-| DV-D29 | 維基文庫 — 『三命通會』 (四庫全書本) | 萬民英 원문. 卷二 「論十干合」·「論十干化氣」(甲己化土 등)·「論支元六合」·「論支元三合」·「論六害」·「論三刑」·「論衝擊」, 卷三 「破煞」(卯午·丑辰·子酉·未戌, 寅申巳亥 제외)·「論元辰」·「論羊刃」 뒤 空亡(공망의 원리 "有支而無干曰亡", 珞琭子의 양·음 구분, 진공망·사대공망·절로공망, 충·합과 공망) | [卷二](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B702) · [卷三](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703) | 2026-12-20 확인. 원문은 己 대신 巳 등 이체·오자가 있음. 번역본은 SJ-B16 |
+| DV-D29 | 維基文庫 — 『三命通會』 (四庫全書本) | 萬民英 원문. 卷二: 「論十干合」·「論十干化氣」(甲己化土 등)·「論支元六合」·「論支元三合」·「論將星華葢」(화개 = 삼합의 고)·「論咸池」·「論六害」·「論三刑」·「論衝擊」. 卷三: 「論天乙貴人」·「論驛馬」·「論羊刃」(祿前一辰, 자평은 음간 무인)과 그 뒤 空亡("有支而無干曰亡", 珞琭子의 양·음 구분, 진공망·사대공망·절로공망, 충·합과 공망)·「破煞」(卯午·丑辰·子酉·未戌, 寅申巳亥 제외)·「論元辰」. 卷六: 「魁罡」(庚辰·壬辰·戊戌·庚戌) | [卷二](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B702) · [卷三](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703) · [卷六](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B706) | 2026-12-20 확인. 원문은 己 대신 巳 등 이체·오자와 판독되지 않은 글자가 있음. 번역본은 SJ-B16 |
 
 ---
 
@@ -66,8 +66,8 @@
 | --- | --- | --- | --- | --- |
 | DV-D15 | 6tail/lunar-javascript (+ lunar-typescript) | JS / TS | 공력·농력·불력·도력 달력 도구, 의존성 없음. `EightChar`(八字)·오행·십신 지원. MIT | [GitHub](https://github.com/6tail/lunar-javascript) · [TS판 (Gitee)](https://gitee.com/6tail/lunar-typescript) · [API 문서](https://6tail.cn/calendar/api.html) |
 | DV-D16 | yhj1024/manseryeok | TS | 양음력 변환, 사주팔자 계산, 택일 | [GitHub](https://github.com/yhj1024/manseryeok) |
-| DV-D17 | devgyurak/pysaju | Python | 음양력 변환·24절기·십신·대운·**진태양시**, 의존성 0. **KASI 음력 자료 + VSOP87 천문 계산** 기반 | [GitHub](https://github.com/devgyurak/pysaju) |
-| DV-D18 | jaeyeonling/saju | Kotlin | 한국 사주 만세력 라이브러리. 자체 천문엔진 + **학파 확장 포인트** | [GitHub](https://github.com/jaeyeonling/saju) |
+| DV-D17 | devgyurak/pysaju | Python | 음양력 변환·24절기·십신·대운·**진태양시**, 의존성 0. **KASI 음력 자료 + VSOP87 천문 계산** 기반. 신살 표(`constants.py`·`features/spirits.py`·`twelve_spirits.py`: 천을귀인·12신살·양인·괴강, 주석에 『삼명통회』 권3·권6 인용). Apache-2.0 (2026-12-20 확인, T0.10 대조) | [GitHub](https://github.com/devgyurak/pysaju) |
+| DV-D18 | jaeyeonling/saju | Kotlin | 한국 사주 만세력 라이브러리. 자체 천문엔진 + **학파 확장 포인트**. 신살 6종(`SinSal.kt`: 도화·역마·화개·천을귀인·양인·문창귀인, 일지·일간 기준). MIT (2026-12-20 확인, T0.10 대조) | [GitHub](https://github.com/jaeyeonling/saju) |
 | DV-D19 | sungheeyoon/saju | - | 천문 계산·시간대 보정을 순수 함수로 분리, 서버 없이 브라우저에서 실행 | [GitHub](https://github.com/sungheeyoon/saju) |
 | DV-D20 | syp-del/saju | - | 천문 계산으로 절기와 삭을 직접 구하는 만세력. 총운·연운·월운·가족 궁합 | [GitHub](https://github.com/syp-del/saju) |
 | DV-D21 | 0ssw1/sajupy | Python | 사주팔자 만세력 계산 라이브러리 | [GitHub](https://github.com/0ssw1/sajupy) |

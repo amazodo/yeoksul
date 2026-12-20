@@ -131,6 +131,48 @@ export const BRANCH_DESTRUCTIONS_VARIANTS = ['modern-common', 'sammyeong-tonghoe
 /** 지지 파 기본 변형 */
 export const DEFAULT_BRANCH_DESTRUCTIONS_VARIANT = 'modern-common';
 
+/** 1군 신살 (Q6) — 용어집 항목 ID와 같다 */
+export const SINSAL_IDS = [
+  'cheoneul-gwiin',
+  'yeokma',
+  'dohwa',
+  'hwagae',
+  'yangin',
+  'goegang',
+  'baekho',
+  'wonjin',
+] as const;
+
+/**
+ * 신살 길흉 분류
+ * auspicious: 길신 / inauspicious: 흉살 / mixed: 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다름
+ */
+export const SINSAL_NATURES = ['auspicious', 'inauspicious', 'mixed'] as const;
+
+/**
+ * 신살마다 찾는 기준 자리
+ * day-stem: 일간 / year-stem: 연간 / day-branch: 일지(삼합) / year-branch: 연지(삼합) /
+ * day-pillar: 일주 / each-pillar: 네 기둥 각각.
+ * 학파 프로파일의 sinsal.basis가 day이면 신살의 basis를, year이면 alternateBasis를 쓴다.
+ */
+export const SINSAL_BASIS_POSITIONS = [
+  'day-stem',
+  'year-stem',
+  'day-branch',
+  'year-branch',
+  'day-pillar',
+  'each-pillar',
+] as const;
+
+/**
+ * 양인 테이블 변형 — 출처: DV-D29 卷三 「論羊刃」
+ * yang-stems: 양간만 (기본, 자평의 설 "陽干有刃 陰干無刃") / all-stems: 음간도 건록 다음 지지
+ */
+export const YANGIN_VARIANTS = ['yang-stems', 'all-stems'] as const;
+
+/** 양인 기본 변형 */
+export const DEFAULT_YANGIN_VARIANT = 'yang-stems';
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
@@ -147,6 +189,10 @@ export type TwelveStagesVariant = (typeof TWELVE_STAGES_VARIANTS)[number];
 export type CardinalDirection = (typeof CARDINAL_DIRECTIONS)[number];
 export type PunishmentGroup = (typeof PUNISHMENT_GROUPS)[number];
 export type BranchDestructionsVariant = (typeof BRANCH_DESTRUCTIONS_VARIANTS)[number];
+export type SinsalId = (typeof SINSAL_IDS)[number];
+export type SinsalNature = (typeof SINSAL_NATURES)[number];
+export type SinsalBasisPosition = (typeof SINSAL_BASIS_POSITIONS)[number];
+export type YanginVariant = (typeof YANGIN_VARIANTS)[number];
 
 /** 원 한 바퀴 각도 */
 export const FULL_CIRCLE_DEGREES = 360;

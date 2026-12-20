@@ -1,0 +1,21 @@
+# 양인 — 음간 포함 (대안 변형)
+kind: table
+id: sinsal-yangin
+variant: all-stems
+title: 양인 (음간 포함)
+description: '음간에도 녹 바로 다음 지지에 양인을 둔다. 『삼명통회』 「論羊刃」은 卯를 甲, 辰을 乙, 午를 丙, 未를 丁, 酉를 庚, 戌을 辛, 子를 壬, 丑을 癸의 정위(正位)라 했다.'
+sources:
+  - { id: DV-D29, locator: '卷三 「論羊刃」 (正位, 祿前一辰), 「論十干祿」 (戊午伏羊刃)' }
+rows:
+  - { stem: 甲, branch: 卯 }
+  - { stem: 乙, branch: 辰 }
+  - { stem: 丙, branch: 午 }
+  - { stem: 丁, branch: 未 }
+  - { stem: 戊, branch: 午 }
+  - stem: 己
+    branch: 未
+    note: '원문에 己의 정위가 따로 없어 "祿前一辰"(己의 녹 午의 다음 지지)으로 정했다.'
+  - { stem: 庚, branch: 酉 }
+  - { stem: 辛, branch: 戌 }
+  - { stem: 壬, branch: 子 }
+  - { stem: 癸, branch: 丑 }
