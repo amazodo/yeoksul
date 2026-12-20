@@ -71,3 +71,8 @@ export const schoolProfileDocumentSchema = z.strictObject({
 
 export type SchoolProfileDocument = z.output<typeof schoolProfileDocumentSchema>;
 export type ProfileTableVariants = z.output<typeof profileTableVariantsSchema>;
+export type JasiRule = (typeof JASI_RULES)[number];
+export type TrueSolarTimeMode = (typeof TRUE_SOLAR_TIME_MODES)[number];
+export type YongsinMethod = (typeof YONGSIN_METHODS)[number];
+export type GyeokgukBasis = (typeof GYEOKGUK_BASES)[number];
+export type BasisPillar = (typeof BASIS_PILLARS)[number];

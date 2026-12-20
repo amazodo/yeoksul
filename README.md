@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002·0003 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성) |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -294,7 +294,8 @@ yeoksul/
 - [x] T0.11 기본 학파 프로파일 — `default` 프로파일, 테이블 변형이 엔진 기본값과 일치 ([기록](docs/tasks/T0.11-default-profile.md))
 - [x] T0.12 검증 데이터셋 설계 — `data/reference/` 5개 데이터셋 메타, `pnpm reference:check` ([기록](docs/tasks/T0.12-reference-datasets.md))
 - [x] **M0 지식 기반 달성** (2026-12-20)
-- [ ] T1.1 엔진 패키지 골격·공용 타입 (Phase 1 시작)
+- [x] T1.1 엔진 패키지 골격·공용 타입 — 입력·옵션·4주·결과·오류 타입 ([기록](docs/tasks/T1.1-engine-skeleton.md))
+- [ ] T1.2 기준 데이터 수집 (KASI 음양력·일진·절입, 표준시 전이)
 
 ### 확정된 결정 사항
 
