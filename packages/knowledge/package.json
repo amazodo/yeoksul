@@ -13,7 +13,10 @@
     "typecheck": "tsc -p tsconfig.json",
     "check": "tsx scripts/knowledge-cli.ts",
     "generate": "tsx scripts/knowledge-cli.ts --write",
-    "reference:check": "tsx scripts/reference-cli.ts"
+    "reference:check": "tsx scripts/reference-cli.ts",
+    "reference:collect:lunar": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-lunar.ts",
+    "reference:collect:solar-terms": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-solar-terms.ts",
+    "reference:collect:timezone": "tsx scripts/reference/collect-timezone.ts"
   },
   "dependencies": {
     "yaml": "^2.9.1",

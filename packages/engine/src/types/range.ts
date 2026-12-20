@@ -1,10 +1,10 @@
 import type { CalendarDate } from './calendar';
 
 /**
- * 지원하는 출생 연도의 시작 (Q2: 1908년 표준시 도입일부터).
- * 정확한 첫날은 T1.2(c)·T1.6에서 표준시 전이 테이블로 확정한다.
+ * 지원하는 출생일의 첫날 (Q2: 1908년 표준시 도입일부터).
+ * 1908-04-01 00:00(지방시)에 표준시 UTC+8:30이 도입되었다 — IANA tzdata(DV-D24)와 timeanddate(DV-D07) 일치 (T1.2).
  */
-export const SUPPORTED_FIRST_BIRTH_YEAR = 1908;
+export const SUPPORTED_FIRST_BIRTH_DATE: CalendarDate = { year: 1908, month: 4, day: 1 };
 
 /** 지원하는 출생일의 마지막 날 (Q2) */
 export const SUPPORTED_LAST_BIRTH_DATE: CalendarDate = { year: 2050, month: 12, day: 31 };

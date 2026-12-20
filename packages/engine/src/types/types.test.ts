@@ -6,7 +6,7 @@ import {
   ENGINE_ERROR_CODES,
   PILLAR_POSITIONS,
   SOLAR_TERM_YEAR_RANGE,
-  SUPPORTED_FIRST_BIRTH_YEAR,
+  SUPPORTED_FIRST_BIRTH_DATE,
   SUPPORTED_LAST_BIRTH_DATE,
   TRACE_STEPS,
   type BirthDateInput,
@@ -111,8 +111,9 @@ describe('공용 상수', () => {
     expect(BOUNDARY_KINDS).toHaveLength(5);
   });
 
-  it('지원 출생 범위(1908 ~ 2050-12-31)는 절입 시각 계산 범위(1900~2150) 안에 있다', () => {
-    expect(SUPPORTED_FIRST_BIRTH_YEAR).toBeGreaterThanOrEqual(SOLAR_TERM_YEAR_RANGE.first);
+  it('지원 출생 범위(1908-04-01 ~ 2050-12-31)는 절입 시각 계산 범위(1900~2150) 안에 있다', () => {
+    expect(SUPPORTED_FIRST_BIRTH_DATE).toEqual({ year: 1908, month: 4, day: 1 });
+    expect(SUPPORTED_FIRST_BIRTH_DATE.year).toBeGreaterThanOrEqual(SOLAR_TERM_YEAR_RANGE.first);
     expect(SUPPORTED_LAST_BIRTH_DATE.year).toBeLessThanOrEqual(SOLAR_TERM_YEAR_RANGE.last);
   });
 });

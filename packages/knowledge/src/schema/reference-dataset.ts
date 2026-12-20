@@ -5,11 +5,15 @@ import { citationSchema, kebabIdSchema, provenanceShape } from './common';
 /** 기준 데이터셋 상태: 계획 / 수집됨 / 다른 출처와 대조 완료 */
 export const REFERENCE_STATUSES = ['planned', 'collected', 'verified'] as const;
 
-/** 수집 방법: API 호출 / 파일 내려받기·변환 / 수작업 입력 */
-export const COLLECTION_METHODS = ['api', 'download', 'manual'] as const;
+/** 수집 방법: API 호출 / 파일 내려받기·변환 / 다른 데이터·라이브러리에서 계산 / 수작업 입력 */
+export const COLLECTION_METHODS = ['api', 'download', 'derived', 'manual'] as const;
 
 /** 스크립트로 다시 수집해야 하는 방법 */
-export const SCRIPTED_COLLECTION_METHODS: readonly CollectionMethod[] = ['api', 'download'];
+export const SCRIPTED_COLLECTION_METHODS: readonly CollectionMethod[] = [
+  'api',
+  'download',
+  'derived',
+];
 
 /** CSV 칸 형식 (data/reference/README.md 3절) */
 export const COLUMN_TYPES = [

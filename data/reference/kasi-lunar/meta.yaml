@@ -3,12 +3,13 @@ kind: referenceDataset
 id: kasi-lunar
 title: KASI 음양력·일진
 purpose: '일진(NFR-ACC-01)과 음양력 변환·윤달(NFR-ACC-02) 골든 테스트'
-status: planned
+status: collected
 collection:
   method: api
   procedure: '공공데이터포털 음양력 정보 getLunCalInfo를 월 단위(solDay 생략)로 1908-01 ~ 2050-12 요청한다(약 1,716회, 초당 30건 이하). 인증키는 .env.local의 DATA_GO_KR_SERVICE_KEY에서 읽고 어디에도 저장하지 않는다. 응답 가운데 아래 열에 해당하는 값만 저장하고, 연도별 파일(days.<연도>.csv)로 쓴다.'
-  script: scripts/reference/collect-kasi-lunar.ts
-coverage: '1908-01-01 ~ 2050-12-31 양력 날짜 (지원 연도 범위, Q2)'
+  script: packages/knowledge/scripts/reference/collect-kasi-lunar.ts
+  collectedAt: 2026-12-21
+coverage: '1908-01-01 ~ 2050-12-31 양력 날짜 (143개 연도)'
 license: '공공데이터포털 이용허락범위에 따름 (DV-D01)'
 tables:
   - name: days
@@ -24,3 +25,862 @@ tables:
 sources:
   - { id: DV-D01, locator: '음양력 정보 활용가이드 v1.1 getLunCalInfo (docs/kasi-openapi.md 2절)' }
 note: '세차(lunSecha)는 음력 설 기준이라 사주 연주와 다르고, 월건(lunWolgeon)은 절기 기준인지 확인되지 않아 저장하지 않는다.'
+files:
+  - {
+      path: days.1908.csv,
+      table: days,
+      rows: 366,
+      sha256: b43b91449b48e49ce3bdfb224cc8002f2d50cd666fe2296ac4e37977727a941a,
+    }
+  - {
+      path: days.1909.csv,
+      table: days,
+      rows: 365,
+      sha256: 87114823aeeffd65eb285c3a7d1601f6bd9335aa8ef4cae54595484a3dcef588,
+    }
+  - {
+      path: days.1910.csv,
+      table: days,
+      rows: 365,
+      sha256: 355500dbbeaa94b9b8ee2aed0143540646ed2081e154ec6bc927120a9002806e,
+    }
+  - {
+      path: days.1911.csv,
+      table: days,
+      rows: 365,
+      sha256: 9a6723b1ad622eb364b45804dbb2292dd7573db9b5012be740733022ca23ab2e,
+    }
+  - {
+      path: days.1912.csv,
+      table: days,
+      rows: 366,
+      sha256: dcd9769b93b8c24e43267f8762bc8931f92c84fdbd04f0ed3402b1baeea8dabb,
+    }
+  - {
+      path: days.1913.csv,
+      table: days,
+      rows: 365,
+      sha256: 81b383370ae89a6bf6b898a1e9d18bf96170008a5e13d161f690b303e4409680,
+    }
+  - {
+      path: days.1914.csv,
+      table: days,
+      rows: 365,
+      sha256: 00630fa1d7f7ae07de64ceff5cf268c2934bb1b9a7aab3f78e8317a5c5eac77b,
+    }
+  - {
+      path: days.1915.csv,
+      table: days,
+      rows: 365,
+      sha256: 49bfa3d40418c7f33e91f7cb8a0cd8b551cc061052bc0835c7b49d8cb20c324c,
+    }
+  - {
+      path: days.1916.csv,
+      table: days,
+      rows: 366,
+      sha256: 96cba56ca77ed750d1c31c545b61b5ef85a547867550c78c5e9fac5be578f72a,
+    }
+  - {
+      path: days.1917.csv,
+      table: days,
+      rows: 365,
+      sha256: ea8a50a70c06eb656ae0225c3bc6e7157a78528d0e4fe0bc01f89ef2e8c76b6c,
+    }
+  - {
+      path: days.1918.csv,
+      table: days,
+      rows: 365,
+      sha256: 4fab4b918936e7409f3c3ca93d3d1ff487b05fbb35b4f6b1d76c4bbeebc3fa8e,
+    }
+  - {
+      path: days.1919.csv,
+      table: days,
+      rows: 365,
+      sha256: ba8712fc9621093c7480af2789394a0a57c8a038249d3be57f74132b3c04b6a8,
+    }
+  - {
+      path: days.1920.csv,
+      table: days,
+      rows: 366,
+      sha256: 94951dad4742af888d961f462fe3c08765a110b88012a3d162095aa96f4884fc,
+    }
+  - {
+      path: days.1921.csv,
+      table: days,
+      rows: 365,
+      sha256: 30a7149976751c8f94063d947188fd1777bb5d143624da6be3c66205e961c67c,
+    }
+  - {
+      path: days.1922.csv,
+      table: days,
+      rows: 365,
+      sha256: 96d1b90bf009b9cc0aa9bbe937b469a9648e1e924b640d40b5809b56f8f0505e,
+    }
+  - {
+      path: days.1923.csv,
+      table: days,
+      rows: 365,
+      sha256: 885c46e60d6c74d7d32e0946fd730efe4735872b469c9ee34fa9397f3139449d,
+    }
+  - {
+      path: days.1924.csv,
+      table: days,
+      rows: 366,
+      sha256: 00ca168fd762e2c6d85aae750a8642e174ecfffc73c926fd9175d35da9375c40,
+    }
+  - {
+      path: days.1925.csv,
+      table: days,
+      rows: 365,
+      sha256: 60826a7554c5fb9ab5dc91bdd3d18baf54924b62acb76eaac9a8913be1780f98,
+    }
+  - {
+      path: days.1926.csv,
+      table: days,
+      rows: 365,
+      sha256: 6a2ea93c216053cce2842fd56469fd20adf39ee4fc5d067fab2c699cac9b4298,
+    }
+  - {
+      path: days.1927.csv,
+      table: days,
+      rows: 365,
+      sha256: 641a3d3fb2c2090433ab6da433f5e0f3d74b89f572bdadc6c87ea57ebe4e9365,
+    }
+  - {
+      path: days.1928.csv,
+      table: days,
+      rows: 366,
+      sha256: 868a49dfc4eb0bf9cfe8677bb5db69b1dbe043ab06b51a7e1d1a439a817df803,
+    }
+  - {
+      path: days.1929.csv,
+      table: days,
+      rows: 365,
+      sha256: 0d4d0bd5afb6d1019f7449b689994fdccd60eca72350976df782f9039cc616fc,
+    }
+  - {
+      path: days.1930.csv,
+      table: days,
+      rows: 365,
+      sha256: 4fadb001936bf021929bad71d00e1d00cc9ceec1748887d0fe371edf564408f4,
+    }
+  - {
+      path: days.1931.csv,
+      table: days,
+      rows: 365,
+      sha256: 41c98c7a47dbc7fdddb29f11d6a1a15e8b6f094caeca3f5e28a33272b59dd472,
+    }
+  - {
+      path: days.1932.csv,
+      table: days,
+      rows: 366,
+      sha256: 0c2e7e9e6afde957d2a3ace9ed82138083c1594d1b6da02a906b61cd27049f8f,
+    }
+  - {
+      path: days.1933.csv,
+      table: days,
+      rows: 365,
+      sha256: 7695962180fd38c3f549fd93fba3a2b7d61b65d41f158bbde90b08fac8882419,
+    }
+  - {
+      path: days.1934.csv,
+      table: days,
+      rows: 365,
+      sha256: f59dde429990d8eabd60e55886899220eb4b200d21a3702b1777c18f7dd794c0,
+    }
+  - {
+      path: days.1935.csv,
+      table: days,
+      rows: 365,
+      sha256: 0d717aad8c956a81d433b091b36d05aa91903787a018f655f404ecf6710637c8,
+    }
+  - {
+      path: days.1936.csv,
+      table: days,
+      rows: 366,
+      sha256: 5a8c1cfcb7ca03695317f22949674882b94fe0c6d24ba108b4f7a90c8ba98164,
+    }
+  - {
+      path: days.1937.csv,
+      table: days,
+      rows: 365,
+      sha256: 2a89cbb1c4287a3000aec047de1468ff77de3d5852f2c0b7ba496fe95f62e790,
+    }
+  - {
+      path: days.1938.csv,
+      table: days,
+      rows: 365,
+      sha256: 92020c032bc764bf8571902789a445fcebb0952a71c70cb41d6dd1dcc5bed522,
+    }
+  - {
+      path: days.1939.csv,
+      table: days,
+      rows: 365,
+      sha256: cd693a6412bba85d88def5ea356744d8b65ea60adb6db9fbb190ae66d98a9afc,
+    }
+  - {
+      path: days.1940.csv,
+      table: days,
+      rows: 366,
+      sha256: f3118c1c0a874c3c04e2a7c7da6def7741b079a67cacfdf55a46a45dd809f5dc,
+    }
+  - {
+      path: days.1941.csv,
+      table: days,
+      rows: 365,
+      sha256: 630afb959f9f40c7318858039c0762aea4152c3c8fa325ff8006b1c41f85ee52,
+    }
+  - {
+      path: days.1942.csv,
+      table: days,
+      rows: 365,
+      sha256: ca23d4938d8b11f1efbebd792b3ae3b189efe76899cbdda570f7cb1273c8e338,
+    }
+  - {
+      path: days.1943.csv,
+      table: days,
+      rows: 365,
+      sha256: 354eab2a38f5698c543002519e0d53806a34ae9f54213de840c39b124b3f7e4d,
+    }
+  - {
+      path: days.1944.csv,
+      table: days,
+      rows: 366,
+      sha256: fb9e82e7cde17e1e168675208bbeddd2afae90a2f057ad86cb524ee968e54266,
+    }
+  - {
+      path: days.1945.csv,
+      table: days,
+      rows: 365,
+      sha256: 9b38703bd1220773c90a681e9261ec6afe2ad4f1b7d52532dd69e74a19f3bd08,
+    }
+  - {
+      path: days.1946.csv,
+      table: days,
+      rows: 365,
+      sha256: 6e083802af1d5014476271d29de66706518d61a54601ffd4f6c37cd5fd2cdcd9,
+    }
+  - {
+      path: days.1947.csv,
+      table: days,
+      rows: 365,
+      sha256: 4bc25bb44586af8248f1b91913cc906f40ee1ad680cd6316418750e19b876019,
+    }
+  - {
+      path: days.1948.csv,
+      table: days,
+      rows: 366,
+      sha256: b1a72c454bbcd907957a738fdb772666724eb8ff895c08ce6c50eee1f802b0f3,
+    }
+  - {
+      path: days.1949.csv,
+      table: days,
+      rows: 365,
+      sha256: 99d14627ca64f208c7ad0477470353dce7a6c84e827dffa035026165827d0444,
+    }
+  - {
+      path: days.1950.csv,
+      table: days,
+      rows: 365,
+      sha256: 4d53c0b8034e3d0d0a25a3e6b2de6e9c45a26465243d18950948729d41734562,
+    }
+  - {
+      path: days.1951.csv,
+      table: days,
+      rows: 365,
+      sha256: f593c4f56a5444da85e0fa01a6cc9a44919bc3fefe5631881cfdd2dd742f91c2,
+    }
+  - {
+      path: days.1952.csv,
+      table: days,
+      rows: 366,
+      sha256: 0766cf0c35cd4dbee707a3c186df95f1415abd7b3b88dacd23212546160b12fb,
+    }
+  - {
+      path: days.1953.csv,
+      table: days,
+      rows: 365,
+      sha256: 9088e0b9942af1da1fac17876ac613caad04a3697996d514b6ac889ccd19511d,
+    }
+  - {
+      path: days.1954.csv,
+      table: days,
+      rows: 365,
+      sha256: 1760f51d79ec9704c6ba12a6f9893b010ca3d308c7135865937fbca3a144cf78,
+    }
+  - {
+      path: days.1955.csv,
+      table: days,
+      rows: 365,
+      sha256: 4b19f1628859a10de0ab46d71b27fd9c1b65f866f4563bf5bc0211242bbbe3ec,
+    }
+  - {
+      path: days.1956.csv,
+      table: days,
+      rows: 366,
+      sha256: 7d027a5948d8a687c782ab64a6566f519d22b3a93d613e0440190547ee25d44e,
+    }
+  - {
+      path: days.1957.csv,
+      table: days,
+      rows: 365,
+      sha256: 85158ea5a3273db950aa62947ad55594526b6b97c3d39baeaebef9819a39111a,
+    }
+  - {
+      path: days.1958.csv,
+      table: days,
+      rows: 365,
+      sha256: b50367d2f6c68253ee979eace94176c8e18a20c9808977d510905a1d4e178ef5,
+    }
+  - {
+      path: days.1959.csv,
+      table: days,
+      rows: 365,
+      sha256: 923f33896ef628b4cafdd1148679edc1e9b4585a000815f120bc1a5dde472006,
+    }
+  - {
+      path: days.1960.csv,
+      table: days,
+      rows: 366,
+      sha256: 3ed703b3aefb9c46383ccadae68165e6f3daeebeaab71800348eafbe22cfaf31,
+    }
+  - {
+      path: days.1961.csv,
+      table: days,
+      rows: 365,
+      sha256: f87b50844d3348d53d623cf004eb138d937242b3a2419ef751ac4f971824a008,
+    }
+  - {
+      path: days.1962.csv,
+      table: days,
+      rows: 365,
+      sha256: ce36e4bb2f1a1ac850777e298403caa707683e7f38e9289fcaaa3bbc7c432f83,
+    }
+  - {
+      path: days.1963.csv,
+      table: days,
+      rows: 365,
+      sha256: 1f2b3372003a667881a893828a5e850b662fbf67dd83154d9dba970bd7a6fab2,
+    }
+  - {
+      path: days.1964.csv,
+      table: days,
+      rows: 366,
+      sha256: 7395bcf9e9e7a461921c166b11e85d8a7520c287a7cea572273c5fc7ed69c28f,
+    }
+  - {
+      path: days.1965.csv,
+      table: days,
+      rows: 365,
+      sha256: 89992b7d6d90f747f08c13c47b03f0615c5df021a5d590c3995f8335c665eee2,
+    }
+  - {
+      path: days.1966.csv,
+      table: days,
+      rows: 365,
+      sha256: c7f48c9e2b3ec25c873acde98a65804c8780d0460da21ca7771fa9df2499b713,
+    }
+  - {
+      path: days.1967.csv,
+      table: days,
+      rows: 365,
+      sha256: 7b892726d431a1e3811e54486c0026d5226624f5c7007a8dabdac07d708833a3,
+    }
+  - {
+      path: days.1968.csv,
+      table: days,
+      rows: 366,
+      sha256: 71c0883188fa4dff0ee09248b62b51dbb7e5d49da951729c3c65d7de3adfdf6c,
+    }
+  - {
+      path: days.1969.csv,
+      table: days,
+      rows: 365,
+      sha256: ca600acff402b1832a02d8272e827224817795247bf64c3cbad80bbf0b13b7df,
+    }
+  - {
+      path: days.1970.csv,
+      table: days,
+      rows: 365,
+      sha256: cdaa9f15dc1f9d86189f2ed6d82cfc756942ac641e8d194e6bab3f56a9f3a1e9,
+    }
+  - {
+      path: days.1971.csv,
+      table: days,
+      rows: 365,
+      sha256: 2ab359bd60158c26d4b0758cf88f4c756ea95f5d2381c367165d56dafd4d4597,
+    }
+  - {
+      path: days.1972.csv,
+      table: days,
+      rows: 366,
+      sha256: e21684f0837b7adef164ce7abe95128f296776a1088bcd45dc1c356921614897,
+    }
+  - {
+      path: days.1973.csv,
+      table: days,
+      rows: 365,
+      sha256: 001d25b6270a750b9ceee0b3c0642dd48ef6a0bccaf536e0d29ab495ae8d08ae,
+    }
+  - {
+      path: days.1974.csv,
+      table: days,
+      rows: 365,
+      sha256: c0f6f36679710e5aae356accdff2c43299d047ebff51e69ce6c5ee2e49996de9,
+    }
+  - {
+      path: days.1975.csv,
+      table: days,
+      rows: 365,
+      sha256: 9afb8b42d3ff15ce8e9996ac4f4ac3dc7346ef6decde0a0bf28ad8416679d3e2,
+    }
+  - {
+      path: days.1976.csv,
+      table: days,
+      rows: 366,
+      sha256: 079238730ca78565064a4aa4f89889fb692f3e241f5db3957df830bf3f4bfd56,
+    }
+  - {
+      path: days.1977.csv,
+      table: days,
+      rows: 365,
+      sha256: 35f869a88cc67c99c0d54ece4e2f7341dc65d0138c4cc8b017737fcc6f3992c6,
+    }
+  - {
+      path: days.1978.csv,
+      table: days,
+      rows: 365,
+      sha256: 087ee532958099d1a2dcd63d48977e703bf94cfde3d7dce5d560b3ab45a951cf,
+    }
+  - {
+      path: days.1979.csv,
+      table: days,
+      rows: 365,
+      sha256: 8faddcbb2e92afb24fce51a7bcdf5da5ba9c3c79b2e9beeffff08fb372fc9785,
+    }
+  - {
+      path: days.1980.csv,
+      table: days,
+      rows: 366,
+      sha256: 437a28fee6fde98c829db0e48cd8cadd72e7adb26de9d5499eb3398d1f370ff5,
+    }
+  - {
+      path: days.1981.csv,
+      table: days,
+      rows: 365,
+      sha256: 2645798206fd776105b938e74359058ba885c86e85ad170608adc9350a720307,
+    }
+  - {
+      path: days.1982.csv,
+      table: days,
+      rows: 365,
+      sha256: 2f6fc827ed2fc039d6e3a87333a647494d27659576e56dcfbde2dee4818e5ec4,
+    }
+  - {
+      path: days.1983.csv,
+      table: days,
+      rows: 365,
+      sha256: b7cf595059d32abb1c6f371c78f766b11061588bcfcae8a8b8ef47244803c5c4,
+    }
+  - {
+      path: days.1984.csv,
+      table: days,
+      rows: 366,
+      sha256: 47f127ffdaba477b68f150f20730fdf8253c0e2d5f794ab424fb07143ac1d639,
+    }
+  - {
+      path: days.1985.csv,
+      table: days,
+      rows: 365,
+      sha256: 2939913d7048ed4217550ad8e2f1bb244d1743ce6848f1e88d38a2d5dc2d6ef5,
+    }
+  - {
+      path: days.1986.csv,
+      table: days,
+      rows: 365,
+      sha256: 459cc6d45b7818cbd7a5835c3d12352bc38e15edab05386abc82bc1221ef459f,
+    }
+  - {
+      path: days.1987.csv,
+      table: days,
+      rows: 365,
+      sha256: 02e15e9e84b3d25f828e8b5d01f8b8fae154ea5c4d1c7140e70c079b69d2ccda,
+    }
+  - {
+      path: days.1988.csv,
+      table: days,
+      rows: 366,
+      sha256: cbb647d825634b9ade07c1da20229c016df23dae611d426dab5a576a32ceffb8,
+    }
+  - {
+      path: days.1989.csv,
+      table: days,
+      rows: 365,
+      sha256: 5152fbe13f25aa8c4cbd87b91128572f3f287a85c66c1e217c43df0b7b0a2485,
+    }
+  - {
+      path: days.1990.csv,
+      table: days,
+      rows: 365,
+      sha256: ea979d9f52b2bf92e7bd126ce0c87bcc71d0291988f9448ab09799df6896103f,
+    }
+  - {
+      path: days.1991.csv,
+      table: days,
+      rows: 365,
+      sha256: ccc9c74f603a4e993c3ed1d5325361032a601daf246bbe31b65722a322702713,
+    }
+  - {
+      path: days.1992.csv,
+      table: days,
+      rows: 366,
+      sha256: 0a255407ac0bf4c8e87d3f246a70cb7f652e8cb6019b91ece378cc4099568d1b,
+    }
+  - {
+      path: days.1993.csv,
+      table: days,
+      rows: 365,
+      sha256: ba87c6fc9ca901a5233010f2fdd8863caf47148e86d2129798cd3adc9d9f5f3f,
+    }
+  - {
+      path: days.1994.csv,
+      table: days,
+      rows: 365,
+      sha256: 19e79e0af2343308fd82f69a1a5dbd6e6d4364b1cf9545238c21a96981b46536,
+    }
+  - {
+      path: days.1995.csv,
+      table: days,
+      rows: 365,
+      sha256: 0b6fdee3da78ff4bd6999dfa35d8ce7a03b06677fa18bf050ac0c93cc13920fd,
+    }
+  - {
+      path: days.1996.csv,
+      table: days,
+      rows: 366,
+      sha256: d4de17870ca5b501071ac938d4d7aec748b069b1d70d7e1bf9ae14c4cb1cb6fe,
+    }
+  - {
+      path: days.1997.csv,
+      table: days,
+      rows: 365,
+      sha256: 3bd4875cd36ae4a03e9cd016f27e0e830d618b311227fe81066a50c11f65f961,
+    }
+  - {
+      path: days.1998.csv,
+      table: days,
+      rows: 365,
+      sha256: 19522fcde4a9223b755bdd4abe37ffcd46ee05764600a564ab26f2226200145b,
+    }
+  - {
+      path: days.1999.csv,
+      table: days,
+      rows: 365,
+      sha256: 3c87c42ce6ca54c6799e58f3018f9ffd4eef40b1b1000f16c348d6aa0f8890f8,
+    }
+  - {
+      path: days.2000.csv,
+      table: days,
+      rows: 366,
+      sha256: cee8fb1f55c494afbd001daf6e007b2bb3a78c73938a40d21bed2794d8a499b3,
+    }
+  - {
+      path: days.2001.csv,
+      table: days,
+      rows: 365,
+      sha256: 1ccede5470dd7e094cf85096fb442501168d5c342337a867232d5b20e188d312,
+    }
+  - {
+      path: days.2002.csv,
+      table: days,
+      rows: 365,
+      sha256: 190c9eec1ea96e6296a63eeaf64697c3d3b1928078850705d9701459845f22dc,
+    }
+  - {
+      path: days.2003.csv,
+      table: days,
+      rows: 365,
+      sha256: 38ee474c59d0f5fd6e0868371e0a8491db9fa39850cbc734adfeb6fd968bb6b5,
+    }
+  - {
+      path: days.2004.csv,
+      table: days,
+      rows: 366,
+      sha256: eeb8a469ef4541c7d896a02a5cad7b8e83b6f1275a3d51d80eb0dfe34f210c4c,
+    }
+  - {
+      path: days.2005.csv,
+      table: days,
+      rows: 365,
+      sha256: 6eb4d0a4a54d55e959da745ce05823910ccb8a7cd3c9f159d6d18b9088147838,
+    }
+  - {
+      path: days.2006.csv,
+      table: days,
+      rows: 365,
+      sha256: 26a3e5965efe9c4b1f874d390b1d503df6003e114d10245dd4a82853e9d8f646,
+    }
+  - {
+      path: days.2007.csv,
+      table: days,
+      rows: 365,
+      sha256: ba497c88ba962888deeca06fa5afb7b489bbbede92a1c5b4fffd4d8d910291c3,
+    }
+  - {
+      path: days.2008.csv,
+      table: days,
+      rows: 366,
+      sha256: 70567314a34684ca756bb5c5df50132eee993a2e7ce4f6654093312990af7f72,
+    }
+  - {
+      path: days.2009.csv,
+      table: days,
+      rows: 365,
+      sha256: 7b429b3d9521f44837b80bb635cd3434d094a42d6c7c528d407ccc6afd35982c,
+    }
+  - {
+      path: days.2010.csv,
+      table: days,
+      rows: 365,
+      sha256: 3e596577b65e435a692f5202eb524844a531bc17e8124d23426d7aafb0bf9ed0,
+    }
+  - {
+      path: days.2011.csv,
+      table: days,
+      rows: 365,
+      sha256: 51fdc473f58b35913258ac1d175afaa9e48c0b1995e420daa464ad51a0295646,
+    }
+  - {
+      path: days.2012.csv,
+      table: days,
+      rows: 366,
+      sha256: 0bc57a5269db252cc184fa5c9d244f1b69540556f44891d15bf0fd6c034f4c0e,
+    }
+  - {
+      path: days.2013.csv,
+      table: days,
+      rows: 365,
+      sha256: e871367af42a42fd7f6959a206a34cc2c606d8dfa1a2228f3d67efe76bde00a4,
+    }
+  - {
+      path: days.2014.csv,
+      table: days,
+      rows: 365,
+      sha256: bc8b0ddf374e838e4a67f9951f21b6047e4caa3755c6054286c96a5514d8d590,
+    }
+  - {
+      path: days.2015.csv,
+      table: days,
+      rows: 365,
+      sha256: 59790935150a99cc6c6e193432b17a6dc524489202109680896b4aa9cf7f2f4b,
+    }
+  - {
+      path: days.2016.csv,
+      table: days,
+      rows: 366,
+      sha256: ac24866f74c4dad53e40e6179be4f3aa6b78225e3983f507d75e96033c982db8,
+    }
+  - {
+      path: days.2017.csv,
+      table: days,
+      rows: 365,
+      sha256: 03c72b1d8e298999e1756b9977d982eefb52762eae327413aefa0bb0ba19b8f5,
+    }
+  - {
+      path: days.2018.csv,
+      table: days,
+      rows: 365,
+      sha256: 3761e3e5222ce41173e00e724456ba4447af4a11ddbb341a099cf5a5b1df1924,
+    }
+  - {
+      path: days.2019.csv,
+      table: days,
+      rows: 365,
+      sha256: 4c92a65ea20084fc2d3a20d59c5c5a62f5fd603e92bdc5ba5315325a18bdcecc,
+    }
+  - {
+      path: days.2020.csv,
+      table: days,
+      rows: 366,
+      sha256: 61fcddc032a7908ee206a02b6ea2137d6f02adfff8949621695c17cd417b6938,
+    }
+  - {
+      path: days.2021.csv,
+      table: days,
+      rows: 365,
+      sha256: 6c21e8de9fe0c78804c809115e2c105e5102a93e7c9e41c8d1d69bebfea3e8ed,
+    }
+  - {
+      path: days.2022.csv,
+      table: days,
+      rows: 365,
+      sha256: 65888e01133f45852fecb03cbcd8325ea3d88ff4275b155b24c9d6e72c6d9c4e,
+    }
+  - {
+      path: days.2023.csv,
+      table: days,
+      rows: 365,
+      sha256: ef66c3ebeb22b342641f2d81f845abc665c5ec9aef7c68861d9893cbb6efab3d,
+    }
+  - {
+      path: days.2024.csv,
+      table: days,
+      rows: 366,
+      sha256: 8dd690412be6e47569f0a81baad222c4b2d49cd9fd8f5eade5aed457b5b069d2,
+    }
+  - {
+      path: days.2025.csv,
+      table: days,
+      rows: 365,
+      sha256: 021ae6ceb6befff82db76f1dad5b57dfabe05507a359710de5f6750972f0562e,
+    }
+  - {
+      path: days.2026.csv,
+      table: days,
+      rows: 365,
+      sha256: 7353c206311852dc7d47bc2616b3012a8d7cce0ccba8839df8d26954de6de975,
+    }
+  - {
+      path: days.2027.csv,
+      table: days,
+      rows: 365,
+      sha256: 6740a75702f634b218e436b677f61973b31459a5cda41394f6c8c488ba5f2e7c,
+    }
+  - {
+      path: days.2028.csv,
+      table: days,
+      rows: 366,
+      sha256: b00cde05e081b5b16f5df058d5122ef85eb08d217052675fea657cf72c05021d,
+    }
+  - {
+      path: days.2029.csv,
+      table: days,
+      rows: 365,
+      sha256: d62567d03b8ffea638c18ed981514e2e857fa73bc59ac9df240371a66e9b6f83,
+    }
+  - {
+      path: days.2030.csv,
+      table: days,
+      rows: 365,
+      sha256: e5998193cebb850804003771fa36df986b61bee05444f020c2cde493643134de,
+    }
+  - {
+      path: days.2031.csv,
+      table: days,
+      rows: 365,
+      sha256: dbb96485b046e24bb04ac5e4bddd950397be7e5e926cebf7aef3004b27086c53,
+    }
+  - {
+      path: days.2032.csv,
+      table: days,
+      rows: 366,
+      sha256: 2bd2d291b580a7b31d2bd38a7b18f6fb0542d399f692c35c58e44f4146281e2f,
+    }
+  - {
+      path: days.2033.csv,
+      table: days,
+      rows: 365,
+      sha256: bd07c07f93c332bb6f9213328ffdeaaaebb2dae77c76020cfafcf0ed2fcb793e,
+    }
+  - {
+      path: days.2034.csv,
+      table: days,
+      rows: 365,
+      sha256: ddccbc64dd7786969faa52492f9fc236b9ec390db9e28b9fdbca1bf694dcf9a7,
+    }
+  - {
+      path: days.2035.csv,
+      table: days,
+      rows: 365,
+      sha256: 843a703d0563cfd9280097919a10c7522d5ab10ae54f50252e5925e83f1887f3,
+    }
+  - {
+      path: days.2036.csv,
+      table: days,
+      rows: 366,
+      sha256: 8e622da3120c347d07abe6424edcb06baf9174c46816248a93b3fcedf7ba5868,
+    }
+  - {
+      path: days.2037.csv,
+      table: days,
+      rows: 365,
+      sha256: cbfe239748bc239623d2a0c51f10ec08f95ccf69ee0f0e00e84de2cadd23fd12,
+    }
+  - {
+      path: days.2038.csv,
+      table: days,
+      rows: 365,
+      sha256: 125fa46d4988940df9736cb31c644cc0e4e72924c06f56dea9fd8b4ecc55f5a3,
+    }
+  - {
+      path: days.2039.csv,
+      table: days,
+      rows: 365,
+      sha256: c23394088f8cb0aee447204d66d4144a214f63ef5bc932a842e7cb56d31886c3,
+    }
+  - {
+      path: days.2040.csv,
+      table: days,
+      rows: 366,
+      sha256: deaa0b4ab8cc38f5c76217b23865c68dfe4f5344fa0571aeb9ab127c0a892e3b,
+    }
+  - {
+      path: days.2041.csv,
+      table: days,
+      rows: 365,
+      sha256: ef426887c8bbbfd4bed076008edb7a9721d16adb2c253bad9a950aa00c685238,
+    }
+  - {
+      path: days.2042.csv,
+      table: days,
+      rows: 365,
+      sha256: 41e32b99bbc491cfe1627fb3fa03f80a515f44e17ea8b82f475e46e8f3bf9fb8,
+    }
+  - {
+      path: days.2043.csv,
+      table: days,
+      rows: 365,
+      sha256: 2b1bd74a17eead45a539fc71d5a5afd7560e1f00b606c0726d7c7dc08c4375e7,
+    }
+  - {
+      path: days.2044.csv,
+      table: days,
+      rows: 366,
+      sha256: cae4a77e0074632a64bbf5425ee3f3bd2fc18070496049b6b6d9af5fd6800a0e,
+    }
+  - {
+      path: days.2045.csv,
+      table: days,
+      rows: 365,
+      sha256: 4f884128b7f4d030cd1b90f949dbae7d365ddff3884d099099b22a9a3fda61e1,
+    }
+  - {
+      path: days.2046.csv,
+      table: days,
+      rows: 365,
+      sha256: 34a8bee585210677af41ba807a9c7aa2fa0a6c8374b8b2b6c4ca7c64ba0b0d82,
+    }
+  - {
+      path: days.2047.csv,
+      table: days,
+      rows: 365,
+      sha256: 8d8fa7162666b2d866211b60eeda64063473d0caa4d99806e4725713e9038936,
+    }
+  - {
+      path: days.2048.csv,
+      table: days,
+      rows: 366,
+      sha256: c776692f11cf8a72e1717a9a34d93520b55a941626dc1c40c48ba3fe587a8b7a,
+    }
+  - {
+      path: days.2049.csv,
+      table: days,
+      rows: 365,
+      sha256: 18dd9e099a776ec4dc0deebb21c3798833c7dffbbcab174324a99c1a4d5c9d84,
+    }
+  - {
+      path: days.2050.csv,
+      table: days,
+      rows: 365,
+      sha256: 61838cc0c19641fa8c6bdf64502b817a796956e0a35adfe803e66d66421b2feb,
+    }

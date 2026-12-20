@@ -12,7 +12,7 @@
 | ID | 자료 | 제공 내용 | 활용 | 링크 | 비고 |
 | --- | --- | --- | --- | --- | --- |
 | DV-D01 | 한국천문연구원_음양력 정보 (OpenAPI) | 음력↔양력 변환, 윤달, **간지(세차·월·일진)**, 율리우스적일 | 음양력 변환과 일주 간지 검증 | [공공데이터포털](https://www.data.go.kr/data/15012679/openapi.do) | JSON·XML, 자동승인, 이용허락범위 제한 없음 |
-| DV-D02 | 한국천문연구원_특일 정보 (OpenAPI) | 국경일·공휴일·기념일·**24절기**·잡절 | 절기 날짜 검증 | [공공데이터포털](https://www.data.go.kr/data/15012690/openapi.do) | REST/XML, 무료, 개발계정 트래픽 10,000 |
+| DV-D02 | 한국천문연구원_특일 정보 (OpenAPI) | 국경일·공휴일·기념일·**24절기**·잡절. 24절기는 **1920~2028년**만 제공, 분 단위 `kst`(UTC+9 기준으로 보임) (2026-12-21 수집 확인) | 절기 날짜 검증 | [공공데이터포털](https://www.data.go.kr/data/15012690/openapi.do) | REST/XML, 무료, 개발계정 트래픽 10,000 |
 | DV-D03 | 한국천문연구원_출몰시각 정보 (OpenAPI) | 지역별 해·달 출몰 시각 | 진태양시 보정 검증 참고 | [공공데이터포털](https://www.data.go.kr/data/15012688/openapi.do) | 제공 항목은 명세 확인 |
 | DV-D04 | KASI 천문우주정보 — 달력자료 | 연도별 월력, 절기 시각 | **절입 시각(분 단위) 대조** | [astro.kasi.re.kr](https://astro.kasi.re.kr/life/post/calendarData) | 공식 발표 자료는 아님(공식은 월력요항) |
 | DV-D05 | KASI 천문우주정보 — OpenAPI 안내 | KASI 제공 API 목록과 이용 조건 | API 선택 | [astro.kasi.re.kr](https://astro.kasi.re.kr/information/pageView/31) | |

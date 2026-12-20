@@ -17,6 +17,9 @@
     "knowledge:check": "pnpm --filter @yeoksul/knowledge check",
     "knowledge:generate": "pnpm --filter @yeoksul/knowledge generate",
     "reference:check": "pnpm --filter @yeoksul/knowledge reference:check",
+    "reference:collect:lunar": "pnpm --filter @yeoksul/knowledge reference:collect:lunar",
+    "reference:collect:solar-terms": "pnpm --filter @yeoksul/knowledge reference:collect:solar-terms",
+    "reference:collect:timezone": "pnpm --filter @yeoksul/knowledge reference:collect:timezone",
     "kasi:ping": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env.local scripts/kasi-ping.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm reference:check && pnpm format:check"
   },

@@ -267,6 +267,7 @@ yeoksul/
 - (c) 표준시·서머타임 전이: IANA tz database `Asia/Seoul`(DV-D24)을 DV-D06~D09와 대조. **1908년 표준시 도입 일자**를 여기서 확정 (Q2)
 - 완료 조건: 데이터 파일마다 출처·수집일·범위 메타, 재수집 스크립트, 출처 간 불일치 목록
 - 형식: [data/reference 안내](../data/reference/README.md), [ADR-0003](adr/0003-reference-datasets.md). 수집 스크립트는 CSV와 `meta.yaml`(행 수·SHA-256·수집일·상태)을 함께 갱신하고 `pnpm reference:check`를 통과해야 한다
+- 결과: ✅ 완료 — 음양력·일진 1908~2050년 52,231일, 절입 시각 1920~2028년(KASI 제공 범위) 2,616개, 표준시 전이 28건(timeanddate와 일치, 국가기록원과 불일치 2건 기록). 표준시 도입일 1908-04-01 확정 ([T1.2 기록](tasks/T1.2-reference-data.md))
 
 **T1.3 천문 계산 방식 결정 (스파이크)**
 - 후보 A: astronomy-engine (DV-D25) — 라이선스, 번들 크기, 지원 연도 범위, 정확도 확인

@@ -42,6 +42,7 @@
 | 범위 밖 입력 | 입력 단계에서 이유와 함께 거절 | FR-IN-06 |
 
 > 표준시 도입 **정확한 일자**는 Wikipedia에 없습니다. PLAN T1.6에서 IANA tz database(`Asia/Seoul`)와 국내 자료를 대조해 확정합니다.
+> T1.2 확인(2026-12-21): **1908-04-01 00:00(지방시)** 에 UTC+8:30 표준시 도입 — IANA tzdata(DV-D24)와 timeanddate(DV-D07) 일치 ([T1.2 기록](tasks/T1.2-reference-data.md)).
 
 ---
 

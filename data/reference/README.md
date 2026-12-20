@@ -4,6 +4,7 @@
 
 - 설계 결정: [ADR-0003](../../docs/adr/0003-reference-datasets.md) · TASK: [T0.12](../../docs/tasks/T0.12-reference-datasets.md)
 - 검사: `pnpm reference:check` (`pnpm check`에 포함)
+- 수집: `pnpm reference:collect:lunar`, `pnpm reference:collect:solar-terms`, `pnpm reference:collect:timezone` (스크립트: `packages/knowledge/scripts/reference/`)
 
 ## 1. 구조
 
@@ -29,9 +30,9 @@ data/reference/
 | `id`, `title` | 데이터셋 ID(폴더 이름), 제목 |
 | `purpose` | 무엇을 검증하는 데 쓰는지 (예: NFR-ACC-01) |
 | `status` | `planned`(계획) / `collected`(수집됨) / `verified`(다른 출처와 대조 완료) |
-| `collection.method` | `api` / `download`(파일 내려받기·변환) / `manual`(수작업 입력) |
+| `collection.method` | `api` / `download`(파일 내려받기·변환) / `derived`(다른 데이터·라이브러리에서 계산) / `manual`(수작업 입력) |
 | `collection.procedure` | 수집 절차 설명 |
-| `collection.script` | 재수집 스크립트 경로 (`api`·`download`는 수집 후 필수) |
+| `collection.script` | 재수집 스크립트 경로 (`api`·`download`·`derived`는 수집 후 필수) |
 | `collection.collectedAt` | 수집일 `YYYY-MM-DD` (수집 후 필수) |
 | `coverage` | 범위 (예: `1908-01-01 ~ 2050-12-31 양력 날짜`) |
 | `license` | 이용 조건 |
@@ -45,7 +46,7 @@ data/reference/
 | 상태 | 출처 | 파일 | 수집일·스크립트 |
 | --- | --- | --- | --- |
 | `planned` | `sources` 또는 `references`에 계획한 출처가 하나 이상 | 없어야 함 | 수집일 없음 |
-| `collected`·`verified` | `sources` 하나 이상 | 하나 이상 | 수집일 필수, `api`·`download`는 스크립트가 실제로 있어야 함 |
+| `collected`·`verified` | `sources` 하나 이상 | 하나 이상 | 수집일 필수, `api`·`download`·`derived`는 스크립트가 실제로 있어야 함 |
 
 - 행 수와 SHA-256은 수집 스크립트가 파일을 쓸 때 함께 기록한다. 손으로 고친 파일은 검사에서 체크섬 불일치로 드러난다.
 - `verified`는 다른 출처와 대조를 마쳤다는 뜻이며, 대조 중 찾은 차이는 `discrepancies`에 남긴다 (예: 서머타임 날짜가 출처마다 다른 경우, NFR-ACC-06).
@@ -63,7 +64,7 @@ data/reference/
 | `boolean` | `true`, `false` |
 | `date` | `1908-04-01` |
 | `local-datetime` | `2019-02-04T12:14` (출처가 준 현지 시각 그대로, 시간대 없음) |
-| `utc-datetime` | `1961-08-09T15:00Z` |
+| `utc-datetime` | `1961-08-09T15:00Z`, `1908-03-31T15:32:08Z` (초는 필요할 때만) |
 | `ganji` | `甲子` (육십갑자 60개 중 하나) |
 | `source-id` | `SJ-B24` (resource 자료 ID 형식) |
 
@@ -84,8 +85,8 @@ data/reference/
 
 ### 4.3 `timezone-transitions` — 표준시·서머타임 전이 (T1.2(c))
 
-- 출처: IANA tz database `Asia/Seoul` (DV-D24). 대조: DV-D06~D09.
-- 표 `transitions`: 전이 순간(UTC), 전이 후 UTC 오프셋(분), 서머타임 여부, 약칭.
+- 출처: IANA tz database `Asia/Seoul` (DV-D24). 파일을 내려받지 않고 Node 내장 ICU의 tzdata(버전을 `note`에 기록)에서 오프셋이 바뀌는 순간을 계산한다 (`derived`). 대조: DV-D06~D09.
+- 표 `transitions`: 전이 순간(UTC), 전이 전·후 UTC 오프셋(초), 서머타임 여부, 약칭. 1908년 이전 지방시(LMT)는 UTC+8:27:52라 초 단위로 적는다.
 - 출처 사이에 날짜가 다르면 `discrepancies`에 남기고, 엔진은 그 구간을 경계 안내 대상에 넣는다 (NFR-ACC-06). 1908년 표준시 도입 일자는 여기서 확정한다 (Q2).
 
 ### 4.4 `textbook-charts` — 교재 예제 명조 (Phase 2)

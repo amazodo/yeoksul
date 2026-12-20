@@ -61,8 +61,8 @@ const SEXAGENARY_NAMES = new Set(
 /** 로컬 일시 YYYY-MM-DDTHH:MM */
 const LOCAL_DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 
-/** UTC 일시 YYYY-MM-DDTHH:MMZ */
-const UTC_DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}Z$/;
+/** UTC 일시 YYYY-MM-DDTHH:MM(:SS)Z — 지방시(LMT) 전이처럼 초 단위 순간이 있다 */
+const UTC_DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/;
 
 /** 정수 */
 const INTEGER_PATTERN = /^-?\d+$/;

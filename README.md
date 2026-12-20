@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002·0003 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.2 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -235,6 +235,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm knowledge:check` | 지식 데이터 검증 (출처 자료 ID·스키마·참조) + 생성 파일 최신 여부 |
 | `pnpm knowledge:generate` | 지식 데이터 YAML → `packages/knowledge/src/generated/knowledge.ts` 생성 |
 | `pnpm reference:check` | 기준 데이터(`data/reference/`) 메타·출처·체크섬·CSV 형식 검사 |
+| `pnpm reference:collect:lunar` 등 | 기준 데이터 재수집 (`:lunar`·`:solar-terms`는 API 인증키 필요, `:timezone`은 내장 tzdata) |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
@@ -295,7 +296,8 @@ yeoksul/
 - [x] T0.12 검증 데이터셋 설계 — `data/reference/` 5개 데이터셋 메타, `pnpm reference:check` ([기록](docs/tasks/T0.12-reference-datasets.md))
 - [x] **M0 지식 기반 달성** (2026-12-20)
 - [x] T1.1 엔진 패키지 골격·공용 타입 — 입력·옵션·4주·결과·오류 타입 ([기록](docs/tasks/T1.1-engine-skeleton.md))
-- [ ] T1.2 기준 데이터 수집 (KASI 음양력·일진·절입, 표준시 전이)
+- [x] T1.2 기준 데이터 수집 — 음양력·일진 52,231일, 절입 시각 1920~2028년, 표준시 전이 28건 ([기록](docs/tasks/T1.2-reference-data.md))
+- [ ] T1.3 천문 계산 방식 결정 (스파이크)
 
 ### 확정된 결정 사항
 
@@ -312,7 +314,7 @@ yeoksul/
 | 로그인·저장 | 나중에 개발 (v1 초기 범위 제외) | 2026-12-13 |
 | 진태양시 균시차 | 반영하지 않음 — 경도 보정만 | 2026-12-13 |
 | 네이버 카페 자료 | 수집하지 않음 | 2026-12-13 |
-| 지원 연도 범위 (Q2) | 출생일 1908년 표준시 도입일 ~ 2050-12-31, 절기 계산 1900~2150년 | 2026-12-13 |
+| 지원 연도 범위 (Q2) | 출생일 1908년 표준시 도입일(**1908-04-01**, T1.2 확인) ~ 2050-12-31, 절기 계산 1900~2150년 | 2026-12-13 |
 | 지장간 테이블 (Q4) | 현대 보편표 기본, 『연해자평』 월률분야지도 대안, 격국은 투간 기준 | 2026-12-13 |
 | 신살 범위 (Q6) | 1군 8종 기본 표시, 2군 전문가 모드, 삼재·조객·상문 제외 | 2026-12-13 |
 | 원격 저장소 | GitHub `amazodo/yeoksul` | 2026-12-13 |
