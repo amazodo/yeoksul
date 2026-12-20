@@ -1,0 +1,15 @@
+# 삼합 — 생지·왕지·묘지 세 지지가 한 오행의 국(局)을 이룬다
+kind: table
+id: branch-three-combinations
+title: 삼합
+description: '세 지지가 모여 한 오행의 국을 이룬다. 행마다 생지(장생)·왕지(제왕)·묘지(묘) 순서로 적는다. 『삼명통회』는 辰戌丑未가 모두 있으면 토국으로 논한다고 했으나 이 표에는 넣지 않았다. 두 지지만 있는 반합 등의 판단은 원국 분석에서 다룬다.'
+sources:
+  - { id: DV-D29, locator: '卷二 「論支元三合」' }
+  - { id: SJ-P38, locator: 'p.150 표5' }
+  - { id: CM-D09, locator: '「組合」 地支三合' }
+  - { id: SJ-P17, locator: 'p.264 (삼합의 생·왕·묘)' }
+rows:
+  - { branches: [亥, 卯, 未], element: wood }
+  - { branches: [寅, 午, 戌], element: fire }
+  - { branches: [巳, 酉, 丑], element: metal }
+  - { branches: [申, 子, 辰], element: water }

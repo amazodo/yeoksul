@@ -1,0 +1,19 @@
+# 천간합 — 합하는 두 천간과 합화 오행
+kind: table
+id: stem-combinations
+title: 천간합
+description: '음양이 다른 두 천간이 부부처럼 합한다(『오행대의』: 己爲甲妻). 조건이 맞으면 합화 오행으로 바뀌며, 합화의 성립 조건(월령 등)은 원국 분석에서 다룬다. 『삼명통회』는 甲己를 중정지합(中正之合), 乙庚을 인의지합(仁義之合), 丙辛을 위제지합(威制之合), 丁壬을 음닉지합(淫慝之合), 戊癸를 무정지합(無情之合)이라 했다.'
+sources:
+  - {
+      id: DV-D29,
+      locator: '卷二 「論十干合」(합의 이름), 「論十干化氣」(甲己化土·乙庚化金·丙辛化水·丁壬化木·戊癸化火)',
+    }
+  - { id: CM-D10, locator: '「組合」 天干化合' }
+  - { id: CM-D06, locator: '「論合」 干合 (오행 표기 없음)' }
+  - { id: CM-D01, locator: '「간 사이의 상호작용」 간합 5조' }
+rows:
+  - { pair: [甲, 己], element: earth }
+  - { pair: [乙, 庚], element: metal }
+  - { pair: [丙, 辛], element: water }
+  - { pair: [丁, 壬], element: wood }
+  - { pair: [戊, 癸], element: fire }

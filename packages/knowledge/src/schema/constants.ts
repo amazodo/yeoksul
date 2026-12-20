@@ -111,6 +111,26 @@ export const TWELVE_STAGES_VARIANTS = [
 /** 12운성 기본 변형 */
 export const DEFAULT_TWELVE_STAGES_VARIANT = 'yin-reverse';
 
+/** 방합(방국)의 방위 — 출처: SJ-P38 p.150 표5, CM-D09 「三會」 */
+export const CARDINAL_DIRECTIONS = ['east', 'south', 'west', 'north'] as const;
+
+/**
+ * 지지 형의 묶음 — 출처: SJ-P38 p.154 표7, CM-D06 「論刑」
+ * insasin: 寅巳申 삼형 / chuksulmi: 丑戌未 삼형 / jamyo: 子卯 상형 / jahyeong: 辰午酉亥 자형.
+ * 묶음 이름(무은지형·시세지형 등)은 문헌마다 달라서 용어집에서 문헌별로 보여 준다.
+ */
+export const PUNISHMENT_GROUPS = ['insasin', 'chuksulmi', 'jamyo', 'jahyeong'] as const;
+
+/**
+ * 지지 파(破) 테이블 변형
+ * modern-common: 6쌍 (기본, CM-D09)
+ * sammyeong-tonghoe: 『삼명통회』 「破煞」 4쌍 — 합이 되는 寅亥·巳申을 뺀다 (DV-D29 卷三)
+ */
+export const BRANCH_DESTRUCTIONS_VARIANTS = ['modern-common', 'sammyeong-tonghoe'] as const;
+
+/** 지지 파 기본 변형 */
+export const DEFAULT_BRANCH_DESTRUCTIONS_VARIANT = 'modern-common';
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
@@ -124,6 +144,9 @@ export type HiddenStemsVariant = (typeof HIDDEN_STEMS_VARIANTS)[number];
 export type TwelveStage = (typeof TWELVE_STAGES)[number];
 export type StageDirection = (typeof STAGE_DIRECTIONS)[number];
 export type TwelveStagesVariant = (typeof TWELVE_STAGES_VARIANTS)[number];
+export type CardinalDirection = (typeof CARDINAL_DIRECTIONS)[number];
+export type PunishmentGroup = (typeof PUNISHMENT_GROUPS)[number];
+export type BranchDestructionsVariant = (typeof BRANCH_DESTRUCTIONS_VARIANTS)[number];
 
 /** 원 한 바퀴 각도 */
 export const FULL_CIRCLE_DEGREES = 360;

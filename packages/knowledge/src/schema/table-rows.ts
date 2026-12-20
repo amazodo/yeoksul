@@ -7,6 +7,15 @@ import {
   solarTermRowSchema,
 } from './rows/ganji';
 import { hiddenStemRowSchema } from './rows/hidden-stems';
+import {
+  branchCombinationRowSchema,
+  branchDirectionalCombinationRowSchema,
+  branchPairRowSchema,
+  branchPunishmentRowSchema,
+  branchThreeCombinationRowSchema,
+  stemCombinationRowSchema,
+  stemPairRowSchema,
+} from './rows/relations';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
 
@@ -24,6 +33,16 @@ export const TABLE_ROW_SCHEMAS = {
   'hidden-stems': hiddenStemRowSchema,
   'twelve-stage-names': twelveStageNameRowSchema,
   'twelve-stages': twelveStageStartRowSchema,
+  'stem-combinations': stemCombinationRowSchema,
+  'stem-clashes': stemPairRowSchema,
+  'branch-six-combinations': branchCombinationRowSchema,
+  'branch-three-combinations': branchThreeCombinationRowSchema,
+  'branch-directional-combinations': branchDirectionalCombinationRowSchema,
+  'branch-clashes': branchPairRowSchema,
+  'branch-punishments': branchPunishmentRowSchema,
+  'branch-destructions': branchPairRowSchema,
+  'branch-harms': branchPairRowSchema,
+  'branch-wonjin': branchPairRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

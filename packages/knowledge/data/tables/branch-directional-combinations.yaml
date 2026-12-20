@@ -1,0 +1,13 @@
+# 방합(방국) — 같은 방위의 세 지지가 그 방위의 오행 국을 이룬다
+kind: table
+id: branch-directional-combinations
+title: 방합
+description: '같은 계절·방위의 세 지지가 모여 그 방위의 오행 국을 이룬다(방국, 三會). 행마다 계절 순서(맹·중·계)로 적는다.'
+sources:
+  - { id: SJ-P38, locator: 'p.150 표5' }
+  - { id: CM-D09, locator: '「組合」 地支三會' }
+rows:
+  - { branches: [寅, 卯, 辰], element: wood, direction: east }
+  - { branches: [巳, 午, 未], element: fire, direction: south }
+  - { branches: [申, 酉, 戌], element: metal, direction: west }
+  - { branches: [亥, 子, 丑], element: water, direction: north }

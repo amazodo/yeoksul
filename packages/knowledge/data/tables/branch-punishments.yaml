@@ -1,0 +1,24 @@
+# 지지 형 — 삼합이 같은 자리의 방합을 만나 생기는 관계 (방향 있음)
+kind: table
+id: branch-punishments
+title: 지지 형
+description: '삼합이 방합을 만나 기세가 지나치게 강해지면 같은 자리끼리 형이 된다: 수국(申子辰) + 목방(寅卯辰), 화국(寅午戌) + 화방(巳午未), 금국(巳酉丑) + 금방(申酉戌), 목국(亥卯未) + 수방(亥子丑). from이 to를 형하며, 辰·午·酉·亥는 스스로 형한다(자형). 묶음 이름은 문헌마다 다르다 — 『삼명통회』: 寅巳申 무은지형·丑戌未 시세지형·子卯 무례지형 / 『연해자평』: 寅巳申 시세지형·丑戌未 무은지형 / 그 밖에 寅巳申 지세지형·丑戌未 무례지형·子卯 무은지형으로 보는 설도 있다.'
+sources:
+  - { id: SJ-P38, locator: 'p.149~155 (표5 형의 생성관계, 표7 지지형의 종류)' }
+  - { id: CM-D06, locator: '「論刑」' }
+  - { id: DV-D29, locator: '卷二 「論三刑」' }
+  - { id: CM-D09, locator: '「組合」 地支相刑' }
+references: [SJ-B01]
+rows:
+  - { from: 寅, to: 巳, group: insasin }
+  - { from: 巳, to: 申, group: insasin }
+  - { from: 申, to: 寅, group: insasin }
+  - { from: 丑, to: 戌, group: chuksulmi }
+  - { from: 戌, to: 未, group: chuksulmi }
+  - { from: 未, to: 丑, group: chuksulmi }
+  - { from: 子, to: 卯, group: jamyo }
+  - { from: 卯, to: 子, group: jamyo }
+  - { from: 辰, to: 辰, group: jahyeong }
+  - { from: 午, to: 午, group: jahyeong }
+  - { from: 酉, to: 酉, group: jahyeong }
+  - { from: 亥, to: 亥, group: jahyeong }

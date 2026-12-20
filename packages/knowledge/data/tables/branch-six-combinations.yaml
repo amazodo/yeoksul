@@ -1,0 +1,20 @@
+# 지지 육합 — 양지와 음지의 합과 합화 오행
+kind: table
+id: branch-six-combinations
+title: 지지 육합
+description: '양지와 음지가 짝을 이루어 합한다. 해와 달이 만나는 자리(日月會次)와 그달의 월건이 짝이 된다는 설명이 『오행대의』·『삼명통회』에 있다. 두 고전 원문은 쌍만 들고 합화 오행은 적지 않았으므로 오행은 현대 통용표(CM-D09)를 따른다. 합화의 성립 조건은 원국 분석에서 다룬다.'
+sources:
+  - { id: CM-D06, locator: '「論合」 支合 (日月行次之所合)' }
+  - { id: DV-D29, locator: '卷二 「論支元六合」' }
+  - { id: CM-D09, locator: '「組合」 地支六合 (합화 오행)' }
+rows:
+  - { pair: [子, 丑], element: earth }
+  - { pair: [寅, 亥], element: wood }
+  - { pair: [卯, 戌], element: fire }
+  - { pair: [辰, 酉], element: metal }
+  - { pair: [巳, 申], element: water }
+  - pair: [午, 未]
+    element: earth
+    note: '午未의 오행을 적은 자료는 아직 CM-D09("午未為陰陽中正合化土")뿐이다. 다른 견해가 있는지는 서적으로 확인할 예정이다.'
+    sources:
+      - { id: CM-D09, locator: '「組合」 地支六合' }

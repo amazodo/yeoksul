@@ -1,0 +1,13 @@
+# 지지 파 — 『삼명통회』 「破煞」 4쌍 (대안 변형)
+kind: table
+id: branch-destructions
+variant: sammyeong-tonghoe
+title: 지지 파 (『삼명통회』 4쌍)
+description: '『삼명통회』 「破煞」은 卯午·丑辰·子酉·未戌만 파로 들고, 寅申巳亥는 합이 되므로 취하지 않는다고 했다("惟寅申巳亥原破却三合故不取"). 그래서 육합이기도 한 寅亥·巳申이 빠진다.'
+sources:
+  - { id: DV-D29, locator: '卷三 「總論諸神煞」 破煞' }
+rows:
+  - { pair: [子, 酉] }
+  - { pair: [丑, 辰] }
+  - { pair: [卯, 午] }
+  - { pair: [未, 戌] }

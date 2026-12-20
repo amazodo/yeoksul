@@ -1,0 +1,16 @@
+# 지지 파 — 현대 통용 6쌍 (기본 변형)
+kind: table
+id: branch-destructions
+variant: modern-common
+title: 지지 파 (6쌍)
+description: '현대에 통용되는 6쌍. 『삼명통회』 「破煞」이 寅申巳亥는 본래 파이나 합이 되어 취하지 않는다고 한 것으로 보아 6쌍을 전제한 개념이 있었다. 다만 6쌍을 그대로 나열한 고전 원문은 아직 찾지 못했다. 『오행대의』 「論衝破」의 파는 충하는 쌍을 나눈 다른 개념이다.'
+sources:
+  - { id: CM-D09, locator: '「組合」 地支相破' }
+  - { id: DV-D29, locator: '卷三 「破煞」 (寅申巳亥는 본래 파)' }
+rows:
+  - { pair: [子, 酉] }
+  - { pair: [丑, 辰] }
+  - { pair: [寅, 亥] }
+  - { pair: [卯, 午] }
+  - { pair: [巳, 申] }
+  - { pair: [未, 戌] }

@@ -52,7 +52,8 @@
 | ID | 자료 | 내용 | 링크 | 비고 |
 | --- | --- | --- | --- | --- |
 | DV-D13 | 中國哲學書電子化計劃 (ctext.org) — 『周易』 | 64괘 경문, 십익(계사전·상전·설괘전 등), Legge 영역 병기. **CTP API·OAI-PMH 제공** | [周易](https://ctext.org/book-of-changes/zh) · [도구·API](https://ctext.org/tools/zh) | 이용 조건은 사이트 확인 |
-| DV-D14 | 維基文庫 — 『淵海子平大全』 | 연해자평 원문 | [zh.wikisource](https://zh.wikisource.org/zh-hant/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8) | 미완성(일부만 입력) |
+| DV-D14 | 維基文庫 — 『淵海子平大全』 | 연해자평 원문 | [zh.wikisource](https://zh.wikisource.org/zh-hant/%E6%B7%B5%E6%B5%B7%E5%AD%90%E5%B9%B3%E5%A4%A7%E5%85%A8) | 미완성(일부만 입력). 「淵海子平」 문서로 넘어감. 지지 형·파·해 편은 입력되어 있지 않음 (2026-12-20 확인) |
+| DV-D29 | 維基文庫 — 『三命通會』 (四庫全書本) | 萬民英 원문. 卷二 「論十干合」·「論十干化氣」(甲己化土 등)·「論支元六合」·「論支元三合」·「論六害」·「論三刑」·「論衝擊」, 卷三 「破煞」(卯午·丑辰·子酉·未戌, 寅申巳亥 제외)·「論元辰」 | [卷二](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B702) · [卷三](https://zh.wikisource.org/wiki/%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B703) | 2026-12-20 확인. 원문은 己 대신 巳 등 이체·오자가 있음. 번역본은 SJ-B16 |
 
 ---
 
