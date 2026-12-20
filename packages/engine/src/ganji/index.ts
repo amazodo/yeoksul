@@ -1,4 +1,5 @@
 export * from './attributes';
+export * from './gongmang';
 export * from './hidden-stems';
 export * from './relations';
 export * from './sexagenary';
