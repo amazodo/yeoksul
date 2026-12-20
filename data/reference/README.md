@@ -1,0 +1,112 @@
+# 기준 데이터 (골든 테스트용)
+
+엔진 계산 결과를 대조할 **기준 데이터**를 모아 두는 곳입니다. 지식 데이터(`packages/knowledge/data/`)가 "규칙과 표"라면, 이 폴더는 "정답이 알려진 사례"입니다.
+
+- 설계 결정: [ADR-0003](../../docs/adr/0003-reference-datasets.md) · TASK: [T0.12](../../docs/tasks/T0.12-reference-datasets.md)
+- 검사: `pnpm reference:check` (`pnpm check`에 포함)
+
+## 1. 구조
+
+```
+data/reference/
+├── README.md
+├── kasi-lunar/             meta.yaml + days.<연도>.csv       음양력·일진 (T1.2)
+├── kasi-solar-terms/       meta.yaml + solar-terms.csv       절입 시각 (T1.2)
+├── timezone-transitions/   meta.yaml + transitions.csv       표준시·서머타임 전이 (T1.2)
+├── textbook-charts/        meta.yaml + charts.csv + judgments.csv   교재 예제 명조 (Phase 2)
+└── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
+```
+
+- 데이터셋 하나 = 폴더 하나. 폴더 이름이 데이터셋 ID다 (`meta.yaml`의 `id`와 같아야 한다).
+- 데이터 파일은 CSV이고, 이름은 `<표 이름>.csv` 또는 나눠 담을 때 `<표 이름>.<조각>.csv`(예: `days.1908.csv`)다.
+- 폴더 안의 모든 CSV는 `meta.yaml`의 `files`에 적혀 있어야 한다.
+
+## 2. 메타 형식 (`meta.yaml`)
+
+| 필드 | 뜻 |
+| --- | --- |
+| `kind` | 항상 `referenceDataset` |
+| `id`, `title` | 데이터셋 ID(폴더 이름), 제목 |
+| `purpose` | 무엇을 검증하는 데 쓰는지 (예: NFR-ACC-01) |
+| `status` | `planned`(계획) / `collected`(수집됨) / `verified`(다른 출처와 대조 완료) |
+| `collection.method` | `api` / `download`(파일 내려받기·변환) / `manual`(수작업 입력) |
+| `collection.procedure` | 수집 절차 설명 |
+| `collection.script` | 재수집 스크립트 경로 (`api`·`download`는 수집 후 필수) |
+| `collection.collectedAt` | 수집일 `YYYY-MM-DD` (수집 후 필수) |
+| `coverage` | 범위 (예: `1908-01-01 ~ 2050-12-31 양력 날짜`) |
+| `license` | 이용 조건 |
+| `tables` | 표 정의: 이름, 설명, 열 목록(이름·형식·설명·`optional`) |
+| `files` | 데이터 파일: 경로, 표 이름, 행 수, SHA-256 |
+| `discrepancies` | 출처 사이의 불일치 목록 (설명, 출처, 처리) |
+| `sources` / `references` / `note` | 지식 데이터와 같은 출처 규칙 — `sources`는 확인한 자료, `references`는 확인하지 못한 자료 |
+
+### 상태별 규칙 (검사기가 확인)
+
+| 상태 | 출처 | 파일 | 수집일·스크립트 |
+| --- | --- | --- | --- |
+| `planned` | `sources` 또는 `references`에 계획한 출처가 하나 이상 | 없어야 함 | 수집일 없음 |
+| `collected`·`verified` | `sources` 하나 이상 | 하나 이상 | 수집일 필수, `api`·`download`는 스크립트가 실제로 있어야 함 |
+
+- 행 수와 SHA-256은 수집 스크립트가 파일을 쓸 때 함께 기록한다. 손으로 고친 파일은 검사에서 체크섬 불일치로 드러난다.
+- `verified`는 다른 출처와 대조를 마쳤다는 뜻이며, 대조 중 찾은 차이는 `discrepancies`에 남긴다 (예: 서머타임 날짜가 출처마다 다른 경우, NFR-ACC-06).
+
+## 3. CSV 규칙
+
+- UTF-8, 줄바꿈 LF, 첫 줄은 헤더(메타의 열 이름을 순서대로), 쉼표로 구분
+- 값에 쉼표·따옴표·줄바꿈을 넣지 않는다 (따옴표 없는 단순 CSV)
+- 빈 칸은 `optional: true`인 열에만 허용
+
+| 열 형식 | 예 |
+| --- | --- |
+| `text` | `입춘` |
+| `integer` | `-3`, `2050` |
+| `boolean` | `true`, `false` |
+| `date` | `1908-04-01` |
+| `local-datetime` | `2019-02-04T12:14` (출처가 준 현지 시각 그대로, 시간대 없음) |
+| `utc-datetime` | `1961-08-09T15:00Z` |
+| `ganji` | `甲子` (육십갑자 60개 중 하나) |
+| `source-id` | `SJ-B24` (resource 자료 ID 형식) |
+
+## 4. 데이터셋별 수집 방법
+
+### 4.1 `kasi-lunar` — 음양력·일진 (T1.2(a))
+
+- 출처: 한국천문연구원 음양력 정보 `getLunCalInfo` (DV-D01). 월 단위로 요청한다 (1908~2050년 약 1,716회).
+- 표 `days`: 양력 날짜, 음력 연·월·일, 윤달 여부, 일진(`lunIljin`), 율리우스적일.
+- 세차(`lunSecha`)는 음력 설 기준이라 사주 연주와 다르므로 저장하지 않는다. 월건(`lunWolgeon`)은 절기 기준인지 확인되기 전까지 저장하지 않는다 ([KASI 요약](../../docs/kasi-openapi.md)).
+- 파일: 연도별 `days.<연도>.csv`.
+
+### 4.2 `kasi-solar-terms` — 절입 시각 (T1.2(b))
+
+- 출처: 한국천문연구원 특일 정보 `get24DivisionsInfo` (DV-D02). `kst`(시각)와 `sunLongitude`(황경)를 준다. 제공 연도 범위를 먼저 조사하고, 범위가 좁으면 확보한 연도만 기준값으로 쓴다.
+- 대조: KASI 천문우주정보 달력자료 (DV-D04).
+- 표 `solar-terms`: 절기 이름, 태양 황경, 출처가 준 한국 시각(`local-datetime`). `kst` 값 끝의 공백은 지운다. 과거 표준시(UTC+8:30 등) 구간에서 이 시각이 어느 표준시 기준인지는 T1.2에서 확인해 `note`에 적는다.
+
+### 4.3 `timezone-transitions` — 표준시·서머타임 전이 (T1.2(c))
+
+- 출처: IANA tz database `Asia/Seoul` (DV-D24). 대조: DV-D06~D09.
+- 표 `transitions`: 전이 순간(UTC), 전이 후 UTC 오프셋(분), 서머타임 여부, 약칭.
+- 출처 사이에 날짜가 다르면 `discrepancies`에 남기고, 엔진은 그 구간을 경계 안내 대상에 넣는다 (NFR-ACC-06). 1908년 표준시 도입 일자는 여기서 확정한다 (Q2).
+
+### 4.4 `textbook-charts` — 교재 예제 명조 (Phase 2)
+
+- 출처: 입문서의 예제 명조 (SJ-B24, SJ-B27 등). 서적을 확보한 뒤 수작업으로 입력한다.
+- 표 `charts`: 사례 ID, 자료 ID, 쪽, 성별, 출생 일시(책에 있으면), 네 기둥 간지.
+- 표 `judgments`: 사례 ID, 판단 항목, 값, 쪽 (한 판단이 한 행). 판단 항목과 값의 어휘는 Phase 2에서 지식 데이터의 기호 어휘(십신·12운성 ID 등)로 정한다.
+
+### 4.5 `classical-charts` — 고전 수록 명조 (Phase 3)
+
+- 출처: 『궁통보감』 수록 명조 252개 (SJ-B12), 『적천수천미』 명조 분석 (SJ-P11) 등. 고전 원문은 공개 원문 DB로 대조한다.
+- 표는 `textbook-charts`와 같다. 판단 항목은 용신·격국·강약 등이며, 일치율을 측정해 기준선을 기록한다 (PRD 11절).
+
+## 5. 원칙
+
+- **저작권**: 번역서·해설서의 문장을 옮기지 않는다. 명조(8글자)·출생 정보·판단 결과(정해진 어휘)와 쪽 번호만 기록한다 (PRD 11절).
+- **개인정보**: 실존 인물의 이름은 적지 않고 사례 ID만 쓴다.
+- **인증키**: 수집 스크립트는 공공데이터포털 키를 `.env.local`에서 읽고, 데이터·메타·로그에 남기지 않는다.
+- **재현성**: `api`·`download` 데이터는 스크립트로 다시 만들 수 있어야 하고, 같은 입력이면 같은 파일(같은 체크섬)이 나와야 한다.
+
+## 6. 골든 테스트에서 쓰기
+
+- 테스트 파일(`*.test.ts`)에서 `node:fs`로 CSV를 읽는다 (패키지 소스 `src`에서는 Node 모듈을 쓰지 않는다).
+- 상태가 `collected`·`verified`인 데이터셋만 대조에 쓴다. `planned`이면 테스트를 건너뛰고 그 사실을 출력한다.

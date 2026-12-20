@@ -1,0 +1,33 @@
+# 고전 수록 명조 — 용신·격국 판단 테스트셋 (Phase 3에서 입력)
+kind: referenceDataset
+id: classical-charts
+title: 고전 수록 명조
+purpose: '용신·격국·강약 판단의 일치율 측정과 기준선 기록 (PRD 11절)'
+status: planned
+collection:
+  method: manual
+  procedure: '고전 수록 명조를 수작업으로 입력하고, 공개 원문 DB로 간지를 대조한다. 명조·판단 결과와 위치만 적고 번역서 문장은 옮기지 않는다. 판단 항목은 용신·격국·강약 등이며 어휘는 Phase 3에서 정한다.'
+coverage: '『궁통보감』 수록 명조 252개, 『적천수천미』 명조 등 (자료 확보 후 확정)'
+license: '번역서 문장은 옮기지 않고 명조·판단 결과·위치만 기록한다 (PRD 11절)'
+tables:
+  - name: charts
+    description: '명조 하나에 한 행'
+    columns:
+      - { name: caseId, type: text, description: '사례 ID (예: sj-b12-001)' }
+      - { name: source, type: source-id, description: '자료 ID' }
+      - { name: locator, type: text, description: '권·편·쪽 등 위치' }
+      - { name: sex, type: text, description: 'male 또는 female', optional: true }
+      - { name: birth, type: local-datetime, description: '자료에 적힌 출생 일시', optional: true }
+      - { name: birthCalendar, type: text, description: 'solar 또는 lunar', optional: true }
+      - { name: yearPillar, type: ganji, description: '연주' }
+      - { name: monthPillar, type: ganji, description: '월주' }
+      - { name: dayPillar, type: ganji, description: '일주' }
+      - { name: hourPillar, type: ganji, description: '시주 (모르면 빈 칸)', optional: true }
+  - name: judgments
+    description: '판단 하나에 한 행'
+    columns:
+      - { name: caseId, type: text, description: '사례 ID' }
+      - { name: item, type: text, description: '판단 항목 코드 (Phase 3에서 어휘 확정)' }
+      - { name: value, type: text, description: '판단 값 (기호 어휘)' }
+      - { name: locator, type: text, description: '권·편·쪽 등 위치' }
+references: [SJ-B12, SJ-P11]

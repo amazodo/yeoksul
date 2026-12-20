@@ -16,8 +16,9 @@
     "format:check": "prettier --check .",
     "knowledge:check": "pnpm --filter @yeoksul/knowledge check",
     "knowledge:generate": "pnpm --filter @yeoksul/knowledge generate",
+    "reference:check": "pnpm --filter @yeoksul/knowledge reference:check",
     "kasi:ping": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env.local scripts/kasi-ping.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm format:check"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm reference:check && pnpm format:check"
   },
   "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
   "devDependencies": {

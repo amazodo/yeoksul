@@ -1,0 +1,26 @@
+# KASI 음양력·일진 — 일진·음양력 변환 골든 테스트 (T1.2(a)에서 수집)
+kind: referenceDataset
+id: kasi-lunar
+title: KASI 음양력·일진
+purpose: '일진(NFR-ACC-01)과 음양력 변환·윤달(NFR-ACC-02) 골든 테스트'
+status: planned
+collection:
+  method: api
+  procedure: '공공데이터포털 음양력 정보 getLunCalInfo를 월 단위(solDay 생략)로 1908-01 ~ 2050-12 요청한다(약 1,716회, 초당 30건 이하). 인증키는 .env.local의 DATA_GO_KR_SERVICE_KEY에서 읽고 어디에도 저장하지 않는다. 응답 가운데 아래 열에 해당하는 값만 저장하고, 연도별 파일(days.<연도>.csv)로 쓴다.'
+  script: scripts/reference/collect-kasi-lunar.ts
+coverage: '1908-01-01 ~ 2050-12-31 양력 날짜 (지원 연도 범위, Q2)'
+license: '공공데이터포털 이용허락범위에 따름 (DV-D01)'
+tables:
+  - name: days
+    description: '양력 날짜 하나에 한 행'
+    columns:
+      - { name: solarDate, type: date, description: '양력 날짜' }
+      - { name: lunarYear, type: integer, description: '음력 연도 (lunYear)' }
+      - { name: lunarMonth, type: integer, description: '음력 월 (lunMonth)' }
+      - { name: lunarDay, type: integer, description: '음력 일 (lunDay)' }
+      - { name: leapMonth, type: boolean, description: '윤달 여부 (lunLeapmonth가 윤이면 true)' }
+      - { name: dayGanji, type: ganji, description: '일진 (lunIljin에서 한자 간지만 뽑음)' }
+      - { name: julianDay, type: integer, description: '율리우스적일 (solJd)' }
+sources:
+  - { id: DV-D01, locator: '음양력 정보 활용가이드 v1.1 getLunCalInfo (docs/kasi-openapi.md 2절)' }
+note: '세차(lunSecha)는 음력 설 기준이라 사주 연주와 다르고, 월건(lunWolgeon)은 절기 기준인지 확인되지 않아 저장하지 않는다.'

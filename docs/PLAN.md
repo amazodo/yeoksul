@@ -205,8 +205,11 @@ yeoksul/
 - 작업: 데이터셋별 수집 방법 — KASI 음양력·일진(T1.2), 절입 시각(T1.2), 교재 예제 명조(Phase 2), 고전 수록 명조(Phase 3)
 - 원칙: 번역서 문장은 옮기지 않고 명조(8글자)와 판단 결과만 기록 (PRD 11절)
 - 완료 조건: 설계 문서와 빈 디렉터리 구조, 메타 스키마
+- 결과: ✅ 완료 — `data/reference/` 데이터셋 5개(`meta.yaml`), 설계 문서·ADR-0003, `pnpm reference:check`(메타·출처·상태·체크섬·CSV 형식 검사) ([T0.12 기록](tasks/T0.12-reference-datasets.md))
 
 **M0 완료 기준**: `pnpm knowledge:check` 통과, 모든 테이블 행에 `sources` 기재, 문헌 간 차이 기록 완료
+
+- 결과: ✅ M0 달성 (2026-12-20) — 확인 표는 [T0.12 기록](tasks/T0.12-reference-datasets.md#m0-완료-확인-plan-4절)
 
 ---
 
@@ -262,6 +265,7 @@ yeoksul/
 - (b) 절입 시각: KASI 달력자료(DV-D04)에서 **확보 가능한 연도 범위를 먼저 조사**한 뒤 수집. 범위가 좁으면 확보한 연도만 '검증됨'으로 표시
 - (c) 표준시·서머타임 전이: IANA tz database `Asia/Seoul`(DV-D24)을 DV-D06~D09와 대조. **1908년 표준시 도입 일자**를 여기서 확정 (Q2)
 - 완료 조건: 데이터 파일마다 출처·수집일·범위 메타, 재수집 스크립트, 출처 간 불일치 목록
+- 형식: [data/reference 안내](../data/reference/README.md), [ADR-0003](adr/0003-reference-datasets.md). 수집 스크립트는 CSV와 `meta.yaml`(행 수·SHA-256·수집일·상태)을 함께 갱신하고 `pnpm reference:check`를 통과해야 한다
 
 **T1.3 천문 계산 방식 결정 (스파이크)**
 - 후보 A: astronomy-engine (DV-D25) — 라이선스, 번들 크기, 지원 연도 범위, 정확도 확인

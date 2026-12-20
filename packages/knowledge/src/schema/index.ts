@@ -2,6 +2,7 @@ export * from './common';
 export * from './constants';
 export * from './document';
 export * from './glossary';
+export * from './reference-dataset';
 export * from './rows/ganji';
 export * from './rows/hidden-stems';
 export * from './rows/relations';

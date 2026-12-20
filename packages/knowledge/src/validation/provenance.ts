@@ -56,7 +56,7 @@ function collectTargets(document: KnowledgeDocument): ProvenanceTarget[] {
 }
 
 /** 인용 목록의 자료 ID 형식과 존재 여부를 검사한다 */
-function checkCitations(
+export function checkCitations(
   file: string,
   basePath: string,
   citations: readonly Citation[],

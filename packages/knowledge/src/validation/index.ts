@@ -3,6 +3,7 @@ export * from './generate';
 export * from './issues';
 export * from './parse';
 export * from './provenance';
+export * from './reference';
 export * from './references';
 export * from './resource-ids';
 export * from './table-rows';

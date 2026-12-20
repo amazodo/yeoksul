@@ -12,7 +12,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "check": "tsx scripts/knowledge-cli.ts",
-    "generate": "tsx scripts/knowledge-cli.ts --write"
+    "generate": "tsx scripts/knowledge-cli.ts --write",
+    "reference:check": "tsx scripts/reference-cli.ts"
   },
   "dependencies": {
     "yaml": "^2.9.1",

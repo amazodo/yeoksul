@@ -183,8 +183,8 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/ROADMAP.md` | 단계별 마일스톤 — **언제, 어떤 순서로** | 📝 초안 0.1 (검토 대기) |
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
-| `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.11 완료 |
+| `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001·0002·0003 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성) |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -223,7 +223,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 ```bash
 corepack enable          # 최초 1회: pnpm 명령을 쓸 수 있게 한다
 pnpm install             # 의존성 설치
-pnpm check               # lint → typecheck → test → format:check 전체 검사
+pnpm check               # lint → typecheck → test → knowledge:check → reference:check → format:check 전체 검사
 ```
 
 | 명령 | 내용 |
@@ -234,6 +234,7 @@ pnpm check               # lint → typecheck → test → format:check 전체 �
 | `pnpm format` | Prettier 자동 정리 |
 | `pnpm knowledge:check` | 지식 데이터 검증 (출처 자료 ID·스키마·참조) + 생성 파일 최신 여부 |
 | `pnpm knowledge:generate` | 지식 데이터 YAML → `packages/knowledge/src/generated/knowledge.ts` 생성 |
+| `pnpm reference:check` | 기준 데이터(`data/reference/`) 메타·출처·체크섬·CSV 형식 검사 |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
@@ -291,7 +292,9 @@ yeoksul/
 - [x] T0.9 공망 규칙 — 60갑자 60/60 대조, 일주 기준·연주 병기 ([기록](docs/tasks/T0.9-gongmang.md))
 - [x] T0.10 신살 1군 산출 규칙 — 8종 산출표·기준·길흉 분류, 원문·구현 대조 ([기록](docs/tasks/T0.10-sinsal.md))
 - [x] T0.11 기본 학파 프로파일 — `default` 프로파일, 테이블 변형이 엔진 기본값과 일치 ([기록](docs/tasks/T0.11-default-profile.md))
-- [ ] T0.12 검증 데이터셋 설계
+- [x] T0.12 검증 데이터셋 설계 — `data/reference/` 5개 데이터셋 메타, `pnpm reference:check` ([기록](docs/tasks/T0.12-reference-datasets.md))
+- [x] **M0 지식 기반 달성** (2026-12-20)
+- [ ] T1.1 엔진 패키지 골격·공용 타입 (Phase 1 시작)
 
 ### 확정된 결정 사항
 
