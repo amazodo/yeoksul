@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.4 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.5 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -223,7 +223,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 ```bash
 corepack enable          # 최초 1회: pnpm 명령을 쓸 수 있게 한다
 pnpm install             # 의존성 설치
-pnpm check               # lint → typecheck → test → knowledge:check → reference:check → solar-terms:check → format:check 전체 검사
+pnpm check               # lint → typecheck → test → knowledge:check → reference:check → solar-terms:check → lunar:check → format:check 전체 검사
 ```
 
 | 명령 | 내용 |
@@ -237,6 +237,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm reference:check` | 기준 데이터(`data/reference/`) 메타·출처·체크섬·CSV 형식 검사 |
 | `pnpm reference:collect:lunar` 등 | 기준 데이터 재수집 (`:lunar`·`:solar-terms`는 API 인증키 필요, `:timezone`은 내장 tzdata) |
 | `pnpm solar-terms:generate` | 절입 시각 표 다시 만들기 (`solar-terms:check`는 최신 여부 확인, `pnpm check`에 포함) |
+| `pnpm lunar:generate` | 음력 달 표 다시 만들기 (`lunar:check`는 최신 여부 확인, `pnpm check`에 포함) |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
@@ -300,7 +301,8 @@ yeoksul/
 - [x] T1.2 기준 데이터 수집 — 음양력·일진 52,231일, 절입 시각 1920~2028년, 표준시 전이 28건 ([기록](docs/tasks/T1.2-reference-data.md))
 - [x] T1.3 천문 계산 방식 결정 — astronomy-engine 채택, KASI 값과 혼합한 절입 표 ([ADR-0004](docs/adr/0004-solar-term-calculation.md))
 - [x] T1.4 절입 시각 테이블 모듈 — 1900~2150년 6,024개, KASI 골든 2,616/2,616 일치 ([기록](docs/tasks/T1.4-solar-term-table.md))
-- [ ] T1.5 음양력 변환 모듈
+- [x] T1.5 음양력 변환 모듈 — KASI 52,231일 양방향 100% 일치 ([기록](docs/tasks/T1.5-lunar-calendar.md))
+- [ ] T1.6 표준시·서머타임 변환
 
 ### 확정된 결정 사항
 

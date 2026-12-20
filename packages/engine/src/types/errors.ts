@@ -30,12 +30,16 @@ export type EngineErrorCode = (typeof ENGINE_ERROR_CODES)[number];
 export type InvalidDateReason = (typeof INVALID_DATE_REASONS)[number];
 export type NonexistentTimeReason = (typeof NONEXISTENT_TIME_REASONS)[number];
 
-/** 지원 범위 밖 (Q2): 양력으로 바꾼 출생일이 지원 범위를 벗어남 */
+/**
+ * 지원 범위 밖 (Q2): 날짜가 지원 범위를 벗어남.
+ * 음력 연도가 변환 표 밖이면 양력으로 바꿀 수 없으므로 입력을 그대로 담고, 지원 범위는 양력으로 적는다 (T1.5).
+ */
 export interface OutOfRangeError {
   readonly code: 'OUT_OF_RANGE';
-  /** 양력으로 바꾼 출생일 */
-  readonly date: CalendarDate;
+  readonly input: BirthDateInput;
+  /** 지원 범위 첫날 (양력) */
   readonly supportedFrom: CalendarDate;
+  /** 지원 범위 마지막 날 (양력) */
   readonly supportedTo: CalendarDate;
 }
 
