@@ -4825,5 +4825,91 @@ export const KNOWLEDGE: KnowledgeBundle = {
     }
   ],
   "ruleCards": [],
-  "schoolProfiles": []
+  "schoolProfiles": [
+    {
+      "kind": "schoolProfile",
+      "id": "default",
+      "title": "기본 프로파일",
+      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기). 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
+      "settings": {
+        "jasiRule": "jeongJasi",
+        "trueSolarTime": "longitude",
+        "yongsin": {
+          "primary": "eokbu",
+          "alsoShow": [
+            "johu"
+          ],
+          "expertOnly": [
+            "gyeokguk"
+          ]
+        },
+        "gyeokgukBasis": "tugan",
+        "sinsal": {
+          "display": "reference",
+          "basis": "day",
+          "showAlternateBasis": true
+        },
+        "gongmang": {
+          "basis": "day",
+          "showAlternateBasis": true
+        }
+      },
+      "tableVariants": {
+        "hidden-stems": "modern-common",
+        "twelve-stages": "yin-reverse",
+        "branch-destructions": "modern-common",
+        "sinsal-yangin": "yang-stems"
+      },
+      "sources": [
+        {
+          "id": "CM-P02",
+          "locator": "초록 (출생지 경도 기준 진태양시, 정자시)"
+        },
+        {
+          "id": "CM-P04",
+          "locator": "초록 (명리학에는 정자시설)"
+        },
+        {
+          "id": "SJ-P18",
+          "locator": "<표Ⅱ-1> p.209 (현대 보편 지장간), p.203·p.210 (투간·회합으로 취격)"
+        },
+        {
+          "id": "SJ-P22",
+          "locator": "p.141~143 (음생양사, 신법 화토동궁)"
+        },
+        {
+          "id": "SJ-P24",
+          "locator": "초록 (신살은 보조 역할)"
+        },
+        {
+          "id": "SJ-P07",
+          "locator": "p.70 (신살 기준의 고법→신법 변화)"
+        },
+        {
+          "id": "SJ-P39",
+          "locator": "초록 (공망은 일주 기준)"
+        },
+        {
+          "id": "CM-D09",
+          "locator": "「組合」 地支相破 (파 6쌍)"
+        },
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論羊刃」 (자평의 설: 양간에만 양인)"
+        }
+      ],
+      "references": [
+        {
+          "id": "CM-P01"
+        },
+        {
+          "id": "CM-P03"
+        },
+        {
+          "id": "SJ-P11"
+        }
+      ],
+      "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이지만 역술인 자문 후 최종 확정한다 (PRD 미결 Q3)."
+    }
+  ]
 };

@@ -1,0 +1,55 @@
+import { describe, expect, it } from 'vitest';
+
+import { getSchoolProfile } from './profiles';
+import {
+  DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
+  DEFAULT_HIDDEN_STEMS_VARIANT,
+  DEFAULT_SCHOOL_PROFILE_ID,
+  DEFAULT_TWELVE_STAGES_VARIANT,
+  DEFAULT_YANGIN_VARIANT,
+} from './schema/constants';
+import { getTableRows } from './tables';
+
+describe('기본 학파 프로파일 (T0.11)', () => {
+  const profile = getSchoolProfile();
+
+  it('기본 프로파일 ID로 찾고, 없는 프로파일은 오류를 낸다', () => {
+    expect(profile.id).toBe(DEFAULT_SCHOOL_PROFILE_ID);
+    expect(() => getSchoolProfile('no-such-profile')).toThrow('학파 프로파일을 찾을 수 없습니다');
+  });
+
+  it('설정값이 PRD 6.1·확정 결정 사항과 같다', () => {
+    expect(profile.settings).toEqual({
+      jasiRule: 'jeongJasi',
+      trueSolarTime: 'longitude',
+      yongsin: { primary: 'eokbu', alsoShow: ['johu'], expertOnly: ['gyeokguk'] },
+      gyeokgukBasis: 'tugan',
+      sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
+      gongmang: { basis: 'day', showAlternateBasis: true },
+    });
+  });
+
+  it('고른 테이블 변형이 엔진 기본값 상수와 같다', () => {
+    expect(profile.tableVariants).toEqual({
+      'hidden-stems': DEFAULT_HIDDEN_STEMS_VARIANT,
+      'twelve-stages': DEFAULT_TWELVE_STAGES_VARIANT,
+      'branch-destructions': DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
+      'sinsal-yangin': DEFAULT_YANGIN_VARIANT,
+    });
+  });
+
+  it('고른 테이블 변형이 실제 데이터에 있다', () => {
+    const { tableVariants } = profile;
+    expect(getTableRows('hidden-stems', tableVariants['hidden-stems'])).not.toHaveLength(0);
+    expect(getTableRows('twelve-stages', tableVariants['twelve-stages'])).not.toHaveLength(0);
+    expect(
+      getTableRows('branch-destructions', tableVariants['branch-destructions']),
+    ).not.toHaveLength(0);
+    expect(getTableRows('sinsal-yangin', tableVariants['sinsal-yangin'])).not.toHaveLength(0);
+  });
+
+  it('출처가 있고, 용신 기본값의 최종 확정 조건(Q3)을 남긴다', () => {
+    expect(profile.sources.length).toBeGreaterThan(0);
+    expect(profile.note).toContain('Q3');
+  });
+});

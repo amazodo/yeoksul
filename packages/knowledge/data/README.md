@@ -61,6 +61,23 @@ rows:
 
 새 테이블을 추가할 때는 행 모양을 `src/schema/table-rows.ts`의 등록부에 먼저 등록해야 합니다 (등록하지 않으면 `UNREGISTERED_TABLE`).
 
+```yaml
+kind: schoolProfile
+id: default
+title: 기본 프로파일
+settings:
+  jasiRule: jeongJasi
+  # … (전체는 profiles/default.yaml)
+tableVariants:                # 테이블 ID → 이 프로파일이 쓰는 변형
+  hidden-stems: modern-common
+  twelve-stages: yin-reverse
+  branch-destructions: modern-common
+  sinsal-yangin: yang-stems
+sources: [SJ-P18]
+```
+
+학파 프로파일의 `tableVariants`는 변형이 둘 이상인 테이블만 키로 가지며, 값은 기호 어휘(`src/schema/constants.ts`의 `*_VARIANTS`)에 있는 변형이어야 합니다. 고른 `테이블ID@변형`이 데이터에 없으면 `UNKNOWN_TABLE_REFERENCE`입니다. 변형이 있는 테이블을 새로 만들면 `src/schema/school-profile.ts`의 `profileTableVariantsSchema`에도 추가합니다.
+
 ## 명령
 
 | 명령 | 내용 |

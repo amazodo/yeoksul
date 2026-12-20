@@ -173,6 +173,9 @@ export const YANGIN_VARIANTS = ['yang-stems', 'all-stems'] as const;
 /** 양인 기본 변형 */
 export const DEFAULT_YANGIN_VARIANT = 'yang-stems';
 
+/** 기본 학파 프로파일 ID (data/profiles/default.yaml, T0.11) */
+export const DEFAULT_SCHOOL_PROFILE_ID = 'default';
+
 export type Stem = (typeof STEMS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];

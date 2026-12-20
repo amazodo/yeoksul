@@ -8,12 +8,24 @@ import { validateKnowledge } from './validate';
 // 테스트용 자료 목록 (resource/*.md에 정의된 것으로 가정)
 const KNOWN_SOURCE_IDS = new Set(['SJ-P18', 'SJ-B25', 'CM-P04']);
 
+// 테스트용 행 스키마
+const SAMPLE_ROW_SCHEMA = defineRowSchema({
+  stem: z.string(),
+  element: z.enum(['wood', 'fire', 'earth', 'metal', 'water']),
+});
+
+// 학파 프로파일이 변형을 고르는 테이블 (테이블 ID, 변형) — 예시 프로파일이 가리킨다
+const PROFILE_TABLES = [
+  ['hidden-stems', 'modern-common'],
+  ['twelve-stages', 'yin-reverse'],
+  ['branch-destructions', 'modern-common'],
+  ['sinsal-yangin', 'yang-stems'],
+] as const;
+
 // 테스트용 행 스키마 등록부
 const TEST_ROW_SCHEMAS: RowSchemaRegistry = {
-  'sample-stems': defineRowSchema({
-    stem: z.string(),
-    element: z.enum(['wood', 'fire', 'earth', 'metal', 'water']),
-  }),
+  'sample-stems': SAMPLE_ROW_SCHEMA,
+  ...Object.fromEntries(PROFILE_TABLES.map(([id]) => [id, SAMPLE_ROW_SCHEMA])),
 };
 
 /** 파일 이름 → YAML 내용으로 검증을 실행한다 */
@@ -79,14 +91,27 @@ title: 기본
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
-  twelveStages: yinReverse
   yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk] }
   gyeokgukBasis: tugan
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
-tables:
-  stems: sample-stems@default
+  gongmang: { basis: day, showAlternateBasis: true }
+tableVariants:
+  hidden-stems: modern-common
+  twelve-stages: yin-reverse
+  branch-destructions: modern-common
+  sinsal-yangin: yang-stems
 sources: [SJ-P18]
 `;
+
+/** 예시 프로파일이 가리키는 테이블 문서들 (파일 이름 → YAML) */
+function profileTableFiles(): Record<string, string> {
+  return Object.fromEntries(
+    PROFILE_TABLES.map(([id, variant]) => [
+      `${id}.yaml`,
+      `kind: table\nid: ${id}\nvariant: ${variant}\ntitle: 예시\nsources: [SJ-P18]\nrows:\n  - { stem: 甲, element: wood }\n`,
+    ]),
+  );
+}
 
 /** 학파를 바꿔 끼울 수 있는 규칙 카드 문서 */
 function ruleCardsWith(school: string): string {
@@ -117,10 +142,13 @@ describe('validateKnowledge — 정상 데이터', () => {
       'table.yaml': SAMPLE_TABLE,
       'profile.yaml': PROFILE,
       'rules.yaml': ruleCardsWith('default'),
+      ...profileTableFiles(),
     });
     expect(result.issues).toEqual([]);
     expect(result.bundle.glossaries).toHaveLength(1);
-    expect(result.bundle.tables[0]?.variant).toBe('default');
+    expect(result.bundle.tables.find((table) => table.id === 'sample-stems')?.variant).toBe(
+      'default',
+    );
   });
 
   it("출처 인용 'SJ-P18'을 { id } 객체로 정규화한다", () => {
@@ -212,10 +240,19 @@ describe('validateKnowledge — 중복과 참조', () => {
     ]);
   });
 
-  it('프로파일이 없는 테이블을 가리키면 UNKNOWN_TABLE_REFERENCE', () => {
-    expect(codesWithPaths(run({ 'p.yaml': PROFILE }))).toEqual([
-      ['UNKNOWN_TABLE_REFERENCE', 'tables.stems'],
+  it('프로파일이 없는 테이블 변형을 가리키면 UNKNOWN_TABLE_REFERENCE', () => {
+    const tables = Object.entries(profileTableFiles()).filter(
+      ([name]) => name !== 'twelve-stages.yaml',
+    );
+    expect(codesWithPaths(run({ ...Object.fromEntries(tables), 'p.yaml': PROFILE }))).toEqual([
+      ['UNKNOWN_TABLE_REFERENCE', 'tableVariants.twelve-stages'],
     ]);
+  });
+
+  it('프로파일은 기호 어휘에 없는 변형을 고를 수 없다 (SCHEMA_ERROR)', () => {
+    const yaml = PROFILE.replace('twelve-stages: yin-reverse', 'twelve-stages: no-such-variant');
+    const result = run({ ...profileTableFiles(), 'p.yaml': yaml });
+    expect(codesWithPaths(result)).toContainEqual(['SCHEMA_ERROR', 'tableVariants.twelve-stages']);
   });
 
   it('없는 관련 용어는 UNKNOWN_GLOSSARY_REFERENCE', () => {

@@ -90,17 +90,18 @@ function buildIndex(documents: readonly KnowledgeDocument[]): ReferenceIndex {
   return index;
 }
 
-/** 학파 프로파일이 가리키는 테이블(id@variant)이 있는지 검사한다 */
+/** 학파 프로파일이 고른 테이블 변형(테이블 ID@변형)이 있는지 검사한다 */
 function profileTableIssues(
   file: string,
-  tables: Readonly<Record<string, string>>,
+  tableVariants: Readonly<Record<string, string>>,
   index: ReferenceIndex,
 ): ValidationIssue[] {
-  return Object.entries(tables)
-    .filter(([, ref]) => !index.tableRefs.has(ref))
-    .map(([role, ref]) => ({
+  return Object.entries(tableVariants)
+    .map(([tableId, variant]) => ({ tableId, ref: `${tableId}@${variant}` }))
+    .filter(({ ref }) => !index.tableRefs.has(ref))
+    .map(({ tableId, ref }) => ({
       file,
-      path: `tables.${role}`,
+      path: `tableVariants.${tableId}`,
       code: 'UNKNOWN_TABLE_REFERENCE',
       message: `없는 테이블을 참조합니다: '${ref}'`,
     }));
@@ -141,7 +142,7 @@ function checkDocumentReferences(parsed: ParsedDocument, index: ReferenceIndex):
   const { file, document } = parsed;
   switch (document.kind) {
     case 'schoolProfile':
-      return profileTableIssues(file, document.tables, index);
+      return profileTableIssues(file, document.tableVariants, index);
     case 'glossary':
       return glossaryRelatedIssues(file, document.entries, index);
     case 'ruleCards':
