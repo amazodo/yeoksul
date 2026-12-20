@@ -79,7 +79,7 @@
 | --- | --- | --- | --- | --- |
 | DV-D23 | 한국천문연구원 음양력 변환 페이지 | 양력 입력 범위 -59-02-13 ~ 2050-12-31, 율리우스적일 1699554 ~ 2470172 | [astro.kasi.re.kr](https://astro.kasi.re.kr/life/pageView/8) | **음양력 공식 기준의 상한 근거** |
 | DV-D24 | IANA tz database (`Asia/Seoul`) | 표준시 변경·서머타임 전이 일시 | [IANA](https://www.iana.org/time-zones) | PLAN T1.6에서 전이 일시 확정용 |
-| DV-D25 | astronomy-engine | VSOP87·NOVAS 기반 천문 계산, TypeScript 원본, 브라우저·Node 빌드. `SearchSunLongitude`(태양이 특정 황경에 도달하는 시각 탐색) 제공. 정확도 ±1각분 목표 (검색 요약 기준) | [GitHub](https://github.com/cosinekitty/astronomy) · [npm](https://www.npmjs.com/package/astronomy-engine) | PLAN T1.3 비교 후보 |
+| DV-D25 | astronomy-engine | **T1.3 측정(2.1.19): KASI 절입 시각 2,616개 대비 평균 +2.2초·최대 71.8초, 분 단위 81.6% 일치 → 절입 표 생성 도구로 채택 (ADR-0004)**. VSOP87·NOVAS 기반 천문 계산, TypeScript 원본, 브라우저·Node 빌드. `SearchSunLongitude`(태양이 특정 황경에 도달하는 시각 탐색) 제공. 정확도 ±1각분 목표 (검색 요약 기준) | [GitHub](https://github.com/cosinekitty/astronomy) · [npm](https://www.npmjs.com/package/astronomy-engine) | PLAN T1.3 비교 후보 |
 | DV-D26 | korean-lunar-calendar | KASI 기준 음양력 변환. 양력 1000-02-13 ~ 2050-12-31, 음력 1000-01-01 ~ 2050-11-18 (검색 요약 기준) | [GitHub](https://github.com/usingsky/korean_lunar_calendar_js) | |
 | DV-D27 | kor-lunar | 1890~2050년, KASI 공개 데이터(2025-05-20 기준) (검색 요약 기준) | [GitHub](https://github.com/kahyou22/kor-lunar-js) | |
 | DV-D28 | manseryeok 2.0.0 (npm) | 음력 KASI 1391~2049 + 천문 계산 2050~2100, 절기표 1800~2300(KASI 대조), 표준시·서머타임 IANA(1908~), 1908년 이전은 KST로 간주, 경도 보정 `(경도 − 135°) × 4분`. MIT | [README](https://cdn.jsdelivr.net/npm/manseryeok@2.0.0/README.en.md) | DV-D16과 같은 프로젝트인지 미확인 |

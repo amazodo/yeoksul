@@ -98,6 +98,14 @@ export default defineConfig(
     },
   },
   {
+    // 스파이크(비교 실험) 스크립트는 천문 공식의 계수를 그대로 쓰고, 측정 절차를 한 함수에 둔다 (T1.3)
+    files: ['packages/*/scripts/spike/**/*.ts'],
+    rules: {
+      '@typescript-eslint/no-magic-numbers': 'off',
+      'max-lines-per-function': 'off',
+    },
+  },
+  {
     // 테스트는 기대값 숫자를 직접 쓰고, 긴 시나리오를 허용한다
     files: ['**/*.test.ts', '**/*.test.tsx'],
     rules: {
