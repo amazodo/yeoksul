@@ -79,10 +79,21 @@ export default defineConfig(
     },
   },
   {
-    // 패키지 소스는 브라우저에서도 실행되므로 Node 전용 모듈을 쓰지 않는다 (파일 입출력은 scripts/에서)
+    // 패키지 소스는 브라우저에서도 실행되므로 Node 전용 모듈과 전역을 쓰지 않는다 (파일 입출력은 scripts/에서).
+    // 테스트가 기준 데이터를 읽느라 패키지에 Node 타입이 켜져 있으므로, 전역(process 등)도 여기서 막는다
     files: ['packages/*/src/**/*.ts'],
     ignores: ['**/*.test.ts'],
     rules: {
+      'no-restricted-globals': [
+        'error',
+        ...['process', 'Buffer', 'global', '__dirname', '__filename', 'require', 'module'].map(
+          (name) => ({
+            name,
+            message:
+              '패키지 소스(src)에서는 Node 전역을 쓰지 않습니다. scripts/나 테스트로 옮기세요.',
+          }),
+        ),
+      ],
       'no-restricted-imports': [
         'error',
         {

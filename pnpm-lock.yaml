@@ -221,6 +221,10 @@ importers:
       '@yeoksul/knowledge':
         specifier: workspace:*
         version: link:../knowledge
+    devDependencies:
+      '@types/node':
+        specifier: ^24.19.5
+        version: 24.19.5
 
   packages/knowledge:
     dependencies:

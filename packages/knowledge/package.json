@@ -16,7 +16,9 @@
     "reference:check": "tsx scripts/reference-cli.ts",
     "reference:collect:lunar": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-lunar.ts",
     "reference:collect:solar-terms": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-solar-terms.ts",
-    "reference:collect:timezone": "tsx scripts/reference/collect-timezone.ts"
+    "reference:collect:timezone": "tsx scripts/reference/collect-timezone.ts",
+    "solar-terms:generate": "tsx scripts/generate-solar-term-table.ts --write",
+    "solar-terms:check": "tsx scripts/generate-solar-term-table.ts"
   },
   "dependencies": {
     "yaml": "^2.9.1",
