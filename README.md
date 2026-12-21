@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.10 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.11 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -240,6 +240,8 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm lunar:generate` | 음력 달 표 다시 만들기 (`lunar:check`는 최신 여부 확인, `pnpm check`에 포함) |
 | `pnpm timezone:generate` | 표준시·서머타임 전이 표 다시 만들기 (`timezone:check`는 최신 여부 확인, `pnpm check`에 포함) |
 | `pnpm places:generate` | 출생지 좌표 표 다시 만들기 (`places:check`는 최신 여부 확인, `pnpm check`에 포함) |
+| `pnpm web:dev` · `web:build` | 웹 앱 개발 서버·운영 빌드 (`apps/web`) |
+| `pnpm web:e2e` | 웹 화면 검사 (Playwright: 360·768·1280px 레이아웃, 한자 웹폰트 깨짐) |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
@@ -309,6 +311,7 @@ yeoksul/
 - [x] T1.8 4주 산출 — 일진 KASI 52,231일 100% 일치, 입춘·12절 경계, 시주 120개, 정자시·야자시 ([기록](docs/tasks/T1.8-four-pillars.md))
 - [x] T1.9 경계 출생 감지·시각 모름 — 절입·시진·자시·자시 규칙·표준시·서머타임 경계 후보와 이유, 시주 없는 삼주 ([기록](docs/tasks/T1.9-boundaries.md))
 - [x] T1.10 계산 과정 기록 — 진입점 `calculateSaju`, 보정 단계별 trace와 근거 자료 ID, 대표 사례 스냅샷 7개 ([기록](docs/tasks/T1.10-trace.md))
+- [x] T1.11 웹 앱 골격 — Next.js 15·Tailwind·shadcn/ui·Zustand, 쉬운/전문가 모드, 웹폰트 Noto Serif KR + TC, 360·768·1280px 화면 검사 ([기록](docs/tasks/T1.11-web-skeleton.md))
 
 ### 확정된 결정 사항
 

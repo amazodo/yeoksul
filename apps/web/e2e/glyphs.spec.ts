@@ -1,0 +1,86 @@
+import { expect, test } from '@playwright/test';
+
+import { knowledgeHanja } from './knowledge-hanja';
+
+/** 웹폰트 한 면: 글꼴 이름과 unicode-range */
+interface FontFaceInfo {
+  readonly family: string;
+  readonly unicodeRange: string;
+}
+
+/** 'U+4E00-4E0F, U+4E34' → 코드 포인트 범위 목록 */
+function parseUnicodeRange(range: string): [number, number][] {
+  if (range.trim() === '') return [];
+  return range.split(',').map((part) => {
+    const [start = '0', end] = part.trim().replace(/^U\+/i, '').split('-');
+    if (start.includes('?')) {
+      return [
+        Number.parseInt(start.replaceAll('?', '0'), 16),
+        Number.parseInt(start.replaceAll('?', 'F'), 16),
+      ];
+    }
+    return [Number.parseInt(start, 16), Number.parseInt(end ?? start, 16)];
+  });
+}
+
+/** 글자가 어느 면의 unicode-range에 드는지 */
+function covers(faces: readonly FontFaceInfo[], character: string): boolean {
+  const codePoint = character.codePointAt(0) ?? 0;
+  return faces.some((face) =>
+    parseUnicodeRange(face.unicodeRange).some(
+      ([start, end]) => codePoint >= start && codePoint <= end,
+    ),
+  );
+}
+
+test('지식 데이터의 한자 전부가 Noto Serif KR 또는 TC 웹폰트 조각에 있다 (깨짐 0건, NFR-WEB-03)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const faces = await page.evaluate(() =>
+    [...document.styleSheets].flatMap((sheet) =>
+      [...sheet.cssRules]
+        .filter((rule): rule is CSSFontFaceRule => rule instanceof CSSFontFaceRule)
+        .map((rule) => ({
+          family: rule.style.getPropertyValue('font-family'),
+          unicodeRange: rule.style.getPropertyValue('unicode-range'),
+        })),
+    ),
+  );
+  // next/font의 'Fallback' 면은 기기 글꼴(local) 대체라 unicode-range가 없으므로 뺀다
+  const webFaces = faces.filter((face) => !face.family.includes('Fallback'));
+  const korean = webFaces.filter((face) => face.family.includes('Noto Serif KR'));
+  const traditional = webFaces.filter((face) => face.family.includes('Noto Serif TC'));
+  expect(korean.length).toBeGreaterThan(100);
+  expect(traditional.length).toBeGreaterThan(100);
+  const hanja = knowledgeHanja();
+  expect(hanja.length).toBeGreaterThanOrEqual(258);
+  const missing = hanja.filter(
+    (character) => !covers(korean, character) && !covers(traditional, character),
+  );
+  expect(missing).toEqual([]);
+  const traditionalOnly = hanja.filter((character) => !covers(korean, character));
+  test.info().annotations.push({ type: 'TC로 채운 한자', description: traditionalOnly.join(' ') });
+});
+
+test('지식 데이터의 한자를 font-hanja로 그리면 필요한 웹폰트가 모두 내려받아진다', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const text = knowledgeHanja().join('');
+  const loaded = await page.evaluate(async (glyphs) => {
+    const block = document.createElement('p');
+    block.className = 'font-hanja text-2xl break-all';
+    block.dataset.testid = 'all-hanja';
+    block.textContent = glyphs;
+    document.querySelector('main')?.append(block);
+    const family = getComputedStyle(block).fontFamily;
+    await document.fonts.load(`24px ${family}`, glyphs);
+    await document.fonts.ready;
+    return document.fonts.check(`24px ${family}`, glyphs);
+  }, text);
+  expect(loaded).toBe(true);
+  await page
+    .locator('[data-testid="all-hanja"]')
+    .screenshot({ path: 'test-results/all-hanja.png' });
+});

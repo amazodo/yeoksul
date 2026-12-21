@@ -2,7 +2,9 @@
 import js from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import prettier from 'eslint-config-prettier';
+import nextPlugin from '@next/eslint-plugin-next';
 import jsdoc from 'eslint-plugin-jsdoc';
+import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
@@ -17,6 +19,9 @@ export default defineConfig(
       '**/.next/**',
       '**/coverage/**',
       'packages/*/src/generated/**',
+      'apps/web/next-env.d.ts',
+      'apps/web/playwright-report/**',
+      'apps/web/test-results/**',
     ],
   },
   js.configs.recommended,
@@ -109,6 +114,18 @@ export default defineConfig(
     },
   },
   {
+    // 웹 앱 (Next.js App Router, T1.11): React 훅 규칙, Next.js 권장 규칙, 브라우저 전역
+    files: ['apps/web/**/*.ts', 'apps/web/**/*.tsx'],
+    plugins: { '@next/next': nextPlugin, 'react-hooks': reactHooks },
+    languageOptions: { globals: globals.browser },
+    settings: { next: { rootDir: 'apps/web/' } },
+    rules: {
+      ...nextPlugin.configs.recommended.rules,
+      ...nextPlugin.configs['core-web-vitals'].rules,
+      ...reactHooks.configs.recommended.rules,
+    },
+  },
+  {
     // 스파이크(비교 실험) 스크립트는 천문 공식의 계수를 그대로 쓰고, 측정 절차를 한 함수에 둔다 (T1.3)
     files: ['packages/*/scripts/spike/**/*.ts'],
     rules: {
@@ -118,7 +135,7 @@ export default defineConfig(
   },
   {
     // 테스트는 기대값 숫자를 직접 쓰고, 긴 시나리오를 허용한다
-    files: ['**/*.test.ts', '**/*.test.tsx'],
+    files: ['**/*.test.ts', '**/*.test.tsx', 'apps/web/e2e/**/*.ts'],
     rules: {
       '@typescript-eslint/no-magic-numbers': 'off',
       'max-lines-per-function': 'off',

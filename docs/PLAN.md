@@ -326,6 +326,7 @@ yeoksul/
 - 작업: Next.js 15(App Router), Tailwind CSS, shadcn/ui, Zustand(화면 모드 상태), 모바일 우선 레이아웃, 면책 문구 영역
 - 작업: 간지·한자 웹폰트 후보 비교 (NFR-WEB-03)
 - 완료 조건: 360px·태블릿·데스크톱 레이아웃 확인, 한자 깨짐 0건
+- 결과: ✅ 완료 — `apps/web` 골격(머리글·쉬운/전문가 모드 저장·면책 문구·간지 미리 보기), 웹폰트 Noto Serif KR + TC 대체(데이터 한자 258자 모두 덮음, 나눔명조는 한자 없음), Playwright 360·768·1280px 가로 넘침 0px·한자 깨짐 0건 ([T1.11 기록](tasks/T1.11-web-skeleton.md))
 
 **T1.12 입력 폼**
 - 작업: React Hook Form + Zod — 양력/음력, 윤달, 시각(또는 '모름'), 성별, 출생지 검색(T1.7 데이터)

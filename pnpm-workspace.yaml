@@ -1,3 +1,7 @@
 packages:
   - apps/*
   - packages/*
+
+# 설치 스크립트를 실행하지 않는 의존성 (esbuild는 미리 빌드된 바이너리로 동작한다)
+allowBuilds:
+  esbuild: false
