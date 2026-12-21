@@ -37,6 +37,12 @@ export const SOLAR_TERM_BOUNDARY_MARGIN_MINUTES: Readonly<Record<SolarTermSource
   computed: 3,
 };
 
+/** 절입 표 출처별 근거 자료 ID: KASI 특일 정보 / astronomy-engine (ADR-0004) */
+export const SOLAR_TERM_SOURCE_IDS: Readonly<Record<SolarTermSource, readonly string[]>> = {
+  kasi: ['DV-D02'],
+  computed: ['DV-D25'],
+};
+
 /** 표의 절입 순간 (유닉스 기준 분). 모듈을 읽을 때 한 번 풀어 둔다 */
 const TABLE_MINUTES: readonly number[] = decodeTable();
 

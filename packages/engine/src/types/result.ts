@@ -97,7 +97,7 @@ export type CalculationOutcome =
   | { readonly ok: false; readonly error: EngineError };
 
 /**
- * 사주 계산 함수의 모양 (T1.8에서 구현).
+ * 사주 계산 함수의 모양 (T1.10 `calculateSaju`).
  * 같은 입력과 옵션이면 항상 같은 결과를 돌려준다 (NFR-ACC-05). 현재 시각·브라우저 시간대에 의존하지 않는다.
  */
 export type CalculateSaju = (input: BirthInput, options?: CalculationOptions) => CalculationOutcome;

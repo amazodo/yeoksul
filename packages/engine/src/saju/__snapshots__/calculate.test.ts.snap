@@ -1,0 +1,102 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > UTC+8:30 시기 1958-03-01 06:00 서울, 진태양시 끔 1`] = `
+"사주 戊戌 甲寅 丁丑 癸卯 (시각 앎)
+옵션 default jeongJasi off 덮어씀=[trueSolarTime]
+  input | calendar=solar date=1958-03-01 time=06:00 longitude=126.981642
+  standard-time | 1958-03-01 06:00 | 510.00분 | offset=+08:30 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 1958-03-01 06:00 | 0.00분 | dst=false | DV-D24,DV-D07
+  utc | 1958-02-28T21:30:00.000Z | 510.00분
+  true-solar-time | 1958-03-01 06:00 | 0.00분 | mode=off longitude=126.981642
+  solar-term | 1958-02-04T07:49:00.000Z | term=ipchun year=1958 source=kasi saju-year=1958 | DV-D02
+  jasi | 1958-03-01 06:00 | rule=jeongJasi late=false day=1958-03-01 | CM-P02,CM-P04
+  pillars | year=戊戌 month=甲寅 day=丁丑 hour=癸卯"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 두 번 있는 시각 1954-03-20 23:31 서울 1`] = `
+"사주 甲午 丁卯 乙亥 丁亥 (시각 앎)
+옵션 default jeongJasi longitude 덮어씀=[]
+경계 jasi [day,hour] -1.07분 ()
+경계 standard-time [day,hour] -30.00분 (DV-D24,DV-D07)
+후보 甲午 丁卯 丙子 戊子 ← jasi
+  input | calendar=solar date=1954-03-20 time=23:31 longitude=126.981642
+  standard-time | 1954-03-20 23:31 | 540.00분 | offset=+09:00 alternatives=repeated | DV-D24,DV-D07
+  daylight-saving | 1954-03-20 23:31 | 0.00분 | dst=false | DV-D24,DV-D07
+  utc | 1954-03-20T14:31:00.000Z | 540.00분
+  true-solar-time | 1954-03-20 22:58 | -32.07분 | mode=longitude longitude=126.981642 | CM-P01,CM-P02,CM-P03
+  solar-term | 1954-03-06T02:49:00.000Z | term=gyeongchip year=1954 source=kasi saju-year=1954 | DV-D02
+  jasi | 1954-03-20 22:58 | rule=jeongJasi late=false day=1954-03-20 | CM-P02,CM-P04
+  pillars | year=甲午 month=丁卯 day=乙亥 hour=丁亥"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 서머타임 1988-07-01 10:00 부산 1`] = `
+"사주 戊辰 戊午 丁巳 甲辰 (시각 앎)
+옵션 default jeongJasi longitude 덮어씀=[]
+  input | calendar=solar date=1988-07-01 time=10:00 longitude=129.03
+  standard-time | 1988-07-01 10:00 | 540.00분 | offset=+09:00 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 1988-07-01 09:00 | 60.00분 | dst=true | DV-D24,DV-D07
+  utc | 1988-07-01T00:00:00.000Z | 600.00분
+  true-solar-time | 1988-07-01 08:36 | -23.88분 | mode=longitude longitude=129.03 | CM-P01,CM-P02,CM-P03
+  solar-term | 1988-06-05T11:15:00.000Z | term=mangjong year=1988 source=kasi saju-year=1988 | DV-D02
+  jasi | 1988-07-01 08:36 | rule=jeongJasi late=false day=1988-07-01 | CM-P02,CM-P04
+  pillars | year=戊辰 month=戊午 day=丁巳 hour=甲辰"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 시각 모름 2024-02-04(입춘 날) 서울 1`] = `
+"사주 癸卯 乙丑 戊戌 - (시각 모름)
+옵션 default jeongJasi longitude 덮어씀=[]
+경계 solar-term [year,month] -327.00분 (DV-D02)
+경계 solar-term [year,month,day] -692.07분 (DV-D02)
+후보 甲辰 丙寅 戊戌 - ← solar-term
+후보 甲辰 丙寅 己亥 - ← solar-term
+  input | calendar=solar date=2024-02-04 time=unknown longitude=126.981642
+  standard-time | 2024-02-04 12:00 | 540.00분 | offset=+09:00 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 2024-02-04 12:00 | 0.00분 | dst=false | DV-D24,DV-D07
+  utc | 2024-02-04T03:00:00.000Z | 540.00분
+  true-solar-time | 2024-02-04 11:27 | -32.07분 | mode=longitude longitude=126.981642 | CM-P01,CM-P02,CM-P03
+  solar-term | 2024-01-05T20:49:00.000Z | term=sohan year=2024 source=kasi saju-year=2023 | DV-D02
+  jasi | 2024-02-04 11:27 | rule=jeongJasi late=false day=2024-02-04 | CM-P02,CM-P04
+  pillars | year=癸卯 month=乙丑 day=戊戌 hour=unknown"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 양력 서울 1990-05-15 14:30 기본 옵션 1`] = `
+"사주 庚午 辛巳 庚辰 癸未 (시각 앎)
+옵션 default jeongJasi longitude 덮어씀=[]
+  input | calendar=solar date=1990-05-15 time=14:30 longitude=126.981642
+  standard-time | 1990-05-15 14:30 | 540.00분 | offset=+09:00 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 1990-05-15 14:30 | 0.00분 | dst=false | DV-D24,DV-D07
+  utc | 1990-05-15T05:30:00.000Z | 540.00분
+  true-solar-time | 1990-05-15 13:57 | -32.07분 | mode=longitude longitude=126.981642 | CM-P01,CM-P02,CM-P03
+  solar-term | 1990-05-05T18:35:00.000Z | term=ipha year=1990 source=kasi saju-year=1990 | DV-D02
+  jasi | 1990-05-15 13:57 | rule=jeongJasi late=false day=1990-05-15 | CM-P02,CM-P04
+  pillars | year=庚午 month=辛巳 day=庚辰 hour=癸未"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 음력 1987 윤6월 15일 08:10 서울 1`] = `
+"사주 丁卯 戊申 庚寅 己卯 (시각 앎)
+옵션 default jeongJasi longitude 덮어씀=[]
+  input | calendar=lunar date=1987-06-15 leap=true time=08:10 longitude=126.981642
+  lunar-to-solar | 1987-08-09 08:10 | date=1987-08-09 | DV-D01
+  standard-time | 1987-08-09 08:10 | 540.00분 | offset=+09:00 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 1987-08-09 07:10 | 60.00분 | dst=true | DV-D24,DV-D07
+  utc | 1987-08-08T22:10:00.000Z | 600.00분
+  true-solar-time | 1987-08-09 06:37 | -32.07분 | mode=longitude longitude=126.981642 | CM-P01,CM-P02,CM-P03
+  solar-term | 1987-08-08T01:29:00.000Z | term=ipchu year=1987 source=kasi saju-year=1987 | DV-D02
+  jasi | 1987-08-09 06:37 | rule=jeongJasi late=false day=1987-08-09 | CM-P02,CM-P04
+  pillars | year=丁卯 month=戊申 day=庚寅 hour=己卯"
+`;
+
+exports[`대표 사례 스냅샷 (FR-CAL-13) > 자시 2000-01-02 00:10 서울, 야자시 (진태양시로 전날 23:37) 1`] = `
+"사주 己卯 丙子 戊午 甲子 (시각 앎)
+옵션 default yaJasi longitude 덮어씀=[jasiRule]
+경계 jasi-rule [day] 37.93분 (CM-P02,CM-P04)
+후보 己卯 丙子 己未 甲子 ← jasi-rule
+  input | calendar=solar date=2000-01-02 time=00:10 longitude=126.981642
+  standard-time | 2000-01-02 00:10 | 540.00분 | offset=+09:00 alternatives=none | DV-D24,DV-D07
+  daylight-saving | 2000-01-02 00:10 | 0.00분 | dst=false | DV-D24,DV-D07
+  utc | 2000-01-01T15:10:00.000Z | 540.00분
+  true-solar-time | 2000-01-01 23:37 | -32.07분 | mode=longitude longitude=126.981642 | CM-P01,CM-P02,CM-P03
+  solar-term | 1999-12-07T13:47:00.000Z | term=daeseol year=1999 source=kasi saju-year=1999 | DV-D02
+  jasi | 2000-01-01 23:37 | rule=yaJasi late=true day=2000-01-01 | CM-P02,CM-P04
+  pillars | year=己卯 month=丙子 day=戊午 hour=甲子"
+`;

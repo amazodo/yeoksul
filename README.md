@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.9 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.10 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -308,6 +308,7 @@ yeoksul/
 - [x] T1.7 진태양시 + 출생지 데이터 — UTC+9 시기 '(경도 − 135°) × 4분' 일치, 기상청 좌표 271곳(경도 소수 여섯째 자리)과 출생지 검색 ([기록](docs/tasks/T1.7-true-solar-time.md))
 - [x] T1.8 4주 산출 — 일진 KASI 52,231일 100% 일치, 입춘·12절 경계, 시주 120개, 정자시·야자시 ([기록](docs/tasks/T1.8-four-pillars.md))
 - [x] T1.9 경계 출생 감지·시각 모름 — 절입·시진·자시·자시 규칙·표준시·서머타임 경계 후보와 이유, 시주 없는 삼주 ([기록](docs/tasks/T1.9-boundaries.md))
+- [x] T1.10 계산 과정 기록 — 진입점 `calculateSaju`, 보정 단계별 trace와 근거 자료 ID, 대표 사례 스냅샷 7개 ([기록](docs/tasks/T1.10-trace.md))
 
 ### 확정된 결정 사항
 

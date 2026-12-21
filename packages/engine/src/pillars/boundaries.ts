@@ -13,7 +13,7 @@ import { calendarDateOf, epochDayOf } from '../calendar/gregorian';
 import {
   nextJeolAfter,
   SOLAR_TERM_BOUNDARY_MARGIN_MINUTES,
-  type SolarTermSource,
+  SOLAR_TERM_SOURCE_IDS,
 } from '../calendar/solar-terms';
 import {
   resolveLocalTime,
@@ -45,14 +45,8 @@ const JASI_START_MS = 82_800_000;
  */
 export const CLOCK_BOUNDARY_MARGIN_MINUTES = 3;
 
-/** 절입 표 출처별 근거 자료 ID */
-const SOLAR_TERM_SOURCE_IDS: Readonly<Record<SolarTermSource, readonly string[]>> = {
-  kasi: ['DV-D02'],
-  computed: ['DV-D25'],
-};
-
 /** 자시 규칙 논의의 근거 자료 ID */
-const JASI_RULE_SOURCE_IDS = ['CM-P02', 'CM-P04'] as const;
+export const JASI_RULE_SOURCE_IDS = ['CM-P02', 'CM-P04'] as const;
 
 /** 다른 자시 규칙 */
 const OTHER_JASI_RULE: Readonly<Record<JasiRule, JasiRule>> = {
