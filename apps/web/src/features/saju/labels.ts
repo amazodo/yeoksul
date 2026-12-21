@@ -1,0 +1,69 @@
+import type { BoundaryKind, PillarPosition } from '@yeoksul/engine';
+import {
+  getTableRows,
+  type FiveElement,
+  type JasiRule,
+  type TrueSolarTimeMode,
+  type YinYang,
+} from '@yeoksul/knowledge';
+
+/** 기둥 이름 (연주는 두음법칙에 따라 '연'으로 쓴다) */
+export const PILLAR_LABELS: Readonly<Record<PillarPosition, string>> = {
+  year: '연주',
+  month: '월주',
+  day: '일주',
+  hour: '시주',
+};
+
+/** 원국표 열 순서: 전통대로 오른쪽부터 연·월·일·시, 화면 왼쪽부터는 시·일·월·연 */
+export const CHART_COLUMN_ORDER: readonly PillarPosition[] = ['hour', 'day', 'month', 'year'];
+
+/** 음양 이름 */
+export const YIN_YANG_LABELS: Readonly<Record<YinYang, string>> = { yang: '양', yin: '음' };
+
+/** 자시 규칙 이름 (FR-CAL-04) */
+export const JASI_RULE_LABELS: Readonly<Record<JasiRule, string>> = {
+  jeongJasi: '정자시',
+  yaJasi: '야자시',
+};
+
+/** 진태양시 처리 이름 (FR-CAL-03) */
+export const TRUE_SOLAR_TIME_LABELS: Readonly<Record<TrueSolarTimeMode, string>> = {
+  longitude: '경도 보정',
+  off: '보정 안 함',
+};
+
+/** 경계 종류 이름 (FR-CAL-11) */
+export const BOUNDARY_LABELS: Readonly<Record<BoundaryKind, string>> = {
+  'solar-term': '절입 경계',
+  'hour-branch': '시진 경계',
+  jasi: '일진 경계',
+  'jasi-rule': '자시 규칙',
+  'standard-time': '표준시 변경',
+  'daylight-saving': '서머타임',
+};
+
+/** 오행 → '목(木)' (색만으로 구분하지 않고 글자를 함께 쓴다, NFR-WEB-06) */
+const ELEMENT_LABELS = new Map(
+  getTableRows('five-elements').map((row) => [row.element, `${row.korean}(${row.hanja})`]),
+);
+
+/** 오행 이름 (예: 목(木)) */
+export function elementLabel(element: FiveElement): string {
+  return ELEMENT_LABELS.get(element) ?? element;
+}
+
+/** 절기 ID → '입하(立夏)' */
+const SOLAR_TERM_LABELS = new Map(
+  getTableRows('solar-terms').map((row) => [row.id, `${row.korean}(${row.hanja})`]),
+);
+
+/** 절기 이름 (예: 입하(立夏)). 표에 없으면 ID 그대로 */
+export function solarTermLabel(id: string): string {
+  return SOLAR_TERM_LABELS.get(id) ?? id;
+}
+
+/** 기둥 목록 → '연주·월주' */
+export function pillarListLabel(positions: readonly PillarPosition[]): string {
+  return positions.map((position) => PILLAR_LABELS[position]).join('·');
+}

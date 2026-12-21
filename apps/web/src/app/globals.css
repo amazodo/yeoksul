@@ -19,6 +19,22 @@
   --border: oklch(0.89 0.01 80);
   --input: oklch(0.89 0.01 80);
   --ring: oklch(0.55 0.03 50);
+  /*
+   * 오행 색 (원국표 칸 바탕·분포 막대). 글자 '목(木)'을 늘 함께 써서 색만으로 구분하지 않는다 (NFR-WEB-06).
+   * 칸 바탕은 밝게 두어 본문 글자와 대비 AA를 지키고, 막대는 바탕과 구분되게 진하게 한다.
+   */
+  --element-wood: oklch(0.93 0.05 150);
+  --element-fire: oklch(0.92 0.05 25);
+  --element-earth: oklch(0.93 0.05 85);
+  --element-metal: oklch(0.95 0.006 250);
+  --element-water: oklch(0.91 0.04 245);
+  --element-wood-strong: oklch(0.62 0.13 150);
+  --element-fire-strong: oklch(0.6 0.17 27);
+  --element-earth-strong: oklch(0.68 0.12 80);
+  --element-metal-strong: oklch(0.62 0.02 250);
+  --element-water-strong: oklch(0.5 0.12 250);
+  --notice: oklch(0.97 0.035 85);
+  --notice-border: oklch(0.8 0.09 80);
 }
 
 @theme inline {
@@ -38,6 +54,18 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-element-wood: var(--element-wood);
+  --color-element-fire: var(--element-fire);
+  --color-element-earth: var(--element-earth);
+  --color-element-metal: var(--element-metal);
+  --color-element-water: var(--element-water);
+  --color-element-wood-strong: var(--element-wood-strong);
+  --color-element-fire-strong: var(--element-fire-strong);
+  --color-element-earth-strong: var(--element-earth-strong);
+  --color-element-metal-strong: var(--element-metal-strong);
+  --color-element-water-strong: var(--element-water-strong);
+  --color-notice: var(--notice);
+  --color-notice-border: var(--notice-border);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);

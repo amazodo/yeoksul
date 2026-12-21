@@ -1,15 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 
+import { SAMPLE_ENTRY, chartPillars, fillBirth } from './helpers';
+
 /** 작은 휴대폰 화면 (NFR-WEB-01). 주소창·자판을 뺀 높이를 넉넉히 잡은 값 */
 const MOBILE = { width: 360, height: 640 } as const;
 
 test.use({ viewport: MOBILE });
-
-/** 출생지를 검색해 목록에서 누른다 */
-async function choosePlace(page: Page, query: string, label: string) {
-  await page.getByRole('combobox', { name: '출생지' }).fill(query);
-  await page.getByRole('option', { name: label }).click();
-}
 
 /** 사주 보기 단추의 아래끝(px)을 재고 기록한다 */
 async function submitBottom(page: Page, label: string): Promise<number> {
@@ -19,15 +15,9 @@ async function submitBottom(page: Page, label: string): Promise<number> {
   return bottom;
 }
 
-/** 양력 날짜·시각·성별·출생지를 채운다 */
+/** 대표 사례로 폼을 채운다 */
 async function fillValid(page: Page) {
-  await page.getByLabel('태어난 해').fill('1990');
-  await page.getByLabel('태어난 달').fill('5');
-  await page.getByLabel('태어난 날').fill('15');
-  await page.getByLabel('태어난 시 (0~23시)').fill('14');
-  await page.getByLabel('태어난 분').fill('30');
-  await page.getByRole('radiogroup', { name: '성별' }).getByText('여').click();
-  await choosePlace(page, '종로', '서울특별시 종로구');
+  await fillBirth(page, SAMPLE_ENTRY);
 }
 
 test('360×640 한 화면: 스크롤 없이 모든 칸과 사주 보기 단추가 보인다 (FR-IN-07)', async ({
@@ -106,12 +96,9 @@ test('내면 결과 화면에 여덟 글자, 고치기로 돌아오면 입력이
   await fillValid(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page).toHaveURL(/\/saju$/);
-  await expect(
-    page.getByText('양력 1990년 5월 15일 14시 30분 · 여 · 서울특별시 종로구'),
-  ).toBeVisible();
+  await expect(page.getByText('양력 1990년 5월 15일 14:30 · 여 · 서울특별시 종로구')).toBeVisible();
   // 1990년 庚午년, 입하(5월 6일) 뒤라 辛巳월
-  await expect(page.getByRole('definition').nth(3)).toHaveText('庚午');
-  await expect(page.getByRole('definition').nth(2)).toHaveText('辛巳');
+  expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
   await page.screenshot({ path: 'test-results/saju-summary-360.png' });
 
   await page.getByRole('link', { name: '입력 고치기' }).click();
@@ -128,7 +115,7 @@ test("시각 '모름'이면 시주 없이 계산하고, 새로 고침하면 입�
   await expect(page.getByText('시주 없이 연·월·일 세 기둥으로 봅니다.')).toBeVisible();
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByText(/시각 모름/)).toBeVisible();
-  await expect(page.getByRole('definition').nth(0)).toHaveText('?');
+  expect((await chartPillars(page))[0]).toBe('??');
 
   await page.reload();
   await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
