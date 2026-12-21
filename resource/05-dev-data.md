@@ -83,6 +83,7 @@
 | DV-D26 | korean-lunar-calendar | KASI 기준 음양력 변환. 양력 1000-02-13 ~ 2050-12-31, 음력 1000-01-01 ~ 2050-11-18 (검색 요약 기준) | [GitHub](https://github.com/usingsky/korean_lunar_calendar_js) | |
 | DV-D27 | kor-lunar | 1890~2050년, KASI 공개 데이터(2025-05-20 기준) (검색 요약 기준) | [GitHub](https://github.com/kahyou22/kor-lunar-js) | |
 | DV-D28 | manseryeok 2.0.0 (npm) | 음력 KASI 1391~2049 + 천문 계산 2050~2100, 절기표 1800~2300(KASI 대조), 표준시·서머타임 IANA(1908~), 1908년 이전은 KST로 간주, 경도 보정 `(경도 − 135°) × 4분`. MIT | [README](https://cdn.jsdelivr.net/npm/manseryeok@2.0.0/README.en.md) | DV-D16과 같은 프로젝트인지 미확인 |
+| DV-D30 | 기상청 동네예보 지점 좌표(위도, 경도) 정보 (2026년 3분기) | 시도·시군구·읍면동 행정구역코드별 예보 격자와 경위도(도·분·초와 십진). 분기마다 행정구역 변경 반영. 파일 `동네예보지점좌표(위경도)_260930.xlsx` | [기상자료개방포털 자료실](https://data.kma.go.kr/community/board/selectBoardList.do?bbrdTypeNo=4) (#71, 2026-10-19 게시) | PLAN T1.7 출생지 좌표 (`data/reference/kr-places`). 공공누리 제1유형(출처표시) |
 
 ### 오픈소스에서 확인한 구현 동향 (검색 결과 요약)
 

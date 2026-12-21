@@ -17,12 +17,15 @@
     "reference:collect:lunar": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-lunar.ts",
     "reference:collect:solar-terms": "tsx --env-file-if-exists=../../.env.local scripts/reference/collect-kasi-solar-terms.ts",
     "reference:collect:timezone": "tsx scripts/reference/collect-timezone.ts",
+    "reference:collect:places": "tsx scripts/reference/collect-kr-places.ts",
     "solar-terms:generate": "tsx scripts/generate-solar-term-table.ts --write",
     "solar-terms:check": "tsx scripts/generate-solar-term-table.ts",
     "lunar:generate": "tsx scripts/generate-lunar-table.ts --write",
     "lunar:check": "tsx scripts/generate-lunar-table.ts",
     "timezone:generate": "tsx scripts/generate-timezone-table.ts --write",
-    "timezone:check": "tsx scripts/generate-timezone-table.ts"
+    "timezone:check": "tsx scripts/generate-timezone-table.ts",
+    "places:generate": "tsx scripts/generate-place-table.ts --write",
+    "places:check": "tsx scripts/generate-place-table.ts"
   },
   "dependencies": {
     "yaml": "^2.9.1",

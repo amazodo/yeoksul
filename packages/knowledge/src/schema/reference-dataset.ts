@@ -19,6 +19,7 @@ export const SCRIPTED_COLLECTION_METHODS: readonly CollectionMethod[] = [
 export const COLUMN_TYPES = [
   'text',
   'integer',
+  'decimal',
   'boolean',
   'date',
   'local-datetime',

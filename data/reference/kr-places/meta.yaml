@@ -1,0 +1,46 @@
+# 국내 출생지 대표 좌표 — 출생지 검색(FR-IN-04)·진태양시 경도 (T1.7에서 수집)
+kind: referenceDataset
+id: kr-places
+title: 국내 시·도·시·군·구 대표 좌표
+purpose: '출생지 검색으로 경도를 자동 입력하고(FR-IN-04), 지방평균태양시 = UTC + 경도 × 4분(FR-CAL-03, D9)에 쓴다'
+status: collected
+collection:
+  method: download
+  procedure: '기상자료개방포털 자료실의 동네예보 지점 좌표(위도, 경도) 정보 xlsx를 내려받아 raw/에 둔다 (원본은 커밋하지 않고 파일 이름·SHA-256을 note에 적는다). 3단계(읍면동)가 빈 행, 곧 시·도와 시·군·구 행만 쓴다. 경위도 0인 행(이어도)과 시·도 이름을 그대로 되풀이한 시·군·구 행(세종특별자치시)은 뺀다. 경위도는 십진 값(초/100 열)을 소수 여섯째 자리로 반올림하고, 도·분·초 열로 다시 계산한 값과 0.00001도 안에서 같은지 확인한다. 구가 있는 시의 2단계 이름(예: 수원시장안구)은 시와 구 사이를 띄운다.'
+  script: packages/knowledge/scripts/reference/collect-kr-places.ts
+  collectedAt: 2026-12-21
+coverage: '시·도 16곳, 시·군·구 255곳 (원본 시·도·시·군·구 행 중 뺀 행: 세종특별자치시 세종특별자치시(시·도 이름 반복), 이어도(경위도 0), 이어도(경위도 0))'
+license: '공공누리 제1유형 (출처표시) — 출처: 기상청 동네예보 지점 좌표(위도, 경도) 정보'
+tables:
+  - name: places
+    description: '행정구역 하나에 한 행 (시·도 행은 district가 빈 칸)'
+    columns:
+      - { name: code, type: text, description: '행정구역코드 10자리' }
+      - { name: province, type: text, description: '시·도 (1단계, 예: 경기도)' }
+      - {
+          name: district,
+          type: text,
+          description: '시·군·구 (2단계, 예: 수원시 장안구). 시·도 행은 빈 칸',
+          optional: true,
+        }
+      - { name: longitude, type: decimal, description: '경도 (도, 동경 +, 소수 여섯째 자리)' }
+      - { name: latitude, type: decimal, description: '위도 (도, 북위 +, 소수 여섯째 자리)' }
+      - {
+          name: updatedOn,
+          type: date,
+          description: '출처의 위치 업데이트 날짜. 출처가 비운 행은 빈 칸',
+          optional: true,
+        }
+sources:
+  - {
+      id: DV-D30,
+      locator: '동네예보지점좌표(위경도)_260930.xlsx — 시·도·시·군·구 행 (2026년 3분기)',
+    }
+note: 원본 동네예보지점좌표(위경도)_260930.xlsx (sha256 76c1bdae7b5299c81e0582b42d1507775183603072f141ce8d96e6054851b391). 원본은 raw/에 두고 커밋하지 않는다.
+files:
+  - {
+      path: places.csv,
+      table: places,
+      rows: 271,
+      sha256: 2c7305f987d5a2fa529b5c794c1434de2d30d488f5fbe87a6975bf696b6e3051,
+    }

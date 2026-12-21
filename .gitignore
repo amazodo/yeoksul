@@ -31,3 +31,6 @@ Thumbs.db
 
 # Claude Code 로컬 설정
 .claude/settings.local.json
+
+# 기준 데이터 원본 내려받기 파일 (커밋하지 않고 meta.yaml에 파일 이름·SHA-256만 남긴다)
+data/reference/*/raw/

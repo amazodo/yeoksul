@@ -13,7 +13,7 @@ AI 역술가 서비스. v1은 사주만, 모바일 웹. 문서 주도 개발: RE
 ## 검증 명령
 
 - 부분 테스트: `pnpm exec vitest run <경로> --reporter=dot`
-- 전체: `pnpm check` (lint → typecheck → test → knowledge·reference·solar-terms·lunar·timezone check → format:check)
+- 전체: `pnpm check` (lint → typecheck → test → knowledge·reference·solar-terms·lunar·timezone·places check → format:check)
 
 ## 토큰 절약 규칙
 

@@ -67,6 +67,9 @@ const UTC_DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2})?Z$/;
 /** 정수 */
 const INTEGER_PATTERN = /^-?\d+$/;
 
+/** 십진 소수 (지수 표기 없음) */
+const DECIMAL_PATTERN = /^-?\d+(?:\.\d+)?$/;
+
 /** 값이 열 형식에 맞는지 (빈 값은 호출하는 쪽에서 따로 본다) */
 function isValidCell(type: ColumnType, value: string): boolean {
   switch (type) {
@@ -74,6 +77,8 @@ function isValidCell(type: ColumnType, value: string): boolean {
       return !value.includes('"');
     case 'integer':
       return INTEGER_PATTERN.test(value);
+    case 'decimal':
+      return DECIMAL_PATTERN.test(value);
     case 'boolean':
       return value === 'true' || value === 'false';
     case 'date':

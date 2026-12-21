@@ -150,6 +150,22 @@ describe('기준 데이터 메타 — 수집 상태', () => {
     }
   });
 
+  it('decimal 열은 십진 소수만 받는다 (지수 표기·쉼표 소수 거부)', () => {
+    const decimalMeta = (text: string) =>
+      collectedMeta({ sha256: sha256Of(text) }).replace(
+        '{ name: memo, type: text',
+        '{ name: memo, type: decimal',
+      );
+    const good = 'solarDate,dayGanji,memo\n2000-01-01,戊午,126.980008\n2000-01-02,己未,-3\n';
+    expect(check(decimalMeta(good), [csvFile(good)])).toEqual([]);
+    for (const value of ['1e3', '126.', '.5', '12a']) {
+      const bad = `solarDate,dayGanji,memo\n2000-01-01,戊午,${value}\n2000-01-02,己未,1\n`;
+      expect(check(decimalMeta(bad), [csvFile(bad)])).toEqual([
+        ['REFERENCE_FILE_FORMAT', 'line 2'],
+      ]);
+    }
+  });
+
   it('출처 간 불일치 목록의 자료 ID도 검사한다', () => {
     const extra = 'discrepancies:\n  - { description: 날짜가 다름, sources: [SJ-B24, XX-Y01] }\n';
     expect(check(collectedMeta({ extra }), [csvFile(CSV)])).toEqual([
