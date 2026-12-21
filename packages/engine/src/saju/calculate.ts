@@ -9,7 +9,7 @@ import type { PillarComputation, PillarSettings } from '../pillars/four-pillars'
 import { resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
 import type { EngineError, EngineResult } from '../types/errors';
-import type { BirthInput } from '../types/input';
+import type { BirthDateInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import { SUPPORTED_FIRST_BIRTH_DATE, SUPPORTED_LAST_BIRTH_DATE } from '../types/range';
 import type { CalculateSaju, CalculationOutcome } from '../types/result';
@@ -28,26 +28,29 @@ interface Analysis extends BoundaryAnalysis {
 }
 
 /** 지원 범위 밖 오류 (Q2) */
-function outOfRange(input: BirthInput): EngineError {
+function outOfRange(date: BirthDateInput): EngineError {
   return {
     code: 'OUT_OF_RANGE',
-    input: input.date,
+    input: date,
     supportedFrom: SUPPORTED_FIRST_BIRTH_DATE,
     supportedTo: SUPPORTED_LAST_BIRTH_DATE,
   };
 }
 
-/** 생년월일을 양력으로 바꾸고 지원 범위(1908-04-01~2050-12-31)를 확인한다 */
-function supportedSolarDate(input: BirthInput): EngineResult<CalendarDate> {
-  const solar = toSolarDate(input.date);
+/**
+ * 생년월일을 양력으로 바꾸고 지원 범위(1908-04-01~2050-12-31)를 확인한다.
+ * 입력 폼이 계산 전에 날짜만 미리 확인할 때도 쓴다 (FR-IN-06, T1.12)
+ */
+export function supportedSolarDate(date: BirthDateInput): EngineResult<CalendarDate> {
+  const solar = toSolarDate(date);
   if (!solar.ok) {
     // 음력 표 범위 밖 오류도 지원 범위로 바꿔 알린다
-    return solar.error.code === 'OUT_OF_RANGE' ? { ok: false, error: outOfRange(input) } : solar;
+    return solar.error.code === 'OUT_OF_RANGE' ? { ok: false, error: outOfRange(date) } : solar;
   }
   const day = epochDayOf(solar.value);
   const inRange =
     day >= epochDayOf(SUPPORTED_FIRST_BIRTH_DATE) && day <= epochDayOf(SUPPORTED_LAST_BIRTH_DATE);
-  return inRange ? solar : { ok: false, error: outOfRange(input) };
+  return inRange ? solar : { ok: false, error: outOfRange(date) };
 }
 
 /** 시각을 알 때: 그 시각으로 4주와 경계 후보 */
@@ -84,7 +87,7 @@ function analyzeUnknown(
 /** 사주를 계산한다 (FR-CAL-01~13) */
 export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome => {
   const resolved = resolveCalculationOptions(options);
-  const solar = supportedSolarDate(input);
+  const solar = supportedSolarDate(input.date);
   if (!solar.ok) return solar;
   const settings = { jasiRule: resolved.jasiRule, trueSolarTime: resolved.trueSolarTime };
   const { longitude } = input.place;

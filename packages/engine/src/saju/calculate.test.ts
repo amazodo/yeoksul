@@ -6,7 +6,7 @@ import type { BirthInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import type { CalculationOptions } from '../types/options';
 import { TRACE_STEPS, type CalculationResult } from '../types/result';
-import { calculateSaju } from './calculate';
+import { calculateSaju, supportedSolarDate } from './calculate';
 import { resolveCalculationOptions } from './options';
 
 const SEOUL_JONGNO = { region: 'KR', name: '서울특별시 종로구', longitude: 126.981642 } as const;
@@ -191,6 +191,22 @@ describe('입력 오류 (FR-IN-06)', () => {
       noLeap.ok ? null : [noLeap.error.code, 'reason' in noLeap.error ? noLeap.error.reason : ''],
     ).toEqual(['INVALID_DATE', 'leap-month-not-found']);
     expect(badHour.ok ? null : badHour.error.code).toBe('NONEXISTENT_TIME');
+  });
+
+  it('입력 폼용 날짜 확인 supportedSolarDate: 범위 양 끝 안쪽은 양력 날짜, 밖은 OUT_OF_RANGE', () => {
+    expect(supportedSolarDate({ calendar: 'solar', year: 1908, month: 4, day: 1 })).toEqual({
+      ok: true,
+      value: { year: 1908, month: 4, day: 1 },
+    });
+    expect(supportedSolarDate({ calendar: 'solar', year: 2050, month: 12, day: 31 }).ok).toBe(true);
+    const lunarAfter = supportedSolarDate({
+      calendar: 'lunar',
+      year: 2050,
+      month: 12,
+      day: 1,
+      isLeapMonth: false,
+    });
+    expect(lunarAfter.ok ? null : lunarAfter.error.code).toBe('OUT_OF_RANGE');
   });
 });
 

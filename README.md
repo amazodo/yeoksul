@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.11 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.12 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -312,6 +312,7 @@ yeoksul/
 - [x] T1.9 경계 출생 감지·시각 모름 — 절입·시진·자시·자시 규칙·표준시·서머타임 경계 후보와 이유, 시주 없는 삼주 ([기록](docs/tasks/T1.9-boundaries.md))
 - [x] T1.10 계산 과정 기록 — 진입점 `calculateSaju`, 보정 단계별 trace와 근거 자료 ID, 대표 사례 스냅샷 7개 ([기록](docs/tasks/T1.10-trace.md))
 - [x] T1.11 웹 앱 골격 — Next.js 15·Tailwind·shadcn/ui·Zustand, 쉬운/전문가 모드, 웹폰트 Noto Serif KR + TC, 360·768·1280px 화면 검사 ([기록](docs/tasks/T1.11-web-skeleton.md))
+- [x] T1.12 입력 폼 — 양력/음력·윤달·시각 모름·성별·출생지 검색, 없는 날짜·범위 밖 이유 설명, 360px 한 화면, 입력값은 메모리에만 ([기록](docs/tasks/T1.12-birth-form.md))
 
 ### 확정된 결정 사항
 

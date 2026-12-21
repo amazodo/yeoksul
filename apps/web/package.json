@@ -12,6 +12,7 @@
     "e2e": "playwright test"
   },
   "dependencies": {
+    "@hookform/resolvers": "7.0.24",
     "@yeoksul/engine": "workspace:*",
     "@yeoksul/knowledge": "workspace:*",
     "class-variance-authority": "^0.7.1",
@@ -21,7 +22,9 @@
     "radix-ui": "^1.9.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "react-hook-form": "7.94.0",
     "tailwind-merge": "^3.7.3",
+    "zod": "^4.6.7",
     "zustand": "^5.1.0"
   },
   "devDependencies": {
