@@ -7,13 +7,14 @@ import type { FourPillars, PillarPosition } from './pillars';
 /**
  * 경계 종류 (FR-CAL-11, NFR-ACC-06)
  * solar-term: 절입 시각 (연주·월주) / hour-branch: 시진 경계 (시주) /
- * jasi: 자시의 일진 변경 (일주·시주) / standard-time: 표준시 변경 /
- * daylight-saving: 서머타임 시작·끝 (출처마다 날짜가 다른 구간 포함)
+ * jasi: 자시의 일진 변경 (일주·시주) / jasi-rule: 23시대 출생이라 자시 규칙(정자시·야자시)에 따라 일주가 다름 /
+ * standard-time: 표준시 변경 / daylight-saving: 서머타임 시작·끝 (출처마다 날짜가 다른 구간 포함)
  */
 export const BOUNDARY_KINDS = [
   'solar-term',
   'hour-branch',
   'jasi',
+  'jasi-rule',
   'standard-time',
   'daylight-saving',
 ] as const;
@@ -42,9 +43,12 @@ export type TraceStepKind = (typeof TRACE_STEPS)[number];
 /** 경계 근처 출생 안내 한 건. 화면 문구는 웹이 만들고, 엔진은 값만 돌려준다 */
 export interface BoundaryNotice {
   readonly kind: BoundaryKind;
-  /** 경계 순간 */
+  /**
+   * 경계 순간. 시각 해석이 둘인 경우(standard-time·daylight-saving)는 다른 해석의 출생 순간,
+   * jasi-rule은 사주 시계 23:00의 순간이다.
+   */
   readonly at: UtcInstant;
-  /** 출생 순간 − 경계 순간 (분). 음수면 경계보다 앞 */
+  /** 출생 순간 − 경계 순간 (분). 음수면 경계보다 앞. 시각 모름이면 그날 정오를 출생 순간으로 본다 */
   readonly minutesFromBoundary: number;
   /** 경계를 넘으면 바뀌는 기둥 */
   readonly affects: readonly PillarPosition[];

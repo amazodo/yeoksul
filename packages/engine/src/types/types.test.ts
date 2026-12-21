@@ -103,12 +103,12 @@ describe('공용 상수', () => {
     expectTypeOf<PillarPosition>().toEqualTypeOf<keyof FourPillars>();
   });
 
-  it('계산 과정은 PRD 4.2의 보정 순서를 따르고, 경계 종류는 다섯 가지다', () => {
+  it('계산 과정은 PRD 4.2의 보정 순서를 따르고, 경계 종류는 여섯 가지다', () => {
     const order = TRACE_STEPS.join(' → ');
     expect(order).toBe(
       'input → lunar-to-solar → standard-time → daylight-saving → utc → true-solar-time → solar-term → jasi → pillars',
     );
-    expect(BOUNDARY_KINDS).toHaveLength(5);
+    expect(BOUNDARY_KINDS).toHaveLength(6);
   });
 
   it('지원 출생 범위(1908-04-01 ~ 2050-12-31)는 절입 시각 계산 범위(1900~2150) 안에 있다', () => {
