@@ -20,11 +20,10 @@ export const INVALID_DATE_REASONS = [
 ] as const;
 
 /**
- * 존재하지 않는 시각의 이유
- * clock-out-of-range: 시 0~23·분 0~59 밖 /
- * skipped-by-transition: 표준시 변경·서머타임 시작으로 시계가 건너뛴 시각
+ * 존재하지 않는 시각의 이유. clock-out-of-range: 시 0~23·분 0~59 밖.
+ * 표준시 변경·서머타임 시작으로 시계가 건너뛴 시각은 오류가 아니라 경계 정보로 다룬다 (T1.6).
  */
-export const NONEXISTENT_TIME_REASONS = ['clock-out-of-range', 'skipped-by-transition'] as const;
+export const NONEXISTENT_TIME_REASONS = ['clock-out-of-range'] as const;
 
 export type EngineErrorCode = (typeof ENGINE_ERROR_CODES)[number];
 export type InvalidDateReason = (typeof INVALID_DATE_REASONS)[number];
@@ -59,3 +58,7 @@ export interface NonexistentTimeError {
 
 /** 엔진 입력 오류 */
 export type EngineError = OutOfRangeError | InvalidDateError | NonexistentTimeError;
+
+/** 엔진 함수의 결과: 값, 또는 입력 때문에 계산할 수 없을 때의 오류 (FR-IN-06) */
+export type EngineResult<T> =
+  { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: EngineError };

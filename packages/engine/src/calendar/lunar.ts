@@ -1,19 +1,15 @@
 import { LUNAR_TABLE } from '../generated/lunar-table';
 import type { CalendarDate, LunarDate } from '../types/calendar';
-import type { EngineError, InvalidDateReason } from '../types/errors';
+import type { EngineError, EngineResult, InvalidDateReason } from '../types/errors';
 import type { BirthDateInput } from '../types/input';
+import { calendarDateOf, epochDayOf, gregorianDateProblem } from './gregorian';
 
-const DAY_MS = 86_400_000;
 const MONTHS_PER_YEAR = 12;
 const SHORT_MONTH = 29;
 const LONG_MONTH = 30;
 const LONG_FLAG = 1;
 const LEAP_FLAG = 2;
 const HALF = 2;
-
-/** 날짜 변환 결과, 또는 입력 때문에 변환할 수 없을 때의 오류 (FR-IN-06) */
-export type DateConversion<T> =
-  { readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: EngineError };
 
 /** 음력 달 하나 */
 interface LunarMonthEntry {
@@ -22,17 +18,6 @@ interface LunarMonthEntry {
   readonly year: number;
   readonly month: number;
   readonly isLeap: boolean;
-}
-
-/** 유닉스 기준 일 → 양력 날짜 */
-function calendarDateOf(epochDay: number): CalendarDate {
-  const date = new Date(epochDay * DAY_MS);
-  return { year: date.getUTCFullYear(), month: date.getUTCMonth() + 1, day: date.getUTCDate() };
-}
-
-/** 양력 날짜 → 유닉스 기준 일 (날짜가 올바르다고 가정) */
-function epochDayOf(date: CalendarDate): number {
-  return Date.UTC(date.year, date.month - 1, date.day) / DAY_MS;
 }
 
 /** 표의 달 글자를 풀어 시작일·길이·연·월·윤달을 이어 계산한다 */
@@ -94,12 +79,12 @@ export const LUNAR_TABLE_RANGE: { readonly first: CalendarDate; readonly last: C
 };
 
 /** 오류 결과 */
-function failure(error: EngineError): DateConversion<never> {
+function failure(error: EngineError): EngineResult<never> {
   return { ok: false, error };
 }
 
 /** 범위 밖 오류 */
-function outOfRange(input: BirthDateInput): DateConversion<never> {
+function outOfRange(input: BirthDateInput): EngineResult<never> {
   return failure({
     code: 'OUT_OF_RANGE',
     input,
@@ -109,25 +94,15 @@ function outOfRange(input: BirthDateInput): DateConversion<never> {
 }
 
 /** 없는 날짜 오류 */
-function invalidDate(reason: InvalidDateReason, input: BirthDateInput): DateConversion<never> {
+function invalidDate(reason: InvalidDateReason, input: BirthDateInput): EngineResult<never> {
   return failure({ code: 'INVALID_DATE', reason, input });
 }
 
-/** 그레고리력에 없는 날짜면 그 이유 (월 1~12, 그달에 있는 날) */
-function solarDateProblem(date: CalendarDate): InvalidDateReason | undefined {
-  if (!Number.isInteger(date.month) || date.month < 1 || date.month > MONTHS_PER_YEAR)
-    return 'month-out-of-range';
-  const daysInMonth = new Date(Date.UTC(date.year, date.month, 0)).getUTCDate();
-  if (!Number.isInteger(date.day) || date.day < 1 || date.day > daysInMonth)
-    return 'day-out-of-range';
-  return undefined;
-}
-
 /** 양력 날짜를 확인하고 유닉스 기준 일로 바꾼다 (없는 날짜·범위 밖이면 오류) */
-function checkedSolarDay(date: CalendarDate): DateConversion<number> {
+function checkedSolarDay(date: CalendarDate): EngineResult<number> {
   const input: BirthDateInput = { calendar: 'solar', ...date };
   if (!Number.isInteger(date.year)) return outOfRange(input);
-  const problem = solarDateProblem(date);
+  const problem = gregorianDateProblem(date);
   if (problem !== undefined) return invalidDate(problem, input);
   const epochDay = epochDayOf(date);
   if (epochDay < LUNAR_TABLE.firstDay || epochDay > LUNAR_TABLE.lastDay) return outOfRange(input);
@@ -147,7 +122,7 @@ function monthIndexOf(epochDay: number): number {
 }
 
 /** 양력 → 음력 (FR-CAL-10) */
-export function solarToLunar(date: CalendarDate): DateConversion<LunarDate> {
+export function solarToLunar(date: CalendarDate): EngineResult<LunarDate> {
   const checked = checkedSolarDay(date);
   if (!checked.ok) return checked;
   const entry = MONTHS[monthIndexOf(checked.value)];
@@ -168,7 +143,7 @@ function knowsLeapMonthOf(year: number): boolean {
 }
 
 /** 음력 연·월·윤달의 표 순번 (없는 달이면 오류) */
-function findMonth(date: LunarDate, input: BirthDateInput): DateConversion<number> {
+function findMonth(date: LunarDate, input: BirthDateInput): EngineResult<number> {
   if (!Number.isInteger(date.month) || date.month < 1 || date.month > MONTHS_PER_YEAR) {
     return invalidDate('month-out-of-range', input);
   }
@@ -180,7 +155,7 @@ function findMonth(date: LunarDate, input: BirthDateInput): DateConversion<numbe
 }
 
 /** 음력 → 양력 (FR-CAL-10). 표 양 끝 달에서 자료 범위 밖으로 나가는 날은 범위 밖 오류 */
-export function lunarToSolar(date: LunarDate): DateConversion<CalendarDate> {
+export function lunarToSolar(date: LunarDate): EngineResult<CalendarDate> {
   const input: BirthDateInput = { calendar: 'lunar', ...date };
   const found = findMonth(date, input);
   if (!found.ok) return found;
@@ -196,7 +171,7 @@ export function lunarToSolar(date: LunarDate): DateConversion<CalendarDate> {
 }
 
 /** 생년월일 입력을 양력 날짜로 (양력은 확인만, 음력은 변환) */
-export function toSolarDate(input: BirthDateInput): DateConversion<CalendarDate> {
+export function toSolarDate(input: BirthDateInput): EngineResult<CalendarDate> {
   if (input.calendar === 'lunar') return lunarToSolar(input);
   const checked = checkedSolarDay(input);
   if (!checked.ok) return checked;

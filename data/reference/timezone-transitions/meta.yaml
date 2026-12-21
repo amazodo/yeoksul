@@ -53,9 +53,9 @@ discrepancies:
       - DV-D08
       - DV-D24
       - DV-D07
-    resolution: 날짜가 있는 tzdata를 기준으로 하되, 1948년·1952~1954년·1961년 5~9월 출생은 서머타임 경계 안내 대상으로 본다 (NFR-ACC-06, T1.6·T1.9).
+    resolution: 날짜가 있는 tzdata를 기준으로 하되, 1948-06-01~09-12(−1시간), 1952·1953·1954년 05-01~09-30(+1시간), 1961-05-01~08-09(+1시간) 출생에는 서머타임 여부를 뒤집은 해석을 대안으로 붙인다 (NFR-ACC-06, T1.6 resolveLocalTime의 uncertain-dst).
   - description: 국가기록원 관련 기록 목록에 '일광절약시간에 관한 건'(1945)이 있으나 tzdata·timeanddate에는 1945년 서머타임이 없다. 시행 여부와 기간은 확인하지 못했다.
     sources:
       - DV-D08
       - DV-D24
-    resolution: 1945년 5~9월 출생은 서머타임 경계 안내 대상으로 본다 (T1.6에서 처리).
+    resolution: 1945-05-01~09-30 출생에는 서머타임(+1시간) 해석을 대안으로 붙인다 (T1.6 resolveLocalTime의 uncertain-dst).

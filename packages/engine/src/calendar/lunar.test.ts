@@ -5,14 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
 import type { CalendarDate, LunarDate } from '../types/calendar';
-import {
-  leapMonthOf,
-  LUNAR_TABLE_RANGE,
-  lunarToSolar,
-  solarToLunar,
-  toSolarDate,
-  type DateConversion,
-} from './lunar';
+import { leapMonthOf, LUNAR_TABLE_RANGE, lunarToSolar, solarToLunar, toSolarDate } from './lunar';
+import type { EngineResult } from '../types/errors';
 
 const LUNAR_DIR = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -49,7 +43,7 @@ function readKasiDays(): KasiDay[] {
 }
 
 /** 변환 결과의 오류 코드·이유 (성공이면 'ok') */
-function outcome(result: DateConversion<unknown>): string {
+function outcome(result: EngineResult<unknown>): string {
   if (result.ok) return 'ok';
   return result.error.code === 'INVALID_DATE'
     ? `${result.error.code}:${result.error.reason}`
