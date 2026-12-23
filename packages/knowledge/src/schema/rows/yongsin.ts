@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 import { kebabIdSchema } from '../common';
-import { TEN_GOD_GROUPS, YONGSIN_ABUNDANCES, YONGSIN_ROLES } from '../constants';
+import { BRANCHES, STEMS, TEN_GOD_GROUPS, YONGSIN_ABUNDANCES, YONGSIN_ROLES } from '../constants';
 import { defineRowSchema } from '../table';
 
 /**
@@ -39,5 +39,29 @@ export const yongsinRoleRowSchema = defineRowSchema({
   relation: z.enum(YONGSIN_ROLE_RELATIONS),
 });
 
+/** 조후 용신 칸의 근거 범위: 그 달 단락(month), 그 달 단락이 없거나 계절 단락에서 그 달을 든 것(season) */
+export const JOHU_TEXT_SCOPES = ['month', 'season'] as const;
+
+/**
+ * 조후 용신 (johu-yongsin, T3.5): 『窮通寶鑑』 일간 10 × 월령 12 = 120칸.
+ * 주(primary)·보조(auxiliary) 천간은 원문 순서를 지킨다. 조건절(若·如·或…)의 천간은 넣지 않고 note에 적는다.
+ */
+export const johuYongsinRowSchema = defineRowSchema({
+  dayStem: z.enum(STEMS),
+  monthBranch: z.enum(BRANCHES),
+  /** 으뜸으로 쓰는 천간. 원문이 순위 없이 함께 들면 여럿 */
+  primary: z.array(z.enum(STEMS)).min(1),
+  /** 다음으로 쓰거나 돕는 천간 (次之·佐·輔·酌用·不可少 등) */
+  auxiliary: z.array(z.enum(STEMS)),
+  /** 원문이 쓰라는 말 없이 좋은 조합(X透·X逢 → 富貴)만 들어 순위를 알 수 없으면 true */
+  unranked: z.literal(true).optional(),
+  scope: z.enum(JOHU_TEXT_SCOPES),
+  /** 원문 위치: 論X · 계절 · 달 */
+  locator: z.string().min(1),
+  /** 판단 근거가 된 원문 구절 (여럿이면 … 로 잇는다) */
+  quote: z.string().min(1),
+});
+
 export type EokbuYongsinRow = z.output<typeof eokbuYongsinRowSchema>;
+export type JohuYongsinRow = z.output<typeof johuYongsinRowSchema>;
 export type YongsinRoleRow = z.output<typeof yongsinRoleRowSchema>;

@@ -1,0 +1,1148 @@
+# 조후 용신 — 『窮通寶鑑』 일간 10 × 월령 12 (T3.5, docs/tasks/T3.5-johu-yongsin.md)
+kind: table
+id: johu-yongsin
+title: 조후 용신
+description: '일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다.'
+sources:
+  - {
+      id: DV-D32,
+      locator: '十干分論 (維基文庫 oldid=2294674, 2023-06-14 편집본). 칸마다 locator·quote',
+    }
+note: '주·보조 나누기: 先·為尊·為先·為主·為君·專用·耑用·為用은 주, 後·次之·佐·輔·為臣·酌用·參用·不可少·須는 보조. 순위 없이 함께 든 것(並用·兼用·皆用·為要·為上)은 모두 주로 두되, 같은 단락의 다른 구절이 순위를 매기면 그것을 따른다. 그 달 단락에 없는 천간을 계절 끝 줄(總之)이 들면 보조 끝에 붙인다. SJ-P12 초록은 본문과 <희용제요>가 다른 곳이 15곳이라 한다. 이 표는 본문을 따른다.'
+rows:
+  - {
+      dayStem: 甲,
+      monthBranch: 寅,
+      primary: [丙, 癸],
+      auxiliary: [],
+      unranked: true,
+      scope: month,
+      locator: '論甲木 · 三春甲木 · 正月甲木',
+      quote: '得丙癸逢，富貴雙全 … 癸藏丙透，名寒木向陽',
+      note: '쓰라는 말 없이 좋은 조합만 든다. 丙이 드러나고 癸가 감춰진 것을 寒木向陽이라 한다.',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 卯,
+      primary: [庚],
+      auxiliary: [戊],
+      unranked: true,
+      scope: month,
+      locator: '論甲木 · 三春甲木 · 二月甲木',
+      quote: '庚金得所，名陽刃駕殺 … 總之正二月甲木，有庚戊者上命',
+      note: '丁이 드러나면 크게 귀하다(조건).',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 辰,
+      primary: [庚],
+      auxiliary: [壬],
+      scope: month,
+      locator: '論甲木 · 三春甲木 · 三月甲木',
+      quote: '先取庚金，次用壬水',
+      note: '庚이 한둘 보이면 壬만 쓰고, 지지가 金局이면 丁을 쓴다(조건).',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 巳,
+      primary: [癸],
+      auxiliary: [丁],
+      scope: month,
+      locator: '論甲木 · 三夏甲木 · 四月甲木',
+      quote: '四月甲木退氣，丙火司權，先癸後丁',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 午,
+      primary: [癸],
+      auxiliary: [丁, 庚],
+      scope: month,
+      locator: '論甲木 · 三夏甲木 · 五六月甲木',
+      quote: '五月先癸後丁庚金次之',
+      note: '癸가 없으면 丁을 써도 된다(조건).',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 未,
+      primary: [丁],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論甲木 · 三夏甲木 · 五六月甲木',
+      quote: '六月三伏生寒，丁火退氣。先丁後庚，無癸亦可',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 申,
+      primary: [丁],
+      auxiliary: [庚, 戊],
+      scope: month,
+      locator: '論甲木 · 三秋甲木 · 七月甲木',
+      quote: '丁火為尊，庚金次之，庚金不可少 … 但須見戊土，方可制水存火',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 酉,
+      primary: [丁],
+      auxiliary: [丙, 庚],
+      scope: month,
+      locator: '論甲木 · 三秋甲木 · 八月甲木',
+      quote: '丁火為先，次用丙火，庚金再次',
+      note: '지지가 木局이고 비겁이 드러나면 庚 먼저, 丁 다음(조건).',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 戌,
+      primary: [丁],
+      auxiliary: [壬, 癸],
+      scope: month,
+      locator: '論甲木 · 三秋甲木 · 九月甲木',
+      quote: '獨愛丁火，壬癸滋扶',
+      note: '같은 달 다른 단락은 丁癸를 쓰고 戊가 드러나면 귀하다고 한다. 木이 많으면 庚(조건).',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 亥,
+      primary: [庚, 丁],
+      auxiliary: [丙, 戊],
+      scope: month,
+      locator: '論甲木 · 三冬甲木 · 十月甲木',
+      quote: '庚丁為要，丙火次之 … 忌壬水泛身，須戊土製之',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 子,
+      primary: [丁],
+      auxiliary: [庚, 丙],
+      scope: month,
+      locator: '論甲木 · 三冬甲木 · 十一月甲木',
+      quote: '丁先庚後，丙火佐之',
+    }
+  - {
+      dayStem: 甲,
+      monthBranch: 丑,
+      primary: [庚],
+      auxiliary: [丁],
+      scope: month,
+      locator: '論甲木 · 三冬甲木 · 十二月甲木',
+      quote: '先用庚噼甲，方引丁火 … 故丁次之',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 寅,
+      primary: [丙],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論乙木 · 三春乙木 · 正月乙木',
+      quote: '故以丙火為先，癸水次之',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 卯,
+      primary: [丙],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論乙木 · 三春乙木 · 二月乙木',
+      quote: '以丙為君，癸為臣',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 辰,
+      primary: [癸],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論乙木 · 三春乙木 · 三月乙木',
+      quote: '陽氣愈熾，先癸後丙',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 巳,
+      primary: [癸],
+      auxiliary: [丙, 庚, 辛],
+      scope: month,
+      locator: '論乙木 · 三夏乙木 · 四月乙木',
+      quote: '耑取癸水為尊 … 丙火酌用 … 雖以庚辛佐癸',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 午,
+      primary: [癸],
+      auxiliary: [丙, 庚, 辛],
+      scope: month,
+      locator: '論乙木 · 三夏乙木 · 五月乙木',
+      quote: '上半月屬陽，仍用癸水 … 下半月屬陰，三伏生寒，丙癸齊用',
+      note: '앞 보름은 癸, 뒤 보름은 丙癸를 함께 쓴다. 庚辛은 三夏乙木 끝 줄(耑用癸水，丙火酌用，庚辛次之)에서 붙였다.',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 未,
+      primary: [丙],
+      auxiliary: [癸, 庚, 辛],
+      scope: month,
+      locator: '論乙木 · 三夏乙木 · 六月乙木',
+      quote: '六月乙木，木性且寒，柱多金水，丙火為尊',
+      note: '癸가 드러나면 크게 귀하고 없으면 평범하다고 한다. 癸·庚辛은 三夏乙木 끝 줄에서 붙였다(끝 줄은 여름 乙木 전체에 癸를 먼저 든다).',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 申,
+      primary: [己],
+      auxiliary: [],
+      scope: month,
+      locator: '論乙木 · 三秋乙木 · 七月乙木',
+      quote: '七月喜己土為用 … 己土必不可少',
+      note: '己가 드러나고 丙이 더해지면 좋고, 金으로 化하면 戊가 용신(조건).',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 酉,
+      primary: [癸],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論乙木 · 三秋乙木 · 八月乙木',
+      quote: '耑用癸水以滋桂萼',
+      note: '秋分 뒤에는 丙을 먼저, 癸를 다음에 쓴다. 앞 보름에 癸가 없으면 壬(조건).',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 戌,
+      primary: [癸],
+      auxiliary: [],
+      scope: month,
+      locator: '論乙木 · 三秋乙木 · 九月乙木',
+      quote: '根枯葉落，必賴癸水滋養',
+      note: '癸에 辛이 더해지면 과거 급제(조건).',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 亥,
+      primary: [丙],
+      auxiliary: [戊],
+      scope: month,
+      locator: '論乙木 · 三冬乙木 · 十月乙木',
+      quote: '取丙為用，戊土次之',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 子,
+      primary: [丙],
+      auxiliary: [],
+      scope: month,
+      locator: '論乙木 · 三冬乙木 · 十一月乙木',
+      quote: '不宜用癸以凍花木，故耑用丙火',
+    }
+  - {
+      dayStem: 乙,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [],
+      scope: season,
+      locator: '論乙木 · 三冬乙木 (十一月乙木 뒤 단락, 十二月乙木 단락 없음)',
+      quote: '冬月之木，雖取戊制水，不可作用，耑取丙火則可',
+      note: '원문에 十二月乙木 단락이 없어 三冬乙木의 겨울 단락을 쓴다.',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 寅,
+      primary: [壬],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論丙火 · 三春丙火 · 正月丙火',
+      quote: '取壬為尊，庚金佐之',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 卯,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論丙火 · 三春丙火 · 二月丙火',
+      quote: '耑用壬水',
+      note: '壬이 없으면 己를 임시로 쓴다(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 辰,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論丙火 · 三春丙火 · 三月丙火',
+      quote: '用壬水 … 壬不可離',
+      note: '土局을 이루면 甲으로 돕고, 甲이 없으면 庚(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 巳,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論丙火 · 三夏丙火 · 四月丙火',
+      quote: '宜專用壬水，解炎威之力',
+      note: '壬이 없으면 癸(조건). 壬庚이 함께 드러나면 좋다고 한다.',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 午,
+      primary: [壬],
+      auxiliary: [],
+      unranked: true,
+      scope: month,
+      locator: '論丙火 · 三夏丙火 · 五月丙火',
+      quote: '得壬高透，方為上命',
+      note: '庚이 없이 壬 하나여도 괜찮고, 庚癸가 드러나면 먹고살 만하다(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 未,
+      primary: [壬],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論丙火 · 三夏丙火 · 六月丙火',
+      quote: '壬水為用，取庚輔佐',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 申,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論丙火 · 三秋丙火 · 七月丙火',
+      quote: '仍用壬水，輔映光輝',
+      note: '壬이 많으면 戊로 누른다(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 酉,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論丙火 · 三秋丙火 · 八月丙火',
+      quote: '仍用壬水輔映',
+      note: '壬이 없으면 癸(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [壬],
+      scope: month,
+      locator: '論丙火 · 三秋丙火 · 九月丙火',
+      quote: '必須先用甲木，次取壬水',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 亥,
+      primary: [甲, 戊, 庚],
+      auxiliary: [],
+      unranked: true,
+      scope: month,
+      locator: '論丙火 · 三冬丙火 · 十月丙火',
+      quote: '得見甲戊庚出干，可雲科甲',
+      note: '끝 줄은 木이 왕하면 庚, 水가 왕하면 戊, 火가 왕하면 壬을 형편 따라 쓰라고 한다(조건).',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 子,
+      primary: [壬],
+      auxiliary: [戊],
+      scope: month,
+      locator: '論丙火 · 三冬丙火 · 十一月丙火',
+      quote: '壬水為最，戊土佐之',
+    }
+  - {
+      dayStem: 丙,
+      monthBranch: 丑,
+      primary: [壬],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論丙火 · 三冬丙火 · 十二月丙火',
+      quote: '喜壬為用 … 土多又不可少甲',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 寅,
+      primary: [庚],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論丁火 · 三春丁火 · 正月丁火',
+      quote: '非庚不能噼甲，何以引丁，姑用庚金',
+      note: '庚으로 甲을 쪼개 丁을 끌어온다. 甲은 그 재료라 보조로 둔다.',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 卯,
+      primary: [庚],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論丁火 · 三春丁火 · 二月丁火',
+      quote: '先庚後甲，非庚不能去乙，非甲不能引丁',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 辰,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論丁火 · 三春丁火 · 三月丁火',
+      quote: '先用甲木引丁制土，次看庚金',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 巳,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論丁火 · 三夏丁火 · 四月丁火',
+      quote: '雖取甲引丁，必用庚噼甲',
+      note: '甲이 많으면 庚을 먼저 쓴다(조건).',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 午,
+      primary: [壬],
+      auxiliary: [甲],
+      unranked: true,
+      scope: month,
+      locator: '論丁火 · 三夏丁火 · 五月丁火',
+      quote: '五月丁火，時歸建祿，不宜亂用甲木 … 用壬者，金妻水子。用甲者，水妻木子',
+      note: '순위 말이 없다. 첫 단락은 甲을 함부로 쓰지 말라 하고, 뒤 단락들이 壬을 쓰는 경우와 甲(庚으로 쪼갬)을 쓰는 경우를 나눈다.',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 未,
+      primary: [甲],
+      auxiliary: [壬],
+      scope: month,
+      locator: '論丁火 · 三夏丁火 · 六月之丁',
+      quote: '專取甲木，壬水次之',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 申,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論丁火 · 三秋丁火 · 七月丁火',
+      quote: '端用甲木 … 仍取庚劈甲，為引火之物',
+      note: '丙으로 金을 데우고 甲을 말리기도 한다(조건).',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 酉,
+      primary: [甲, 丙, 庚],
+      auxiliary: [],
+      scope: season,
+      locator: '論丁火 · 三秋丁火 (첫 단락)',
+      quote: '八月甲丙庚皆用',
+      note: '첫 단락은 三秋甲庚丙並用이라고도 한다. 八月 단락은 없다.',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: season,
+      locator: '論丁火 · 三秋丁火 (첫 단락) · 九月丁火',
+      quote: '九月耑用甲庚 … 用甲者，庚不可少',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 亥,
+      primary: [甲],
+      auxiliary: [庚, 癸, 戊],
+      scope: season,
+      locator: '論丁火 · 三冬丁火 (끝 줄, 十月丁火 단락 없음)',
+      quote: '三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也',
+      note: '첫 단락은 三冬丁火微寒，耑用庚甲이라 한다.',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 子,
+      primary: [甲],
+      auxiliary: [庚, 癸, 戊],
+      scope: season,
+      locator: '論丁火 · 三冬丁火 (끝 줄)',
+      quote: '三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也',
+      note: '十一月丁火 단락은 水가 많아 棄命從殺하는 경우만 다룬다(T3.7).',
+    }
+  - {
+      dayStem: 丁,
+      monthBranch: 丑,
+      primary: [甲],
+      auxiliary: [庚, 癸, 戊],
+      scope: season,
+      locator: '論丁火 · 三冬丁火 (끝 줄, 十二月丁火 단락 없음)',
+      quote: '三冬丁火，甲木為尊，庚金佐之，癸戊權宜酌用可也',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 寅,
+      primary: [丙],
+      auxiliary: [甲, 癸],
+      scope: season,
+      locator: '論戊土 · 三春戊土 (첫 단락)',
+      quote: '正二月先丙後甲，癸又次之',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 卯,
+      primary: [丙],
+      auxiliary: [甲, 癸],
+      scope: season,
+      locator: '論戊土 · 三春戊土 (첫 단락)',
+      quote: '正二月先丙後甲，癸又次之',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 辰,
+      primary: [甲],
+      auxiliary: [丙, 癸],
+      scope: season,
+      locator: '論戊土 · 三春戊土 (첫 단락)',
+      quote: '三月先甲後丙，癸又次之',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 巳,
+      primary: [甲],
+      auxiliary: [丙, 癸],
+      scope: month,
+      locator: '論戊土 · 三夏戊土 · 四月戊土',
+      quote: '先用甲疏噼，次取丙癸為佐',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 午,
+      primary: [壬],
+      auxiliary: [甲, 丙],
+      scope: month,
+      locator: '論戊土 · 三夏戊土 · 五月戊土',
+      quote: '先看壬水，次取甲木，丙火酌用',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 未,
+      primary: [癸],
+      auxiliary: [丙, 甲],
+      scope: month,
+      locator: '論戊土 · 三夏戊土 · 六月戊土',
+      quote: '先看癸水，次用丙火甲木',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 申,
+      primary: [丙],
+      auxiliary: [癸, 甲],
+      scope: month,
+      locator: '論戊土 · 三秋戊土 · 七月戊土',
+      quote: '先丙後癸，甲木次之',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 酉,
+      primary: [丙],
+      auxiliary: [癸, 丁],
+      scope: month,
+      locator: '論戊土 · 三秋戊土 · 八月戊土',
+      quote: '先丙後癸，不必木疏 … 須丙火丁火出干方妙',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論戊土 · 三秋戊土 · 九月戊土',
+      quote: '不可專用丙，先看甲木，次取癸水',
+      note: '金이 보이면 癸를 먼저, 丙을 뒤에 쓴다(조건). 丙만 쓰지는 않는다.',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 亥,
+      primary: [甲],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論戊土 · 三冬戊土 · 十月戊土',
+      quote: '先用甲木，次取丙火',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 子,
+      primary: [丙],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論戊土 · 三冬戊土 · 十一二月',
+      quote: '十一二月嚴寒冰凍，丙火為專，甲木為佐',
+    }
+  - {
+      dayStem: 戊,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論戊土 · 三冬戊土 · 十一二月',
+      quote: '十一二月嚴寒冰凍，丙火為專，甲木為佐',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 寅,
+      primary: [丙],
+      auxiliary: [],
+      scope: month,
+      locator: '論己土 · 三春己土 · 正月己土',
+      quote: '非丙暖不生 … 故丙為尊',
+      note: '甲이 많고 庚이 없으면 丁으로 설기한다(조건).',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 卯,
+      primary: [甲],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論己土 · 三春己土 · 二月己土',
+      quote: '先取甲木疏之，忌合 … 次取癸水潤之',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 辰,
+      primary: [丙],
+      auxiliary: [癸, 甲],
+      scope: month,
+      locator: '論己土 · 三春己土 · 三月己土',
+      quote: '先丙後癸，土暖而潤，隨用甲疏',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 巳,
+      primary: [癸],
+      auxiliary: [丙],
+      scope: season,
+      locator: '論己土 · 三夏己土',
+      quote: '取癸為要，次用丙火',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 午,
+      primary: [癸],
+      auxiliary: [丙],
+      scope: season,
+      locator: '論己土 · 三夏己土',
+      quote: '取癸為要，次用丙火',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 未,
+      primary: [癸],
+      auxiliary: [丙],
+      scope: season,
+      locator: '論己土 · 三夏己土',
+      quote: '取癸為要，次用丙火',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 申,
+      primary: [癸],
+      auxiliary: [丙, 辛],
+      scope: season,
+      locator: '論己土 · 三秋己土 (끝 단락)',
+      quote: '總之，三秋己土，先癸後丙，取辛輔癸',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 酉,
+      primary: [癸],
+      auxiliary: [丙, 辛],
+      scope: season,
+      locator: '論己土 · 三秋己土 (끝 단락)',
+      quote: '總之，三秋己土，先癸後丙，取辛輔癸',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [癸, 丙, 辛],
+      scope: season,
+      locator: '論己土 · 三秋己土 (끝 단락)',
+      quote: '九月土盛，宜甲木疏之，余皆酌用',
+      note: '나머지(癸丙辛)는 三秋 총론 순서로 붙였다.',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 亥,
+      primary: [丙],
+      auxiliary: [甲, 戊],
+      scope: season,
+      locator: '論己土 · 三冬己土',
+      quote: '取丙為尊，甲木參酌 … 惟初冬壬旺，取戊制之',
+      note: '戊·癸는 쓰지 않는다고 하되, 초겨울(亥월)은 壬이 왕해 戊로 누른다.',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 子,
+      primary: [丙],
+      auxiliary: [甲, 丁],
+      scope: season,
+      locator: '論己土 · 三冬己土',
+      quote: '取丙為尊，甲木參酌 … 余皆用丙丁，但丁不能解凍除寒',
+      note: '丁은 쓰되 언 것을 풀지는 못한다고 한다. 庚辛이 많으면 丙에 丁을 더한다(조건).',
+    }
+  - {
+      dayStem: 己,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [甲, 丁],
+      scope: season,
+      locator: '論己土 · 三冬己土',
+      quote: '取丙為尊，甲木參酌 … 余皆用丙丁，但丁不能解凍除寒',
+      note: '丁은 쓰되 언 것을 풀지는 못한다고 한다. 庚辛이 많으면 丙에 丁을 더한다(조건).',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 寅,
+      primary: [丙],
+      auxiliary: [甲, 丁],
+      scope: month,
+      locator: '論庚金 · 三春庚金 · 正月庚金',
+      quote: '先用丙暖庚性 … 須甲疏洩 … 總之，正月庚金，丙甲為上，丁火次之',
+      note: 'SJ-P12 초록이 본문과 <희용제요>가 다른 예로 든 칸이다.',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 卯,
+      primary: [丁],
+      auxiliary: [甲, 庚],
+      scope: month,
+      locator: '論庚金 · 三春庚金 · 二月庚金',
+      quote: '專用丁火，借甲引丁，借庚噼甲',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 辰,
+      primary: [甲],
+      auxiliary: [丁],
+      scope: month,
+      locator: '論庚金 · 三春庚金 · 三月庚金',
+      quote: '故先甲後丁，不用庚噼甲',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 巳,
+      primary: [壬],
+      auxiliary: [戊, 丙],
+      scope: month,
+      locator: '論庚金 · 三夏庚金 · 四月庚金',
+      quote: '但先壬水，方得中和 … 次取戊土，丙火佐之',
+      note: '같은 단락 끝은 四月庚金，須用壬丙戊라 한다.',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 午,
+      primary: [壬],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論庚金 · 三夏庚金 · 五月庚金',
+      quote: '專用壬水，癸又次之',
+      note: '壬癸가 없으면 戊己로 金을 돕는다(조건).',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 未,
+      primary: [丁],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論庚金 · 三夏庚金 · 六月庚金',
+      quote: '先用丁火，次取甲木',
+      note: '지지가 土局이면 甲 먼저(조건).',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 申,
+      primary: [丁],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論庚金 · 三秋庚金 · 七月庚金',
+      quote: '專用丁火煅煉，次取甲木引丁',
+      note: '지지가 土局이면 甲 먼저(조건).',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 酉,
+      primary: [丁, 甲],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論庚金 · 三秋庚金 · 八月庚金',
+      quote: '用丁用甲，丙不可少',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [壬],
+      scope: month,
+      locator: '論庚金 · 三秋庚金 · 九月庚金',
+      quote: '宜先用甲疏，後用壬洗',
+      note: '지지가 水局이면 丙으로 구한다(조건).',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 亥,
+      primary: [丁, 丙],
+      auxiliary: [],
+      scope: month,
+      locator: '論庚金 · 三冬庚金 · 十月庚金',
+      quote: '非丁莫造，非丙不暖',
+      note: '丁甲이 함께 드러나면 좋다고 한다.',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 子,
+      primary: [丁, 甲],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論庚金 · 三冬庚金 · 十一月庚金',
+      quote: '仍取丁甲，次取丙火照暖',
+    }
+  - {
+      dayStem: 庚,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [丁, 甲],
+      scope: month,
+      locator: '論庚金 · 三冬庚金 · 十二月庚金',
+      quote: '先取丙火解凍，次取丁火煉金，甲亦不可少',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 寅,
+      primary: [己],
+      auxiliary: [壬, 庚],
+      scope: month,
+      locator: '論辛金 · 三春辛金 · 正月辛金',
+      quote: '故正月辛金，先己後壬 … 己為君，庚為佐',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 卯,
+      primary: [壬],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論辛金 · 三春辛金 · 二月辛金',
+      quote: '壬水為尊，見戊己為病 … 得甲制伏',
+      note: '甲은 戊己를 눌러 辛이 묻히지 않게 한다.',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 辰,
+      primary: [壬],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論辛金 · 三春辛金 · 三月辛金',
+      quote: '先壬後甲',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 巳,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論辛金 · 三夏辛金 · 四月辛金',
+      quote: '喜壬水之洗淘',
+      note: '지지가 金局이면 水가 드러나고 木이 戊를 눌러야 한다(조건).',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 午,
+      primary: [己, 壬],
+      auxiliary: [癸],
+      scope: month,
+      locator: '論辛金 · 三夏辛金 · 五月辛金',
+      quote: '須己壬兼用 … 五月辛金，壬、癸、己、三者皆用',
+      note: '壬이 없으면 癸도 쓴다(조건)고 해 癸는 보조로 둔다.',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 未,
+      primary: [壬],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論辛金 · 三夏辛金 · 六月辛金',
+      quote: '先用壬水，取庚佐之',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 申,
+      primary: [壬],
+      auxiliary: [甲, 戊],
+      scope: month,
+      locator: '論辛金 · 三秋辛金 · 七月辛金',
+      quote: '壬水為尊，甲戊酌用可也',
+      note: '癸는 쓰지 않는다.',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 酉,
+      primary: [壬],
+      auxiliary: [],
+      scope: month,
+      locator: '論辛金 · 三秋辛金 · 八月辛金',
+      quote: '專用壬水淘洗',
+      note: '甲으로 土를 누르면 좋다(조건).',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 戌,
+      primary: [壬],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論辛金 · 三秋辛金 · 九月辛金',
+      quote: '須甲疏土，壬洩旺金，先壬後甲',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 亥,
+      primary: [壬],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論辛金 · 三冬辛金 · 十月辛金',
+      quote: '先用壬水，次取丙火',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 子,
+      primary: [壬, 丙],
+      auxiliary: [],
+      unranked: true,
+      scope: month,
+      locator: '論辛金 · 三冬辛金 · 十一月辛金',
+      quote: '壬丙兩透，不見戊癸，衣錦腰金',
+      note: '癸가 드러나면 金이 언다고 꺼린다.',
+    }
+  - {
+      dayStem: 辛,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [壬, 戊, 己],
+      scope: month,
+      locator: '論辛金 · 三冬辛金 · 十二月辛金',
+      quote: '十二月辛金，丙先壬後，戊己次之',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 寅,
+      primary: [庚],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論壬水 · 三春壬水 · 正月壬水',
+      quote: '專用庚金，以丙為佐',
+      note: '비견·양인이 없으면 戊는 쓰지 않는다.',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 卯,
+      primary: [戊],
+      auxiliary: [辛, 庚],
+      scope: month,
+      locator: '論壬水 · 三春壬水 · 二月壬水',
+      quote: '二月壬水，先戊後辛，庚金次之',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 辰,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論壬水 · 三春壬水 · 三月壬水',
+      quote: '先用甲疏季土，次取庚金',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 巳,
+      primary: [壬],
+      auxiliary: [辛, 庚],
+      scope: month,
+      locator: '論壬水 · 三夏壬水 · 四月壬水',
+      quote: '專取壬水比肩為助，次取辛金髮源 … 庚金為佐',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 午,
+      primary: [癸],
+      auxiliary: [庚, 辛],
+      scope: month,
+      locator: '論壬水 · 三夏壬水 · 五月壬水',
+      quote: '取癸為用，取庚為佐 … 辛癸亦可參用',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 未,
+      primary: [辛],
+      auxiliary: [甲, 癸],
+      scope: month,
+      locator: '論壬水 · 三夏壬水 · 六月壬水',
+      quote: '六月壬水，先辛後甲，次取癸水',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 申,
+      primary: [戊],
+      auxiliary: [丁],
+      scope: month,
+      locator: '論壬水 · 三秋壬水 · 七月壬水',
+      quote: '專用戊土，次取丁火佐戊制庚',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 酉,
+      primary: [甲],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論壬水 · 三秋壬水 · 八月壬水',
+      quote: '八月壬水，專用甲木，庚金次之',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 戌,
+      primary: [甲],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論壬水 · 三秋壬水 · 九月壬水',
+      quote: '九月壬水，專用甲木，次用丙火',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 亥,
+      primary: [戊],
+      auxiliary: [丙, 庚],
+      scope: month,
+      locator: '論壬水 · 三冬壬水 · 十月壬水',
+      quote: '取戊為用 … 十月壬水、專用戊丙，次取庚金',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 子,
+      primary: [戊],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論壬水 · 三冬壬水 · 十一月壬水',
+      quote: '先取戊土，次用丙火',
+      note: '같은 단락에 丙戊並用이라는 말도 있다.',
+    }
+  - {
+      dayStem: 壬,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [丁, 甲],
+      scope: month,
+      locator: '論壬水 · 三冬壬水 · 十二月壬水',
+      quote: '臘月壬水，先取丙火，丁甲為佐',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 寅,
+      primary: [辛],
+      auxiliary: [庚, 丙],
+      scope: month,
+      locator: '論癸水 · 三春癸水 · 正月癸水',
+      quote: '正月癸水，辛金為主，庚金次之，丙亦不可少',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 卯,
+      primary: [庚],
+      auxiliary: [辛],
+      scope: month,
+      locator: '論癸水 · 三春癸水 · 二月癸水',
+      quote: '專以庚金為用，辛金次之',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 辰,
+      primary: [丙],
+      auxiliary: [辛, 甲],
+      scope: month,
+      locator: '論癸水 · 三春癸水 · 三月癸水',
+      quote: '清明後、火氣未熾，專用丙火 … 穀雨後，雖用丙火，尚宜辛甲佐之',
+      note: '清明 뒤(앞 보름)는 丙만, 穀雨 뒤는 辛甲으로 돕는다.',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 巳,
+      primary: [辛],
+      auxiliary: [庚],
+      scope: month,
+      locator: '論癸水 · 三夏癸水 · 四月癸水',
+      quote: '喜辛金為用，無辛用庚',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 午,
+      primary: [庚, 辛],
+      auxiliary: [壬],
+      scope: month,
+      locator: '論癸水 · 三夏癸水 · 五月癸水',
+      quote: '五月癸水，庚辛壬參酌並用可也 … 必須庚辛為生身之本',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 未,
+      primary: [庚, 辛],
+      auxiliary: [],
+      scope: month,
+      locator: '論癸水 · 三夏癸水 · 六月癸水',
+      quote: '所以專用庚辛',
+      note: '丁이 드러나는 것을 꺼린다.',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 申,
+      primary: [丁],
+      auxiliary: [],
+      scope: month,
+      locator: '論癸水 · 三秋癸水 · 七月癸水',
+      quote: '必取丁火為用',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 酉,
+      primary: [辛],
+      auxiliary: [丙],
+      scope: month,
+      locator: '論癸水 · 三秋癸水 · 八月癸水',
+      quote: '故取辛金為用，丙火佐之',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 戌,
+      primary: [辛],
+      auxiliary: [甲],
+      scope: month,
+      locator: '論癸水 · 三秋癸水 · 九月癸水',
+      quote: '專用辛金髮水之源 … 九月癸水，辛甲並用',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 亥,
+      primary: [庚, 辛],
+      auxiliary: [],
+      scope: month,
+      locator: '論癸水 · 三冬癸水 · 十月癸水',
+      quote: '宜用庚辛為妙',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 子,
+      primary: [丙],
+      auxiliary: [辛],
+      scope: month,
+      locator: '論癸水 · 三冬癸水 · 十一月癸水',
+      quote: '專用丙火解凍，庶不致成冰 … 又要辛金滋扶',
+    }
+  - {
+      dayStem: 癸,
+      monthBranch: 丑,
+      primary: [丙],
+      auxiliary: [],
+      scope: month,
+      locator: '論癸水 · 三冬癸水 · 十二月癸水',
+      quote: '宜丙火解凍',
+      note: '丁이 드러나면 꽤 좋다(조건).',
+    }
