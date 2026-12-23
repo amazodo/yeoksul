@@ -1,0 +1,24 @@
+# 희신·기신·구신·한신 — 용신 오행과의 관계 (T3.4, docs/tasks/T3.4-eokbu-yongsin.md)
+kind: table
+id: yongsin-roles
+title: 용신 계열 역할
+description: '용신이 정해지면 나머지 오행의 역할을 용신과의 관계로 정한다. 용신이 모자라면 용신을 생하는 오행이 희신, 용신이 극하는 오행이 기신, 용신을 극하는 오행이 구신, 용신이 생하는 오행이 한신이다. 용신이 남으면 용신이 생하는 오행이 희신, 용신을 극하는 오행이 기신, 용신을 생하는 오행이 구신, 용신이 극하는 오행이 한신이다. relation은 용신 오행에서 본 관계다.'
+sources:
+  - {
+      id: DV-D33,
+      locator: '六亲论 「十一、闲神」 任氏曰 (如用木, 木有余, 以火为喜神, 以金为忌神, 以水为仇神, 以土为闲神; 木不足, 以水为喜神, 以土为忌神, 以金为仇神, 以火为闲神)',
+    }
+  - {
+      id: DV-D33,
+      locator: '六亲论 「五、何知章」 任氏曰 (用官者, 身旺可以财为喜神, 用印身弱, 而后用官为喜神)',
+    }
+note: '억부 용신(T3.4)은 일간에게 모자란 기운을 고른 것이라 deficient를 쓴다. 용신이 원국에서 가장 센 오행인 종격·전왕(T3.7)은 abundant를 쓴다.'
+rows:
+  - { abundance: deficient, role: huisin, relation: generatesMe }
+  - { abundance: deficient, role: gisin, relation: iControl }
+  - { abundance: deficient, role: gusin, relation: controlsMe }
+  - { abundance: deficient, role: hansin, relation: iGenerate }
+  - { abundance: abundant, role: huisin, relation: iGenerate }
+  - { abundance: abundant, role: gisin, relation: controlsMe }
+  - { abundance: abundant, role: gusin, relation: generatesMe }
+  - { abundance: abundant, role: hansin, relation: iControl }

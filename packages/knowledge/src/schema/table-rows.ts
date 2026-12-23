@@ -28,6 +28,7 @@ import {
 } from './rows/sinsal';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
+import { eokbuYongsinRowSchema, yongsinRoleRowSchema } from './rows/yongsin';
 
 /**
  * 테이블 ID → 행 스키마 등록부.
@@ -68,6 +69,8 @@ export const TABLE_ROW_SCHEMAS = {
   'sinsal-gwimungwan': branchPairRowSchema,
   'sinsal-eumchak-yangcha': stemBranchRowSchema,
   'sinsal-sibak-daepae': stemBranchRowSchema,
+  'eokbu-yongsin': eokbuYongsinRowSchema,
+  'yongsin-roles': yongsinRoleRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

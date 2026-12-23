@@ -9,6 +9,7 @@ export * from './rows/hidden-stems';
 export * from './rows/relations';
 export * from './rows/sinsal';
 export * from './rows/ten-gods';
+export * from './rows/yongsin';
 export * from './rows/twelve-stages';
 export * from './rule-card';
 export * from './rule-facts';

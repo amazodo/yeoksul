@@ -19,6 +19,7 @@ export type * from './schema/rows/hidden-stems';
 export type * from './schema/rows/relations';
 export type * from './schema/rows/sinsal';
 export type * from './schema/rows/ten-gods';
+export type * from './schema/rows/yongsin';
 export type * from './schema/rows/twelve-stages';
 export type * from './schema/rule-card';
 export type * from './schema/school-profile';

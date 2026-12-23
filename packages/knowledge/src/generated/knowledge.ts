@@ -743,6 +743,170 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "eokbu-yongsin",
+      "variant": "default",
+      "title": "억부 용신 규칙",
+      "description": "신약하면 일간을 돕는 인성·비겁을, 신강하면 일간의 힘을 빼는 식상·관성·재성을 용신으로 쓴다(旺则宜抑, 衰则宜扶). 강약이 같은 행 가운데 위에서부터 조건이 모두 맞는 첫 행을 쓴다. 가장 센 묶음이 같으면 신약은 관성·식상·재성, 신강은 비겁·인성 순으로 앞을 고른다. 중화(경계)이면 용신을 정하지 않는다.",
+      "rows": [
+        {
+          "id": "weak-official",
+          "strength": "weak",
+          "dominant": "gwanseong",
+          "yongsin": "inseong",
+          "description": "신약한데 관살이 가장 세면 인성으로 관살의 힘을 일간에게 돌린다 (살인상생)",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十三、体用」 任氏曰 (日主弱, 官杀旺, 则以印绶为用)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「九、干支总论」 任氏曰 (杀强身弱, 则以印绶化杀)"
+            }
+          ]
+        },
+        {
+          "id": "weak-output",
+          "strength": "weak",
+          "dominant": "siksang",
+          "yongsin": "inseong",
+          "description": "신약한데 식상이 가장 세면 인성으로 식상을 누르고 일간을 생한다",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「二十二、伤官」 任氏曰 (日主弱, 伤官旺, 宜用印)"
+            },
+            {
+              "id": "DV-D31",
+              "locator": "「看傷官法」 (日主衰弱则喜印)"
+            }
+          ]
+        },
+        {
+          "id": "weak-wealth",
+          "strength": "weak",
+          "dominant": "jaeseong",
+          "yongsin": "bigeop",
+          "description": "신약한데 재성이 가장 세면 비겁으로 재성을 나눠 갖는다 (인성은 재성에 깨진다)",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (日主衰弱, 柱中财星重叠, 印绶助之反坏, 帮则去财星之有余)"
+            },
+            {
+              "id": "DV-D31",
+              "locator": "「看比劫祿刃法」 (比与劫, 身弱财多则用之)"
+            }
+          ]
+        },
+        {
+          "id": "strong-resource",
+          "strength": "strong",
+          "dominant": "inseong",
+          "yongsin": "jaeseong",
+          "description": "신강한데 인성이 비겁보다 세면 재성으로 인성을 누른다",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十三、体用」 任氏曰 (日主旺, 印绶多, 必要财星为用)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十二、八格」 任氏曰 (印旺泄官宜财星)"
+            },
+            {
+              "id": "DV-D31",
+              "locator": "「看正偏印法」 (局印太多须以财运制之)"
+            }
+          ]
+        },
+        {
+          "id": "strong-month",
+          "strength": "strong",
+          "monthDraining": true,
+          "yongsin": "month",
+          "description": "신강하고 월령이 식상·재성·관성이면 그 월령을 쓴다",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+            }
+          ]
+        },
+        {
+          "id": "strong-output",
+          "strength": "strong",
+          "present": "siksang",
+          "yongsin": "siksang",
+          "description": "신강하면 먼저 식상으로 남는 힘을 흘려보낸다 (설기)",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「五、何知章」 任氏曰 (身旺财弱无官者, 必要有食伤)"
+            }
+          ]
+        },
+        {
+          "id": "strong-officer",
+          "strength": "strong",
+          "present": "gwanseong",
+          "yongsin": "gwanseong",
+          "description": "식상이 없으면 관살로 일간을 누른다 (극제)",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「五、何知章」 任氏曰 (身旺财旺无食伤者, 必须有官有杀)"
+            }
+          ]
+        },
+        {
+          "id": "strong-wealth",
+          "strength": "strong",
+          "present": "jaeseong",
+          "yongsin": "jaeseong",
+          "description": "식상·관살이 없으면 재성으로 힘을 뺀다",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+            }
+          ]
+        },
+        {
+          "id": "strong-default",
+          "strength": "strong",
+          "yongsin": "siksang",
+          "description": "빼는 글자가 원국에 없으면 식상을 용신으로 둔다. 종왕·종강 여부는 판단 보류(T3.7)에서 본다",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D33",
+          "locator": "通神论 「十二、八格」 任氏曰 (旺则宜抑, 衰则宜扶)"
+        },
+        {
+          "id": "DV-D31",
+          "locator": "「看日主法」 (木日弱, 则用水生之, 用木助之)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
       "id": "five-elements",
       "variant": "default",
       "title": "오행",
@@ -3687,6 +3851,67 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         }
       ],
       "references": []
+    },
+    {
+      "kind": "table",
+      "id": "yongsin-roles",
+      "variant": "default",
+      "title": "용신 계열 역할",
+      "description": "용신이 정해지면 나머지 오행의 역할을 용신과의 관계로 정한다. 용신이 모자라면 용신을 생하는 오행이 희신, 용신이 극하는 오행이 기신, 용신을 극하는 오행이 구신, 용신이 생하는 오행이 한신이다. 용신이 남으면 용신이 생하는 오행이 희신, 용신을 극하는 오행이 기신, 용신을 생하는 오행이 구신, 용신이 극하는 오행이 한신이다. relation은 용신 오행에서 본 관계다.",
+      "rows": [
+        {
+          "abundance": "deficient",
+          "role": "huisin",
+          "relation": "generatesMe"
+        },
+        {
+          "abundance": "deficient",
+          "role": "gisin",
+          "relation": "iControl"
+        },
+        {
+          "abundance": "deficient",
+          "role": "gusin",
+          "relation": "controlsMe"
+        },
+        {
+          "abundance": "deficient",
+          "role": "hansin",
+          "relation": "iGenerate"
+        },
+        {
+          "abundance": "abundant",
+          "role": "huisin",
+          "relation": "iGenerate"
+        },
+        {
+          "abundance": "abundant",
+          "role": "gisin",
+          "relation": "controlsMe"
+        },
+        {
+          "abundance": "abundant",
+          "role": "gusin",
+          "relation": "generatesMe"
+        },
+        {
+          "abundance": "abundant",
+          "role": "hansin",
+          "relation": "iControl"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D33",
+          "locator": "六亲论 「十一、闲神」 任氏曰 (如用木, 木有余, 以火为喜神, 以金为忌神, 以水为仇神, 以土为闲神; 木不足, 以水为喜神, 以土为忌神, 以金为仇神, 以火为闲神)"
+        },
+        {
+          "id": "DV-D33",
+          "locator": "六亲论 「五、何知章」 任氏曰 (用官者, 身旺可以财为喜神, 用印身弱, 而后用官为喜神)"
+        }
+      ],
+      "references": [],
+      "note": "억부 용신(T3.4)은 일간에게 모자란 기운을 고른 것이라 deficient를 쓴다. 용신이 원국에서 가장 센 오행인 종격·전왕(T3.7)은 abundant를 쓴다."
     }
   ],
   "schoolProfiles": [

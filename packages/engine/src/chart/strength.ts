@@ -13,7 +13,6 @@
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
   type Branch,
-  type ElementRelation,
   type FiveElement,
   type HiddenStemsVariant,
   type Stem,
@@ -25,7 +24,7 @@ import {
 import type { SolarTermMoment } from '../calendar/solar-terms';
 import { stemAttributes } from '../ganji/attributes';
 import { hiddenStemsOf, mainStemOf, saryeongStemOf } from '../ganji/hidden-stems';
-import { elementRelation } from '../ganji/ten-gods';
+import { tenGodGroupOfElement } from '../ganji/ten-gods';
 import type { UtcInstant } from '../types/calendar';
 import type { FourPillars, PillarPosition } from '../types/pillars';
 import { knownPillars } from './known-pillars';
@@ -70,15 +69,6 @@ const ROOT_SCORE: Readonly<Record<StrengthRootKind, number>> = {
   rokwang: STRENGTH_WEIGHTS.heavyRoot,
   jangsaeng: STRENGTH_WEIGHTS.heavyRoot,
   'yeogi-myogo': STRENGTH_WEIGHTS.lightRoot,
-};
-
-/** 오행 관계 → 십신 묶음 */
-const GROUP_OF_RELATION: Readonly<Record<ElementRelation, TenGodGroup>> = {
-  same: 'bigeop',
-  iGenerate: 'siksang',
-  iControl: 'jaeseong',
-  controlsMe: 'gwanseong',
-  generatesMe: 'inseong',
 };
 
 /** 글자 하나의 기여 (계산 과정) */
@@ -132,7 +122,7 @@ export interface StrengthOptions {
 
 /** 일간 오행에서 본 천간의 십신 묶음 */
 function groupOf(dayElement: FiveElement, stem: Stem): TenGodGroup {
-  return GROUP_OF_RELATION[elementRelation(dayElement, stemAttributes(stem).element)];
+  return tenGodGroupOfElement(dayElement, stemAttributes(stem).element);
 }
 
 /** 일간을 돕는 묶음인지 (비겁·인성) */

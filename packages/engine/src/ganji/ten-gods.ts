@@ -52,3 +52,14 @@ export function tenGodGroupOf(tenGod: TenGod): TenGodGroup {
   if (row === undefined) throw new Error(`십신 테이블에 없는 십신입니다: ${tenGod}`);
   return row.group;
 }
+
+/** 일간 오행에서 본 다른 오행의 십신 묶음 (음양은 따지지 않는다, ten-gods 테이블) */
+export function tenGodGroupOfElement(
+  dayElement: FiveElement,
+  otherElement: FiveElement,
+): TenGodGroup {
+  const relation = elementRelation(dayElement, otherElement);
+  const row = getTableRows('ten-gods').find((item) => item.relation === relation);
+  if (row === undefined) throw new Error(`십신 테이블에 없는 오행 관계입니다: ${relation}`);
+  return row.group;
+}

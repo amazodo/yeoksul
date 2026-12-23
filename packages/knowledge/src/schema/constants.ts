@@ -54,6 +54,12 @@ export const TEN_GOD_GROUPS = ['bigeop', 'siksang', 'jaeseong', 'gwanseong', 'in
 /** 일간 강약 (T3.3): 신강 / 신약 / 중화에 가까움(경계, 단정하지 않음 — FR-STR-03) */
 export const STRENGTH_LEVELS = ['strong', 'weak', 'balanced'] as const;
 
+/** 용신 계열 역할 (T3.4): 용신 / 희신 / 기신 / 구신 / 한신 — 출처: DV-D33 『滴天髓阐微』 「十一、闲神」 */
+export const YONGSIN_ROLES = ['yongsin', 'huisin', 'gisin', 'gusin', 'hansin'] as const;
+
+/** 용신의 많고 적음 (「闲神」 任氏曰 木有余·木不足): 모자람 / 남음. 역할 오행이 이것에 따라 바뀐다 */
+export const YONGSIN_ABUNDANCES = ['deficient', 'abundant'] as const;
+
 /**
  * 일간 기준 오행 관계 — 출처: CM-D07 「십성의 분류」 (동일·가생·가극·피극·피생)
  * same: 같은 오행 / iGenerate: 일간이 생함 / iControl: 일간이 극함 /
@@ -237,6 +243,8 @@ export type SolarTermKind = (typeof SOLAR_TERM_KINDS)[number];
 export type TenGod = (typeof TEN_GODS)[number];
 export type TenGodGroup = (typeof TEN_GOD_GROUPS)[number];
 export type StrengthLevel = (typeof STRENGTH_LEVELS)[number];
+export type YongsinRole = (typeof YONGSIN_ROLES)[number];
+export type YongsinAbundance = (typeof YONGSIN_ABUNDANCES)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];
 export type HiddenStemsVariant = (typeof HIDDEN_STEMS_VARIANTS)[number];
