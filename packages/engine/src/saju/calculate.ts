@@ -3,6 +3,7 @@
  * 입력 때문에 계산할 수 없으면 오류를 값으로 돌려준다 (FR-IN-06). 같은 입력·옵션이면 늘 같은 결과다 (NFR-ACC-05).
  */
 import { epochDayOf } from '../calendar/gregorian';
+import { monthTimingOf } from '../calendar/solar-terms';
 import { toSolarDate } from '../calendar/lunar';
 import { analyzeKnownTime, analyzeUnknownTime, type BoundaryAnalysis } from '../pillars/boundaries';
 import type { PillarComputation, PillarSettings } from '../pillars/four-pillars';
@@ -107,24 +108,16 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
   if (!analysis.ok) return analysis;
   const { local, resolution, computation, pillars, boundaries, candidates } = analysis.value;
   const hourKnown = input.time.known;
-  const timeApproximate = input.time.known && input.time.approximate === true;
-  const trace = buildTrace({
-    input,
-    options: resolved,
-    solarDate: solar.value,
-    local,
-    resolution,
-    computation,
-    hourKnown,
-  });
+  const context = { input, options: resolved, solarDate: solar.value, local, resolution };
   const result = {
     pillars,
     hourKnown,
-    timeApproximate,
+    timeApproximate: input.time.known && input.time.approximate === true,
     boundaries,
     candidates,
-    trace,
+    trace: buildTrace({ ...context, computation, hourKnown }),
     options: resolved,
+    monthTiming: monthTimingOf(resolution.instant),
   };
   return { ok: true, result };
 };

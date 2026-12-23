@@ -1,7 +1,7 @@
 /**
  * 조후 용신 (T3.5): 120칸 표 무결성과, 손으로 확인한 사례의 원국 대조.
  */
-import { getTableRows } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
@@ -21,7 +21,7 @@ function chart(year: string, month: string, day: string, hour: string): FourPill
 }
 
 describe('조후 용신 표 (『窮通寶鑑』 120칸)', () => {
-  const rows = getTableRows('johu-yongsin');
+  const rows = getJudgmentRows('johu-yongsin');
 
   it('일간 10 × 월지 12 칸이 하나씩 있고, 칸마다 원문 위치와 구절이 있다', () => {
     expect(rows).toHaveLength(120);

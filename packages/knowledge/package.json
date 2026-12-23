@@ -4,9 +4,11 @@
   "private": true,
   "description": "지식 데이터: 용어집, 기초 테이블, 규칙 카드, 학파 프로파일 (YAML 원본 + Zod 스키마, 자료 ID로 출처 연결)",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
     "./glossary": "./src/glossary.ts",
+    "./judgments": "./src/judgments.ts",
     "./rules": "./src/rules.ts",
     "./schema": "./src/schema/index.ts",
     "./validation": "./src/validation/index.ts"

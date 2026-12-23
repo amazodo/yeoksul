@@ -5,22 +5,14 @@
 import {
   listSchoolProfiles,
   type HiddenStemsVariant,
-  type MonthHalf,
   type SchoolProfileDocument,
 } from '@yeoksul/knowledge';
 
 import type { FourPillars } from '../types/pillars';
+import type { MonthTiming } from '../types/result';
 import { gyeokguk, type GyeokgukResult } from './gyeokguk';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
 import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
-
-/** 그달 안에서의 출생 시점: 사령(경과 일수)과 조후 보름 나누기에 쓴다 */
-export interface MonthTiming {
-  /** 월 절입 후 경과 일수 */
-  readonly elapsedDaysInMonth: number;
-  /** 그달 중기 앞/뒤 */
-  readonly half: MonthHalf;
-}
 
 /** 프로파일 하나의 판단 */
 export interface ProfileJudgment {

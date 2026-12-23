@@ -1,6 +1,12 @@
 import { expect, test } from '@playwright/test';
 
+import { webfontText } from '../src/lib/hanja-forms';
 import { knowledgeHanja } from './knowledge-hanja';
+
+/** 화면에 나오는 한자: 지식 데이터 한자에서 웹폰트에 없는 간체자를 정자로 바꾼 것 (T3.9) */
+function displayedHanja(): string[] {
+  return [...new Set(knowledgeHanja().map(webfontText))].sort();
+}
 
 /** 웹폰트 한 면: 글꼴 이름과 unicode-range */
 interface FontFaceInfo {
@@ -53,7 +59,7 @@ test('지식 데이터의 한자 전부가 Noto Serif KR 또는 TC 웹폰트 조
   const traditional = webFaces.filter((face) => face.family.includes('Noto Serif TC'));
   expect(korean.length).toBeGreaterThan(100);
   expect(traditional.length).toBeGreaterThan(100);
-  const hanja = knowledgeHanja();
+  const hanja = displayedHanja();
   expect(hanja.length).toBeGreaterThanOrEqual(258);
   const missing = hanja.filter(
     (character) => !covers(korean, character) && !covers(traditional, character),
@@ -67,7 +73,7 @@ test('지식 데이터의 한자를 font-hanja로 그리면 필요한 웹폰트�
   page,
 }) => {
   await page.goto('/');
-  const text = knowledgeHanja().join('');
+  const text = displayedHanja().join('');
   const loaded = await page.evaluate(async (glyphs) => {
     const block = document.createElement('p');
     block.className = 'font-hanja text-2xl break-all';

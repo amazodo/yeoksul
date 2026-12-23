@@ -4,7 +4,6 @@
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
-  getTableRows,
   type Branch,
   type FiveElement,
   type HiddenStemsVariant,
@@ -13,6 +12,7 @@ import {
   type Stem,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { stemAttributes } from '../ganji/attributes';
 import { hiddenStemsOf } from '../ganji/hidden-stems';
@@ -46,7 +46,7 @@ export interface JohuYongsin {
 
 /** 일간·월지의 조후 용신 표 칸 */
 export function johuRowOf(dayStem: Stem, monthBranch: Branch): JohuYongsinRow {
-  const row = getTableRows('johu-yongsin').find(
+  const row = getJudgmentRows('johu-yongsin').find(
     (item) => item.dayStem === dayStem && item.monthBranch === monthBranch,
   );
   if (row === undefined) throw new Error(`조후 용신 표에 없는 칸입니다: ${dayStem} ${monthBranch}`);

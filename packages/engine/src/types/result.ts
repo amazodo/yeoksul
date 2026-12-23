@@ -1,3 +1,5 @@
+import type { MonthHalf } from '@yeoksul/knowledge';
+
 import type { LocalDateTime, UtcInstant } from './calendar';
 import type { EngineError } from './errors';
 import type { BirthInput } from './input';
@@ -78,6 +80,14 @@ export interface TraceStep {
   readonly sources: readonly string[];
 }
 
+/** 그달 안에서의 출생 시점: 사령(경과 일수)과 조후 보름 나누기에 쓴다 (T3.8·T3.9) */
+export interface MonthTiming {
+  /** 월 절입 후 경과 일수 */
+  readonly elapsedDaysInMonth: number;
+  /** 그달 중기 앞/뒤 */
+  readonly half: MonthHalf;
+}
+
 /** 사주 계산 결과 */
 export interface CalculationResult {
   readonly pillars: FourPillars;
@@ -91,6 +101,8 @@ export interface CalculationResult {
   readonly candidates: readonly PillarCandidate[];
   readonly trace: readonly TraceStep[];
   readonly options: ResolvedCalculationOptions;
+  /** 출생 순간(시각 모름이면 그날 정오)의 그달 안 시점 */
+  readonly monthTiming: MonthTiming;
 }
 
 /** 계산 결과, 또는 입력 때문에 계산할 수 없을 때의 오류 */

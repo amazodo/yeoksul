@@ -286,6 +286,101 @@ test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하�
   await expect(panel.getByRole('button', { name: '기본값으로' })).toBeDisabled();
 });
 
+/** 1985-02-03 12:00 서울 종로구: 중화(경계)이고 戊癸 화기라 억부 용신을 보류하는 명조 */
+const BOUNDARY_HELD: BirthEntry = {
+  ...SAMPLE_ENTRY,
+  year: '1985',
+  month: '2',
+  day: '3',
+  time: '12:00',
+};
+
+/** 화면의 표 가운데 가장 오른쪽 끝(px) */
+async function widestTableRight(page: Page) {
+  return page.evaluate(() =>
+    Math.max(
+      ...Array.from(document.querySelectorAll('table'), (table) =>
+        Math.ceil(table.getBoundingClientRect().right),
+      ),
+    ),
+  );
+}
+
+test('강약·용신 쉬운 모드: 요약 한 단락, 근거는 접힘, 표·격국은 숨김 (T3.9)', async ({ page }) => {
+  await openResult(page);
+  const section = page.getByRole('region', { name: '강약과 용신' });
+  await expect(
+    section.getByText(
+      /^일간 庚 금\(金\)은 신강한 편입니다 \(돕는 힘 61%\)\. 억부로 보면 화\(火\)가 용신/,
+    ),
+  ).toBeVisible();
+  const evidence = section.getByRole('list', { name: '강약·용신 근거' });
+  await expect(evidence).toBeHidden();
+  await section.getByText('근거 보기').click();
+  await expect(evidence.getByText(/근거: .*DV-D34/).first()).toBeVisible();
+  await expect(section.getByRole('table')).toHaveCount(0);
+  await expect(section.getByRole('heading', { name: /격국/ })).toHaveCount(0);
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await screenshot(page, 'saju-yongsin-easy-360');
+  await section.screenshot({
+    path: 'test-results/saju-yongsin-easy-360-section.png',
+    animations: 'disabled',
+  });
+});
+
+test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, 프로파일 비교, 360px 넘침 없음 (T3.9)', async ({
+  page,
+}) => {
+  await openResult(page);
+  await switchMode(page, '전문가 모드');
+  const section = page.getByRole('region', { name: '강약과 용신' });
+  const contributions = section.getByRole('table', { name: '강약 기여' });
+  await expect(contributions.locator('tbody tr').first().locator('td')).toHaveText([
+    '연간',
+    '庚 비겁',
+    '득세',
+    '1',
+  ]);
+  await expect(section.getByRole('heading', { name: '격국 (『子平真诠』 계열)' })).toBeVisible();
+  await expect(section.getByText(/^건록격\(월겁격\) · /)).toBeVisible();
+  const profiles = section.getByRole('table', { name: '학파 프로파일 비교' });
+  await expect(profiles.getByRole('columnheader')).toHaveText([
+    '항목',
+    '기본 프로파일',
+    '사령파 (연해자평 계열)',
+  ]);
+  await expect(profiles.locator('tr[data-differs="true"] td').first()).toHaveText('억부 용신 ≠');
+  await expect(section.getByText('근거 보기')).toHaveCount(0);
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  expect(await widestTableRight(page)).toBeLessThanOrEqual(MOBILE.width);
+  await screenshot(page, 'saju-yongsin-expert-360');
+  await section.screenshot({
+    path: 'test-results/saju-yongsin-expert-360-section.png',
+    animations: 'disabled',
+  });
+});
+
+test('경계·판단 보류: 중화는 경계로, 특수 구조는 억부 용신 대신 이유와 근거 (FR-STR-03, FR-YS-05)', async ({
+  page,
+}) => {
+  await openResult(page, BOUNDARY_HELD);
+  expect(await chartPillars(page)).toEqual(['戊午', '癸酉', '丁丑', '甲子']);
+  const section = page.getByRole('region', { name: '강약과 용신' });
+  await expect(section.locator('[data-yongsin-status]')).toHaveText(['경계', '판단 보류']);
+  await expect(
+    section.getByText(/화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다/),
+  ).toBeVisible();
+  await switchMode(page, '전문가 모드');
+  const held = section.getByRole('listitem').filter({ hasText: '판단 보류: 화기 戊癸化火' });
+  await expect(held.getByText(/근거: DV-D33 通神论 「七、天干」/)).toBeVisible();
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await screenshot(page, 'saju-yongsin-held-360');
+  await section.screenshot({
+    path: 'test-results/saju-yongsin-held-360-section.png',
+    animations: 'disabled',
+  });
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {

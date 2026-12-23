@@ -4,7 +4,6 @@
  */
 import {
   FIVE_ELEMENTS,
-  getTableRows,
   type Branch,
   type FiveElement,
   type FollowGyeokguk,
@@ -12,6 +11,7 @@ import {
   type Stem,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { controlledElement, stemAttributes } from '../ganji/attributes';
 import { mainStemOf } from '../ganji/hidden-stems';
@@ -200,7 +200,7 @@ export function specialStructuresOf(
     ),
     branches: ganjis.map((ganji) => ganji.branch),
   };
-  return getTableRows('special-structures').flatMap((row) => {
+  return getJudgmentRows('special-structures').flatMap((row) => {
     const kind = kindOf(row, ctx);
     return kind === null ? [] : [{ kind, rule: row }];
   });

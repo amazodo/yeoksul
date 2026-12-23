@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getTableRows, STEMS } from '@yeoksul/knowledge';
+import { STEMS } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
@@ -109,7 +110,7 @@ describe('억부 용신과 보류', () => {
 });
 
 describe('규칙 표', () => {
-  const rows = getTableRows('special-structures');
+  const rows = getJudgmentRows('special-structures');
 
   it('모든 행이 DV-D33 위치와 원문 구절을 갖는다', () => {
     for (const row of rows) {

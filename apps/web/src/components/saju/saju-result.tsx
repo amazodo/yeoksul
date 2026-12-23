@@ -18,6 +18,7 @@ import { ElementBars } from './element-bars';
 import { PillarChart } from './pillar-chart';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
+import { YongsinSection } from './yongsin-section';
 
 /** 입력으로 돌아가는 단추 */
 function BackToForm({ label }: { label: string }) {
@@ -87,7 +88,7 @@ function ModeDetail({
   );
 }
 
-/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 원국 풀이, 신살, 모드별 아래쪽 */
+/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 강약·용신, 원국 풀이, 신살, 모드별 아래쪽 */
 function ResultBody({
   result,
   mode,
@@ -108,6 +109,7 @@ function ResultBody({
       <BoundaryNotice result={result} mode={mode} />
       <ChartSection result={result} analysis={analysis} mode={mode} />
       <ElementBars pillars={result.pillars} profileId={result.options.profileId} mode={mode} />
+      <YongsinSection result={result} analysis={analysis} mode={mode} />
       <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
       <SinsalReference analysis={analysis} mode={mode} />
       <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />

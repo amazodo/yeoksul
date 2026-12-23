@@ -85,3 +85,21 @@ export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
 export type TableRowTypes = {
   [K in TableId]: z.output<(typeof TABLE_ROW_SCHEMAS)[K]>;
 };
+
+/**
+ * 판단 표 (T3.4~T3.7): 용신·격국·특수 구조를 정하는 표. 결과 화면에서만 쓰므로 generated/judgments.ts로 따로 두고
+ * '@yeoksul/knowledge/judgments'의 getJudgmentRows로 읽는다 (T3.9, 입력 화면 첫 JS에 싣지 않는다)
+ */
+export const JUDGMENT_TABLE_IDS = [
+  'eokbu-yongsin',
+  'yongsin-roles',
+  'johu-yongsin',
+  'gyeokguk-selection',
+  'gyeokguk-outcomes',
+  'special-structures',
+] as const satisfies readonly TableId[];
+
+export type JudgmentTableId = (typeof JUDGMENT_TABLE_IDS)[number];
+
+/** 기본 진입점(getTableRows)에서 읽는 표: 판단 표를 뺀 나머지 */
+export type CoreTableId = Exclude<TableId, JudgmentTableId>;

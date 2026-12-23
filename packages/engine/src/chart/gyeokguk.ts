@@ -4,7 +4,6 @@
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
-  getTableRows,
   type Branch,
   type GyeokgukBasis,
   type GyeokgukOutcomeRow,
@@ -13,6 +12,7 @@ import {
   type RegularGyeokguk,
   type Stem,
 } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { stemAttributes } from '../ganji/attributes';
 import { hiddenStemsOf, mainStemOf, saryeongStemOf } from '../ganji/hidden-stems';
@@ -181,7 +181,7 @@ function selectWith(
   context: SelectionContext,
   basis: GyeokgukBasis,
 ): (StepResult & { step: GyeokgukSelectionStep }) | null {
-  for (const row of getTableRows('gyeokguk-selection').filter((item) => item.basis === basis)) {
+  for (const row of getJudgmentRows('gyeokguk-selection').filter((item) => item.basis === basis)) {
     const result = runStep(row.step, context);
     if (result !== null) return { ...result, step: row.step };
   }
@@ -246,7 +246,9 @@ export function gyeokgukOutcomeOf(
   pillars: FourPillars,
   strength: StrengthAnalysis,
 ): Pick<GyeokgukResult, 'outcome' | 'matchedRules'> {
-  const rows = getTableRows('gyeokguk-outcomes').filter((row) => row.gyeokguk.includes(gyeokguk));
+  const rows = getJudgmentRows('gyeokguk-outcomes').filter((row) =>
+    row.gyeokguk.includes(gyeokguk),
+  );
   const holds = (row: GyeokgukOutcomeRow): boolean => outcomeRuleHolds(row, pillars, strength);
   const broken = rows.filter((row) => row.kind === 'broken' && holds(row));
   const rescueOf = (id: string): GyeokgukOutcomeRow | undefined =>

@@ -1,0 +1,82 @@
+import { analyzeChart, calculateSaju, type CalculationResult } from '@yeoksul/engine';
+import { getSchoolProfile } from '@yeoksul/knowledge';
+import { describe, expect, it } from 'vitest';
+
+import {
+  contributionRows,
+  easySummary,
+  percentLabel,
+  profileRows,
+  relationLabel,
+  yongsinReportOf,
+} from './yongsin-view';
+
+const SEOUL_JONGNO = { region: 'KR', name: '서울특별시 종로구', longitude: 126.981642 } as const;
+
+/** 양력 날짜·시각(서울 종로구)으로 계산한 결과 */
+function result(year: number, month: number, day: number, hour: number, minute = 0) {
+  const outcome = calculateSaju({
+    date: { calendar: 'solar', year, month, day },
+    time: { known: true, hour, minute },
+    sex: 'female',
+    place: SEOUL_JONGNO,
+  });
+  if (!outcome.ok) throw new Error('계산 실패');
+  return outcome.result;
+}
+
+/** 강약·용신 보고서 */
+function reportOf(calculation: CalculationResult) {
+  const variants = getSchoolProfile(calculation.options.profileId).tableVariants;
+  return yongsinReportOf(calculation, analyzeChart(calculation.pillars, variants));
+}
+
+describe('강약·용신 보고서 (T3.9)', () => {
+  it('1990-05-15 14:30 (庚 巳월 신강): 쉬운 모드 요약은 강약, 억부 용신·희신·기신, 조후, 관계 설명 순', () => {
+    const report = reportOf(result(1990, 5, 15, 14, 30));
+    expect(easySummary(report)).toEqual([
+      '일간 庚 금(金)은 신강한 편입니다 (돕는 힘 61%).',
+      '억부로 보면 화(火)가 용신, 목(木)이 희신, 금(金)이 기신입니다.',
+      '태어난 달의 차고 더움으로 보는 조후 용신은 壬 수(水)입니다.',
+      '두 기준의 첫째 답은 다르지만, 힘을 맞추는 기운이 계절을 맞추는 데도 보조로 쓰여요.',
+    ]);
+    expect(report.relationCard?.id).toBe('yongsin-relation-johu-auxiliary');
+    expect(report.relationCard?.sources.length).toBeGreaterThan(0);
+  });
+
+  it('같은 명조를 사령파로 보면 억부 용신이 갈려 비교 표에 표시된다', () => {
+    const rows = profileRows(reportOf(result(1990, 5, 15, 14, 30)).comparison);
+    expect(rows.map((row) => [row.label, row.differs])).toEqual([
+      ['강약', false],
+      ['억부 용신', true],
+      ['억부·조후', true],
+      ['격국', false],
+    ]);
+    expect(rows[1]?.values).toEqual(['화(火)', '수(水)']);
+  });
+
+  it('1985-02-03 12:00 (癸 丑월): 중화는 경계로 두고, 화기(戊癸化火)는 판단 보류', () => {
+    const report = reportOf(result(1985, 2, 3, 12));
+    const [strength, eokbu] = easySummary(report);
+    expect(strength).toContain("'경계'로 둡니다");
+    expect(eokbu).toBe('화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.');
+    expect(report.judgment.yongsin.relation).toBe('eokbu-held');
+  });
+
+  it('기여 표: 자리·글자·십신 묶음·근거(득령·득지·득세, 뿌리)·점수', () => {
+    const rows = contributionRows(reportOf(result(1985, 2, 3, 12)).judgment.strength);
+    expect(rows[1]).toEqual({
+      where: '연지',
+      stem: '癸',
+      group: '비겁',
+      basis: '득지 · 녹왕 뿌리',
+      score: '2.5',
+    });
+    expect(rows[0]?.basis).toBe('빼는 힘');
+  });
+
+  it('백분율과 관계 이름', () => {
+    expect(percentLabel(0.5625)).toBe('56%');
+    expect(relationLabel('conflict')).toBe('억부와 조후가 부딪힌다');
+  });
+});

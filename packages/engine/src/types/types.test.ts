@@ -36,6 +36,7 @@ const RESULT_WITHOUT_HOUR: CalculationResult = {
     trueSolarTime: 'longitude',
     overridden: [],
   },
+  monthTiming: { elapsedDaysInMonth: 3.5, half: 'early' },
 };
 
 /** 결과에서 4주 또는 오류 코드를 꺼낸다 (유니온 좁히기 확인용) */

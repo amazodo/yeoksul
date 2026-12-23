@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getTableRows, type FiveElement } from '@yeoksul/knowledge';
+import { type FiveElement } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { stemAttributes } from '../ganji/attributes';
@@ -97,7 +98,7 @@ describe('대표 사례 (손 계산)', () => {
 
 describe('규칙 표', () => {
   it('억부 규칙은 모든 행에 출처가 있고, 강약마다 조건 없는 마지막 행이 있거나 빼는 힘 셋을 모두 다룬다', () => {
-    const rows = getTableRows('eokbu-yongsin');
+    const rows = getJudgmentRows('eokbu-yongsin');
     for (const row of rows) expect(row.sources?.length ?? 0).toBeGreaterThan(0);
     const weak = rows.filter((row) => row.strength === 'weak').map((row) => row.dominant);
     expect(new Set(weak)).toEqual(new Set(['gwanseong', 'siksang', 'jaeseong']));
@@ -110,7 +111,7 @@ describe('규칙 표', () => {
 
   it('희신·기신·구신·한신은 많고 적음마다 용신 말고 네 오행을 하나씩 맡는다', () => {
     for (const abundance of ['deficient', 'abundant'] as const) {
-      const rows = getTableRows('yongsin-roles').filter((row) => row.abundance === abundance);
+      const rows = getJudgmentRows('yongsin-roles').filter((row) => row.abundance === abundance);
       expect(new Set(rows.map((row) => row.role)).size).toBe(4);
       expect(new Set(rows.map((row) => row.relation)).size).toBe(4);
     }

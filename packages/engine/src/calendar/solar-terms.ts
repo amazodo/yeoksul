@@ -1,9 +1,11 @@
 import { getTableRows, type MonthHalf, type SolarTermRow } from '@yeoksul/knowledge';
 
 import type { UtcInstant } from '../types/calendar';
+import type { MonthTiming } from '../types/result';
 import { SOLAR_TERM_TABLE } from '../generated/solar-term-table';
 
 const MINUTE_MS = 60_000;
+const DAY_MS = 86_400_000;
 const TERMS_PER_YEAR = 24;
 /** 해의 첫 절기 소한의 황경 */
 const FIRST_LONGITUDE = 285;
@@ -142,6 +144,15 @@ export function jeolOnOrBefore(instant: UtcInstant): SolarTermMoment {
  */
 export function monthHalfOf(instant: UtcInstant): MonthHalf {
   return momentAt(lastIndexAtOrBefore(instant)).term.kind === 'jeol' ? 'early' : 'late';
+}
+
+/** 순간의 그달 안 시점: 월 절입 후 경과 일수와 보름 (사령파 강약·격국, 조후 보름 나누기) */
+export function monthTimingOf(instant: UtcInstant): MonthTiming {
+  const jeol = jeolOnOrBefore(instant);
+  return {
+    elapsedDaysInMonth: (instant.epochMilliseconds - jeol.instant.epochMilliseconds) / DAY_MS,
+    half: monthHalfOf(instant),
+  };
 }
 
 /** 순간 뒤의 첫 '절' (경계 안내·대운) */

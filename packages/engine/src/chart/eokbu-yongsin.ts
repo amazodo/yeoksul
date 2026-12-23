@@ -5,7 +5,6 @@
  */
 import {
   FIVE_ELEMENTS,
-  getTableRows,
   TEN_GOD_GROUPS,
   type EokbuYongsinRow,
   type FiveElement,
@@ -13,6 +12,7 @@ import {
   type YongsinAbundance,
   type YongsinRole,
 } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { stemAttributes } from '../ganji/attributes';
 import { elementRelation, tenGodGroupOfElement } from '../ganji/ten-gods';
@@ -106,7 +106,7 @@ export function yongsinRolesOf(
     const group = tenGodGroupOfElement(dayElement, element);
     return { role, element, tenGodGroup: group, inChart: scores[group] > 0 };
   };
-  const others = getTableRows('yongsin-roles')
+  const others = getJudgmentRows('yongsin-roles')
     .filter((row) => row.abundance === abundance)
     .map((row) => {
       const element = FIVE_ELEMENTS.find(
@@ -134,7 +134,7 @@ export function eokbuYongsin(strength: StrengthAnalysis): EokbuYongsin {
     groupScores,
     level === 'weak' ? WEAK_DOMINANT_ORDER : STRONG_DOMINANT_ORDER,
   );
-  const rule = getTableRows('eokbu-yongsin').find(
+  const rule = getJudgmentRows('eokbu-yongsin').find(
     (row) => row.strength === level && ruleHolds(row, dominant, monthGroup, groupScores),
   );
   if (rule === undefined) throw new Error(`억부 용신 규칙이 없습니다: ${level}·${dominant}`);

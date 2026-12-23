@@ -5,7 +5,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { getTableRows, REGULAR_GYEOKGUK, type RegularGyeokguk } from '@yeoksul/knowledge';
+import { REGULAR_GYEOKGUK, type RegularGyeokguk } from '@yeoksul/knowledge';
+import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
@@ -173,7 +174,7 @@ describe('성패 — 「论用神成败救应」', () => {
 
 describe('규칙 표', () => {
   it('취격 단계: 투간은 회국 → 건록 → 양인 → 월겁 → 본기 투간 → 중기·여기 투간 → 본기, 사령은 사령', () => {
-    const rows = getTableRows('gyeokguk-selection');
+    const rows = getJudgmentRows('gyeokguk-selection');
     expect(rows.filter((row) => row.basis === 'tugan').map((row) => row.step)).toEqual([
       'combination',
       'rok',
@@ -190,7 +191,7 @@ describe('규칙 표', () => {
   });
 
   it('성패: 격마다 성격·패격 행이 있고, 구응 행은 같은 격의 패격 행을 가리킨다', () => {
-    const rows = getTableRows('gyeokguk-outcomes');
+    const rows = getJudgmentRows('gyeokguk-outcomes');
     for (const name of REGULAR_GYEOKGUK) {
       const own = rows.filter((row) => row.gyeokguk.includes(name));
       expect(own.some((row) => row.kind === 'formed')).toBe(true);
