@@ -5667,6 +5667,314 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "special-structures",
+      "variant": "default",
+      "title": "특수 구조 (판단 보류)",
+      "description": "일반 억부로 보기 어려운 구조를 찾는 조건. 하나라도 맞으면 억부 용신 대신 판단 보류와 이유를 낸다 (v1은 특수격의 용신을 정하지 않는다). 돕는 힘 비율은 강약(T3.3)의 supportRatio, 십신 묶음 점수는 강약 기여 점수의 합이다. 투간은 연·월·시 천간(일간 제외), 지지 오행은 본기로 본다.",
+      "rows": [
+        {
+          "id": "follow-weak",
+          "rule": "follow-weak",
+          "name": "从财·从官杀·从儿·从势",
+          "maxSupportRatio": 0.2,
+          "minDominantShare": 0.5,
+          "quote": "日主孤立无气，无地人元，绝无一毫生扶之意，财官强甚，乃为真从也",
+          "description": "일간을 돕는 힘이 2할 이하이고 비겁·인성에 녹왕·장생 뿌리가 없다. 빼는 힘 가운데 가장 센 묶음이 절반 이상이면 그 묶음을 따르고(종아·종재·종살), 아니면 셋이 함께 왕한 종세다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「从象」 原注 (真从)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「从象」 任氏曰 (从势: 日主无根，四柱财官食伤并旺)"
+            }
+          ]
+        },
+        {
+          "id": "follow-child",
+          "rule": "follow-child",
+          "name": "从儿",
+          "maxSupportRatio": 0.4,
+          "minDominantShare": 0.75,
+          "quote": "不论身强弱者，四柱虽有比劫仍去生助食伤也",
+          "description": "식상이 빼는 힘의 4분의 3 이상이고 관성·인성이 없다. 일간을 돕는 힘이 4할 이하이면 비겁 뿌리가 있어도 식상을 생하므로 종아로 본다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「顺局」 原注 (只取我生者为儿)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「顺局」 任氏曰 (不论身强弱)"
+            }
+          ]
+        },
+        {
+          "id": "follow-strong",
+          "rule": "follow-strong",
+          "name": "从旺·从强",
+          "minSupportRatio": 0.85,
+          "quote": "四柱皆比劫，无官杀之制，有印绶之生，旺之极者 / 四柱印绶重重，比劫叠叠，日主又当令。绝无一毫财星官杀之气",
+          "description": "일간을 돕는 힘이 8.5할 이상이고 관성이 없다. 월지 본기가 인성이면 종강(印绶重重), 아니면 종왕(四柱皆比劫)이다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「从象」 任氏曰 (从旺, 从强)"
+            }
+          ]
+        },
+        {
+          "id": "jeonwang-wood",
+          "rule": "jeonwang",
+          "name": "曲直",
+          "element": "wood",
+          "quote": "木日，或方或局全，不杂金为曲直",
+          "description": "목 일간이 월지를 넣은 방·국을 갖추고, 천간·지지 본기에 금이 없다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (独象, 必要得时当令)"
+            }
+          ]
+        },
+        {
+          "id": "jeonwang-fire",
+          "rule": "jeonwang",
+          "name": "炎上",
+          "element": "fire",
+          "quote": "不杂水为炎上",
+          "description": "화 일간이 월지를 넣은 방·국을 갖추고, 천간·지지 본기에 수가 없다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (独象, 必要得时当令)"
+            }
+          ]
+        },
+        {
+          "id": "jeonwang-earth",
+          "rule": "jeonwang",
+          "name": "稼穑",
+          "element": "earth",
+          "allBranches": [
+            "辰",
+            "戌",
+            "丑",
+            "未"
+          ],
+          "quote": "土日，四库皆全，不杂木为稼穑",
+          "description": "토 일간이 辰戌丑未를 모두 갖추고, 천간·지지 본기에 목이 없다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (独象)"
+            }
+          ]
+        },
+        {
+          "id": "jeonwang-metal",
+          "rule": "jeonwang",
+          "name": "从革",
+          "element": "metal",
+          "quote": "不杂火为从革",
+          "description": "금 일간이 월지를 넣은 방·국을 갖추고, 천간·지지 본기에 화가 없다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (独象, 必要得时当令)"
+            }
+          ]
+        },
+        {
+          "id": "jeonwang-water",
+          "rule": "jeonwang",
+          "name": "润下",
+          "element": "water",
+          "quote": "不杂土为润下",
+          "description": "수 일간이 월지를 넣은 방·국을 갖추고, 천간·지지 본기에 토가 없다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「十、形象」 任氏曰 (独象, 必要得时当令)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-earth",
+          "rule": "hwagi",
+          "name": "甲己化土",
+          "element": "earth",
+          "stems": [
+            "甲",
+            "己"
+          ],
+          "months": [
+            "辰",
+            "戌",
+            "丑",
+            "未"
+          ],
+          "notStrong": true,
+          "quote": "甲日主生于四季，单遇一位己土，在月时上合",
+          "description": "甲·己 일간이 월간이나 시간의 합신 하나와 합하고, 辰戌丑未월에 났으며, 신강하지 않다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「化象」 原注 (化得真)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「假化」 原注 (日主孤弱而遇合神真)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-metal",
+          "rule": "hwagi",
+          "name": "乙庚化金",
+          "element": "metal",
+          "stems": [
+            "乙",
+            "庚"
+          ],
+          "months": [
+            "申",
+            "酉",
+            "戌"
+          ],
+          "notStrong": true,
+          "quote": "乙庚生于秋月…独自相合",
+          "description": "乙·庚 일간이 월간이나 시간의 합신 하나와 합하고, 申酉戌월에 났으며, 신강하지 않다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「化象」 原注 (化得真)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「假化」 原注 (日主孤弱而遇合神真)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-water",
+          "rule": "hwagi",
+          "name": "丙辛化水",
+          "element": "water",
+          "stems": [
+            "丙",
+            "辛"
+          ],
+          "months": [
+            "亥",
+            "子",
+            "丑"
+          ],
+          "notStrong": true,
+          "quote": "丙辛生于冬月…独自相合",
+          "description": "丙·辛 일간이 월간이나 시간의 합신 하나와 합하고, 亥子丑월에 났으며, 신강하지 않다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「化象」 原注 (化得真)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「假化」 原注 (日主孤弱而遇合神真)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-wood",
+          "rule": "hwagi",
+          "name": "丁壬化木",
+          "element": "wood",
+          "stems": [
+            "丁",
+            "壬"
+          ],
+          "months": [
+            "寅",
+            "卯",
+            "辰"
+          ],
+          "notStrong": true,
+          "quote": "丁壬生于春月…独自相合",
+          "description": "丁·壬 일간이 월간이나 시간의 합신 하나와 합하고, 寅卯辰월에 났으며, 신강하지 않다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「化象」 原注 (化得真)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「假化」 原注 (日主孤弱而遇合神真)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-fire",
+          "rule": "hwagi",
+          "name": "戊癸化火",
+          "element": "fire",
+          "stems": [
+            "戊",
+            "癸"
+          ],
+          "months": [
+            "巳",
+            "午",
+            "未"
+          ],
+          "notStrong": true,
+          "quote": "戊癸生于夏月…独自相合",
+          "description": "戊·癸 일간이 월간이나 시간의 합신 하나와 합하고, 巳午未월에 났으며, 신강하지 않다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「化象」 原注 (化得真)"
+            },
+            {
+              "id": "DV-D33",
+              "locator": "六亲论 「假化」 原注 (日主孤弱而遇合神真)"
+            }
+          ]
+        },
+        {
+          "id": "hwagi-fire-revealed",
+          "rule": "hwagi",
+          "name": "戊癸化火",
+          "element": "fire",
+          "stems": [
+            "戊",
+            "癸"
+          ],
+          "revealedAny": [
+            "丙",
+            "丁"
+          ],
+          "quote": "凡戊癸得丙丁透者，不论衰旺，秋冬皆能化火",
+          "description": "戊·癸 일간이 월간이나 시간의 합신 하나와 합하고 丙·丁이 투간했다. 이때는 달과 강약을 따지지 않는다.",
+          "sources": [
+            {
+              "id": "DV-D33",
+              "locator": "通神论 「七、天干」 原注 (戊癸得丙丁透)"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D33",
+          "locator": "通神论 「十二、八格」 任氏曰 (从财、从官杀、从食伤、从强、从弱、从势、一行得气)"
+        }
+      ],
+      "references": [],
+      "note": "비율 문턱(0.2·0.4·0.85, 묶음 몫 0.5·0.75)은 원문 수치가 아니라 고전 명조 테스트셋(T3.2)으로 맞춘 값이다. 화기의 辰(龙以运之), 진종·가종과 진화·가화의 구분, 两气成形은 아직 따지지 않고 모두 보류로 묶는다."
+    },
+    {
+      "kind": "table",
       "id": "stem-clashes",
       "variant": "default",
       "title": "천간충",

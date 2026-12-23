@@ -103,6 +103,8 @@ export const FOLLOW_GYEOKGUK = [
   'jongse',
 ] as const;
 
+export type FollowGyeokguk = (typeof FOLLOW_GYEOKGUK)[number];
+
 /** 오행이 붙는 특수격 (T3.2): 전왕(一行得氣: 곡직·염상·가색·종혁·윤하)·화기(化氣) */
 export const ELEMENT_GYEOKGUK_KINDS = ['jeonwang', 'hwagi'] as const;
 

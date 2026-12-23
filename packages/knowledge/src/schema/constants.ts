@@ -70,6 +70,18 @@ export const GYEOKGUK_SELECTION_STEPS = [
   'saryeong',
 ] as const;
 
+/**
+ * 특수 구조 판정 규칙 (T3.7, special-structures): 출처 DV-D33 『滴天髓阐微』.
+ * follow-weak 종재·종살·종아·종세 / follow-child 종아 / follow-strong 종왕·종강 / jeonwang 일행득기 / hwagi 화기
+ */
+export const SPECIAL_STRUCTURE_RULES = [
+  'follow-weak',
+  'follow-child',
+  'follow-strong',
+  'jeonwang',
+  'hwagi',
+] as const;
+
 /** 격의 성패 규칙 행 종류 (T3.6, gyeokguk-outcomes): 성격 / 패격 / 패격을 구하는 구응 */
 export const GYEOKGUK_OUTCOME_KINDS = ['formed', 'broken', 'rescue'] as const;
 
@@ -257,6 +269,7 @@ export const DEFAULT_SCHOOL_PROFILE_ID = 'default';
 export type Stem = (typeof STEMS)[number];
 export type GyeokgukSelectionStep = (typeof GYEOKGUK_SELECTION_STEPS)[number];
 export type GyeokgukOutcomeKind = (typeof GYEOKGUK_OUTCOME_KINDS)[number];
+export type SpecialStructureRule = (typeof SPECIAL_STRUCTURE_RULES)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
 export type YinYang = (typeof YIN_YANG)[number];

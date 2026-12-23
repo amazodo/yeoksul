@@ -19,6 +19,7 @@ export type * from './schema/rows/gyeokguk';
 export type * from './schema/rows/hidden-stems';
 export type * from './schema/rows/relations';
 export type * from './schema/rows/sinsal';
+export type * from './schema/rows/special-structures';
 export type * from './schema/rows/ten-gods';
 export type * from './schema/rows/yongsin';
 export type * from './schema/rows/twelve-stages';
