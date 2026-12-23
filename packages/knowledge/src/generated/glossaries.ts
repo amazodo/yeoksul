@@ -791,6 +791,7 @@ export const GLOSSARIES: GlossaryDocument[] = [
         "related": [
           "junggi",
           "sibi-unseong",
+          "banhap",
           "banghap",
           "hyeong",
           "yeokma",
@@ -812,6 +813,29 @@ export const GLOSSARIES: GlossaryDocument[] = [
           {
             "id": "SJ-P23",
             "locator": "초록"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "banhap",
+        "term": "반합",
+        "hanja": "半合",
+        "easy": "삼합을 이루는 세 지지 가운데 두 지지만 모인 관계입니다. 옛 책은 이것도 같은 오행의 국(局)으로 묶어 불렀습니다.",
+        "expert": "申子辰·亥卯未·寅午戌·巳酉丑 가운데 두 글자가 모인 것이다. 『삼명통회』는 午戌을 \"會官局\", 卯未를 \"會木局\", 寅午를 \"合局\"이라 하여 두 글자 모임도 국으로 불렀고, 『연해자평』은 丑巳를 \"合起金局\"이라 했다. 『삼명통회』의 예는 모두 왕지(子午卯酉)를 포함하지만 『연해자평』의 丑巳는 생지와 묘지만으로 되어 있어, 원국 분석은 왕지가 없는 쌍도 반합으로 보되 \"왕지 없음\"을 함께 적는다. 세 글자가 다 있으면 삼합으로만 본다. 합이 실제로 오행을 바꾸는지(합화)는 판단하지 않는다.",
+        "related": [
+          "samhap",
+          "yukhap",
+          "banghap"
+        ],
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷05 「時上正官」(午戌會官局·卯未會木局), 卷06 「建禄不富」(寅午合局)"
+          },
+          {
+            "id": "DV-D14",
+            "locator": "「論食神」 (丑巳合起金局)"
           }
         ],
         "references": []

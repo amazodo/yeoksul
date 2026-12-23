@@ -208,3 +208,33 @@ describe('학파 프로파일의 표 변형 반영 (T2.6)', () => {
     expect(destructions(analysis)).toEqual(['寅亥']);
   });
 });
+
+describe('반합 (T2.2)', () => {
+  /** 반합 줄: '자리 지지 오행 왕지' */
+  function halves(analysis: ChartAnalysis): string[] {
+    return analysis.branchRelations.flatMap((r) =>
+      r.relation.kind === 'half-combination'
+        ? [
+            `${r.positions.join('-')} ${r.branches.join('')} ${r.relation.element} ${r.relation.hasCardinal ? '왕지' : '왕지 없음'}`,
+          ]
+        : [],
+    );
+  }
+
+  it('두 글자면 반합, 세 글자가 다 있으면 삼합으로만 본다', () => {
+    // 일지 子·시지 辰: 申이 없어 수 반합
+    expect(halves(analyzeChart(pillarsOf('乙亥', '丙寅', '甲子', '戊辰')))).toEqual([
+      'day-hour 子辰 water 왕지',
+    ]);
+    // 『淵海子平大全』 「論印綬」 例3: 寅午戌 화 삼합이 갖춰져 반합은 따로 세지 않는다
+    const complete = analyzeChart(pillarsOf('甲寅', '庚午', '戊戌', '壬子'));
+    expect(halves(complete)).toEqual([]);
+    expect(complete.branchGroups.map((group) => group.kind)).toEqual(['three-combination']);
+  });
+
+  it('왕지가 없는 쌍도 반합으로 보고 그 사실을 남긴다 (『淵海子平大全』 「論食神」 例1 丑巳)', () => {
+    expect(halves(analyzeChart(pillarsOf('己未', '己巳', '丁未', '辛丑')))).toEqual([
+      'month-hour 巳丑 metal 왕지 없음',
+    ]);
+  });
+});

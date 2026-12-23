@@ -13,6 +13,7 @@ import { itemAt, positiveModulo } from '../util/math';
 import {
   branchRelationsOf,
   completeBranchGroupsIn,
+  halfCombinationOf,
   stemRelationsOf,
   type BranchRelation,
   type StemRelation,
@@ -322,5 +323,31 @@ describe('조회 함수', () => {
     expect(
       completeBranchGroupsIn(['亥', '卯', '未', '寅', '辰']).map((group) => group.kind),
     ).toEqual(['three-combination', 'directional-combination']);
+  });
+});
+
+describe('반합 (T2.2)', () => {
+  it('같은 삼합의 서로 다른 두 지지면 반합이고, 오행은 그 삼합의 오행이다', () => {
+    for (const row of getTableRows('branch-three-combinations')) {
+      const [birth, cardinal, tomb] = row.branches;
+      const half = (hasCardinal: boolean): BranchRelation => ({
+        kind: 'half-combination',
+        element: row.element,
+        hasCardinal,
+      });
+      expect(halfCombinationOf(birth, cardinal)).toEqual(half(true));
+      expect(halfCombinationOf(cardinal, tomb)).toEqual(half(true));
+      expect(halfCombinationOf(tomb, birth)).toEqual(half(false));
+      expect(branchRelationsOf(birth, cardinal)).toContainEqual(half(true));
+    }
+  });
+
+  it('다른 삼합의 지지이거나 같은 지지면 반합이 아니다 (4국 × 3쌍 × 양방향 = 24)', () => {
+    expect(halfCombinationOf('子', '午')).toBeUndefined();
+    expect(halfCombinationOf('午', '午')).toBeUndefined();
+    const pairs = BRANCHES.flatMap((a) =>
+      BRANCHES.filter((b) => halfCombinationOf(a, b) !== undefined),
+    );
+    expect(pairs).toHaveLength(24);
   });
 });

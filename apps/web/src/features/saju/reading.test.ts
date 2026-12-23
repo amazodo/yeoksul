@@ -1,4 +1,12 @@
-import { SINSAL_KINDS, analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
+import {
+  SINSAL_KINDS,
+  analyzeChart,
+  calculateSaju,
+  ganjiAt,
+  ganjiIndex,
+  type BirthInput,
+  type Ganji,
+} from '@yeoksul/engine';
 import { EXTENDED_SINSAL_IDS, TEN_GODS, TWELVE_STAGES } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
@@ -179,3 +187,27 @@ function useLine(use: { glossaryId: string; where: readonly string[]; notice?: s
   const notice = use.notice === undefined ? '' : ` [${use.notice}]`;
   return `${use.glossaryId}: ${use.where.join(', ')}${notice}`;
 }
+
+describe('반합 줄 (T2.2)', () => {
+  /** 간지 두 글자 → 간지 */
+  function g(text: string): Ganji {
+    const [stem, branch] = [text.charAt(0), text.charAt(1)] as [Ganji['stem'], Ganji['branch']];
+    const index = ganjiIndex(stem, branch);
+    if (index === undefined) throw new Error(`없는 간지: ${text}`);
+    return ganjiAt(index);
+  }
+
+  it('반합은 오행과 함께 적고, 왕지가 없으면 그 사실도 적는다 (己未 己巳 丁未 辛丑)', () => {
+    const analysis = analyzeChart({
+      year: g('己未'),
+      month: g('己巳'),
+      day: g('丁未'),
+      hour: g('辛丑'),
+    });
+    expect(relationLines(analysis).map((line) => line.text)).toContain(
+      '월지 巳 · 시지 丑: 반합 → 금(金) (왕지 없음)',
+    );
+    expect(relationUses(analysis).map((use) => use.glossaryId)).toContain('banhap');
+    expect(glossaryEntry('banhap').term).toBe('반합');
+  });
+});

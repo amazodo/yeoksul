@@ -18,9 +18,13 @@ export type StemRelation = { kind: 'combination'; element: FiveElement } | { kin
  */
 export type PunishmentDirection = 'a-to-b' | 'b-to-a' | 'mutual' | 'self';
 
-/** 두 지지 사이의 관계: 육합·충·형·파·해·원진 */
+/**
+ * 두 지지 사이의 관계: 육합·반합·충·형·파·해·원진.
+ * 반합은 같은 삼합의 두 지지 (hasCardinal: 왕지 子午卯酉가 끼었는지, T2.2)
+ */
 export type BranchRelation =
   | { kind: 'six-combination'; element: FiveElement }
+  | { kind: 'half-combination'; element: FiveElement; hasCardinal: boolean }
   | { kind: 'clash' }
   | { kind: 'punishment'; group: PunishmentGroup; direction: PunishmentDirection }
   | { kind: 'destruction' }
@@ -86,8 +90,33 @@ function hasBranchPair(
   return getTableRows(id).some((row) => isPairOf(row.pair, a, b));
 }
 
+/** 삼합 행(생지·왕지·묘지 순)에서 왕지의 자리 */
+const CARDINAL_INDEX = 1;
+
+/** 반합 관계 */
+export type HalfCombination = Extract<BranchRelation, { kind: 'half-combination' }>;
+
 /**
- * 두 지지 사이의 관계를 육합·충·형·파·해·원진 순서로 모두 돌려준다.
+ * 같은 삼합에 드는 서로 다른 두 지지면 반합 (T2.2). 오행은 그 삼합의 오행.
+ * 왕지가 없는 쌍(생지+묘지, 예: 巳丑)도 넣는다 — 『淵海子平大全』 「論食神」이 丑巳를 合起金局이라 했다.
+ * 세 지지가 다 있으면 삼합이므로, 원국 분석은 그 쌍의 반합을 빼고 삼합으로만 본다.
+ */
+export function halfCombinationOf(a: Branch, b: Branch): HalfCombination | undefined {
+  if (a === b) return undefined;
+  const row = getTableRows('branch-three-combinations').find(
+    (item) => item.branches.includes(a) && item.branches.includes(b),
+  );
+  if (row === undefined) return undefined;
+  const cardinal = row.branches[CARDINAL_INDEX];
+  return {
+    kind: 'half-combination',
+    element: row.element,
+    hasCardinal: a === cardinal || b === cardinal,
+  };
+}
+
+/**
+ * 두 지지 사이의 관계를 육합·반합·충·형·파·해·원진 순서로 모두 돌려준다.
  * 같은 지지끼리는 자형만 해당한다. 파는 학파 변형을 고를 수 있다 (기본: 현대 통용 6쌍).
  */
 export function branchRelationsOf(
@@ -102,6 +131,8 @@ export function branchRelationsOf(
   if (combination !== undefined) {
     relations.push({ kind: 'six-combination', element: combination.element });
   }
+  const half = halfCombinationOf(a, b);
+  if (half !== undefined) relations.push(half);
   if (hasBranchPair('branch-clashes', a, b)) relations.push({ kind: 'clash' });
   const punishment = punishmentBetween(a, b);
   if (punishment !== undefined) relations.push(punishment);
@@ -122,7 +153,7 @@ function pickGroup(row: {
 
 /**
  * 주어진 지지들 안에 세 글자가 모두 갖춰진 삼합·방합을 찾는다.
- * 두 글자만 있는 반합 등은 학파마다 판단이 달라 원국 분석(Phase 2)에서 다룬다.
+ * 두 글자만 있는 반합은 branchRelationsOf가 쌍 관계로 알려 준다 (T2.2).
  */
 export function completeBranchGroupsIn(branches: readonly Branch[]): BranchGroup[] {
   const present = new Set(branches);

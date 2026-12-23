@@ -10,6 +10,7 @@ import {
   DEFAULT_YANGIN_VARIANT,
   type Branch,
   type ExtendedSinsalId,
+  type FiveElement,
   type HiddenStem,
   type ProfileTableVariants,
   type Stem,
@@ -185,17 +186,34 @@ function stemRelations(known: readonly KnownPillar[]): StemPairRelation[] {
   );
 }
 
-/** 지지 육합·충·형·파·해·원진 (같은 지지끼리는 자형). 파는 프로파일의 변형 */
+/** 원국에 세 글자가 다 있는 삼합의 오행들 (그 국의 반합은 삼합으로만 본다) */
+function completeThreeCombinationElements(known: readonly KnownPillar[]): Set<FiveElement> {
+  return new Set(
+    completeBranchGroupsIn(known.map(([, ganji]) => ganji.branch))
+      .filter((group) => group.kind === 'three-combination')
+      .map((group) => group.element),
+  );
+}
+
+/**
+ * 지지 육합·반합·충·형·파·해·원진 (같은 지지끼리는 자형). 파는 프로파일의 변형.
+ * 삼합 세 글자가 다 있으면 그 국의 반합은 빼고 삼합(branchGroups)으로만 본다 (T2.2)
+ */
 function branchRelations(
   known: readonly KnownPillar[],
   variants: ProfileTableVariants,
 ): BranchPairRelation[] {
+  const complete = completeThreeCombinationElements(known);
+  const isAbsorbed = (relation: BranchRelation): boolean =>
+    relation.kind === 'half-combination' && complete.has(relation.element);
   return pairsOf(known).flatMap(([[p1, g1], [p2, g2]]) =>
-    branchRelationsOf(g1.branch, g2.branch, variants['branch-destructions']).map((relation) => ({
-      positions: [p1, p2] as const,
-      branches: [g1.branch, g2.branch] as const,
-      relation,
-    })),
+    branchRelationsOf(g1.branch, g2.branch, variants['branch-destructions'])
+      .filter((relation) => !isAbsorbed(relation))
+      .map((relation) => ({
+        positions: [p1, p2] as const,
+        branches: [g1.branch, g2.branch] as const,
+        relation,
+      })),
   );
 }
 

@@ -100,6 +100,7 @@ export function stageUses(analysis: ChartAnalysis): TermUse[] {
 /** 지지 관계 → 용어집 ID와 이름 (원진은 신살 영역에서 다룬다) */
 const BRANCH_RELATION_TERMS: Readonly<Record<BranchRelation['kind'], readonly [string, string]>> = {
   'six-combination': ['yukhap', '육합'],
+  'half-combination': ['banhap', '반합'],
   clash: ['chung', '충'],
   punishment: ['hyeong', '형'],
   destruction: ['pa', '파'],
@@ -130,15 +131,21 @@ function stemLine(item: StemPairRelation): RelationLine {
   };
 }
 
+/** 지지 관계의 오행과 덧붙임 (반합에 왕지가 없으면 그 사실을 적는다) */
+function branchRelationDetail(relation: BranchPairRelation['relation']): string {
+  if (relation.kind === 'six-combination') return elementSuffix(relation.element);
+  if (relation.kind !== 'half-combination') return '';
+  return `${elementSuffix(relation.element)}${relation.hasCardinal ? '' : ' (왕지 없음)'}`;
+}
+
 /** 지지 관계 줄 */
 function branchLine(item: BranchPairRelation): RelationLine {
   const [p1, p2] = item.positions;
   const [b1, b2] = item.branches;
   const [glossaryId, name] = BRANCH_RELATION_TERMS[item.relation.kind];
-  const element = item.relation.kind === 'six-combination' ? item.relation.element : undefined;
   return {
     glossaryId,
-    text: `${slotLabel(p1, 'branch')} ${b1} · ${slotLabel(p2, 'branch')} ${b2}: ${name}${elementSuffix(element)}`,
+    text: `${slotLabel(p1, 'branch')} ${b1} · ${slotLabel(p2, 'branch')} ${b2}: ${name}${branchRelationDetail(item.relation)}`,
   };
 }
 
