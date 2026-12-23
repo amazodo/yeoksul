@@ -1,7 +1,8 @@
 /**
- * 예제 명조 판단 어휘 (data/reference/textbook-charts, T2.1).
+ * 명조 판단 어휘 (data/reference/textbook-charts T2.1, classical-charts T3.2).
  * 판단 항목 코드는 '<종류>' 또는 '<종류>.<대상>'이고, 값은 지식 데이터의 기호 어휘를 쓴다.
- * 엔진 대조(T2.2)도 이 어휘로 원문 판단과 엔진 결과를 맞춘다.
+ * 원국 구조(십신·12운성·합충·신살)는 T2.1, 강약·용신·격국은 T3.2에서 더했다.
+ * 엔진 대조(T2.2·T3.10)도 이 어휘로 원문 판단과 엔진 결과를 맞춘다.
  */
 import {
   BRANCHES,
@@ -64,6 +65,48 @@ export const BRANCH_GROUP_KINDS = ['three-combination', 'directional-combination
 /** 공망 기준: 일주 / 연주 */
 export const GONGMANG_BASES = ['day', 'year'] as const;
 
+/** 일간 강약 (T3.2): 강 / 약 / 중화 / 극강(旺極) / 극약(衰極) */
+export const STRENGTH_JUDGMENTS = [
+  'strong',
+  'weak',
+  'balanced',
+  'extreme-strong',
+  'extreme-weak',
+] as const;
+
+/** 용신 계열 판단 (T3.2): 용신 / 희신 / 기신. 값은 천간(원문이 천간을 짚을 때) 또는 오행 */
+export const YONGSIN_JUDGMENT_KINDS = ['yongsin', 'huisin', 'gisin'] as const;
+
+/** 정격 (T3.2): 십신 격(비견·겁재 제외)과 건록격·양인(월겁)격 */
+export const REGULAR_GYEOKGUK = [
+  'siksin',
+  'sanggwan',
+  'pyeonjae',
+  'jeongjae',
+  'pyeongwan',
+  'jeonggwan',
+  'pyeonin',
+  'jeongin',
+  'geollok',
+  'yangin',
+] as const;
+
+/** 종격 (T3.2): 종왕·종강·종아·종재·종살(종관 포함)·종세. 가종(假從)은 원문 용어(term)로 구분 */
+export const FOLLOW_GYEOKGUK = [
+  'jongwang',
+  'jonggang',
+  'jonga',
+  'jongjae',
+  'jongsal',
+  'jongse',
+] as const;
+
+/** 오행이 붙는 특수격 (T3.2): 전왕(一行得氣: 곡직·염상·가색·종혁·윤하)·화기(化氣) */
+export const ELEMENT_GYEOKGUK_KINDS = ['jeonwang', 'hwagi'] as const;
+
+/** 판단 보류 (T3.2): 원문이 강약·격국·용신을 정하지 않았거나 후보를 둘 이상 든 경우 */
+export const UNDECIDED_JUDGMENT = 'undecided';
+
 /** 신살 ID (1군 + 2군) */
 const ALL_SINSAL_IDS: readonly (SinsalId | ExtendedSinsalId)[] = [
   ...SINSAL_IDS,
@@ -77,7 +120,9 @@ export type ChartJudgmentItem =
   | { kind: 'stemRelation' | 'branchRelation'; positions: readonly [ChartPosition, ChartPosition] }
   | { kind: 'branchGroup' }
   | { kind: 'gongmang'; basis: (typeof GONGMANG_BASES)[number] }
-  | { kind: 'sinsal'; sinsal: SinsalId | ExtendedSinsalId };
+  | { kind: 'sinsal'; sinsal: SinsalId | ExtendedSinsalId }
+  | { kind: 'strength' | 'gyeokguk' }
+  | { kind: (typeof YONGSIN_JUDGMENT_KINDS)[number] };
 
 /** 목록에 있는 값인지 (타입 좁히기) */
 function isOneOf<T extends string>(list: readonly T[], value: string | undefined): value is T {
@@ -119,6 +164,12 @@ export function parseChartJudgmentItem(code: string): ChartJudgmentItem | undefi
       return isOneOf(GONGMANG_BASES, target) ? { kind, basis: target } : undefined;
     case 'sinsal':
       return isOneOf(ALL_SINSAL_IDS, target) ? { kind, sinsal: target } : undefined;
+    case 'strength':
+    case 'gyeokguk':
+    case 'yongsin':
+    case 'huisin':
+    case 'gisin':
+      return target === undefined ? { kind } : undefined;
     default:
       return undefined;
   }
@@ -128,6 +179,14 @@ export function parseChartJudgmentItem(code: string): ChartJudgmentItem | undefi
 const BRANCH_GROUP_VALUES: ReadonlySet<string> = new Set(
   BRANCH_GROUP_KINDS.flatMap((kind) => FIVE_ELEMENTS.map((element) => `${kind}.${element}`)),
 );
+
+/** 격국 값 (예: jeonggwan, inseong, jongjae, hwagi.earth) */
+const GYEOKGUK_VALUES: ReadonlySet<string> = new Set([
+  ...REGULAR_GYEOKGUK,
+  ...TEN_GOD_GROUPS,
+  ...FOLLOW_GYEOKGUK,
+  ...ELEMENT_GYEOKGUK_KINDS.flatMap((kind) => FIVE_ELEMENTS.map((element) => `${kind}.${element}`)),
+]);
 
 /** 공망으로 빠지는 지지 수 */
 const GONGMANG_BRANCH_COUNT = 2;
@@ -162,7 +221,23 @@ export function isValidChartJudgmentValue(item: ChartJudgmentItem, value: string
       return isBranchPair(value);
     case 'sinsal':
       return isOneOf(CHART_SLOTS, value);
+    case 'strength':
+    case 'gyeokguk':
+    case 'yongsin':
+    case 'huisin':
+    case 'gisin':
+      return value === UNDECIDED_JUDGMENT || isValidAnalysisValue(item.kind, value);
   }
+}
+
+/** 강약·격국·용신 계열 값인지 (판단 보류 값은 isValidChartJudgmentValue가 따로 받는다) */
+function isValidAnalysisValue(
+  kind: 'strength' | 'gyeokguk' | (typeof YONGSIN_JUDGMENT_KINDS)[number],
+  value: string,
+): boolean {
+  if (kind === 'strength') return isOneOf(STRENGTH_JUDGMENTS, value);
+  if (kind === 'gyeokguk') return GYEOKGUK_VALUES.has(value);
+  return isOneOf(STEMS, value) || isOneOf(FIVE_ELEMENTS, value);
 }
 
 /** 글자 자리가 속한 기둥 */

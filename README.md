@@ -185,7 +185,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q3.md` | 미결 사항 Q3 용신 자문 대상·방식 제안 | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0~3 TASK) | 📝 초안 0.2 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.9 완료 (M2 달성), T3.1 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.9 완료 (M2 달성), T3.1~T3.2 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -330,6 +330,7 @@ yeoksul/
 - [x] T2.9 M2 통합 검증·회고 — 예제 명조 200/203건 일치, 신살 1·2군 분리, 테스트 472개·e2e 22개, 모바일 LCP 1.46초, Phase 3 TASK 11개 추가 ([기록](docs/tasks/T2.9-m2-review.md))
 - [x] **M2 원국 분석 달성** (2026-12-23)
 - [x] T3.1 Q3 용신 자문 계획 — 역술인 2명과 연구자 1명, 블라인드 판정(명조 24개)과 규칙표, Phase 3 끝 1차 ([제안](docs/proposal-q3.md), [기록](docs/tasks/T3.1-q3-consultation.md))
+- [x] T3.2 고전 명조 테스트셋 — 『滴天髓阐微』 원문 예제 249개(일간 10개)·판단 309건(용신 144·강약 87·격국 63), 강약·용신·격국 어휘와 판단 보류 ([기록](docs/tasks/T3.2-classical-charts.md))
 
 ### 확정된 결정 사항
 

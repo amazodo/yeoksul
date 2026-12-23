@@ -100,8 +100,8 @@ data/reference/
 
 ### 4.5 `classical-charts` — 고전 수록 명조 (Phase 3)
 
-- 출처: 『궁통보감』 수록 명조 252개 (SJ-B12), 『적천수천미』 명조 분석 (SJ-P11) 등. 고전 원문은 공개 원문 DB로 대조한다.
-- 표는 `textbook-charts`와 같다. 판단 항목은 용신·격국·강약 등이며, 일치율을 측정해 기준선을 기록한다 (PRD 11절).
+- 출처: 『滴天髓阐微』 공개 원문(DV-D33) 예제 명조 249개, 판단 309건 (T3.2, [기록](../../docs/tasks/T3.2-classical-charts.md)). 『窮通寶鑑』(DV-D32)은 명조마다 판단이 없어 넣지 않고 T3.5 조후표 근거로 쓴다. 번역서(SJ-B03~B05, SJ-B12) 쪽 번호는 책을 확보하면 더한다.
+- 표는 `textbook-charts`와 같다. 판단 항목은 `strength`·`gyeokguk`·`yongsin`·`huisin`·`gisin`이고, 원문이 판단을 미룬 경우는 값 `undecided`로 적는다. 원문 용어 대응표는 T3.2 기록에 있다. 일치율 기준선은 T3.10에서 기록한다 (PRD 11절).
 
 ### 4.6 `kr-places` — 출생지 대표 좌표 (T1.7)
 

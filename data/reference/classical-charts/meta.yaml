@@ -1,21 +1,30 @@
-# 고전 수록 명조 — 용신·격국 판단 테스트셋 (Phase 3에서 입력)
+# 고전 수록 명조 — 강약·용신·격국 판단 테스트셋 (T3.2, docs/tasks/T3.2-classical-charts.md)
 kind: referenceDataset
 id: classical-charts
 title: 고전 수록 명조
-purpose: '용신·격국·강약 판단의 일치율 측정과 기준선 기록 (PRD 11절)'
-status: planned
+purpose: '강약·용신·격국 판단의 일치율 측정과 기준선 기록 (PRD 11절, T3.10)'
+status: collected
 collection:
   method: manual
-  procedure: '고전 수록 명조를 수작업으로 입력하고, 공개 원문 DB로 간지를 대조한다. 명조·판단 결과와 위치만 적고 번역서 문장은 옮기지 않는다. 판단 항목은 용신·격국·강약 등이며 어휘는 Phase 3에서 정한다.'
-coverage: '『궁통보감』 수록 명조 252개, 『적천수천미』 명조 등 (자료 확보 후 확정)'
-license: '번역서 문장은 옮기지 않고 명조·판단 결과·위치만 기록한다 (PRD 11절)'
+  procedure: '고전 예제 명조를 수작업으로 입력한다. 네 기둥이 모두 있고 원문이 그 명조에 대해 직접 말한 강약·용신·희신·기신·격국 판단만 적으며, 문장은 옮기지 않고 근거가 된 원문 용어(term)만 짧게 적는다. 실존 인물의 이름은 적지 않고 사례 ID만 쓴다. 원문이 용신을 정하지 못했거나 후보를 둘 이상 든 경우는 값 undecided로 따로 표시한다. 원문 용어와 어휘의 대응은 docs/tasks/T3.2-classical-charts.md의 대응표를 따른다. 판단 항목·값은 packages/knowledge/src/schema/chart-judgments.ts의 어휘를 쓴다. 입력한 간지는 reference:check가 월간 오호둔·시간 오서둔으로 검사하고, CSV를 고친 뒤 pnpm reference:seal classical-charts로 메타를 갱신한다.'
+  collectedAt: 2026-12-24
+coverage: '『滴天髓阐微』 (DV-D33) 通神论·六亲论 예제 명조 약 506개 가운데 강약·용신·격국 판단이 있는 249개, 일간 10개 모두. 『窮通寶鑑』 (DV-D32)은 명조마다 판단을 적지 않아 넣지 않고 T3.5 조후 용신표 근거로 쓴다'
+license: '원문(청대 문헌)은 퍼블릭 도메인. 그래도 문장은 옮기지 않고 명조·판단 값·원문 용어·위치만 기록한다 (PRD 11절)'
 tables:
   - name: charts
-    description: '명조 하나에 한 행'
+    description: '명조 하나에 한 행. 같은 명조가 여러 항목에 나오면 처음 나온 위치를 적는다'
     columns:
-      - { name: caseId, type: text, description: '사례 ID (예: sj-b12-001)' }
+      - {
+          name: caseId,
+          type: text,
+          description: '사례 ID (<자료 ID 소문자>-<번호>, 예: dv-d33-001)',
+        }
       - { name: source, type: source-id, description: '자료 ID' }
-      - { name: locator, type: text, description: '권·편·쪽 등 위치' }
+      - {
+          name: locator,
+          type: text,
+          description: '명조가 처음 나오는 위치 (편·항목·예 번호. 예 번호는 그 항목에서 명조가 나온 순서)',
+        }
       - { name: sex, type: text, description: 'male 또는 female', optional: true }
       - { name: birth, type: local-datetime, description: '자료에 적힌 출생 일시', optional: true }
       - { name: birthCalendar, type: text, description: 'solar 또는 lunar', optional: true }
@@ -24,10 +33,57 @@ tables:
       - { name: dayPillar, type: ganji, description: '일주' }
       - { name: hourPillar, type: ganji, description: '시주 (모르면 빈 칸)', optional: true }
   - name: judgments
-    description: '판단 하나에 한 행'
+    description: '판단 하나에 한 행 (항목·값 어휘: chart-judgments.ts)'
     columns:
       - { name: caseId, type: text, description: '사례 ID' }
-      - { name: item, type: text, description: '판단 항목 코드 (Phase 3에서 어휘 확정)' }
-      - { name: value, type: text, description: '판단 값 (기호 어휘)' }
-      - { name: locator, type: text, description: '권·편·쪽 등 위치' }
-references: [SJ-B12, SJ-P11]
+      - {
+          name: item,
+          type: text,
+          description: '판단 항목 코드 (strength, gyeokguk, yongsin, huisin, gisin)',
+        }
+      - {
+          name: value,
+          type: text,
+          description: '판단 값 (강약 5단계, 격국 ID, 천간 한자 또는 오행, 판단 보류는 undecided)',
+        }
+      - { name: locator, type: text, description: '판단이 나오는 위치' }
+      - {
+          name: term,
+          type: text,
+          description: '근거가 된 원문 용어 (짧은 낱말, 문장은 옮기지 않음)',
+          optional: true,
+        }
+discrepancies:
+  - description: '간지가 둔법과 맞지 않는 명조 3개 — 通神论 「二十七、刚柔」 例4 戊辰 己酉 乙亥 甲申(戊년 酉월은 辛酉), 六亲论 「十四、假从」 例4 丁卯 丙寅 辛亥 庚寅(丁년 寅월은 壬寅), 六亲论 「二十六、出身」 例8 壬辰 己酉 癸卯 己卯(癸일 卯시는 乙卯). 추출 뒤 원문을 다시 읽어 원문 표기 그대로임을 확인했다'
+    sources:
+      - DV-D33
+    resolution: '원문 오기인지 판본 차이인지 가릴 수 없어 테스트셋에서 뺀다'
+  - description: '通神论 「四、知命」 例2 癸酉 甲子 癸亥 辛酉는 원문 안의 按語가 오식이라 하고 例3 癸酉 癸亥 癸亥 辛酉로 바로잡는다'
+    sources:
+      - DV-D33
+    resolution: '例2는 넣지 않는다. 例3은 강약·용신 판단이 없어 넣지 않는다'
+  - description: '六亲论 「二十五、疾病」 例8은 시주가 午辰으로 적혀 간지가 아니다'
+    sources:
+      - DV-D33
+    resolution: '고쳐 넣지 않고 뺀다'
+  - description: '六亲论 「十九、合局」 例7은 例6과 네 기둥이 같고, 용신을 가정으로만 든다 (如用丁火·如用戊土)'
+    sources:
+      - DV-D33
+    resolution: '例6 판단만 넣는다'
+sources:
+  - DV-D33
+references: [SJ-P11, SJ-P10, SJ-B03, SJ-B04, SJ-B05, SJ-B12]
+note: '번역서(SJ-B03~B05, SJ-B12)는 확보하지 못해 쪽 번호를 적지 않았다. ctext.org는 자동 접근을 거부해 쓰지 않았다 (2026-12-23). 『滴天髓阐微』의 나머지 명조와 번역서 쪽 번호는 확보하면 같은 표에 더한다.'
+files:
+  - {
+      path: charts.csv,
+      table: charts,
+      rows: 249,
+      sha256: 5a393e0aee3fda31b5258b5a4f49b57fa5acbcbda83f6f019d9c25125c758f79,
+    }
+  - {
+      path: judgments.csv,
+      table: judgments,
+      rows: 309,
+      sha256: fd7256015e334f75272470a045de879eb8cf6941f2e2813d4973341c8d6464db,
+    }

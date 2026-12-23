@@ -24,6 +24,9 @@ export interface JudgmentOutcome {
   readonly actual: string;
 }
 
+/** 원국 분석으로는 맞출 수 없는 판단(강약·용신·격국, T3.2 어휘)의 actual 값. 강약·용신 엔진(T3.3~T3.7)이 생기면 T3.10에서 맞춘다 */
+export const UNSUPPORTED_ACTUAL = '원국 분석 밖의 판단';
+
 /** 어휘의 기둥 부분(Stem·Branch·Pillar) → 신살이 붙은 자리 */
 const SINSAL_SLOT_OF_PART: Readonly<Record<(typeof CHART_PARTS)[number], SinsalSlot>> = {
   Stem: 'stem',
@@ -97,6 +100,12 @@ function pillarValueOutcome(
   return { holds: stems.some((stem) => stem === value), actual: stems.join('') };
 }
 
+/** 세 지지 묶음(삼합·방합) 값이 분석 결과에 있는가 */
+function branchGroupOutcome(analysis: ChartAnalysis, value: string): JudgmentOutcome {
+  const groups = analysis.branchGroups.map((group) => `${group.kind}.${group.element}`);
+  return { holds: groups.includes(value), actual: groups.join('|') };
+}
+
 /** 풀어 놓은 판단 항목 하나를 맞춘다 */
 function outcomeOf(
   analysis: ChartAnalysis,
@@ -113,14 +122,18 @@ function outcomeOf(
       return pairOutcome(analysis.stemRelations, item.positions, value);
     case 'branchRelation':
       return pairOutcome(analysis.branchRelations, item.positions, value);
-    case 'branchGroup': {
-      const groups = analysis.branchGroups.map((group) => `${group.kind}.${group.element}`);
-      return { holds: groups.includes(value), actual: groups.join('|') };
-    }
+    case 'branchGroup':
+      return branchGroupOutcome(analysis, value);
     case 'gongmang':
       return gongmangOutcome(analysis, item.basis, value);
     case 'sinsal':
       return sinsalOutcome(analysis, item.sinsal, value);
+    case 'strength':
+    case 'gyeokguk':
+    case 'yongsin':
+    case 'huisin':
+    case 'gisin':
+      return { holds: false, actual: UNSUPPORTED_ACTUAL };
   }
 }
 

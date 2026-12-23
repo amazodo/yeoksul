@@ -113,6 +113,29 @@ describe('판단 어휘', () => {
     expect(positionsOfJudgment(tenGod, 'inseong')).toEqual(['hour']);
     expect(positionsOfJudgment(sinsal, 'dayPillar')).toEqual(['day']);
   });
+
+  it('강약·격국·용신 판단 (T3.2): 대상 없는 코드, 값 어휘, 판단 보류', () => {
+    expect(parseChartJudgmentItem('strength')).toEqual({ kind: 'strength' });
+    expect(parseChartJudgmentItem('gisin')).toEqual({ kind: 'gisin' });
+    expect(parseChartJudgmentItem('yongsin.day')).toBeUndefined();
+    const strength = parseChartJudgmentItem('strength');
+    const gyeokguk = parseChartJudgmentItem('gyeokguk');
+    const yongsin = parseChartJudgmentItem('yongsin');
+    if (!strength || !gyeokguk || !yongsin) throw new Error('코드를 풀지 못함');
+    expect(isValidChartJudgmentValue(strength, 'extreme-weak')).toBe(true);
+    expect(isValidChartJudgmentValue(strength, 'fire')).toBe(false);
+    for (const value of ['jeonggwan', 'siksang', 'jongsal', 'hwagi.earth', 'jeonwang.fire']) {
+      expect(isValidChartJudgmentValue(gyeokguk, value)).toBe(true);
+    }
+    expect(isValidChartJudgmentValue(gyeokguk, 'hwagi')).toBe(false);
+    expect(isValidChartJudgmentValue(yongsin, '丙')).toBe(true);
+    expect(isValidChartJudgmentValue(yongsin, 'water')).toBe(true);
+    expect(isValidChartJudgmentValue(yongsin, '子')).toBe(false);
+    for (const item of [strength, gyeokguk, yongsin]) {
+      expect(isValidChartJudgmentValue(item, 'undecided')).toBe(true);
+    }
+    expect(positionsOfJudgment(yongsin, '丙')).toEqual([]);
+  });
 });
 
 describe('checkChartCases', () => {
