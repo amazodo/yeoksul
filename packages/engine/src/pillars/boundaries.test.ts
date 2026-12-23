@@ -5,7 +5,12 @@ import { formatGanji } from '../ganji/sexagenary';
 import { resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { LocalDateTime } from '../types/calendar';
 import type { FourPillars } from '../types/pillars';
-import { analyzeKnownTime, analyzeUnknownTime, CLOCK_BOUNDARY_MARGIN_MINUTES } from './boundaries';
+import {
+  analyzeKnownTime,
+  analyzeUnknownTime,
+  APPROXIMATE_TIME_MARGIN_MINUTES,
+  CLOCK_BOUNDARY_MARGIN_MINUTES,
+} from './boundaries';
 import type { PillarSettings } from './four-pillars';
 
 const MINUTE_MS = 60_000;
@@ -232,5 +237,52 @@ describe('시각 모름 (FR-CAL-12)', () => {
   it('없는 날짜는 INVALID_DATE', () => {
     const result = analyzeUnknownTime({ year: 2001, month: 2, day: 29 }, 135, JEONG);
     expect(result.ok ? null : result.error.code).toBe('INVALID_DATE');
+  });
+});
+
+describe('출생 시각이 대략일 때 (T2.5): 판정 폭 3분 → 10분', () => {
+  const day = { year: 2000, month: 6, day: 15 };
+
+  /** 대략으로 넣은 시각의 경계 안내 */
+  function approximate(resolution: LocalTimeResolution) {
+    return analyzeKnownTime(resolution, 135, JEONG, true).boundaries.map((notice) => [
+      notice.kind,
+      notice.affects.join(','),
+      notice.minutesFromBoundary,
+    ]);
+  }
+
+  it('시진 경계 7분: 기본 폭이면 안내 없음, 대략이면 시주 후보', () => {
+    expect(notices(resolve({ ...day, hour: 13, minute: 7 }), 135, JEONG)).toEqual([]);
+    expect(approximate(resolve({ ...day, hour: 13, minute: 7 }))).toEqual([
+      ['hour-branch', 'hour', 7],
+    ]);
+  });
+
+  it(`대략은 경계 앞뒤 ${String(APPROXIMATE_TIME_MARGIN_MINUTES)}분까지 (11분이면 안내 없음)`, () => {
+    expect(approximate(resolve({ ...day, hour: 13, minute: 10 }))).toEqual([
+      ['hour-branch', 'hour', 10],
+    ]);
+    expect(approximate(resolve({ ...day, hour: 12, minute: 50 }))).toEqual([
+      ['hour-branch', 'hour', -10],
+    ]);
+    expect(approximate(resolve({ ...day, hour: 13, minute: 11 }))).toEqual([]);
+    expect(approximate(resolve({ ...day, hour: 12, minute: 49 }))).toEqual([]);
+  });
+
+  it('자시 경계: 정자시 22:52는 대략이면 23시 너머(일주·시주가 바뀜)를 후보로', () => {
+    expect(notices(resolve({ ...day, hour: 22, minute: 52 }), 135, JEONG)).toEqual([]);
+    expect(approximate(resolve({ ...day, hour: 22, minute: 52 }))).toEqual([
+      ['jasi', 'day,hour', -8],
+    ]);
+  });
+
+  it('절입: KASI 값(판정 폭 1분)도 대략이면 10분까지 연주·월주 후보', () => {
+    const ipchun = termInstant(2024, 'ipchun');
+    const at = (minutes: number) => atInstant(ipchun + minutes * MINUTE_MS);
+    expect(notices(at(5), 135, JEONG)).toEqual([]);
+    expect(approximate(at(5))).toEqual([['solar-term', 'year,month', 5]]);
+    expect(approximate(at(-10))).toEqual([['solar-term', 'year,month', -10]]);
+    expect(approximate(at(11))).toEqual([]);
   });
 });

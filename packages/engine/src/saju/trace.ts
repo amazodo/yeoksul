@@ -73,13 +73,15 @@ function shiftLocal(local: LocalDateTime, minutes: number): LocalDateTime {
   };
 }
 
-/** 입력 단계: 달력·날짜·윤달·시각·경도 */
+/** 입력 단계: 달력·날짜·윤달·시각(대략이면 approximate=true, T2.5)·경도 */
 function inputStep({ input }: TraceContext): TraceStep {
   const leap = input.date.calendar === 'lunar' ? ` leap=${String(input.date.isLeapMonth)}` : '';
   const time = input.time.known ? `${pad(input.time.hour)}:${pad(input.time.minute)}` : 'unknown';
+  const approximate =
+    input.time.known && input.time.approximate === true ? ' approximate=true' : '';
   return {
     step: 'input',
-    detail: `calendar=${input.date.calendar} date=${isoDate(input.date)}${leap} time=${time} longitude=${String(input.place.longitude)}`,
+    detail: `calendar=${input.date.calendar} date=${isoDate(input.date)}${leap} time=${time}${approximate} longitude=${String(input.place.longitude)}`,
     sources: [],
   };
 }

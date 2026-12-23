@@ -11,6 +11,8 @@ export interface BirthFormValues {
   readonly month: string;
   readonly day: string;
   readonly timeUnknown: boolean;
+  /** 시각이 대략(±10분)이면 true: 경계 판정 폭을 10분으로 넓힌다 (T2.5) */
+  readonly timeApproximate: boolean;
   readonly hour: string;
   readonly minute: string;
   /** 아직 고르지 않았으면 빈 문자열 */
@@ -27,6 +29,7 @@ export const EMPTY_BIRTH_FORM_VALUES: BirthFormValues = {
   month: '',
   day: '',
   timeUnknown: false,
+  timeApproximate: false,
   hour: '',
   minute: '',
   sex: '',
@@ -46,6 +49,7 @@ export function formValuesOf(input: BirthInput, placeCode: string): BirthFormVal
     month: String(date.month),
     day: String(date.day),
     timeUnknown: !time.known,
+    timeApproximate: time.known && time.approximate === true,
     hour: time.known ? String(time.hour) : '',
     minute: time.known ? String(time.minute).padStart(MINUTE_DIGITS, '0') : '',
     sex: input.sex,

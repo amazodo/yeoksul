@@ -152,3 +152,21 @@ describe('사주 계산 입력으로 바꾸기', () => {
     expect(formValuesOf(parsed.input, parsed.placeCode)).toEqual(values);
   });
 });
+
+describe("출생 시각 '대략' (T2.5)", () => {
+  it('대략을 고르면 계산 입력에 approximate가 붙고, 고치기로 돌아오면 그대로다', () => {
+    const values: BirthFormValues = { ...VALID, timeApproximate: true };
+    const parsed = birthFormSchema.parse(values);
+    expect(parsed.input.time).toEqual({ known: true, hour: 14, minute: 30, approximate: true });
+    expect(formValuesOf(parsed.input, parsed.placeCode)).toEqual(values);
+  });
+
+  it('고르지 않으면 approximate가 없다', () => {
+    expect(birthFormSchema.parse(VALID).input.time).toEqual({ known: true, hour: 14, minute: 30 });
+  });
+
+  it("'모름'을 함께 고르면 대략은 무시한다", () => {
+    const values: BirthFormValues = { ...VALID, timeUnknown: true, timeApproximate: true };
+    expect(birthFormSchema.parse(values).input.time).toEqual({ known: false });
+  });
+});

@@ -7,6 +7,8 @@ export interface BirthEntry {
   readonly day: string;
   /** 'HH:MM', 모르면 null */
   readonly time: string | null;
+  /** 시각이 대략(±10분)이면 true (T2.5) */
+  readonly approximate?: boolean;
   readonly sex: '남' | '여';
   readonly placeQuery: string;
   readonly placeLabel: string;
@@ -40,6 +42,7 @@ export async function fillBirth(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
     const [hour = '', minute = ''] = entry.time.split(':');
     await page.getByLabel('태어난 시 (0~23시)').fill(hour);
     await page.getByLabel('태어난 분').fill(minute);
+    if (entry.approximate === true) await page.getByLabel('대략(±10분)').check();
   }
   await page.getByRole('radiogroup', { name: '성별' }).getByText(entry.sex).click();
   await choosePlace(page, entry.placeQuery, entry.placeLabel);

@@ -14,7 +14,17 @@ export interface BoundaryText {
 /** 안내 문장을 만들 때 필요한 계산 조건 */
 export interface BoundaryContext {
   readonly hourKnown: boolean;
+  /** 시각을 대략(±10분)으로 넣었는지 (T2.5) */
+  readonly timeApproximate: boolean;
   readonly jasiRule: JasiRule;
+}
+
+/** 시각을 알 때 경계 안내의 이유: 입력이 대략이면 그 사실, 아니면 자료 오차 */
+function nearEventReason(notice: BoundaryNotice, timeApproximate: boolean): string {
+  if (timeApproximate) return '입력한 시각이 대략(±10분)이라';
+  return notice.kind === 'solar-term'
+    ? '절입 시각 자료의 오차 범위 안이라'
+    : '출생지 좌표와 시각 기록의 오차 범위 안이라';
 }
 
 /** 시각을 알 때: 무엇의 경계인지 */
@@ -26,13 +36,10 @@ function eventName(notice: BoundaryNotice): string {
 }
 
 /** 시각을 알 때: 절입·시진·일진 경계와의 차이 */
-function nearEventBody(notice: BoundaryNotice): string {
+function nearEventBody(notice: BoundaryNotice, timeApproximate: boolean): string {
   const when = formatLocal(localClockOf(notice.at));
   const side = notice.minutesFromBoundary < 0 ? '앞' : '뒤';
-  const reason =
-    notice.kind === 'solar-term'
-      ? '절입 시각 자료의 오차 범위 안이라'
-      : '출생지 좌표와 시각 기록의 오차 범위 안이라';
+  const reason = nearEventReason(notice, timeApproximate);
   const affects = withSubject(pillarListLabel(notice.affects));
   return `${eventName(notice)}(시계로 ${when})보다 ${formatDuration(notice.minutesFromBoundary)} ${side}에 태어났습니다. ${reason} ${affects} 달라질 수 있습니다.`;
 }
@@ -75,6 +82,6 @@ export function boundaryText(notice: BoundaryNotice, context: BoundaryContext): 
   }
   if (notice.kind === 'jasi-rule') return { title, body: jasiRuleBody(notice, context) };
   return context.hourKnown
-    ? { title, body: nearEventBody(notice) }
+    ? { title, body: nearEventBody(notice, context.timeApproximate) }
     : { title: UNKNOWN_TIME_TITLE, body: unknownTimeBody(notice) };
 }

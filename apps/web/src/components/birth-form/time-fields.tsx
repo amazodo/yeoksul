@@ -38,9 +38,32 @@ function TimeInputs({ describedBy }: { describedBy: string | undefined }) {
   );
 }
 
-/** 태어난 시각, 또는 '모름' (FR-IN-02) */
+/** '대략(±10분)'(T2.5)과 '모름' 체크. 모름이면 대략은 숨긴다 */
+function TimeChecks({ unknown }: { unknown: boolean }) {
+  const { register } = useFormContext<BirthFormValues>();
+  return (
+    <span className="flex items-center gap-3">
+      {!unknown && (
+        <label className="flex items-center gap-1.5 text-sm">
+          <input
+            type="checkbox"
+            className="size-4 accent-primary"
+            {...register('timeApproximate')}
+          />
+          대략(±10분)
+        </label>
+      )}
+      <label className="flex items-center gap-1.5 text-sm">
+        <input type="checkbox" className="size-4 accent-primary" {...register('timeUnknown')} />
+        모름
+      </label>
+    </span>
+  );
+}
+
+/** 태어난 시각, 또는 '모름' (FR-IN-02). 시각이 대략이면 '대략'을 고른다 (T2.5) */
 export function TimeFields() {
-  const { register, watch, formState } = useFormContext<BirthFormValues>();
+  const { watch, formState } = useFormContext<BirthFormValues>();
   const { errors } = formState;
   const unknown = watch('timeUnknown');
   const message = unknown ? undefined : (errors.hour ?? errors.minute)?.message;
@@ -51,10 +74,7 @@ export function TimeFields() {
         <span id={FIELD_IDS.timeLabel} className="text-sm font-medium">
           태어난 시각
         </span>
-        <label className="flex items-center gap-1.5 text-sm">
-          <input type="checkbox" className="size-4 accent-primary" {...register('timeUnknown')} />
-          모름
-        </label>
+        <TimeChecks unknown={unknown} />
       </div>
       {unknown ? (
         <p className="flex h-10 items-center text-sm text-muted-foreground">

@@ -37,7 +37,11 @@ function calculate(input: BirthInput, options?: CalculationOptions): Calculation
 
 /** 경계 안내 문장 목록 */
 function boundaryBodies(result: CalculationResult): string[] {
-  const context = { hourKnown: result.hourKnown, jasiRule: result.options.jasiRule };
+  const context = {
+    hourKnown: result.hourKnown,
+    timeApproximate: result.timeApproximate,
+    jasiRule: result.options.jasiRule,
+  };
   return result.boundaries.map((notice) => {
     const text = boundaryText(notice, context);
     return `${text.title}: ${text.body}`;
@@ -241,5 +245,28 @@ describe('오행 분포 지장간 포함 보기 (T2.4, FR-CHART-02)', () => {
     expect(profile.settings.elementDistribution.hiddenStems).toBe('main-first');
     const ids = profile.sources.map((source) => source.id);
     for (const id of MAIN_FIRST_SOURCE_IDS) expect(ids).toContain(id);
+  });
+});
+
+describe("출생 시각 '대략' 안내 (T2.5)", () => {
+  // 서울 종로 15:40 → 진태양시 15:07:56, 申시 경계에서 7.93분 뒤 (기본 폭 3분 밖, 대략 폭 10분 안)
+  const exact = solar('1990-05-15', '15:40');
+  const approximate: BirthInput = {
+    ...exact,
+    time: { known: true, hour: 15, minute: 40, approximate: true },
+  };
+
+  it('정확한 시각이면 안내 없음, 대략이면 입력이 대략이라 시주가 달라질 수 있다고 알린다', () => {
+    expect(boundaryBodies(calculate(exact))).toEqual([]);
+    expect(boundaryBodies(calculate(approximate))).toMatchInlineSnapshot(`
+      [
+        "시진 경계: 시진이 바뀌는 시각(시계로 1990년 5월 15일 15:32)보다 8분 뒤에 태어났습니다. 입력한 시각이 대략(±10분)이라 시주가 달라질 수 있습니다.",
+      ]
+    `);
+  });
+
+  it('계산 과정 입력 단계에 (대략 ±10분)', () => {
+    const [input] = traceRows(calculate(approximate).trace);
+    expect(input?.value).toBe('양력 1990년 5월 15일 15:40 (대략 ±10분) · 동경 126.98°');
   });
 });

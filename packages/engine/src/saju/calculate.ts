@@ -9,7 +9,7 @@ import type { PillarComputation, PillarSettings } from '../pillars/four-pillars'
 import { resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
 import type { EngineError, EngineResult } from '../types/errors';
-import type { BirthDateInput } from '../types/input';
+import type { BirthDateInput, BirthInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import { SUPPORTED_FIRST_BIRTH_DATE, SUPPORTED_LAST_BIRTH_DATE } from '../types/range';
 import type { CalculateSaju, CalculationOutcome } from '../types/result';
@@ -53,15 +53,16 @@ export function supportedSolarDate(date: BirthDateInput): EngineResult<CalendarD
   return inRange ? solar : { ok: false, error: outOfRange(date) };
 }
 
-/** 시각을 알 때: 그 시각으로 4주와 경계 후보 */
+/** 시각을 알 때: 그 시각으로 4주와 경계 후보 (시각이 대략이면 경계 판정 폭 10분, T2.5) */
 function analyzeKnown(
   local: LocalDateTime,
   longitude: number,
   settings: PillarSettings,
+  approximate: boolean,
 ): EngineResult<Analysis> {
   const resolution = resolveLocalTime(local);
   if (!resolution.ok) return resolution;
-  const analysis = analyzeKnownTime(resolution.value, longitude, settings);
+  const analysis = analyzeKnownTime(resolution.value, longitude, settings, approximate);
   const { computation } = analysis;
   return {
     ok: true,
@@ -84,23 +85,29 @@ function analyzeUnknown(
   return { ok: true, value: { ...rest, local, resolution: resolution.value, computation: noon } };
 }
 
+/** 입력 시각(앎·대략·모름)에 따라 4주와 경계 후보 */
+function analyzeInput(
+  input: BirthInput,
+  date: CalendarDate,
+  settings: PillarSettings,
+): EngineResult<Analysis> {
+  const { longitude } = input.place;
+  if (!input.time.known) return analyzeUnknown(date, longitude, settings);
+  const { hour, minute, approximate = false } = input.time;
+  return analyzeKnown({ ...date, hour, minute }, longitude, settings, approximate);
+}
+
 /** 사주를 계산한다 (FR-CAL-01~13) */
 export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome => {
   const resolved = resolveCalculationOptions(options);
   const solar = supportedSolarDate(input.date);
   if (!solar.ok) return solar;
   const settings = { jasiRule: resolved.jasiRule, trueSolarTime: resolved.trueSolarTime };
-  const { longitude } = input.place;
-  const analysis = input.time.known
-    ? analyzeKnown(
-        { ...solar.value, hour: input.time.hour, minute: input.time.minute },
-        longitude,
-        settings,
-      )
-    : analyzeUnknown(solar.value, longitude, settings);
+  const analysis = analyzeInput(input, solar.value, settings);
   if (!analysis.ok) return analysis;
   const { local, resolution, computation, pillars, boundaries, candidates } = analysis.value;
   const hourKnown = input.time.known;
+  const timeApproximate = input.time.known && input.time.approximate === true;
   const trace = buildTrace({
     input,
     options: resolved,
@@ -110,6 +117,14 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
     computation,
     hourKnown,
   });
-  const result = { pillars, hourKnown, boundaries, candidates, trace, options: resolved };
+  const result = {
+    pillars,
+    hourKnown,
+    timeApproximate,
+    boundaries,
+    candidates,
+    trace,
+    options: resolved,
+  };
   return { ok: true, result };
 };

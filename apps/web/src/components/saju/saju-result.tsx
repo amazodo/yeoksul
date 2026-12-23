@@ -59,6 +59,8 @@ function ChartSection({
         {mode === 'expert' && ' 지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'}
         {!result.hourKnown &&
           ' 시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 그날 정오 기준입니다.'}
+        {result.timeApproximate &&
+          ' 시각을 대략(±10분)으로 넣어, 시진·자시·절입 경계에서 10분 안이면 다른 사주도 함께 보여 줍니다.'}
       </p>
     </section>
   );

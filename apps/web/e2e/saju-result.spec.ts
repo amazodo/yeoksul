@@ -230,6 +230,23 @@ test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 �
   });
 });
 
+test("출생 시각 '대략': 경계 판정 폭 10분으로 다른 사주를 함께 보여 준다 (T2.5)", async ({
+  page,
+}) => {
+  // 서울 종로 15:40 → 진태양시 15:07:56: 申시 경계에서 7.93분 뒤 (기본 3분 밖, 대략 10분 안)
+  const entry = { ...SAMPLE_ENTRY, time: '15:40' };
+  await openResult(page, entry);
+  await expect(page.getByRole('heading', { name: /경계 근처 출생/ })).toHaveCount(0);
+  await openResult(page, { ...entry, approximate: true });
+  await expect(page.getByRole('heading', { name: /경계 근처 출생/ })).toBeVisible();
+  await expect(
+    page.getByText('입력한 시각이 대략(±10분)이라 시주가 달라질 수 있습니다.', { exact: false }),
+  ).toBeVisible();
+  await expect(page.getByText(/시각을 대략\(±10분\)으로 넣어/)).toBeVisible();
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.page).toBeLessThanOrEqual(0);
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {

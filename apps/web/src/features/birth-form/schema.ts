@@ -189,9 +189,16 @@ export function birthFormResultOf(values: BirthFormValues): BirthFormResult {
   if (place === undefined || values.sex === '') throw new Error('검증하지 않은 폼 값입니다');
   const number = (text: string): number => Number(text.trim() === '' ? '0' : text.trim());
   const date = birthDateOf(values, number(values.year), number(values.month), number(values.day));
+  // '모름'이면 '대략'은 무시한다. 대략일 때만 approximate를 붙인다 (T2.5)
+  const approximate = values.timeApproximate ? ({ approximate: true } as const) : {};
   const time = values.timeUnknown
     ? ({ known: false } as const)
-    : ({ known: true, hour: number(values.hour), minute: number(values.minute) } as const);
+    : ({
+        known: true,
+        hour: number(values.hour),
+        minute: number(values.minute),
+        ...approximate,
+      } as const);
   return {
     input: { date, time, sex: values.sex, place: birthPlaceOf(place) },
     placeCode: place.code,
@@ -207,6 +214,7 @@ export const birthFormSchema = z
     month: z.string(),
     day: z.string(),
     timeUnknown: z.boolean(),
+    timeApproximate: z.boolean(),
     hour: z.string(),
     minute: z.string(),
     sex: z.union([z.enum(SEXES), z.literal('')]),

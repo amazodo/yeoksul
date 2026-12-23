@@ -17,8 +17,13 @@ export type BirthRegion = (typeof BIRTH_REGIONS)[number];
 export type BirthDateInput =
   ({ readonly calendar: 'solar' } & CalendarDate) | ({ readonly calendar: 'lunar' } & LunarDate);
 
-/** 출생 시각 입력: 현지 시계의 시·분, 또는 '모름' (FR-IN-02, FR-CAL-12) */
-export type BirthTimeInput = ({ readonly known: true } & ClockTime) | { readonly known: false };
+/**
+ * 출생 시각 입력: 현지 시계의 시·분, 또는 '모름' (FR-IN-02, FR-CAL-12).
+ * approximate: 시각이 대략(±10분)이면 true — 경계 판정 폭을 10분으로 넓힌다 (T2.5)
+ */
+export type BirthTimeInput =
+  | ({ readonly known: true; readonly approximate?: boolean } & ClockTime)
+  | { readonly known: false };
 
 /** 출생지: 표준시·서머타임 판단 지역과 진태양시 보정에 쓸 경도 (FR-IN-04) */
 export interface BirthPlace {

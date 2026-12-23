@@ -113,6 +113,7 @@ test("시각 '모름'이면 시주 없이 계산하고, 새로 고침하면 입�
   await fillValid(page);
   await page.getByLabel('모름').check();
   await expect(page.getByText('시주 없이 연·월·일 세 기둥으로 봅니다.')).toBeVisible();
+  await expect(page.getByLabel('대략(±10분)')).toHaveCount(0);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByText(/시각 모름/)).toBeVisible();
   expect((await chartPillars(page))[0]).toBe('??');

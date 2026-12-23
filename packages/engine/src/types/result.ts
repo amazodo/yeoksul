@@ -83,6 +83,8 @@ export interface CalculationResult {
   readonly pillars: FourPillars;
   /** 출생 시각을 알면 true. 모르면 시주는 null (FR-CAL-12) */
   readonly hourKnown: boolean;
+  /** 출생 시각을 대략(±10분)으로 입력했으면 true. 경계 판정 폭을 10분으로 넓혔다 (T2.5) */
+  readonly timeApproximate: boolean;
   /** 경계 근처 출생 안내 (없으면 빈 배열) */
   readonly boundaries: readonly BoundaryNotice[];
   /** 경계 너머의 다른 사주 후보 (없으면 빈 배열) */

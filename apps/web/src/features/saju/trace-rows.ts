@@ -63,7 +63,8 @@ function longitudeLabel(value: string): string {
 function inputValue(get: (key: string) => string): string {
   const calendar = get('calendar') === 'lunar' ? '음력' : '양력';
   const date = koreanDate(get('date'), get('leap') === 'true');
-  const time = get('time') === 'unknown' ? '시각 모름' : get('time');
+  const approximate = get('approximate') === 'true' ? ' (대략 ±10분)' : '';
+  const time = get('time') === 'unknown' ? '시각 모름' : `${get('time')}${approximate}`;
   return `${calendar} ${date} ${time} · ${longitudeLabel(get('longitude'))}`;
 }
 

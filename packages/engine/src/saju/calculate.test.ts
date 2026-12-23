@@ -253,3 +253,32 @@ describe('모든 계산 결과에 trace (PLAN T1.10 완료 조건)', () => {
     expect(calculate(input)).toEqual(calculate(input));
   });
 });
+
+describe('출생 시각 대략 (T2.5)', () => {
+  // 서울 종로 15:40 → 진태양시 15:07:56, 申시 경계(15:00)에서 7.93분 뒤
+  const local = { year: 1990, month: 5, day: 15, hour: 15, minute: 40 };
+
+  it('기본(정확한 시각): 판정 폭 3분 밖이라 경계 안내 없음', () => {
+    const result = calculate(solarInput(local));
+    expect(result.timeApproximate).toBe(false);
+    expect(result.boundaries).toEqual([]);
+  });
+
+  it('대략: 申시 경계 10분 안이라 未시 사주를 후보로, 계산 과정 입력 단계에 approximate=true', () => {
+    const base = solarInput(local);
+    const result = calculate({
+      ...base,
+      time: { known: true, hour: 15, minute: 40, approximate: true },
+    });
+    expect(result.timeApproximate).toBe(true);
+    expect(text(result.pillars)).toBe('庚午 辛巳 庚辰 甲申');
+    expect(result.boundaries.map((notice) => [notice.kind, notice.affects])).toEqual([
+      ['hour-branch', ['hour']],
+    ]);
+    expect(result.boundaries[0]?.minutesFromBoundary).toBeCloseTo(7.93, 2);
+    expect(result.candidates.map((candidate) => text(candidate.pillars))).toEqual([
+      '庚午 辛巳 庚辰 癸未',
+    ]);
+    expect(result.trace[0]?.detail).toContain('time=15:40 approximate=true');
+  });
+});

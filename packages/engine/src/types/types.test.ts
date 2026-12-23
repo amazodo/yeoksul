@@ -26,6 +26,7 @@ const SEOUL = { region: 'KR', name: '서울특별시 종로구', longitude: 126.
 const RESULT_WITHOUT_HOUR: CalculationResult = {
   pillars: { year: ganjiAt(0), month: ganjiAt(2), day: ganjiAt(10), hour: null },
   hourKnown: false,
+  timeApproximate: false,
   boundaries: [],
   candidates: [],
   trace: [{ step: 'input', sources: [] }],

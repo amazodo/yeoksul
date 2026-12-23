@@ -80,7 +80,11 @@ function NoticeItem({
 /** 경계 근처 출생 안내 (FR-CAL-11): 이유와 가능한 사주를 모두 보여 준다 */
 export function BoundaryNotice({ result, mode }: { result: CalculationResult; mode: ViewMode }) {
   if (result.boundaries.length === 0) return null;
-  const context = { hourKnown: result.hourKnown, jasiRule: result.options.jasiRule };
+  const context = {
+    hourKnown: result.hourKnown,
+    timeApproximate: result.timeApproximate,
+    jasiRule: result.options.jasiRule,
+  };
   return (
     <section
       aria-labelledby="boundary-title"
