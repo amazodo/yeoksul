@@ -26,6 +26,7 @@ import {
   twelveSpiritsRowSchema,
   woldeokRowSchema,
 } from './rows/sinsal';
+import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
 import { eokbuYongsinRowSchema, johuYongsinRowSchema, yongsinRoleRowSchema } from './rows/yongsin';
@@ -72,6 +73,8 @@ export const TABLE_ROW_SCHEMAS = {
   'eokbu-yongsin': eokbuYongsinRowSchema,
   'yongsin-roles': yongsinRoleRowSchema,
   'johu-yongsin': johuYongsinRowSchema,
+  'gyeokguk-selection': gyeokgukSelectionRowSchema,
+  'gyeokguk-outcomes': gyeokgukOutcomeRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

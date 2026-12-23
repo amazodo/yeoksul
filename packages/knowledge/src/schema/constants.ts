@@ -54,6 +54,25 @@ export const TEN_GOD_GROUPS = ['bigeop', 'siksang', 'jaeseong', 'gwanseong', 'in
 /** 일간 강약 (T3.3): 신강 / 신약 / 중화에 가까움(경계, 단정하지 않음 — FR-STR-03) */
 export const STRENGTH_LEVELS = ['strong', 'weak', 'balanced'] as const;
 
+/**
+ * 격국 취격 단계 (T3.6, gyeokguk-selection): 출처 DV-D34 『子平真诠』.
+ * combination 삼합 회국 / rok 건록 / yangin 양인 / wolgeop 음간 월겁 / revealed-main 본기 투간 /
+ * revealed-other 중기·여기 투간 / unrevealed-main 투간 없음 → 본기 / saryeong 사령 천간
+ */
+export const GYEOKGUK_SELECTION_STEPS = [
+  'combination',
+  'rok',
+  'yangin',
+  'wolgeop',
+  'revealed-main',
+  'revealed-other',
+  'unrevealed-main',
+  'saryeong',
+] as const;
+
+/** 격의 성패 규칙 행 종류 (T3.6, gyeokguk-outcomes): 성격 / 패격 / 패격을 구하는 구응 */
+export const GYEOKGUK_OUTCOME_KINDS = ['formed', 'broken', 'rescue'] as const;
+
 /** 용신 계열 역할 (T3.4): 용신 / 희신 / 기신 / 구신 / 한신 — 출처: DV-D33 『滴天髓阐微』 「十一、闲神」 */
 export const YONGSIN_ROLES = ['yongsin', 'huisin', 'gisin', 'gusin', 'hansin'] as const;
 
@@ -236,6 +255,8 @@ export const DEFAULT_YANGIN_VARIANT = 'yang-stems';
 export const DEFAULT_SCHOOL_PROFILE_ID = 'default';
 
 export type Stem = (typeof STEMS)[number];
+export type GyeokgukSelectionStep = (typeof GYEOKGUK_SELECTION_STEPS)[number];
+export type GyeokgukOutcomeKind = (typeof GYEOKGUK_OUTCOME_KINDS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
 export type YinYang = (typeof YIN_YANG)[number];

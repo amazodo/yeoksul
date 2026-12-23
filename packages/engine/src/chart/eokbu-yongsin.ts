@@ -51,7 +51,7 @@ export interface EokbuYongsin {
 }
 
 /** 강약 기여를 십신 묶음별로 더한다 */
-function groupScoresOf(strength: StrengthAnalysis): Record<TenGodGroup, number> {
+export function groupScoresOf(strength: StrengthAnalysis): Record<TenGodGroup, number> {
   const scores = Object.fromEntries(TEN_GOD_GROUPS.map((group) => [group, 0])) as Record<
     TenGodGroup,
     number

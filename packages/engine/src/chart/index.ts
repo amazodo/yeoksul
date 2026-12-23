@@ -6,3 +6,4 @@ export * from './judgment-match';
 export * from './strength';
 export * from './eokbu-yongsin';
 export * from './johu-yongsin';
+export * from './gyeokguk';

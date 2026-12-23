@@ -5,6 +5,7 @@ export * from './document';
 export * from './glossary';
 export * from './reference-dataset';
 export * from './rows/ganji';
+export * from './rows/gyeokguk';
 export * from './rows/hidden-stems';
 export * from './rows/relations';
 export * from './rows/sinsal';

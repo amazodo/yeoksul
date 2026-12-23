@@ -91,6 +91,8 @@ export const REGULAR_GYEOKGUK = [
   'yangin',
 ] as const;
 
+export type RegularGyeokguk = (typeof REGULAR_GYEOKGUK)[number];
+
 /** 종격 (T3.2): 종왕·종강·종아·종재·종살(종관 포함)·종세. 가종(假從)은 원문 용어(term)로 구분 */
 export const FOLLOW_GYEOKGUK = [
   'jongwang',

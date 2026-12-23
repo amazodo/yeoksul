@@ -966,6 +966,753 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "gyeokguk-outcomes",
+      "variant": "default",
+      "title": "격국 성패",
+      "description": "격마다 성격(formed)·패격(broken)·구응(rescue) 조건. 적은 조건은 모두 맞아야 한다. 투간은 연·월·시 천간(일간 제외)에 드러난 것, 무겁고 가벼움은 강약(T3.3) 기여 점수의 십신 묶음 합이다. 패격 행이 하나라도 구응 없이 맞으면 패격, 맞은 패격이 모두 구응되면 구응(패중유구), 패격이 없고 성격 행이 맞으면 성격, 아무 행도 맞지 않으면 판단하지 않는다.",
+      "rows": [
+        {
+          "id": "gwan-broken-sanggwan",
+          "gyeokguk": [
+            "jeonggwan"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "sanggwan"
+            ]
+          ],
+          "quote": "官逢伤克刑冲，官格败也",
+          "description": "상관이 투간해 정관을 극한다."
+        },
+        {
+          "id": "gwan-rescue-in",
+          "gyeokguk": [
+            "jeonggwan"
+          ],
+          "kind": "rescue",
+          "rescues": "gwan-broken-sanggwan",
+          "revealedAll": [
+            [
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "quote": "官逢伤而透印以解之",
+          "description": "인성이 투간해 상관을 누른다."
+        },
+        {
+          "id": "gwan-formed",
+          "gyeokguk": [
+            "jeonggwan"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae",
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "quote": "如官逢财印，又无刑冲破害，官格成也",
+          "description": "재성이나 인성이 투간해 정관을 돕는다."
+        },
+        {
+          "id": "jae-broken-sal",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "quote": "财透七煞，财格败也",
+          "description": "편관이 투간해 재가 칠살을 생한다."
+        },
+        {
+          "id": "jae-rescue-siksin",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "rescue",
+          "rescues": "jae-broken-sal",
+          "revealedAll": [
+            [
+              "siksin"
+            ]
+          ],
+          "quote": "逢煞而食神制煞以生财",
+          "description": "식신이 투간해 칠살을 누른다."
+        },
+        {
+          "id": "jae-broken-bigeop",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "broken",
+          "lighter": {
+            "group": "jaeseong",
+            "than": "bigeop"
+          },
+          "quote": "财轻比重 … 财格败也",
+          "description": "재성이 비겁보다 가볍다."
+        },
+        {
+          "id": "jae-rescue-siksang",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "rescue",
+          "rescues": "jae-broken-bigeop",
+          "revealedAll": [
+            [
+              "siksin",
+              "sanggwan"
+            ]
+          ],
+          "quote": "财逢劫而透食以化之",
+          "description": "식상이 투간해 비겁의 힘을 재로 돌린다."
+        },
+        {
+          "id": "jae-rescue-gwan",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "rescue",
+          "rescues": "jae-broken-bigeop",
+          "revealedAll": [
+            [
+              "jeonggwan"
+            ]
+          ],
+          "quote": "生官以制之",
+          "description": "정관이 투간해 비겁을 누른다."
+        },
+        {
+          "id": "jae-formed-gwan",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeonggwan"
+            ]
+          ],
+          "quote": "财生官旺 … 财格成也",
+          "description": "재가 정관을 생한다."
+        },
+        {
+          "id": "jae-formed-siksang",
+          "gyeokguk": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "siksin",
+              "sanggwan"
+            ],
+            [
+              "bigyeon",
+              "geopjae"
+            ]
+          ],
+          "strength": "strong",
+          "quote": "或财逢食生而身强带比",
+          "description": "신강하고 비겁이 있으며 식상이 재를 생한다."
+        },
+        {
+          "id": "in-broken-jae",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ]
+          ],
+          "lighter": {
+            "group": "inseong",
+            "than": "jaeseong"
+          },
+          "quote": "印轻逢财 … 印格败也",
+          "description": "인성이 재성보다 가벼운데 재성이 투간했다."
+        },
+        {
+          "id": "in-rescue-bigeop",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "rescue",
+          "rescues": "in-broken-jae",
+          "revealedAll": [
+            [
+              "bigyeon",
+              "geopjae"
+            ]
+          ],
+          "quote": "印逢财而劫财以解之",
+          "description": "비겁이 투간해 재성을 누른다."
+        },
+        {
+          "id": "in-broken-sal",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "strength": "strong",
+          "quote": "或身强印重而透煞，印格败也",
+          "description": "신강한데 편관까지 투간했다."
+        },
+        {
+          "id": "in-formed-gwan",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeonggwan"
+            ]
+          ],
+          "quote": "或官印双全 … 印格成也",
+          "description": "정관과 인성이 함께 있다."
+        },
+        {
+          "id": "in-formed-sal",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "lighter": {
+            "group": "inseong",
+            "than": "gwanseong"
+          },
+          "quote": "印轻逢煞",
+          "description": "인성이 관살보다 가벼운데 편관이 인성을 생한다."
+        },
+        {
+          "id": "in-formed-siksang",
+          "gyeokguk": [
+            "jeongin",
+            "pyeonin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "siksin",
+              "sanggwan"
+            ]
+          ],
+          "strength": "strong",
+          "quote": "或身印两旺而用食伤泄气",
+          "description": "신강하고 식상이 투간해 기운을 뺀다."
+        },
+        {
+          "id": "sik-broken-hyo",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "pyeonin"
+            ]
+          ],
+          "quote": "食神逢枭 … 食神格败也",
+          "description": "편인(효신)이 투간해 식신을 극한다."
+        },
+        {
+          "id": "sik-rescue-sal",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "rescue",
+          "rescues": "sik-broken-hyo",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "quote": "食逢枭而就煞以成格",
+          "description": "편관이 투간해 효신을 편관 쪽으로 쓴다."
+        },
+        {
+          "id": "sik-rescue-jae",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "rescue",
+          "rescues": "sik-broken-hyo",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ]
+          ],
+          "quote": "或生财以护食",
+          "description": "재성이 투간해 효신을 누르고 식신을 지킨다."
+        },
+        {
+          "id": "sik-broken-jae-sal",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ],
+            [
+              "pyeongwan"
+            ]
+          ],
+          "quote": "或生财露煞，食神格败也",
+          "description": "식신이 생한 재가 다시 칠살을 생한다."
+        },
+        {
+          "id": "sik-formed-jae",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ]
+          ],
+          "quote": "食神生财",
+          "description": "식신이 재를 생한다."
+        },
+        {
+          "id": "sik-formed-sal",
+          "gyeokguk": [
+            "siksin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "revealedNone": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "quote": "或食带煞而无财",
+          "description": "재 없이 식신이 칠살을 누른다."
+        },
+        {
+          "id": "sal-broken-jae",
+          "gyeokguk": [
+            "pyeongwan"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ]
+          ],
+          "revealedNone": [
+            "siksin",
+            "sanggwan"
+          ],
+          "quote": "七煞逢财无制，七煞格败也",
+          "description": "누르는 식상 없이 재가 칠살을 생한다."
+        },
+        {
+          "id": "sal-formed",
+          "gyeokguk": [
+            "pyeongwan"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "siksin",
+              "sanggwan"
+            ]
+          ],
+          "strength": "strong",
+          "quote": "身强七煞逢制，煞格成也",
+          "description": "신강하고 식상이 칠살을 누른다."
+        },
+        {
+          "id": "sang-broken-gwan",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeonggwan"
+            ]
+          ],
+          "dayElementNot": [
+            "metal"
+          ],
+          "quote": "伤官非金水而见官 … 伤官格败也",
+          "description": "금수상관이 아닌데 정관이 투간했다."
+        },
+        {
+          "id": "sang-broken-jae-sal",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ],
+            [
+              "pyeongwan"
+            ]
+          ],
+          "quote": "或生财生带煞",
+          "description": "상관이 생한 재가 칠살을 생한다."
+        },
+        {
+          "id": "sang-broken-in",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "strength": "strong",
+          "lighter": {
+            "group": "siksang",
+            "than": "inseong"
+          },
+          "quote": "或佩印而伤轻身旺",
+          "description": "신강하고 상관이 인성보다 가벼운데 인성이 투간했다."
+        },
+        {
+          "id": "sang-formed-jae",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ]
+          ],
+          "quote": "伤官生财",
+          "description": "상관이 재를 생한다."
+        },
+        {
+          "id": "sang-formed-in",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "lighter": {
+            "group": "inseong",
+            "than": "siksang"
+          },
+          "quote": "或伤官佩印而伤官旺",
+          "description": "상관이 인성보다 무거운데 인성을 찼다."
+        },
+        {
+          "id": "sang-formed-sal",
+          "gyeokguk": [
+            "sanggwan"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ]
+          ],
+          "revealedNone": [
+            "jeongjae",
+            "pyeonjae"
+          ],
+          "quote": "或伤官带煞而无财",
+          "description": "재 없이 상관이 칠살을 누른다."
+        },
+        {
+          "id": "yangin-broken",
+          "gyeokguk": [
+            "yangin"
+          ],
+          "kind": "broken",
+          "revealedNone": [
+            "jeonggwan",
+            "pyeongwan"
+          ],
+          "quote": "阳刃无官煞，刃格败也",
+          "description": "관살이 투간하지 않아 양인을 누르지 못한다."
+        },
+        {
+          "id": "yangin-formed",
+          "gyeokguk": [
+            "yangin"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeonggwan",
+              "pyeongwan"
+            ],
+            [
+              "jeongjae",
+              "pyeonjae",
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "revealedNone": [
+            "sanggwan"
+          ],
+          "quote": "阳刃透官煞而露财印，不见伤官，阳刃格成也",
+          "description": "관살과 재인이 투간하고 상관이 없다."
+        },
+        {
+          "id": "rok-broken",
+          "gyeokguk": [
+            "geollok"
+          ],
+          "kind": "broken",
+          "revealedAll": [
+            [
+              "pyeongwan",
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "revealedNone": [
+            "jeongjae",
+            "pyeonjae",
+            "jeonggwan"
+          ],
+          "quote": "建禄月劫，无财官，透煞印，建禄月劫之格败也",
+          "description": "재와 정관 없이 편관이나 인성만 투간했다."
+        },
+        {
+          "id": "rok-formed-gwan",
+          "gyeokguk": [
+            "geollok"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeonggwan"
+            ],
+            [
+              "jeongjae",
+              "pyeonjae",
+              "jeongin",
+              "pyeonin"
+            ]
+          ],
+          "quote": "透官而逢财印",
+          "description": "정관이 투간하고 재인이 따른다."
+        },
+        {
+          "id": "rok-formed-jae",
+          "gyeokguk": [
+            "geollok"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "jeongjae",
+              "pyeonjae"
+            ],
+            [
+              "siksin",
+              "sanggwan"
+            ]
+          ],
+          "quote": "透财而逢食伤",
+          "description": "재가 투간하고 식상이 생한다."
+        },
+        {
+          "id": "rok-formed-sal",
+          "gyeokguk": [
+            "geollok"
+          ],
+          "kind": "formed",
+          "revealedAll": [
+            [
+              "pyeongwan"
+            ],
+            [
+              "siksin",
+              "sanggwan"
+            ]
+          ],
+          "quote": "透煞而遇制伏",
+          "description": "편관이 투간하고 식상이 누른다."
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D34",
+          "locator": "「论用神成败救应」(9) — 행마다 quote"
+        }
+      ],
+      "references": [],
+      "note": "원문 가운데 형충파해, 합으로 구함(合煞·合财·伤被合), 위치(位置妥贴), 뿌리(印有根) 같은 조건은 아직 따지지 않는다. 그런 조건만 있는 원문 구절은 행으로 넣지 않았다."
+    },
+    {
+      "kind": "table",
+      "id": "gyeokguk-selection",
+      "variant": "default",
+      "title": "격국 취격 단계",
+      "description": "월지(월령)로 격을 잡는 순서. 기준(basis)이 같은 행을 위에서부터 보고 처음 격을 낸 단계를 쓴다. 투간은 연·월·시 천간(일간 제외)에 드러난 것이다. 비견은 건록, 겁재는 양간의 양인 지지이면 양인, 아니면 월겁(건록과 같은 격)으로 부른다. 사령 기준인데 절입 후 경과 일수를 모르면 투간 기준으로 잡는다.",
+      "rows": [
+        {
+          "basis": "tugan",
+          "step": "combination",
+          "description": "월지가 삼합을 온전히 이루면 그 국의 오행으로 격이 바뀐다. 그 오행 천간이 투간했으면 그 천간, 아니면 국의 가운데 지지 본기로 십신을 정한다. 국이 비겁인데 월지 본기가 투간했으면 본래 격을 지킨다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论用神变化」 故若丁生亥月，本为正官，支全卯未，则化为印 … 乙生寅月，月劫秉令，会午会戌，则劫化为食伤 … 丙生寅月，午戌会劫，而又或透甲 … 则仍为印而格不破"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "rok",
+          "description": "월지가 일간의 녹(12운성 건록 자리)이면 건록격이다. 녹이 투간해도 그것을 용신으로 삼지 않고 다른 투간·회지에서 재관살식을 찾는다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论用神」 然亦有月令无用神者 … 是建禄月劫之格 / 「论建禄月劫」 建禄者，月建逢禄堂也，禄即是劫 … 或以禄堂透出，即可依以用者，非也"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "yangin",
+          "description": "양간의 월지가 양인 지지(녹 다음 자리)이면 양인격이다. 양인은 양간에만 있다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论阳刃」 阳刃者，劫我正财之神 … 禄前一位，惟五阳有之"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "wolgeop",
+          "description": "음간의 월지 본기가 겁재이면 월겁이고 건록과 같은 격으로 본다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论建禄月劫」 故建禄与月劫，可同一格，不必加分"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "revealed-main",
+          "description": "월지 본기가 투간했으면 본기의 십신으로 격을 잡는다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论用神」 八字用神，专求月令 / 「论用神变化」 即以寅论，甲为本主，如郡之有府"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "revealed-other",
+          "description": "본기가 투간하지 않았으면 중기, 여기 순으로 투간한 지장간을 쓴다. 子午卯酉는 본기만 본다. 辰戌丑未(잡기)에서 비겁이 투간하면 월겁이다.",
+          "sources": [
+            {
+              "id": "DV-D34",
+              "locator": "「论用神变化」 除子午卯酉外，余皆有藏 … 不透甲而透丙，则如知府不临郡，而同知得以作主 … 己生申月，本属伤官。藏庚透壬，则化为财 / 「论杂气如何取用」 如甲生辰月，透戊则用偏财，透癸则用正印，透乙则用月劫是也"
+            }
+          ]
+        },
+        {
+          "basis": "tugan",
+          "step": "unrevealed-main",
+          "description": "월지 지장간이 하나도 투간하지 않았으면 본기로 격을 잡는다.",
+          "sources": [
+            {
+              "id": "DV-D31",
+              "locator": "卷一 「看月令法」 (本支為主: 월지는 본기 천간을 먼저 본다)"
+            },
+            {
+              "id": "DV-D34",
+              "locator": "「论用神」 八字用神，专求月令"
+            }
+          ]
+        },
+        {
+          "basis": "saryeong",
+          "step": "saryeong",
+          "description": "절입 후 경과 일수로 정한 사령 천간의 십신으로 격을 잡는다 (사령파).",
+          "sources": [
+            {
+              "id": "SJ-P18",
+              "locator": "p.203·p.210 (인원용사: 사령 천간으로 격을 잡는 쪽)"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D34",
+          "locator": "「论用神」(8)·「论用神变化」(10)·「论杂气如何取用」(16)·「论阳刃」(43)·「论建禄月劫」(45)"
+        },
+        {
+          "id": "SJ-P18",
+          "locator": "p.203·p.210 (투간·회합으로 취격하는 쪽과 사령으로 취격하는 쪽)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
       "id": "heavenly-stems",
       "variant": "default",
       "title": "천간",

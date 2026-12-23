@@ -15,6 +15,7 @@ export type * from './schema/common';
 export type * from './schema/document';
 export type * from './schema/glossary';
 export type * from './schema/rows/ganji';
+export type * from './schema/rows/gyeokguk';
 export type * from './schema/rows/hidden-stems';
 export type * from './schema/rows/relations';
 export type * from './schema/rows/sinsal';
