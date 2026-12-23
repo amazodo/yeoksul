@@ -1,6 +1,7 @@
 'use client';
 
 import { analyzeChart, type CalculationResult, type ChartAnalysis } from '@yeoksul/engine';
+import { getSchoolProfile } from '@yeoksul/knowledge';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -9,7 +10,9 @@ import { describeInput } from '@/features/saju/input-summary';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 
+import { AppliedSettingsLine } from './applied-settings-line';
 import { BoundaryNotice } from './boundary-notice';
+import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
 import { PillarChart } from './pillar-chart';
@@ -94,8 +97,12 @@ function ResultBody({
   mode: ViewMode;
   elapsedMs: number;
 }) {
-  // 순수 계산이라 렌더 중에 해도 된다 (입력이 바뀔 때만 새 결과가 온다)
-  const analysis = analyzeChart(result.pillars);
+  // 순수 계산이라 렌더 중에 해도 된다 (입력·설정이 바뀔 때만 새 결과가 온다).
+  // 표 변형(지장간·12운성·파·양인)은 계산에 쓴 학파 프로파일을 따른다 (T2.6)
+  const analysis = analyzeChart(
+    result.pillars,
+    getSchoolProfile(result.options.profileId).tableVariants,
+  );
   return (
     <>
       <BoundaryNotice result={result} mode={mode} />
@@ -108,7 +115,7 @@ function ResultBody({
   );
 }
 
-/** 사주 결과 화면: 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 전문가 모드의 계산 과정 */
+/** 사주 결과 화면: 적용 설정, 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 전문가 모드의 계산 설정·계산 과정 */
 export function SajuResult() {
   const entry = useBirthInputStore((state) => state.entry);
   const mode = useViewModeStore((state) => state.mode);
@@ -120,7 +127,9 @@ export function SajuResult() {
       <header className="space-y-1">
         <h1 className="text-xl font-bold">사주 원국</h1>
         <p className="text-sm text-muted-foreground">{describeInput(entry.input)}</p>
+        {outcome.ok && <AppliedSettingsLine options={outcome.result.options} mode={mode} />}
       </header>
+      {mode === 'expert' && <CalcSettingsPanel />}
       {outcome.ok ? (
         <ResultBody result={outcome.result} mode={mode} elapsedMs={elapsedMs} />
       ) : (

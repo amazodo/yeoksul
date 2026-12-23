@@ -13,3 +13,12 @@ export function getSchoolProfile(id: string = DEFAULT_SCHOOL_PROFILE_ID): School
   }
   return profile;
 }
+
+/** 학파 프로파일 목록: 기본 프로파일을 맨 앞에 둔다 (전문가 설정 화면의 선택지, T2.6) */
+export function listSchoolProfiles(): readonly SchoolProfileDocument[] {
+  const isDefault = (profile: SchoolProfileDocument) => profile.id === DEFAULT_SCHOOL_PROFILE_ID;
+  return [
+    ...KNOWLEDGE_CORE.schoolProfiles.filter(isDefault),
+    ...KNOWLEDGE_CORE.schoolProfiles.filter((profile) => !isDefault(profile)),
+  ];
+}

@@ -3782,6 +3782,56 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         }
       ],
       "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이지만 역술인 자문 후 최종 확정한다 (PRD 미결 Q3)."
+    },
+    {
+      "kind": "schoolProfile",
+      "id": "saryeong",
+      "title": "사령파 (연해자평 계열)",
+      "description": "출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.",
+      "settings": {
+        "jasiRule": "jeongJasi",
+        "trueSolarTime": "longitude",
+        "yongsin": {
+          "primary": "eokbu",
+          "alsoShow": [
+            "johu"
+          ],
+          "expertOnly": [
+            "gyeokguk"
+          ]
+        },
+        "gyeokgukBasis": "saryeong",
+        "sinsal": {
+          "display": "reference",
+          "basis": "day",
+          "showAlternateBasis": true
+        },
+        "gongmang": {
+          "basis": "day",
+          "showAlternateBasis": true
+        },
+        "elementDistribution": {
+          "hiddenStems": "day-ratio"
+        }
+      },
+      "tableVariants": {
+        "hidden-stems": "yeonhae-japyeong",
+        "twelve-stages": "yin-reverse",
+        "branch-destructions": "modern-common",
+        "sinsal-yangin": "yang-stems"
+      },
+      "sources": [
+        {
+          "id": "SJ-P18",
+          "locator": "사령파(『연해자평』·『적천수천미』): 출생일의 사령으로 격과 왕쇠를 보아 일수표가 필요하다. 투간파(『자평진전』)와 구분"
+        },
+        {
+          "id": "SJ-P17",
+          "locator": "표4 p.263 (월률분야지도의 지장간), 표1 p.259 (월률분야지도)"
+        }
+      ],
+      "references": [],
+      "note": "격국 취격(사령)은 아직 화면에 쓰지 않는다. 일수 비율로 센 오행 분포는 사령파의 일수표를 비율로 쓴 것이며, 분포 가중으로 쓴 원문은 확인하지 못했다 (T2.4)."
     }
   ]
 };

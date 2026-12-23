@@ -1,8 +1,9 @@
+import { getSchoolProfile, type ProfileTableVariants } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
-import { analyzeChart, type ChartAnalysis } from './analyze';
+import { analyzeChart, DEFAULT_TABLE_VARIANTS, type ChartAnalysis } from './analyze';
 
 /** '庚午' → 간지 */
 function g(text: string): Ganji {
@@ -153,5 +154,57 @@ describe('신살 2군 (T2.3, 손 대조)', () => {
     const analysis = analyzeChart(pillarsOf('乙未', '丙寅', '甲子', '戊辰'));
     expect(analysis.sinsal.every((s) => s.slot !== 'stem')).toBe(true);
     expect(analysis.extendedSinsal.map((s) => s.kind)).not.toContain('yeokma');
+  });
+});
+
+describe('학파 프로파일의 표 변형 반영 (T2.6)', () => {
+  // 乙 일간(음간)에 申·寅·亥·辰: 지장간(申)·12운성(亥)·파(寅亥)·양인(辰)이 표마다 갈린다
+  const chart = pillarsOf('庚申', '戊寅', '乙亥', '庚辰');
+  const other: ProfileTableVariants = {
+    'hidden-stems': 'yeonhae-japyeong',
+    'twelve-stages': 'same-birth-death',
+    'branch-destructions': 'sammyeong-tonghoe',
+    'sinsal-yangin': 'all-stems',
+  };
+  const hidden = (analysis: ChartAnalysis, position: string) =>
+    analysis.pillars
+      .find((pillar) => pillar.position === position)
+      ?.hiddenStems.map((item) => item.stem)
+      .join('');
+  const stage = (analysis: ChartAnalysis, position: string) =>
+    analysis.pillars.find((pillar) => pillar.position === position)?.twelveStage;
+  const destructions = (analysis: ChartAnalysis) =>
+    analysis.branchRelations
+      .filter((relation) => relation.relation.kind === 'destruction')
+      .map((relation) => relation.branches.join(''));
+  const yangin = (analysis: ChartAnalysis) =>
+    analysis.sinsal.filter((item) => item.kind === 'yangin').flatMap((item) => item.positions);
+
+  it('기본값은 기본 프로파일의 표와 같다', () => {
+    expect(DEFAULT_TABLE_VARIANTS).toEqual(getSchoolProfile().tableVariants);
+    expect(analyzeChart(chart)).toEqual(analyzeChart(chart, getSchoolProfile().tableVariants));
+  });
+
+  it('기본 표: 申 지장간 戊壬庚, 乙의 亥는 사(死), 寅亥 파, 양인 없음(양간만)', () => {
+    const analysis = analyzeChart(chart);
+    expect(hidden(analysis, 'year')).toBe('戊壬庚');
+    expect(stage(analysis, 'day')).toBe('sa');
+    expect(destructions(analysis)).toEqual(['寅亥']);
+    expect(yangin(analysis)).toEqual([]);
+  });
+
+  it('다른 표: 申 지장간 己戊壬庚(연해자평), 乙의 亥는 장생(동생동사), 파 없음(4쌍), 양인 辰(음간 포함)', () => {
+    const analysis = analyzeChart(chart, other);
+    expect(hidden(analysis, 'year')).toBe('己戊壬庚');
+    expect(stage(analysis, 'day')).toBe('jangsaeng');
+    expect(destructions(analysis)).toEqual([]);
+    expect(yangin(analysis)).toEqual(['hour']);
+  });
+
+  it('사령파 프로파일은 지장간 표만 다르다', () => {
+    const analysis = analyzeChart(chart, getSchoolProfile('saryeong').tableVariants);
+    expect(hidden(analysis, 'year')).toBe('己戊壬庚');
+    expect(stage(analysis, 'day')).toBe('sa');
+    expect(destructions(analysis)).toEqual(['寅亥']);
   });
 });

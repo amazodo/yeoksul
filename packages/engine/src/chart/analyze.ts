@@ -3,13 +3,18 @@
  * 판단(강약·용신·해석)은 하지 않고, 지식 데이터 테이블로 정해지는 값만 돌려준다.
  * 시각을 모르면 시주는 빼고 세 기둥만 본다 (FR-CAL-12).
  */
-import type {
-  Branch,
-  ExtendedSinsalId,
-  HiddenStem,
-  Stem,
-  TenGod,
-  TwelveStage,
+import {
+  DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
+  DEFAULT_HIDDEN_STEMS_VARIANT,
+  DEFAULT_TWELVE_STAGES_VARIANT,
+  DEFAULT_YANGIN_VARIANT,
+  type Branch,
+  type ExtendedSinsalId,
+  type HiddenStem,
+  type ProfileTableVariants,
+  type Stem,
+  type TenGod,
+  type TwelveStage,
 } from '@yeoksul/knowledge';
 
 import { gongmangOf } from '../ganji/gongmang';
@@ -132,9 +137,21 @@ export interface ChartAnalysis {
   readonly extendedSinsal: readonly SinsalFound<ExtendedSinsalKind>[];
 }
 
-/** 기둥 하나: 십신·지장간·12운성 */
-function analyzePillar(dayMaster: Stem, [position, ganji]: KnownPillar): PillarAnalysis {
-  const hiddenStems = hiddenStemsOf(ganji.branch).map((hidden) => ({
+/** 기본 프로파일의 표 변형 (analyzeChart의 기본값, 기본 프로파일 tableVariants와 같다) */
+export const DEFAULT_TABLE_VARIANTS: ProfileTableVariants = {
+  'hidden-stems': DEFAULT_HIDDEN_STEMS_VARIANT,
+  'twelve-stages': DEFAULT_TWELVE_STAGES_VARIANT,
+  'branch-destructions': DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
+  'sinsal-yangin': DEFAULT_YANGIN_VARIANT,
+};
+
+/** 기둥 하나: 십신·지장간·12운성 (지장간·12운성 표는 프로파일의 변형) */
+function analyzePillar(
+  dayMaster: Stem,
+  [position, ganji]: KnownPillar,
+  variants: ProfileTableVariants,
+): PillarAnalysis {
+  const hiddenStems = hiddenStemsOf(ganji.branch, variants['hidden-stems']).map((hidden) => ({
     ...hidden,
     tenGod: tenGodOf(dayMaster, hidden.stem).id,
   }));
@@ -146,7 +163,7 @@ function analyzePillar(dayMaster: Stem, [position, ganji]: KnownPillar): PillarA
     stemTenGod: position === 'day' ? null : tenGodOf(dayMaster, ganji.stem).id,
     branchTenGod: main.tenGod,
     hiddenStems,
-    twelveStage: twelveStageOf(dayMaster, ganji.branch).id,
+    twelveStage: twelveStageOf(dayMaster, ganji.branch, variants['twelve-stages']).id,
   };
 }
 
@@ -168,10 +185,13 @@ function stemRelations(known: readonly KnownPillar[]): StemPairRelation[] {
   );
 }
 
-/** 지지 육합·충·형·파·해·원진 (같은 지지끼리는 자형) */
-function branchRelations(known: readonly KnownPillar[]): BranchPairRelation[] {
+/** 지지 육합·충·형·파·해·원진 (같은 지지끼리는 자형). 파는 프로파일의 변형 */
+function branchRelations(
+  known: readonly KnownPillar[],
+  variants: ProfileTableVariants,
+): BranchPairRelation[] {
   return pairsOf(known).flatMap(([[p1, g1], [p2, g2]]) =>
-    branchRelationsOf(g1.branch, g2.branch).map((relation) => ({
+    branchRelationsOf(g1.branch, g2.branch, variants['branch-destructions']).map((relation) => ({
       positions: [p1, p2] as const,
       branches: [g1.branch, g2.branch] as const,
       relation,
@@ -197,9 +217,13 @@ function gongmangFound(known: readonly KnownPillar[], pillars: FourPillars): Gon
   });
 }
 
-/** 일간·연간 기준 천을귀인, 일간 기준 양인 */
-function stemBasedSinsal(known: readonly KnownPillar[], pillars: FourPillars): SinsalFound[] {
-  const yangin = yanginOf(pillars.day.stem);
+/** 일간·연간 기준 천을귀인, 일간 기준 양인 (양인 표는 프로파일의 변형) */
+function stemBasedSinsal(
+  known: readonly KnownPillar[],
+  pillars: FourPillars,
+  variants: ProfileTableVariants,
+): SinsalFound[] {
+  const yangin = yanginOf(pillars.day.stem, variants['sinsal-yangin']);
   return [
     ...found(
       'cheoneul-gwiin',
@@ -242,19 +266,25 @@ function pillarSinsal(known: readonly KnownPillar[], pillars: FourPillars): Sins
   ];
 }
 
-/** 원국을 분석한다 (FR-CHART-02~08). 신살은 핵심 해석과 분리된 참고 정보다 (FR-CHART-08) */
-export function analyzeChart(pillars: FourPillars): ChartAnalysis {
+/**
+ * 원국을 분석한다 (FR-CHART-02~08). 신살은 핵심 해석과 분리된 참고 정보다 (FR-CHART-08).
+ * 표 변형(지장간·12운성·파·양인)은 학파 프로파일의 tableVariants를 넘긴다 (T2.6, 기본은 기본 프로파일).
+ */
+export function analyzeChart(
+  pillars: FourPillars,
+  variants: ProfileTableVariants = DEFAULT_TABLE_VARIANTS,
+): ChartAnalysis {
   const known = knownPillars(pillars);
   const dayMaster = pillars.day.stem;
   return {
     dayMaster,
-    pillars: known.map((pillar) => analyzePillar(dayMaster, pillar)),
+    pillars: known.map((pillar) => analyzePillar(dayMaster, pillar, variants)),
     stemRelations: stemRelations(known),
-    branchRelations: branchRelations(known),
+    branchRelations: branchRelations(known, variants),
     branchGroups: branchGroups(known),
     gongmang: gongmangFound(known, pillars),
     sinsal: [
-      ...stemBasedSinsal(known, pillars),
+      ...stemBasedSinsal(known, pillars, variants),
       ...branchBasedSinsal(known, pillars),
       ...pillarSinsal(known, pillars),
     ],

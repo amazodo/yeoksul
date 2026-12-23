@@ -85,7 +85,9 @@ test('360px: 쉬운·전문가 모드 모두 원국표 가로 스크롤 없음 (
   const steps = page.getByRole('list').filter({ hasText: '적용 절기' }).getByRole('listitem');
   await expect(steps).toHaveCount(8);
   await expect(page.getByText(/입하\(立夏\) 절입 1990년 5월 6일 03:35/)).toBeVisible();
-  await expect(page.getByText('기본 프로파일 · 자시 정자시 · 진태양시 경도 보정')).toBeVisible();
+  await expect(page.locator('[data-settings-differ]')).toHaveText(
+    '계산 기준: 기본 프로파일 · 자시 정자시 · 진태양시 경도 보정',
+  );
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-expert-360');
 });
@@ -247,6 +249,43 @@ test("출생 시각 '대략': 경계 판정 폭 10분으로 다른 사주를 함
   expect(overflow.page).toBeLessThanOrEqual(0);
 });
 
+test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하고, 계산 설정만 기억한다 (T2.6)', async ({
+  page,
+}) => {
+  // 서울 종로 15:20 → 진태양시 14:47: 未시(癸未). 진태양시를 끄면 申시(甲申)
+  const entry = { ...SAMPLE_ENTRY, time: '15:20' };
+  await openResult(page, entry);
+  const applied = page.locator('[data-settings-differ]');
+  await expect(applied).toHaveText('계산 기준: 기본 프로파일');
+  await expect(page.getByRole('region', { name: '계산 설정' })).toHaveCount(0);
+  await expect.poll(() => chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
+  await switchMode(page, '전문가 모드');
+  const panel = page.getByRole('region', { name: '계산 설정' });
+  await panel.getByRole('radiogroup', { name: '진태양시' }).getByText('보정 안 함').click();
+  await expect.poll(() => chartPillars(page)).toEqual(['甲申', '庚辰', '辛巳', '庚午']);
+  await expect(applied).toHaveAttribute('data-settings-differ', 'true');
+  await expect(applied).toContainText('진태양시 보정 안 함');
+  await panel.getByRole('radiogroup', { name: '학파 프로파일' }).getByText('사령파').click();
+  await expect(applied).toContainText(
+    '계산 기준: 사령파 (연해자평 계열) · 자시 정자시 · 진태양시 경도 보정',
+  );
+  await expect.poll(() => chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
+  await expect(panel.getByText(/월률분야지도/)).toBeVisible();
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.page).toBeLessThanOrEqual(0);
+  await screenshot(page, 'saju-settings-expert-360');
+  // 새로 열어도 계산 설정은 남고(사주 정보는 다시 넣는다), 쉬운 모드에서도 다름을 알린다
+  await switchMode(page, '쉬운 모드');
+  await openResult(page, entry);
+  await expect(applied).toHaveText(
+    '계산 기준: 사령파 (연해자평 계열)· 기본 설정과 다름 (전문가 모드에서 바꿀 수 있습니다)',
+  );
+  await switchMode(page, '전문가 모드');
+  await panel.getByRole('button', { name: '기본값으로' }).click();
+  await expect(applied).toHaveAttribute('data-settings-differ', 'false');
+  await expect(panel.getByRole('button', { name: '기본값으로' })).toBeDisabled();
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {
@@ -262,6 +301,11 @@ test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월�
     return LEAK_PATTERN.test(text) || LEAK_PATTERN.test(safeDecode(text));
   });
   test.info().annotations.push({ type: '요청 수', description: String(requests.length) });
+  // 브라우저 저장소에는 화면 모드·계산 설정만 있다 (T2.6)
+  const stored = await page.evaluate(() =>
+    JSON.stringify(Object.keys(localStorage).map((key) => [key, localStorage.getItem(key)])),
+  );
+  expect(stored).not.toMatch(LEAK_PATTERN);
   expect(leaked.map((request) => request.url())).toEqual([]);
   expect(
     requests.filter((request) => request.method() !== 'GET').map((request) => request.url()),

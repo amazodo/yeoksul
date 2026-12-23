@@ -1,25 +1,9 @@
 import type { CalculationResult } from '@yeoksul/engine';
-import { getSchoolProfile } from '@yeoksul/knowledge';
 
-import { JASI_RULE_LABELS, TRUE_SOLAR_TIME_LABELS } from '@/features/saju/labels';
 import { traceRows, type TraceRow } from '@/features/saju/trace-rows';
 
 /** 계산 시간 표시 자릿수 */
 const DURATION_DIGITS = 1;
-
-/** 적용 옵션 한 줄 (PRD 6.2: 기본 설정과 다르면 표시) */
-function OptionsLine({ result }: { result: CalculationResult }) {
-  const { options } = result;
-  const profile = getSchoolProfile(options.profileId);
-  const changed = options.overridden.length > 0 ? ' · 기본 설정과 다름' : '';
-  return (
-    <p className="text-sm text-muted-foreground">
-      {profile.title} · 자시 {JASI_RULE_LABELS[options.jasiRule]} · 진태양시{' '}
-      {TRUE_SOLAR_TIME_LABELS[options.trueSolarTime]}
-      {changed}
-    </p>
-  );
-}
 
 /** 단계 한 줄: 이름, 값, 근거 자료 ID */
 function TraceItem({ row, index }: { row: TraceRow; index: number }) {
@@ -56,7 +40,6 @@ export function TracePanel({
           이 브라우저에서 {elapsedMs.toFixed(DURATION_DIGITS)}ms에 계산
         </span>
       </div>
-      <OptionsLine result={result} />
       <ol className="divide-y rounded-lg border bg-card">
         {traceRows(result.trace).map((row, index) => (
           <TraceItem key={row.step} row={row} index={index} />

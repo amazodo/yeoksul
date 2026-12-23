@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { getSchoolProfile } from './profiles';
+import { getSchoolProfile, listSchoolProfiles } from './profiles';
 import {
   DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
   DEFAULT_HIDDEN_STEMS_VARIANT,
@@ -52,5 +52,30 @@ describe('기본 학파 프로파일 (T0.11)', () => {
   it('출처가 있고, 용신 기본값의 최종 확정 조건(Q3)을 남긴다', () => {
     expect(profile.sources.length).toBeGreaterThan(0);
     expect(profile.note).toContain('Q3');
+  });
+});
+
+describe('사령파 프로파일 (T2.6)', () => {
+  const base = getSchoolProfile();
+  const saryeong = getSchoolProfile('saryeong');
+
+  it('목록은 기본 프로파일이 맨 앞이다', () => {
+    expect(listSchoolProfiles().map((profile) => profile.id)).toEqual(['default', 'saryeong']);
+  });
+
+  it('기본과 다른 것은 격국 취격(사령)·오행 분포(일수 비율)·지장간 표(연해자평) 세 가지뿐이다', () => {
+    expect(saryeong.settings).toEqual({
+      ...base.settings,
+      gyeokgukBasis: 'saryeong',
+      elementDistribution: { hiddenStems: 'day-ratio' },
+    });
+    expect(saryeong.tableVariants).toEqual({
+      ...base.tableVariants,
+      'hidden-stems': 'yeonhae-japyeong',
+    });
+  });
+
+  it('학파 구분(SJ-P18)과 월률분야지도(SJ-P17)를 출처로 둔다', () => {
+    expect(saryeong.sources.map((source) => source.id)).toEqual(['SJ-P18', 'SJ-P17']);
   });
 });
