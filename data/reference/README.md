@@ -15,7 +15,8 @@ data/reference/
 ├── kasi-solar-terms/       meta.yaml + solar-terms.csv       절입 시각 (T1.2)
 ├── timezone-transitions/   meta.yaml + transitions.csv       표준시·서머타임 전이 (T1.2)
 ├── textbook-charts/        meta.yaml + charts.csv + judgments.csv   교재 예제 명조 (Phase 2)
-└── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
+├── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
+└── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (Phase 3 끝, 계획)
 ```
 
 - 데이터셋 하나 = 폴더 하나. 폴더 이름이 데이터셋 ID다 (`meta.yaml`의 `id`와 같아야 한다).
@@ -107,6 +108,12 @@ data/reference/
 - 출처: 기상청 동네예보 지점 좌표(위도, 경도) 정보 xlsx (DV-D30, 기상자료개방포털 자료실, 분기마다 갱신). 사람이 내려받아 `raw/`에 두면 `pnpm reference:collect:places`가 읽는다 (`download`). 원본은 커밋하지 않고 파일 이름·SHA-256을 `note`에 적는다 (`data/reference/*/raw/`는 `.gitignore`).
 - 표 `places`: 행정구역코드, 시·도, 시·군·구(시·도 행은 빈 칸), 경도·위도(`decimal`, 소수 여섯째 자리), 출처의 위치 업데이트 날짜. 읍면동 행은 쓰지 않는다.
 - 십진 경위도를 도·분·초 열과 대조하고, 국내 범위(경도 124~132°, 위도 33~39°)를 벗어나면 수집을 멈춘다.
+
+### 4.7 `expert-judgments` — 용신 자문 블라인드 판정 (Phase 3 끝, 계획)
+
+- 출처: Q3 자문([제안](../../docs/proposal-q3.md#4-제안)). 현업 역술인 2명과 연구자 1명이 엔진 결과를 보지 않고 명조 24개(고전 12개, 무작위 12개)를 판정한다.
+- 표는 `classical-charts`와 같고 판단 어휘도 같다. 자문자는 익명 ID로 적고, 의견 문장은 동의한 범위 안에서만 옮긴다.
+- 판정용 명조에 실제 사용자의 생년월일은 쓰지 않는다. 메타는 판정지를 만드는 T3.10에서 만든다.
 
 ## 5. 원칙
 
