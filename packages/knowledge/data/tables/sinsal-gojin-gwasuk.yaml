@@ -1,0 +1,14 @@
+# 고진·과숙 — 방합 앞뒤 한 자리 (T2.3)
+kind: table
+id: sinsal-gojin-gwasuk
+title: 고진·과숙
+description: '기준 지지(기본 일지, 병기 연지)가 속한 방합에서 찾는다. 방합 다음 지지가 고진(孤辰), 방합 앞 지지가 과숙(寡宿)이다(亥子丑은 "进前一辰见寅为孤, 退后一辰见戌为寡"). 고법은 연지, 신법은 일지를 기준으로 본다(SJ-P07). element는 방합의 오행(branch-directional-combinations).'
+sources:
+  - { id: DV-D29, locator: '卷三 「論孤辰寡宿」' }
+  - { id: SJ-B35, locator: '1권 고신과숙 (연지 또는 월지 기준)' }
+  - { id: SJ-P07, locator: 'p.70 (연지 → 일지)' }
+rows:
+  - { element: wood, gojin: 巳, gwasuk: 丑 }
+  - { element: fire, gojin: 申, gwasuk: 辰 }
+  - { element: metal, gojin: 亥, gwasuk: 未 }
+  - { element: water, gojin: 寅, gwasuk: 戌 }

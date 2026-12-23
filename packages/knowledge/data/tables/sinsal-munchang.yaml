@@ -1,0 +1,20 @@
+# 문창귀인 — 천간별 지지 (T2.3)
+kind: table
+id: sinsal-munchang
+title: 문창귀인
+description: '기준 천간(기본 일간, 병기 연간)으로 찾는다. 천간의 건록에서 세 자리 뒤 지지이며, 식신의 건록과 같다. 다른 견해: DV-D17의 기본값은 『성학대성』("獨辛不以生而以戌為文昌")을 따라 辛을 戌로 본다. 『삼명통회』 卷三 「論太極貴」의 문창 구결은 이와 다른 표다.'
+sources:
+  - { id: DV-D18, locator: 'SinSal.kt (문창귀인)' }
+  - { id: DV-D17, locator: 'src/pysaju/constants.py (辛 子 선택값, 기본값 戌)' }
+references: [DV-D29, SJ-P32]
+rows:
+  - { stem: 甲, branch: 巳 }
+  - { stem: 乙, branch: 午 }
+  - { stem: 丙, branch: 申 }
+  - { stem: 丁, branch: 酉 }
+  - { stem: 戊, branch: 申 }
+  - { stem: 己, branch: 酉 }
+  - { stem: 庚, branch: 亥 }
+  - { stem: 辛, branch: 子, note: '『성학대성』을 따르는 DV-D17 기본값은 戌' }
+  - { stem: 壬, branch: 寅 }
+  - { stem: 癸, branch: 卯 }

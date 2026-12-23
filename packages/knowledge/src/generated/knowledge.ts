@@ -1502,6 +1502,74 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "sinsal-cheondeok",
+      "variant": "default",
+      "title": "천덕귀인",
+      "description": "태어난 달의 지지(월지)로 찾는다. 寅월 丁, 卯월 申, 辰월 壬, 巳월 辛, 午월 亥, 未월 甲, 申월 癸, 酉월 寅, 戌월 丙, 亥월 乙, 子월 巳, 丑월 庚이며, 子卯午酉월은 천간 대신 지지(괘의 坤·乾·艮·巽 자리)다. 월별 표는 DV-D17 한 곳에만 있다(근거 한 곳). 『삼명통회』 「論天月德」은 월별 표 없이 원리만 적었고, 天德合 문장(정월 丁, 2월 坤, 3월 壬, 4월 辛)이 앞 넉 달을 맞춰 준다.",
+      "rows": [
+        {
+          "monthBranch": "寅",
+          "stem": "丁"
+        },
+        {
+          "monthBranch": "卯",
+          "branch": "申"
+        },
+        {
+          "monthBranch": "辰",
+          "stem": "壬"
+        },
+        {
+          "monthBranch": "巳",
+          "stem": "辛"
+        },
+        {
+          "monthBranch": "午",
+          "branch": "亥"
+        },
+        {
+          "monthBranch": "未",
+          "stem": "甲"
+        },
+        {
+          "monthBranch": "申",
+          "stem": "癸"
+        },
+        {
+          "monthBranch": "酉",
+          "branch": "寅"
+        },
+        {
+          "monthBranch": "戌",
+          "stem": "丙"
+        },
+        {
+          "monthBranch": "亥",
+          "stem": "乙"
+        },
+        {
+          "monthBranch": "子",
+          "branch": "巳"
+        },
+        {
+          "monthBranch": "丑",
+          "stem": "庚"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D17",
+          "locator": "src/pysaju/constants.py (『오행정기』 권13 인용)"
+        }
+      ],
+      "references": [
+        {
+          "id": "DV-D29"
+        }
+      ]
+    },
+    {
+      "kind": "table",
       "id": "sinsal-cheoneul-gwiin",
       "variant": "default",
       "title": "천을귀인",
@@ -1574,6 +1642,138 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "sinsal-eumchak-yangcha",
+      "variant": "default",
+      "title": "음착양차",
+      "description": "일주로 본다. 『삼명통회』 「總論諸神煞」의 陰陽差錯煞 열두 날이다. 산출표 근거가 한 곳뿐이다. SJ-P07은 子午卯酉조의 신살로 이름만 든다.",
+      "rows": [
+        {
+          "stem": "丙",
+          "branch": "子"
+        },
+        {
+          "stem": "丁",
+          "branch": "丑"
+        },
+        {
+          "stem": "戊",
+          "branch": "寅"
+        },
+        {
+          "stem": "辛",
+          "branch": "卯"
+        },
+        {
+          "stem": "壬",
+          "branch": "辰"
+        },
+        {
+          "stem": "癸",
+          "branch": "巳"
+        },
+        {
+          "stem": "丙",
+          "branch": "午"
+        },
+        {
+          "stem": "丁",
+          "branch": "未"
+        },
+        {
+          "stem": "戊",
+          "branch": "申"
+        },
+        {
+          "stem": "辛",
+          "branch": "酉"
+        },
+        {
+          "stem": "壬",
+          "branch": "戌"
+        },
+        {
+          "stem": "癸",
+          "branch": "亥"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「總論諸神煞」 (陰陽差錯煞)"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-P07"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-geumyeo",
+      "variant": "default",
+      "title": "금여록",
+      "description": "기준 천간(기본 일간, 병기 연간)으로 찾는다. 건록에서 두 자리 뒤 지지다(\"金輿常居禄前二辰\").",
+      "rows": [
+        {
+          "stem": "甲",
+          "branch": "辰"
+        },
+        {
+          "stem": "乙",
+          "branch": "巳"
+        },
+        {
+          "stem": "丙",
+          "branch": "未"
+        },
+        {
+          "stem": "丁",
+          "branch": "申"
+        },
+        {
+          "stem": "戊",
+          "branch": "未"
+        },
+        {
+          "stem": "己",
+          "branch": "申"
+        },
+        {
+          "stem": "庚",
+          "branch": "戌"
+        },
+        {
+          "stem": "辛",
+          "branch": "亥"
+        },
+        {
+          "stem": "壬",
+          "branch": "丑"
+        },
+        {
+          "stem": "癸",
+          "branch": "寅"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論金輿」"
+        },
+        {
+          "id": "DV-D17",
+          "locator": "src/pysaju/constants.py"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-P32"
+        }
+      ]
+    },
+    {
+      "kind": "table",
       "id": "sinsal-goegang",
       "variant": "default",
       "title": "괴강",
@@ -1603,6 +1803,359 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "SJ-L06"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-gojin-gwasuk",
+      "variant": "default",
+      "title": "고진·과숙",
+      "description": "기준 지지(기본 일지, 병기 연지)가 속한 방합에서 찾는다. 방합 다음 지지가 고진(孤辰), 방합 앞 지지가 과숙(寡宿)이다(亥子丑은 \"进前一辰见寅为孤, 退后一辰见戌为寡\"). 고법은 연지, 신법은 일지를 기준으로 본다(SJ-P07). element는 방합의 오행(branch-directional-combinations).",
+      "rows": [
+        {
+          "element": "wood",
+          "gojin": "巳",
+          "gwasuk": "丑"
+        },
+        {
+          "element": "fire",
+          "gojin": "申",
+          "gwasuk": "辰"
+        },
+        {
+          "element": "metal",
+          "gojin": "亥",
+          "gwasuk": "未"
+        },
+        {
+          "element": "water",
+          "gojin": "寅",
+          "gwasuk": "戌"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論孤辰寡宿」"
+        },
+        {
+          "id": "SJ-B35",
+          "locator": "1권 고신과숙 (연지 또는 월지 기준)"
+        },
+        {
+          "id": "SJ-P07",
+          "locator": "p.70 (연지 → 일지)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-gwimungwan",
+      "variant": "default",
+      "title": "귀문관",
+      "description": "기준 지지(기본 일지, 병기 연지)와 짝이 되는 지지다. 원진(branch-wonjin)과 네 쌍(丑午·卯申·辰亥·巳戌)이 같고 子酉·寅未 두 쌍만 다르다. 산출표 근거가 SJ-B35 한 곳뿐이다. 『삼명통회』 卷一~九와 DV-D17에서는 찾지 못했다.",
+      "rows": [
+        {
+          "pair": [
+            "子",
+            "酉"
+          ]
+        },
+        {
+          "pair": [
+            "丑",
+            "午"
+          ]
+        },
+        {
+          "pair": [
+            "寅",
+            "未"
+          ]
+        },
+        {
+          "pair": [
+            "卯",
+            "申"
+          ]
+        },
+        {
+          "pair": [
+            "辰",
+            "亥"
+          ]
+        },
+        {
+          "pair": [
+            "巳",
+            "戌"
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-B35",
+          "locator": "11권 귀문관 (연지 또는 일지 기준)"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-P32"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-munchang",
+      "variant": "default",
+      "title": "문창귀인",
+      "description": "기준 천간(기본 일간, 병기 연간)으로 찾는다. 천간의 건록에서 세 자리 뒤 지지이며, 식신의 건록과 같다. 다른 견해: DV-D17의 기본값은 『성학대성』(\"獨辛不以生而以戌為文昌\")을 따라 辛을 戌로 본다. 『삼명통회』 卷三 「論太極貴」의 문창 구결은 이와 다른 표다.",
+      "rows": [
+        {
+          "stem": "甲",
+          "branch": "巳"
+        },
+        {
+          "stem": "乙",
+          "branch": "午"
+        },
+        {
+          "stem": "丙",
+          "branch": "申"
+        },
+        {
+          "stem": "丁",
+          "branch": "酉"
+        },
+        {
+          "stem": "戊",
+          "branch": "申"
+        },
+        {
+          "stem": "己",
+          "branch": "酉"
+        },
+        {
+          "stem": "庚",
+          "branch": "亥"
+        },
+        {
+          "stem": "辛",
+          "branch": "子",
+          "note": "『성학대성』을 따르는 DV-D17 기본값은 戌"
+        },
+        {
+          "stem": "壬",
+          "branch": "寅"
+        },
+        {
+          "stem": "癸",
+          "branch": "卯"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D18",
+          "locator": "SinSal.kt (문창귀인)"
+        },
+        {
+          "id": "DV-D17",
+          "locator": "src/pysaju/constants.py (辛 子 선택값, 기본값 戌)"
+        }
+      ],
+      "references": [
+        {
+          "id": "DV-D29"
+        },
+        {
+          "id": "SJ-P32"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-sibak-daepae",
+      "variant": "default",
+      "title": "십악대패",
+      "description": "일주로 본다. 『삼명통회』 「論十惡大敗」의 규칙은 일간의 녹(건록)이 그 일주가 속한 순(旬)의 공망에 드는 날이다(\"六甲旬中十个日值禄人空亡\"). 이 규칙에 맞는 날은 천간마다 하나씩 모두 열 날이다. ⚠️ 원문 목록은 己丑 대신 乙丑을 적었다. 乙丑은 규칙에 맞지 않고(乙의 녹 卯는 甲子旬 공망 戌亥가 아니다), 己丑은 맞는다(己의 녹 午가 甲申旬 공망 午未에 든다). 그래서 규칙이 가리키는 己丑을 쓰고 원문 표기와 다름을 적어 둔다. 산출표 근거가 한 곳뿐이다. SJ-B35 5권의 대패는 생년 천간과 생월로 보는 다른 표다.",
+      "rows": [
+        {
+          "stem": "甲",
+          "branch": "辰"
+        },
+        {
+          "stem": "乙",
+          "branch": "巳"
+        },
+        {
+          "stem": "丙",
+          "branch": "申"
+        },
+        {
+          "stem": "丁",
+          "branch": "亥"
+        },
+        {
+          "stem": "戊",
+          "branch": "戌"
+        },
+        {
+          "stem": "己",
+          "branch": "丑",
+          "note": "원문 목록은 乙丑. 같은 단락의 규칙(녹이 공망에 든 날)을 따라 己丑으로 적는다"
+        },
+        {
+          "stem": "庚",
+          "branch": "辰"
+        },
+        {
+          "stem": "辛",
+          "branch": "巳"
+        },
+        {
+          "stem": "壬",
+          "branch": "申"
+        },
+        {
+          "stem": "癸",
+          "branch": "亥"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論十惡大敗」"
+        }
+      ],
+      "references": [
+        {
+          "id": "SJ-P23"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-twelve-spirits",
+      "variant": "default",
+      "title": "12신살",
+      "description": "기준 지지(기본 일지, 병기 연지)가 속한 삼합 국에서 찾는다. 삼합 묘지(화개) 다음 지지에서 겁살로 시작해 재살·천살·지살·년살·월살·망신·장성·반안·역마·육해·화개 순으로 한 칸씩 간다. 장성은 삼합의 가운데(왕지), 재살은 장성을 충하는 지지, 년살은 도화(함지)와 같은 자리다. 역마·도화·화개는 1군(sinsal-by-three-combination)과 같다. 고법은 연지 삼합으로, 신법은 네 지지로 본다(SJ-P07). 『삼명통회』 卷三 「論月煞」의 月煞은 태어난 달의 삼합으로 보는 다른 개념이다. element는 삼합 국의 오행(branch-three-combinations).",
+      "rows": [
+        {
+          "element": "wood",
+          "geopsal": "申",
+          "jaesal": "酉",
+          "cheonsal": "戌",
+          "jisal": "亥",
+          "nyeonsal": "子",
+          "wolsal": "丑",
+          "mangsin": "寅",
+          "jangseong": "卯",
+          "banan": "辰",
+          "yeokma": "巳",
+          "yukhae": "午",
+          "hwagae": "未"
+        },
+        {
+          "element": "fire",
+          "geopsal": "亥",
+          "jaesal": "子",
+          "cheonsal": "丑",
+          "jisal": "寅",
+          "nyeonsal": "卯",
+          "wolsal": "辰",
+          "mangsin": "巳",
+          "jangseong": "午",
+          "banan": "未",
+          "yeokma": "申",
+          "yukhae": "酉",
+          "hwagae": "戌"
+        },
+        {
+          "element": "metal",
+          "geopsal": "寅",
+          "jaesal": "卯",
+          "cheonsal": "辰",
+          "jisal": "巳",
+          "nyeonsal": "午",
+          "wolsal": "未",
+          "mangsin": "申",
+          "jangseong": "酉",
+          "banan": "戌",
+          "yeokma": "亥",
+          "yukhae": "子",
+          "hwagae": "丑"
+        },
+        {
+          "element": "water",
+          "geopsal": "巳",
+          "jaesal": "午",
+          "cheonsal": "未",
+          "jisal": "申",
+          "nyeonsal": "酉",
+          "wolsal": "戌",
+          "mangsin": "亥",
+          "jangseong": "子",
+          "banan": "丑",
+          "yeokma": "寅",
+          "yukhae": "卯",
+          "hwagae": "辰"
+        }
+      ],
+      "sources": [
+        {
+          "id": "SJ-B35",
+          "locator": "1권 12신살 조견표 (연지 기준)"
+        },
+        {
+          "id": "DV-D17",
+          "locator": "src/pysaju/features/twelve_spirits.py (격치총서 「馬前神殺」 순서)"
+        },
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論劫煞亡神」(申子辰以巳為劫煞, 以亥為亡神), 卷三 「論灾煞」, 卷二 「論將星華葢」(三合中位)"
+        },
+        {
+          "id": "SJ-P07",
+          "locator": "p.70 (고법 연지 삼합 → 신법 네 지지)"
+        }
+      ],
+      "references": []
+    },
+    {
+      "kind": "table",
+      "id": "sinsal-woldeok",
+      "variant": "default",
+      "title": "월덕귀인",
+      "description": "월지가 속한 삼합 국에서 찾는다: 申子辰 壬, 亥卯未 甲, 寅午戌 丙, 巳酉丑 庚. 모두 그 국 오행의 양간이다. 『삼명통회』 「論天月德」의 입원(入垣) 구절은 壬·甲·丙·庚인데, 같은 단락의 요약 문장은 \"壬甲丙癸\"라 적어 맞지 않는다. 입원 구절과 DV-D17을 따른다. element는 삼합 국의 오행(branch-three-combinations).",
+      "rows": [
+        {
+          "element": "wood",
+          "stem": "甲"
+        },
+        {
+          "element": "fire",
+          "stem": "丙"
+        },
+        {
+          "element": "metal",
+          "stem": "庚"
+        },
+        {
+          "element": "water",
+          "stem": "壬"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D29",
+          "locator": "卷三 「論天月德」 (申子辰会酉出，庚入垣于壬 등)"
+        },
+        {
+          "id": "DV-D17",
+          "locator": "src/pysaju/constants.py"
         }
       ],
       "references": []
@@ -1704,11 +2257,12 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "table",
       "id": "sinsal",
       "variant": "default",
-      "title": "1군 신살",
-      "description": "원국 참고 정보로 표시하는 1군 신살 8종. 기준은 일간·일지를 기본으로 하고 연간·연지를 병기한다(Q6). 고법은 천을귀인을 연간, 12신살을 연지 삼합으로 보았고 신법에서 일간·일지로 옮겨 갔다. 『연해자평』·『명리정종』·『삼명통회』는 신살을 긍정했고 『명리약언』·『자평진전』·『적천수천미』는 부정했으므로, 신살은 핵심 해석과 분리된 보조 지표로만 쓴다. 길흉 분류의 mixed는 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다른 경우다.",
+      "title": "신살 정의 (1군·2군)",
+      "description": "원국 참고 정보로 표시하는 신살. 1군 8종은 기본으로, 2군 18종은 전문가 모드 \"전체 신살\"에서만 보인다(Q6). 2군 가운데 산출표 근거가 한 곳뿐인 신살은 singleSource로 표시한다. 기준은 일간·일지를 기본으로 하고 연간·연지를 병기한다(Q6). 고법은 천을귀인을 연간, 12신살을 연지 삼합으로 보았고 신법에서 일간·일지로 옮겨 갔다. 『연해자평』·『명리정종』·『삼명통회』는 신살을 긍정했고 『명리약언』·『자평진전』·『적천수천미』는 부정했으므로, 신살은 핵심 해석과 분리된 보조 지표로만 쓴다. 길흉 분류의 mixed는 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다른 경우다.",
       "rows": [
         {
           "id": "cheoneul-gwiin",
+          "group": 1,
           "korean": "천을귀인",
           "hanja": "天乙貴人",
           "nature": "auspicious",
@@ -1729,6 +2283,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "yeokma",
+          "group": 1,
           "korean": "역마",
           "hanja": "驛馬",
           "nature": "mixed",
@@ -1753,6 +2308,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "dohwa",
+          "group": 1,
           "korean": "도화(함지)",
           "hanja": "桃花·咸池",
           "nature": "inauspicious",
@@ -1777,6 +2333,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "hwagae",
+          "group": 1,
           "korean": "화개",
           "hanja": "華蓋",
           "nature": "mixed",
@@ -1797,6 +2354,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "yangin",
+          "group": 1,
           "korean": "양인",
           "hanja": "羊刃",
           "nature": "mixed",
@@ -1816,6 +2374,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "goegang",
+          "group": 1,
           "korean": "괴강",
           "hanja": "魁罡",
           "nature": "mixed",
@@ -1835,6 +2394,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "baekho",
+          "group": 1,
           "korean": "백호",
           "hanja": "白虎",
           "nature": "inauspicious",
@@ -1861,6 +2421,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "wonjin",
+          "group": 1,
           "korean": "원진",
           "hanja": "怨嗔·元辰",
           "nature": "inauspicious",
@@ -1878,6 +2439,414 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
             }
           ],
           "note": "민간에서는 띠(연지) 궁합으로 많이 보지만, 일지의 원진이 더 영향이 크다고 유추하는 연구가 있다(SJ-P38 p.147)."
+        },
+        {
+          "id": "geopsal",
+          "group": 2,
+          "korean": "겁살",
+          "hanja": "劫煞",
+          "nature": "inauspicious",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論劫煞亡神」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "12신살의 첫째 자리(삼합 오행의 절지). SJ-P07은 寅申巳亥조에 넣었다."
+        },
+        {
+          "id": "jaesal",
+          "group": 2,
+          "korean": "재살",
+          "hanja": "災煞",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論灾煞」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "note": "장성을 충하는 자리. SJ-P07은 子午卯酉조에 넣었다."
+        },
+        {
+          "id": "cheonsal",
+          "group": 2,
+          "korean": "천살",
+          "hanja": "天煞",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "note": "SJ-P07은 辰戌丑未조에 넣었다. 『삼명통회』 卷一~九에서는 찾지 못했다."
+        },
+        {
+          "id": "jisal",
+          "group": 2,
+          "korean": "지살",
+          "hanja": "地煞",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            },
+            {
+              "id": "DV-D17",
+              "locator": "twelve_spirits.py"
+            }
+          ],
+          "note": "삼합의 생지 자리. 『삼명통회』 卷一~九에서는 찾지 못했다."
+        },
+        {
+          "id": "wolsal",
+          "group": 2,
+          "korean": "월살",
+          "hanja": "月煞",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "note": "SJ-P07은 辰戌丑未조에 넣었다. 『삼명통회』의 月煞(생월 삼합 기준)과는 다른 개념이다."
+        },
+        {
+          "id": "mangsin",
+          "group": 2,
+          "korean": "망신",
+          "hanja": "亡神",
+          "nature": "inauspicious",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論劫煞亡神」"
+            },
+            {
+              "id": "SJ-P23",
+              "locator": "초록"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "SJ-P23은 흔히 꼽는 흉살의 하나로 들었고, SJ-P07은 寅申巳亥조에 넣었다."
+        },
+        {
+          "id": "jangseong",
+          "group": 2,
+          "korean": "장성",
+          "hanja": "將星",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷二 「論將星華葢」"
+            },
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            }
+          ],
+          "note": "삼합의 가운데(왕지) 자리(\"以三合中位\")."
+        },
+        {
+          "id": "banan",
+          "group": 2,
+          "korean": "반안",
+          "hanja": "攀鞍",
+          "nature": "auspicious",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "SJ-P32는 길신으로 분류했다. SJ-P07은 辰戌丑未조에 넣었다."
+        },
+        {
+          "id": "yukhae",
+          "group": 2,
+          "korean": "육해",
+          "hanja": "六害",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-twelve-spirits",
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "1권 12신살 조견표"
+            },
+            {
+              "id": "DV-D17",
+              "locator": "twelve_spirits.py"
+            }
+          ],
+          "note": "12신살의 열한째 자리. 지지 관계의 해(branch-harms)와는 다른 것이다."
+        },
+        {
+          "id": "cheondeok-gwiin",
+          "group": 2,
+          "korean": "천덕귀인",
+          "hanja": "天德貴人",
+          "nature": "auspicious",
+          "basis": "month-branch",
+          "table": "sinsal-cheondeok",
+          "singleSource": true,
+          "sources": [
+            {
+              "id": "DV-D17",
+              "locator": "constants.py"
+            },
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論天月德」"
+            }
+          ],
+          "note": "『삼명통회』는 천덕을 흉을 돌려 선으로 만드는 자리(能回凶作善)라 했다. 월별 표는 한 곳(DV-D17)에만 있다."
+        },
+        {
+          "id": "woldeok-gwiin",
+          "group": 2,
+          "korean": "월덕귀인",
+          "hanja": "月德貴人",
+          "nature": "auspicious",
+          "basis": "month-branch",
+          "table": "sinsal-woldeok",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論天月德」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68"
+            }
+          ],
+          "note": "천덕과 함께 천월이덕(天月二德)이라 부른다. 서자평이 고른 신살에 들어 있다(SJ-P07)."
+        },
+        {
+          "id": "gojin",
+          "group": 2,
+          "korean": "고진",
+          "hanja": "孤辰",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-gojin-gwasuk",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論孤辰寡宿」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68, p.70"
+            }
+          ],
+          "note": "방합 다음 지지. 서자평이 고른 신살에 들어 있다(SJ-P07)."
+        },
+        {
+          "id": "gwasuk",
+          "group": 2,
+          "korean": "과숙",
+          "hanja": "寡宿",
+          "nature": "unclassified",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-gojin-gwasuk",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論孤辰寡宿」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.68, p.70"
+            }
+          ],
+          "note": "방합 앞 지지. 서자평이 고른 신살에 들어 있다(SJ-P07)."
+        },
+        {
+          "id": "munchang-gwiin",
+          "group": 2,
+          "korean": "문창귀인",
+          "hanja": "文昌貴人",
+          "nature": "auspicious",
+          "basis": "day-stem",
+          "alternateBasis": "year-stem",
+          "table": "sinsal-munchang",
+          "sources": [
+            {
+              "id": "DV-D18",
+              "locator": "SinSal.kt"
+            },
+            {
+              "id": "DV-D17",
+              "locator": "constants.py"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "SJ-P32는 길신으로 분류했다. 辛의 자리는 子와 戌 두 견해가 있다."
+        },
+        {
+          "id": "geumyeo",
+          "group": 2,
+          "korean": "금여록",
+          "hanja": "金輿祿",
+          "nature": "auspicious",
+          "basis": "day-stem",
+          "alternateBasis": "year-stem",
+          "table": "sinsal-geumyeo",
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論金輿」"
+            },
+            {
+              "id": "DV-D17",
+              "locator": "constants.py"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "SJ-P32는 길신으로 분류했다."
+        },
+        {
+          "id": "gwimungwan",
+          "group": 2,
+          "korean": "귀문관",
+          "hanja": "鬼門關",
+          "nature": "inauspicious",
+          "basis": "day-branch",
+          "alternateBasis": "year-branch",
+          "table": "sinsal-gwimungwan",
+          "singleSource": true,
+          "sources": [
+            {
+              "id": "SJ-B35",
+              "locator": "11권"
+            }
+          ],
+          "references": [
+            {
+              "id": "SJ-P32"
+            }
+          ],
+          "note": "SJ-P32는 흉살로 분류했다. 산출표 근거가 한 곳(SJ-B35)뿐이다."
+        },
+        {
+          "id": "eumchak-yangcha",
+          "group": 2,
+          "korean": "음착양차",
+          "hanja": "陰錯陽差",
+          "nature": "inauspicious",
+          "basis": "day-pillar",
+          "table": "sinsal-eumchak-yangcha",
+          "singleSource": true,
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「總論諸神煞」"
+            },
+            {
+              "id": "SJ-P07",
+              "locator": "p.65"
+            }
+          ],
+          "note": "『삼명통회』는 陰陽差錯煞이라 불렀다. SJ-P07은 子午卯酉조에 넣었다. 산출표 근거가 한 곳뿐이다."
+        },
+        {
+          "id": "sibak-daepae",
+          "group": 2,
+          "korean": "십악대패",
+          "hanja": "十惡大敗",
+          "nature": "inauspicious",
+          "basis": "day-pillar",
+          "table": "sinsal-sibak-daepae",
+          "singleSource": true,
+          "sources": [
+            {
+              "id": "DV-D29",
+              "locator": "卷三 「論十惡大敗」"
+            },
+            {
+              "id": "SJ-P23",
+              "locator": "초록 (주요 신살)"
+            }
+          ],
+          "note": "일간의 녹이 그 순의 공망에 드는 열 날. 산출표 근거가 한 곳뿐이고, 원문 목록의 乙丑을 규칙에 따라 己丑으로 적었다."
         }
       ],
       "sources": [

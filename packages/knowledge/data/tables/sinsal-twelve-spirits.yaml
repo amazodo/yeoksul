@@ -1,0 +1,74 @@
+# 12신살 — 삼합 국별 열두 자리 (T2.3)
+kind: table
+id: sinsal-twelve-spirits
+title: 12신살
+description: '기준 지지(기본 일지, 병기 연지)가 속한 삼합 국에서 찾는다. 삼합 묘지(화개) 다음 지지에서 겁살로 시작해 재살·천살·지살·년살·월살·망신·장성·반안·역마·육해·화개 순으로 한 칸씩 간다. 장성은 삼합의 가운데(왕지), 재살은 장성을 충하는 지지, 년살은 도화(함지)와 같은 자리다. 역마·도화·화개는 1군(sinsal-by-three-combination)과 같다. 고법은 연지 삼합으로, 신법은 네 지지로 본다(SJ-P07). 『삼명통회』 卷三 「論月煞」의 月煞은 태어난 달의 삼합으로 보는 다른 개념이다. element는 삼합 국의 오행(branch-three-combinations).'
+sources:
+  - { id: SJ-B35, locator: '1권 12신살 조견표 (연지 기준)' }
+  - { id: DV-D17, locator: 'src/pysaju/features/twelve_spirits.py (격치총서 「馬前神殺」 순서)' }
+  - {
+      id: DV-D29,
+      locator: '卷三 「論劫煞亡神」(申子辰以巳為劫煞, 以亥為亡神), 卷三 「論灾煞」, 卷二 「論將星華葢」(三合中位)',
+    }
+  - { id: SJ-P07, locator: 'p.70 (고법 연지 삼합 → 신법 네 지지)' }
+rows:
+  - {
+      element: wood,
+      geopsal: 申,
+      jaesal: 酉,
+      cheonsal: 戌,
+      jisal: 亥,
+      nyeonsal: 子,
+      wolsal: 丑,
+      mangsin: 寅,
+      jangseong: 卯,
+      banan: 辰,
+      yeokma: 巳,
+      yukhae: 午,
+      hwagae: 未,
+    }
+  - {
+      element: fire,
+      geopsal: 亥,
+      jaesal: 子,
+      cheonsal: 丑,
+      jisal: 寅,
+      nyeonsal: 卯,
+      wolsal: 辰,
+      mangsin: 巳,
+      jangseong: 午,
+      banan: 未,
+      yeokma: 申,
+      yukhae: 酉,
+      hwagae: 戌,
+    }
+  - {
+      element: metal,
+      geopsal: 寅,
+      jaesal: 卯,
+      cheonsal: 辰,
+      jisal: 巳,
+      nyeonsal: 午,
+      wolsal: 未,
+      mangsin: 申,
+      jangseong: 酉,
+      banan: 戌,
+      yeokma: 亥,
+      yukhae: 子,
+      hwagae: 丑,
+    }
+  - {
+      element: water,
+      geopsal: 巳,
+      jaesal: 午,
+      cheonsal: 未,
+      jisal: 申,
+      nyeonsal: 酉,
+      wolsal: 戌,
+      mangsin: 亥,
+      jangseong: 子,
+      banan: 丑,
+      yeokma: 寅,
+      yukhae: 卯,
+      hwagae: 辰,
+    }

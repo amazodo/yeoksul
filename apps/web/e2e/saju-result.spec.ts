@@ -183,6 +183,27 @@ test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 근거 �
   await screenshot(page, 'saju-reading-expert-360');
 });
 
+test('신살 2군: 전문가 모드에서만 전체 신살, 근거 한 곳 표시 (T2.3)', async ({ page }) => {
+  await openResult(page);
+  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
+  await expect(sinsal.locator('[data-sinsal-group="2"]')).toHaveCount(0);
+  await switchMode(page, '전문가 모드');
+  await expect(sinsal.getByRole('heading', { name: '원국의 신살' })).toBeVisible();
+  const group2 = sinsal.getByRole('heading', { name: '전체 신살 (2군) 11건' });
+  await expect(group2).toBeVisible();
+  await expect(sinsal.getByText('월간 (월지 기준)')).toBeHidden();
+  await group2.click();
+  await expect(sinsal.getByText('월간 (월지 기준)')).toBeVisible();
+  await expect(sinsal.getByText('연간·일간 (월지 기준)')).toBeVisible();
+  await expect(sinsal.getByText('근거 한 곳', { exact: true })).toHaveCount(2);
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.page).toBeLessThanOrEqual(0);
+  await sinsal.screenshot({
+    path: 'test-results/saju-sinsal-group2-360.png',
+    animations: 'disabled',
+  });
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {

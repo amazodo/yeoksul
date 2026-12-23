@@ -4,6 +4,7 @@ import type {
   ChartAnalysis,
   PillarPosition,
   SinsalFound,
+  SinsalSlot,
   StemPairRelation,
 } from '@yeoksul/engine';
 import {
@@ -47,6 +48,8 @@ export interface TermUse {
   readonly glossaryId: string;
   /** 예: ['연간 庚', '월지 巳(정기 丙)'] */
   readonly where: readonly string[];
+  /** 함께 알릴 짧은 표시 (예: 신살 2군의 '근거 한 곳') */
+  readonly notice?: string;
 }
 
 /** 같은 용어의 자리를 모은다 (처음 나온 순서) */
@@ -172,11 +175,29 @@ const SINSAL_BASIS_LABELS: Readonly<Record<SinsalFound['basis'], string>> = {
   day: '일간·일지 기준',
   year: '연간·연지 기준',
   pillar: '기둥 자체',
+  month: '월지 기준',
 };
 
+/** 신살이 붙은 자리의 끝 글자 (연간·연지·연주) */
+const SINSAL_SLOT_SUFFIX: Readonly<Record<SinsalSlot, string>> = {
+  stem: '간',
+  branch: '지',
+  pillar: '주',
+};
+
+/** 신살 2군 가운데 산출표 근거가 한 곳뿐인 종류 (T2.3) */
+const SINGLE_SOURCE_SINSAL = new Set<string>(
+  getTableRows('sinsal')
+    .filter((row) => row.singleSource === true)
+    .map((row) => row.id),
+);
+
+/** 근거 한 곳 표시 문구 */
+export const SINGLE_SOURCE_NOTICE = '근거 한 곳';
+
 /** 신살 자리 표기 '시지 (일간·일지 기준)' */
-export function sinsalWhere(item: SinsalFound): string {
-  const part = item.kind === 'goegang' || item.kind === 'baekho' ? '주' : '지';
+export function sinsalWhere(item: SinsalFound<string>): string {
+  const part = SINSAL_SLOT_SUFFIX[item.slot];
   const where = item.positions.map((position) => `${POSITION_PREFIX[position]}${part}`).join('·');
   return `${where} (${SINSAL_BASIS_LABELS[item.basis]})`;
 }
@@ -189,4 +210,14 @@ export function relationUses(analysis: ChartAnalysis): TermUse[] {
 /** 신살을 종류별로 묶는다 (용어집 ID = 신살 종류) */
 export function sinsalUses(analysis: ChartAnalysis): TermUse[] {
   return groupUses(analysis.sinsal.map((item) => [item.kind, sinsalWhere(item)] as const));
+}
+
+/** 신살 2군을 종류별로 묶고, 근거가 한 곳뿐인 종류에 표시를 붙인다 (T2.3) */
+export function extendedSinsalUses(analysis: ChartAnalysis): TermUse[] {
+  const uses = groupUses(
+    analysis.extendedSinsal.map((item) => [item.kind, sinsalWhere(item)] as const),
+  );
+  return uses.map((use) =>
+    SINGLE_SOURCE_SINSAL.has(use.glossaryId) ? { ...use, notice: SINGLE_SOURCE_NOTICE } : use,
+  );
 }

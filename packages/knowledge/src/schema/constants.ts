@@ -144,15 +144,64 @@ export const SINSAL_IDS = [
 ] as const;
 
 /**
- * 신살 길흉 분류
- * auspicious: 길신 / inauspicious: 흉살 / mixed: 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다름
+ * 신살 2군 ID (Q6, T2.3) — 전문가 모드 '전체 신살'에서만 보인다.
+ * 12신살 가운데 1군에 없는 9종(년살은 도화와 같은 자리라 뺀다)과 그 밖의 9종.
  */
-export const SINSAL_NATURES = ['auspicious', 'inauspicious', 'mixed'] as const;
+export const EXTENDED_SINSAL_IDS = [
+  'geopsal',
+  'jaesal',
+  'cheonsal',
+  'jisal',
+  'wolsal',
+  'mangsin',
+  'jangseong',
+  'banan',
+  'yukhae',
+  'cheondeok-gwiin',
+  'woldeok-gwiin',
+  'gojin',
+  'gwasuk',
+  'munchang-gwiin',
+  'geumyeo',
+  'gwimungwan',
+  'eumchak-yangcha',
+  'sibak-daepae',
+] as const;
+
+/** 신살 1군: 기본 표시 (Q6) */
+export const PRIMARY_SINSAL_GROUP = 1;
+/** 신살 2군: 전문가 모드 '전체 신살'에서만 (Q6, T2.3) */
+export const EXTENDED_SINSAL_GROUP = 2;
+/** 신살 군 */
+export const SINSAL_GROUPS = [PRIMARY_SINSAL_GROUP, EXTENDED_SINSAL_GROUP] as const;
+
+/** 12신살 열두 자리 (겁살 → 화개 순, sinsal-twelve-spirits의 열 이름). 년살은 도화와 같은 자리다 */
+export const TWELVE_SPIRIT_POSITIONS = [
+  'geopsal',
+  'jaesal',
+  'cheonsal',
+  'jisal',
+  'nyeonsal',
+  'wolsal',
+  'mangsin',
+  'jangseong',
+  'banan',
+  'yeokma',
+  'yukhae',
+  'hwagae',
+] as const;
+
+/**
+ * 신살 길흉 분류
+ * auspicious: 길신 / inauspicious: 흉살 / mixed: 조건에 따라 길흉이 갈리거나 문헌끼리 분류가 다름 /
+ * unclassified: 출처에서 길흉 분류를 확인하지 못함 (T2.3)
+ */
+export const SINSAL_NATURES = ['auspicious', 'inauspicious', 'mixed', 'unclassified'] as const;
 
 /**
  * 신살마다 찾는 기준 자리
  * day-stem: 일간 / year-stem: 연간 / day-branch: 일지(삼합) / year-branch: 연지(삼합) /
- * day-pillar: 일주 / each-pillar: 네 기둥 각각.
+ * day-pillar: 일주 / each-pillar: 네 기둥 각각 / month-branch: 월지(천덕·월덕, T2.3).
  * 학파 프로파일의 sinsal.basis가 day이면 신살의 basis를, year이면 alternateBasis를 쓴다.
  */
 export const SINSAL_BASIS_POSITIONS = [
@@ -162,6 +211,7 @@ export const SINSAL_BASIS_POSITIONS = [
   'year-branch',
   'day-pillar',
   'each-pillar',
+  'month-branch',
 ] as const;
 
 /**
@@ -193,6 +243,9 @@ export type CardinalDirection = (typeof CARDINAL_DIRECTIONS)[number];
 export type PunishmentGroup = (typeof PUNISHMENT_GROUPS)[number];
 export type BranchDestructionsVariant = (typeof BRANCH_DESTRUCTIONS_VARIANTS)[number];
 export type SinsalId = (typeof SINSAL_IDS)[number];
+export type ExtendedSinsalId = (typeof EXTENDED_SINSAL_IDS)[number];
+export type SinsalGroup = (typeof SINSAL_GROUPS)[number];
+export type TwelveSpiritPosition = (typeof TWELVE_SPIRIT_POSITIONS)[number];
 export type SinsalNature = (typeof SINSAL_NATURES)[number];
 export type SinsalBasisPosition = (typeof SINSAL_BASIS_POSITIONS)[number];
 export type YanginVariant = (typeof YANGIN_VARIANTS)[number];

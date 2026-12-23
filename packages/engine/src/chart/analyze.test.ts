@@ -112,3 +112,46 @@ describe('원국 분석 — 손으로 푼 값과 대조 (T1.15)', () => {
     ).toContain('wonjin');
   });
 });
+
+describe('신살 2군 (T2.3, 손 대조)', () => {
+  /** '종류 기준 자리 기둥' 줄 */
+  function extended(analysis: ChartAnalysis): string[] {
+    return analysis.extendedSinsal.map(
+      (s) => `${s.kind} ${s.basis} ${s.slot} ${s.positions.join(',')}`,
+    );
+  }
+
+  it('乙未·丙寅·甲子·戊辰: 일지 子(申子辰)·연지 未(亥卯未)·월지 寅(寅午戌)·일간 甲 기준', () => {
+    // 일지 子: 천살 未(연지) / 고진 寅(월지) — 연지 未: 망신 寅(월지)·반안 辰(시지) / 과숙 辰 / 귀문관 寅
+    // 월지 寅: 월덕 丙(월간), 천덕 丁(없음) / 일간 甲: 금여 辰(시지), 문창 巳(없음)
+    expect(extended(analyzeChart(pillarsOf('乙未', '丙寅', '甲子', '戊辰')))).toEqual([
+      'cheonsal day branch year',
+      'mangsin year branch month',
+      'banan year branch hour',
+      'woldeok-gwiin month stem month',
+      'gojin day branch month',
+      'gwasuk year branch hour',
+      'geumyeo day branch hour',
+      'gwimungwan year branch month',
+    ]);
+  });
+
+  it('辛巳·庚子·己丑 (시각 모름): 子월 천덕은 지지 巳, 己丑 일주는 십악대패', () => {
+    // 일지 丑(巳酉丑): 지살 巳(연지)·육해 子(월지) — 연지 巳(같은 국): 육해 子(월지)
+    // 연간 辛: 문창 子(월지) / 일주 己丑: 십악대패
+    expect(extended(analyzeChart(pillarsOf('辛巳', '庚子', '己丑', null)))).toEqual([
+      'jisal day branch year',
+      'yukhae day branch month',
+      'yukhae year branch month',
+      'cheondeok-gwiin month branch year',
+      'munchang-gwiin year branch month',
+      'sibak-daepae pillar pillar day',
+    ]);
+  });
+
+  it('1군은 그대로다 (2군은 따로 모은다)', () => {
+    const analysis = analyzeChart(pillarsOf('乙未', '丙寅', '甲子', '戊辰'));
+    expect(analysis.sinsal.every((s) => s.slot !== 'stem')).toBe(true);
+    expect(analysis.extendedSinsal.map((s) => s.kind)).not.toContain('yeokma');
+  });
+});

@@ -1,0 +1,21 @@
+# 음착양차 — 일주 12개 (T2.3)
+kind: table
+id: sinsal-eumchak-yangcha
+title: 음착양차
+description: '일주로 본다. 『삼명통회』 「總論諸神煞」의 陰陽差錯煞 열두 날이다. 산출표 근거가 한 곳뿐이다. SJ-P07은 子午卯酉조의 신살로 이름만 든다.'
+sources:
+  - { id: DV-D29, locator: '卷三 「總論諸神煞」 (陰陽差錯煞)' }
+references: [SJ-P07]
+rows:
+  - { stem: 丙, branch: 子 }
+  - { stem: 丁, branch: 丑 }
+  - { stem: 戊, branch: 寅 }
+  - { stem: 辛, branch: 卯 }
+  - { stem: 壬, branch: 辰 }
+  - { stem: 癸, branch: 巳 }
+  - { stem: 丙, branch: 午 }
+  - { stem: 丁, branch: 未 }
+  - { stem: 戊, branch: 申 }
+  - { stem: 辛, branch: 酉 }
+  - { stem: 壬, branch: 戌 }
+  - { stem: 癸, branch: 亥 }

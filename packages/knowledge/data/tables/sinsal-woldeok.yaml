@@ -1,0 +1,13 @@
+# 월덕귀인 — 월지 삼합 국의 양간 (T2.3)
+kind: table
+id: sinsal-woldeok
+title: 월덕귀인
+description: '월지가 속한 삼합 국에서 찾는다: 申子辰 壬, 亥卯未 甲, 寅午戌 丙, 巳酉丑 庚. 모두 그 국 오행의 양간이다. 『삼명통회』 「論天月德」의 입원(入垣) 구절은 壬·甲·丙·庚인데, 같은 단락의 요약 문장은 "壬甲丙癸"라 적어 맞지 않는다. 입원 구절과 DV-D17을 따른다. element는 삼합 국의 오행(branch-three-combinations).'
+sources:
+  - { id: DV-D29, locator: '卷三 「論天月德」 (申子辰会酉出，庚入垣于壬 등)' }
+  - { id: DV-D17, locator: 'src/pysaju/constants.py' }
+rows:
+  - { element: wood, stem: 甲 }
+  - { element: fire, stem: 丙 }
+  - { element: metal, stem: 庚 }
+  - { element: water, stem: 壬 }

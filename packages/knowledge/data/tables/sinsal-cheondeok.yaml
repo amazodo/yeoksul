@@ -1,0 +1,21 @@
+# 천덕귀인 — 월지별 천간 (子卯午酉월은 지지) (T2.3)
+kind: table
+id: sinsal-cheondeok
+title: 천덕귀인
+description: '태어난 달의 지지(월지)로 찾는다. 寅월 丁, 卯월 申, 辰월 壬, 巳월 辛, 午월 亥, 未월 甲, 申월 癸, 酉월 寅, 戌월 丙, 亥월 乙, 子월 巳, 丑월 庚이며, 子卯午酉월은 천간 대신 지지(괘의 坤·乾·艮·巽 자리)다. 월별 표는 DV-D17 한 곳에만 있다(근거 한 곳). 『삼명통회』 「論天月德」은 월별 표 없이 원리만 적었고, 天德合 문장(정월 丁, 2월 坤, 3월 壬, 4월 辛)이 앞 넉 달을 맞춰 준다.'
+sources:
+  - { id: DV-D17, locator: 'src/pysaju/constants.py (『오행정기』 권13 인용)' }
+references: [DV-D29]
+rows:
+  - { monthBranch: 寅, stem: 丁 }
+  - { monthBranch: 卯, branch: 申 }
+  - { monthBranch: 辰, stem: 壬 }
+  - { monthBranch: 巳, stem: 辛 }
+  - { monthBranch: 午, branch: 亥 }
+  - { monthBranch: 未, stem: 甲 }
+  - { monthBranch: 申, stem: 癸 }
+  - { monthBranch: 酉, branch: 寅 }
+  - { monthBranch: 戌, stem: 丙 }
+  - { monthBranch: 亥, stem: 乙 }
+  - { monthBranch: 子, branch: 巳 }
+  - { monthBranch: 丑, stem: 庚 }

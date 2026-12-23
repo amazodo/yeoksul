@@ -1,0 +1,15 @@
+# 귀문관 — 지지 여섯 쌍 (T2.3)
+kind: table
+id: sinsal-gwimungwan
+title: 귀문관
+description: '기준 지지(기본 일지, 병기 연지)와 짝이 되는 지지다. 원진(branch-wonjin)과 네 쌍(丑午·卯申·辰亥·巳戌)이 같고 子酉·寅未 두 쌍만 다르다. 산출표 근거가 SJ-B35 한 곳뿐이다. 『삼명통회』 卷一~九와 DV-D17에서는 찾지 못했다.'
+sources:
+  - { id: SJ-B35, locator: '11권 귀문관 (연지 또는 일지 기준)' }
+references: [SJ-P32]
+rows:
+  - { pair: [子, 酉] }
+  - { pair: [丑, 午] }
+  - { pair: [寅, 未] }
+  - { pair: [卯, 申] }
+  - { pair: [辰, 亥] }
+  - { pair: [巳, 戌] }

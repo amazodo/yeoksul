@@ -25,6 +25,11 @@ export function TermNote({ use, mode }: { use: TermUse; mode: ViewMode }) {
           <span className="font-hanja text-sm text-muted-foreground">{entry.hanja}</span>
         )}
         <span className="text-xs text-muted-foreground">{use.where.join(', ')}</span>
+        {use.notice !== undefined && (
+          <span className="rounded border border-dashed px-1 text-xs text-muted-foreground">
+            {use.notice}
+          </span>
+        )}
       </p>
       <p className="text-sm leading-relaxed">{entry.easy}</p>
       {mode === 'expert' ? (

@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.7 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.3·T2.7 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -318,6 +318,7 @@ yeoksul/
 - [x] T1.14 M1 통합 검증·회고 — 골든 테스트 128개, iPhone·Pixel 에뮬레이션, 모바일 LCP 2.25초, Phase 2 TASK 9개 추가 ([기록](docs/tasks/T1.14-m1-review.md))
 - [x] **M1 정확한 사주 달성** (2026-12-23)
 - [x] T2.7 첫 화면 줄이기 — 웹폰트 CSS 119→60 KB(굵기 400만), 용어집을 결과 화면으로 분리, `/` LCP 2.25→1.44초 ([기록](docs/tasks/T2.7-first-load.md))
+- [x] T2.3 신살 2군 — 18종 산출표·용어집, 전문가 모드 '전체 신살', 근거 한 곳 표시 4종 ([기록](docs/tasks/T2.3-sinsal-group2.md))
 
 ### 확정된 결정 사항
 

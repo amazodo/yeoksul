@@ -1,9 +1,16 @@
 /**
- * 원국 분석 (T1.15): 4주에서 십신·지장간·12운성·합충·공망·신살 1군을 모은다 (FR-CHART-02~08).
+ * 원국 분석 (T1.15): 4주에서 십신·지장간·12운성·합충·공망·신살 1군·2군을 모은다 (FR-CHART-02~08).
  * 판단(강약·용신·해석)은 하지 않고, 지식 데이터 테이블로 정해지는 값만 돌려준다.
  * 시각을 모르면 시주는 빼고 세 기둥만 본다 (FR-CAL-12).
  */
-import type { Branch, HiddenStem, Stem, TenGod, TwelveStage } from '@yeoksul/knowledge';
+import type {
+  Branch,
+  ExtendedSinsalId,
+  HiddenStem,
+  Stem,
+  TenGod,
+  TwelveStage,
+} from '@yeoksul/knowledge';
 
 import { gongmangOf } from '../ganji/gongmang';
 import { hiddenStemsOf } from '../ganji/hidden-stems';
@@ -26,7 +33,9 @@ import {
 } from '../ganji/sinsal';
 import { tenGodOf } from '../ganji/ten-gods';
 import { twelveStageOf } from '../ganji/twelve-stages';
-import { PILLAR_POSITIONS, type FourPillars, type PillarPosition } from '../types/pillars';
+import type { FourPillars, PillarPosition } from '../types/pillars';
+import { extendedSinsalOf } from './extended-sinsal';
+import { found, knownPillars, positionsWithBranch, type KnownPillar } from './known-pillars';
 
 /** 신살 1군 8종 (Q6). 지식 데이터 용어 ID와 같다 */
 export const SINSAL_KINDS = [
@@ -41,11 +50,17 @@ export const SINSAL_KINDS = [
 ] as const;
 export type SinsalKind = (typeof SINSAL_KINDS)[number];
 
+/** 신살 2군 18종 (Q6, T2.3). 지식 데이터 용어 ID와 같다 */
+export type ExtendedSinsalKind = ExtendedSinsalId;
+
 /**
  * 신살·공망의 기준: day 일간·일지(기본) / year 연간·연지(병기, 학파 프로파일 showAlternateBasis) /
- * pillar 기둥 자체(괴강은 일주, 백호는 네 기둥 각각)
+ * pillar 기둥 자체(괴강·음착양차·십악대패는 일주, 백호는 네 기둥 각각) / month 월지(천덕·월덕, T2.3)
  */
-export type AnalysisBasis = 'day' | 'year' | 'pillar';
+export type AnalysisBasis = 'day' | 'year' | 'pillar' | 'month';
+
+/** 신살이 붙은 자리: 천간 / 지지 / 기둥 전체 */
+export type SinsalSlot = 'stem' | 'branch' | 'pillar';
 
 /** 지장간 하나와 그 십신 */
 export interface HiddenStemAnalysis extends HiddenStem {
@@ -92,10 +107,12 @@ export interface GongmangFound {
   readonly positions: readonly PillarPosition[];
 }
 
-/** 원국에 있는 신살 하나 */
-export interface SinsalFound {
-  readonly kind: SinsalKind;
+/** 원국에 있는 신살 하나 (K: 1군 SinsalKind 또는 2군 ExtendedSinsalKind) */
+export interface SinsalFound<K extends string = SinsalKind> {
+  readonly kind: K;
   readonly basis: AnalysisBasis;
+  /** positions가 가리키는 자리 (천간·지지·기둥 전체) */
+  readonly slot: SinsalSlot;
   /** 신살이 붙은 기둥 */
   readonly positions: readonly PillarPosition[];
 }
@@ -109,18 +126,10 @@ export interface ChartAnalysis {
   readonly branchRelations: readonly BranchPairRelation[];
   readonly branchGroups: readonly BranchGroupFound[];
   readonly gongmang: readonly GongmangFound[];
+  /** 신살 1군 (기본 표시) */
   readonly sinsal: readonly SinsalFound[];
-}
-
-/** 아는 기둥 [위치, 간지] (연·월·일·시 순) */
-type KnownPillar = readonly [PillarPosition, Ganji];
-
-/** 시각을 모르면 시주를 뺀 기둥 목록 */
-function knownPillars(pillars: FourPillars): KnownPillar[] {
-  return PILLAR_POSITIONS.flatMap((position) => {
-    const ganji = pillars[position];
-    return ganji === null ? [] : [[position, ganji] as const];
-  });
+  /** 신살 2군 (전문가 모드 '전체 신살', T2.3). 종류 순서(EXTENDED_SINSAL_IDS)대로 */
+  readonly extendedSinsal: readonly SinsalFound<ExtendedSinsalKind>[];
 }
 
 /** 기둥 하나: 십신·지장간·12운성 */
@@ -180,28 +189,12 @@ function branchGroups(known: readonly KnownPillar[]): BranchGroupFound[] {
   }));
 }
 
-/** 기준 기둥 말고, 지지가 목록에 든 기둥 */
-function positionsWithBranch(
-  known: readonly KnownPillar[],
-  branches: readonly Branch[],
-  except?: PillarPosition,
-): PillarPosition[] {
-  return known
-    .filter(([position, ganji]) => position !== except && branches.includes(ganji.branch))
-    .map(([position]) => position);
-}
-
 /** 공망: 일주 기준(기본)과 연주 기준(병기) (SJ-P39, 기본 프로파일) */
 function gongmangFound(known: readonly KnownPillar[], pillars: FourPillars): GongmangFound[] {
   return (['day', 'year'] as const).map((basis) => {
     const branches = gongmangOf(pillars[basis]);
     return { basis, branches, positions: positionsWithBranch(known, branches, basis) };
   });
-}
-
-/** 결과에 넣을 신살 (붙은 기둥이 있을 때만) */
-function found(kind: SinsalKind, basis: AnalysisBasis, positions: PillarPosition[]): SinsalFound[] {
-  return positions.length === 0 ? [] : [{ kind, basis, positions }];
 }
 
 /** 일간·연간 기준 천을귀인, 일간 기준 양인 */
@@ -239,11 +232,12 @@ function branchBasedSinsal(known: readonly KnownPillar[], pillars: FourPillars):
 /** 기둥 자체로 정해지는 괴강(일주)·백호(각 기둥) */
 function pillarSinsal(known: readonly KnownPillar[], pillars: FourPillars): SinsalFound[] {
   return [
-    ...found('goegang', 'pillar', isGoegang(pillars.day) ? ['day'] : []),
+    ...found('goegang', 'pillar', isGoegang(pillars.day) ? ['day'] : [], 'pillar'),
     ...found(
       'baekho',
       'pillar',
       known.filter(([, ganji]) => isBaekho(ganji)).map(([position]) => position),
+      'pillar',
     ),
   ];
 }
@@ -264,5 +258,6 @@ export function analyzeChart(pillars: FourPillars): ChartAnalysis {
       ...branchBasedSinsal(known, pillars),
       ...pillarSinsal(known, pillars),
     ],
+    extendedSinsal: extendedSinsalOf(known, pillars),
   };
 }

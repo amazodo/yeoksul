@@ -1,11 +1,12 @@
 import { SINSAL_KINDS, analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
-import { TEN_GODS, TWELVE_STAGES } from '@yeoksul/knowledge';
+import { EXTENDED_SINSAL_IDS, TEN_GODS, TWELVE_STAGES } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { branchDetailRows, stemDetailRows, type ChartDetailRow } from './chart-details';
 import { glossaryEntry } from './glossary';
 import { withSubject, withTopic } from './particles';
 import {
+  extendedSinsalUses,
   gongmangLines,
   letterUses,
   relationLines,
@@ -106,6 +107,8 @@ describe('원국 풀이 문장 (T1.15)', () => {
       ...TEN_GODS,
       ...TWELVE_STAGES.map((stage) => `unseong-${stage}`),
       ...SINSAL_KINDS,
+      ...EXTENDED_SINSAL_IDS,
+      'sibi-sinsal',
       ...['yukhap', 'chung', 'hyeong', 'pa', 'hae', 'cheongan-hap', 'samhap', 'banghap'],
     ];
     const missingSources = ids.filter((id) => glossaryEntry(id).sources.length === 0);
@@ -138,4 +141,41 @@ describe('원국 풀이 문장 (T1.15)', () => {
       'hyeong',
     ]);
   });
+
+  it('신살 2군 (T2.3): 2024-02-04 시각 모름 — 癸卯·乙丑·戊戌', () => {
+    // 일지 戌(寅午戌): 천살 丑 / 연지 卯(亥卯未): 천살 戌·월살 丑, 방합 寅卯辰의 과숙 丑
+    // 연간 癸: 문창 卯(연지 자신) / 일주 戊戌: 십악대패 (녹 巳가 甲午旬 공망 辰巳)
+    const { analysis } = chartOf(2024, 2, 4, null);
+    expect(extendedSinsalUses(analysis).map(useLine)).toEqual([
+      'cheonsal: 월지 (일간·일지 기준), 일지 (연간·연지 기준)',
+      'wolsal: 월지 (연간·연지 기준)',
+      'gwasuk: 월지 (연간·연지 기준)',
+      'munchang-gwiin: 연지 (연간·연지 기준)',
+      'sibak-daepae: 일주 (기둥 자체) [근거 한 곳]',
+    ]);
+  });
+
+  it('신살 2군 (T2.3): 1990-05-15 14:30 — 庚午·辛巳·庚辰·癸未, 천덕·월덕은 천간 자리', () => {
+    // 巳월: 천덕 辛(월간), 월덕 庚(巳酉丑 → 연간·일간)
+    const { analysis } = chartOf(1990, 5, 15, [14, 30]);
+    expect(extendedSinsalUses(analysis).map(useLine)).toEqual([
+      'geopsal: 월지 (일간·일지 기준)',
+      'jaesal: 연지 (일간·일지 기준)',
+      'cheonsal: 시지 (일간·일지 기준)',
+      'wolsal: 일지 (연간·연지 기준)',
+      'mangsin: 월지 (연간·연지 기준)',
+      'banan: 시지 (연간·연지 기준)',
+      'cheondeok-gwiin: 월간 (월지 기준) [근거 한 곳]',
+      'woldeok-gwiin: 연간·일간 (월지 기준)',
+      'gojin: 월지 (일간·일지 기준)',
+      'gwasuk: 일지 (연간·연지 기준)',
+      'sibak-daepae: 일주 (기둥 자체) [근거 한 곳]',
+    ]);
+  });
 });
+
+/** 용어 묶음 한 줄 ('glossaryId: 자리, 자리 [표시]') */
+function useLine(use: { glossaryId: string; where: readonly string[]; notice?: string }): string {
+  const notice = use.notice === undefined ? '' : ` [${use.notice}]`;
+  return `${use.glossaryId}: ${use.where.join(', ')}${notice}`;
+}
