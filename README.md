@@ -182,9 +182,9 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/PRD.md` | 요구사항 정의 — **무엇을, 왜** 만드는가 | 📝 초안 0.5 (검토 대기) |
 | `docs/ROADMAP.md` | 단계별 마일스톤 — **언제, 어떤 순서로** | 📝 초안 0.1 (검토 대기) |
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
-| `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
+| `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0~3 TASK) | 📝 초안 0.2 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.8 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.9 완료 (M2 달성), Phase 3 TASK 정의 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -325,6 +325,8 @@ yeoksul/
 - [x] T2.8 규칙 카드 첫 묶음 — 원국 구조 18장(오행·십신 묶음 많음·없음), 조건 사실 이름 검사, 엔진 카드 판정 ([기록](docs/tasks/T2.8-rule-cards-structure.md))
 - [x] T2.1 예제 명조 테스트셋 — 교재 대신 『三命通會』·『淵海子平大全』 원문 예제 86개·판단 203건, 둔법·판단 어휘 검사 ([기록](docs/tasks/T2.1-textbook-charts.md))
 - [x] T2.2 원국 분석 원문 대조 — 200/203건 일치, 반합 보정, 학파 차이 2건은 표 변형으로 재현, 알려진 차이 골든 테스트 ([기록](docs/tasks/T2.2-chart-textbook-check.md))
+- [x] T2.9 M2 통합 검증·회고 — 예제 명조 200/203건 일치, 신살 1·2군 분리, 테스트 472개·e2e 22개, 모바일 LCP 1.46초, Phase 3 TASK 11개 추가 ([기록](docs/tasks/T2.9-m2-review.md))
+- [x] **M2 원국 분석 달성** (2026-12-23)
 
 ### 확정된 결정 사항
 
