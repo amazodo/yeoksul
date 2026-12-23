@@ -74,7 +74,7 @@ test('360px: 쉬운·전문가 모드 모두 원국표 가로 스크롤 없음 (
   expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
   const table = page.getByRole('table', { name: /사주 원국표/ });
   await expect(table.getByRole('cell', { name: /庚\s*경\s*양 · 금\(金\)/ }).first()).toBeVisible();
-  await expect(page.getByText('3글자')).toBeVisible();
+  await expect(page.getByText('3글자', { exact: true })).toBeVisible();
   await expect(page.getByRole('heading', { name: '계산 과정' })).toHaveCount(0);
   expect(await horizontalOverflow(page)).toEqual({ page: 0, chartRight: expect.any(Number) });
   expect((await horizontalOverflow(page)).chartRight).toBeLessThanOrEqual(MOBILE.width);
@@ -124,7 +124,63 @@ test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준�
 
   await switchMode(page, '전문가 모드');
   await expect(notice.getByText(/경계와 -327\.00분 · 자료 DV-D02/)).toBeVisible();
+  const stemTenGods = page.locator('[data-detail="stem-ten-god"] td');
+  await expect(stemTenGods).toHaveText(['모름', '일간', '정관', '정재']);
+  expect(await chartPillars(page)).toEqual(['??', '戊戌', '乙丑', '癸卯']);
   await screenshot(page, 'saju-boundary-expert-360');
+});
+
+/** 출처 표기 'SJ-P36 p.26~27' 꼴이 들어간 근거 줄 */
+const SOURCE_LINE = /^근거: [A-Z]{2}-[A-Z]\d+/;
+
+test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거는 접힘, 신살은 접힘 (T1.15)', async ({
+  page,
+}) => {
+  await openResult(page);
+  const reading = page.getByRole('region', { name: '원국 풀이' });
+  await expect(reading.getByText(/^일간은 庚\(경\) — 양의 금\(金\)입니다/)).toBeVisible();
+  await expect(reading.getByText(/비겁 2 · 식상 1 · 재성 0 · 관성 2 · 인성 2/)).toBeVisible();
+  const pyeongwan = reading.getByRole('listitem').filter({ hasText: '월지 巳(정기 丙)' });
+  await expect(pyeongwan.getByText('편관(칠살)', { exact: true })).toBeVisible();
+  await expect(reading.getByText(SOURCE_LINE).first()).toBeHidden();
+  await pyeongwan.getByText('근거 보기').click();
+  await expect(pyeongwan.getByText(SOURCE_LINE)).toBeVisible();
+  await expect(page.locator('[data-detail]')).toHaveCount(0);
+  await expect(reading.getByRole('heading', { name: '12운성 (일간 기준)' })).toHaveCount(0);
+  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
+  await expect(sinsal.getByRole('heading', { name: '원국의 신살' })).toBeHidden();
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await screenshot(page, 'saju-reading-easy-360');
+});
+
+test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 근거 펼침, 공망·신살 (T1.15)', async ({
+  page,
+}) => {
+  await openResult(page);
+  await switchMode(page, '전문가 모드');
+  await expect(page.locator('[data-detail="hidden-stems"] td')).toHaveText([
+    '丁乙己',
+    '乙癸戊',
+    '戊庚丙',
+    '丙己丁',
+  ]);
+  await expect(page.locator('[data-detail="twelve-stage"] td')).toHaveText([
+    '관대',
+    '양',
+    '장생',
+    '목욕',
+  ]);
+  const reading = page.getByRole('region', { name: '원국 풀이' });
+  await expect(reading.getByText('근거 보기')).toHaveCount(0);
+  await expect(reading.getByText(SOURCE_LINE).first()).toBeVisible();
+  await expect(reading.getByRole('heading', { name: '12운성 (일간 기준)' })).toBeVisible();
+  await expect(reading.getByText('일주 기준 공망 申酉: 원국에 없음')).toBeVisible();
+  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
+  await expect(sinsal.getByText('시지 (일간·일지 기준), 시지 (연간·연지 기준)')).toBeVisible();
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.page).toBeLessThanOrEqual(0);
+  expect(overflow.chartRight).toBeLessThanOrEqual(MOBILE.width);
+  await screenshot(page, 'saju-reading-expert-360');
 });
 
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({

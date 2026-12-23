@@ -1,8 +1,14 @@
-import type { FourPillars } from '@yeoksul/engine';
+import type { ChartAnalysis, FourPillars } from '@yeoksul/engine';
 
 import { chartColumns, type ChartColumn, type ChartGlyph } from '@/features/saju/chart';
+import {
+  branchDetailRows,
+  stemDetailRows,
+  type ChartDetailRow,
+} from '@/features/saju/chart-details';
 import { YIN_YANG_LABELS, elementLabel } from '@/features/saju/labels';
 import { cn } from '@/lib/utils';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import { ELEMENT_CELL_CLASS } from './element-style';
 
@@ -68,31 +74,80 @@ function GlyphRow({
   );
 }
 
-/** 원국표: 4주 × 천간·지지 8글자와 음양·오행 (FR-CHART-01). 360px에서 가로 스크롤 없음 (NFR-WEB-02) */
-export function PillarChart({ pillars }: { pillars: FourPillars }) {
+/** 전문가 덧붙임 줄 (십신·지장간·12운성). 모르는 시주 칸은 비운다 */
+function DetailRow({ row, columns }: { row: ChartDetailRow; columns: readonly ChartColumn[] }) {
+  return (
+    <tr data-detail={row.id}>
+      <th scope="row" className="text-[11px] leading-tight font-medium text-muted-foreground">
+        {row.label}
+      </th>
+      {columns.map((column) => {
+        const value = row.cells.get(column.position);
+        return (
+          <td
+            key={column.position}
+            className={cn('text-xs leading-tight', row.hanja && 'font-hanja text-sm')}
+          >
+            {value ?? <span className="text-muted-foreground">모름</span>}
+          </td>
+        );
+      })}
+    </tr>
+  );
+}
+
+/** 머리줄: 시주·일주·월주·연주 */
+function ChartHead({ columns, wide }: { columns: readonly ChartColumn[]; wide: boolean }) {
+  return (
+    <thead>
+      <tr>
+        <th scope="col" className={wide ? 'w-10' : 'w-8'}>
+          <span className="sr-only">구분</span>
+        </th>
+        {columns.map((column) => (
+          <th
+            key={column.position}
+            scope="col"
+            className="text-xs font-medium text-muted-foreground"
+          >
+            {column.label}
+          </th>
+        ))}
+      </tr>
+    </thead>
+  );
+}
+
+/**
+ * 원국표: 4주 × 천간·지지 8글자와 음양·오행 (FR-CHART-01).
+ * 전문가 모드는 십신·지장간·12운성 줄을 덧붙인다 (FR-CHART-03~05). 360px에서 가로 스크롤 없음 (NFR-WEB-02)
+ */
+export function PillarChart({
+  pillars,
+  analysis,
+  mode,
+}: {
+  pillars: FourPillars;
+  analysis: ChartAnalysis;
+  mode: ViewMode;
+}) {
   const columns = chartColumns(pillars);
+  const expert = mode === 'expert';
   return (
     <table className="w-full table-fixed border-separate border-spacing-1 text-center">
       <caption className="sr-only">사주 원국표: 시주·일주·월주·연주의 천간과 지지</caption>
-      <thead>
-        <tr>
-          <th scope="col" className="w-8">
-            <span className="sr-only">구분</span>
-          </th>
-          {columns.map((column) => (
-            <th
-              key={column.position}
-              scope="col"
-              className="text-xs font-medium text-muted-foreground"
-            >
-              {column.label}
-            </th>
-          ))}
-        </tr>
-      </thead>
+      <ChartHead columns={columns} wide={expert} />
       <tbody>
+        {expert &&
+          stemDetailRows(analysis).map((row) => (
+            <DetailRow key={row.id} row={row} columns={columns} />
+          ))}
         <GlyphRow label="천간" columns={columns} row="stem" />
         <GlyphRow label="지지" columns={columns} row="branch" />
+        {expert &&
+          branchDetailRows(analysis).map((row) => (
+            <DetailRow key={row.id} row={row} columns={columns} />
+          ))}
       </tbody>
     </table>
   );

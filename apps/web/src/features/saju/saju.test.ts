@@ -6,7 +6,8 @@ import {
 } from '@yeoksul/engine';
 import { describe, expect, it } from 'vitest';
 
-import { boundaryText, withSubject } from './boundary-messages';
+import { boundaryText } from './boundary-messages';
+import { withSubject } from './particles';
 import { chartColumns, elementCounts } from './chart';
 import { formatDuration, localClockOf } from './time-format';
 import { traceRows } from './trace-rows';

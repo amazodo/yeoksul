@@ -45,10 +45,10 @@ export async function fillBirth(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
   await choosePlace(page, entry.placeQuery, entry.placeLabel);
 }
 
-/** 원국표의 기둥을 시·일·월·연 순서로 읽는다 (모르는 칸은 '?') */
+/** 원국표의 기둥을 시·일·월·연 순서로 읽는다 (모르는 칸은 '?'). 전문가 덧붙임 줄은 건너뛴다 */
 export async function chartPillars(page: Page): Promise<string[]> {
   const table = page.getByRole('table', { name: /사주 원국표/ });
-  const rows = table.locator('tbody tr');
+  const rows = table.locator('tbody tr:not([data-detail])');
   const read = (row: number) => rows.nth(row).locator('td > span:first-child').allTextContents();
   const [stems, branches] = await Promise.all([read(0), read(1)]);
   return stems.map((stem, index) => `${stem}${branches[index] ?? ''}`);

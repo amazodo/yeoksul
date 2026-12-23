@@ -1,6 +1,6 @@
 'use client';
 
-import type { CalculationResult } from '@yeoksul/engine';
+import { analyzeChart, type CalculationResult, type ChartAnalysis } from '@yeoksul/engine';
 import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
@@ -10,8 +10,10 @@ import { useBirthInputStore } from '@/stores/birth-input-store';
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 
 import { BoundaryNotice } from './boundary-notice';
+import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
 import { PillarChart } from './pillar-chart';
+import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 
 /** 입력으로 돌아가는 단추 */
@@ -37,15 +39,24 @@ function NoInput() {
 }
 
 /** 원국표 영역: 원국표, 일간 표시 설명, 시각 모름 안내 (FR-CAL-12) */
-function ChartSection({ result }: { result: CalculationResult }) {
+function ChartSection({
+  result,
+  analysis,
+  mode,
+}: {
+  result: CalculationResult;
+  analysis: ChartAnalysis;
+  mode: ViewMode;
+}) {
   return (
     <section aria-labelledby="chart-title" className="space-y-2">
       <h2 id="chart-title" className="font-semibold">
         원국표
       </h2>
-      <PillarChart pillars={result.pillars} />
+      <PillarChart pillars={result.pillars} analysis={analysis} mode={mode} />
       <p className="text-xs leading-relaxed text-muted-foreground">
         굵은 테두리는 일간(나를 나타내는 글자)입니다.
+        {mode === 'expert' && ' 지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'}
         {!result.hourKnown &&
           ' 시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 그날 정오 기준입니다.'}
       </p>
@@ -71,7 +82,31 @@ function ModeDetail({
   );
 }
 
-/** 사주 결과 화면: 원국표, 경계 출생 안내, 오행 분포, 전문가 모드의 계산 과정 */
+/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 원국 풀이, 신살, 모드별 아래쪽 */
+function ResultBody({
+  result,
+  mode,
+  elapsedMs,
+}: {
+  result: CalculationResult;
+  mode: ViewMode;
+  elapsedMs: number;
+}) {
+  // 순수 계산이라 렌더 중에 해도 된다 (입력이 바뀔 때만 새 결과가 온다)
+  const analysis = analyzeChart(result.pillars);
+  return (
+    <>
+      <BoundaryNotice result={result} mode={mode} />
+      <ChartSection result={result} analysis={analysis} mode={mode} />
+      <ElementBars pillars={result.pillars} />
+      <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
+      <SinsalReference analysis={analysis} mode={mode} />
+      <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />
+    </>
+  );
+}
+
+/** 사주 결과 화면: 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 전문가 모드의 계산 과정 */
 export function SajuResult() {
   const entry = useBirthInputStore((state) => state.entry);
   const mode = useViewModeStore((state) => state.mode);
@@ -85,12 +120,7 @@ export function SajuResult() {
         <p className="text-sm text-muted-foreground">{describeInput(entry.input)}</p>
       </header>
       {outcome.ok ? (
-        <>
-          <BoundaryNotice result={outcome.result} mode={mode} />
-          <ChartSection result={outcome.result} />
-          <ElementBars pillars={outcome.result.pillars} />
-          <ModeDetail mode={mode} result={outcome.result} elapsedMs={elapsedMs} />
-        </>
+        <ResultBody result={outcome.result} mode={mode} elapsedMs={elapsedMs} />
       ) : (
         <p className="text-sm text-destructive">{birthDateErrorMessage(outcome.error)}</p>
       )}

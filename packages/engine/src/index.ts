@@ -7,11 +7,13 @@
  * - place: 국내 시·도·시·군·구 출생지 검색과 대표 좌표 (T1.7)
  * - pillars: 4주 산출 — 입춘·12절(UTC 순간), 일진·시주(사주 시계), 정자시·야자시 (T1.8),
  *   경계 출생 감지와 시각 모름의 삼주·후보 (T1.9)
+ * - chart: 원국 분석 — 십신·지장간·12운성·합충·공망·신살 1군 (T1.15)
  * - saju: 사주 계산 진입점 calculateSaju — 옵션 풀기, 지원 범위 확인, 계산 과정(trace) 기록 (T1.10)
  */
 export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
 
 export * from './calendar';
+export * from './chart';
 export * from './ganji';
 export * from './pillars';
 export * from './place';

@@ -2,6 +2,7 @@ import { jeolOnOrBefore, type BoundaryNotice } from '@yeoksul/engine';
 import type { JasiRule } from '@yeoksul/knowledge';
 
 import { BOUNDARY_LABELS, JASI_RULE_LABELS, pillarListLabel, solarTermLabel } from './labels';
+import { withSubject } from './particles';
 import { formatClock, formatDuration, formatLocal, localClockOf } from './time-format';
 
 /** 경계 안내 한 건의 제목과 문장 */
@@ -14,22 +15,6 @@ export interface BoundaryText {
 export interface BoundaryContext {
   readonly hourKnown: boolean;
   readonly jasiRule: JasiRule;
-}
-
-const HANGUL_FIRST = 0xac00;
-const HANGUL_LAST = 0xd7a3;
-const JONGSEONG_COUNT = 28;
-
-/** 받침이 있으면 true (한글이 아니면 false) */
-function hasFinalConsonant(word: string): boolean {
-  const code = word.charCodeAt(word.length - 1);
-  if (code < HANGUL_FIRST || code > HANGUL_LAST) return false;
-  return (code - HANGUL_FIRST) % JONGSEONG_COUNT !== 0;
-}
-
-/** 주격 조사를 붙인다 (예: 시주가, 절입이) */
-export function withSubject(word: string): string {
-  return `${word}${hasFinalConsonant(word) ? '이' : '가'}`;
 }
 
 /** 시각을 알 때: 무엇의 경계인지 */
