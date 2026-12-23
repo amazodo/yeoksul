@@ -3694,7 +3694,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "schoolProfile",
       "id": "default",
       "title": "기본 프로파일",
-      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
+      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주, 강약의 득령은 월지 본기로 본다. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3719,6 +3719,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "elementDistribution": {
           "hiddenStems": "main-first"
+        },
+        "strength": {
+          "monthBasis": "main"
         }
       },
       "tableVariants": {
@@ -3742,7 +3745,11 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "DV-D31",
-          "locator": "卷一 「看月令法」 一·二 (本支為主: 지장간보다 본지를 먼저, 분일용사 비판)"
+          "locator": "卷一 「看月令法」 一·二 (本支為主: 지장간보다 본지를 먼저, 분일용사 비판. 일주의 왕약도 먼저 월령으로 보되 돕는 글자가 많으면 실령해도 강하다), 「看日主法」 (일지는 더 가깝다, 중화가 귀하다)"
+        },
+        {
+          "id": "DV-D33",
+          "locator": "通神论 「十七、衰旺」 任氏曰 (長生·祿旺은 무거운 뿌리, 墓庫·餘氣는 가벼운 뿌리. 천간 비견 하나는 여기·묘고 하나만 못하고 둘은 장생·녹왕 하나만 못하다. 得令만 보는 것은 死法)"
         },
         {
           "id": "SJ-P22",
@@ -3786,7 +3793,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "schoolProfile",
       "id": "saryeong",
       "title": "사령파 (연해자평 계열)",
-      "description": "출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.",
+      "description": "출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격과 강약의 득령은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3811,6 +3818,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "elementDistribution": {
           "hiddenStems": "day-ratio"
+        },
+        "strength": {
+          "monthBasis": "saryeong"
         }
       },
       "tableVariants": {

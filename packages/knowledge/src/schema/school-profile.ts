@@ -33,6 +33,13 @@ export const BASIS_PILLARS = ['day', 'year'] as const;
  */
 export const HIDDEN_STEM_ELEMENT_METHODS = ['main-first', 'day-ratio'] as const;
 
+/**
+ * 일간 강약의 득령을 보는 월지 천간 (T3.3):
+ * - main: 월지 본기(정기) — 『명리약언』 本支為主
+ * - saryeong: 출생일에 사령하는 지장간 — 사령파 (절입 후 경과 일수를 모르면 본기로 본다)
+ */
+export const STRENGTH_MONTH_BASES = ['main', 'saryeong'] as const;
+
 /** 기준 기둥 설정: 기본 기준과, 다른 기준을 전문가 모드에서 함께 보여 줄지 */
 const basisSettingShape = {
   basis: z.enum(BASIS_PILLARS),
@@ -74,6 +81,9 @@ export const schoolProfileDocumentSchema = z.strictObject({
     elementDistribution: z.strictObject({
       hiddenStems: z.enum(HIDDEN_STEM_ELEMENT_METHODS),
     }),
+    strength: z.strictObject({
+      monthBasis: z.enum(STRENGTH_MONTH_BASES),
+    }),
   }),
   tableVariants: profileTableVariantsSchema,
   ...provenanceShape,
@@ -87,3 +97,4 @@ export type YongsinMethod = (typeof YONGSIN_METHODS)[number];
 export type GyeokgukBasis = (typeof GYEOKGUK_BASES)[number];
 export type BasisPillar = (typeof BASIS_PILLARS)[number];
 export type HiddenStemElementMethod = (typeof HIDDEN_STEM_ELEMENT_METHODS)[number];
+export type StrengthMonthBasis = (typeof STRENGTH_MONTH_BASES)[number];

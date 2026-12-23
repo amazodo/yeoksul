@@ -1,4 +1,11 @@
-import { FIVE_ELEMENTS, TEN_GOD_GROUPS, type FiveElement, type TenGodGroup } from './constants';
+import {
+  FIVE_ELEMENTS,
+  STRENGTH_LEVELS,
+  TEN_GOD_GROUPS,
+  type FiveElement,
+  type StrengthLevel,
+  type TenGodGroup,
+} from './constants';
 
 /** 원국 천간·지지 글자 수 (연·월·일·시 × 2) */
 export const CHART_CHARACTER_COUNT = 8;
@@ -13,6 +20,7 @@ export const CHART_TEN_GOD_CHARACTER_COUNT = CHART_CHARACTER_COUNT - 1;
 export type RuleFactName =
   | 'chart.hourKnown'
   | 'chart.dayMaster.element'
+  | 'chart.dayMaster.strength'
   | `chart.elements.${FiveElement}`
   | `chart.tenGodGroups.${TenGodGroup}`;
 
@@ -62,6 +70,11 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
     values: FIVE_ELEMENTS,
     description: '일간의 오행',
   },
+  'chart.dayMaster.strength': {
+    kind: 'enum',
+    values: STRENGTH_LEVELS,
+    description: '일간 강약 (T3.3, 학파 프로파일의 득령 기준). balanced는 중화에 가까운 경계',
+  },
   ...ELEMENT_FACTS,
   ...TEN_GOD_GROUP_FACTS,
 };
@@ -70,6 +83,7 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
 export type RuleFacts = Readonly<
   Record<'chart.hourKnown', boolean> &
     Record<'chart.dayMaster.element', FiveElement> &
+    Record<'chart.dayMaster.strength', StrengthLevel> &
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number>
 >;

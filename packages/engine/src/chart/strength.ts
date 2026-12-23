@@ -1,0 +1,343 @@
+/**
+ * 일간 강약 (T3.3, FR-STR-01~03): 득령·득지·득세로 일간을 돕는 힘과 빼는 힘을 견주어
+ * 신강·신약·중화(경계)를 판단하고, 글자마다 기여를 남긴다 (전문가 모드 근거 표시, T3.9).
+ *
+ * 근거 (docs/tasks/T3.3-strength.md):
+ * - 일주의 왕약도 먼저 월령으로 보되, 돕는 글자가 많으면 실령해도 강하다
+ *   (DV-D31 『명리약언』 「看月令法」, DV-D33 『滴天髓阐微』 「衰旺」 得令만 보는 것은 死法)
+ * - 뿌리: 長生·祿旺은 무겁고 墓庫·餘氣는 가볍다. 천간 비견 하나 < 여기·묘고 하나,
+ *   비견 둘 < 장생·녹왕 하나 (DV-D33 「衰旺」)
+ * - 돕는 글자는 비겁(帮)과 인성(助) (DV-D33 「形象」)
+ * 가중치의 숫자는 문헌이 주지 않아 위 대소 관계를 지키는 값으로 정했다.
+ */
+import {
+  DEFAULT_HIDDEN_STEMS_VARIANT,
+  type Branch,
+  type ElementRelation,
+  type FiveElement,
+  type HiddenStemsVariant,
+  type Stem,
+  type StrengthLevel,
+  type StrengthMonthBasis,
+  type TenGodGroup,
+} from '@yeoksul/knowledge';
+
+import type { SolarTermMoment } from '../calendar/solar-terms';
+import { stemAttributes } from '../ganji/attributes';
+import { hiddenStemsOf, mainStemOf, saryeongStemOf } from '../ganji/hidden-stems';
+import { elementRelation } from '../ganji/ten-gods';
+import type { UtcInstant } from '../types/calendar';
+import type { FourPillars, PillarPosition } from '../types/pillars';
+import { knownPillars } from './known-pillars';
+
+/** 강약 점수 가중치. 천간 한 글자를 1로 둔다 */
+export const STRENGTH_WEIGHTS = {
+  /** 천간 한 글자 */
+  stem: 1,
+  /** 지지 한 글자의 본기 (지지가 천간보다 무겁다: 干多不如根重) */
+  branch: 2,
+  /** 장생·녹왕 뿌리: 천간 비견 둘보다 무겁다 */
+  heavyRoot: 2.5,
+  /** 여기·묘고 뿌리: 천간 비견 하나보다 무겁다 */
+  lightRoot: 1.5,
+  /** 월지 배수: 월령을 먼저 본다 */
+  month: 2,
+} as const;
+
+/** 돕는 몫이 절반에서 이 폭 안이면 중화(경계)로 내고 단정하지 않는다 (FR-STR-03) */
+export const STRENGTH_BALANCED_MARGIN = 0.05;
+
+/** 돕는 몫과 빼는 몫이 같은 비율 */
+const HALF = 0.5;
+
+/** 하루 (밀리초) */
+const DAY_MS = 86_400_000;
+
+/** 뿌리 종류: 녹왕(본기가 같은 오행) / 장생(생지 중기) / 여기·묘고(고지 여기·중기) */
+export type StrengthRootKind = 'rokwang' | 'jangsaeng' | 'yeogi-myogo';
+
+/** 강약 요소: 득령(월지) / 득지(뿌리) / 득세(천간과 다른 지지의 인성) */
+export type StrengthFactor = 'deukryeong' | 'deukji' | 'deukse';
+
+/** 생지: 중기가 장생하는 천간 (寅 丙, 巳 庚, 申 壬, 亥 甲) */
+const SAENGJI: readonly Branch[] = ['寅', '巳', '申', '亥'];
+
+/** 고지: 여기는 餘氣, 중기는 墓庫 (예: 辰의 乙은 목의 여기, 癸는 수의 묘고) */
+const GOJI: readonly Branch[] = ['辰', '未', '戌', '丑'];
+
+/** 뿌리 종류별 점수 */
+const ROOT_SCORE: Readonly<Record<StrengthRootKind, number>> = {
+  rokwang: STRENGTH_WEIGHTS.heavyRoot,
+  jangsaeng: STRENGTH_WEIGHTS.heavyRoot,
+  'yeogi-myogo': STRENGTH_WEIGHTS.lightRoot,
+};
+
+/** 오행 관계 → 십신 묶음 */
+const GROUP_OF_RELATION: Readonly<Record<ElementRelation, TenGodGroup>> = {
+  same: 'bigeop',
+  iGenerate: 'siksang',
+  iControl: 'jaeseong',
+  controlsMe: 'gwanseong',
+  generatesMe: 'inseong',
+};
+
+/** 글자 하나의 기여 (계산 과정) */
+export interface StrengthContribution {
+  readonly position: PillarPosition;
+  readonly part: 'stem' | 'branch';
+  /** 판단에 쓴 천간: 천간 자리면 그 글자, 지지면 본기·사령 천간 또는 뿌리가 된 지장간 */
+  readonly stem: Stem;
+  readonly tenGodGroup: TenGodGroup;
+  /** 돕는 힘이면 득령·득지·득세 가운데 하나, 빼는 힘(식상·재성·관성)이면 null */
+  readonly factor: StrengthFactor | null;
+  readonly root: StrengthRootKind | null;
+  /** 점수 (0보다 크다) */
+  readonly score: number;
+}
+
+/** 요소 하나의 결과 */
+export interface StrengthFactorResult {
+  readonly factor: StrengthFactor;
+  /** 득령: 월지 천간이 비겁·인성 / 득지: 뿌리가 있음 / 득세: 월지를 뺀 글자에서 돕는 힘이 빼는 힘보다 큼 */
+  readonly met: boolean;
+  readonly score: number;
+}
+
+/** 일간 강약 결과 */
+export interface StrengthAnalysis {
+  readonly dayMaster: Stem;
+  readonly level: StrengthLevel;
+  /** 돕는 몫이 절반보다 크면 strong (중화 경계일 때 어느 쪽에 가까운지) */
+  readonly leaning: 'strong' | 'weak';
+  /** 돕는 몫 = support / (support + opposition) */
+  readonly supportRatio: number;
+  readonly support: number;
+  readonly opposition: number;
+  /** 득령·득지·득세 순 */
+  readonly factors: readonly StrengthFactorResult[];
+  readonly contributions: readonly StrengthContribution[];
+  /** 득령에 실제로 쓴 기준 (사령인데 절입 후 일수를 모르면 main) */
+  readonly monthBasis: StrengthMonthBasis;
+  /** 득령을 본 월지 천간 */
+  readonly monthStem: Stem;
+}
+
+/** 강약 판단 설정 (학파 프로파일 settings.strength·tableVariants) */
+export interface StrengthOptions {
+  readonly monthBasis?: StrengthMonthBasis;
+  /** 월 절입 후 경과 일수: 사령 기준일 때만 쓴다 */
+  readonly elapsedDaysInMonth?: number;
+  readonly hiddenStemsVariant?: HiddenStemsVariant;
+}
+
+/** 일간 오행에서 본 천간의 십신 묶음 */
+function groupOf(dayElement: FiveElement, stem: Stem): TenGodGroup {
+  return GROUP_OF_RELATION[elementRelation(dayElement, stemAttributes(stem).element)];
+}
+
+/** 일간을 돕는 묶음인지 (비겁·인성) */
+function helps(group: TenGodGroup): boolean {
+  return group === 'bigeop' || group === 'inseong';
+}
+
+/** 지지에 있는 일간의 뿌리 (가장 무거운 것 하나) */
+function rootOf(
+  dayElement: FiveElement,
+  branch: Branch,
+  variant: HiddenStemsVariant,
+): { readonly kind: StrengthRootKind; readonly stem: Stem } | null {
+  const same = hiddenStemsOf(branch, variant).filter(
+    (hidden) => stemAttributes(hidden.stem).element === dayElement,
+  );
+  const main = same.find((hidden) => hidden.role === 'jeonggi');
+  if (main !== undefined) return { kind: 'rokwang', stem: main.stem };
+  const middle = same.find((hidden) => hidden.role === 'junggi');
+  if (SAENGJI.includes(branch) && middle !== undefined) {
+    return { kind: 'jangsaeng', stem: middle.stem };
+  }
+  const first = same[0];
+  return GOJI.includes(branch) && first !== undefined
+    ? { kind: 'yeogi-myogo', stem: first.stem }
+    : null;
+}
+
+/** 천간 한 글자의 기여 */
+function stemContribution(
+  dayElement: FiveElement,
+  position: PillarPosition,
+  stem: Stem,
+): StrengthContribution {
+  const group = groupOf(dayElement, stem);
+  const factor = helps(group) ? 'deukse' : null;
+  return {
+    position,
+    part: 'stem',
+    stem,
+    tenGodGroup: group,
+    factor,
+    root: null,
+    score: STRENGTH_WEIGHTS.stem,
+  };
+}
+
+/** 지지의 돕는 힘: 본기(월지는 득령 천간)와 뿌리 가운데 센 것 하나 */
+function branchSupport(
+  dayElement: FiveElement,
+  position: PillarPosition,
+  commanding: Stem,
+  root: ReturnType<typeof rootOf>,
+): StrengthContribution | null {
+  const group = groupOf(dayElement, commanding);
+  const scale = position === 'month' ? STRENGTH_WEIGHTS.month : 1;
+  const mainScore =
+    group === 'bigeop' ? STRENGTH_WEIGHTS.heavyRoot : helps(group) ? STRENGTH_WEIGHTS.branch : 0;
+  const rootScore = root === null ? 0 : ROOT_SCORE[root.kind];
+  if (mainScore === 0 && root === null) return null;
+  const useRoot = root !== null && rootScore > mainScore;
+  const factor: StrengthFactor =
+    position === 'month' && helps(group)
+      ? 'deukryeong'
+      : useRoot || group === 'bigeop'
+        ? 'deukji'
+        : 'deukse';
+  return {
+    position,
+    part: 'branch',
+    stem: useRoot ? root.stem : commanding,
+    tenGodGroup: useRoot ? 'bigeop' : group,
+    factor,
+    root: useRoot ? root.kind : group === 'bigeop' ? 'rokwang' : null,
+    score: Math.max(mainScore, rootScore) * scale,
+  };
+}
+
+/** 지지 한 글자의 기여: 돕는 힘과, 본기가 식상·재성·관성이면 빼는 힘 */
+function branchContributions(
+  dayElement: FiveElement,
+  position: PillarPosition,
+  branch: Branch,
+  commanding: Stem,
+  variant: HiddenStemsVariant,
+): StrengthContribution[] {
+  const support = branchSupport(
+    dayElement,
+    position,
+    commanding,
+    rootOf(dayElement, branch, variant),
+  );
+  const group = groupOf(dayElement, commanding);
+  const scale = position === 'month' ? STRENGTH_WEIGHTS.month : 1;
+  const opposition: StrengthContribution | null = helps(group)
+    ? null
+    : {
+        position,
+        part: 'branch',
+        stem: commanding,
+        tenGodGroup: group,
+        factor: null,
+        root: null,
+        score: STRENGTH_WEIGHTS.branch * scale,
+      };
+  return [support, opposition].filter((item): item is StrengthContribution => item !== null);
+}
+
+/** 득령을 볼 월지 천간: 사령 기준이고 경과 일수를 알면 사령 천간, 아니면 본기 */
+function monthCommand(
+  branch: Branch,
+  options: StrengthOptions,
+  variant: HiddenStemsVariant,
+): { readonly stem: Stem; readonly basis: StrengthMonthBasis } {
+  const days = options.elapsedDaysInMonth;
+  if (options.monthBasis === 'saryeong' && days !== undefined) {
+    return { stem: saryeongStemOf(branch, days, variant).stem, basis: 'saryeong' };
+  }
+  return { stem: mainStemOf(branch, variant), basis: 'main' };
+}
+
+/** 점수 합 */
+function total(items: readonly StrengthContribution[]): number {
+  return items.reduce((sum, item) => sum + item.score, 0);
+}
+
+/** 득령·득지·득세 결과 */
+function factorResults(
+  contributions: readonly StrengthContribution[],
+  monthHelps: boolean,
+): StrengthFactorResult[] {
+  const scoreOf = (factor: StrengthFactor): number =>
+    total(contributions.filter((item) => item.factor === factor));
+  const outside = contributions.filter(
+    (item) => !(item.position === 'month' && item.part === 'branch'),
+  );
+  const outsideSupport = total(outside.filter((item) => item.factor !== null));
+  const outsideOpposition = total(outside.filter((item) => item.factor === null));
+  return [
+    { factor: 'deukryeong', met: monthHelps, score: scoreOf('deukryeong') },
+    {
+      factor: 'deukji',
+      met: contributions.some((item) => item.root !== null),
+      score: scoreOf('deukji'),
+    },
+    { factor: 'deukse', met: outsideSupport > outsideOpposition, score: scoreOf('deukse') },
+  ];
+}
+
+/** 돕는 몫으로 강약을 정한다 */
+function levelOf(supportRatio: number): StrengthLevel {
+  if (Math.abs(supportRatio - HALF) <= STRENGTH_BALANCED_MARGIN) return 'balanced';
+  return supportRatio > HALF ? 'strong' : 'weak';
+}
+
+/** 아는 기둥의 글자마다 기여 (일간은 빼고, 월지는 득령 천간으로 본다) */
+function contributionsOf(
+  pillars: FourPillars,
+  dayElement: FiveElement,
+  monthStem: Stem,
+  variant: HiddenStemsVariant,
+): StrengthContribution[] {
+  return knownPillars(pillars).flatMap(([position, ganji]) => [
+    ...(position === 'day' ? [] : [stemContribution(dayElement, position, ganji.stem)]),
+    ...branchContributions(
+      dayElement,
+      position,
+      ganji.branch,
+      position === 'month' ? monthStem : mainStemOf(ganji.branch, variant),
+      variant,
+    ),
+  ]);
+}
+
+/**
+ * 일간 강약을 판단한다 (FR-STR-01). 시각을 모르면 시주를 빼고 본다.
+ * 득령은 월지 본기, 사령 기준이면 출생일에 사령하는 지장간으로 본다 (학파 프로파일 settings.strength).
+ */
+export function analyzeStrength(
+  pillars: FourPillars,
+  options: StrengthOptions = {},
+): StrengthAnalysis {
+  const dayMaster = pillars.day.stem;
+  const dayElement = stemAttributes(dayMaster).element;
+  const variant = options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT;
+  const month = monthCommand(pillars.month.branch, options, variant);
+  const contributions = contributionsOf(pillars, dayElement, month.stem, variant);
+  const support = total(contributions.filter((item) => item.factor !== null));
+  const opposition = total(contributions.filter((item) => item.factor === null));
+  const supportRatio = support / (support + opposition);
+  return {
+    dayMaster,
+    level: levelOf(supportRatio),
+    leaning: supportRatio > HALF ? 'strong' : 'weak',
+    supportRatio,
+    support,
+    opposition,
+    factors: factorResults(contributions, helps(groupOf(dayElement, month.stem))),
+    contributions,
+    monthBasis: month.basis,
+    monthStem: month.stem,
+  };
+}
+
+/** 월 절입 후 경과 일수 (사령 기준 강약·격국에 넘긴다) */
+export function elapsedDaysSinceJeol(birth: UtcInstant, jeol: SolarTermMoment): number {
+  return (birth.epochMilliseconds - jeol.instant.epochMilliseconds) / DAY_MS;
+}

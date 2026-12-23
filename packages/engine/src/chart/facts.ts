@@ -12,6 +12,7 @@ import { tenGodGroupOf } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
 import type { ChartAnalysis } from './analyze';
 import { elementDistribution } from './element-distribution';
+import { analyzeStrength, type StrengthAnalysis } from './strength';
 
 /** 일간을 뺀 글자의 십신: 천간(일간 제외)과 지지(정기 기준) */
 function tenGodsWithoutDayMaster(analysis: ChartAnalysis): TenGod[] {
@@ -44,13 +45,19 @@ function elementCounts(pillars: FourPillars): Record<FiveElement, number> {
 /**
  * 규칙 카드 조건이 쓰는 사실 값을 원국에서 뽑는다 (T2.8, 이름은 knowledge의 RULE_FACTS).
  * 오행은 천간·지지 겉 글자, 십신 묶음은 일간을 뺀 글자(지지는 정기 기준)로 센다.
+ * 일간 강약은 넘긴 결과를 쓰고, 없으면 기본 설정(월지 본기)으로 판단한다 (T3.3).
  */
-export function chartFacts(pillars: FourPillars, analysis: ChartAnalysis): RuleFacts {
+export function chartFacts(
+  pillars: FourPillars,
+  analysis: ChartAnalysis,
+  strength: StrengthAnalysis = analyzeStrength(pillars),
+): RuleFacts {
   const elements = elementCounts(pillars);
   const groups = tenGodGroupCounts(analysis);
   return {
     'chart.hourKnown': pillars.hour !== null,
     'chart.dayMaster.element': stemAttributes(analysis.dayMaster).element,
+    'chart.dayMaster.strength': strength.level,
     ...(Object.fromEntries(
       FIVE_ELEMENTS.map((element) => [`chart.elements.${element}`, elements[element]]),
     ) as Record<`chart.elements.${FiveElement}`, number>),

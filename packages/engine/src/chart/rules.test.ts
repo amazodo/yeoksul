@@ -33,6 +33,8 @@ describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
     expect(chartFacts(pillars, analyzeChart(pillars))).toEqual({
       'chart.hourKnown': true,
       'chart.dayMaster.element': 'wood',
+      // 寅월 녹왕 5 + 亥 장생 2.5 + 辰 여기 1.5 = 9 대 庚·戊·庚 3 + 申 2 + 辰 2 = 7 → 0.5625
+      'chart.dayMaster.strength': 'strong',
       'chart.elements.wood': 2,
       'chart.elements.fire': 0,
       'chart.elements.earth': 2,

@@ -2,7 +2,7 @@
 kind: schoolProfile
 id: saryeong
 title: 사령파 (연해자평 계열)
-description: '출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.'
+description: '출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격과 강약의 득령은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.'
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
@@ -11,6 +11,7 @@ settings:
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
   elementDistribution: { hiddenStems: day-ratio }
+  strength: { monthBasis: saryeong }
 tableVariants:
   hidden-stems: yeonhae-japyeong
   twelve-stages: yin-reverse

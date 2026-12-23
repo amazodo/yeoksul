@@ -27,6 +27,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
       sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
       gongmang: { basis: 'day', showAlternateBasis: true },
       elementDistribution: { hiddenStems: 'main-first' },
+      strength: { monthBasis: 'main' },
     });
   });
 
@@ -63,11 +64,12 @@ describe('사령파 프로파일 (T2.6)', () => {
     expect(listSchoolProfiles().map((profile) => profile.id)).toEqual(['default', 'saryeong']);
   });
 
-  it('기본과 다른 것은 격국 취격(사령)·오행 분포(일수 비율)·지장간 표(연해자평) 세 가지뿐이다', () => {
+  it('기본과 다른 것은 격국 취격·강약 득령(사령)·오행 분포(일수 비율)·지장간 표(연해자평)뿐이다', () => {
     expect(saryeong.settings).toEqual({
       ...base.settings,
       gyeokgukBasis: 'saryeong',
       elementDistribution: { hiddenStems: 'day-ratio' },
+      strength: { monthBasis: 'saryeong' },
     });
     expect(saryeong.tableVariants).toEqual({
       ...base.tableVariants,
