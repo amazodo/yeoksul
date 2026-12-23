@@ -1,6 +1,6 @@
 /**
  * 조후 용신 (T3.5, FR-YS-02): 일간 × 월지로 『窮通寶鑑』 120칸 표(johu-yongsin)를 찾고,
- * 그 천간이 원국 어디에 있는지 붙인다. 억부와의 비교·선택은 T3.8에서 한다.
+ * 그 천간이 원국 어디에 있는지 붙인다. 중기 앞뒤로 나뉜 칸은 보름을 알면 그 보름의 값을 쓴다 (T3.8).
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
@@ -9,6 +9,7 @@ import {
   type FiveElement,
   type HiddenStemsVariant,
   type JohuYongsinRow,
+  type MonthHalf,
   type Stem,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
@@ -38,6 +39,8 @@ export interface JohuYongsin {
   readonly auxiliary: readonly JohuStem[];
   /** 원문이 순위를 밝혔는지 (좋은 조합만 든 칸은 false) */
   readonly ranked: boolean;
+  /** 보름별 값을 쓴 경우 그 보름. 나뉘지 않은 칸이거나 보름을 모르면 null */
+  readonly half: MonthHalf | null;
   readonly row: JohuYongsinRow;
 }
 
@@ -67,10 +70,14 @@ export function johuPresenceOf(
   return hidden ? 'hidden' : 'absent';
 }
 
-/** 사주의 조후 용신: 일간 × 월지 칸의 주·보조 천간과 원국에서의 자리 */
+/**
+ * 사주의 조후 용신: 일간 × 월지 칸의 주·보조 천간과 원국에서의 자리.
+ * monthHalf(그달 중기 앞/뒤)를 주면 보름으로 나뉜 칸은 그 보름의 값을 쓴다.
+ */
 export function johuYongsin(
   pillars: FourPillars,
   variant: HiddenStemsVariant = DEFAULT_HIDDEN_STEMS_VARIANT,
+  monthHalf?: MonthHalf,
 ): JohuYongsin {
   const dayStem = pillars.day.stem;
   const dayElement = stemAttributes(dayStem).element;
@@ -84,12 +91,15 @@ export function johuYongsin(
       presence: johuPresenceOf(pillars, stem, variant),
     };
   };
+  const halfRow = monthHalf === undefined ? undefined : row.halves?.[monthHalf];
+  const chosen = halfRow ?? row;
   return {
     dayStem,
     monthBranch: pillars.month.branch,
-    primary: row.primary.map(toJohuStem),
-    auxiliary: row.auxiliary.map(toJohuStem),
+    primary: chosen.primary.map(toJohuStem),
+    auxiliary: chosen.auxiliary.map(toJohuStem),
     ranked: row.unranked !== true,
+    half: halfRow === undefined ? null : (monthHalf ?? null),
     row,
   };
 }

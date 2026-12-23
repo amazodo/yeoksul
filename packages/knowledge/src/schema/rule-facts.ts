@@ -2,9 +2,11 @@ import {
   FIVE_ELEMENTS,
   STRENGTH_LEVELS,
   TEN_GOD_GROUPS,
+  YONGSIN_RELATIONS,
   type FiveElement,
   type StrengthLevel,
   type TenGodGroup,
+  type YongsinRelation,
 } from './constants';
 
 /** 원국 천간·지지 글자 수 (연·월·일·시 × 2) */
@@ -21,6 +23,7 @@ export type RuleFactName =
   | 'chart.hourKnown'
   | 'chart.dayMaster.element'
   | 'chart.dayMaster.strength'
+  | 'chart.yongsin.relation'
   | `chart.elements.${FiveElement}`
   | `chart.tenGodGroups.${TenGodGroup}`;
 
@@ -75,6 +78,12 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
     values: STRENGTH_LEVELS,
     description: '일간 강약 (T3.3, 학파 프로파일의 득령 기준). balanced는 중화에 가까운 경계',
   },
+  'chart.yongsin.relation': {
+    kind: 'enum',
+    values: YONGSIN_RELATIONS,
+    description:
+      '억부 용신과 조후 용신의 관계 (T3.8). 억부가 보류(특수 구조·중화)이면 eokbu-held·eokbu-undecided',
+  },
   ...ELEMENT_FACTS,
   ...TEN_GOD_GROUP_FACTS,
 };
@@ -84,6 +93,7 @@ export type RuleFacts = Readonly<
   Record<'chart.hourKnown', boolean> &
     Record<'chart.dayMaster.element', FiveElement> &
     Record<'chart.dayMaster.strength', StrengthLevel> &
+    Record<'chart.yongsin.relation', YongsinRelation> &
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number>
 >;

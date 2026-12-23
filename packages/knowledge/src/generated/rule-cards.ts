@@ -589,5 +589,229 @@ export const RULE_CARDS: RuleCardDocument[] = [
         "references": []
       }
     ]
+  },
+  {
+    "kind": "ruleCards",
+    "id": "yongsin-comparison",
+    "title": "억부·조후 용신 비교",
+    "cards": [
+      {
+        "id": "yongsin-relation-same",
+        "title": "억부와 조후가 같은 오행을 든다",
+        "school": "common",
+        "confidence": "high",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "same"
+        },
+        "then": {
+          "statement": "강약을 맞추는 억부 용신과 계절의 차고 더움을 맞추는 조후 용신이 같은 오행이다. 『子平真诠』은 월령 용신을 위주로 하되 기후와 함께 맞춰 보라고 하는데, 이 사주는 두 기준이 같은 쪽을 가리킨다.",
+          "easy": "사주의 힘을 맞추는 기준과 계절의 온도를 맞추는 기준이 같은 기운을 가리켜요.",
+          "tags": [
+            "yongsin",
+            "eokbu",
+            "johu"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 论命惟以月令用神为主，然亦须配气候而互参之"
+          },
+          {
+            "id": "DV-D32",
+            "locator": "十干分論 (일간 × 태어난 달마다 조후 용신)"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-johu-auxiliary",
+        "title": "억부 용신이 조후의 보조 천간과 겹친다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "johu-auxiliary"
+        },
+        "then": {
+          "statement": "억부 용신은 조후의 으뜸 천간과 다르지만, 『窮通寶鑑』이 그 달에 돕는 글자(보조)로 든 천간과 같은 오행이다. 두 기준이 완전히 갈리지는 않는다.",
+          "easy": "두 기준의 첫째 답은 다르지만, 힘을 맞추는 기운이 계절을 맞추는 데도 보조로 쓰여요.",
+          "tags": [
+            "yongsin",
+            "eokbu",
+            "johu"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D32",
+            "locator": "十干分論 (주·보조 천간: 先·為用은 주, 次之·佐·輔는 보조)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 然亦须配气候而互参之"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-conflict",
+        "title": "억부와 조후가 부딪힌다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "conflict"
+        },
+        "then": {
+          "statement": "조후의 으뜸 천간이 억부로 보면 기신이나 구신에 해당한다. 『子平真诠』은 상관이 정관을 보면 해롭지만 금수 상관은 조후가 급해 오히려 정관을 쓴다고 하여, 계절이 크게 치우치면 조후를 앞세우기도 한다. 어느 쪽을 앞세울지는 학파와 원국 전체를 함께 보고 정하므로 두 결과를 모두 보인다.",
+          "easy": "힘을 맞추는 기준과 온도를 맞추는 기준이 서로 반대쪽을 가리켜요. 옛 책도 계절이 아주 치우치면 온도를 먼저 맞추기도 해서, 두 결과를 함께 보여 드려요.",
+          "tags": [
+            "yongsin",
+            "eokbu",
+            "johu",
+            "conflict"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 非官之不畏夫伤，而调候为急，权而用之也 (伤官见官 金水)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「十一、闲神」 任氏曰 (喜神·忌神·仇神·闲神)"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-johu-favorable",
+        "title": "조후 용신이 억부로도 희신이다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "johu-favorable"
+        },
+        "then": {
+          "statement": "두 기준이 다른 오행을 들지만, 조후의 으뜸 천간이 억부로 보아도 용신을 돕는 희신이다. 서로 돕는 관계라 함께 쓸 수 있다.",
+          "easy": "두 기준의 답은 다르지만, 계절을 맞추는 기운이 힘을 맞추는 기운을 도와줘요.",
+          "tags": [
+            "yongsin",
+            "eokbu",
+            "johu"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「十一、闲神」 任氏曰 (喜神·忌神·仇神·闲神)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 然亦须配气候而互参之"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-different",
+        "title": "억부와 조후가 서로 다른 것을 본다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "different"
+        },
+        "then": {
+          "statement": "억부 용신은 조후 천간에 들지 않고, 조후의 으뜸 천간은 억부로 보면 한신(크게 거스르지도 돕지도 않는 기운)이다. 두 기준이 각각 다른 문제(힘의 균형, 계절의 온도)를 본다.",
+          "easy": "힘을 맞추는 기준과 온도를 맞추는 기준이 서로 다른 기운을 골랐어요. 둘은 크게 부딪치지 않아요.",
+          "tags": [
+            "yongsin",
+            "eokbu",
+            "johu"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「十一、闲神」 任氏曰 (喜神·忌神·仇神·闲神)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 论命惟以月令用神为主，然亦须配气候而互参之"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-eokbu-held",
+        "title": "특수 구조라 조후만 참고로 보인다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "eokbu-held"
+        },
+        "then": {
+          "statement": "종격·전왕·화기 같은 특수 구조로 보여 억부 용신을 보류했다. 조후 용신은 일간과 태어난 달로만 정하므로 참고로 함께 보이지만, 특수 구조의 용신은 따로 따져야 한다.",
+          "easy": "일반적인 방법으로 보기 어려운 특별한 구조라 힘을 맞추는 용신은 정하지 않았어요. 계절 기준만 참고로 보여 드려요.",
+          "tags": [
+            "yongsin",
+            "johu",
+            "special-structure"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「从象」 原注 (真从)"
+          },
+          {
+            "id": "DV-D32",
+            "locator": "十干分論 (일간 × 태어난 달마다 조후 용신)"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "yongsin-relation-eokbu-undecided",
+        "title": "중화에 가까워 조후만 참고로 보인다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.yongsin.relation",
+          "op": "eq",
+          "value": "eokbu-undecided"
+        },
+        "then": {
+          "statement": "강약이 중화에 가까워 억부 용신을 단정하지 않았다. 조후 용신은 강약과 상관없이 일간과 태어난 달로 정하므로 참고로 함께 보인다.",
+          "easy": "힘이 한쪽으로 크게 기울지 않아 힘을 맞추는 용신은 정하지 않았어요. 계절 기준만 참고로 보여 드려요.",
+          "tags": [
+            "yongsin",
+            "johu"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D32",
+            "locator": "十干分論 (일간 × 태어난 달마다 조후 용신)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论用神配气候得失」(14) 然亦须配气候而互参之"
+          }
+        ],
+        "references": []
+      }
+    ]
   }
 ];

@@ -1,4 +1,4 @@
-import { getTableRows, type SolarTermRow } from '@yeoksul/knowledge';
+import { getTableRows, type MonthHalf, type SolarTermRow } from '@yeoksul/knowledge';
 
 import type { UtcInstant } from '../types/calendar';
 import { SOLAR_TERM_TABLE } from '../generated/solar-term-table';
@@ -134,6 +134,14 @@ export function jeolOnOrBefore(instant: UtcInstant): SolarTermMoment {
     if (moment.term.kind === 'jeol') return moment;
   }
   throw new RangeError('절입 시각 표의 첫 절보다 앞입니다');
+}
+
+/**
+ * 순간이 그달의 앞 보름(절입 ~ 중기 전)인지 뒤 보름(중기 ~ 다음 절입 전)인지 (T3.8 조후 칸 나누기).
+ * 중기 순간과 같으면 뒤 보름이다.
+ */
+export function monthHalfOf(instant: UtcInstant): MonthHalf {
+  return momentAt(lastIndexAtOrBefore(instant)).term.kind === 'jeol' ? 'early' : 'late';
 }
 
 /** 순간 뒤의 첫 '절' (경계 안내·대운) */

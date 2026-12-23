@@ -1,7 +1,14 @@
 import { z } from 'zod';
 
 import { kebabIdSchema } from '../common';
-import { BRANCHES, STEMS, TEN_GOD_GROUPS, YONGSIN_ABUNDANCES, YONGSIN_ROLES } from '../constants';
+import {
+  BRANCHES,
+  MONTH_HALVES,
+  STEMS,
+  TEN_GOD_GROUPS,
+  YONGSIN_ABUNDANCES,
+  YONGSIN_ROLES,
+} from '../constants';
 import { defineRowSchema } from '../table';
 
 /**
@@ -46,6 +53,13 @@ export const JOHU_TEXT_SCOPES = ['month', 'season'] as const;
  * 조후 용신 (johu-yongsin, T3.5): 『窮通寶鑑』 일간 10 × 월령 12 = 120칸.
  * 주(primary)·보조(auxiliary) 천간은 원문 순서를 지킨다. 조건절(若·如·或…)의 천간은 넣지 않고 note에 적는다.
  */
+/** 조후 칸의 보름 하나: 원문이 그달 중기 앞뒤로 용신을 나눠 들 때 (T3.8) */
+const johuHalfSchema = z.strictObject({
+  primary: z.array(z.enum(STEMS)).min(1),
+  auxiliary: z.array(z.enum(STEMS)),
+  quote: z.string().min(1),
+});
+
 export const johuYongsinRowSchema = defineRowSchema({
   dayStem: z.enum(STEMS),
   monthBranch: z.enum(BRANCHES),
@@ -60,6 +74,11 @@ export const johuYongsinRowSchema = defineRowSchema({
   locator: z.string().min(1),
   /** 판단 근거가 된 원문 구절 (여럿이면 … 로 잇는다) */
   quote: z.string().min(1),
+  /**
+   * 그달 중기(中氣) 앞 보름(early)·뒤 보름(late)의 용신 (T3.8). 날짜를 알면 이것을 쓰고,
+   * 모르면 primary·auxiliary(앞 보름 위주로 합친 값)를 쓴다
+   */
+  halves: z.record(z.enum(MONTH_HALVES), johuHalfSchema).optional(),
 });
 
 export type EokbuYongsinRow = z.output<typeof eokbuYongsinRowSchema>;

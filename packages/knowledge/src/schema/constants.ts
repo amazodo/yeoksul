@@ -82,6 +82,24 @@ export const SPECIAL_STRUCTURE_RULES = [
   'hwagi',
 ] as const;
 
+/** 한 달의 보름: 절입부터 중기 전까지(early) / 중기부터 다음 절입 전까지(late) (T3.8 조후 칸 나누기) */
+export const MONTH_HALVES = ['early', 'late'] as const;
+
+/**
+ * 억부 용신과 조후 용신의 관계 (T3.8, FR-YS-04).
+ * same 조후 주용신과 같은 오행 / johu-auxiliary 조후 보조와 같은 오행 / conflict 조후 주용신이 억부의 기신·구신 /
+ * johu-favorable 조후 주용신이 억부의 희신 / different 그 밖 / eokbu-held 특수 구조 보류 / eokbu-undecided 중화 보류
+ */
+export const YONGSIN_RELATIONS = [
+  'same',
+  'johu-auxiliary',
+  'conflict',
+  'johu-favorable',
+  'different',
+  'eokbu-held',
+  'eokbu-undecided',
+] as const;
+
 /** 격의 성패 규칙 행 종류 (T3.6, gyeokguk-outcomes): 성격 / 패격 / 패격을 구하는 구응 */
 export const GYEOKGUK_OUTCOME_KINDS = ['formed', 'broken', 'rescue'] as const;
 
@@ -270,6 +288,8 @@ export type Stem = (typeof STEMS)[number];
 export type GyeokgukSelectionStep = (typeof GYEOKGUK_SELECTION_STEPS)[number];
 export type GyeokgukOutcomeKind = (typeof GYEOKGUK_OUTCOME_KINDS)[number];
 export type SpecialStructureRule = (typeof SPECIAL_STRUCTURE_RULES)[number];
+export type MonthHalf = (typeof MONTH_HALVES)[number];
+export type YongsinRelation = (typeof YONGSIN_RELATIONS)[number];
 export type Branch = (typeof BRANCHES)[number];
 export type FiveElement = (typeof FIVE_ELEMENTS)[number];
 export type YinYang = (typeof YIN_YANG)[number];

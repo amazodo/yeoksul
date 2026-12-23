@@ -21,10 +21,15 @@ function pillarsOf(year: string, month: string, day: string, hour: string | null
   return { year: g(year), month: g(month), day: g(day), hour: hour === null ? null : g(hour) };
 }
 
-/** 원국에서 걸리는 규칙 카드 ID */
+/** 원국 구조 카드 (chart-structure 묶음, T2.8). 용신 비교 카드(T3.8)는 yongsin-comparison.test.ts */
+const CHART_STRUCTURE_CARDS = listRuleCards().filter((card) =>
+  card.then.tags.includes('chart-structure'),
+);
+
+/** 원국에서 걸리는 원국 구조 규칙 카드 ID */
 function matchedIds(pillars: FourPillars): string[] {
   const facts = chartFacts(pillars, analyzeChart(pillars));
-  return matchRuleCards(listRuleCards(), facts).map((card) => card.id);
+  return matchRuleCards(CHART_STRUCTURE_CARDS, facts).map((card) => card.id);
 }
 
 describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
@@ -35,6 +40,8 @@ describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
       'chart.dayMaster.element': 'wood',
       // 寅월 녹왕 5 + 亥 장생 2.5 + 辰 여기 1.5 = 9 대 庚·戊·庚 3 + 申 2 + 辰 2 = 7 → 0.5625
       'chart.dayMaster.strength': 'strong',
+      // 억부는 비겁이 센 신강이라 금(관성), 조후(乙 寅월)는 丙: 화는 억부의 구신이라 부딪힘 (T3.8)
+      'chart.yongsin.relation': 'conflict',
       'chart.elements.wood': 2,
       'chart.elements.fire': 0,
       'chart.elements.earth': 2,

@@ -2312,7 +2312,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "id": "johu-yongsin",
       "variant": "default",
       "title": "조후 용신",
-      "description": "일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다.",
+      "description": "일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다. 그달 중기(中氣) 앞뒤로 용신을 나눠 든 3칸(乙 午·酉월, 癸 辰월)은 halves에 보름별 값을 두고, 날짜를 모르면 primary·auxiliary를 쓴다(T3.8).",
       "rows": [
         {
           "dayStem": "甲",
@@ -2552,6 +2552,30 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "scope": "month",
           "locator": "論乙木 · 三夏乙木 · 五月乙木",
           "quote": "上半月屬陽，仍用癸水 … 下半月屬陰，三伏生寒，丙癸齊用",
+          "halves": {
+            "early": {
+              "primary": [
+                "癸"
+              ],
+              "auxiliary": [
+                "丙",
+                "庚",
+                "辛"
+              ],
+              "quote": "上半月屬陽，仍用癸水"
+            },
+            "late": {
+              "primary": [
+                "丙",
+                "癸"
+              ],
+              "auxiliary": [
+                "庚",
+                "辛"
+              ],
+              "quote": "下半月屬陰，三伏生寒，丙癸齊用"
+            }
+          },
           "note": "앞 보름은 癸, 뒤 보름은 丙癸를 함께 쓴다. 庚辛은 三夏乙木 끝 줄(耑用癸水，丙火酌用，庚辛次之)에서 붙였다."
         },
         {
@@ -2594,6 +2618,24 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "scope": "month",
           "locator": "論乙木 · 三秋乙木 · 八月乙木",
           "quote": "耑用癸水以滋桂萼",
+          "halves": {
+            "early": {
+              "primary": [
+                "癸"
+              ],
+              "auxiliary": [],
+              "quote": "在白露之後，桂蕊未開，耑用癸水以滋桂萼"
+            },
+            "late": {
+              "primary": [
+                "丙"
+              ],
+              "auxiliary": [
+                "癸"
+              ],
+              "quote": "若秋分後，桂花已開，卻喜向陽，又宜用丙，癸水次之"
+            }
+          },
           "note": "秋分 뒤에는 丙을 먼저, 癸를 다음에 쓴다. 앞 보름에 癸가 없으면 壬(조건)."
         },
         {
@@ -3834,6 +3876,25 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "scope": "month",
           "locator": "論癸水 · 三春癸水 · 三月癸水",
           "quote": "清明後、火氣未熾，專用丙火 … 穀雨後，雖用丙火，尚宜辛甲佐之",
+          "halves": {
+            "early": {
+              "primary": [
+                "丙"
+              ],
+              "auxiliary": [],
+              "quote": "清明後、火氣未熾，專用丙火"
+            },
+            "late": {
+              "primary": [
+                "丙"
+              ],
+              "auxiliary": [
+                "辛",
+                "甲"
+              ],
+              "quote": "穀雨後，雖用丙火，尚宜辛甲佐之"
+            }
+          },
           "note": "清明 뒤(앞 보름)는 丙만, 穀雨 뒤는 辛甲으로 돕는다."
         },
         {
