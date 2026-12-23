@@ -2,6 +2,7 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
@@ -31,6 +32,10 @@ function useBirthForm() {
     defaultValues:
       entry === null ? EMPTY_BIRTH_FORM_VALUES : formValuesOf(entry.input, entry.placeCode),
   });
+  // 결과 화면 코드(용어집 포함)를 첫 화면이 그려진 뒤 미리 받아 둔다. 입력값은 담기지 않는 GET이다 (T2.7)
+  useEffect(() => {
+    router.prefetch(RESULT_PATH);
+  }, [router]);
   const onSubmit = form.handleSubmit((result) => {
     setEntry(result);
     router.push(RESULT_PATH);

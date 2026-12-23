@@ -1,14 +1,14 @@
 /**
  * 지식 데이터 검증·생성 명령.
  *   pnpm knowledge:check     검증 + 생성 파일이 최신인지 확인 (실패 시 종료 코드 1)
- *   pnpm knowledge:generate  검증을 통과하면 src/generated/knowledge.ts를 다시 만든다
+ *   pnpm knowledge:generate  검증을 통과하면 src/generated/knowledge.ts(표·프로파일)와 glossaries.ts(용어집)를 다시 만든다
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import {
   extractSourceIds,
-  renderKnowledgeModule,
+  renderKnowledgeModules,
   validateKnowledge,
   type SourceFile,
   type ValidationIssue,
@@ -16,7 +16,7 @@ import {
 import { PACKAGE_DIR, readResourceTexts, reportIssues, toDisplayPath } from './cli-common';
 
 const DATA_DIR = join(PACKAGE_DIR, 'data');
-const GENERATED_FILE = join(PACKAGE_DIR, 'src', 'generated', 'knowledge.ts');
+const GENERATED_DIR = join(PACKAGE_DIR, 'src', 'generated');
 const WRITE_FLAG = '--write';
 const YAML_EXTENSIONS = ['.yaml', '.yml'];
 
@@ -30,12 +30,15 @@ function readDataFiles(): SourceFile[] {
     .map((path) => ({ path: toDisplayPath(path), text: readFileSync(path, 'utf8') }));
 }
 
+/** 생성 파일 경로와 내용 */
+type GeneratedFile = readonly [path: string, source: string];
+
 /** 생성 파일이 최신이 아니면 오류 한 건을 돌려준다 (줄바꿈 차이는 무시) */
-function checkGeneratedFresh(rendered: string): ValidationIssue[] {
-  const current = existsSync(GENERATED_FILE) ? readFileSync(GENERATED_FILE, 'utf8') : '';
+function checkGeneratedFresh([path, rendered]: GeneratedFile): ValidationIssue[] {
+  const current = existsSync(path) ? readFileSync(path, 'utf8') : '';
   if (current.replace(/\r\n/g, '\n') === rendered) return [];
   const message = '생성 파일이 최신이 아닙니다. pnpm knowledge:generate를 실행하세요';
-  return [{ file: toDisplayPath(GENERATED_FILE), path: '', code: 'STALE_GENERATED', message }];
+  return [{ file: toDisplayPath(path), path: '', code: 'STALE_GENERATED', message }];
 }
 
 /** 명령 진입점 */
@@ -44,12 +47,18 @@ function main(): void {
   const files = readDataFiles();
   const knownSourceIds = extractSourceIds(readResourceTexts());
   const { bundle, issues } = validateKnowledge(files, { knownSourceIds });
-  const rendered = renderKnowledgeModule(bundle);
+  const modules = renderKnowledgeModules(bundle);
+  const generated: GeneratedFile[] = [
+    [join(GENERATED_DIR, 'knowledge.ts'), modules.core],
+    [join(GENERATED_DIR, 'glossaries.ts'), modules.glossaries],
+  ];
   if (issues.length === 0 && shouldWrite) {
-    writeFileSync(GENERATED_FILE, rendered, 'utf8');
-    process.stdout.write(`생성: ${toDisplayPath(GENERATED_FILE)}\n`);
+    for (const [path, source] of generated) {
+      writeFileSync(path, source, 'utf8');
+      process.stdout.write(`생성: ${toDisplayPath(path)}\n`);
+    }
   }
-  if (!shouldWrite) issues.push(...checkGeneratedFresh(rendered));
+  if (!shouldWrite) issues.push(...generated.flatMap(checkGeneratedFresh));
   const summary = `지식 데이터 ${String(files.length)}개 파일 · 자료 ID ${String(knownSourceIds.size)}개 · 오류 ${String(issues.length)}건`;
   reportIssues(issues, summary);
   process.exitCode = issues.length > 0 ? 1 : 0;

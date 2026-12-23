@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { KNOWLEDGE } from './generated/knowledge';
+import { KNOWLEDGE } from './knowledge';
 import { BRANCHES, SINSAL_IDS, STEMS } from './schema/constants';
 import { getTableRows } from './tables';
 

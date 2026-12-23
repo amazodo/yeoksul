@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { buildBundle } from './bundle';
-import { renderKnowledgeModule } from './generate';
+import { renderKnowledgeModules } from './generate';
 import { formatPath, joinPath } from './issues';
 import { validateKnowledge } from './validate';
 
@@ -15,13 +15,16 @@ entries:
 `;
 }
 
-describe('renderKnowledgeModule', () => {
-  it('빈 묶음도 타입이 붙은 모듈로 만든다', () => {
-    const source = renderKnowledgeModule(buildBundle([]));
-    expect(source).toContain('// 자동 생성 파일');
-    expect(source).toContain("import type { KnowledgeBundle } from '../schema';");
-    expect(source).toContain('export const KNOWLEDGE: KnowledgeBundle = {');
-    expect(source.endsWith('};\n')).toBe(true);
+describe('renderKnowledgeModules', () => {
+  it('빈 묶음도 타입이 붙은 모듈 두 개(표·프로파일, 용어집)로 만든다', () => {
+    const { core, glossaries } = renderKnowledgeModules(buildBundle([]));
+    expect(core).toContain('// 자동 생성 파일');
+    expect(core).toContain("import type { KnowledgeCore } from '../schema';");
+    expect(core).toContain('export const KNOWLEDGE_CORE: KnowledgeCore = {');
+    expect(core).not.toContain('glossaries');
+    expect(core.endsWith('};\n')).toBe(true);
+    expect(glossaries).toContain("import type { GlossaryDocument } from '../schema';");
+    expect(glossaries).toContain('export const GLOSSARIES: GlossaryDocument[] = [];');
   });
 
   it('파일 순서와 관계없이 같은 결과를 만든다 (결정론)', () => {
@@ -41,7 +44,7 @@ describe('renderKnowledgeModule', () => {
       options,
     );
     expect(forward.issues).toEqual([]);
-    expect(renderKnowledgeModule(forward.bundle)).toBe(renderKnowledgeModule(backward.bundle));
+    expect(renderKnowledgeModules(forward.bundle)).toEqual(renderKnowledgeModules(backward.bundle));
     expect(forward.bundle.glossaries.map((document) => document.id)).toEqual(['alpha', 'beta']);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { KNOWLEDGE } from './generated/knowledge';
+import { KNOWLEDGE } from './knowledge';
 import {
   BRANCH_DESTRUCTIONS_VARIANTS,
   BRANCHES,

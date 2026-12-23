@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), Phase 2 TASK 정의 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.7 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -233,7 +233,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm test` | Vitest 단위 테스트 |
 | `pnpm format` | Prettier 자동 정리 |
 | `pnpm knowledge:check` | 지식 데이터 검증 (출처 자료 ID·스키마·참조) + 생성 파일 최신 여부 |
-| `pnpm knowledge:generate` | 지식 데이터 YAML → `packages/knowledge/src/generated/knowledge.ts` 생성 |
+| `pnpm knowledge:generate` | 지식 데이터 YAML → `packages/knowledge/src/generated/knowledge.ts`(표·프로파일)·`glossaries.ts`(용어집) 생성 |
 | `pnpm reference:check` | 기준 데이터(`data/reference/`) 메타·출처·체크섬·CSV 형식 검사 |
 | `pnpm reference:collect:lunar` 등 | 기준 데이터 재수집 (`:lunar`·`:solar-terms`는 API 인증키 필요, `:timezone`은 내장 tzdata, `:places`는 `raw/`에 둔 기상청 xlsx) |
 | `pnpm solar-terms:generate` | 절입 시각 표 다시 만들기 (`solar-terms:check`는 최신 여부 확인, `pnpm check`에 포함) |
@@ -317,6 +317,7 @@ yeoksul/
 - [x] T1.15 원국 분석·용어 풀이 — 십신·지장간·12운성(전문가 원국표), 합·충·형·파·해·공망, 신살은 참고 정보로 분리, 모든 풀이에 근거 자료 ID, 판단 문장 없음 ([기록](docs/tasks/T1.15-chart-reading.md))
 - [x] T1.14 M1 통합 검증·회고 — 골든 테스트 128개, iPhone·Pixel 에뮬레이션, 모바일 LCP 2.25초, Phase 2 TASK 9개 추가 ([기록](docs/tasks/T1.14-m1-review.md))
 - [x] **M1 정확한 사주 달성** (2026-12-23)
+- [x] T2.7 첫 화면 줄이기 — 웹폰트 CSS 119→60 KB(굵기 400만), 용어집을 결과 화면으로 분리, `/` LCP 2.25→1.44초 ([기록](docs/tasks/T2.7-first-load.md))
 
 ### 확정된 결정 사항
 

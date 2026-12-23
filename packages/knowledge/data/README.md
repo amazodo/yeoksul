@@ -1,6 +1,6 @@
 # 지식 데이터 작성 안내
 
-이 폴더의 YAML 파일이 지식 데이터의 **원본**입니다. `pnpm knowledge:generate`를 실행하면 검증을 통과한 데이터가 `src/generated/knowledge.ts`로 만들어지고, 엔진과 웹은 그 파일만 씁니다.
+이 폴더의 YAML 파일이 지식 데이터의 **원본**입니다. `pnpm knowledge:generate`를 실행하면 검증을 통과한 데이터가 `src/generated/knowledge.ts`(표·규칙 카드·학파 프로파일)와 `src/generated/glossaries.ts`(용어집)로 만들어지고, 엔진과 웹은 그 파일만 씁니다. 용어집은 `@yeoksul/knowledge/glossary`로 따로 불러옵니다 (입력 화면 첫 JS에 싣지 않으려고).
 
 ## 폴더
 

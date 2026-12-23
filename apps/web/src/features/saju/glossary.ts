@@ -1,8 +1,9 @@
-import { KNOWLEDGE, type Citation, type GlossaryEntry } from '@yeoksul/knowledge';
+import type { Citation, GlossaryEntry } from '@yeoksul/knowledge';
+import { GLOSSARIES } from '@yeoksul/knowledge/glossary';
 
-/** 지식 데이터 용어집 전체 (ID → 항목) */
+/** 지식 데이터 용어집 전체 (ID → 항목). 결과 화면에서만 불러 입력 화면 첫 JS에 싣지 않는다 (T2.7) */
 const ENTRIES = new Map(
-  KNOWLEDGE.glossaries.flatMap((document) => document.entries).map((entry) => [entry.id, entry]),
+  GLOSSARIES.flatMap((document) => document.entries).map((entry) => [entry.id, entry]),
 );
 
 /** 용어집 항목. 없는 ID면 프로그래밍 오류다 */

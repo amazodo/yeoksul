@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { KNOWLEDGE } from './index';
+import { KNOWLEDGE } from './knowledge';
 
 // T0.3 용어집 1차 범위 (PLAN 4.2) — 출처 미확보로 제외한 용어는 docs/tasks/T0.3-glossary.md 참고
 const REQUIRED_TERM_IDS = [

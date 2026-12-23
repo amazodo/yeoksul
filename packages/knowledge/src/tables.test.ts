@@ -12,7 +12,7 @@ import {
   TWELVE_STAGES,
   TWELVE_STAGES_VARIANTS,
 } from './schema/constants';
-import { KNOWLEDGE } from './generated/knowledge';
+import { KNOWLEDGE } from './knowledge';
 import { getTableRows } from './tables';
 
 const stems = getTableRows('heavenly-stems');

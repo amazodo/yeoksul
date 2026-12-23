@@ -25,7 +25,7 @@
 4. **테이블은 문헌·학파별 변형을 `variant`로 구분**한다. 참조는 `table-id@variant`로 쓴다.
 5. **테이블 행 스키마 등록부**: 테이블마다 행 스키마를 등록해야 검증을 통과한다. 행이 아무 모양이나 들어가는 것을 막는다.
 6. **문서 사이 검사**: ID 중복, 학파 프로파일 → 테이블, 용어 → 관련 용어, 규칙 카드 → 학파 프로파일 참조.
-7. **생성 파일은 커밋**한다 (`src/generated/knowledge.ts`). 같은 입력이면 같은 출력이 나오도록 정렬한다. `pnpm knowledge:check`는 생성 파일이 최신이 아니면 실패한다 (`STALE_GENERATED`). 따라서 원본만 고치고 생성을 잊는 일을 막는다.
+7. **생성 파일은 커밋**한다 (`src/generated/knowledge.ts`: 표·규칙 카드·학파 프로파일, `src/generated/glossaries.ts`: 용어집 — T2.7에서 첫 화면 JS를 줄이려고 나눔). 같은 입력이면 같은 출력이 나오도록 정렬한다. `pnpm knowledge:check`는 생성 파일이 최신이 아니면 실패한다 (`STALE_GENERATED`). 따라서 원본만 고치고 생성을 잊는 일을 막는다.
 8. **패키지 진입점은 데이터와 타입만** 내보낸다. Zod 런타임은 `@yeoksul/knowledge/schema`, 검증기는 `@yeoksul/knowledge/validation`으로 분리해 브라우저 번들에 들어가지 않게 한다.
 9. 패키지 소스(`packages/*/src`)에서는 Node 전용 모듈 import를 린트로 금지한다. 파일 입출력은 `scripts/`에서만 한다.
 
