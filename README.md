@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.13·T1.15 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), Phase 2 TASK 정의 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -315,6 +315,8 @@ yeoksul/
 - [x] T1.12 입력 폼 — 양력/음력·윤달·시각 모름·성별·출생지 검색, 없는 날짜·범위 밖 이유 설명, 360px 한 화면, 입력값은 메모리에만 ([기록](docs/tasks/T1.12-birth-form.md))
 - [x] T1.13 원국표 화면 + 모드 전환 — 원국표(음양·오행)·오행 분포, 경계 출생 이유와 후보, 전문가 모드 계산 과정, 360px 가로 스크롤 없음, 계산 1초 이내 ([기록](docs/tasks/T1.13-saju-chart.md))
 - [x] T1.15 원국 분석·용어 풀이 — 십신·지장간·12운성(전문가 원국표), 합·충·형·파·해·공망, 신살은 참고 정보로 분리, 모든 풀이에 근거 자료 ID, 판단 문장 없음 ([기록](docs/tasks/T1.15-chart-reading.md))
+- [x] T1.14 M1 통합 검증·회고 — 골든 테스트 128개, iPhone·Pixel 에뮬레이션, 모바일 LCP 2.25초, Phase 2 TASK 9개 추가 ([기록](docs/tasks/T1.14-m1-review.md))
+- [x] **M1 정확한 사주 달성** (2026-12-23)
 
 ### 확정된 결정 사항
 

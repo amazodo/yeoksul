@@ -12,6 +12,8 @@ const SERVER_TIMEOUT_MS = 240_000;
  */
 export default defineConfig({
   testDir: './e2e',
+  // 기기 에뮬레이션은 따로 돈다 (playwright.devices.config.ts)
+  testIgnore: 'devices.spec.ts',
   reporter: [['list']],
   use: { baseURL: `http://localhost:${String(PORT)}`, ...devices['Desktop Chrome'] },
   webServer: {
