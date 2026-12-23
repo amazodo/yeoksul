@@ -44,6 +44,12 @@
 | OT-B10 | 금낭경 · 청오경 | 곽박 · 청오선생 원저 | - | 금낭경: 동진 곽박의 형기풍수서. 청오경: 한대 청오선생 논술 | [교보문고](http://www.kyobobook.co.kr/product/detailViewKor.laf?mallGb=KOR&ejkGb=KOR&barcode=9788970300757) · [예스24](https://www.yes24.com/Product/Goods/1773110) | 역주자는 링크 확인 |
 | OT-B11 | 신청오경과 금낭경 | 강환웅 역주 | 현자, 2008 | 직역 위주 기존 번역을 보완한 해설 | [교보문고](http://www.kyobobook.co.kr/product/detailViewKor.laf?ejkGb=KOR&mallGb=KOR&barcode=9788995186886) | |
 
+### 해몽 (꿈풀이) — 2026-12-23 사용자 제공
+
+| ID | 서명 | 저자 / 역자 | 출판사 · 연도 | 내용 · 활용 포인트 | 출처 | 비고 |
+| --- | --- | --- | --- | --- | --- | --- |
+| OT-B12 | 해몽비법 | 김선풍 | 국일문학사 | 꿈 해몽의 원리와 주제별(하늘·기상 등) 꿈풀이 | 사용자 제공 로컬 파일 `reference/` (저장소에 올리지 않음) | v1·로드맵 범위 밖 (해몽은 계획에 없음) |
+
 ---
 
 ## 2순위 — 카페·전문가 (C)
