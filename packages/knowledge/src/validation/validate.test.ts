@@ -128,7 +128,7 @@ cards:
     when:
       all:
         - { fact: chart.dayMaster.element, op: eq, value: wood }
-        - not: { fact: chart.strength, op: eq, value: weak }
+        - not: { fact: chart.elements.wood, op: lte, value: 1 }
     then:
       statement: 목 기운이 강한 경향이 있다
       tags: [personality]
@@ -261,6 +261,38 @@ describe('validateKnowledge — 중복과 참조', () => {
     expect(codesWithPaths(run({ 'g.yaml': yaml }))).toEqual([
       ['UNKNOWN_GLOSSARY_REFERENCE', 'entries[0].related[0]'],
     ]);
+  });
+
+  it('규칙 카드 조건은 등록된 사실과 그 값 종류에 맞아야 한다 (T2.8)', () => {
+    const unknown = ruleCardsWith('common').replace(
+      'chart.elements.wood, op: lte',
+      'chart.strength, op: lte',
+    );
+    expect(codesWithPaths(run({ 'r.yaml': unknown }))).toEqual([
+      ['UNKNOWN_RULE_FACT', 'cards[0].when.all[1].not.fact'],
+    ]);
+    const cases = [
+      ['{ fact: chart.elements.wood, op: in, value: [wood] }', 'in을 수에'],
+      ['{ fact: chart.elements.wood, op: gte, value: 9 }', '범위 밖'],
+      ['{ fact: chart.elements.wood, op: gte, value: 1.5 }', '정수 아님'],
+      ['{ fact: chart.hourKnown, op: gte, value: true }', '참·거짓에 gte'],
+      ['{ fact: chart.dayMaster.element, op: eq, value: tree }', '없는 오행'],
+      ['{ fact: chart.dayMaster.element, op: in, value: [] }', '빈 목록'],
+    ] as const;
+    for (const [condition, label] of cases) {
+      const yaml = ruleCardsWith('common').replace(
+        '{ fact: chart.dayMaster.element, op: eq, value: wood }',
+        condition,
+      );
+      expect(codesWithPaths(run({ 'r.yaml': yaml })), label).toEqual([
+        ['RULE_FACT_VALUE', 'cards[0].when.all[0]'],
+      ]);
+    }
+    const inList = ruleCardsWith('common').replace(
+      'op: eq, value: wood }',
+      'op: in, value: [wood, fire] }',
+    );
+    expect(run({ 'r.yaml': inList }).issues).toEqual([]);
   });
 
   it("규칙 카드의 학파는 'common' 또는 실제 프로파일이어야 한다", () => {

@@ -5,6 +5,7 @@ import { sortIssues, type ValidationIssue } from './issues';
 import { parseKnowledgeFile, type ParsedDocument } from './parse';
 import { checkProvenance } from './provenance';
 import { checkCrossReferences, checkDuplicates } from './references';
+import { checkRuleFacts } from './rule-facts';
 import { validateTableRows, type RowSchemaRegistry } from './table-rows';
 
 /** 검증할 파일: 표시용 경로와 내용 */
@@ -59,6 +60,7 @@ export function validateKnowledge(
   const { parsedDocuments, issues } = parseAll(files, options.rowSchemas ?? TABLE_ROW_SCHEMAS);
   for (const parsed of parsedDocuments) {
     issues.push(...checkProvenance(parsed, options.knownSourceIds));
+    issues.push(...checkRuleFacts(parsed));
   }
   issues.push(...checkDuplicates(parsedDocuments));
   issues.push(...checkCrossReferences(parsedDocuments));

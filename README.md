@@ -184,7 +184,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q2-q4-q6.md` | 미결 사항 Q2·Q4·Q6 제안 (근거 포함) | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0·1 TASK) | 📝 초안 0.1 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.3~T2.7 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.3~T2.8 완료 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
 ### 6.2 TASK 수행 절차
@@ -322,6 +322,7 @@ yeoksul/
 - [x] T2.4 지장간 포함 오행 분포 — 본기 위주(『명리약언』) 기본값, '천간·지지 / 지장간 포함' 전환, 일수 비율은 프로파일 대안 ([기록](docs/tasks/T2.4-element-hidden-stems.md))
 - [x] T2.5 출생 시각 '대략' — 입력 폼 '대략(±10분)' 체크, 시진·자시·절입 경계 판정 폭 10분, 입력 폼 360px 한 화면 유지 ([기록](docs/tasks/T2.5-approximate-time.md))
 - [x] T2.6 전문가 설정 화면 — 학파 프로파일(사령파 추가)·자시·진태양시를 바꾸면 다시 계산, 계산 설정만 기억, '기본 설정과 다름' 두 모드 표시 ([기록](docs/tasks/T2.6-expert-settings.md))
+- [x] T2.8 규칙 카드 첫 묶음 — 원국 구조 18장(오행·십신 묶음 많음·없음), 조건 사실 이름 검사, 엔진 카드 판정 ([기록](docs/tasks/T2.8-rule-cards-structure.md))
 
 ### 확정된 결정 사항
 

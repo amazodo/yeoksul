@@ -10,6 +10,7 @@ export * from './rows/sinsal';
 export * from './rows/ten-gods';
 export * from './rows/twelve-stages';
 export * from './rule-card';
+export * from './rule-facts';
 export * from './school-profile';
 export * from './table';
 export * from './table-rows';

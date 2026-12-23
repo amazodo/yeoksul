@@ -23,5 +23,5 @@ export interface KnowledgeBundle {
   schoolProfiles: SchoolProfileDocument[];
 }
 
-/** 용어집을 뺀 묶음: 계산에 쓰는 표·규칙 카드·학파 프로파일 (generated/knowledge.ts의 형태) */
-export type KnowledgeCore = Omit<KnowledgeBundle, 'glossaries'>;
+/** 용어집·규칙 카드를 뺀 묶음: 계산에 쓰는 표·학파 프로파일 (generated/knowledge.ts의 형태) */
+export type KnowledgeCore = Omit<KnowledgeBundle, 'glossaries' | 'ruleCards'>;

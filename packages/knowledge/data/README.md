@@ -1,6 +1,6 @@
 # 지식 데이터 작성 안내
 
-이 폴더의 YAML 파일이 지식 데이터의 **원본**입니다. `pnpm knowledge:generate`를 실행하면 검증을 통과한 데이터가 `src/generated/knowledge.ts`(표·규칙 카드·학파 프로파일)와 `src/generated/glossaries.ts`(용어집)로 만들어지고, 엔진과 웹은 그 파일만 씁니다. 용어집은 `@yeoksul/knowledge/glossary`로 따로 불러옵니다 (입력 화면 첫 JS에 싣지 않으려고).
+이 폴더의 YAML 파일이 지식 데이터의 **원본**입니다. `pnpm knowledge:generate`를 실행하면 검증을 통과한 데이터가 `src/generated/knowledge.ts`(표·학파 프로파일), `src/generated/glossaries.ts`(용어집), `src/generated/rule-cards.ts`(규칙 카드)로 만들어지고, 엔진과 웹은 그 파일만 씁니다. 용어집은 `@yeoksul/knowledge/glossary`, 규칙 카드는 `@yeoksul/knowledge/rules`로 따로 불러옵니다 (입력 화면 첫 JS에 문장을 싣지 않으려고).
 
 ## 폴더
 
@@ -9,7 +9,7 @@
 | `glossary/` | `glossary` | 용어집 |
 | `tables/` | `table` | 기초 테이블 (간지, 지장간, 12운성, 합충 등) |
 | `profiles/` | `schoolProfile` | 학파 프로파일 |
-| `rules/` | `ruleCards` | 해석 규칙 카드 |
+| `rules/` | `ruleCards` | 해석 규칙 카드. 조건의 사실 이름은 `src/schema/rule-facts.ts`(RULE_FACTS)에 있는 것만 쓴다 (T2.8) |
 
 폴더는 정리용이며, 종류는 파일 안의 `kind`로 정해집니다. 한 파일에 문서 하나를 씁니다.
 

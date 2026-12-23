@@ -3689,7 +3689,6 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "references": []
     }
   ],
-  "ruleCards": [],
   "schoolProfiles": [
     {
       "kind": "schoolProfile",

@@ -417,6 +417,7 @@ ROADMAP Phase 2의 산출물(십신·지장간·12운성·합충·공망·신살
 **T2.8 규칙 카드 첫 묶음 (원국 구조)** — ROADMAP: 규칙 카드 작성은 Phase 2부터 병행
 - 작업: `packages/knowledge/data/rules/`에 규칙 카드(조건 → 결과, 학파, 출처, T0.2 스키마)를 만들고 원국 구조 카드 첫 묶음을 쓴다 (예: 오행 많음·없음, 십신 묶음 많음·없음). 화면에 해석 문장으로 붙이는 일은 Phase 5
 - 완료 조건: 카드마다 자료 ID 1개 이상, `pnpm knowledge:check` 통과
+- 결과: ✅ 완료 — 원국 구조 카드 18장(오행 많음·없음 10, 십신 묶음 많음 5·재관인 없음 3). 많음은 오행 4글자·십신 묶음 3글자 이상(평균의 두 배), 없음은 시각을 알 때만. 근거는 『삼명통회』 卷一 서대승 생극론(DV-D29)과 『명리약언』 卷一 십신별 보는 법(DV-D31), 없는 오행 보완 관행 비판(NM-P14). 조건 사실 이름 등록부와 `knowledge:check` 검사(T0.2에서 미룬 것), 엔진 `chartFacts`·`matchRuleCards`, 카드는 `@yeoksul/knowledge/rules`로 떼어 첫 화면 JS 그대로 ([기록](tasks/T2.8-rule-cards-structure.md))
 
 **T2.9 M2 통합 검증·회고**
 - 작업: 교재 예제 대조 수치 기록, 회고 후 이 PLAN에 Phase 3 TASK 추가

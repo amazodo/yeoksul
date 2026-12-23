@@ -1,7 +1,7 @@
 /**
  * 지식 데이터 검증·생성 명령.
  *   pnpm knowledge:check     검증 + 생성 파일이 최신인지 확인 (실패 시 종료 코드 1)
- *   pnpm knowledge:generate  검증을 통과하면 src/generated/knowledge.ts(표·프로파일)와 glossaries.ts(용어집)를 다시 만든다
+ *   pnpm knowledge:generate  검증을 통과하면 src/generated/knowledge.ts(표·프로파일)·glossaries.ts(용어집)·rule-cards.ts(규칙 카드)를 다시 만든다
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -51,6 +51,7 @@ function main(): void {
   const generated: GeneratedFile[] = [
     [join(GENERATED_DIR, 'knowledge.ts'), modules.core],
     [join(GENERATED_DIR, 'glossaries.ts'), modules.glossaries],
+    [join(GENERATED_DIR, 'rule-cards.ts'), modules.ruleCards],
   ];
   if (issues.length === 0 && shouldWrite) {
     for (const [path, source] of generated) {

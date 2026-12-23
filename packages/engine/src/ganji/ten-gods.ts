@@ -3,6 +3,8 @@ import {
   type ElementRelation,
   type FiveElement,
   type Stem,
+  type TenGod,
+  type TenGodGroup,
   type TenGodRow,
 } from '@yeoksul/knowledge';
 
@@ -42,4 +44,11 @@ export function tenGodOf(dayStem: Stem, otherStem: Stem): TenGodRow {
     );
   }
   return row;
+}
+
+/** 십신이 속한 묶음: 비겁·식상·재성·관성·인성 (출처: CM-D07 「십성의 분류」, ten-gods 테이블) */
+export function tenGodGroupOf(tenGod: TenGod): TenGodGroup {
+  const row = getTableRows('ten-gods').find((item) => item.id === tenGod);
+  if (row === undefined) throw new Error(`십신 테이블에 없는 십신입니다: ${tenGod}`);
+  return row.group;
 }

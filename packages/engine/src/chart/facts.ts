@@ -1,0 +1,61 @@
+import {
+  FIVE_ELEMENTS,
+  TEN_GOD_GROUPS,
+  type FiveElement,
+  type RuleFacts,
+  type TenGod,
+  type TenGodGroup,
+} from '@yeoksul/knowledge';
+
+import { stemAttributes } from '../ganji/attributes';
+import { tenGodGroupOf } from '../ganji/ten-gods';
+import type { FourPillars } from '../types/pillars';
+import type { ChartAnalysis } from './analyze';
+import { elementDistribution } from './element-distribution';
+
+/** 일간을 뺀 글자의 십신: 천간(일간 제외)과 지지(정기 기준) */
+function tenGodsWithoutDayMaster(analysis: ChartAnalysis): TenGod[] {
+  return analysis.pillars.flatMap((pillar) =>
+    pillar.stemTenGod === null ? [pillar.branchTenGod] : [pillar.stemTenGod, pillar.branchTenGod],
+  );
+}
+
+/** 십신 묶음별 글자 수 */
+function tenGodGroupCounts(analysis: ChartAnalysis): Record<TenGodGroup, number> {
+  const counts = Object.fromEntries(TEN_GOD_GROUPS.map((group) => [group, 0])) as Record<
+    TenGodGroup,
+    number
+  >;
+  for (const tenGod of tenGodsWithoutDayMaster(analysis)) counts[tenGodGroupOf(tenGod)] += 1;
+  return counts;
+}
+
+/** 오행별 천간·지지 겉 글자 수 (지장간 제외, 오행 막대의 '천간·지지' 보기와 같다) */
+function elementCounts(pillars: FourPillars): Record<FiveElement, number> {
+  const tallies = elementDistribution(pillars);
+  return Object.fromEntries(
+    FIVE_ELEMENTS.map((element) => [
+      element,
+      tallies.find((tally) => tally.element === element)?.surface ?? 0,
+    ]),
+  ) as Record<FiveElement, number>;
+}
+
+/**
+ * 규칙 카드 조건이 쓰는 사실 값을 원국에서 뽑는다 (T2.8, 이름은 knowledge의 RULE_FACTS).
+ * 오행은 천간·지지 겉 글자, 십신 묶음은 일간을 뺀 글자(지지는 정기 기준)로 센다.
+ */
+export function chartFacts(pillars: FourPillars, analysis: ChartAnalysis): RuleFacts {
+  const elements = elementCounts(pillars);
+  const groups = tenGodGroupCounts(analysis);
+  return {
+    'chart.hourKnown': pillars.hour !== null,
+    'chart.dayMaster.element': stemAttributes(analysis.dayMaster).element,
+    ...(Object.fromEntries(
+      FIVE_ELEMENTS.map((element) => [`chart.elements.${element}`, elements[element]]),
+    ) as Record<`chart.elements.${FiveElement}`, number>),
+    ...(Object.fromEntries(
+      TEN_GOD_GROUPS.map((group) => [`chart.tenGodGroups.${group}`, groups[group]]),
+    ) as Record<`chart.tenGodGroups.${TenGodGroup}`, number>),
+  };
+}
