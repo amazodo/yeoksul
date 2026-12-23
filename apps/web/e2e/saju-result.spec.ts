@@ -204,6 +204,32 @@ test('신살 2군: 전문가 모드에서만 전체 신살, 근거 한 곳 표�
   });
 });
 
+test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 근거 (T2.4)', async ({ page }) => {
+  await openResult(page);
+  const figure = page.locator('figure[data-element-view]');
+  const toggle = figure.getByRole('group', { name: '오행 분포 보기' });
+  await expect(figure).toHaveAttribute('data-element-view', 'surface');
+  await expect(figure.getByText('천간·지지 8글자 기준, 지장간 제외')).toBeVisible();
+  await toggle.getByRole('button', { name: '지장간 포함' }).click();
+  await expect(toggle.getByRole('button', { name: '지장간 포함' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await expect(figure.getByText('천간·지지 8글자 + 지장간 여기·중기 8개, 본기 위주')).toBeVisible();
+  await expect(
+    figure.getByRole('listitem', { name: '목(木) 천간·지지 0글자, 지장간 여기·중기 2개' }),
+  ).toBeVisible();
+  await expect(figure.getByText(/DV-D31/)).toHaveCount(0);
+  await switchMode(page, '전문가 모드');
+  await expect(figure.getByText(/DV-D31, SJ-P18/)).toBeVisible();
+  const overflow = await horizontalOverflow(page);
+  expect(overflow.page).toBeLessThanOrEqual(0);
+  await figure.screenshot({
+    path: 'test-results/saju-elements-hidden-360.png',
+    animations: 'disabled',
+  });
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {

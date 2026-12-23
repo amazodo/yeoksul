@@ -1,6 +1,10 @@
-import type { FourPillars, Ganji, PillarPosition } from '@yeoksul/engine';
 import {
-  FIVE_ELEMENTS,
+  elementDistribution,
+  type FourPillars,
+  type Ganji,
+  type PillarPosition,
+} from '@yeoksul/engine';
+import {
   getTableRows,
   type Branch,
   type FiveElement,
@@ -66,13 +70,12 @@ export function chartColumns(pillars: FourPillars): ChartColumn[] {
 
 /**
  * 오행 분포: 천간·지지 글자 수 (지장간 제외). 시각을 모르면 6글자다.
- * 지장간을 넣은 분포는 지장간 표시(FR-CHART-04)와 함께 붙인다.
+ * 지장간을 넣은 보기는 element-view.ts (T2.4).
  */
 export function elementCounts(pillars: FourPillars): ElementCount[] {
-  const glyphs = chartColumns(pillars).flatMap((column) => [column.stem, column.branch]);
-  return FIVE_ELEMENTS.map((element) => ({
-    element,
-    label: elementLabel(element),
-    count: glyphs.filter((glyph) => glyph?.element === element).length,
+  return elementDistribution(pillars).map((tally) => ({
+    element: tally.element,
+    label: elementLabel(tally.element),
+    count: tally.surface,
   }));
 }

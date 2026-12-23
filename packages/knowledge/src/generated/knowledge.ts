@@ -3695,7 +3695,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "schoolProfile",
       "id": "default",
       "title": "기본 프로파일",
-      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기). 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
+      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3717,6 +3717,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "gongmang": {
           "basis": "day",
           "showAlternateBasis": true
+        },
+        "elementDistribution": {
+          "hiddenStems": "main-first"
         }
       },
       "tableVariants": {
@@ -3736,7 +3739,11 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         {
           "id": "SJ-P18",
-          "locator": "<표Ⅱ-1> p.209 (현대 보편 지장간), p.203·p.210 (투간·회합으로 취격)"
+          "locator": "<표Ⅱ-1> p.209 (현대 보편 지장간), p.203·p.210 (투간·회합으로 취격), 『명리약언』 인용 (분일용사 비판·본기 위주)"
+        },
+        {
+          "id": "DV-D31",
+          "locator": "卷一 「看月令法」 一·二 (本支為主: 지장간보다 본지를 먼저, 분일용사 비판)"
         },
         {
           "id": "SJ-P22",

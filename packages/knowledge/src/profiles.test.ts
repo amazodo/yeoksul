@@ -26,6 +26,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
       gyeokgukBasis: 'tugan',
       sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
       gongmang: { basis: 'day', showAlternateBasis: true },
+      elementDistribution: { hiddenStems: 'main-first' },
     });
   });
 

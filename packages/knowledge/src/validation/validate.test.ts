@@ -95,6 +95,7 @@ settings:
   gyeokgukBasis: tugan
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
+  elementDistribution: { hiddenStems: main-first }
 tableVariants:
   hidden-stems: modern-common
   twelve-stages: yin-reverse

@@ -26,6 +26,13 @@ export const GYEOKGUK_BASES = ['tugan', 'saryeong'] as const;
  */
 export const BASIS_PILLARS = ['day', 'year'] as const;
 
+/**
+ * 오행 분포에 지장간을 넣는 방식 (T2.4):
+ * - main-first: 본기 위주 — 지지는 본기(= 지지 오행)로 세고 여기·중기는 따로 겸해서 센다 (『명리약언』 本支為主)
+ * - day-ratio: 일수 비율 — 지지 한 글자를 지장간 일수 비율로 나눈다 (사령파 일수표를 비율로 쓴 대안)
+ */
+export const HIDDEN_STEM_ELEMENT_METHODS = ['main-first', 'day-ratio'] as const;
+
 /** 기준 기둥 설정: 기본 기준과, 다른 기준을 전문가 모드에서 함께 보여 줄지 */
 const basisSettingShape = {
   basis: z.enum(BASIS_PILLARS),
@@ -64,6 +71,9 @@ export const schoolProfileDocumentSchema = z.strictObject({
       ...basisSettingShape,
     }),
     gongmang: z.strictObject(basisSettingShape),
+    elementDistribution: z.strictObject({
+      hiddenStems: z.enum(HIDDEN_STEM_ELEMENT_METHODS),
+    }),
   }),
   tableVariants: profileTableVariantsSchema,
   ...provenanceShape,
@@ -76,3 +86,4 @@ export type TrueSolarTimeMode = (typeof TRUE_SOLAR_TIME_MODES)[number];
 export type YongsinMethod = (typeof YONGSIN_METHODS)[number];
 export type GyeokgukBasis = (typeof GYEOKGUK_BASES)[number];
 export type BasisPillar = (typeof BASIS_PILLARS)[number];
+export type HiddenStemElementMethod = (typeof HIDDEN_STEM_ELEMENT_METHODS)[number];

@@ -4,11 +4,13 @@ import {
   type CalculationOptions,
   type CalculationResult,
 } from '@yeoksul/engine';
+import { getSchoolProfile } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { boundaryText } from './boundary-messages';
 import { withSubject } from './particles';
 import { chartColumns, elementCounts } from './chart';
+import { MAIN_FIRST_SOURCE_IDS, elementView, type ElementViewOptions } from './element-view';
 import { formatDuration, localClockOf } from './time-format';
 import { traceRows } from './trace-rows';
 
@@ -191,5 +193,53 @@ describe('계산 과정 (FR-CAL-13)', () => {
         "야자시 · 일진 날짜 2000년 1월 1일 · 23시대 출생이라 일주는 그날",
       ]
     `);
+  });
+});
+
+describe('오행 분포 지장간 포함 보기 (T2.4, FR-CHART-02)', () => {
+  const pillars = calculate(solar('1990-05-15', '14:30')).pillars;
+  const base: ElementViewOptions = {
+    view: 'hidden',
+    method: 'main-first',
+    variant: 'modern-common',
+  };
+  const lines = (options: ElementViewOptions) =>
+    elementView(pillars, options).bars.map((bar) => `${bar.label} ${bar.text}`);
+
+  it('본기 위주(기본): 천간·지지 수 + 여기·중기 수 — 午(丙·己) 巳(戊·庚) 辰(乙·癸) 未(丁·乙)', () => {
+    expect(lines(base)).toEqual([
+      '목(木) 0 + 2',
+      '화(火) 2 + 2',
+      '토(土) 2 + 2',
+      '금(金) 3 + 1',
+      '수(水) 1 + 1',
+    ]);
+    const model = elementView(pillars, base);
+    expect(model.caption).toBe('천간·지지 8글자 + 지장간 여기·중기 8개, 본기 위주');
+    expect(model.total).toBe(16);
+  });
+
+  it('천간·지지 보기는 지금의 8글자 분포와 같다', () => {
+    const model = elementView(pillars, { ...base, view: 'surface' });
+    expect(model.bars.map((bar) => bar.main)).toEqual(elementCounts(pillars).map((c) => c.count));
+    expect(model.caption).toBe('천간·지지 8글자 기준, 지장간 제외');
+  });
+
+  it('일수 비율(대안): 소수 한 자리, 합은 8', () => {
+    expect(lines({ ...base, method: 'day-ratio' })).toEqual([
+      '목(木) 0.4',
+      '화(火) 1.5',
+      '토(土) 1.8',
+      '금(金) 3.2',
+      '수(水) 1.1',
+    ]);
+    expect(elementView(pillars, { ...base, method: 'day-ratio' }).total).toBeCloseTo(8, 10);
+  });
+
+  it('기본 프로파일은 본기 위주이고, 화면에 쓰는 근거 ID가 프로파일 출처에 있다', () => {
+    const profile = getSchoolProfile();
+    expect(profile.settings.elementDistribution.hiddenStems).toBe('main-first');
+    const ids = profile.sources.map((source) => source.id);
+    for (const id of MAIN_FIRST_SOURCE_IDS) expect(ids).toContain(id);
   });
 });

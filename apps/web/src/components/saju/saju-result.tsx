@@ -98,7 +98,7 @@ function ResultBody({
     <>
       <BoundaryNotice result={result} mode={mode} />
       <ChartSection result={result} analysis={analysis} mode={mode} />
-      <ElementBars pillars={result.pillars} />
+      <ElementBars pillars={result.pillars} profileId={result.options.profileId} mode={mode} />
       <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
       <SinsalReference analysis={analysis} mode={mode} />
       <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />
