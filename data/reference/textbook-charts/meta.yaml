@@ -1,33 +1,83 @@
-# 교재 예제 명조 — 원국 분석 테스트셋 (Phase 2에서 입력)
+# 예제 명조 — 원국 분석 테스트셋 (T2.1, docs/tasks/T2.1-textbook-charts.md)
 kind: referenceDataset
 id: textbook-charts
-title: 교재 예제 명조
-purpose: '원국 분석(십신·지장간·12운성·합충·신살·공망·강약) 결과를 교재 예제와 대조 (PRD 11절)'
-status: planned
+title: 교재·원문 예제 명조
+purpose: '원국 분석(십신·지장간·12운성·합충·신살·공망) 결과를 예제 명조의 판단과 대조 (PRD 11절, T2.2)'
+status: collected
 collection:
   method: manual
-  procedure: '서적을 확보한 뒤 예제 명조를 수작업으로 입력한다. 명조(네 기둥)·출생 정보(책에 있을 때)·판단 결과와 쪽 번호만 적고 책의 문장은 옮기지 않는다. 실존 인물의 이름은 적지 않고 사례 ID만 쓴다. 판단 항목·값의 어휘는 Phase 2에서 지식 데이터 기호 어휘로 정한다.'
-coverage: '교재별 예제 명조 전체 (서적 확보 후 확정)'
-license: '서적의 문장은 옮기지 않고 명조·판단 결과·쪽 번호만 기록한다 (PRD 11절)'
+  procedure: '예제 명조를 수작업으로 입력한다. 네 기둥이 모두 있고 원문이 그 명조에 대해 직접 말한 판단만 적으며, 문장은 옮기지 않고 근거가 된 원문 용어(term)만 짧게 적는다. 실존 인물의 이름은 적지 않고 사례 ID만 쓴다. 판단 항목·값은 packages/knowledge/src/schema/chart-judgments.ts의 어휘를 쓴다. 입력한 간지는 reference:check가 월간 오호둔·시간 오서둔으로 검사하고, CSV를 고친 뒤 pnpm reference:seal textbook-charts로 메타를 갱신한다.'
+  collectedAt: 2026-12-23
+coverage: '교재(SJ-B24·SJ-B27)를 확보하지 못해 공개 원문 예제로 대신함: 『三命通會』 卷04~06 (DV-D29), 『淵海子平大全』 위키문헌 입력본 (DV-D14)'
+license: '원문(명대·송대 문헌)은 퍼블릭 도메인. 그래도 문장은 옮기지 않고 명조·판단 값·원문 용어·위치만 기록한다 (PRD 11절)'
 tables:
   - name: charts
-    description: '명조 하나에 한 행'
+    description: '명조 하나에 한 행. 같은 명조가 다른 책에 나오면 책마다 따로 둔다'
     columns:
-      - { name: caseId, type: text, description: '사례 ID (예: sj-b24-001)' }
+      - {
+          name: caseId,
+          type: text,
+          description: '사례 ID (<자료 ID 소문자>-<번호>, 예: dv-d29-001)',
+        }
       - { name: source, type: source-id, description: '자료 ID' }
-      - { name: locator, type: text, description: '쪽 번호 등 위치' }
+      - {
+          name: locator,
+          type: text,
+          description: '명조가 처음 나오는 위치 (권·항목·예 번호. 예 번호는 그 항목에서 네 기둥이 다 있는 명조만 센 순서)',
+        }
       - { name: sex, type: text, description: 'male 또는 female', optional: true }
-      - { name: birth, type: local-datetime, description: '책에 적힌 출생 일시', optional: true }
+      - { name: birth, type: local-datetime, description: '자료에 적힌 출생 일시', optional: true }
       - { name: birthCalendar, type: text, description: 'solar 또는 lunar', optional: true }
       - { name: yearPillar, type: ganji, description: '연주' }
       - { name: monthPillar, type: ganji, description: '월주' }
       - { name: dayPillar, type: ganji, description: '일주' }
       - { name: hourPillar, type: ganji, description: '시주 (모르면 빈 칸)', optional: true }
   - name: judgments
-    description: '판단 하나에 한 행'
+    description: '판단 하나에 한 행 (항목·값 어휘: chart-judgments.ts)'
     columns:
       - { name: caseId, type: text, description: '사례 ID' }
-      - { name: item, type: text, description: '판단 항목 코드 (Phase 2에서 어휘 확정)' }
-      - { name: value, type: text, description: '판단 값 (기호 어휘)' }
-      - { name: locator, type: text, description: '쪽 번호 등 위치' }
+      - {
+          name: item,
+          type: text,
+          description: '판단 항목 코드 (예: tenGod.monthStem, twelveStage.hour, branchRelation.day-hour, sinsal.yangin)',
+        }
+      - {
+          name: value,
+          type: text,
+          description: '판단 값 (십신·12운성·관계 ID, 천간 한자, 신살이 붙은 자리 등)',
+        }
+      - { name: locator, type: text, description: '판단이 나오는 위치' }
+      - {
+          name: term,
+          type: text,
+          description: '근거가 된 원문 용어 (짧은 낱말, 문장은 옮기지 않음)',
+          optional: true,
+        }
+discrepancies:
+  - description: '위키문헌 입력본의 간지가 둔법과 맞지 않아 넣지 않은 명조 5개 — 『三命通會』 卷05 「相刑遇貴」 壬寅 壬辰 丙申 癸巳(壬년 辰월은 甲辰), 卷05 「論傷官」 丁未 丁未 丙午 丙午(丙일 午시는 甲午), 卷06 「化象」 甲戌 甲寅 癸巳 戊午(甲년 寅월은 丙寅), 卷06 「鬼象」 戊辰 己亥 甲申 庚午(戊년 亥월은 癸亥), 『淵海子平大全』 「論征太歲」 乙丑 乙亥 壬申 乙巳(乙년 亥월은 丁亥)'
+    sources:
+      - DV-D29
+      - DV-D14
+    resolution: '원문 오기인지 판본 차이인지 가릴 수 없어 테스트셋에서 뺀다'
+  - description: '『三命通會』 卷04~06에 巳·己·已를 섞어 쓴 명조(예: 「飛財」 戊寅 巳未 戊寅 甲寅, 「夾庫」 乙亥 巳卯 己巳 甲子)와 글자가 이어 붙어 기둥을 가를 수 없는 명조(卷04 「論甲乙」 巳亥 甲戊 乙亥 癸未)'
+    sources:
+      - DV-D29
+    resolution: '고쳐 넣지 않고 뺀다'
+sources:
+  - DV-D29
+  - DV-D14
 references: [SJ-B24, SJ-B27]
+note: '『자평진전』은 공개 원문 페이지를 찾지 못했고, 『명리약언』(DV-D31)은 네 기둥 명조가 2개뿐이고 분석 값이 없어 쓰지 않았다 (2026-12-23). 교재를 확보하면 같은 표에 행을 더한다.'
+files:
+  - {
+      path: charts.csv,
+      table: charts,
+      rows: 86,
+      sha256: c1e44aa4098158a06f560bdef68d56c5565b5b145eb979915e65d9b2506f8059,
+    }
+  - {
+      path: judgments.csv,
+      table: judgments,
+      rows: 203,
+      sha256: 35ec8e979abaf6b9c9885ff71d42936f6b106024ee9b5097501d0a82cb4ea990,
+    }

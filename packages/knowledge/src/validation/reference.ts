@@ -13,6 +13,7 @@ import {
 } from '../schema/reference-dataset';
 import { formatPath, type IssueCode, type ValidationIssue } from './issues';
 import { checkCitations } from './provenance';
+import { checkChartCases } from './reference-charts';
 
 /** 데이터셋 폴더 안의 CSV 파일 하나. 내용과 SHA-256은 호출하는 쪽(scripts/)이 읽어 준다 */
 export interface ReferenceFileInput {
@@ -311,6 +312,17 @@ function checkFileContents(
   });
 }
 
+/** 메타의 id가 폴더 이름과 같은지 */
+function idMismatchIssues(
+  metaFile: string,
+  meta: ReferenceDatasetMeta,
+  directory: string,
+): ValidationIssue[] {
+  if (meta.id === directory) return [];
+  const message = `id가 폴더 이름('${directory}')과 다릅니다`;
+  return [issueOf(metaFile, 'id', 'REFERENCE_ID_MISMATCH', message)];
+}
+
 /** 데이터셋 폴더 하나를 검사한다 */
 export function validateReferenceDataset(
   input: ReferenceDatasetInput,
@@ -322,24 +334,16 @@ export function validateReferenceDataset(
   }
   const { meta, issues } = parseMeta(metaFile, input.metaText);
   if (meta === undefined) return issues;
-  if (meta.id !== input.directory) {
-    issues.push(
-      issueOf(
-        metaFile,
-        'id',
-        'REFERENCE_ID_MISMATCH',
-        `id가 폴더 이름('${input.directory}')과 다릅니다`,
-      ),
-    );
-  }
   return [
     ...issues,
+    ...idMismatchIssues(metaFile, meta, input.directory),
     ...checkMetaProvenance(metaFile, meta, options.knownSourceIds),
     ...(meta.status === 'planned'
       ? plannedStatusIssues(metaFile, meta)
       : collectedStatusIssues(metaFile, meta, options.scriptExists)),
     ...checkFileList(input, metaFile, meta),
     ...checkFileContents(input, meta),
+    ...checkChartCases(input, meta, options.knownSourceIds),
   ];
 }
 

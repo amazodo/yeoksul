@@ -8,6 +8,7 @@
  */
 export { getSchoolProfile, listSchoolProfiles } from './profiles';
 export { getTableRows } from './tables';
+export * from './schema/chart-judgments';
 export * from './schema/constants';
 export * from './schema/rule-facts';
 export type * from './schema/common';

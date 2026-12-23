@@ -48,7 +48,7 @@ data/reference/
 | `planned` | `sources` 또는 `references`에 계획한 출처가 하나 이상 | 없어야 함 | 수집일 없음 |
 | `collected`·`verified` | `sources` 하나 이상 | 하나 이상 | 수집일 필수, `api`·`download`·`derived`는 스크립트가 실제로 있어야 함 |
 
-- 행 수와 SHA-256은 수집 스크립트가 파일을 쓸 때 함께 기록한다. 손으로 고친 파일은 검사에서 체크섬 불일치로 드러난다.
+- 행 수와 SHA-256은 수집 스크립트가 파일을 쓸 때 함께 기록한다. 손으로 고친 파일은 검사에서 체크섬 불일치로 드러난다. 수작업(`manual`) 데이터셋은 `pnpm reference:seal <데이터셋 ID>`로 기록한다. 스크립트가 메타를 다시 쓰면 prettier로 서식을 맞춘다 (명령이 안내함).
 - `verified`는 다른 출처와 대조를 마쳤다는 뜻이며, 대조 중 찾은 차이는 `discrepancies`에 남긴다 (예: 서머타임 날짜가 출처마다 다른 경우, NFR-ACC-06).
 
 ## 3. CSV 규칙
@@ -92,9 +92,10 @@ data/reference/
 
 ### 4.4 `textbook-charts` — 교재 예제 명조 (Phase 2)
 
-- 출처: 입문서의 예제 명조 (SJ-B24, SJ-B27 등). 서적을 확보한 뒤 수작업으로 입력한다.
-- 표 `charts`: 사례 ID, 자료 ID, 쪽, 성별, 출생 일시(책에 있으면), 네 기둥 간지.
-- 표 `judgments`: 사례 ID, 판단 항목, 값, 쪽 (한 판단이 한 행). 판단 항목과 값의 어휘는 Phase 2에서 지식 데이터의 기호 어휘(십신·12운성 ID 등)로 정한다.
+- 출처: 입문서의 예제 명조 (SJ-B24, SJ-B27 등). 서적을 확보하지 못해 지금은 공개 원문 예제(『三命通會』 DV-D29, 『淵海子平大全』 DV-D14)로 대신한다 (T2.1).
+- 표 `charts`: 사례 ID, 자료 ID, 위치, 성별, 출생 일시(자료에 있으면), 네 기둥 간지.
+- 표 `judgments`: 사례 ID, 판단 항목, 값, 위치, 원문 용어 (한 판단이 한 행). 항목·값 어휘는 `packages/knowledge/src/schema/chart-judgments.ts`, 원문 용어를 어휘로 옮기는 규칙은 [T2.1 기록](../../docs/tasks/T2.1-textbook-charts.md#3-원문-용어--기호-어휘).
+- `pnpm reference:check`가 사례 ID 중복, 자료 ID 목록, 월간 오호둔·시간 오서둔, 항목·값 어휘, 시주 없는 명조의 시주 판단을 검사한다. CSV를 고친 뒤 `pnpm reference:seal textbook-charts`로 메타의 행 수·SHA-256을 갱신한다 (`classical-charts`도 같은 표 구조라 같은 검사를 받는다).
 
 ### 4.5 `classical-charts` — 고전 수록 명조 (Phase 3)
 

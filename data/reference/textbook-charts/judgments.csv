@@ -1,0 +1,204 @@
+caseId,item,value,locator,term
+dv-d29-001,tenGod.yearStem,pyeongwan,卷04 「論甲乙」 例10,煞重
+dv-d29-001,tenGod.hourStem,pyeongwan,卷04 「論甲乙」 例10,煞重
+dv-d29-002,tenGod.yearStem,pyeongwan,卷04 「論甲乙」 例11,煞多
+dv-d29-002,tenGod.monthStem,pyeongwan,卷04 「論甲乙」 例11,煞多
+dv-d29-002,tenGod.hourStem,inseong,卷04 「論甲乙」 例11,有印
+dv-d29-003,tenGod.monthStem,inseong,卷04 「論甲乙」 例12,有印
+dv-d29-003,tenGod.hourStem,inseong,卷04 「論甲乙」 例12,有印
+dv-d29-004,tenGod.yearBranch,pyeongwan,卷04 「論甲乙」 例13,純煞
+dv-d29-004,tenGod.monthBranch,pyeongwan,卷04 「論甲乙」 例13,純煞
+dv-d29-004,tenGod.dayBranch,pyeongwan,卷04 「論甲乙」 例13,純煞
+dv-d29-004,tenGod.hourStem,inseong,卷04 「論甲乙」 例13,有印
+dv-d29-005,tenGod.hourBranch,jeonggwan,卷05 「時上正官」 例1,時上正官
+dv-d29-005,branchRelation.day-hour,half-combination,卷05 「時上正官」 例1,午戌會官局
+dv-d29-005,branchRelation.year-month,half-combination,卷05 「時上正官」 例1,卯未會木局
+dv-d29-006,hiddenStem.day,癸,卷05 「向禄臨官」 例1,坐下癸水為印
+dv-d29-007,twelveStage.day,jewang,卷05 「官印禄煞俱全」 例1,坐子自旺
+dv-d29-007,twelveStage.hour,geollok,卷05 「官印禄煞俱全」 例1,歸禄於亥
+dv-d29-008,tenGod.monthStem,inseong,卷05 「禄馬官印」 例1,辛…為印
+dv-d29-009,branchRelation.month-hour,punishment,卷05 「相刑遇貴」 例1,子卯刑
+dv-d29-010,tenGod.yearStem,jeonggwan,卷05 「金木間隔」 例2,取庚為官
+dv-d29-011,tenGod.dayBranch,jeonggwan,卷05 「水火既濟」 例1,坐下正官
+dv-d29-012,tenGod.dayBranch,gwanseong,卷05 「金火相成」 例1,官貴之地
+dv-d29-013,tenGod.yearStem,jeonggwan,卷05 「嵗徳正官」 例1,年上官星
+dv-d29-013,branchRelation.month-day,half-combination,卷05 「嵗徳正官」 例1,會官局
+dv-d29-013,branchRelation.day-hour,half-combination,卷05 「嵗徳正官」 例1,會官局
+dv-d29-014,tenGod.yearStem,pyeongwan,卷05 「年上七煞」 例1,年上七煞
+dv-d29-014,stemRelation.year-hour,combination,卷05 「年上七煞」 例1,戊與癸合
+dv-d29-014,branchRelation.year-hour,six-combination,卷05 「年上七煞」 例1,卯與戌合
+dv-d29-014,hiddenStem.day,丁,卷05 「年上七煞」 例1,坐午支財官
+dv-d29-014,hiddenStem.day,己,卷05 「年上七煞」 例1,坐午支財官
+dv-d29-015,tenGod.yearStem,pyeongwan,卷05 「官煞混雜」 例1,煞
+dv-d29-015,tenGod.hourStem,jeonggwan,卷05 「官煞混雜」 例1,官
+dv-d29-016,branchGroup,three-combination.wood,卷05 「官煞混雜」 例2,亥卯未會局
+dv-d29-017,tenGod.monthBranch,jeonggwan,卷05 「官煞混雜」 例3,巳丙為官
+dv-d29-017,hiddenStem.month,丙,卷05 「官煞混雜」 例3,巳丙
+dv-d29-017,tenGod.yearBranch,pyeongwan,卷05 「官煞混雜」 例3,二午丁為煞
+dv-d29-017,tenGod.hourBranch,pyeongwan,卷05 「官煞混雜」 例3,二午丁為煞
+dv-d29-017,hiddenStem.year,丁,卷05 「官煞混雜」 例3,午丁
+dv-d29-017,hiddenStem.hour,丁,卷05 「官煞混雜」 例3,午丁
+dv-d29-018,tenGod.yearStem,jeonggwan,卷05 「官煞去留並官鬼互變雜論」 例1,透出辛字正是官星
+dv-d29-019,tenGod.yearStem,pyeongwan,卷05 「官煞去留並官鬼互變雜論」 例2,去煞
+dv-d29-019,stemRelation.year-hour,combination,卷05 「官煞去留並官鬼互變雜論」 例2,乙字合庚
+dv-d29-020,tenGod.dayBranch,jeonggwan,卷05 「鬼化為印」 例1,臨子位坐官
+dv-d29-021,sinsal.cheondeok-gwiin,hourStem,卷05 「論印綬」 例2,天徳在丁
+dv-d29-021,sinsal.woldeok-gwiin,monthStem,卷05 「論印綬」 例2,月徳在丙
+dv-d29-021,sinsal.woldeok-gwiin,dayStem,卷05 「論印綬」 例2,月徳在丙
+dv-d29-021,tenGod.yearBranch,inseong,卷05 「論印綬」 例2,印綬在寅
+dv-d29-021,tenGod.monthBranch,inseong,卷05 「論印綬」 例2,印綬在寅
+dv-d29-021,tenGod.dayBranch,inseong,卷05 「論印綬」 例2,印綬在寅
+dv-d29-022,sinsal.cheondeok-gwiin,hourStem,卷05 「論印綬」 例3,天徳月德俱在壬
+dv-d29-022,sinsal.woldeok-gwiin,hourStem,卷05 「論印綬」 例3,天徳月德俱在壬
+dv-d29-022,tenGod.monthBranch,inseong,卷05 「論印綬」 例3,印綬在辰
+dv-d29-023,sinsal.yangin,dayBranch,卷05 「陽刃化印」 例1,坐午為刃
+dv-d29-024,tenGod.yearStem,siksin,卷05 「論倒食」 例1,丙食
+dv-d29-024,tenGod.monthStem,siksin,卷05 「論倒食」 例1,丙食
+dv-d29-024,tenGod.hourStem,pyeonin,卷05 「論倒食」 例1,壬倒食
+dv-d29-025,twelveStage.hour,geollok,卷05 「論倒食」 例2,歸禄
+dv-d29-025,branchRelation.year-month,half-combination,卷05 「論倒食」 例2,會印
+dv-d29-026,twelveStage.hour,geollok,卷05 「論倒食」 例3,歸禄
+dv-d29-027,twelveStage.month,geollok,卷05 「論建禄」 例1,月令建禄
+dv-d29-027,twelveStage.day,geollok,卷05 「論建禄」 例1,専禄
+dv-d29-028,sinsal.yangin,dayBranch,卷05 「論陽刃」 例1,自坐陽刃
+dv-d29-028,tenGod.yearStem,jaeseong,卷05 「論陽刃」 例1,二壬…財
+dv-d29-028,tenGod.monthStem,jaeseong,卷05 「論陽刃」 例1,二壬…財
+dv-d29-029,twelveStage.hour,geollok,卷05 「論陽刃」 例2,戊歸禄巳
+dv-d29-029,sinsal.yangin,dayBranch,卷05 「論陽刃」 例2,午雖羊刃
+dv-d29-030,sinsal.yangin,monthBranch,卷05 「論陽刃」 例3,犯羊刃
+dv-d29-031,sinsal.yangin,dayBranch,卷05 「論陽刃」 例4,犯羊刃
+dv-d29-032,sinsal.yangin,yearBranch,卷05 「論陽刃」 例5,犯羊刃
+dv-d29-032,sinsal.yangin,monthBranch,卷05 「論陽刃」 例5,犯羊刃
+dv-d29-033,twelveStage.hour,geollok,卷06 「日禄歸時」 例1,日禄歸時
+dv-d29-034,twelveStage.hour,geollok,卷06 「日禄歸時」 例2,日禄歸時
+dv-d29-035,twelveStage.hour,geollok,卷06 「日禄歸時」 例3,日禄歸時
+dv-d29-035,tenGod.hourStem,jeonggwan,卷06 「日禄歸時」 例3,以癸為正官
+dv-d29-036,twelveStage.hour,geollok,卷06 「日禄歸時」 例4,日禄歸時
+dv-d29-036,twelveStage.day,geollok,卷06 「日禄歸時」 例4,甲專禄
+dv-d29-037,twelveStage.hour,geollok,卷06 「日禄歸時」 例5,日禄歸時
+dv-d29-037,tenGod.monthBranch,inseong,卷06 「日禄歸時」 例5,二子印旺
+dv-d29-037,tenGod.dayBranch,inseong,卷06 「日禄歸時」 例5,二子印旺
+dv-d29-037,stemRelation.year-month,combination,卷06 「日禄歸時」 例5,丁壬化木
+dv-d29-038,twelveStage.hour,geollok,卷06 「日禄歸時」 例6,日禄歸時
+dv-d29-039,twelveStage.hour,geollok,卷06 「日禄歸時」 例8,日禄歸時
+dv-d29-039,hiddenStem.day,甲,卷06 「日禄歸時」 例8,坐亥有甲為官
+dv-d29-040,twelveStage.hour,geollok,卷06 「日禄歸時」 例9,日禄歸時
+dv-d29-040,twelveStage.day,jangsaeng,卷06 「日禄歸時」 例9,戊坐申自生
+dv-d29-041,twelveStage.hour,geollok,卷06 「日禄歸時」 例10,日禄歸時
+dv-d29-041,hiddenStem.day,辛,卷06 「日禄歸時」 例10,自坐財庫
+dv-d29-042,twelveStage.hour,geollok,卷06 「日禄歸時」 例11,日禄歸時
+dv-d29-042,tenGod.yearBranch,jaeseong,卷06 「日禄歸時」 例11,三子為財
+dv-d29-042,tenGod.monthBranch,jaeseong,卷06 「日禄歸時」 例11,三子為財
+dv-d29-042,tenGod.dayBranch,jaeseong,卷06 「日禄歸時」 例11,三子為財
+dv-d29-043,twelveStage.hour,geollok,卷06 「日禄歸時」 例12,日禄歸時
+dv-d29-043,tenGod.monthStem,jeonggwan,卷06 「日禄歸時」 例12,明透官印
+dv-d29-043,tenGod.hourStem,jeonggwan,卷06 「日禄歸時」 例12,明透官印
+dv-d29-043,tenGod.yearStem,inseong,卷06 「日禄歸時」 例12,明透官印
+dv-d29-044,hiddenStem.day,丁,卷06 「財官䨇美」 例1,透出丁己
+dv-d29-044,hiddenStem.day,己,卷06 「財官䨇美」 例1,透出丁己
+dv-d29-045,hiddenStem.day,丁,卷06 「財官䨇美」 例3,坐戌丁戊為財官
+dv-d29-045,hiddenStem.day,戊,卷06 「財官䨇美」 例3,坐戌丁戊為財官
+dv-d29-046,sinsal.goegang,dayPillar,卷06 「魁罡」 例1,魁罡
+dv-d29-047,sinsal.goegang,dayPillar,卷06 「魁罡」 例2,魁罡
+dv-d29-048,branchRelation.month-day,clash,卷06 「六壬移換」 例1,甲戌衝尅戊辰
+dv-d29-049,branchRelation.year-month,clash,卷06 「六壬移換」 例4,巳亥子午衝動
+dv-d29-049,branchRelation.day-hour,clash,卷06 「六壬移換」 例4,巳亥子午衝動
+dv-d29-050,stemRelation.month-day,combination,卷06 「化象」 例1,甲巳化土
+dv-d29-051,tenGod.hourStem,jeonggwan,卷06 「返象」 例1,丙用癸為官
+dv-d29-052,stemRelation.day-hour,combination,卷06 「返象」 例2,丙與辛合
+dv-d29-053,tenGod.yearStem,siksin,卷06 「照象」 例1,三戊為食
+dv-d29-053,tenGod.monthStem,siksin,卷06 「照象」 例1,三戊為食
+dv-d29-053,tenGod.hourStem,siksin,卷06 「照象」 例1,三戊為食
+dv-d29-054,tenGod.monthStem,pyeongwan,卷06 「當憂不憂」 例1,壬見戊七煞
+dv-d29-055,twelveStage.month,geollok,卷06 「建禄不富」 例1,建禄
+dv-d29-055,twelveStage.day,jangsaeng,卷06 「建禄不富」 例1,長生
+dv-d29-055,branchRelation.day-hour,half-combination,卷06 「建禄不富」 例1,寅午合局
+dv-d29-056,twelveStage.month,geollok,卷06 「建禄不富」 例2,月令建禄
+dv-d29-057,twelveStage.month,geollok,卷06 「建禄不富」 例3,月令建禄
+dv-d29-057,sinsal.yangin,dayBranch,卷06 「建禄不富」 例3,日主坐刃
+dv-d29-058,tenGod.yearStem,jeonggwan,卷06 「背禄不貧」 例1,丁用壬為官
+dv-d29-058,tenGod.monthStem,jeonggwan,卷06 「背禄不貧」 例1,丁用壬為官
+dv-d29-059,tenGod.yearStem,jeonggwan,卷06 「背禄逐馬」 例1,丁取壬為官禄
+dv-d29-059,tenGod.monthStem,jeonggwan,卷06 「背禄逐馬」 例1,丁取壬為官禄
+dv-d29-060,hiddenStem.day,丁,卷06 「冬逄熱火」 例1,庚坐午官印兩全
+dv-d29-060,hiddenStem.day,己,卷06 「冬逄熱火」 例1,庚坐午官印兩全
+dv-d29-061,hiddenStem.day,丙,卷06 「冬逄熱火」 例2,庚寅自坐丙煞
+dv-d29-062,tenGod.monthStem,pyeongwan,卷06 「鬼象」 例1,二辛煞旺
+dv-d29-062,tenGod.hourStem,pyeongwan,卷06 「鬼象」 例1,二辛煞旺
+dv-d29-063,hiddenStem.month,甲,卷06 「從象」 例1,二寅甲是正官
+dv-d29-063,hiddenStem.hour,甲,卷06 「從象」 例1,二寅甲是正官
+dv-d29-063,tenGod.monthBranch,jeonggwan,卷06 「從象」 例1,二寅甲是正官
+dv-d29-063,tenGod.hourBranch,jeonggwan,卷06 「從象」 例1,二寅甲是正官
+dv-d29-064,tenGod.monthStem,jeonggwan,卷06 「墓煞」 例1,癸日見戊為官
+dv-d14-001,tenGod.monthBranch,sanggwan,「論傷官」 例1,丑戌本為傷官
+dv-d14-001,tenGod.hourBranch,sanggwan,「論傷官」 例1,丑戌本為傷官
+dv-d14-001,tenGod.hourStem,jaeseong,「論傷官」 例1,時上有庚字作財
+dv-d14-002,tenGod.yearStem,siksin,「論食神」 例1,丁見己為食神
+dv-d14-002,tenGod.monthStem,siksin,「論食神」 例1,丁見己為食神
+dv-d14-002,branchRelation.month-hour,half-combination,「論食神」 例1,丑巳合起金局
+dv-d14-003,tenGod.yearStem,siksin,「論食神」 例2,三乙為食神
+dv-d14-003,tenGod.monthStem,siksin,「論食神」 例2,三乙為食神
+dv-d14-003,tenGod.hourStem,siksin,「論食神」 例2,三乙為食神
+dv-d14-003,branchRelation.year-month,half-combination,「論食神」 例2,巳酉丑合局
+dv-d14-004,branchGroup,three-combination.metal,「論正財」 例1,巳酉丑金局
+dv-d14-005,tenGod.yearBranch,jaeseong,「論正財」 例2,三申為財
+dv-d14-005,tenGod.dayBranch,jaeseong,「論正財」 例2,三申為財
+dv-d14-005,tenGod.hourBranch,jaeseong,「論正財」 例2,三申為財
+dv-d14-005,tenGod.monthBranch,jaeseong,「論正財」 例2,一酉為財
+dv-d14-006,tenGod.monthStem,siksin,「論正財」 例3,癸未食神
+dv-d14-006,tenGod.hourStem,inseong,「論正財」 例3,戊子印綬
+dv-d14-007,twelveStage.hour,geollok,「論正財」 例4,歸祿於寅
+dv-d14-007,hiddenStem.month,戊,「論正財」 例4,月中之戊土
+dv-d14-008,tenGod.yearStem,pyeongwan,「論七殺」 例1,辛丑為七殺
+dv-d14-008,stemRelation.year-hour,combination,「論七殺」 例1,丙子合辛丑之殺
+dv-d14-009,tenGod.monthStem,pyeongwan,「論七殺」 例2,丙寅七殺
+dv-d14-009,tenGod.hourStem,pyeongwan,「論七殺」 例2,時又見丙子
+dv-d14-009,twelveStage.day,sa,「論七殺」 例2,金死於子
+dv-d14-009,twelveStage.hour,sa,「論七殺」 例2,金死於子
+dv-d14-009,branchRelation.year-month,half-combination,「論七殺」 例2,見火局
+dv-d14-010,tenGod.monthStem,pyeongwan,「論七殺」 例3,二戊為七殺
+dv-d14-010,tenGod.hourStem,pyeongwan,「論七殺」 例3,二戊為七殺
+dv-d14-010,stemRelation.year-day,combination,「論七殺」 例3,丁與壬合
+dv-d14-011,tenGod.monthStem,inseong,「論印綬」 例1,月時皆是庚申…印綬
+dv-d14-011,tenGod.hourStem,inseong,「論印綬」 例1,月時皆是庚申…印綬
+dv-d14-011,tenGod.yearStem,jeonggwan,「論印綬」 例1,戊官
+dv-d14-012,tenGod.yearStem,inseong,「論印綬」 例2,用癸為印
+dv-d14-012,tenGod.monthStem,inseong,「論印綬」 例2,用癸為印
+dv-d14-013,branchGroup,three-combination.fire,「論印綬」 例3,寅午戌火局
+dv-d14-013,branchRelation.month-hour,clash,「論印綬」 例3,財能沖印
+dv-d14-013,tenGod.hourStem,jaeseong,「論印綬」 例3,壬子水旺…財
+dv-d14-014,tenGod.yearBranch,inseong,「論印綬」 例4,用卯為印
+dv-d14-014,tenGod.monthBranch,inseong,「論印綬」 例4,用卯為印
+dv-d14-014,hiddenStem.day,癸,「論印綬」 例4,用癸為官…日在辰
+dv-d14-015,branchGroup,three-combination.wood,「論倒食」 例1,亥卯未木局
+dv-d14-015,tenGod.yearStem,pyeonin,「論倒食」 例1,三丁食己
+dv-d14-015,tenGod.monthStem,pyeonin,「論倒食」 例1,三丁食己
+dv-d14-015,tenGod.hourStem,pyeonin,「論倒食」 例1,三丁食己
+dv-d14-016,tenGod.monthStem,siksin,「論倒食」 例2,甲見丙食神
+dv-d14-016,tenGod.hourStem,pyeonin,「論倒食」 例2,壬水傷其丙火
+dv-d14-016,branchRelation.month-hour,clash,「論倒食」 例2,申金沖其寅木
+dv-d14-017,sinsal.yangin,yearBranch,「論陽刃」 例1,刃殺全
+dv-d14-017,sinsal.yangin,monthBranch,「論陽刃」 例1,刃殺全
+dv-d14-017,sinsal.yangin,dayBranch,「論陽刃」 例1,刃殺全
+dv-d14-017,tenGod.hourStem,pyeongwan,「論陽刃」 例1,刃殺全
+dv-d14-017,tenGod.yearBranch,inseong,「論陽刃」 例1,以午火為印
+dv-d14-017,tenGod.monthBranch,inseong,「論陽刃」 例1,以午火為印
+dv-d14-017,tenGod.dayBranch,inseong,「論陽刃」 例1,以午火為印
+dv-d14-018,tenGod.yearStem,sanggwan,「論陽刃」 例2,年干傷官透出
+dv-d14-018,tenGod.monthStem,pyeongwan,「論陽刃」 例2,殺刃全
+dv-d14-018,tenGod.hourStem,pyeongwan,「論陽刃」 例2,殺刃全
+dv-d14-018,sinsal.yangin,monthBranch,「論陽刃」 例2,殺刃全
+dv-d14-018,sinsal.yangin,dayBranch,「論陽刃」 例2,殺刃全
+dv-d14-019,sinsal.yangin,monthBranch,「論陽刃」 例3,卯刃
+dv-d14-019,tenGod.yearStem,inseong,「論陽刃」 例3,癸印
+dv-d14-020,sinsal.yangin,dayBranch,「論日刃」 例1,戊日刃在午
+dv-d14-020,tenGod.hourStem,jeonggwan,「論日刃」 例1,乙卯時正官
+dv-d14-021,tenGod.monthBranch,pyeongwan,「論小兒」 例1,月逢七殺
+dv-d14-021,tenGod.hourStem,inseong,「論小兒」 例1,丁火為印綬
+dv-d14-021,twelveStage.month,jangsaeng,「論小兒」 例1,寅為長生之地
+dv-d14-021,tenGod.yearBranch,jaeseong,「論小兒」 例1,二子之水為財
+dv-d14-021,tenGod.dayBranch,jaeseong,「論小兒」 例1,二子之水為財
+dv-d14-022,tenGod.yearStem,jaeseong,「論小兒」 例2,四柱財重
+dv-d14-022,tenGod.monthStem,jaeseong,「論小兒」 例2,四柱財重
+dv-d14-022,tenGod.monthBranch,jaeseong,「論小兒」 例2,四柱財重
+dv-d14-022,tenGod.hourBranch,jaeseong,「論小兒」 例2,四柱財重
