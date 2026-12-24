@@ -1,0 +1,41 @@
+caseId,source,locator,birth,birthCalendar,utcOffset,sex,direction,method,distanceDays,startYears,startMonths,startDays,startAge,handoverDate,handoverUtc,luck1,luck2,luck3,note
+dv-d18-01,DV-D18,golden/daeun.csv 1행,1990-03-15T07:00,solar,+08:00,male,forward,floor-years,,,,,7,,,庚辰,辛巳,壬午,tyme4j 출력을 얼린 골든 값
+dv-d18-02,DV-D18,golden/daeun.csv 2행,1990-03-15T07:00,solar,+08:00,female,backward,floor-years,,,,,3,,,戊寅,丁丑,丙子,tyme4j 출력을 얼린 골든 값
+dv-d18-03,DV-D18,golden/daeun.csv 3행,2000-01-01T12:00,solar,+08:00,male,backward,floor-years,,,,,8,,,乙亥,甲戌,癸酉,tyme4j 출력을 얼린 골든 값
+dv-d18-04,DV-D18,golden/daeun.csv 4행,2000-01-01T12:00,solar,+08:00,female,forward,floor-years,,,,,1,,,丁丑,戊寅,己卯,tyme4j 출력을 얼린 골든 값
+dv-d18-05,DV-D18,golden/daeun.csv 5행,2026-06-26T14:30,solar,+08:00,male,forward,floor-years,,,,,3,,,乙未,丙申,丁酉,tyme4j 출력을 얼린 골든 값
+dv-d18-06,DV-D18,golden/daeun.csv 6행,2026-06-26T14:30,solar,+08:00,female,backward,floor-years,,,,,6,,,癸巳,壬辰,辛卯,tyme4j 출력을 얼린 골든 값
+dv-d18-07,DV-D18,golden/daeun.csv 7행,1984-08-20T10:00,solar,+08:00,male,forward,floor-years,,,,,6,,,癸酉,甲戌,乙亥,tyme4j 출력을 얼린 골든 값
+dv-d18-08,DV-D18,golden/daeun.csv 8행,1984-08-20T10:00,solar,+08:00,female,backward,floor-years,,,,,4,,,辛未,庚午,己巳,tyme4j 출력을 얼린 골든 값
+dv-d18-09,DV-D18,golden/daeun.csv 9행,1975-11-05T16:00,solar,+08:00,male,backward,floor-years,,,,,9,,,乙酉,甲申,癸未,tyme4j 출력을 얼린 골든 값
+dv-d18-10,DV-D18,golden/daeun.csv 10행,1975-11-05T16:00,solar,+08:00,female,forward,floor-years,,,,,0,,,丁亥,戊子,己丑,tyme4j 출력을 얼린 골든 값
+dv-d18-11,DV-D18,golden/daeun.csv 11행,2010-04-18T03:00,solar,+08:00,male,forward,floor-years,,,,,5,,,辛巳,壬午,癸未,tyme4j 출력을 얼린 골든 값
+dv-d18-12,DV-D18,golden/daeun.csv 12행,2010-04-18T03:00,solar,+08:00,female,backward,floor-years,,,,,4,,,己卯,戊寅,丁丑,tyme4j 출력을 얼린 골든 값
+dv-d18-13,DV-D18,golden/daeun.csv 13행,1995-12-28T10:00,solar,+08:00,male,backward,floor-years,,,,,6,,,丁亥,丙戌,乙酉,tyme4j 출력을 얼린 골든 값
+dv-d18-14,DV-D18,golden/daeun.csv 14행,1995-12-28T10:00,solar,+08:00,female,forward,floor-years,,,,,2,,,己丑,庚寅,辛卯,tyme4j 출력을 얼린 골든 값
+dv-d18-15,DV-D18,golden/daeun.csv 15행,2003-12-20T08:00,solar,+08:00,male,backward,floor-years,,,,,4,,,癸亥,壬戌,辛酉,tyme4j 출력을 얼린 골든 값
+dv-d18-16,DV-D18,golden/daeun.csv 16행,2003-12-20T08:00,solar,+08:00,female,forward,floor-years,,,,,5,,,乙丑,丙寅,丁卯,tyme4j 출력을 얼린 골든 값
+dv-d18-17,DV-D18,golden/trace_daeun.csv 1행,1990-03-15T07:00,solar,+08:00,male,,round,21.09231820,,,,7,,,,,,3일1세 반올림
+dv-d18-18,DV-D18,golden/trace_daeun.csv 2행,1990-03-15T07:00,solar,+08:00,female,,round,9.11159389,,,,3,,,,,,3일1세 반올림
+dv-d18-19,DV-D18,golden/trace_daeun.csv 3행,2000-01-01T12:00,solar,+08:00,male,,round,24.59203793,,,,8,,,,,,3일1세 반올림
+dv-d18-20,DV-D18,golden/trace_daeun.csv 4행,2000-01-01T12:00,solar,+08:00,female,,round,4.87547788,,,,2,,,,,,3일1세 반올림
+dv-d18-21,DV-D18,golden/trace_daeun.csv 5행,2026-06-26T14:30,solar,+08:00,male,,round,10.81029761,,,,4,,,,,,3일1세 반올림
+dv-d18-22,DV-D18,golden/trace_daeun.csv 6행,2026-06-26T14:30,solar,+08:00,female,,round,20.61233136,,,,7,,,,,,3일1세 반올림
+dv-d18-23,DV-D18,golden/trace_daeun.csv 7행,1984-08-20T10:00,solar,+08:00,male,,round,18.38183264,,,,6,,,,,,3일1세 반올림
+dv-d18-24,DV-D18,golden/trace_daeun.csv 8행,1984-08-20T10:00,solar,+08:00,female,,round,12.73756692,,,,4,,,,,,3일1세 반올림
+dv-d18-25,DV-D18,golden/trace_daeun.csv 9행,1975-11-05T16:00,solar,+08:00,male,,round,27.41522348,,,,9,,,,,,3일1세 반올림
+dv-d18-26,DV-D18,golden/trace_daeun.csv 10행,1975-11-05T16:00,solar,+08:00,female,,round,2.71016265,,,,1,,,,,,3일1세 반올림
+dv-d18-27,DV-D18,golden/trace_daeun.csv 11행,2010-04-18T03:00,solar,+08:00,male,,round,17.82222408,,,,6,,,,,,3일1세 반올림
+dv-d18-28,DV-D18,golden/trace_daeun.csv 12행,2010-04-18T03:00,solar,+08:00,female,,round,12.89551377,,,,4,,,,,,3일1세 반올림
+dv-d18-29,DV-D18,golden/trace_daeun.csv 13행,1995-12-28T10:00,solar,+08:00,male,,round,20.48453200,,,,7,,,,,,3일1세 반올림
+dv-d18-30,DV-D18,golden/trace_daeun.csv 14행,1995-12-28T10:00,solar,+08:00,female,,round,8.98017693,,,,3,,,,,,3일1세 반올림
+dv-d18-31,DV-D18,golden/trace_daeun.csv 15행,2003-12-20T08:00,solar,+08:00,male,,round,12.45475113,,,,4,,,,,,3일1세 반올림
+dv-d18-32,DV-D18,golden/trace_daeun.csv 16행,2003-12-20T08:00,solar,+08:00,female,,round,17.01287442,,,,6,,,,,,3일1세 반올림
+dv-d15-01,DV-D15,__tests__/Yun.test.js 起运,1981-01-29T23:37,solar,+08:00,female,,day-shichen,,8,0,20,,1989-02-18,,,,,
+dv-d15-02,DV-D15,__tests__/Yun.test.js test2,2019-12-12T11:22,lunar,+08:00,male,,day-shichen,,0,1,0,,2020-02-06,,,,,음력 입력 (test3의 양력 2020-01-06 11:22와 같은 결과)
+dv-d15-03,DV-D15,__tests__/Yun.test.js test3,2020-01-06T11:22,solar,+08:00,male,,day-shichen,,0,1,0,,2020-02-06,,,,,
+dv-d15-04,DV-D15,__tests__/Yun.test.js test4,2022-03-09T20:51,solar,+08:00,male,,day-shichen,,,,,,2030-12-19,,,,,교운 날짜만 확인
+dv-d15-05,DV-D15,__tests__/Yun.test.js test5,2022-03-09T20:51,solar,+08:00,male,,minutes,,8,9,2,,2030-12-12,,,,,
+dv-d15-06,DV-D15,__tests__/Yun.test.js test6,2018-06-11T09:30,solar,+08:00,female,,minutes,,,,,,2020-03-21,,,,,교운 날짜만 확인
+dv-d17-01,DV-D17,docs/four-pillars.md 대운 (README.md 같은 예),1987-03-08T07:40,solar,+09:00,male,backward,round-half-up-min1,,0,7,9,1,,1987-10-15T23:08:56Z,壬寅,辛丑,庚子,네 번째 대운 己亥 31세 2017년 10월 교운 (tests/test_yearly_monthly_luck.py)
+dv-d17-02,DV-D17,docs/four-pillars.md 대운,1987-03-08T07:40,solar,+09:00,female,forward,round-half-up-min1,,,,,9,,,甲辰,乙巳,丙午,

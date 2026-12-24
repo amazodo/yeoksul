@@ -1,0 +1,103 @@
+# 대운 대조 사례 (T4.2, docs/tasks/T4.2-daeun-cases.md). T4.5 대운 계산의 대조 기준
+kind: referenceDataset
+id: daeun-cases
+title: 대운 대조 사례
+purpose: 'FR-LUCK-01·02 대운 순역·시작 나이·대운 간지를 다른 구현의 결과와 견준다 (T4.5). M4 완료 기준 "기존 만세력 결과와의 차이를 원인과 함께 기록"의 대조 대상이다'
+status: collected
+collection:
+  method: manual
+  procedure: '공개 구현 세 곳(DV-D15·D17·D18)의 테스트·골든 파일·문서 예제에서 출생 일시와 대운 결과가 함께 적힌 사례를 옮겼다. 출처가 적은 값만 넣고 빈 칸은 출처가 말하지 않은 것이다. jaeyeonling/saju 골든 파일의 60갑자 번호(0 = 甲子)는 간지로 바꿨다. 『三命通會』(DV-D29) 「論大運」의 환산 예와 pysaju의 거리→나이 테스트는 출생 일시가 없어 conversions 표에 따로 둔다.'
+  collectedAt: 2026-12-25
+coverage: '출생 사례 40행 (출생 일시·성별 22가지, 1975~2026년) · 환산 사례 6행'
+license: 'DV-D15·DV-D18은 MIT, DV-D17은 Apache-2.0이다. 출생 일시와 출력 값만 옮기고 코드는 옮기지 않았다. DV-D29는 저작권이 끝난 고전 원문이다'
+tables:
+  - name: cases
+    description: '출처 하나가 출생 하나에 낸 대운 결과 한 행. 같은 출생이라도 방식이 다르면 행을 나눈다'
+    columns:
+      - { name: caseId, type: text, description: '사례 ID (<자료 ID 소문자>-<번호>)' }
+      - { name: source, type: source-id, description: '자료 ID' }
+      - { name: locator, type: text, description: '파일·테스트 이름·행' }
+      - { name: birth, type: local-datetime, description: '출처에 적힌 출생 일시' }
+      - { name: birthCalendar, type: text, description: 'solar 또는 lunar' }
+      - {
+          name: utcOffset,
+          type: text,
+          description: '출처가 출생 일시를 읽는 고정 시차 (+08:00 베이징·+09:00 한국)',
+        }
+      - { name: sex, type: text, description: 'male 또는 female' }
+      - {
+          name: direction,
+          type: text,
+          description: '출처가 적은 순역 (forward·backward)',
+          optional: true,
+        }
+      - {
+          name: method,
+          type: text,
+          description: '출처의 셈법: floor-years(tyme4j 년 수·버림) / round(거리 ÷ 3 반올림) / round-half-up-min1(초 단위 반올림·0.5 올림·최소 1, 1년 360일·1개월 30일) / day-shichen(날짜 차와 시진 차·1일 = 4개월·1시진 = 10일) / minutes(분 차·4,320분 = 1년)',
+        }
+      - {
+          name: distanceDays,
+          type: decimal,
+          description: '출처가 적은 출생~절입 거리 (일)',
+          optional: true,
+        }
+      - { name: startYears, type: integer, description: '첫 대운까지 년', optional: true }
+      - { name: startMonths, type: integer, description: '첫 대운까지 개월', optional: true }
+      - { name: startDays, type: integer, description: '첫 대운까지 일', optional: true }
+      - { name: startAge, type: integer, description: '정수 대운수', optional: true }
+      - {
+          name: handoverDate,
+          type: date,
+          description: '첫 교운 날짜 (utcOffset의 현지 날짜)',
+          optional: true,
+        }
+      - { name: handoverUtc, type: utc-datetime, description: '첫 교운 순간 (UTC)', optional: true }
+      - { name: luck1, type: ganji, description: '첫째 대운', optional: true }
+      - { name: luck2, type: ganji, description: '둘째 대운', optional: true }
+      - { name: luck3, type: ganji, description: '셋째 대운', optional: true }
+      - { name: note, type: text, description: '메모 (쉼표 없이)', optional: true }
+  - name: conversions
+    description: '출생 일시 없이 절입까지의 거리만으로 대운 나이를 셈한 예 한 행'
+    columns:
+      - { name: caseId, type: text, description: '사례 ID' }
+      - { name: source, type: source-id, description: '자료 ID' }
+      - { name: locator, type: text, description: '권·항목 또는 테스트 이름' }
+      - { name: distanceMinutes, type: decimal, description: '절입까지 거리 (분)' }
+      - { name: method, type: text, description: 'cases 표와 같은 셈법 어휘' }
+      - { name: startYears, type: integer, description: '년', optional: true }
+      - { name: startMonths, type: integer, description: '개월', optional: true }
+      - { name: startDays, type: integer, description: '일', optional: true }
+      - { name: startAge, type: integer, description: '정수 대운수', optional: true }
+      - {
+          name: handoverSeconds,
+          type: integer,
+          description: '출생에서 첫 교운까지 초 (pysaju: 1년 = 365.2425일)',
+          optional: true,
+        }
+      - { name: note, type: text, description: '메모 (쉼표 없이)', optional: true }
+discrepancies:
+  - description: 'jaeyeonling/saju의 골든 파일 두 개는 같은 출생 16건 가운데 8건(행 4·5·6·10·11·13·14·16)에서 대운수가 1 다르다. daeun.csv는 tyme4j가 낸 년 수(버림)이고 trace_daeun.csv는 거리 ÷ 3을 반올림한 값이다. 행 10은 버림 0·반올림 1이다'
+    sources:
+      - DV-D18
+    resolution: 'method 열로 floor-years와 round를 나눠 두 값을 모두 둔다. 엔진 절입 표로 잰 거리(일)는 두 방식 값을 16건씩 모두 재현했다 (T4.2 기록). 같은 거리를 두고 셈법만 달라 생기는 차이다'
+sources:
+  - DV-D15
+  - DV-D17
+  - DV-D18
+  - DV-D29
+references: [CM-P05]
+note: '세 구현이 서로 완전히 독립은 아니다. lunar-javascript(DV-D15)와 tyme4j(DV-D18 골든 값의 출처)는 같은 저자(6tail)가 만들었고, pysaju(DV-D17)는 lunar_python(같은 저자)과 대운을 교차 검증한다. 다만 pysaju는 절입 시각을 KASI 자료와 VSOP87로 따로 구한다. 한국 만세력 앱의 결과는 없다(PLAN 10절의 선택 사용자 작업). CM-P05의 프로그램 3종 비교는 본문이 유료라 넣지 못했다. 사례에 1975년보다 이른 출생과 한국 서머타임·동경 127.5도 표준시 시기가 없다.'
+files:
+  - {
+      path: cases.csv,
+      table: cases,
+      rows: 40,
+      sha256: 1c96aeec39b403bf971a63ffb63d0683f08835f2b136cbecd6994e02e73a215e,
+    }
+  - {
+      path: conversions.csv,
+      table: conversions,
+      rows: 6,
+      sha256: b46f978738365977dda373c544171d81a421ca5bad5ae93247f52259dfb4d2de,
+    }

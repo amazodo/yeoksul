@@ -17,7 +17,8 @@ data/reference/
 ├── textbook-charts/        meta.yaml + charts.csv + judgments.csv   교재 예제 명조 (Phase 2)
 ├── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
 ├── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (메타만, 실제 자문은 Phase 7)
-└── ai-panel-judgments/     meta.yaml + charts.csv + judgments.csv   AI 모의 자문 블라인드 판정 (T3.11)
+├── ai-panel-judgments/     meta.yaml + charts.csv + judgments.csv   AI 모의 자문 블라인드 판정 (T3.11)
+└── daeun-cases/            meta.yaml + cases.csv + conversions.csv  대운 대조 사례 (T4.2)
 ```
 
 - 데이터셋 하나 = 폴더 하나. 폴더 이름이 데이터셋 ID다 (`meta.yaml`의 `id`와 같아야 한다).
@@ -124,6 +125,13 @@ data/reference/
 - 실제 자문을 대신하지 않는다. 같은 언어 모델이라 서로 닮을 수 있고, 고전 예제를 알아볼 수 있다. 용신 기본값 확정에는 쓰지 않고, 실제 자문에서 물을 것을 고르는 데 쓴다.
 - 판정자 열이 있는 판단 표는 `reference:check`가 판정자마다 겹침을 센다. `charts`에 `source` 열이 없으면 자료 ID 검사를 건너뛴다.
 - 엔진 대조: `packages/engine/src/chart/q3-panel.test.ts` (골든 파일 `__snapshots__/q3-panel.tsv`).
+
+### 4.9 `daeun-cases` — 대운 대조 사례 (T4.2)
+
+- 출처: 공개 구현 세 곳의 테스트·골든 파일·문서 예제를 수작업으로 옮겼다. lunar-javascript(DV-D15), pysaju(DV-D17), jaeyeonling/saju(DV-D18)이고, 여기에 『三命通會』 「論大運」(DV-D29)의 환산 예가 더해진다. 출처가 적은 값만 넣는다.
+- `cases`는 출생 사례다. `utcOffset`은 출처가 출생 일시를 읽는 고정 시차이고, `method`는 출처의 셈법(버림·반올림·시진·분)이다. 같은 출생이라도 셈법이 다르면 행을 나눈다.
+- `conversions`는 거리(분)만 주어진 환산 예다.
+- 엔진 대조는 T4.5에서 한다. 옮겨 적은 값은 엔진 절입 표로 40행 모두 맞춰 보았다 ([T4.2 기록](../../docs/tasks/T4.2-daeun-cases.md#결과)).
 
 ## 5. 원칙
 

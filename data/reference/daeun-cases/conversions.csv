@@ -1,0 +1,7 @@
+caseId,source,locator,distanceMinutes,method,startYears,startMonths,startDays,startAge,handoverSeconds,note
+dv-d29-01,DV-D29,卷二 「論大運」,7560,day-shichen,1,9,,,,원문 예 五日三時 (5일과 시진 셋)를 1세 9개월로 센다
+dv-d17-03,DV-D17,tests/test_saju.py test_forward_luck_start_counts_three_days_as_a_year·test_first_handover_adds_a_gregorian_year_for_every_three_days,8640,round-half-up-min1,,,,2,63113904,2024년 경칩 6일 전 출생 남성 순행
+dv-d17-04,DV-D17,tests/test_saju.py test_forward_luck_start_counts_three_days_as_a_year·test_first_handover_adds_a_gregorian_year_for_every_three_days,2160,round-half-up-min1,,,,1,15778476,2024년 경칩 1.5일 전 출생 남성 순행
+dv-d17-05,DV-D17,tests/test_saju.py test_forward_luck_start_counts_three_days_as_a_year·test_first_handover_adds_a_gregorian_year_for_every_three_days,360,round-half-up-min1,,,,1,2629746,2024년 경칩 0.25일 (최소 1) 전 출생 남성 순행
+dv-d17-06,DV-D17,tests/test_saju.py test_forward_luck_start_counts_three_days_as_a_year·test_first_handover_adds_a_gregorian_year_for_every_three_days,6480,round-half-up-min1,,,,2,47335428,2024년 경칩 4.5일 (0.5 올림) 전 출생 남성 순행
+dv-d17-07,DV-D17,tests/test_saju.py test_forward_luck_start_counts_three_days_as_a_year·test_first_handover_adds_a_gregorian_year_for_every_three_days,36000,round-half-up-min1,,,,8,262974600,2024년 경칩 25일 전 출생 남성 순행
