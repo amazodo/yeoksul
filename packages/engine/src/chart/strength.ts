@@ -13,6 +13,7 @@
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
   type Branch,
+  type Citation,
   type FiveElement,
   type HiddenStemsVariant,
   type Stem,
@@ -42,6 +43,22 @@ export const STRENGTH_WEIGHTS = {
   /** 월지 배수: 월령을 먼저 본다 */
   month: 2,
 } as const;
+
+/**
+ * 강약 셈법의 근거 (docs/tasks/T3.3-strength.md 결정 1). 문헌은 뿌리·월령의 대소 관계만 주고,
+ * 위 가중치는 그 관계를 지키는 가장 단순한 값이다. 화면의 '강약 셈법' 근거로 낸다 (T3.11)
+ */
+export const STRENGTH_SOURCES: readonly Citation[] = [
+  {
+    id: 'DV-D33',
+    locator: '通神论 「十七、衰旺」 任氏曰 (長生·祿旺은 무거운 뿌리, 墓庫·餘氣는 가벼운 뿌리)',
+  },
+  {
+    id: 'DV-D33',
+    locator: '通神论 「九、干支总论」 任氏曰 (월령이 휴수여도 장생·녹왕이 있으면 약하지 않다)',
+  },
+  { id: 'DV-D31', locator: '卷一 「看月令法」 (일주의 왕약도 먼저 월령으로 본다)' },
+];
 
 /** 돕는 몫이 절반에서 이 폭 안이면 중화(경계)로 내고 단정하지 않는다 (FR-STR-03) */
 export const STRENGTH_BALANCED_MARGIN = 0.05;

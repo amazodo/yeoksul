@@ -1,0 +1,361 @@
+caseId,expert,item,value,method,confidence,note
+Q3-01,ai-p1,strength,strong,,3,亥월 건록·子亥 壬 비겁 왕
+Q3-01,ai-p1,gyeokguk,geollok,,3,壬 亥월 祿
+Q3-01,ai-p1,yongsin,fire,eokbu,2,재성 설기·조후 겸·대안 寅木 식신
+Q3-01,ai-p1,huisin,wood,,2,식신생재
+Q3-01,ai-p1,gisin,water,,2,비겁이 재성 극
+Q3-02,ai-p1,strength,strong,,2,亥卯未 목국·卯 록지
+Q3-02,ai-p1,gyeokguk,pyeonjae,,2,본기 己 시간 투출·회국 보면 식신격 가능
+Q3-02,ai-p1,yongsin,fire,eokbu,2,丁火 식신 설수·대안 己土 재성
+Q3-02,ai-p1,huisin,earth,,2,식신생재
+Q3-02,ai-p1,gisin,water,,2,亥水 인성이 丁 극
+Q3-03,ai-p1,strength,weak,,2,寅월 실령·子子 설기·재관 많음
+Q3-03,ai-p1,gyeokguk,jeonggwan,,2,본기 甲 미투·丙 투출 취관
+Q3-03,ai-p1,yongsin,earth,eokbu,2,戊土 인성 화관생신·대안 庚金
+Q3-03,ai-p1,huisin,metal,,2,비겁 방신
+Q3-03,ai-p1,gisin,wood,,2,재성 파인
+Q3-04,ai-p1,strength,strong,,1,寅 록·亥 壬 인성 중첩·관도 왕
+Q3-04,ai-p1,gyeokguk,jeonggwan,,2,본기 己 미투·辛 양투
+Q3-04,ai-p1,yongsin,fire,eokbu,1,설수 겸 조후 寅中丙·대안 己土 재성
+Q3-04,ai-p1,huisin,earth,,1,식상생재
+Q3-04,ai-p1,gisin,water,,1,인성이 식상 극
+Q3-05,ai-p1,strength,strong,,3,寅午戌 화국·午월 양인
+Q3-05,ai-p1,gyeokguk,yangin,,3,丙 午월 刃
+Q3-05,ai-p1,yongsin,壬,eokbu,2,양인가살·亥 뿌리·庚 재생살
+Q3-05,ai-p1,huisin,metal,,2,재생살
+Q3-05,ai-p1,gisin,earth,,2,己土 상관 극살
+Q3-06,ai-p1,strength,strong,,3,寅월 건록·亥子 壬 인성
+Q3-06,ai-p1,gyeokguk,geollok,,3,甲 寅월 祿
+Q3-06,ai-p1,yongsin,fire,eokbu,2,丁 상관 설수·丁壬합 근심·대안 戌土
+Q3-06,ai-p1,huisin,earth,,2,상관생재
+Q3-06,ai-p1,gisin,water,,2,인성이 丁 극
+Q3-07,ai-p1,strength,balanced,,1,수목 각반·寅亥합으로 뿌리 묶임
+Q3-07,ai-p1,gyeokguk,sanggwan,,2,甲 투출·양신성상 수목·예제로 보임
+Q3-07,ai-p1,yongsin,wood,sunse,1,象 순세 설기·억부면 water
+Q3-07,ai-p1,huisin,fire,,1,목 기운 흐를 곳
+Q3-07,ai-p1,gisin,metal,,1,금이 象 깨뜨림
+Q3-08,ai-p1,strength,weak,,2,酉월 설기·子 재 卯 관·午 刃 丁 인
+Q3-08,ai-p1,gyeokguk,sanggwan,,3,辛 투출
+Q3-08,ai-p1,yongsin,fire,eokbu,2,상관패인 丁火
+Q3-08,ai-p1,huisin,earth,,2,비겁 방신
+Q3-08,ai-p1,gisin,water,,2,子水 재성 파인·子午충
+Q3-09,ai-p1,strength,strong,,3,申 록·酉 刃·辰 己 인성
+Q3-09,ai-p1,gyeokguk,pyeongwan,,2,본기 甲 미투·丙 투출 칠살
+Q3-09,ai-p1,yongsin,fire,eokbu,2,丙火 칠살 제신·寅申충 근심
+Q3-09,ai-p1,huisin,wood,,2,재생살
+Q3-09,ai-p1,gisin,water,,2,식상이 살 극
+Q3-10,ai-p1,strength,extreme-strong,,2,戊 넷·午午 인성·子 고립 쌍충
+Q3-10,ai-p1,gyeokguk,jongwang,,1,정격이면 양인격·예제로 보임
+Q3-10,ai-p1,yongsin,earth,sunse,1,왕세 순종·대안 子水 조후
+Q3-10,ai-p1,huisin,fire,,1,인성 생조
+Q3-10,ai-p1,gisin,wood,,1,관살 犯旺
+Q3-11,ai-p1,strength,weak,,2,未월 칠살 당령·乙卯 설기
+Q3-11,ai-p1,gyeokguk,pyeongwan,,3,己 투출
+Q3-11,ai-p1,yongsin,metal,eokbu,2,酉金 인성 화살·대안 乙木 식신제살
+Q3-11,ai-p1,huisin,water,,2,비겁 방신
+Q3-11,ai-p1,gisin,fire,,2,재성 파인 생살
+Q3-12,ai-p1,strength,weak,,2,식상 재성 왕·인성 없음
+Q3-12,ai-p1,gyeokguk,geollok,,1,丑 본기 비견 투출·록지 아님
+Q3-12,ai-p1,yongsin,earth,eokbu,1,재다신약 비겁 방신·대안 丙火 조후
+Q3-12,ai-p1,huisin,fire,,1,인성 생조 겸 조후
+Q3-12,ai-p1,gisin,wood,,1,관살이 비겁 극
+Q3-13,ai-p1,strength,extreme-weak,,1,申월 무근·戊戊 설 申申 재 子亥 살
+Q3-13,ai-p1,gyeokguk,jongse,,1,가종세·亥中甲 인정 시 식신격 신약
+Q3-13,ai-p1,yongsin,metal,sunse,1,재성으로 식상과 관살 통관·대안 甲木
+Q3-13,ai-p1,huisin,earth,,1,식상생재
+Q3-13,ai-p1,gisin,fire,,1,비겁이 재성 극
+Q3-14,ai-p1,strength,strong,,2,巳巳 록·乙 인성
+Q3-14,ai-p1,gyeokguk,geollok,,3,丙 巳월 祿
+Q3-14,ai-p1,yongsin,water,eokbu,2,癸 정관 辰亥 뿌리·丙辛합 불화
+Q3-14,ai-p1,huisin,metal,,2,재생관
+Q3-14,ai-p1,gisin,earth,,2,식상이 관 극
+Q3-15,ai-p1,strength,strong,,3,午 록·巳巳·乙 인성
+Q3-15,ai-p1,gyeokguk,geollok,,3,丁 午월 祿
+Q3-15,ai-p1,yongsin,earth,eokbu,2,재관 무기라 설수·대안 申金 재성
+Q3-15,ai-p1,huisin,metal,,2,상관생재
+Q3-15,ai-p1,gisin,wood,,2,乙 인성이 식상 극
+Q3-16,ai-p1,strength,weak,,2,식상 재 관 많음·丑未 인성만
+Q3-16,ai-p1,gyeokguk,jeongjae,,2,본기 己 미투·乙 투출
+Q3-16,ai-p1,yongsin,earth,eokbu,2,丑土 습토 생금·丑未충 근심
+Q3-16,ai-p1,huisin,metal,,2,비겁 방신
+Q3-16,ai-p1,gisin,wood,,2,재성 파인
+Q3-17,ai-p1,strength,strong,,2,巳월·未 뿌리·寅 인·丙 겁
+Q3-17,ai-p1,gyeokguk,yangin,,2,월겁 丙 투출
+Q3-17,ai-p1,yongsin,earth,eokbu,1,관살 무근이라 설수·대안 壬癸 관살 조후
+Q3-17,ai-p1,huisin,metal,,1,식상생재
+Q3-17,ai-p1,gisin,wood,,1,인성이 식상 극
+Q3-18,ai-p1,strength,weak,,2,午월 재왕·亥 록 辛 인
+Q3-18,ai-p1,gyeokguk,jeongjae,,3,丁 투출
+Q3-18,ai-p1,yongsin,water,eokbu,2,재다신약 비겁·대안 辛金 인성
+Q3-18,ai-p1,huisin,metal,,2,인성 생조
+Q3-18,ai-p1,gisin,earth,,1,관살이 비겁 극
+Q3-19,ai-p1,strength,weak,,2,午월 설기·재성 셋
+Q3-19,ai-p1,gyeokguk,sanggwan,,2,본기 丁 미투·丙 식신 겸
+Q3-19,ai-p1,yongsin,water,eokbu,2,子水 인성 조후 겸·대안 비겁
+Q3-19,ai-p1,huisin,wood,,2,비겁 방신
+Q3-19,ai-p1,gisin,earth,,2,재성 파인
+Q3-20,ai-p1,strength,extreme-weak,,2,子辰 합수로 뿌리 화·인성 없음
+Q3-20,ai-p1,gyeokguk,jongjae,,1,가종재·辰 뿌리 인정 시 정재격
+Q3-20,ai-p1,yongsin,water,sunse,1,재성 순종·戊癸합 불화
+Q3-20,ai-p1,huisin,metal,,1,식상생재
+Q3-20,ai-p1,gisin,earth,,1,비겁 쟁재
+Q3-21,ai-p1,strength,weak,,2,卯월 상관 당령·申 인 亥 록
+Q3-21,ai-p1,gyeokguk,sanggwan,,3,乙 투출
+Q3-21,ai-p1,yongsin,metal,eokbu,2,申金 인성 상관패인·巳申합 근심
+Q3-21,ai-p1,huisin,water,,2,비겁 방신
+Q3-21,ai-p1,gisin,fire,,2,재성 파인
+Q3-22,ai-p1,strength,strong,,2,甲寅卯 인성 중첩·丁 비견
+Q3-22,ai-p1,gyeokguk,siksin,,2,丑 본기 己 식신
+Q3-22,ai-p1,yongsin,庚,eokbu,2,재성 파인·庚劈甲
+Q3-22,ai-p1,huisin,earth,,2,식상생재
+Q3-22,ai-p1,gisin,fire,,2,비겁이 재성 극
+Q3-23,ai-p1,strength,weak,,2,酉월 관 당령·申 살·壬子 인
+Q3-23,ai-p1,gyeokguk,jeonggwan,,3,酉 본기 辛 정관
+Q3-23,ai-p1,yongsin,water,eokbu,2,살인상생·대안 丁 상관제살
+Q3-23,ai-p1,huisin,wood,,2,비겁 방신
+Q3-23,ai-p1,gisin,earth,,2,己土 재성 파인
+Q3-24,ai-p1,strength,weak,,2,巳월 재왕·丑 亥 뿌리·巳亥충
+Q3-24,ai-p1,gyeokguk,jeonggwan,,2,본기 丙 미투·戊 투출·戊癸합 불화
+Q3-24,ai-p1,yongsin,water,eokbu,1,재다신약 비겁·대안 金 인성 巳丑반합
+Q3-24,ai-p1,huisin,metal,,1,인성 생조
+Q3-24,ai-p1,gisin,earth,,1,관살이 비겁 극
+Q3-01,ai-p2,strength,strong,,2,亥월 壬水 득령 · 子亥壬 무리 · 寅午 화 반
+Q3-01,ai-p2,gyeokguk,geollok,,3,亥 본기 壬 건록
+Q3-01,ai-p2,yongsin,丙,other,2,격국 용신 祿劫用財 寅食生財 · 조후 丙 일치 · 己官 후보
+Q3-01,ai-p2,huisin,wood,,2,食神 寅이 財를 생함
+Q3-01,ai-p2,gisin,water,,2,比劫이 財를 빼앗음
+Q3-02,ai-p2,strength,strong,,2,亥卯未 木局 · 亥印 둘
+Q3-02,ai-p2,gyeokguk,geollok,,1,未 본기 己 偏財이나 亥卯未 會局으로 劫 변화 · 曲直 가능
+Q3-02,ai-p2,yongsin,丁,other,2,격국 용신 劫用食傷 丁 둘 투출 · 조후 癸는 亥가 맡음
+Q3-02,ai-p2,huisin,earth,,2,食傷生財 己
+Q3-02,ai-p2,gisin,water,,1,印이 食을 막음 梟奪食
+Q3-03,ai-p2,strength,weak,,2,寅월 辛 실령 · 子 둘 설기 · 庚戊 보조
+Q3-03,ai-p2,gyeokguk,jeonggwan,,2,寅 본기 甲 미투 · 中氣 丙 투출 · 財格 후보
+Q3-03,ai-p2,yongsin,戊,other,2,격국 용신 官格佩印 · 窮通 先己와 같은 印 방향
+Q3-03,ai-p2,huisin,fire,,2,官이 印을 생함
+Q3-03,ai-p2,gisin,wood,,2,財가 印을 깸
+Q3-04,ai-p2,strength,balanced,,1,寅祿 亥壬 印 대 辛辛申 官殺 · 寅申沖
+Q3-04,ai-p2,gyeokguk,jeonggwan,,2,丑 餘氣 辛 두 개 투출
+Q3-04,ai-p2,yongsin,fire,johu,1,冬木 官印 水寒 · 조후 火 우선 · 寅中丙 · 印 壬 후보
+Q3-04,ai-p2,huisin,wood,,1,身과 火를 돕는 木
+Q3-04,ai-p2,gisin,water,,1,水多 寒凍
+Q3-05,ai-p2,strength,strong,,2,午월 刃 · 寅午戌 火局 · 壬亥가 제어
+Q3-05,ai-p2,gyeokguk,yangin,,3,午월 丙 陽刃 · 寅午戌 火局
+Q3-05,ai-p2,yongsin,壬,other,3,격국 용신 陽刃駕殺 壬透亥根 · 조후 壬庚 일치
+Q3-05,ai-p2,huisin,metal,,2,財 庚이 殺을 생함
+Q3-05,ai-p2,gisin,earth,,2,己 傷官이 殺을 극함
+Q3-06,ai-p2,strength,strong,,2,寅월 建祿 · 壬亥子 印 · 甲 比
+Q3-06,ai-p2,gyeokguk,geollok,,3,寅 본기 甲 건록
+Q3-06,ai-p2,yongsin,丁,other,2,격국 용신 祿劫用傷 丁透 · 木火通明 · 丁壬合이 흠
+Q3-06,ai-p2,huisin,earth,,2,戌 財로 印을 누름
+Q3-06,ai-p2,gisin,water,,2,印多 梟奪食
+Q3-07,ai-p2,strength,balanced,,1,水 넷 木 넷 · 寅亥合 · 兩神 형세
+Q3-07,ai-p2,gyeokguk,sanggwan,,2,寅 본기 甲 두 개 투출 · 예제로 보임
+Q3-07,ai-p2,yongsin,fire,sunse,1,水木 順勢 傷官生財 寅中丙 · 窮通 辛 印 후보
+Q3-07,ai-p2,huisin,wood,,1,傷官이 財를 생함
+Q3-07,ai-p2,gisin,earth,,1,傷官見官 · 戊土가 水 극
+Q3-08,ai-p2,strength,weak,,2,酉월 戊 설기 · 午刃 丁 戊 보조
+Q3-08,ai-p2,gyeokguk,sanggwan,,3,酉 본기 辛 투출
+Q3-08,ai-p2,yongsin,丁,other,2,격국 용신 傷官佩印 丁透午根 · 조후 丙과 같은 火
+Q3-08,ai-p2,huisin,earth,,2,比劫이 財 막고 身 도움
+Q3-08,ai-p2,gisin,water,,2,子 財가 印을 깸
+Q3-09,ai-p2,strength,strong,,2,申祿 酉刃 辰己 印 庚 比
+Q3-09,ai-p2,gyeokguk,pyeongwan,,2,寅 본기 甲 미투 · 中氣 丙 투출
+Q3-09,ai-p2,yongsin,丙,other,2,격국 용신 身強用殺 · 조후 丙甲 일치 · 寅申沖 흠
+Q3-09,ai-p2,huisin,wood,,2,財가 殺을 생함
+Q3-09,ai-p2,gisin,earth,,2,印이 殺 설하고 身 더함
+Q3-10,ai-p2,strength,extreme-strong,,2,戊 넷 午 둘 · 寅午合
+Q3-10,ai-p2,gyeokguk,yangin,,1,午월 戊 陽刃 · 從旺 가능하나 坐下 子財
+Q3-10,ai-p2,yongsin,water,johu,1,炎燥 조후 壬癸 · 子 겨우 남음 · 寅中甲殺 후보
+Q3-10,ai-p2,huisin,metal,,1,金이 土 설하고 水 생함
+Q3-10,ai-p2,gisin,fire,,1,火가 燥를 더함
+Q3-11,ai-p2,strength,weak,,2,未월 癸 실령 · 己殺 겹침 · 酉丑 보조
+Q3-11,ai-p2,gyeokguk,pyeongwan,,3,未 본기 己 투출
+Q3-11,ai-p2,yongsin,metal,other,2,격국 용신 殺印相生 酉辛 · 조후 庚辛 일치 · 乙食制殺 후보
+Q3-11,ai-p2,huisin,water,,2,比劫이 身을 도움
+Q3-11,ai-p2,gisin,earth,,2,殺 과다
+Q3-12,ai-p2,strength,weak,,2,丑월 濕土 · 庚申 金 亥壬 水 설기
+Q3-12,ai-p2,gyeokguk,geollok,,1,丑 본기 己 比肩 · 祿劫 취급 · 庚 傷官 후보
+Q3-12,ai-p2,yongsin,丙,johu,2,冬土 金水 寒濕 무화 · 조후 丙 · 원국에 없음
+Q3-12,ai-p2,huisin,earth,,2,比劫 助身
+Q3-12,ai-p2,gisin,water,,2,財 水가 寒濕 더함
+Q3-13,ai-p2,strength,extreme-weak,,2,申월 丙 무근 · 戊 둘 설기 · 水 官殺
+Q3-13,ai-p2,gyeokguk,siksin,,1,申 中氣 戊 투출 · 從勢 가능 · 丁 亥中甲 있어 정격
+Q3-13,ai-p2,yongsin,wood,eokbu,1,身弱 用印 亥中甲 · 從勢면 財 金
+Q3-13,ai-p2,huisin,fire,,1,比劫 助身
+Q3-13,ai-p2,gisin,metal,,1,財가 印을 깸
+Q3-14,ai-p2,strength,strong,,2,巳 祿 둘 · 乙 印
+Q3-14,ai-p2,gyeokguk,geollok,,3,巳 본기 丙 건록
+Q3-14,ai-p2,yongsin,癸,other,2,격국 용신 祿劫用官 財官 투출 · 조후 壬癸 일치
+Q3-14,ai-p2,huisin,metal,,2,辛 財가 官을 생함
+Q3-14,ai-p2,gisin,earth,,2,食傷이 官 극 · 巳辰 戊
+Q3-15,ai-p2,strength,strong,,2,午祿 巳 둘 · 乙 印 · 戊 둘 설기
+Q3-15,ai-p2,gyeokguk,geollok,,3,午 본기 丁 건록
+Q3-15,ai-p2,yongsin,庚,other,2,격국 용신 祿劫用財 帶傷 申 · 조후 壬은 申中 후보
+Q3-15,ai-p2,huisin,earth,,2,傷官生財
+Q3-15,ai-p2,gisin,fire,,2,比劫 奪財
+Q3-16,ai-p2,strength,weak,,2,未월 印 있으나 寅午 財官 · 壬癸 설기 · 丑未沖
+Q3-16,ai-p2,gyeokguk,jeongjae,,1,未 본기 己 미투 · 餘氣 乙 투출 · 印格 후보
+Q3-16,ai-p2,yongsin,earth,eokbu,2,財多身弱 用印 丑 濕土 · 窮通 丁甲과 다름
+Q3-16,ai-p2,huisin,metal,,2,比劫 助身
+Q3-16,ai-p2,gisin,wood,,2,財가 印을 깸
+Q3-17,ai-p2,strength,strong,,2,巳월 丙 투출 · 未 寅 보조
+Q3-17,ai-p2,gyeokguk,yangin,,2,巳 본기 丙 劫財 투출 · 月劫
+Q3-17,ai-p2,yongsin,壬,other,2,격국 용신 月劫用官 壬 · 丁壬合 · 窮通 甲庚과 다름
+Q3-17,ai-p2,huisin,metal,,1,巳中庚 財가 官을 생함
+Q3-17,ai-p2,gisin,earth,,2,傷食이 官 극
+Q3-18,ai-p2,strength,weak,,2,午월 財旺 · 丙丁 투출 · 亥祿 하나
+Q3-18,ai-p2,gyeokguk,jeongjae,,3,午 본기 丁 투출
+Q3-18,ai-p2,yongsin,water,eokbu,2,財旺身弱 用比劫 亥 · 조후 癸庚 일치 · 辛印 후보
+Q3-18,ai-p2,huisin,metal,,2,印이 身 생함
+Q3-18,ai-p2,gisin,fire,,2,財 과다
+Q3-19,ai-p2,strength,weak,,2,午월 甲 설기 · 財 많음 · 子印 甲比
+Q3-19,ai-p2,gyeokguk,sanggwan,,2,午 본기 丁 · 丙 食神 투출
+Q3-19,ai-p2,yongsin,癸,other,2,격국 용신 傷官佩印 子 · 夏木 조후 癸 일치
+Q3-19,ai-p2,huisin,metal,,1,金이 印 생함 · 窮通 庚 다음
+Q3-19,ai-p2,gisin,earth,,2,財가 印을 깸
+Q3-20,ai-p2,strength,extreme-weak,,2,子辰合 亥亥 癸 水 · 庚辛 생수 · 辰根 약함
+Q3-20,ai-p2,gyeokguk,jongjae,,2,戊癸合 · 무화 · 從財
+Q3-20,ai-p2,yongsin,water,sunse,2,從財 順勢 · 조후 丙 없음
+Q3-20,ai-p2,huisin,metal,,2,食傷生財
+Q3-20,ai-p2,gisin,earth,,2,比劫 爭財
+Q3-21,ai-p2,strength,weak,,2,卯월 傷官 乙 둘 · 亥卯 · 申亥 癸 보조
+Q3-21,ai-p2,gyeokguk,sanggwan,,3,卯 본기 乙 투출
+Q3-21,ai-p2,yongsin,庚,other,2,격국 용신 傷官佩印 申中庚 · 窮通 戊辛庚 중 印
+Q3-21,ai-p2,huisin,water,,1,比劫 助身
+Q3-21,ai-p2,gisin,fire,,2,巳 財가 印 깸
+Q3-22,ai-p2,strength,strong,,2,甲寅卯 印 셋 · 丁比 · 戌根
+Q3-22,ai-p2,gyeokguk,siksin,,2,丑 본기 己 · 투출 없음
+Q3-22,ai-p2,yongsin,庚,other,2,격국 용신 印多用財 食神生財 · 窮通 甲庚 일치
+Q3-22,ai-p2,huisin,earth,,2,食傷生財
+Q3-22,ai-p2,gisin,wood,,2,印 과다
+Q3-23,ai-p2,strength,weak,,2,酉월 甲 실령 · 申酉 官殺 · 壬子 卯 보조
+Q3-23,ai-p2,gyeokguk,jeonggwan,,2,酉 본기 辛 미투 · 본기로 잡음 · 官殺混
+Q3-23,ai-p2,yongsin,壬,other,2,격국 용신 官印相生 · 壬合丁 · 窮通 丁 후보
+Q3-23,ai-p2,huisin,wood,,1,比劫 助身
+Q3-23,ai-p2,gisin,earth,,2,己財가 印 깸
+Q3-24,ai-p2,strength,weak,,2,巳午丁 財旺 · 戊官 · 亥 癸 丑 보조
+Q3-24,ai-p2,gyeokguk,jeonggwan,,2,巳 餘氣 戊 투출 · 財格 후보 · 化火 불성
+Q3-24,ai-p2,yongsin,metal,other,2,격국 용신 官格佩印 巳庚 丑辛 · 조후 辛庚 일치
+Q3-24,ai-p2,huisin,water,,2,比劫 助身
+Q3-24,ai-p2,gisin,fire,,2,財가 印 깸
+Q3-01,ai-r1,strength,strong,,2,亥月 건록 子壬壬 비겁 많음·午寅 재 있음
+Q3-01,ai-r1,gyeokguk,geollok,,3,亥 본기 壬 건록·甲 불투
+Q3-01,ai-r1,yongsin,己,eokbu,1,祿格用官 財相·窮通 戊丙/財 丙도 가능
+Q3-01,ai-r1,huisin,fire,,2,財生官 겸 조후 丙
+Q3-01,ai-r1,gisin,water,,1,비겁 쟁재·官 약화
+Q3-02,ai-r1,strength,strong,,2,亥卯未 會木·己財 투출로 曲直 아님
+Q3-02,ai-r1,gyeokguk,pyeonjae,,1,未 본기 己 時干 투출·會木 변격 가능
+Q3-02,ai-r1,yongsin,fire,eokbu,2,신강 食神 泄秀 生財·窮通 丙癸
+Q3-02,ai-r1,huisin,earth,,2,食神生財 己未
+Q3-02,ai-r1,gisin,water,,1,亥 印 剋 丁 식신 손상
+Q3-03,ai-r1,strength,weak,,2,寅月 辛 失令·財官 왕 庚戊 일부 부조
+Q3-03,ai-r1,gyeokguk,jeonggwan,,2,寅 본기 甲 불투·丙 투출로 正官 취함
+Q3-03,ai-r1,yongsin,earth,eokbu,2,신약 印 生身 化官·窮通 己壬 일치
+Q3-03,ai-r1,huisin,metal,,1,官 이미 강해 比劫 보조
+Q3-03,ai-r1,gisin,wood,,2,財破印
+Q3-04,ai-r1,strength,balanced,,1,丑月 寅祿 申沖·官印 모두 무거움
+Q3-04,ai-r1,gyeokguk,jeonggwan,,2,丑 본기 己 불투·辛 투출 正官
+Q3-04,ai-r1,yongsin,fire,johu,2,한습 조후 丁丙·窮通 庚丁 庚은 이미 있음
+Q3-04,ai-r1,huisin,wood,,1,木生火 수기 흡수
+Q3-04,ai-r1,gisin,water,,2,印 과다 火 소멸
+Q3-05,ai-r1,strength,strong,,3,午月 양인·寅午戌 화국
+Q3-05,ai-r1,gyeokguk,yangin,,3,午月 丙 양인
+Q3-05,ai-r1,yongsin,壬,eokbu,3,七殺 制刃·窮通 壬庚 일치
+Q3-05,ai-r1,huisin,metal,,2,庚 生 壬
+Q3-05,ai-r1,gisin,earth,,2,己戌 剋 壬
+Q3-06,ai-r1,strength,strong,,2,寅月 건록 壬亥子 印 많음
+Q3-06,ai-r1,gyeokguk,geollok,,3,寅 본기 甲 건록
+Q3-06,ai-r1,yongsin,fire,eokbu,2,신강 泄秀·窮通 丙癸·丁壬合 약화
+Q3-06,ai-r1,huisin,earth,,2,戌 財 制印
+Q3-06,ai-r1,gisin,water,,2,印 과다 剋 火
+Q3-07,ai-r1,strength,balanced,,1,水木 兩氣 대등·예제로 보임
+Q3-07,ai-r1,gyeokguk,sanggwan,,2,寅 본기 甲 투출
+Q3-07,ai-r1,yongsin,wood,sunse,1,兩氣成象 順勢/억부·窮通 辛 갈림
+Q3-07,ai-r1,huisin,fire,,1,木生火 秀氣 흐름·조후 丙
+Q3-07,ai-r1,gisin,metal,,1,金 破象
+Q3-08,ai-r1,strength,weak,,2,酉月 失令 傷官 왕·丁午 印 있음
+Q3-08,ai-r1,gyeokguk,sanggwan,,3,酉 본기 辛 연간 투출
+Q3-08,ai-r1,yongsin,fire,eokbu,2,傷官佩印 丁·窮通 丙癸 일치
+Q3-08,ai-r1,huisin,earth,,1,比劫 보조·卯 官은 沖됨
+Q3-08,ai-r1,gisin,water,,2,子 財破印 子午沖
+Q3-09,ai-r1,strength,strong,,2,寅月 失令이나 申祿 酉刃 庚 辰己 印
+Q3-09,ai-r1,gyeokguk,pyeongwan,,2,寅 본기 甲 불투·丙 투출 七殺
+Q3-09,ai-r1,yongsin,丙,eokbu,2,신강 用殺·窮通 丙甲 일치
+Q3-09,ai-r1,huisin,wood,,2,財生殺·寅 申沖 주의
+Q3-09,ai-r1,gisin,water,,1,食神 剋 殺
+Q3-10,ai-r1,strength,extreme-strong,,2,四戊 午午 寅午 화토 극왕·예제로 보임
+Q3-10,ai-r1,gyeokguk,undecided,,1,정격 양인/從强 갈림
+Q3-10,ai-r1,yongsin,undecided,other,1,窮通 壬甲 子水/從强 火土 갈림
+Q3-10,ai-r1,huisin,undecided,,1,용신 보류에 따름
+Q3-10,ai-r1,gisin,undecided,,1,용신 보류에 따름
+Q3-11,ai-r1,strength,weak,,2,未月 失令 七殺 투출·丑未沖
+Q3-11,ai-r1,gyeokguk,pyeongwan,,3,未 본기 己 월간 투출
+Q3-11,ai-r1,yongsin,metal,eokbu,2,殺重身輕 印 化殺·窮通 庚辛 일치
+Q3-11,ai-r1,huisin,water,,1,比劫 보조
+Q3-11,ai-r1,gisin,fire,,1,財 生殺 剋 印
+Q3-12,ai-r1,strength,weak,,1,丑月 득령이나 한습·財 傷官 강
+Q3-12,ai-r1,gyeokguk,geollok,,1,丑 본기 己 비견·투간 없음 녹겁류
+Q3-12,ai-r1,yongsin,fire,johu,2,무화 한습·窮通 丙甲·억부 印 일치
+Q3-12,ai-r1,huisin,wood,,1,水 흡수 木生火
+Q3-12,ai-r1,gisin,water,,2,財 과다 火 소멸
+Q3-13,ai-r1,strength,extreme-weak,,2,丙 무근·申申亥子 水金 세력
+Q3-13,ai-r1,gyeokguk,undecided,,1,정격 食神/從勢 갈림·陽干不從勢
+Q3-13,ai-r1,yongsin,undecided,other,1,從勢 財/정격 印 甲 갈림
+Q3-13,ai-r1,huisin,undecided,,1,용신 보류에 따름
+Q3-13,ai-r1,gisin,undecided,,1,용신 보류에 따름
+Q3-14,ai-r1,strength,strong,,2,巳月 건록 時巳 乙 印
+Q3-14,ai-r1,gyeokguk,geollok,,3,巳 본기 丙 건록
+Q3-14,ai-r1,yongsin,water,eokbu,3,祿格用官 財相·窮通 壬庚 일치
+Q3-14,ai-r1,huisin,metal,,2,辛 財生官
+Q3-14,ai-r1,gisin,earth,,2,辰 食傷 剋 官
+Q3-15,ai-r1,strength,strong,,3,午月 건록 巳巳 乙 印
+Q3-15,ai-r1,gyeokguk,geollok,,3,午 본기 丁 건록
+Q3-15,ai-r1,yongsin,metal,eokbu,2,신강 傷官生財 申/窮通 壬甲 갈림
+Q3-15,ai-r1,huisin,earth,,1,傷官生財
+Q3-15,ai-r1,gisin,fire,,2,比劫 奪財
+Q3-16,ai-r1,strength,weak,,1,未月 印令이나 丑未沖·水木火 강
+Q3-16,ai-r1,gyeokguk,jeongjae,,1,未 본기 己 불투·乙 투출 正財
+Q3-16,ai-r1,yongsin,earth,eokbu,1,신약 印 生身/窮通 丁甲 갈림
+Q3-16,ai-r1,huisin,metal,,1,官殺 강해 比劫 보조
+Q3-16,ai-r1,gisin,wood,,1,財破印
+Q3-17,ai-r1,strength,strong,,2,巳月 월겁 未 寅 丙 부조
+Q3-17,ai-r1,gyeokguk,yangin,,2,巳 본기 丙 투출 월겁
+Q3-17,ai-r1,yongsin,water,eokbu,2,合官留殺 癸/窮通 甲庚 갈림
+Q3-17,ai-r1,huisin,metal,,1,財生殺·巳中庚뿐
+Q3-17,ai-r1,gisin,earth,,2,辰未 食傷 剋 殺
+Q3-18,ai-r1,strength,weak,,2,午月 財 왕·亥祿 있어 從 아님
+Q3-18,ai-r1,gyeokguk,jeongjae,,3,午 본기 丁 연간 투출
+Q3-18,ai-r1,yongsin,water,eokbu,2,財多身弱 比劫·窮通 癸庚 일치
+Q3-18,ai-r1,huisin,metal,,2,辛 印 生 水
+Q3-18,ai-r1,gisin,fire,,1,財多가 病·午中己 官도 해로움
+Q3-19,ai-r1,strength,weak,,2,午月 失令 食傷 財 왕
+Q3-19,ai-r1,gyeokguk,sanggwan,,2,午 본기 丁 불투·본기 취함
+Q3-19,ai-r1,yongsin,癸,eokbu,2,傷官佩印 子·窮通 癸丁 일치
+Q3-19,ai-r1,huisin,metal,,1,金生水 戌中辛
+Q3-19,ai-r1,gisin,earth,,2,戊辰戌 財破印
+Q3-20,ai-r1,strength,extreme-weak,,2,子月 水金 세력·辰은 子辰合으로 뿌리 약
+Q3-20,ai-r1,gyeokguk,jongjae,,1,假從財 가능/정격 財格 신약 갈림
+Q3-20,ai-r1,yongsin,water,sunse,1,從財 順勢/억부·窮通 丙 갈림
+Q3-20,ai-r1,huisin,metal,,1,食傷生財
+Q3-20,ai-r1,gisin,earth,,1,比劫 奪財
+Q3-21,ai-r1,strength,weak,,1,卯月 失令 傷官 왕·亥祿 申 부조
+Q3-21,ai-r1,gyeokguk,sanggwan,,3,卯 본기 乙 투출
+Q3-21,ai-r1,yongsin,metal,eokbu,2,傷官佩印 申/窮通 戊辛
+Q3-21,ai-r1,huisin,water,,1,比劫 보조
+Q3-21,ai-r1,gisin,fire,,1,巳 財破印
+Q3-22,ai-r1,strength,strong,,2,丑月 失令이나 甲寅卯 印 왕 丁 戌
+Q3-22,ai-r1,gyeokguk,siksin,,2,丑 본기 己 투간 없음 食神
+Q3-22,ai-r1,yongsin,庚,eokbu,2,印旺 用財·窮通 庚甲 일치
+Q3-22,ai-r1,huisin,earth,,2,食神生財
+Q3-22,ai-r1,gisin,fire,,1,比劫 剋 財
+Q3-23,ai-r1,strength,weak,,2,酉月 失令 申 坐殺·官殺 강
+Q3-23,ai-r1,gyeokguk,jeonggwan,,2,酉 본기 辛 正官·申 殺 혼잡
+Q3-23,ai-r1,yongsin,water,eokbu,2,殺印相生/窮通 丁丙 갈림
+Q3-23,ai-r1,huisin,wood,,1,官殺 강해 比劫 보조
+Q3-23,ai-r1,gisin,earth,,2,己 財破印
+Q3-24,ai-r1,strength,weak,,2,巳月 財官 왕·亥는 巳沖
+Q3-24,ai-r1,gyeokguk,jeonggwan,,1,巳 본기 丙 불투·戊 투출/化火 불성
+Q3-24,ai-r1,yongsin,metal,eokbu,2,신약 印·窮通 辛庚 일치
+Q3-24,ai-r1,huisin,water,,1,比劫 보조
+Q3-24,ai-r1,gisin,fire,,2,財破印

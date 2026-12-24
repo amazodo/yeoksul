@@ -1,0 +1,121 @@
+sheetId	origin	item	ai-p1	ai-p2	ai-r1	majority	actual	matches	category
+Q3-01	random-7	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-01	random-7	gyeokguk	geollok	geollok	geollok	bigeop	geollok	YYY	match
+Q3-01	random-7	yongsin	fire	丙	己	fire	eokbu:wood johu:戊	NNY	school
+Q3-01	random-7	huisin	wood	wood	fire	wood	eokbu:water	NNN	follows-yongsin
+Q3-01	random-7	gisin	water	water	water	water	eokbu:earth	NNN	follows-yongsin
+Q3-02	dv-d33-224	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-02	dv-d33-224	gyeokguk	pyeonjae	geollok	pyeonjae	jaeseong	pyeonjae	YNY	match
+Q3-02	dv-d33-224	yongsin	fire	丁	fire	fire	eokbu:held johu:丙	YYY	match
+Q3-02	dv-d33-224	huisin	earth	earth	earth	earth	eokbu:held	NNN	held
+Q3-02	dv-d33-224	gisin	water	water	water	water	eokbu:held	NNN	held
+Q3-03	dv-d33-245	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-03	dv-d33-245	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
+Q3-03	dv-d33-245	yongsin	earth	戊	earth	earth	eokbu:earth johu:己	YYY	match
+Q3-03	dv-d33-245	huisin	metal	fire	metal	metal	eokbu:fire	NYN	role-definition
+Q3-03	dv-d33-245	gisin	wood	wood	wood	wood	eokbu:water	NNN	role-definition
+Q3-04	random-8	strength	strong	balanced	balanced	balanced	weak	NNN	engine
+Q3-04	random-8	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
+Q3-04	random-8	yongsin	fire	fire	fire	fire	eokbu:water johu:庚	NNN	engine
+Q3-04	random-8	huisin	earth	wood	wood	wood	eokbu:metal	NNN	follows-yongsin
+Q3-04	random-8	gisin	water	water	water	water	eokbu:fire	NNN	follows-yongsin
+Q3-05	dv-d33-162	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-05	dv-d33-162	gyeokguk	yangin	yangin	yangin	bigeop	yangin	YYY	match
+Q3-05	dv-d33-162	yongsin	壬	壬	壬	water	eokbu:earth johu:壬	YYY	match
+Q3-05	dv-d33-162	huisin	metal	metal	metal	metal	eokbu:fire	NNN	follows-yongsin
+Q3-05	dv-d33-162	gisin	earth	earth	earth	earth	eokbu:water	NNN	follows-yongsin
+Q3-06	dv-d33-205	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-06	dv-d33-205	gyeokguk	geollok	geollok	geollok	bigeop	geollok	YYY	match
+Q3-06	dv-d33-205	yongsin	fire	丁	fire	fire	eokbu:fire johu:丙癸	YYY	match
+Q3-06	dv-d33-205	huisin	earth	earth	earth	earth	eokbu:wood	NNN	role-definition
+Q3-06	dv-d33-205	gisin	water	water	water	water	eokbu:metal	NNN	role-definition
+Q3-07	dv-d33-097	strength	balanced	balanced	balanced	balanced	weak	NNN	engine
+Q3-07	dv-d33-097	gyeokguk	sanggwan	sanggwan	sanggwan	siksang	sanggwan	YYY	match
+Q3-07	dv-d33-097	yongsin	wood	fire	wood	wood	eokbu:metal johu:辛	NNN	engine
+Q3-07	dv-d33-097	huisin	fire	wood	fire	fire	eokbu:earth	NNN	follows-yongsin
+Q3-07	dv-d33-097	gisin	metal	earth	metal	metal	eokbu:wood	NNN	follows-yongsin
+Q3-08	dv-d33-005	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-08	dv-d33-005	gyeokguk	sanggwan	sanggwan	sanggwan	siksang	sanggwan	YYY	match
+Q3-08	dv-d33-005	yongsin	fire	丁	fire	fire	eokbu:fire johu:丙	YYY	match
+Q3-08	dv-d33-005	huisin	earth	earth	earth	earth	eokbu:wood	NNN	role-definition
+Q3-08	dv-d33-005	gisin	water	water	water	water	eokbu:metal	NNN	role-definition
+Q3-09	dv-d33-069	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-09	dv-d33-069	gyeokguk	pyeongwan	pyeongwan	pyeongwan	gwanseong	pyeongwan	YYY	match
+Q3-09	dv-d33-069	yongsin	fire	丙	丙	fire	eokbu:wood johu:丙	YYY	match
+Q3-09	dv-d33-069	huisin	wood	wood	wood	wood	eokbu:water	NNN	follows-yongsin
+Q3-09	dv-d33-069	gisin	water	earth	water	water	eokbu:earth	NYN	follows-yongsin
+Q3-10	random-10	strength	extreme-strong	extreme-strong	extreme-strong	strong	strong	YYY	match
+Q3-10	random-10	gyeokguk	jongwang	yangin	undecided			NYN	split
+Q3-10	random-10	yongsin	earth	water	undecided		eokbu:water johu:壬	NYN	split
+Q3-10	random-10	huisin	fire	metal	undecided		eokbu:metal	NYN	split
+Q3-10	random-10	gisin	wood	fire	undecided		eokbu:fire	NYN	split
+Q3-11	random-9	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-11	random-9	gyeokguk	pyeongwan	pyeongwan	pyeongwan	gwanseong	pyeongwan	YYY	match
+Q3-11	random-9	yongsin	metal	metal	metal	metal	eokbu:metal johu:庚辛	YYY	match
+Q3-11	random-9	huisin	water	water	water	water	eokbu:earth	NNN	role-definition
+Q3-11	random-9	gisin	fire	earth	fire	fire	eokbu:wood	NNN	role-definition
+Q3-12	dv-d33-226	strength	weak	weak	weak	weak	strong	NNN	engine
+Q3-12	dv-d33-226	gyeokguk	geollok	geollok	geollok	bigeop	geollok	YYY	match
+Q3-12	dv-d33-226	yongsin	earth	丙	fire	fire	eokbu:metal johu:丙	NYY	match
+Q3-12	dv-d33-226	huisin	fire	earth	wood		eokbu:earth	NYN	split
+Q3-12	dv-d33-226	gisin	wood	water	water	water	eokbu:wood	YNN	follows-yongsin
+Q3-13	random-1	strength	extreme-weak	extreme-weak	extreme-weak	weak	weak	YYY	match
+Q3-13	random-1	gyeokguk	jongse	siksin	undecided		jongjae	YYY	split
+Q3-13	random-1	yongsin	metal	wood	undecided		eokbu:held johu:壬	NNY	split
+Q3-13	random-1	huisin	earth	fire	undecided		eokbu:held	NNY	split
+Q3-13	random-1	gisin	fire	metal	undecided		eokbu:held	NNY	split
+Q3-14	dv-d33-131	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-14	dv-d33-131	gyeokguk	geollok	geollok	geollok	bigeop	geollok	YYY	match
+Q3-14	dv-d33-131	yongsin	water	癸	water	water	eokbu:earth johu:壬	YYY	match
+Q3-14	dv-d33-131	huisin	metal	metal	metal	metal	eokbu:fire	NNN	follows-yongsin
+Q3-14	dv-d33-131	gisin	earth	earth	earth	earth	eokbu:water	NNN	follows-yongsin
+Q3-15	dv-d33-108	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-15	dv-d33-108	gyeokguk	geollok	geollok	geollok	bigeop	geollok	YYY	match
+Q3-15	dv-d33-108	yongsin	earth	庚	metal	metal	eokbu:earth johu:壬	YNN	school
+Q3-15	dv-d33-108	huisin	metal	earth	earth	earth	eokbu:fire	NNN	follows-yongsin
+Q3-15	dv-d33-108	gisin	wood	fire	fire	fire	eokbu:water	NNN	follows-yongsin
+Q3-16	random-4	strength	weak	weak	weak	weak	balanced	NNN	held
+Q3-16	random-4	gyeokguk	jeongjae	jeongjae	jeongjae	jaeseong	jeongjae	YYY	match
+Q3-16	random-4	yongsin	earth	earth	earth	earth	eokbu:undecided johu:丁	NNN	held
+Q3-16	random-4	huisin	metal	metal	metal	metal	eokbu:undecided	NNN	held
+Q3-16	random-4	gisin	wood	wood	wood	wood	eokbu:undecided	NNN	held
+Q3-17	random-6	strength	strong	strong	strong	strong	strong	YYY	match
+Q3-17	random-6	gyeokguk	yangin	yangin	yangin	bigeop	geollok	YYY	match
+Q3-17	random-6	yongsin	earth	壬	water	water	eokbu:earth johu:甲	YNN	school
+Q3-17	random-6	huisin	metal	metal	metal	metal	eokbu:fire	NNN	follows-yongsin
+Q3-17	random-6	gisin	wood	earth	earth	earth	eokbu:water	NNN	follows-yongsin
+Q3-18	random-5	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-18	random-5	gyeokguk	jeongjae	jeongjae	jeongjae	jaeseong	jeongjae	YYY	match
+Q3-18	random-5	yongsin	water	water	water	water	eokbu:water johu:癸	YYY	match
+Q3-18	random-5	huisin	metal	metal	metal	metal	eokbu:metal	YYY	match
+Q3-18	random-5	gisin	earth	fire	fire	fire	eokbu:fire	NYY	match
+Q3-19	random-11	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-19	random-11	gyeokguk	sanggwan	sanggwan	sanggwan	siksang	sanggwan	YYY	match
+Q3-19	random-11	yongsin	water	癸	癸	water	eokbu:water johu:癸	YYY	match
+Q3-19	random-11	huisin	wood	metal	metal	metal	eokbu:metal	NYY	match
+Q3-19	random-11	gisin	earth	earth	earth	earth	eokbu:fire	NNN	role-definition
+Q3-20	random-2	strength	extreme-weak	extreme-weak	extreme-weak	weak	weak	YYY	match
+Q3-20	random-2	gyeokguk	jongjae	jongjae	jongjae	jong		NNN	engine
+Q3-20	random-2	yongsin	water	water	water	water	eokbu:earth johu:丙	NNN	engine
+Q3-20	random-2	huisin	metal	metal	metal	metal	eokbu:fire	NNN	follows-yongsin
+Q3-20	random-2	gisin	earth	earth	earth	earth	eokbu:water	NNN	follows-yongsin
+Q3-21	dv-d33-092	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-21	dv-d33-092	gyeokguk	sanggwan	sanggwan	sanggwan	siksang	sanggwan	YYY	match
+Q3-21	dv-d33-092	yongsin	metal	庚	metal	metal	eokbu:metal johu:戊	YYY	match
+Q3-21	dv-d33-092	huisin	water	water	water	water	eokbu:earth	NNN	role-definition
+Q3-21	dv-d33-092	gisin	fire	fire	fire	fire	eokbu:wood	NNN	role-definition
+Q3-22	dv-d33-232	strength	strong	strong	strong	strong	balanced	NNN	held
+Q3-22	dv-d33-232	gyeokguk	siksin	siksin	siksin	siksang	siksin	YYY	match
+Q3-22	dv-d33-232	yongsin	庚	庚	庚	metal	eokbu:undecided johu:甲	NNN	held
+Q3-22	dv-d33-232	huisin	earth	earth	earth	earth	eokbu:undecided	NNN	held
+Q3-22	dv-d33-232	gisin	fire	wood	fire	fire	eokbu:undecided	NNN	held
+Q3-23	random-12	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-23	random-12	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
+Q3-23	random-12	yongsin	water	壬	water	water	eokbu:water johu:丁	YYY	match
+Q3-23	random-12	huisin	wood	wood	wood	wood	eokbu:metal	NNN	role-definition
+Q3-23	random-12	gisin	earth	earth	earth	earth	eokbu:fire	NNN	role-definition
+Q3-24	random-3	strength	weak	weak	weak	weak	weak	YYY	match
+Q3-24	random-3	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
+Q3-24	random-3	yongsin	water	metal	metal	metal	eokbu:held johu:辛	NYY	match
+Q3-24	random-3	huisin	metal	water	water	water	eokbu:held	NNN	held
+Q3-24	random-3	gisin	earth	fire	fire	fire	eokbu:held	NNN	held

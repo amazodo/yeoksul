@@ -2,6 +2,7 @@ import {
   PROFILE_COMPARISON_ASPECTS,
   chartFacts,
   compareProfiles,
+  judgmentSourcesOf,
   matchRuleCards,
   profileJudgmentOf,
   stemAttributes,
@@ -9,6 +10,7 @@ import {
   type ChartAnalysis,
   type EokbuJudgment,
   type JohuYongsin,
+  type JudgmentSources,
   type MonthTiming,
   type ProfileComparison,
   type ProfileComparisonAspect,
@@ -59,6 +61,8 @@ export interface YongsinReport {
   readonly relationCard: RuleCard | undefined;
   readonly timing: MonthTiming;
   readonly hourKnown: boolean;
+  /** 판단별 근거 자료 (T3.11: 강약·억부·역할·조후·격국) */
+  readonly sources: JudgmentSources;
 }
 
 /** 계산 결과에서 강약·용신 보고서를 만든다. 사령·조후 보름은 출생 순간의 그달 안 시점을 쓴다 */
@@ -70,7 +74,14 @@ export function yongsinReportOf(result: CalculationResult, analysis: ChartAnalys
     profileJudgmentOf(pillars, getSchoolProfile(options.profileId), timing);
   const facts = chartFacts(pillars, analysis, judgment.strength, judgment.yongsin);
   const [relationCard] = matchRuleCards(YONGSIN_CARDS, facts);
-  return { judgment, comparison, relationCard, timing, hourKnown: result.hourKnown };
+  return {
+    judgment,
+    comparison,
+    relationCard,
+    timing,
+    hourKnown: result.hourKnown,
+    sources: judgmentSourcesOf(judgment),
+  };
 }
 
 /** 0.5625 → '56%' */

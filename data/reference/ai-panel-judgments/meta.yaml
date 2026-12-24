@@ -1,0 +1,68 @@
+# AI 모의 자문 블라인드 판정 (T3.11, docs/tasks/T3.11-m3-review.md). 실제 자문(expert-judgments)이 아니다
+kind: referenceDataset
+id: ai-panel-judgments
+title: AI 모의 자문 블라인드 판정
+purpose: '실제 자문자를 섭외하기 전에, 역할을 나눈 AI 판정자 세 명의 강약·격국·용신 판정을 엔진 결과와 견주어 판정자 간 일치율, 엔진 대 다수 의견 일치율, 불일치 원인(학파 차이·엔진 규칙 문제)을 미리 재 본다 (T3.11 통합 검증). 용신 기본값(PRD Q3)을 정하는 근거로 쓰지 않고, 실제 자문(Phase 7)에서 물을 것을 고르는 데 쓴다'
+status: collected
+collection:
+  method: manual
+  procedure: '판정지(docs/consultation/q3-judgment-sheet.md)의 명조 24개를 AI 판정자 세 명이 엔진 결과와 저장소 파일을 보지 않고 판정했다. 판정자는 같은 대화 안의 서로 다른 하위 에이전트이며 서로의 답을 보지 않았다. ai-p1은 『滴天髓』·『命理約言』 중심의 억부 쪽 역술인, ai-p2는 『子平真诠』·『窮通寶鑑』 중심의 격국·조후 쪽 역술인, ai-r1은 문헌 대조 연구자 역할이다. 판정자는 저작권이 끝난 고전 원문(DV-D31~D34의 공개 웹 판본)만 참조하고 고전 예제의 답을 찾아 옮기지 말라는 지시를 받았다. 받은 CSV는 판정자 열만 더해 그대로 옮겼고, 메모의 쉼표는 공백으로 바꿨다. 명조 목록과 순서는 packages/engine/src/chart/q3-sheet.fixture.ts가 정한다.'
+  collectedAt: 2026-12-25
+coverage: '명조 24개(고전 12·무작위 12) × AI 판정자 3명 × 항목 5개(강약·격국·용신·희신·기신) = 360행'
+license: '판정 값과 메모는 이 저장소에서 만든 것이다. 메모의 고전 구절은 15자 이내 용어만 쓴다'
+tables:
+  - name: charts
+    description: '판정지 명조 하나에 한 행 (expert-judgments와 같은 열)'
+    columns:
+      - { name: caseId, type: text, description: '판정지 번호 (Q3-01 ~ Q3-24)' }
+      - {
+          name: origin,
+          type: text,
+          description: '명조 출처: classical-charts 사례 ID 또는 random-<번호> (판정자에게는 보이지 않음)',
+        }
+      - { name: yearPillar, type: ganji, description: '연주' }
+      - { name: monthPillar, type: ganji, description: '월주' }
+      - { name: dayPillar, type: ganji, description: '일주' }
+      - { name: hourPillar, type: ganji, description: '시주' }
+  - name: judgments
+    description: '판정자 한 명의 판단 하나에 한 행 (항목·값 어휘: chart-judgments.ts, classical-charts와 같음)'
+    columns:
+      - { name: caseId, type: text, description: '판정지 번호' }
+      - { name: expert, type: text, description: 'AI 판정자 (ai-p1·ai-p2·ai-r1)' }
+      - {
+          name: item,
+          type: text,
+          description: '판단 항목 코드 (strength, gyeokguk, yongsin, huisin, gisin)',
+        }
+      - {
+          name: value,
+          type: text,
+          description: '판단 값 (강약 5단계, 격국 ID, 천간 한자 또는 오행, 판단 보류는 undecided)',
+        }
+      - {
+          name: method,
+          type: text,
+          description: '용신을 고른 방법 (eokbu·johu·tonggwan·byeongyak·sunse·other, other는 격국 용신)',
+          optional: true,
+        }
+      - { name: confidence, type: integer, description: '확신 1~3' }
+      - { name: note, type: text, description: '판정 메모 (쉼표 없이)', optional: true }
+sources:
+  - DV-D31
+  - DV-D32
+  - DV-D33
+  - DV-D34
+note: 'AI 판정자는 같은 언어 모델이라 실제 사람 자문자보다 서로 비슷하게 판단할 수 있고, 고전 예제(판정지의 고전 명조 12개)를 기억에서 알아볼 수 있다 (세 판정자 모두 Q3-07을, ai-p1·ai-r1은 Q3-10도 예제로 보인다고 적었다). 판정자들은 웹 도구가 요약해 준 원문을 읽었고, 원문 전체를 한 줄씩 대조하지는 않았다고 적었다. 그래서 이 데이터셋은 실제 자문(expert-judgments, Phase 7)을 대신하지 않는다.'
+files:
+  - {
+      path: charts.csv,
+      table: charts,
+      rows: 24,
+      sha256: ea29a5e3591863d3904859e8e8b6c9064689351cb45a6a8577eb85ae96cf185a,
+    }
+  - {
+      path: judgments.csv,
+      table: judgments,
+      rows: 360,
+      sha256: 8f275d218d5ee57b58aa5dbd76b2d4ccd73288be9ac611f7aad04300ebdc938c,
+    }

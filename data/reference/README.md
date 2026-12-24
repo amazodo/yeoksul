@@ -16,7 +16,8 @@ data/reference/
 ├── timezone-transitions/   meta.yaml + transitions.csv       표준시·서머타임 전이 (T1.2)
 ├── textbook-charts/        meta.yaml + charts.csv + judgments.csv   교재 예제 명조 (Phase 2)
 ├── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
-└── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (메타만, 결과는 T3.11)
+├── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (메타만, 실제 자문은 Phase 7)
+└── ai-panel-judgments/     meta.yaml + charts.csv + judgments.csv   AI 모의 자문 블라인드 판정 (T3.11)
 ```
 
 - 데이터셋 하나 = 폴더 하나. 폴더 이름이 데이터셋 ID다 (`meta.yaml`의 `id`와 같아야 한다).
@@ -109,12 +110,20 @@ data/reference/
 - 표 `places`: 행정구역코드, 시·도, 시·군·구(시·도 행은 빈 칸), 경도·위도(`decimal`, 소수 여섯째 자리), 출처의 위치 업데이트 날짜. 읍면동 행은 쓰지 않는다.
 - 십진 경위도를 도·분·초 열과 대조하고, 국내 범위(경도 124~132°, 위도 33~39°)를 벗어나면 수집을 멈춘다.
 
-### 4.7 `expert-judgments` — 용신 자문 블라인드 판정 (메타 준비, 결과는 T3.11)
+### 4.7 `expert-judgments` — 용신 자문 블라인드 판정 (메타 준비, 실제 자문은 Phase 7)
 
 - 출처: Q3 자문([제안](../../docs/proposal-q3.md#4-제안)). 현업 역술인 2명과 연구자 1명이 엔진 결과를 보지 않고 명조 24개(고전 12개, 무작위 12개)를 판정한다.
 - 표는 `classical-charts`와 같고 판단 어휘도 같다. 자문자는 익명 ID로 적고, 의견 문장은 동의한 범위 안에서만 옮긴다.
 - 판정용 명조에 실제 사용자의 생년월일은 쓰지 않는다. 무작위 명조는 날짜를 거치지 않고 둔법으로 만든다.
 - T3.10에서 메타(`planned`)와 [판정지](../../docs/consultation/q3-judgment-sheet.md)·[응답 양식](../../docs/consultation/q3-response-form.md)을 만들었다. 표는 `charts`(판정지 번호·출처·네 기둥)와 `judgments`(번호·익명 번호·항목·값·방법·확신·메모)다.
+- 자문자를 섭외하지 못해 1차 대조는 아래 `ai-panel-judgments`로 했다 (T3.11). 이 데이터셋은 실제 자문 결과만 담는다.
+
+### 4.8 `ai-panel-judgments` — AI 모의 자문 블라인드 판정 (T3.11)
+
+- 출처: 역할을 나눈 AI 판정자 셋(억부 쪽 역술인 `ai-p1`, 격국·조후 쪽 역술인 `ai-p2`, 연구자 `ai-r1`)이 엔진 결과와 저장소를 보지 않고 공개 고전 원문(DV-D31~D34)만 참조해 `expert-judgments`와 같은 판정지를 판정했다. 표와 어휘도 같다.
+- 실제 자문을 대신하지 않는다. 같은 언어 모델이라 서로 닮을 수 있고, 고전 예제를 알아볼 수 있다. 용신 기본값 확정에는 쓰지 않고, 실제 자문에서 물을 것을 고르는 데 쓴다.
+- 판정자 열이 있는 판단 표는 `reference:check`가 판정자마다 겹침을 센다. `charts`에 `source` 열이 없으면 자료 ID 검사를 건너뛴다.
+- 엔진 대조: `packages/engine/src/chart/q3-panel.test.ts` (골든 파일 `__snapshots__/q3-panel.tsv`).
 
 ## 5. 원칙
 

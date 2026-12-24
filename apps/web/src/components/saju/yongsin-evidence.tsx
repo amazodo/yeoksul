@@ -26,6 +26,10 @@ function EvidenceItem({
   );
 }
 
+/** 강약 셈법 한 줄 (T3.3: 득령·득지·득세 점수, 경계 폭 STRENGTH_BALANCED_MARGIN) */
+const STRENGTH_METHOD_TEXT =
+  '득령·득지·득세로 일간을 돕는 힘과 빼는 힘을 점수로 셈합니다. 돕는 몫이 45~55%면 경계로 두고 단정하지 않습니다.';
+
 /** 특수 구조 보류 이유와 억부 규칙 */
 function EokbuEvidence({ report }: { report: YongsinReport }) {
   const { eokbu } = report.judgment.yongsin;
@@ -45,13 +49,13 @@ function EokbuEvidence({ report }: { report: YongsinReport }) {
     <EvidenceItem
       title="억부 용신 규칙"
       body={eokbu.rule.description}
-      sources={citationsLabel(eokbu.rule.sources) || 'DV-D33 通神论 「十二、八格」'}
+      sources={citationsLabel(report.sources.eokbu)}
     />
   );
 }
 
 /**
- * 판단 근거 (PRD 7.1: 판단 문장마다 자료 ID): 특수 구조 보류 이유, 억부 규칙, 억부·조후 관계 카드, 조후 원문.
+ * 판단 근거 (PRD 7.1: 판단 문장마다 자료 ID): 강약 셈법, 특수 구조 보류 이유, 억부 규칙, 억부·조후 관계 카드, 조후 원문.
  * 쉬운 모드는 접어 두고 전문가 모드는 펼친다.
  */
 export function EvidenceList({ report }: { report: YongsinReport }) {
@@ -59,6 +63,11 @@ export function EvidenceList({ report }: { report: YongsinReport }) {
   const card = report.relationCard;
   return (
     <ul className="space-y-2 pt-2" aria-label="강약·용신 근거">
+      <EvidenceItem
+        title="강약 셈법"
+        body={STRENGTH_METHOD_TEXT}
+        sources={citationsLabel(report.sources.strength)}
+      />
       <EokbuEvidence report={report} />
       {card !== undefined && (
         <EvidenceItem
@@ -71,7 +80,7 @@ export function EvidenceList({ report }: { report: YongsinReport }) {
         title="조후 용신 원문"
         body={`${johu.row.locator}에서 든 천간입니다.`}
         quote={johu.row.quote}
-        sources={`DV-D32 ${johu.row.locator}`}
+        sources={citationsLabel(report.sources.johu)}
       />
     </ul>
   );

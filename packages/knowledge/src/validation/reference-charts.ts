@@ -138,7 +138,7 @@ function cycleProblems(record: CsvRecord): string[] {
   return problems;
 }
 
-/** 명조 표 검사: 사례 ID 중복·자료 ID 목록·둔법 */
+/** 명조 표 검사: 사례 ID 중복·자료 ID 목록(source 열이 있을 때)·둔법 */
 function checkCharts(
   records: readonly CsvRecord[],
   knownSourceIds: ReadonlySet<string>,
@@ -150,7 +150,7 @@ function checkCharts(
     if (cases.has(caseId)) issues.push(caseIssue(record, `사례 ID가 겹칩니다: '${caseId}'`));
     cases.set(caseId, { hasHour: record.cell('hourPillar') !== '' });
     const source = record.cell('source');
-    if (!knownSourceIds.has(source)) {
+    if (source !== '' && !knownSourceIds.has(source)) {
       issues.push(caseIssue(record, `resource/ 목록에 없는 자료 ID입니다: '${source}'`));
     }
     issues.push(...cycleProblems(record).map((message) => caseIssue(record, message)));
@@ -175,6 +175,9 @@ function judgmentProblem(
   return undefined;
 }
 
+/** 판단을 겹침 없이 가르는 열. 판정자(expert) 열이 있으면 판정자마다 따로 센다 (T3.11) */
+const JUDGMENT_KEY_COLUMNS = ['caseId', 'expert', 'item', 'value'] as const;
+
 /** 판단 표 검사: 사례 ID·항목·값 어휘·시주 유무·중복 */
 function checkJudgments(
   records: readonly CsvRecord[],
@@ -185,7 +188,9 @@ function checkJudgments(
   for (const record of records) {
     const problem = judgmentProblem(record, cases);
     if (problem !== undefined) issues.push(caseIssue(record, problem));
-    const key = ['caseId', 'item', 'value'].map((column) => record.cell(column)).join('|');
+    const key = JUDGMENT_KEY_COLUMNS.map((column) => record.cell(column))
+      .filter((cell) => cell !== '')
+      .join('|');
     if (seen.has(key)) issues.push(caseIssue(record, `같은 판단이 겹칩니다: '${key}'`));
     seen.add(key);
   }

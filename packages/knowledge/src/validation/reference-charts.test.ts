@@ -172,4 +172,21 @@ describe('checkChartCases', () => {
       "line 7 같은 판단이 겹칩니다: 'c1|hiddenStem.day|丁'",
     ]);
   });
+
+  it('출처 열이 비면 자료 ID를 보지 않고, 판정자 열이 있으면 판정자마다 겹침을 센다 (T3.11)', () => {
+    const charts = `${CHARTS_HEADER}\nc1,,壬申,壬子,戊午,乙卯\n`;
+    const files = [
+      { path: 'charts.csv', text: charts },
+      {
+        path: 'judgments.csv',
+        text: 'caseId,expert,item,value\nc1,p1,strength,strong\nc1,p2,strength,strong\nc1,p1,strength,strong\n',
+      },
+    ];
+    const messages = checkChartCases(
+      { displayPath: 'data/reference/sample', files },
+      META,
+      KNOWN_SOURCE_IDS,
+    ).map((issue) => `${issue.path} ${issue.message}`);
+    expect(messages).toEqual(["line 4 같은 판단이 겹칩니다: 'c1|p1|strength|strong'"]);
+  });
 });

@@ -12,3 +12,4 @@ export * from './gyeokguk';
 export * from './special-structures';
 export * from './yongsin-comparison';
 export * from './profile-comparison';
+export * from './judgment-sources';

@@ -351,6 +351,12 @@ test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, �
   ]);
   await expect(profiles.locator('tr[data-differs="true"] td').first()).toHaveText('억부 용신 ≠');
   await expect(section.getByText('근거 보기')).toHaveCount(0);
+  // 판단마다 근거 (T3.11): 강약 셈법, 용신 역할, 격국 취격 단계 자료
+  const evidence = section.getByRole('list', { name: '강약·용신 근거' });
+  await expect(evidence.getByText('강약 셈법')).toBeVisible();
+  await expect(evidence.getByText(/DV-D33 .*十七、衰旺/)).toBeVisible();
+  await expect(section.getByText(/^근거: DV-D33/).first()).toBeVisible();
+  await expect(section.getByText(/근거: DV-D34 /)).toBeVisible();
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   expect(await widestTableRight(page)).toBeLessThanOrEqual(MOBILE.width);
   await screenshot(page, 'saju-yongsin-expert-360');

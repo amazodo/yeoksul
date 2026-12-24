@@ -13,6 +13,7 @@ import {
   YONGSIN_ROLE_LABELS,
 } from '@/features/saju/yongsin-labels';
 import {
+  citationsLabel,
   contributionRows,
   percentLabel,
   profileRows,
@@ -84,20 +85,25 @@ function RoleList({ report }: { report: YongsinReport }) {
   const { eokbu } = report.judgment.yongsin;
   if (eokbu.status !== 'decided') return null;
   return (
-    <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
-      {YONGSIN_ROLES.map((role) => {
-        const element = roleElement(eokbu, role);
-        const inChart = eokbu.roles.find((item) => item.role === role)?.inChart;
-        return (
-          <li key={role}>
-            {YONGSIN_ROLE_LABELS[role]} {element === undefined ? '-' : elementLabel(element)}
-            {inChart === false && (
-              <span className="text-xs text-muted-foreground"> (원국에 없음)</span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
+    <div className="space-y-1">
+      <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
+        {YONGSIN_ROLES.map((role) => {
+          const element = roleElement(eokbu, role);
+          const inChart = eokbu.roles.find((item) => item.role === role)?.inChart;
+          return (
+            <li key={role}>
+              {YONGSIN_ROLE_LABELS[role]} {element === undefined ? '-' : elementLabel(element)}
+              {inChart === false && (
+                <span className="text-xs text-muted-foreground"> (원국에 없음)</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <p className="text-xs text-muted-foreground">
+        근거: {webfontText(citationsLabel(report.sources.roles))}
+      </p>
+    </div>
   );
 }
 
@@ -125,7 +131,7 @@ function JohuDetail({ johu }: { johu: JohuYongsin }) {
 }
 
 /** 격국: 이름·취격 단계·기준·성패 (FR-YS-03, 전문가 모드만) */
-function GyeokgukDetail({ result }: { result: GyeokgukResult }) {
+function GyeokgukDetail({ result, sources }: { result: GyeokgukResult; sources: string }) {
   return (
     <div className="space-y-1 text-sm">
       <SubTitle>격국 (『子平真诠』 계열)</SubTitle>
@@ -139,7 +145,7 @@ function GyeokgukDetail({ result }: { result: GyeokgukResult }) {
         {webfontText(
           result.matchedRules.map((rule) => ` ${rule.description} 「${rule.quote}」`).join(''),
         )}{' '}
-        근거: DV-D34
+        근거: {webfontText(sources)}
       </p>
     </div>
   );
@@ -195,7 +201,10 @@ export function YongsinExpert({ report }: { report: YongsinReport }) {
       <RoleList report={report} />
       <JohuDetail johu={judgment.yongsin.johu} />
       <EvidenceList report={report} />
-      <GyeokgukDetail result={judgment.gyeokguk} />
+      <GyeokgukDetail
+        result={judgment.gyeokguk}
+        sources={citationsLabel(report.sources.gyeokguk)}
+      />
       <ProfileTable report={report} />
     </div>
   );

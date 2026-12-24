@@ -52,4 +52,4 @@ tables:
           optional: true,
         }
 references: [DV-D33]
-note: '판정지의 고전 명조 12개는 『滴天髓阐微』(DV-D33) 예제다. 자문자 섭외는 사용자 작업(PLAN 9절)이고, 섭외하지 못하면 Phase 7로 넘긴다 (docs/proposal-q3.md 4절).'
+note: '판정지의 고전 명조 12개는 『滴天髓阐微』(DV-D33) 예제다. 자문자 섭외는 사용자 작업(PLAN 10절)이고, 섭외하지 못하면 Phase 7로 넘긴다 (docs/proposal-q3.md 4절).'
