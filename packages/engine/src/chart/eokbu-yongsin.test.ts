@@ -1,16 +1,12 @@
 /**
- * 억부 용신 (T3.4): 손으로 계산한 대표 사례와, 고전 명조 용신 판단 대조의 회귀 검사.
- * 일치율 기준선은 T3.10에서 정식으로 기록한다 (docs/tasks/T3.4-eokbu-yongsin.md).
+ * 억부 용신 (T3.4): 손으로 계산한 대표 사례와 규칙 표.
+ * 고전 명조 용신 대조는 classical-baseline.test.ts의 기준선(T3.10)이 맡는다.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { type FiveElement } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
-import { stemAttributes } from '../ganji/attributes';
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
 import { eokbuYongsin, type EokbuYongsin } from './eokbu-yongsin';
@@ -115,66 +111,5 @@ describe('규칙 표', () => {
       expect(new Set(rows.map((row) => row.role)).size).toBe(4);
       expect(new Set(rows.map((row) => row.relation)).size).toBe(4);
     }
-  });
-});
-
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/classical-charts',
-);
-
-/** CSV를 헤더 이름으로 읽는다 (따옴표 없는 단순 CSV) */
-function readCsv(name: string): Map<string, string>[] {
-  const [header = '', ...rows] = readFileSync(join(DATASET_DIR, name), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return rows.map((row) => {
-    const cells = row.split(',');
-    return new Map(columns.map((column, index) => [column, cells[index] ?? '']));
-  });
-}
-
-/** 종격·화기·전왕처럼 억부로 보지 않는 격국 */
-const SPECIAL_GYEOKGUK = /^(jong|hwagi|jeonwang)/;
-
-describe('고전 명조 용신 판단 대조 (T3.2 테스트셋, 억부만)', () => {
-  const charts = new Map(
-    readCsv('charts.csv').map((row) => [
-      row.get('caseId') ?? '',
-      chart(
-        row.get('yearPillar') ?? '',
-        row.get('monthPillar') ?? '',
-        row.get('dayPillar') ?? '',
-        row.get('hourPillar') ?? '',
-      ),
-    ]),
-  );
-  const judgments = readCsv('judgments.csv');
-  const special = new Set(
-    judgments
-      .filter(
-        (row) => row.get('item') === 'gyeokguk' && SPECIAL_GYEOKGUK.test(row.get('value') ?? ''),
-      )
-      .map((row) => row.get('caseId')),
-  );
-  const outcomes = judgments
-    .filter((row) => row.get('item') === 'yongsin' && row.get('value') !== 'undecided')
-    .filter((row) => !special.has(row.get('caseId')))
-    .map((row) => {
-      const pillars = charts.get(row.get('caseId') ?? '');
-      if (pillars === undefined) throw new Error(`명조 없음: ${row.get('caseId') ?? ''}`);
-      const value = row.get('value') ?? '';
-      const expected = value.length === 1 ? stemAttributes(value as Ganji['stem']).element : value;
-      const result = eokbuYongsin(analyzeStrength(pillars));
-      return { expected, actual: result.roles[0]?.element ?? null };
-    });
-
-  it('특수격을 뺀 137건 중 보류 24건, 정한 113건 가운데 50건 이상 일치 (T3.4 기록 시점 수치)', () => {
-    const decided = outcomes.filter((item) => item.actual !== null);
-    const matched = decided.filter((item) => item.actual === item.expected).length;
-    expect(outcomes).toHaveLength(137);
-    expect(decided).toHaveLength(113);
-    expect(matched).toBeGreaterThanOrEqual(50);
   });
 });

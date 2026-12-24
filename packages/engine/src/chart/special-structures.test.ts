@@ -2,9 +2,6 @@
  * 특수 구조 (T3.7): 『滴天髓阐微』(DV-D33) 종격·일행득기·화기 원문 예제와 규칙 표, 고전 명조 대조.
  * 예제 명조 뒤 괄호는 T3.2 테스트셋 caseId 끝 세 자리다.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { STEMS } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
@@ -12,8 +9,10 @@ import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
+import { loadClassicalCharts } from './classical-charts.fixture';
 import { eokbuJudgment, specialStructuresOf } from './special-structures';
 import { analyzeStrength } from './strength';
+import { isSpecialGyeokguk } from './structure-match';
 
 /** 간지 두 글자 → 간지 */
 function g(text: string): Ganji {
@@ -136,45 +135,18 @@ describe('규칙 표', () => {
   });
 });
 
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/classical-charts',
-);
-
-/** CSV를 헤더 이름으로 읽는다 (따옴표 없는 단순 CSV) */
-function readCsv(name: string): Map<string, string>[] {
-  const [header = '', ...rows] = readFileSync(join(DATASET_DIR, name), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return rows.map((row) => {
-    const cells = row.split(',');
-    return new Map(columns.map((column, index) => [column, cells[index] ?? '']));
-  });
-}
-
-/** 종격·화기·전왕 */
-const SPECIAL_GYEOKGUK = /^(jong|hwagi|jeonwang)/;
-
 describe('고전 명조 대조 (T3.2 테스트셋)', () => {
+  const { charts, judgments } = loadClassicalCharts();
   const gyeokguk = new Map(
-    readCsv('judgments.csv')
-      .filter((row) => row.get('item') === 'gyeokguk')
-      .map((row) => [row.get('caseId') ?? '', row.get('value') ?? '']),
+    judgments.filter((row) => row.item === 'gyeokguk').map((row) => [row.caseId, row.value]),
   );
-  const outcomes = readCsv('charts.csv').map((row) => {
-    const four = chart(
-      row.get('yearPillar') ?? '',
-      row.get('monthPillar') ?? '',
-      row.get('dayPillar') ?? '',
-      row.get('hourPillar') ?? '',
-    );
-    const kinds = specialStructuresOf(four, analyzeStrength(four)).map((item) => item.kind);
-    return { expected: gyeokguk.get(row.get('caseId') ?? '') ?? '', kinds };
-  });
+  const outcomes = [...charts].map(([caseId, four]) => ({
+    expected: gyeokguk.get(caseId) ?? '',
+    kinds: specialStructuresOf(four, analyzeStrength(four)).map((item) => item.kind),
+  }));
 
   it('원문 특수격 40건 중 28건 이상 보류, 그 가운데 21건 이상 이름(전왕·화기는 오행까지) 일치', () => {
-    const special = outcomes.filter((item) => SPECIAL_GYEOKGUK.test(item.expected));
+    const special = outcomes.filter((item) => isSpecialGyeokguk(item.expected));
     const held = special.filter((item) => item.kinds.length > 0);
     expect(special).toHaveLength(40);
     expect(held.length).toBeGreaterThanOrEqual(28);
@@ -184,7 +156,7 @@ describe('고전 명조 대조 (T3.2 테스트셋)', () => {
   });
 
   it('특수격이 아닌 209건 중 보류는 36건 이하 (T3.7 기록 시점)', () => {
-    const others = outcomes.filter((item) => !SPECIAL_GYEOKGUK.test(item.expected));
+    const others = outcomes.filter((item) => !isSpecialGyeokguk(item.expected));
     expect(others).toHaveLength(209);
     expect(others.filter((item) => item.kinds.length > 0).length).toBeLessThanOrEqual(36);
   });

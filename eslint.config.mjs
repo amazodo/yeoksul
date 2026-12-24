@@ -85,9 +85,10 @@ export default defineConfig(
   },
   {
     // 패키지 소스는 브라우저에서도 실행되므로 Node 전용 모듈과 전역을 쓰지 않는다 (파일 입출력은 scripts/에서).
-    // 테스트가 기준 데이터를 읽느라 패키지에 Node 타입이 켜져 있으므로, 전역(process 등)도 여기서 막는다
+    // 테스트가 기준 데이터를 읽느라 패키지에 Node 타입이 켜져 있으므로, 전역(process 등)도 여기서 막는다.
+    // 테스트만 불러 쓰는 도우미(*.fixture.ts, index에서 내보내지 않음)는 테스트처럼 본다
     files: ['packages/*/src/**/*.ts'],
-    ignores: ['**/*.test.ts'],
+    ignores: ['**/*.test.ts', '**/*.fixture.ts'],
     rules: {
       'no-restricted-globals': [
         'error',

@@ -1,21 +1,13 @@
 /**
- * 일간 강약 (T3.3): 손으로 계산한 대표 사례와, 고전 명조 테스트셋(T3.2) 강약 판단 대조의 회귀 검사.
- * 일치율 기준선은 T3.10에서 정식으로 기록한다 (docs/tasks/T3.3-strength.md).
+ * 일간 강약 (T3.3): 손으로 계산한 대표 사례와 사령 기준 득령.
+ * 고전 명조 강약 대조는 classical-baseline.test.ts의 기준선(T3.10)이 맡는다.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
 import { analyzeStrength, elapsedDaysSinceJeol, type StrengthAnalysis } from './strength';
-
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/classical-charts',
-);
 
 /** 간지 두 글자 → 간지 */
 function g(text: string): Ganji {
@@ -117,62 +109,5 @@ describe('사령 기준 득령 (사령파 프로파일)', () => {
       instant: { epochMilliseconds: jeolMs },
     } as Parameters<typeof elapsedDaysSinceJeol>[1]);
     expect(days).toBe(2.5);
-  });
-});
-
-/** CSV를 헤더 이름으로 읽는다 (data/reference/README.md 3절: 따옴표 없는 단순 CSV) */
-function readCsv(name: string): Map<string, string>[] {
-  const [header = '', ...rows] = readFileSync(join(DATASET_DIR, name), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return rows.map((row) => {
-    const cells = row.split(',');
-    return new Map(columns.map((column, index) => [column, cells[index] ?? '']));
-  });
-}
-
-/** 원문 강약 → 엔진 수준 (극강·극약은 강·약 쪽) */
-const EXPECTED_LEVEL: Readonly<Record<string, string>> = {
-  strong: 'strong',
-  'extreme-strong': 'strong',
-  weak: 'weak',
-  'extreme-weak': 'weak',
-  balanced: 'balanced',
-};
-
-describe('고전 명조 강약 판단 대조 (T3.2 테스트셋, 기본 설정)', () => {
-  const charts = new Map(
-    readCsv('charts.csv').map((row) => [
-      row.get('caseId') ?? '',
-      chart(
-        row.get('yearPillar') ?? '',
-        row.get('monthPillar') ?? '',
-        row.get('dayPillar') ?? '',
-        row.get('hourPillar') ?? '',
-      ),
-    ]),
-  );
-  const outcomes = readCsv('judgments.csv')
-    .filter((row) => row.get('item') === 'strength')
-    .map((row) => {
-      const pillars = charts.get(row.get('caseId') ?? '');
-      if (pillars === undefined) throw new Error(`명조 없음: ${row.get('caseId') ?? ''}`);
-      return {
-        expected: EXPECTED_LEVEL[row.get('value') ?? ''],
-        actual: analyzeStrength(pillars).level,
-      };
-    });
-
-  it('87건 중 67건 이상 일치하고, 강·약이 정반대인 것은 3건 이하 (T3.3 기록 시점 수치)', () => {
-    const matched = outcomes.filter((item) => item.expected === item.actual).length;
-    const opposite = outcomes.filter(
-      (item) =>
-        (item.expected === 'strong' && item.actual === 'weak') ||
-        (item.expected === 'weak' && item.actual === 'strong'),
-    ).length;
-    expect(outcomes).toHaveLength(87);
-    expect(matched).toBeGreaterThanOrEqual(67);
-    expect(opposite).toBeLessThanOrEqual(3);
   });
 });

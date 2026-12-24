@@ -1,16 +1,13 @@
 /**
  * 격국 (T3.6): 『子平真诠』 원문 예제를 그대로 옮긴 손 계산 사례, 투간·사령 차이, 성패 규칙.
+ * 고전 명조 격국 대조는 classical-baseline.test.ts의 기준선(T3.10)이 맡는다.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
-import { REGULAR_GYEOKGUK, type RegularGyeokguk } from '@yeoksul/knowledge';
+import { REGULAR_GYEOKGUK } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
-import { tenGodGroupOf } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
 import { gyeokguk, selectGyeokguk } from './gyeokguk';
 import { analyzeStrength } from './strength';
@@ -202,55 +199,5 @@ describe('규칙 표', () => {
       expect(target?.kind).toBe('broken');
       expect(target?.gyeokguk).toEqual(row.gyeokguk);
     }
-  });
-});
-
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/classical-charts',
-);
-
-/** CSV를 헤더 이름으로 읽는다 (따옴표 없는 단순 CSV) */
-function readCsv(name: string): Map<string, string>[] {
-  const [header = '', ...rows] = readFileSync(join(DATASET_DIR, name), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return rows.map((row) => {
-    const cells = row.split(',');
-    return new Map(columns.map((column, index) => [column, cells[index] ?? '']));
-  });
-}
-
-/** 격 이름 → 십신 묶음 (건록·양인은 비겁) */
-function groupOfGyeokguk(name: RegularGyeokguk): string {
-  return name === 'geollok' || name === 'yangin' ? 'bigeop' : tenGodGroupOf(name);
-}
-
-describe('고전 명조 격국 판단 대조 (T3.2 테스트셋, 정격만)', () => {
-  it('원문이 정격(묶음 포함)을 밝힌 23건 중 18건 이상 일치 (T3.6 기록 시점)', () => {
-    const charts = new Map(
-      readCsv('charts.csv').map((row) => [
-        row.get('caseId') ?? '',
-        chart(
-          row.get('yearPillar') ?? '',
-          row.get('monthPillar') ?? '',
-          row.get('dayPillar') ?? '',
-          row.get('hourPillar') ?? '',
-        ),
-      ]),
-    );
-    const outcomes = readCsv('judgments.csv')
-      .filter((row) => row.get('item') === 'gyeokguk')
-      .filter((row) => !/^(jong|hwagi|jeonwang)/.test(row.get('value') ?? ''))
-      .map((row) => {
-        const pillars = charts.get(row.get('caseId') ?? '');
-        if (pillars === undefined) throw new Error(`명조 없음: ${row.get('caseId') ?? ''}`);
-        const actual = selectGyeokguk(pillars).gyeokguk;
-        const value = row.get('value');
-        return value === actual || value === groupOfGyeokguk(actual);
-      });
-    expect(outcomes).toHaveLength(23);
-    expect(outcomes.filter(Boolean).length).toBeGreaterThanOrEqual(18);
   });
 });

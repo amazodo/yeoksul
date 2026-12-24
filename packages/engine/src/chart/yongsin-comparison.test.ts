@@ -1,23 +1,21 @@
 /**
  * 억부·조후 용신 비교 (T3.8): 관계 분류, 관계마다 설명 카드 하나, 조후의 보름 나누기, 고전 명조 대조.
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
 
 import { YONGSIN_RELATIONS } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
 import { monthHalfOf, solarTermsOfYear } from '../calendar/solar-terms';
-import { stemAttributes } from '../ganji/attributes';
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
 import { analyzeChart } from './analyze';
+import { loadClassicalCharts } from './classical-charts.fixture';
 import { chartFacts } from './facts';
 import { johuYongsin } from './johu-yongsin';
 import { matchRuleCards } from './rule-match';
 import { analyzeStrength } from './strength';
+import { elementOfJudgment, isSpecialGyeokguk } from './structure-match';
 import { compareYongsin } from './yongsin-comparison';
 
 /** 간지 두 글자 → 간지 */
@@ -140,52 +138,20 @@ describe('조후 보름 나누기 — 그달 중기 앞/뒤', () => {
   });
 });
 
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/classical-charts',
-);
-
-/** CSV를 헤더 이름으로 읽는다 (따옴표 없는 단순 CSV) */
-function readCsv(name: string): Map<string, string>[] {
-  const [header = '', ...rows] = readFileSync(join(DATASET_DIR, name), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return rows.map((row) => {
-    const cells = row.split(',');
-    return new Map(columns.map((column, index) => [column, cells[index] ?? '']));
-  });
-}
-
 describe('고전 명조 대조 (T3.2 테스트셋, 특수격 제외 용신 137건)', () => {
-  const charts = new Map(
-    readCsv('charts.csv').map((row) => [
-      row.get('caseId') ?? '',
-      chart(
-        [
-          row.get('yearPillar'),
-          row.get('monthPillar'),
-          row.get('dayPillar'),
-          row.get('hourPillar') ?? '',
-        ].join(' '),
-      ),
-    ]),
-  );
-  const judgments = readCsv('judgments.csv');
+  const { charts, judgments } = loadClassicalCharts();
   const special = new Set(
     judgments
-      .filter((row) => row.get('item') === 'gyeokguk')
-      .filter((row) => /^(jong|hwagi|jeonwang)/.test(row.get('value') ?? ''))
-      .map((row) => row.get('caseId')),
+      .filter((row) => row.item === 'gyeokguk' && isSpecialGyeokguk(row.value))
+      .map((row) => row.caseId),
   );
   const outcomes = judgments
-    .filter((row) => row.get('item') === 'yongsin' && row.get('value') !== 'undecided')
-    .filter((row) => !special.has(row.get('caseId')))
+    .filter((row) => row.item === 'yongsin' && row.value !== 'undecided')
+    .filter((row) => !special.has(row.caseId))
     .map((row) => {
-      const pillars = charts.get(row.get('caseId') ?? '');
-      if (pillars === undefined) throw new Error(`명조 없음: ${row.get('caseId') ?? ''}`);
-      const value = row.get('value') ?? '';
-      const expected = value.length === 1 ? stemAttributes(value as Ganji['stem']).element : value;
+      const pillars = charts.get(row.caseId);
+      if (pillars === undefined) throw new Error(`명조 없음: ${row.caseId}`);
+      const expected = elementOfJudgment(row.value);
       const result = compareYongsin(pillars, analyzeStrength(pillars));
       const eokbu =
         result.eokbu.status === 'decided'

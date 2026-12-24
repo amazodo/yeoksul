@@ -2,6 +2,7 @@
  * 예제 명조 판단 하나를 원국 분석 결과와 맞춘다 (T2.2, data/reference/textbook-charts).
  * 판단 어휘는 @yeoksul/knowledge의 chart-judgments를 쓴다. 십신 묶음 값(jaeseong 등)은
  * 엔진 십신이 그 묶음에 들면 일치로 본다. actual은 대조 기록용으로 엔진 값을 적은 문자열이다.
+ * 강약·용신·격국(T3.2 어휘)은 프로파일 판단을 함께 넘기면 structure-match로 맞춘다 (T3.10).
  */
 import {
   CHART_PARTS,
@@ -15,6 +16,8 @@ import {
 
 import { tenGodGroupOf } from '../ganji/ten-gods';
 import type { ChartAnalysis, PillarAnalysis, SinsalSlot } from './analyze';
+import type { ProfileJudgment } from './profile-comparison';
+import { structureOutcome, type StructureJudgmentKind } from './structure-match';
 
 /** 판단 하나의 대조 결과 */
 export interface JudgmentOutcome {
@@ -24,7 +27,7 @@ export interface JudgmentOutcome {
   readonly actual: string;
 }
 
-/** 원국 분석으로는 맞출 수 없는 판단(강약·용신·격국, T3.2 어휘)의 actual 값. 강약·용신 엔진(T3.3~T3.7)이 생기면 T3.10에서 맞춘다 */
+/** 프로파일 판단 없이 원국 분석만으로는 맞출 수 없는 판단(강약·용신·격국, T3.2 어휘)의 actual 값 */
 export const UNSUPPORTED_ACTUAL = '원국 분석 밖의 판단';
 
 /** 어휘의 기둥 부분(Stem·Branch·Pillar) → 신살이 붙은 자리 */
@@ -106,11 +109,22 @@ function branchGroupOutcome(analysis: ChartAnalysis, value: string): JudgmentOut
   return { holds: groups.includes(value), actual: groups.join('|') };
 }
 
+/** 강약·용신·격국: 프로파일 판단이 있을 때만 맞춘다 */
+function structureOrUnsupported(
+  judgment: ProfileJudgment | undefined,
+  kind: StructureJudgmentKind,
+  value: string,
+): JudgmentOutcome {
+  if (judgment === undefined) return { holds: false, actual: UNSUPPORTED_ACTUAL };
+  return structureOutcome(judgment, kind, value);
+}
+
 /** 풀어 놓은 판단 항목 하나를 맞춘다 */
 function outcomeOf(
   analysis: ChartAnalysis,
   item: ChartJudgmentItem,
   value: string,
+  judgment: ProfileJudgment | undefined,
 ): JudgmentOutcome {
   switch (item.kind) {
     case 'tenGod':
@@ -133,17 +147,21 @@ function outcomeOf(
     case 'yongsin':
     case 'huisin':
     case 'gisin':
-      return { holds: false, actual: UNSUPPORTED_ACTUAL };
+      return structureOrUnsupported(judgment, item.kind, value);
   }
 }
 
-/** 판단 항목 코드와 값을 원국 분석 결과와 맞춘다. 어휘에 없는 코드면 예외 */
+/**
+ * 판단 항목 코드와 값을 원국 분석 결과와 맞춘다. 강약·용신·격국은 프로파일 판단(judgment)이 있어야 맞추고,
+ * 없으면 UNSUPPORTED_ACTUAL로 돌려준다. 어휘에 없는 코드면 예외
+ */
 export function judgmentOutcome(
   analysis: ChartAnalysis,
   code: string,
   value: string,
+  judgment?: ProfileJudgment,
 ): JudgmentOutcome {
   const item = parseChartJudgmentItem(code);
   if (item === undefined) throw new Error(`판단 항목 어휘에 없는 코드입니다: ${code}`);
-  return outcomeOf(analysis, item, value);
+  return outcomeOf(analysis, item, value, judgment);
 }
