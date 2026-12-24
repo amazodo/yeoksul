@@ -63,4 +63,4 @@
 
 ## 원문 데이터
 
-주역 원문은 [05-dev-data.md](05-dev-data.md)의 `DV-D13` (ctext.org 『周易』: 경문 + 십익 + Legge 영역, API 제공)을 참고하세요.
+주역 원문은 [05-dev-data.md](05-dev-data.md)의 `DV-D13` (ctext.org 『周易』: 경문 + 십익 + Legge 영역, API 제공)을 참고하세요. 대조용 판본은 `DV-D39`(Gutenberg 『易經』), `DV-D40`(『周易本義』 스캔), `DV-D41`(Legge 영역 스캔)입니다.

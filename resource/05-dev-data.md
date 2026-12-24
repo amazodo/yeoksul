@@ -59,6 +59,37 @@
 | DV-D33 | 殆知阁 — 『滴天髓阐微』 (淸 任铁樵 증주) | 通神论(天道~坎离)·六亲论(夫妻~岁运) 각 항목의 예제 명조 약 506개(연·월·일·시 순 네 기둥)와 명조마다 任氏가 말한 강약(旺·衰·中和·旺极·衰极)·용신(以X为用)·희신·기신·특수격(从·化·炎上·曲直) — T3.2 테스트셋에 249개 | [殆知阁](https://daizhige.org/%E6%98%93%E8%97%8F/%E6%9C%AF%E6%95%B0/%E6%BB%B4%E5%A4%A9%E9%AB%93%E9%98%90%E5%BE%AE.html) | 2026-12-23 확인. 간체 입력본, 판본 표기 없음(신뢰도 중간). ctext.org는 자동 접근 거부로 쓰지 않음. 번역본은 SJ-B03~B05, 명조 분석 논문은 SJ-P11 |
 | DV-D34 | 算准网 — 『子平真诠』 (淸 沈孝瞻) 원문 | 서락오 평주·백화 번역과 따로 실린 沈孝瞻 원문(간체). 「论用神」(8): 용신은 월령에서 찾고 재·관·인·식은 순용, 살·상·겁·인(刃)은 역용, 월령에 용신이 없으면 건록·월겁격 / 「论用神成败救应」(9): 격마다 성격·패격·구응 조건 / 「论用神变化」(10): 子午卯酉 밖의 지지는 지장간이 여럿이라 본기가 투간하지 않으면 다른 투간 천간이 주인이 된다(寅: 甲 知府·丙 同知·戊 通判), 삼합이 온전하면 격이 바뀐다 / 「论用神配气候得失」(14): 월령 용신을 위주로 하되 기후와 함께 맞춰 보고(论命惟以月令用神为主，然亦须配气候而互参之), 금수 상관은 조후가 급해 정관을 쓴다(调候为急，权而用之) / 「论杂气如何取用」(16): 辰戌丑未는 투간·회지한 것을 쓰고 여럿이면 함께 쓴다 / 「论阳刃」(43): 양인은 양간에만 있다 / 「论建禄月劫」(45): 건록과 월겁은 같은 격 | [论用神](https://www.suanzhun.net/book/277.html) · [论用神成败救应](https://www.suanzhun.net/book/278.html) · [论用神变化](https://www.suanzhun.net/book/279.html) · [论用神配气候得失](https://www.suanzhun.net/book/283.html) · [论杂气如何取用](https://www.suanzhun.net/book/285.html) · [论阳刃](https://www.suanzhun.net/book/306.html) · [论建禄月劫](https://www.suanzhun.net/book/308.html) | 2026-12-24 확인. 판본 표기가 없는 전자 텍스트(신뢰도 중간), 일부 오자(「百戊官忌见」, 「旭刃」). 위키문헌에는 없음. 번역본은 SJ-B08~B10. T3.6 격국 취격·성패 근거, T3.8 억부·조후 비교 카드 근거 |
 
+### 추가 수집 (2026-12-25, 사용자 제공 고전 목록 검토)
+
+> 사용자 메모 `reference/역술 고전 자료 목록.md`(저장소에 올리지 않음)에 있던 저작권 만료 고전 원문 사이트를 2026-12-25에 다시 열어 확인했다.
+> - 판본 연도·권 수는 archive.org 업로더가 메타데이터에 적은 값이다. 베트남어 음역 제목으로 올라온 한문 고판본 스캔이 많다.
+> - archive.org 스캔본(Community Texts)에는 권리 표기가 없다. 그래서 링크와 서지만 적고 스캔·텍스트는 저장소에 옮기지 않는다.
+> - 사주(v1)와 직접 관련된 것은 DV-D35~D38이다. 나머지는 v1 범위 밖(PRD 향후 확장 후보)이다.
+
+| ID | 자료 | 내용 | 링크 | 비고 |
+| --- | --- | --- | --- | --- |
+| DV-D35 | 維基文庫 — 『滴天髓』 (滴天髓輯要) | 通天論~貞元論 42절 원문 (劉基 저로 표기). 任氏 증주가 없는 본문 | [zh.wikisource](https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93) | DV-D33(『滴天髓阐微』)의 본문 대조용. 텍스트 |
+| DV-D36 | archive.org — 『刻京台增補淵海子平大全』 6권 | 明 萬曆 28년(1600) 喬山堂 간본 스캔 (李欽 增補로 표기) | [archive.org](https://archive.org/details/20260506_20260506_1149) | OCR 텍스트가 거의 깨져 이미지로만 볼 수 있다. DV-D14(위키문헌, 미완성)에 없는 대목(起運 등)을 확인할 후보 |
+| DV-D37 | archive.org — 『三命通會』 卷一~十二 스캔 | 권별 24건. 같은 권이 두 벌씩 있어 다른 스캔으로 보인다. 날짜 메타 없음 | [검색](https://archive.org/search?query=title%3A%28%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%29) | DV-D29(위키문헌 四庫全書本) 판본 대조용 |
+| DV-D38 | archive.org — 『欽定協紀辨方書』 36권 | 淸 乾隆 6년(1741) 允祿 등이 엮은 황실 택일서 | [1741년 판본](https://archive.org/details/20260504_20260504_0517) · [권별 검색](https://archive.org/search?query=title%3A%28%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8%29) | OCR 텍스트 있음(품질 미확인). 내용 미확인. 신살 정의 대조 후보. 위키문헌에는 없다 |
+| DV-D39 | Project Gutenberg #25501 — 『易經』 | 원문 평문 텍스트(111kB), 미국 퍼블릭 도메인 | [gutenberg](https://www.gutenberg.org/ebooks/25501) | DV-D13(ctext) 대조용. 십익 포함 여부 미확인 |
+| DV-D40 | archive.org — 『周易本義』 (朱熹) | 검색 70건 (本義·拾遺·通釋 등 여러 계열) | [검색](https://archive.org/search?query=title%3A%28%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9%29) | 판본 미정리 |
+| DV-D41 | archive.org — Legge, *The Yi King* (Sacred Books of the East 16, 1882) | 영역본 490쪽 (Motilal Banarsidass 재간 스캔) | [archive.org](https://archive.org/details/mlbd.sacredbooksofeas0000fmax.vol.16) | DV-D13에도 Legge 영역이 병기됨 |
+| DV-D42 | 『增刪卜易』 (野鶴老人) — 육효 | 1698년 판본 6권 스캔(OCR 있음), 위키문헌 텍스트(卷之一부터, 排版不佳 표시) | [archive.org](https://archive.org/details/20260507_20260507_0127) · [zh.wikisource](https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93) | v1 범위 밖 |
+| DV-D43 | archive.org — 『卜筮正宗全書』 — 육효 | 1787년 판본 6건 | [검색](https://archive.org/search?query=title%3A%28%E5%8D%9C%E7%AD%AE%E6%AD%A3%E5%AE%97%29) | v1 범위 밖 |
+| DV-D44 | 維基文庫 — 『梅花易數』 (邵雍) | 서문·목록·부록. 본문은 하위 문서 | [zh.wikisource](https://zh.wikisource.org/wiki/%E6%A2%85%E8%8A%B1%E6%98%93%E6%95%B8) | v1 범위 밖 |
+| DV-D45 | archive.org — 『六壬大全』 | 12건 (1886년 메타 포함) | [검색](https://archive.org/search?query=title%3A%28%E5%85%AD%E5%A3%AC%E5%A4%A7%E5%85%A8%29) | v1 범위 밖 |
+| DV-D46 | archive.org — 『新鋟希夷陳先生紫微斗數全書』 7권 | 1600년 판본 스캔, OCR 있음 | [archive.org](https://archive.org/details/20260506_20260506_1217) | v1 범위 밖 |
+| DV-D47 | archive.org — 『葬經箋註』 (淸 吳元音) — 풍수 | 116쪽, 北京大 도서관 소장본 스캔 | [archive.org](https://archive.org/details/02094303.cn) | v1 범위 밖 |
+| DV-D48 | archive.org — 『撼龍經』·『疑龍經』 (唐 楊筠松) — 풍수 | 132쪽 스캔(葬法倒杖 포함), 1700년 葉九升 주석본 | [archive.org](https://archive.org/details/06054153.cn) · [1700년 판본](https://archive.org/details/20260509_20260509_0252) | v1 범위 밖 |
+| DV-D49 | archive.org — 『水龍經』·『雪心賦』 등 4종 합본 — 풍수 | 1624년 판본 (地理四彈子·扒砂經 포함) | [archive.org](https://archive.org/details/20260509_20260509_0800) | v1 범위 밖 |
+| DV-D50 | archive.org — 『神相全編』 — 관상 | 陳搏 표기 12권 판본(메타 1450년), 袁柳莊 판본(1889) | [archive.org](https://archive.org/details/20260503_20260503_1256) · [袁柳莊 판본](https://archive.org/details/20260503_20260503_1414) | OT-B09 번역서의 원문. v1 범위 밖 |
+
+- 메모의 "적천수·자평진전·궁통보감은 원문 사이트에 없다"는 확인 결과와 다르다.
+  - 위키문헌에 『滴天髓』(DV-D35)와 『窮通寶鑑』(DV-D32)이 있다.
+  - 『子平真詮』은 위키문헌에 없어 算准网 판본(DV-D34)을 쓴다. 『滴天髓阐微』는 殆知阁 판본(DV-D33)이다.
+- 메모에서 뺀 것은 이 목록에도 넣지 않았다: Z-Library·LibGen 같은 저작권 침해 사이트, archive.org에 올라온 현대 해설서. 서양 점술(Gutenberg 4종)은 서비스 범위 밖이라 넣지 않았다.
+
 ---
 
 ## 5. 참고 오픈소스 (만세력·사주 계산)
