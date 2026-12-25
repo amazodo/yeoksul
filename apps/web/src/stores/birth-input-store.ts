@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import type { BirthFormResult } from '@/features/birth-form/schema';
 import { timedCalculation, type TimedCalculation } from '@/features/saju/calculation';
+import { setViewedPlace } from '@/features/saju/viewed-place';
 
 import { calculationOptionsOf, useCalcSettingsStore } from './calc-settings-store';
 
@@ -30,6 +31,8 @@ export const useBirthInputStore = create<BirthInputState>()((set, get) => ({
   entry: null,
   calculation: null,
   setEntry: (entry) => {
+    // 절입·경계·교운 시각을 이 출생지의 시계로 보여 준다 (T6.4)
+    setViewedPlace(entry.input.place);
     set({ entry, calculation: calculateEntry(entry) });
   },
   recalculate: () => {

@@ -15,7 +15,6 @@ import type { TraceStep } from '../types/result';
 
 const SECONDS_PER_MINUTE = 60;
 const MINUTE_MS = 60_000;
-const DST_SAVING_MINUTES = 60;
 const PAD_TWO = 2;
 const PAD_FOUR = 4;
 
@@ -100,9 +99,10 @@ function lunarStep({ input, local, solarDate }: TraceContext): TraceStep[] {
 }
 
 /** 당시 표준시·서머타임·UTC 단계 */
-function timezoneSteps({ local, resolution }: TraceContext): TraceStep[] {
-  const dstMinutes = resolution.isDst ? DST_SAVING_MINUTES : 0;
-  const standardSeconds = resolution.offsetSeconds - dstMinutes * SECONDS_PER_MINUTE;
+function timezoneSteps({ input, local, resolution }: TraceContext): TraceStep[] {
+  const dstMinutes = resolution.dstSeconds / SECONDS_PER_MINUTE;
+  const standardSeconds = resolution.offsetSeconds - resolution.dstSeconds;
+  const zone = input.place.region === 'KR' ? '' : ` zone=${input.place.timeZone.id}`;
   const reasons = [...new Set(resolution.alternatives.map((item) => item.reason))];
   const alternatives = reasons.length === 0 ? 'none' : reasons.join(',');
   return [
@@ -110,7 +110,7 @@ function timezoneSteps({ local, resolution }: TraceContext): TraceStep[] {
       step: 'standard-time',
       local,
       offsetMinutes: standardSeconds / SECONDS_PER_MINUTE,
-      detail: `offset=${formatOffset(standardSeconds)} alternatives=${alternatives}`,
+      detail: `offset=${formatOffset(standardSeconds)} alternatives=${alternatives}${zone}`,
       sources: resolution.sources,
     },
     {

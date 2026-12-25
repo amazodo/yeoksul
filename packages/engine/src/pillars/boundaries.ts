@@ -249,8 +249,12 @@ function changePoints(start: number, end: number, longitude: number, settings: P
     jeol = nextJeolAfter(jeol.instant);
   }
   const offsetAt = (instant: number) =>
-    sajuClockOf({ epochMilliseconds: instant }, longitude, settings.trueSolarTime)
-      .offsetMilliseconds;
+    sajuClockOf(
+      { epochMilliseconds: instant },
+      longitude,
+      settings.trueSolarTime,
+      settings.timeZone,
+    ).offsetMilliseconds;
   // 그날 안에서 시계 오프셋이 바뀌면 두 오프셋의 23시·자정을 모두 본다 (지금 자료의 표준시 전이는 모두 현지 자정)
   for (const offset of new Set([offsetAt(start), offsetAt(end - 1)])) {
     const firstDay = Math.floor((start + offset) / DAY_MS) - 1;
@@ -297,8 +301,12 @@ function unknownTimeCrossings(
 }
 
 /** 현지 날짜의 시각 해석 (기본 순간) */
-function localInstant(date: CalendarDate, hour: number): EngineResult<UtcInstant> {
-  const resolved = resolveLocalTime({ ...date, hour, minute: 0 });
+function localInstant(
+  date: CalendarDate,
+  hour: number,
+  settings: PillarSettings,
+): EngineResult<UtcInstant> {
+  const resolved = resolveLocalTime({ ...date, hour, minute: 0 }, settings.timeZone);
   return resolved.ok ? { ok: true, value: resolved.value.instant } : resolved;
 }
 
@@ -311,10 +319,10 @@ export function analyzeUnknownTime(
   longitude: number,
   settings: PillarSettings,
 ): EngineResult<UnknownTimeAnalysis> {
-  const start = localInstant(date, 0);
+  const start = localInstant(date, 0, settings);
   if (!start.ok) return start;
-  const noonInstant = localInstant(date, NOON_HOUR);
-  const end = localInstant(calendarDateOf(epochDayOf(date) + 1), 0);
+  const noonInstant = localInstant(date, NOON_HOUR, settings);
+  const end = localInstant(calendarDateOf(epochDayOf(date) + 1), 0, settings);
   if (!noonInstant.ok) return noonInstant;
   if (!end.ok) return end;
   const noon = fourPillarsOf(noonInstant.value, longitude, settings);

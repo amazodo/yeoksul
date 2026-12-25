@@ -6,7 +6,8 @@
   "type": "module",
   "sideEffects": false,
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./world-time-zones": "./src/world-time-zones.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

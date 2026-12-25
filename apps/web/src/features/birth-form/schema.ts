@@ -1,4 +1,5 @@
 import {
+  BIRTH_REGIONS,
   CALENDAR_KINDS,
   SEXES,
   birthPlaceOf,
@@ -6,12 +7,14 @@ import {
   supportedSolarDate,
   type BirthDateInput,
   type BirthInput,
+  type BirthPlace,
   type EngineError,
 } from '@yeoksul/engine';
 import { z } from 'zod';
 
 import { birthDateErrorMessage } from './date-messages';
 import type { BirthFormValues } from './form-values';
+import { overseasIssues, overseasPlaceOf } from './overseas-place';
 
 /** 연도: 네 자리 숫자 */
 const YEAR_PATTERN = /^\d{4}$/;
@@ -150,14 +153,17 @@ function timeIssues(values: BirthFormValues): FieldIssue[] {
   ]);
 }
 
-/** 성별·출생지 확인 (FR-IN-03·04) */
+/** 출생지 확인: 국내는 목록에서 고른 시·군·구, 해외는 나라·시간대·경도 (FR-IN-04·05) */
+function placeIssues(values: BirthFormValues): FieldIssue[] {
+  if (values.placeRegion === 'overseas') return overseasIssues(values);
+  if (findPlaceByCode(values.placeCode) !== undefined) return [];
+  return [{ path: 'placeCode', message: M.placeRequired }];
+}
+
+/** 성별·출생지 확인 (FR-IN-03·04·05) */
 function choiceIssues(values: BirthFormValues): FieldIssue[] {
-  const issues: FieldIssue[] = [];
-  if (values.sex === '') issues.push({ path: 'sex', message: M.sexRequired });
-  if (findPlaceByCode(values.placeCode) === undefined) {
-    issues.push({ path: 'placeCode', message: M.placeRequired });
-  }
-  return issues;
+  const sex: FieldIssue[] = values.sex === '' ? [{ path: 'sex', message: M.sexRequired }] : [];
+  return [...sex, ...placeIssues(values)];
 }
 
 /** 폼 값 전체의 오류 (칸 순서대로) */
@@ -183,10 +189,18 @@ export interface BirthFormResult {
   readonly placeCode: string;
 }
 
+/** 검증을 통과한 출생지 칸 → 출생지와 국내 행정구역코드 (해외는 빈 문자열) */
+function placeOf(values: BirthFormValues): { place: BirthPlace; placeCode: string } {
+  if (values.placeRegion === 'overseas') return { place: overseasPlaceOf(values), placeCode: '' };
+  const entry = findPlaceByCode(values.placeCode);
+  if (entry === undefined) throw new Error('검증하지 않은 폼 값입니다');
+  return { place: birthPlaceOf(entry), placeCode: entry.code };
+}
+
 /** 검증을 통과한 폼 값을 사주 계산 입력으로 바꾼다 */
 export function birthFormResultOf(values: BirthFormValues): BirthFormResult {
-  const place = findPlaceByCode(values.placeCode);
-  if (place === undefined || values.sex === '') throw new Error('검증하지 않은 폼 값입니다');
+  const { place, placeCode } = placeOf(values);
+  if (values.sex === '') throw new Error('검증하지 않은 폼 값입니다');
   const number = (text: string): number => Number(text.trim() === '' ? '0' : text.trim());
   const date = birthDateOf(values, number(values.year), number(values.month), number(values.day));
   // '모름'이면 '대략'은 무시한다. 대략일 때만 approximate를 붙인다 (T2.5)
@@ -199,10 +213,7 @@ export function birthFormResultOf(values: BirthFormValues): BirthFormResult {
         minute: number(values.minute),
         ...approximate,
       } as const);
-  return {
-    input: { date, time, sex: values.sex, place: birthPlaceOf(place) },
-    placeCode: place.code,
-  };
+  return { input: { date, time, sex: values.sex, place }, placeCode };
 }
 
 /** 입력 폼 스키마: 칸 모양만 보고, 규칙은 한 번에 모아 알린다 (빈칸과 없는 날짜를 함께 보여 주려고) */
@@ -218,7 +229,13 @@ export const birthFormSchema = z
     hour: z.string(),
     minute: z.string(),
     sex: z.union([z.enum(SEXES), z.literal('')]),
+    placeRegion: z.enum(BIRTH_REGIONS),
     placeCode: z.string(),
+    country: z.string(),
+    zoneId: z.string(),
+    longitude: z.string(),
+    longitudeSide: z.enum(['E', 'W']),
+    offsetOverride: z.string(),
   })
   .superRefine((values, context) => {
     for (const issue of birthFormIssues(values)) {

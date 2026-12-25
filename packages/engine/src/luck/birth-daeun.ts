@@ -6,10 +6,11 @@
 import { jeolOnOrBefore, nextJeolAfter, type SolarTermMoment } from '../calendar/solar-terms';
 import { solarTermMarginMinutes } from '../pillars/boundaries';
 import { supportedSolarDate } from '../saju/calculate';
-import { resolveLocalTime, utcOffsetAt } from '../time/timezone';
+import { birthTimeZoneOf, resolveLocalTime, utcOffsetAt } from '../time/timezone';
 import type { CalendarDate, UtcInstant } from '../types/calendar';
 import type { EngineResult } from '../types/errors';
 import type { BirthInput, BirthTimeInput, Sex } from '../types/input';
+import type { TimeZoneTable } from '../types/time-zone';
 import { daeunAt, type Daeun, type DaeunOptions } from './daeun';
 
 /** 대운을 센 기준: 출생 순간, 또는 시각을 몰라 그날 하루 */
@@ -34,9 +35,15 @@ const LAST_MINUTE = 59;
 /** 마지막 분(23:59)의 끝까지 (59.999초) */
 const LAST_MINUTE_REST_MS = 59_999;
 
+/** 대운을 셀 출생 정보: 성별과 출생지 시간대 */
+interface DaeunSubject {
+  readonly sex: Sex;
+  readonly zone: TimeZoneTable;
+}
+
 /** 그 순간의 표준시·서머타임 오프셋으로 대운을 센다 */
-function daeunOfInstant(instant: UtcInstant, sex: Sex, options: DaeunOptions): Daeun {
-  return daeunAt(instant, sex, utcOffsetAt(instant).offsetSeconds, options);
+function daeunOfInstant(instant: UtcInstant, subject: DaeunSubject, options: DaeunOptions): Daeun {
+  return daeunAt(instant, subject.sex, utcOffsetAt(instant, subject.zone).offsetSeconds, options);
 }
 
 /** 순역·월주·대운수가 같으면 같은 대운으로 본다 */
@@ -76,20 +83,20 @@ type KnownTime = Extract<BirthTimeInput, { readonly known: true }>;
 /** 시각을 알 때: 출생 순간, 서머타임으로 달리 읽히는 순간, 절입 경계 건너편 */
 function knownTimeDaeun(
   time: KnownTime,
-  sex: Sex,
+  subject: DaeunSubject,
   date: CalendarDate,
   options: DaeunOptions,
 ): EngineResult<DaeunCalculation> {
   const { hour, minute, approximate = false } = time;
-  const resolution = resolveLocalTime({ ...date, hour, minute });
+  const resolution = resolveLocalTime({ ...date, hour, minute }, subject.zone);
   if (!resolution.ok) return resolution;
   const { instant, offsetSeconds, alternatives } = resolution.value;
-  const primary = daeunAt(instant, sex, offsetSeconds, options);
+  const primary = daeunAt(instant, subject.sex, offsetSeconds, options);
   const others = [
     ...alternatives.map((item) => item.instant),
     ...boundarySides(instant, approximate),
   ];
-  const daeuns = others.map((item) => daeunOfInstant(item, sex, options));
+  const daeuns = others.map((item) => daeunOfInstant(item, subject, options));
   return {
     ok: true,
     value: {
@@ -113,20 +120,21 @@ function dayRangeInstants(start: UtcInstant, end: UtcInstant): UtcInstant[] {
 
 /** 시각을 모를 때: 정오를 대표로, 그날 0시~24시 범위의 다른 대운을 함께 낸다 */
 function unknownTimeDaeun(
-  sex: Sex,
+  subject: DaeunSubject,
   date: CalendarDate,
   options: DaeunOptions,
 ): EngineResult<DaeunCalculation> {
-  const noon = resolveLocalTime({ ...date, hour: NOON_HOUR, minute: 0 });
-  const start = resolveLocalTime({ ...date, hour: 0, minute: 0 });
-  const last = resolveLocalTime({ ...date, hour: LAST_HOUR, minute: LAST_MINUTE });
+  const { zone } = subject;
+  const noon = resolveLocalTime({ ...date, hour: NOON_HOUR, minute: 0 }, zone);
+  const start = resolveLocalTime({ ...date, hour: 0, minute: 0 }, zone);
+  const last = resolveLocalTime({ ...date, hour: LAST_HOUR, minute: LAST_MINUTE }, zone);
   if (!noon.ok) return noon;
   if (!start.ok) return start;
   if (!last.ok) return last;
   const end = { epochMilliseconds: last.value.instant.epochMilliseconds + LAST_MINUTE_REST_MS };
-  const primary = daeunAt(noon.value.instant, sex, noon.value.offsetSeconds, options);
+  const primary = daeunAt(noon.value.instant, subject.sex, noon.value.offsetSeconds, options);
   const daeuns = dayRangeInstants(start.value.instant, end).map((item) =>
-    daeunOfInstant(item, sex, options),
+    daeunOfInstant(item, subject, options),
   );
   return {
     ok: true,
@@ -146,7 +154,8 @@ export function calculateDaeun(
 ): EngineResult<DaeunCalculation> {
   const solar = supportedSolarDate(input.date);
   if (!solar.ok) return solar;
+  const subject = { sex: input.sex, zone: birthTimeZoneOf(input.place) };
   return input.time.known
-    ? knownTimeDaeun(input.time, input.sex, solar.value, options)
-    : unknownTimeDaeun(input.sex, solar.value, options);
+    ? knownTimeDaeun(input.time, subject, solar.value, options)
+    : unknownTimeDaeun(subject, solar.value, options);
 }

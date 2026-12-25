@@ -54,9 +54,11 @@ function koreanDate(iso: string, leap = false): string {
   return `${year}년 ${leap ? '윤' : ''}${String(Number(month))}월 ${String(Number(day))}일`;
 }
 
-/** 경도 '동경 126.98°' */
+/** 경도 '동경 126.98°' · '서경 74.01°' */
 function longitudeLabel(value: string): string {
-  return `동경 ${Number(value).toFixed(LONGITUDE_DIGITS)}°`;
+  const degrees = Number(value);
+  const side = degrees < 0 ? '서경' : '동경';
+  return `${side} ${Math.abs(degrees).toFixed(LONGITUDE_DIGITS)}°`;
 }
 
 /** 입력 단계 */
@@ -77,7 +79,9 @@ function standardTimeValue(step: TraceStep, get: (key: string) => string): strin
       return label === undefined ? [] : [label];
     });
   const note = reasons.length === 0 ? '' : ` · ${reasons.join(', ')}`;
-  return `UTC${get('offset')}${note}`;
+  // 해외 출생이면 시간대 이름 (T6.4)
+  const zone = get('zone') === '' ? '' : ` (${get('zone')})`;
+  return `UTC${get('offset')}${zone}${note}`;
 }
 
 /** 서머타임 단계 */

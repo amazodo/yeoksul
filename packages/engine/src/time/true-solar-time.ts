@@ -1,13 +1,12 @@
 import type { TrueSolarTimeMode } from '@yeoksul/knowledge';
 
 import type { LocalDateTime, UtcInstant } from '../types/calendar';
-import { utcOffsetAt } from './timezone';
+import type { TimeZoneTable } from '../types/time-zone';
+import { KOREA_TIME_ZONE, standardOffsetSecondsAt } from './timezone';
 
 /** 경도 1°당 시간 (밀리초): 360° = 24시간 → 4분 */
 const MS_PER_DEGREE = 240_000;
 const SECOND_MS = 1000;
-/** 한국 서머타임은 늘 1시간 */
-const DST_SAVING_MS = 3_600_000;
 const MAX_LONGITUDE = 180;
 
 /** 사주 계산에 쓰는 시계: 진태양시(지방평균태양시) 또는 당시 표준시 */
@@ -31,10 +30,12 @@ export function longitudeOffsetMilliseconds(longitude: number): number {
   return Math.round(longitude * MS_PER_DEGREE);
 }
 
-/** UTC 순간의 당시 표준시 오프셋 (밀리초, 서머타임 1시간 제외) */
-export function standardOffsetMilliseconds(instant: UtcInstant): number {
-  const { offsetSeconds, isDst } = utcOffsetAt(instant);
-  return offsetSeconds * SECOND_MS - (isDst ? DST_SAVING_MS : 0);
+/** UTC 순간의 당시 표준시 오프셋 (밀리초, 서머타임 보정량 제외. zone 생략: 국내) */
+export function standardOffsetMilliseconds(
+  instant: UtcInstant,
+  zone: TimeZoneTable = KOREA_TIME_ZONE,
+): number {
+  return standardOffsetSecondsAt(instant, zone) * SECOND_MS;
 }
 
 /** 밀리초 → 날짜·시·분 (UTC로 센 값) */
@@ -53,13 +54,15 @@ function localOf(clockMilliseconds: number): LocalDateTime {
  * 출생 순간(UTC)을 사주 계산용 시계로 바꾼다 (FR-CAL-03).
  * longitude: 지방평균태양시 = UTC + 경도 × 4분 (균시차 없음). off: 당시 표준시 (서머타임 제외).
  * UTC+9 시기의 진태양시 보정은 '(경도 − 135°) × 4분', UTC+8:30 시기는 '(경도 − 127.5°) × 4분'과 같다.
+ * zone: 표준시를 읽을 출생지 시간대 (생략: 국내)
  */
 export function sajuClockOf(
   instant: UtcInstant,
   longitude: number,
   mode: TrueSolarTimeMode,
+  zone: TimeZoneTable = KOREA_TIME_ZONE,
 ): SajuClock {
-  const standard = standardOffsetMilliseconds(instant);
+  const standard = standardOffsetMilliseconds(instant, zone);
   const offsetMilliseconds =
     mode === 'longitude' ? longitudeOffsetMilliseconds(longitude) : standard;
   const clockMilliseconds = instant.epochMilliseconds + offsetMilliseconds;

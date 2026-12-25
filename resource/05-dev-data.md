@@ -29,6 +29,7 @@
 | DV-D07 | timeanddate — South Korea 시간 변경 | 연도별 서머타임 시작·종료 일시 (예: 1987년 5/10~10/11, 1988년 5/8~10/9) | [timeanddate](https://www.timeanddate.com/time/change/south-korea?year=1988) |
 | DV-D08 | 국가기록원 — 서머타임 | 1987~1988년 올림픽 대비 재시행, 1989년 폐지령안 기록 | [국가기록원](https://theme.archives.go.kr/next/koreaOfRecord/summerTime.do) |
 | DV-D09 | 표준시·서머타임 관련 학술발표 | 표준시가 태양시보다 약 30분 빠른 기간에는 1987·1988년 외 서머타임 미시행 | [KoreaScience PDF](https://koreascience.or.kr/article/CFKO200223421081329.pdf) |
+| DV-D51 | IANA tz database — `zone1970.tab`과 전 세계 시간대 (tzdata 2026b) | 1970년 이후 시각이 같은 지역마다 시간대 하나(312개)와 대표 도시 좌표(ISO 6709)·나라 코드. 전이 일시는 Node 내장 ICU의 같은 판에서 계산한다. 1970년 이전 기록은 합쳐진 시간대의 대표 도시 기록이다 (예: 하얼빈 → 상하이). 퍼블릭 도메인 | [zone1970.tab](https://data.iana.org/time-zones/tzdb-2026b/zone1970.tab) · [IANA](https://www.iana.org/time-zones) |
 
 > 서머타임 시작일은 자료마다 하루 정도 차이가 있습니다(예: 1948년 5/31 vs 6/1). 엔진에는 **출처 ID와 함께** 구간 테이블로 넣고, 경계일 출생자에게는 안내 문구를 보여주는 방식을 검토합니다. 상세 논문은 CM-P08 참고.
 > 시간대 데이터는 IANA tz database의 `Asia/Seoul`도 함께 대조합니다.

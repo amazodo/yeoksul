@@ -14,6 +14,7 @@ data/reference/
 ├── kasi-lunar/             meta.yaml + days.<연도>.csv       음양력·일진 (T1.2)
 ├── kasi-solar-terms/       meta.yaml + solar-terms.csv       절입 시각 (T1.2)
 ├── timezone-transitions/   meta.yaml + transitions.csv       표준시·서머타임 전이 (T1.2)
+├── timezone-world/         meta.yaml + zones.csv + countries.csv + transitions.csv   해외 시간대 목록·전이 (T6.4)
 ├── textbook-charts/        meta.yaml + charts.csv + judgments.csv   교재 예제 명조 (Phase 2)
 ├── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
 ├── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (메타만, 실제 자문은 Phase 7)
@@ -132,6 +133,12 @@ data/reference/
 - `cases`는 출생 사례다. `utcOffset`은 출처가 출생 일시를 읽는 고정 시차이고, `method`는 출처의 셈법(버림·반올림·시진·분)이다. 같은 출생이라도 셈법이 다르면 행을 나눈다.
 - `conversions`는 거리(분)만 주어진 환산 예다.
 - 엔진 대조는 T4.5에서 한다. 옮겨 적은 값은 엔진 절입 표로 40행 모두 맞춰 보았다 ([T4.2 기록](../../docs/tasks/T4.2-daeun-cases.md#결과)).
+
+### 4.10 `timezone-world` — 해외 시간대 목록·전이 (T6.4)
+
+- 출처: IANA `zone1970.tab`(tzdb 2026b, DV-D51)을 사람이 내려받아 `raw/`에 두면 `pnpm reference:collect:timezone-world`가 읽는다. 전이는 4.3과 같은 방법으로 Node 내장 ICU에서 계산한다 (`derived`).
+- 표 `zones`: 시간대 이름, 나라 코드, 대표 도시 위도·경도, 설명(영어), ICU 한국어 일반 이름, 1900년 오프셋. 표 `countries`: 나라 코드와 ICU 한국어 이름. 표 `transitions`: 시간대별 전이 순간·전·후 오프셋·서머타임 보정량(초).
+- 한국(KR)은 4.3 표를 쓰므로 뺀다. 서머타임 보정량을 이듬해 겨울로 추정하는 한계와 1970년 이전 합쳐진 시간대는 `discrepancies`에 적었다.
 
 ## 5. 원칙
 

@@ -1,4 +1,11 @@
-import { utcOffsetAt, type LocalDateTime, type UtcInstant } from '@yeoksul/engine';
+import {
+  utcOffsetAt,
+  type LocalDateTime,
+  type TimeZoneTable,
+  type UtcInstant,
+} from '@yeoksul/engine';
+
+import { viewedTimeZone } from './viewed-place';
 
 const MINUTES_PER_HOUR = 60;
 const MS_PER_SECOND = 1000;
@@ -22,11 +29,14 @@ export function formatLocal(local: LocalDateTime): string {
 }
 
 /**
- * UTC 순간의 그때 한국 시계 시각 (당시 표준시·서머타임 적용, 분 아래 버림).
- * 절입·경계 시각을 사용자가 아는 시계로 보여 줄 때 쓴다.
+ * UTC 순간의 그때 출생지 시계 시각 (당시 표준시·서머타임 적용, 분 아래 버림).
+ * 절입·경계 시각을 사용자가 아는 시계로 보여 줄 때 쓴다. zone 생략: 보고 있는 출생지 (입력 전에는 국내)
  */
-export function localClockOf(instant: UtcInstant): LocalDateTime {
-  const { offsetSeconds } = utcOffsetAt(instant);
+export function localClockOf(
+  instant: UtcInstant,
+  zone: TimeZoneTable = viewedTimeZone(),
+): LocalDateTime {
+  const { offsetSeconds } = utcOffsetAt(instant, zone);
   const shifted = new Date(instant.epochMilliseconds + offsetSeconds * MS_PER_SECOND);
   return {
     year: shifted.getUTCFullYear(),

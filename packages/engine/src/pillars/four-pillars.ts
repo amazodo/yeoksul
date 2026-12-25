@@ -15,6 +15,7 @@ import { ganjiAt, type Ganji } from '../ganji/sexagenary';
 import { sajuClockOf, type SajuClock } from '../time/true-solar-time';
 import type { CalendarDate, UtcInstant } from '../types/calendar';
 import type { FourPillars } from '../types/pillars';
+import type { TimeZoneTable } from '../types/time-zone';
 import { itemAt, positiveModulo } from '../util/math';
 
 const DAY_MS = 86_400_000;
@@ -43,6 +44,8 @@ const JASI_START_HOUR = 23;
 export interface PillarSettings {
   readonly jasiRule: JasiRule;
   readonly trueSolarTime: TrueSolarTimeMode;
+  /** 표준시를 읽을 출생지 시간대 (생략: 국내 Asia/Seoul, T6.4) */
+  readonly timeZone?: TimeZoneTable;
 }
 
 /** 4주와 그 근거 (경계 감지 T1.9·계산 과정 T1.10이 쓴다) */
@@ -105,7 +108,7 @@ export function fourPillarsOf(
 ): PillarComputation {
   const sajuYear = sajuYearOf(instant);
   const jeol = jeolOnOrBefore(instant);
-  const clock = sajuClockOf(instant, longitude, settings.trueSolarTime);
+  const clock = sajuClockOf(instant, longitude, settings.trueSolarTime, settings.timeZone);
   const clockDay = Math.floor(clock.clockMilliseconds / DAY_MS);
   const millisecondsOfDay = clock.clockMilliseconds - clockDay * DAY_MS;
   const isLateJasi = millisecondsOfDay >= JASI_START_HOUR * HOUR_MS;

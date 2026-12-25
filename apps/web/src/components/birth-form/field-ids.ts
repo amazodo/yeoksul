@@ -14,4 +14,12 @@ export const FIELD_IDS = {
   place: 'birth-place',
   placeList: 'birth-place-list',
   placeError: 'birth-place-error',
+  country: 'birth-country',
+  countryError: 'birth-country-error',
+  zone: 'birth-zone',
+  zoneError: 'birth-zone-error',
+  longitude: 'birth-longitude',
+  longitudeHint: 'birth-longitude-hint',
+  longitudeError: 'birth-longitude-error',
+  offset: 'birth-offset',
 } as const;

@@ -7,7 +7,7 @@ import { monthTimingOf } from '../calendar/solar-terms';
 import { toSolarDate } from '../calendar/lunar';
 import { analyzeKnownTime, analyzeUnknownTime, type BoundaryAnalysis } from '../pillars/boundaries';
 import type { PillarComputation, PillarSettings } from '../pillars/four-pillars';
-import { resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
+import { birthTimeZoneOf, resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
 import type { EngineError, EngineResult } from '../types/errors';
 import type { BirthDateInput, BirthInput } from '../types/input';
@@ -61,7 +61,7 @@ function analyzeKnown(
   settings: PillarSettings,
   approximate: boolean,
 ): EngineResult<Analysis> {
-  const resolution = resolveLocalTime(local);
+  const resolution = resolveLocalTime(local, settings.timeZone);
   if (!resolution.ok) return resolution;
   const analysis = analyzeKnownTime(resolution.value, longitude, settings, approximate);
   const { computation } = analysis;
@@ -78,7 +78,7 @@ function analyzeUnknown(
   settings: PillarSettings,
 ): EngineResult<Analysis> {
   const local = { ...date, hour: NOON_HOUR, minute: 0 };
-  const resolution = resolveLocalTime(local);
+  const resolution = resolveLocalTime(local, settings.timeZone);
   const analysis = analyzeUnknownTime(date, longitude, settings);
   if (!resolution.ok) return resolution;
   if (!analysis.ok) return analysis;
@@ -103,7 +103,11 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
   const resolved = resolveCalculationOptions(options);
   const solar = supportedSolarDate(input.date);
   if (!solar.ok) return solar;
-  const settings = { jasiRule: resolved.jasiRule, trueSolarTime: resolved.trueSolarTime };
+  const settings = {
+    jasiRule: resolved.jasiRule,
+    trueSolarTime: resolved.trueSolarTime,
+    timeZone: birthTimeZoneOf(input.place),
+  };
   const analysis = analyzeInput(input, solar.value, settings);
   if (!analysis.ok) return analysis;
   const { local, resolution, computation, pillars, boundaries, candidates } = analysis.value;

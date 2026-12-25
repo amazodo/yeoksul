@@ -33,6 +33,15 @@ export async function choosePlace(page: Page, query: string, label: string) {
 
 /** 양력 날짜·시각·성별·출생지를 채운다 */
 export async function fillBirth(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
+  await fillDateTimeSex(page, entry);
+  await choosePlace(page, entry.placeQuery, entry.placeLabel);
+}
+
+/** 양력 날짜·시각·성별만 채운다 (출생지는 따로, T6.4) */
+export async function fillDateTimeSex(
+  page: Page,
+  entry: Omit<BirthEntry, 'placeQuery' | 'placeLabel'>,
+) {
   await page.getByLabel('태어난 해').fill(entry.year);
   await page.getByLabel('태어난 달').fill(entry.month);
   await page.getByLabel('태어난 날').fill(entry.day);
@@ -45,7 +54,6 @@ export async function fillBirth(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
     if (entry.approximate === true) await page.getByLabel('대략(±10분)').check();
   }
   await page.getByRole('radiogroup', { name: '성별' }).getByText(entry.sex).click();
-  await choosePlace(page, entry.placeQuery, entry.placeLabel);
 }
 
 /** 원국표의 기둥을 시·일·월·연 순서로 읽는다 (모르는 칸은 '?'). 전문가 덧붙임 줄은 건너뛴다 */

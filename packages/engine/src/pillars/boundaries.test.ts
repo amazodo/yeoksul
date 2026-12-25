@@ -34,6 +34,7 @@ function atInstant(epochMilliseconds: number): LocalTimeResolution {
     instant: { epochMilliseconds },
     offsetSeconds: 32_400,
     isDst: false,
+    dstSeconds: 0,
     alternatives: [],
     sources: [],
   };
