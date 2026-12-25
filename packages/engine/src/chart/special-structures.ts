@@ -7,7 +7,9 @@ import {
   type Branch,
   type FiveElement,
   type FollowGyeokguk,
+  type HiddenStemsVariant,
   type SpecialStructureRow,
+  type SpecialStructureSettings,
   type Stem,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
@@ -15,17 +17,18 @@ import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { controlledElement, stemAttributes } from '../ganji/attributes';
 import { mainStemOf } from '../ganji/hidden-stems';
-import { completeBranchGroupsIn } from '../ganji/relations';
-import { tenGodOf } from '../ganji/ten-gods';
-import type { FourPillars } from '../types/pillars';
+import { branchRelationsOf, completeBranchGroupsIn } from '../ganji/relations';
+import { tenGodGroupOfElement, tenGodOf } from '../ganji/ten-gods';
+import type { FourPillars, PillarPosition } from '../types/pillars';
+import { eokbuChartFactsOf } from './eokbu-facts';
 import {
-  DEFAULT_YONGSIN_ROLE_OPTIONS,
   eokbuYongsin,
   groupScoresOf,
+  type EokbuRuleOptions,
   type EokbuYongsin,
   type YongsinRoleOptions,
 } from './eokbu-yongsin';
-import type { StrengthAnalysis } from './strength';
+import type { StrengthAnalysis, StrengthContribution } from './strength';
 
 /** 특수 구조 이름: 종격, 또는 전왕·화기 + 오행 (T3.2 격국 어휘와 같다) */
 export type SpecialStructureKind =
@@ -61,9 +64,24 @@ const FOLLOW_KIND_OF: Readonly<Record<DrainingGroup, FollowGyeokguk>> = {
 
 /** 일간을 돕는 십신 묶음 */
 const HELPING_GROUPS: ReadonlySet<TenGodGroup> = new Set(['bigeop', 'inseong']);
+
 /** 무거운 뿌리 (「从象」 无地人元: 이 뿌리가 있으면 약한 쪽 종격이 아니다) */
 const HEAVY_ROOTS: ReadonlySet<string> = new Set(['rokwang', 'jangsaeng']);
 
+/** 기둥 순서 (이웃 지지를 찾는다) */
+const POSITION_ORDER: readonly PillarPosition[] = ['year', 'month', 'day', 'hour'];
+
+/** 기본 프로파일의 특수 구조 조건 (T4.4) */
+export const DEFAULT_SPECIAL_SETTINGS: SpecialStructureSettings = {
+  boundRoots: false,
+  falseFollow: false,
+  followChild: 'ratio',
+  followStrong: 'month',
+  hwagi: 'season',
+  jeonwang: 'basic',
+};
+
+/** 판정 함수가 함께 보는 값 */
 interface SpecialContext {
   readonly pillars: FourPillars;
   readonly strength: StrengthAnalysis;
@@ -71,6 +89,7 @@ interface SpecialContext {
   /** 연·월·시 천간 (일간 제외) */
   readonly revealedStems: readonly Stem[];
   readonly branches: readonly Branch[];
+  readonly settings: SpecialStructureSettings;
 }
 
 /** 표의 돕는 힘 비율 문턱 안인가 */
@@ -89,38 +108,69 @@ function dominantDrainOf(scores: Readonly<Record<TenGodGroup, number>>): {
   return { group, share: total === 0 ? 0 : scores[group] / total };
 }
 
-/** 비겁·인성 기여 가운데 조건에 맞는 것이 있는가 */
-function helpingContributionHas(
-  strength: StrengthAnalysis,
-  test: (contribution: StrengthAnalysis['contributions'][number]) => boolean,
-): boolean {
-  return strength.contributions.some(
-    (contribution) => HELPING_GROUPS.has(contribution.tenGodGroup) && test(contribution),
+/** 이웃 기둥의 지지 */
+function neighborBranches(pillars: FourPillars, position: PillarPosition): Branch[] {
+  const index = POSITION_ORDER.indexOf(position);
+  return [index - 1, index + 1].flatMap((at) => {
+    const neighbor = POSITION_ORDER[at];
+    const ganji = neighbor === undefined ? null : pillars[neighbor];
+    return ganji === null ? [] : [ganji.branch];
+  });
+}
+
+/**
+ * 뿌리 지지가 이웃 지지와 육합·반합(왕지 포함)으로 묶여 일간을 돕지 않는 오행이 되는가 (T4.4, 규칙표 5-①).
+ * 예: 戊 일간의 辰이 子와 子辰 반합(水)이면 辰의 뿌리는 재성 쪽으로 묶인다.
+ */
+function rootBound(ctx: SpecialContext, contribution: StrengthContribution): boolean {
+  const own = ctx.pillars[contribution.position]?.branch;
+  if (contribution.part !== 'branch' || own === undefined) return false;
+  const dayElement = stemAttributes(ctx.pillars.day.stem).element;
+  return neighborBranches(ctx.pillars, contribution.position).some((other) =>
+    branchRelationsOf(own, other).some((relation) => {
+      const binds =
+        relation.kind === 'six-combination' ||
+        (relation.kind === 'half-combination' && relation.hasCardinal);
+      return binds && !HELPING_GROUPS.has(tenGodGroupOfElement(dayElement, relation.element));
+    }),
   );
 }
 
-/** 약한 쪽 종격 (종재·종살·종아·종세) */
-function followWeakOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
-  if (!ratioFits(row, ctx.strength.supportRatio)) return null;
-  const heavyRoot = helpingContributionHas(
-    ctx.strength,
-    (contribution) => contribution.root !== null && HEAVY_ROOTS.has(contribution.root),
+/** 비겁·인성에 녹왕·장생 뿌리가 있는가 (boundRoots면 합에 묶인 뿌리는 뺀다) */
+function hasHeavyRoot(ctx: SpecialContext): boolean {
+  return ctx.strength.contributions.some(
+    (contribution) =>
+      HELPING_GROUPS.has(contribution.tenGodGroup) &&
+      contribution.root !== null &&
+      HEAVY_ROOTS.has(contribution.root) &&
+      !(ctx.settings.boundRoots && rootBound(ctx, contribution)),
   );
-  if (heavyRoot) return null;
+}
+
+/** 약한 쪽 종격 (종재·종살·종아·종세). 가종 행은 falseFollow일 때 진종 문턱 위에서만 본다 */
+function followWeakOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
+  const ratio = ctx.strength.supportRatio;
+  if (row.falseFollow === true) {
+    if (!ctx.settings.falseFollow || ratio <= (row.minSupportRatio ?? 0)) return null;
+  }
+  if (!ratioFits(row, ratio) || hasHeavyRoot(ctx)) return null;
   const { group, share } = dominantDrainOf(ctx.scores);
   return share >= (row.minDominantShare ?? 0) ? FOLLOW_KIND_OF[group] : 'jongse';
 }
 
-/** 종아 (从儿): 식상이 빼는 힘을 거의 차지하고 관성·인성이 없다 */
+/** 종아 (从儿): 식상이 빼는 힘을 거의 차지하고 관성·인성이 없다. wealth면 비율 대신 재성이 있어야 한다 */
 function followChildOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
   const { scores } = ctx;
-  if (!ratioFits(row, ctx.strength.supportRatio)) return null;
-  if (scores.gwanseong > 0 || scores.inseong > 0) return null;
+  const gate =
+    ctx.settings.followChild === 'wealth'
+      ? scores.jaeseong > 0
+      : ratioFits(row, ctx.strength.supportRatio);
+  if (!gate || scores.gwanseong > 0 || scores.inseong > 0) return null;
   const { group, share } = dominantDrainOf(scores);
   return group === 'siksang' && share >= (row.minDominantShare ?? 0) ? 'jonga' : null;
 }
 
-/** 강한 쪽 종격: 관성이 없어야 한다. 월지 본기가 인성이면 종강(印绶重重), 아니면 종왕 */
+/** 강한 쪽 종격: 관성이 없어야 한다. 종강·종왕은 월지 본기(month) 또는 인성·비겁 세력(ratio)으로 가른다 */
 function followStrongOf(
   row: SpecialStructureRow,
   ctx: SpecialContext,
@@ -128,8 +178,11 @@ function followStrongOf(
   const { scores } = ctx;
   if (!ratioFits(row, ctx.strength.supportRatio) || scores.gwanseong > 0) return null;
   const { day, month } = ctx.pillars;
-  const inseongMonth = tenGodOf(day.stem, mainStemOf(month.branch)).group === 'inseong';
-  return inseongMonth ? 'jonggang' : 'jongwang';
+  const jonggang =
+    ctx.settings.followStrong === 'ratio'
+      ? scores.inseong > scores.bigeop
+      : tenGodOf(day.stem, mainStemOf(month.branch)).group === 'inseong';
+  return jonggang ? 'jonggang' : 'jongwang';
 }
 
 /** 그 오행을 극하는 오행 */
@@ -137,7 +190,12 @@ function controllerOf(element: FiveElement): FiveElement | undefined {
   return FIVE_ELEMENTS.find((candidate) => controlledElement(candidate) === element);
 }
 
-/** 일행득기 (전왕): 방·국(토는 사고)을 갖추고 극하는 오행이 섞이지 않는다 */
+/** 천간(일간 제외)과 지지 본기 */
+function presentStems(ctx: SpecialContext): Stem[] {
+  return [...ctx.revealedStems, ...ctx.branches.map((branch) => mainStemOf(branch))];
+}
+
+/** 일행득기 (전왕): 방·국(토는 사고)을 갖추고 극하는 오행이 섞이지 않는다. no-wealth면 재성도 투출하지 않는다 */
 function jeonwangOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
   const { element } = row;
   if (element === undefined || stemAttributes(ctx.pillars.day.stem).element !== element) {
@@ -150,13 +208,29 @@ function jeonwangOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStruc
           (group) => group.element === element && group.branches.includes(monthBranch),
         )
       : row.allBranches.every((branch) => ctx.branches.includes(branch));
-  const present = [...ctx.revealedStems, ...ctx.branches.map((branch) => mainStemOf(branch))];
   const controller = controllerOf(element);
-  const mixed = present.some((stem) => stemAttributes(stem).element === controller);
-  return formed && !mixed ? `jeonwang.${element}` : null;
+  const mixed = presentStems(ctx).some((stem) => stemAttributes(stem).element === controller);
+  const wealth = controlledElement(element);
+  const wealthRevealed =
+    ctx.settings.jeonwang === 'no-wealth' &&
+    ctx.revealedStems.some((stem) => stemAttributes(stem).element === wealth);
+  return formed && !mixed && !wealthRevealed ? `jeonwang.${element}` : null;
 }
 
-/** 화기: 일간이 월간·시간의 합신 하나와만 합하고, 화신이 득령(또는 표의 천간 투간)하며, 신강하지 않다 */
+/**
+ * 화기 strict 조건 (T4.4, 규칙표 5-⑤): 일간 무근, 爭合 없음(합신이 하나이고 일간과 같은 천간이 없음),
+ * 화신을 극하는 오행이 천간·지지 본기에 없음.
+ */
+function hwagiStrictHolds(ctx: SpecialContext, partner: Stem, element: FiveElement): boolean {
+  const rooted = ctx.strength.contributions.some((contribution) => contribution.root !== null);
+  const partners = ctx.revealedStems.filter((stem) => stem === partner).length;
+  const contested = partners !== 1 || ctx.revealedStems.includes(ctx.pillars.day.stem);
+  const controller = controllerOf(element);
+  const broken = presentStems(ctx).some((stem) => stemAttributes(stem).element === controller);
+  return !rooted && !contested && !broken;
+}
+
+/** 화기: 일간이 월간·시간의 합신 하나와만 합하고, 화신이 득령(또는 표의 천간 투간)한다. 그 밖의 조건은 settings.hwagi */
 function hwagiOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
   const { stems, element } = row;
   const day = ctx.pillars.day.stem;
@@ -167,7 +241,11 @@ function hwagiOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructur
   const seasonal = row.months?.includes(ctx.pillars.month.branch) ?? false;
   const revealed = row.revealedAny?.some((stem) => ctx.revealedStems.includes(stem)) ?? false;
   if (!seasonal && !revealed) return null;
-  return row.notStrong === true && ctx.strength.level === 'strong' ? null : `hwagi.${element}`;
+  const holds =
+    ctx.settings.hwagi === 'strict'
+      ? hwagiStrictHolds(ctx, partner, element)
+      : !(row.notStrong === true && ctx.strength.level === 'strong');
+  return holds ? `hwagi.${element}` : null;
 }
 
 /** 규칙 종류에 맞는 판정 함수로 본다 */
@@ -188,11 +266,12 @@ function kindOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructure
 
 /**
  * 원국에서 특수 구조를 찾는다 (FR-STR-03). 맞은 규칙 행을 표 순서대로 모두 돌려준다.
- * 같은 이름이 두 규칙에서 나오면 이유가 다르므로 둘 다 남긴다.
+ * 같은 이름이 두 규칙에서 나오면 이유가 다르므로 둘 다 남긴다. 조건 변형은 프로파일 settings.special (T4.4).
  */
 export function specialStructuresOf(
   pillars: FourPillars,
   strength: StrengthAnalysis,
+  settings: SpecialStructureSettings = DEFAULT_SPECIAL_SETTINGS,
 ): SpecialStructure[] {
   const ganjis = [pillars.year, pillars.month, pillars.day, pillars.hour].filter(
     (ganji) => ganji !== null,
@@ -205,11 +284,21 @@ export function specialStructuresOf(
       ganji === null ? [] : [ganji.stem],
     ),
     branches: ganjis.map((ganji) => ganji.branch),
+    settings,
   };
   return getJudgmentRows('special-structures').flatMap((row) => {
     const kind = kindOf(row, ctx);
     return kind === null ? [] : [{ kind, rule: row }];
   });
+}
+
+/** 억부 판단 옵션 (프로파일에서 온다. 빠지면 기본 프로파일) */
+export interface EokbuJudgmentOptions {
+  readonly roles?: YongsinRoleOptions;
+  readonly rules?: EokbuRuleOptions;
+  readonly special?: SpecialStructureSettings;
+  /** 통근 조건에 쓰는 지장간 표 (빠지면 기본) */
+  readonly hiddenStemsVariant?: HiddenStemsVariant;
 }
 
 /**
@@ -218,9 +307,12 @@ export function specialStructuresOf(
 export function eokbuJudgment(
   pillars: FourPillars,
   strength: StrengthAnalysis,
-  roleOptions: YongsinRoleOptions = DEFAULT_YONGSIN_ROLE_OPTIONS,
+  options: EokbuJudgmentOptions = {},
 ): EokbuJudgment {
-  const special = specialStructuresOf(pillars, strength);
-  if (special.length === 0) return eokbuYongsin(strength, roleOptions);
+  const special = specialStructuresOf(pillars, strength, options.special);
+  if (special.length === 0) {
+    const facts = eokbuChartFactsOf(pillars, options.hiddenStemsVariant);
+    return eokbuYongsin(strength, options.roles, options.rules, facts);
+  }
   return { status: 'held', special, groupScores: groupScoresOf(strength) };
 }

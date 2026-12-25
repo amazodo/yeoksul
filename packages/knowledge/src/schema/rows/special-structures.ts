@@ -33,6 +33,8 @@ export const specialStructureRowSchema = defineRowSchema({
   minDominantShare: ratioSchema.optional(),
   /** 신강이면 성립하지 않는다 */
   notStrong: z.literal(true).optional(),
+  /** 가종(假从): 프로파일 settings.special.falseFollow가 켜졌을 때만 쓴다 (T4.4) */
+  falseFollow: z.literal(true).optional(),
   /** 원문 구절 */
   quote: z.string().min(1),
   /** 한 줄 설명 (보류 이유 문장 바탕) */

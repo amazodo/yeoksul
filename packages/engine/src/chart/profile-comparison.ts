@@ -1,7 +1,7 @@
 /**
  * 학파 프로파일 비교 (T3.8, FR-YS-06): 같은 원국을 프로파일마다 강약·용신(억부·조후)·격국으로 판단해 나란히 낸다.
- * 프로파일 설정 가운데 강약 득령 기준(settings.strength), 취격 기준(gyeokgukBasis), 지장간·역할 정의 변형(tableVariants),
- * 병인 희신 처리(settings.yongsin.diseaseHuisin)를 쓴다.
+ * 프로파일 설정 가운데 강약 득령 기준·경계 보정(settings.strength), 취격 기준(gyeokgukBasis), 표 변형(tableVariants: 지장간·역할 정의·억부 규칙·취격 단계),
+ * 희신 넘기기·경계 용신(settings.yongsin), 특수 구조 조건(settings.special)을 쓴다.
  */
 import {
   listSchoolProfiles,
@@ -11,10 +11,14 @@ import {
 
 import type { FourPillars } from '../types/pillars';
 import type { MonthTiming } from '../types/result';
-import type { YongsinRoleOptions } from './eokbu-yongsin';
+import type { EokbuRuleOptions, YongsinRoleOptions } from './eokbu-yongsin';
 import { gyeokguk, type GyeokgukResult } from './gyeokguk';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
-import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
+import {
+  compareYongsin,
+  type YongsinComparison,
+  type YongsinComparisonOptions,
+} from './yongsin-comparison';
 
 /** 프로파일 하나의 판단 */
 export interface ProfileJudgment {
@@ -49,6 +53,29 @@ export function roleOptionsOf(profile: SchoolProfileDocument): YongsinRoleOption
   };
 }
 
+/** 프로파일의 억부 규칙 (규칙 표 변형과 경계 처리, T4.4) */
+export function ruleOptionsOf(profile: SchoolProfileDocument): EokbuRuleOptions {
+  return {
+    variant: profile.tableVariants['eokbu-yongsin'],
+    balanced: profile.settings.yongsin.balanced,
+    borderOutput: profile.settings.yongsin.borderOutput,
+  };
+}
+
+/** 프로파일의 용신 비교 설정: 지장간 변형·보름·역할 정의·억부 규칙·특수 구조 조건 */
+function yongsinOptionsOf(
+  profile: SchoolProfileDocument,
+  timing: MonthTiming | undefined,
+): YongsinComparisonOptions {
+  return {
+    hiddenStemsVariant: profile.tableVariants['hidden-stems'],
+    ...(timing === undefined ? {} : { monthHalf: timing.half }),
+    roles: roleOptionsOf(profile),
+    rules: ruleOptionsOf(profile),
+    special: profile.settings.special,
+  };
+}
+
 /** 프로파일 설정으로 강약·용신·격국을 판단한다. 시점을 모르면 사령은 본기·투간으로 돌아간다 */
 export function profileJudgmentOf(
   pillars: FourPillars,
@@ -58,25 +85,23 @@ export function profileJudgmentOf(
   const hiddenStemsVariant: HiddenStemsVariant = profile.tableVariants['hidden-stems'];
   const elapsed = timing === undefined ? {} : { elapsedDaysInMonth: timing.elapsedDaysInMonth };
   const strength = analyzeStrength(pillars, {
-    monthBasis: profile.settings.strength.monthBasis,
+    ...profile.settings.strength,
     hiddenStemsVariant,
     ...elapsed,
   });
-  const half = timing === undefined ? {} : { monthHalf: timing.half };
+  const yongsin = compareYongsin(pillars, strength, yongsinOptionsOf(profile, timing));
+  const gyeokgukResult = gyeokguk(pillars, strength, {
+    basis: profile.settings.gyeokgukBasis,
+    hiddenStemsVariant,
+    selectionVariant: profile.tableVariants['gyeokguk-selection'],
+    ...elapsed,
+  });
   return {
     profileId: profile.id,
     title: profile.title,
     strength,
-    yongsin: compareYongsin(pillars, strength, {
-      hiddenStemsVariant,
-      ...half,
-      roles: roleOptionsOf(profile),
-    }),
-    gyeokguk: gyeokguk(pillars, strength, {
-      basis: profile.settings.gyeokgukBasis,
-      hiddenStemsVariant,
-      ...elapsed,
-    }),
+    yongsin,
+    gyeokguk: gyeokgukResult,
   };
 }
 

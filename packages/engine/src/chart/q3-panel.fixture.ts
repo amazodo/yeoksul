@@ -7,7 +7,14 @@ import { fileURLToPath } from 'node:url';
 
 import { FOLLOW_GYEOKGUK, REGULAR_GYEOKGUK } from '@yeoksul/knowledge';
 
-import { elementOfJudgment, groupOfGyeokguk, type StructureJudgmentKind } from './structure-match';
+import type { ProfileJudgment } from './profile-comparison';
+import {
+  elementOfJudgment,
+  groupOfGyeokguk,
+  specialKindsOf,
+  structureOutcome,
+  type StructureJudgmentKind,
+} from './structure-match';
 
 /** 데이터셋 폴더 */
 const DATASET_DIR = resolve(
@@ -65,4 +72,31 @@ export function classOf(item: StructureJudgmentKind, value: string): string {
 /** 판정자 셋의 묶음 값 중 둘 이상이 고른 것 (없으면 undefined) */
 export function majorityOf(classes: readonly string[]): string | undefined {
   return classes.find((cls) => classes.filter((other) => other === cls).length >= MAJORITY_VOTES);
+}
+
+/** 엔진이 그 묶음과 같은 판단인지 (용신은 조후 주용신도 맞춰 본다) */
+export function engineHolds(
+  judgment: ProfileJudgment,
+  item: StructureJudgmentKind,
+  cls: string,
+): boolean {
+  if (item === 'gyeokguk' && cls === FOLLOW_CLASS) {
+    return specialKindsOf(judgment).some((kind) => kind.startsWith(FOLLOW_CLASS));
+  }
+  if (item === 'gyeokguk' && cls === UNDECIDED) return specialKindsOf(judgment).length > 0;
+  return structureOutcome(judgment, item, cls).holds;
+}
+
+/** 명조 하나·항목 하나의 판정자 셋 묶음 값 */
+export function panelClassesOf(
+  rows: readonly PanelRow[],
+  caseId: string,
+  item: StructureJudgmentKind,
+): string[] {
+  return EXPERTS.map((expert) => {
+    const value =
+      rows.find((row) => row.caseId === caseId && row.expert === expert && row.item === item)
+        ?.value ?? UNDECIDED;
+    return classOf(item, value);
+  });
 }

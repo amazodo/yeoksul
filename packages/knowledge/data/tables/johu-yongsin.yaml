@@ -2,7 +2,7 @@
 kind: table
 id: johu-yongsin
 title: 조후 용신
-description: '일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다. 그달 중기(中氣) 앞뒤로 용신을 나눠 든 3칸(乙 午·酉월, 癸 辰월)은 halves에 보름별 값을 두고, 날짜를 모르면 primary·auxiliary를 쓴다(T3.8).'
+description: '일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다. 그달 중기(中氣) 앞뒤로 용신을 나눠 든 4칸(乙 午·酉월, 癸 辰월, 壬 丑월)은 halves에 보름별 값을 두고, 날짜를 모르면 primary·auxiliary를 쓴다(T3.8, 壬 丑월은 T4.4).'
 sources:
   - {
       id: DV-D32,
@@ -1049,6 +1049,12 @@ rows:
       scope: month,
       locator: '論壬水 · 三冬壬水 · 十二月壬水',
       quote: '臘月壬水，先取丙火，丁甲為佐',
+      note: '上半月(大寒 앞)은 丙만, 下半月(大寒 뒤)은 甲으로 돕는다. 끝 줄 요약이 丁甲을 함께 든다.',
+      halves:
+        {
+          early: { primary: [丙], auxiliary: [], quote: '專用丙火' },
+          late: { primary: [丙], auxiliary: [甲], quote: '亦用丙火，甲木佐之' },
+        },
     }
   - {
       dayStem: 癸,
@@ -1109,7 +1115,7 @@ rows:
       scope: month,
       locator: '論癸水 · 三夏癸水 · 六月癸水',
       quote: '所以專用庚辛',
-      note: '丁이 드러나는 것을 꺼린다.',
+      note: '丁이 드러나는 것을 꺼린다. 上半月은 庚辛이 休囚라 比劫으로 돕고 下半月은 比劫이 없어도 된다고 나누지만 용신은 같아 halves를 두지 않는다(T4.4).',
     }
   - {
       dayStem: 癸,

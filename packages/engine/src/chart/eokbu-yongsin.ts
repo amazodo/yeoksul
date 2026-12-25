@@ -5,10 +5,14 @@
  * 희신·기신 정의는 학파 프로파일의 yongsin-roles 변형과 diseaseHuisin 설정으로 고른다 (T4.3).
  */
 import {
+  DEFAULT_EOKBU_YONGSIN_VARIANT,
   DEFAULT_YONGSIN_ROLES_VARIANT,
   FIVE_ELEMENTS,
   TEN_GOD_GROUPS,
+  type BalancedYongsinRule,
+  type BorderOutputRule,
   type DiseaseHuisinRule,
+  type EokbuYongsinVariant,
   type EokbuYongsinRow,
   type FiveElement,
   type TenGodGroup,
@@ -20,6 +24,7 @@ import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
 import { stemAttributes } from '../ganji/attributes';
 import { elementRelation, tenGodGroupOfElement } from '../ganji/ten-gods';
+import { borderStepHolds, factsHold, type EokbuChartFacts } from './eokbu-facts';
 import type { StrengthAnalysis } from './strength';
 
 /** 신약일 때 가장 센 빼는 힘을 고르는 순서 (점수가 같으면 앞) */
@@ -43,6 +48,21 @@ export const DEFAULT_YONGSIN_ROLE_OPTIONS: YongsinRoleOptions = {
   diseaseHuisin: 'keep',
 };
 
+/** 억부 규칙 옵션 (T4.4): 규칙 표 변형(신강 순서)과 경계(중화)일 때 처리 */
+export interface EokbuRuleOptions {
+  readonly variant: EokbuYongsinVariant;
+  readonly balanced: BalancedYongsinRule;
+  /** 경계 식상격의 잠정 용신 (balanced: leaning일 때만 뜻이 있다) */
+  readonly borderOutput: BorderOutputRule;
+}
+
+/** 기본 프로파일의 억부 규칙 */
+export const DEFAULT_EOKBU_RULE_OPTIONS: EokbuRuleOptions = {
+  variant: DEFAULT_EOKBU_YONGSIN_VARIANT,
+  balanced: 'hold',
+  borderOutput: 'keep',
+};
+
 /** 역할 하나: 오행과, 일간에서 본 십신 묶음 */
 export interface YongsinRoleElement {
   readonly role: YongsinRole;
@@ -64,6 +84,10 @@ export interface EokbuYongsin {
   readonly roles: readonly YongsinRoleElement[];
   /** 쓴 역할 정의 */
   readonly roleOptions: YongsinRoleOptions;
+  /** 쓴 억부 규칙 (T4.4) */
+  readonly ruleOptions: EokbuRuleOptions;
+  /** 경계(중화)인데 기운 쪽 규칙으로 정한 잠정 용신인지 (balanced: leaning) */
+  readonly provisional: boolean;
   /** 희신이 병이라 용신이 생하는 오행으로 넘겼는지 (diseaseHuisin: next) */
   readonly huisinShifted: boolean;
   /** 십신 묶음별 강약 점수 (계산 과정) */
@@ -97,18 +121,26 @@ function elementOfGroup(dayElement: FiveElement, group: TenGodGroup): FiveElemen
   return found;
 }
 
+/** 규칙 행을 고를 때 보는 것 */
+interface RuleContext {
+  readonly dominant: TenGodGroup;
+  readonly monthGroup: TenGodGroup;
+  readonly scores: Record<TenGodGroup, number>;
+  readonly facts: EokbuChartFacts | null;
+  readonly provisional: boolean;
+  readonly borderOutput: BorderOutputRule;
+}
+
 /** 규칙 행의 조건이 모두 맞는지 */
-function ruleHolds(
-  row: EokbuYongsinRow,
-  dominant: TenGodGroup,
-  monthGroup: TenGodGroup,
-  scores: Record<TenGodGroup, number>,
-): boolean {
-  const monthDraining = !HELPING_GROUPS.includes(monthGroup);
+function ruleHolds(row: EokbuYongsinRow, ctx: RuleContext): boolean {
+  const monthDraining = !HELPING_GROUPS.includes(ctx.monthGroup);
   return (
-    (row.dominant === undefined || row.dominant === dominant) &&
+    (row.dominant === undefined || row.dominant === ctx.dominant) &&
     (row.monthDraining === undefined || row.monthDraining === monthDraining) &&
-    (row.present === undefined || scores[row.present] > 0)
+    (row.monthGroup === undefined || row.monthGroup === ctx.monthGroup) &&
+    (row.present === undefined || ctx.scores[row.present] > 0) &&
+    factsHold(row, ctx.facts) &&
+    borderStepHolds(row, ctx.provisional, ctx.borderOutput)
   );
 }
 
@@ -205,32 +237,63 @@ function decidedRolesOf(
   return { roles: shifted ?? base, huisinShifted: shifted !== null };
 }
 
-/**
- * 억부 용신을 정한다 (FR-YS-01). 중화(경계)이면 용신을 단정하지 않는다.
- * 규칙은 eokbu-yongsin 표의 강약이 같은 행 가운데 조건이 맞는 첫 행이다.
- */
-export function eokbuYongsin(
+/** 규칙 행·역할을 정할 때 넘기는 설정과 원국 사실 */
+interface DecideOptions {
+  readonly roles: YongsinRoleOptions;
+  readonly rules: EokbuRuleOptions;
+  readonly context: Pick<RuleContext, 'facts' | 'provisional' | 'borderOutput'>;
+}
+
+/** 강약 쪽(신약·신강)이 정해진 뒤 규칙 행과 역할을 정한다 */
+function decidedOf(
   strength: StrengthAnalysis,
-  roleOptions: YongsinRoleOptions = DEFAULT_YONGSIN_ROLE_OPTIONS,
-): EokbuYongsin {
-  const groupScores = groupScoresOf(strength);
-  const { level } = strength;
-  if (level === 'balanced') {
-    const undecided = { rule: null, dominant: null, roles: [], huisinShifted: false };
-    return { status: 'undecided', ...undecided, groupScores, roleOptions };
-  }
+  level: 'weak' | 'strong',
+  groupScores: Record<TenGodGroup, number>,
+  options: DecideOptions,
+): Pick<EokbuYongsin, 'rule' | 'dominant' | 'roles' | 'huisinShifted'> {
   const dayElement = stemAttributes(strength.dayMaster).element;
   const monthGroup = tenGodGroupOfElement(dayElement, stemAttributes(strength.monthStem).element);
   const dominant = dominantOf(
     groupScores,
     level === 'weak' ? WEAK_DOMINANT_ORDER : STRONG_DOMINANT_ORDER,
   );
-  const rule = getJudgmentRows('eokbu-yongsin').find(
-    (row) => row.strength === level && ruleHolds(row, dominant, monthGroup, groupScores),
+  const ctx: RuleContext = { dominant, monthGroup, scores: groupScores, ...options.context };
+  const rule = getJudgmentRows('eokbu-yongsin', options.rules.variant).find(
+    (row) => row.strength === level && ruleHolds(row, ctx),
   );
   if (rule === undefined) throw new Error(`억부 용신 규칙이 없습니다: ${level}·${dominant}`);
   const group = rule.yongsin === 'month' ? monthGroup : rule.yongsin;
   const groups = { yongsin: group, month: monthGroup };
-  const roles = decidedRolesOf(dayElement, groups, level === 'weak', groupScores, roleOptions);
-  return { status: 'decided', rule, dominant, ...roles, groupScores, roleOptions };
+  const weak = level === 'weak';
+  return {
+    rule,
+    dominant,
+    ...decidedRolesOf(dayElement, groups, weak, groupScores, options.roles),
+  };
+}
+
+/**
+ * 억부 용신을 정한다 (FR-YS-01). 중화(경계)이면 용신을 단정하지 않는다.
+ * 규칙은 eokbu-yongsin 표(변형은 프로파일)의 강약이 같은 행 가운데 조건이 맞는 첫 행이다.
+ * balanced: leaning이면 경계라도 기운 쪽 규칙으로 잠정 용신을 낸다 (T4.4, 규칙표 2-⑩).
+ * 원국 사실(facts)이 없으면 투출·통근 같은 원국 조건이 있는 행은 쓰지 않는다.
+ */
+export function eokbuYongsin(
+  strength: StrengthAnalysis,
+  roleOptions: YongsinRoleOptions = DEFAULT_YONGSIN_ROLE_OPTIONS,
+  ruleOptions: EokbuRuleOptions = DEFAULT_EOKBU_RULE_OPTIONS,
+  facts: EokbuChartFacts | null = null,
+): EokbuYongsin {
+  const groupScores = groupScoresOf(strength);
+  const common = { groupScores, roleOptions, ruleOptions };
+  const balanced = strength.level === 'balanced';
+  if (balanced && ruleOptions.balanced === 'hold') {
+    const undecided = { rule: null, dominant: null, roles: [], huisinShifted: false };
+    return { status: 'undecided', ...undecided, provisional: false, ...common };
+  }
+  const level = strength.level === 'balanced' ? strength.leaning : strength.level;
+  const context = { facts, provisional: balanced, borderOutput: ruleOptions.borderOutput };
+  const options = { roles: roleOptions, rules: ruleOptions, context };
+  const decided = decidedOf(strength, level, groupScores, options);
+  return { status: 'decided', ...decided, provisional: balanced, ...common };
 }

@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { getSchoolProfile, listSchoolProfiles } from './profiles';
 import {
   DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
+  DEFAULT_EOKBU_YONGSIN_VARIANT,
+  DEFAULT_GYEOKGUK_SELECTION_VARIANT,
   DEFAULT_HIDDEN_STEMS_VARIANT,
   DEFAULT_SCHOOL_PROFILE_ID,
   DEFAULT_TWELVE_STAGES_VARIANT,
@@ -29,12 +31,22 @@ describe('기본 학파 프로파일 (T0.11)', () => {
         alsoShow: ['johu'],
         expertOnly: ['gyeokguk'],
         diseaseHuisin: 'keep',
+        balanced: 'hold',
+        borderOutput: 'keep',
       },
       gyeokgukBasis: 'tugan',
       sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
       gongmang: { basis: 'day', showAlternateBasis: true },
       elementDistribution: { hiddenStems: 'main-first' },
-      strength: { monthBasis: 'main' },
+      strength: { monthBasis: 'main', border: 'none' },
+      special: {
+        boundRoots: false,
+        falseFollow: false,
+        followChild: 'ratio',
+        followStrong: 'month',
+        hwagi: 'season',
+        jeonwang: 'basic',
+      },
     });
   });
 
@@ -45,6 +57,8 @@ describe('기본 학파 프로파일 (T0.11)', () => {
       'branch-destructions': DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
       'sinsal-yangin': DEFAULT_YANGIN_VARIANT,
       'yongsin-roles': DEFAULT_YONGSIN_ROLES_VARIANT,
+      'eokbu-yongsin': DEFAULT_EOKBU_YONGSIN_VARIANT,
+      'gyeokguk-selection': DEFAULT_GYEOKGUK_SELECTION_VARIANT,
     });
   });
 
@@ -57,6 +71,10 @@ describe('기본 학파 프로파일 (T0.11)', () => {
     ).not.toHaveLength(0);
     expect(getTableRows('sinsal-yangin', tableVariants['sinsal-yangin'])).not.toHaveLength(0);
     expect(getJudgmentRows('yongsin-roles', tableVariants['yongsin-roles'])).not.toHaveLength(0);
+    expect(getJudgmentRows('eokbu-yongsin', tableVariants['eokbu-yongsin'])).not.toHaveLength(0);
+    expect(
+      getJudgmentRows('gyeokguk-selection', tableVariants['gyeokguk-selection']),
+    ).not.toHaveLength(0);
   });
 
   it('출처가 있고, 용신 기본값의 최종 확정 조건(Q3)을 남긴다', () => {
@@ -78,7 +96,7 @@ describe('사령파 프로파일 (T2.6)', () => {
       ...base.settings,
       gyeokgukBasis: 'saryeong',
       elementDistribution: { hiddenStems: 'day-ratio' },
-      strength: { monthBasis: 'saryeong' },
+      strength: { ...base.settings.strength, monthBasis: 'saryeong' },
     });
     expect(saryeong.tableVariants).toEqual({
       ...base.tableVariants,

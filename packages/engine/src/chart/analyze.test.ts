@@ -166,6 +166,8 @@ describe('학파 프로파일의 표 변형 반영 (T2.6)', () => {
     'branch-destructions': 'sammyeong-tonghoe',
     'sinsal-yangin': 'all-stems',
     'yongsin-roles': 'controls-yongsin',
+    'eokbu-yongsin': 'officer-first',
+    'gyeokguk-selection': 'main-first',
   };
   const hidden = (analysis: ChartAnalysis, position: string) =>
     analysis.pillars

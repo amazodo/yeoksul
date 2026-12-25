@@ -43,8 +43,8 @@ describe('판단별 근거 (T3.11)', () => {
     charts.map((pillars) => profileJudgmentOf(pillars, profile)),
   );
 
-  it('명조 273개 × 프로파일마다 강약·억부·조후·격국에 근거가 있고, 억부를 정했으면 역할에도 있다', () => {
-    expect(charts).toHaveLength(273);
+  it('명조 274개 × 프로파일마다 강약·억부·조후·격국에 근거가 있고, 억부를 정했으면 역할에도 있다', () => {
+    expect(charts).toHaveLength(274);
     const missing = judgments.flatMap((judgment) => {
       const sources = judgmentSourcesOf(judgment);
       const decided = judgment.yongsin.eokbu.status === 'decided';

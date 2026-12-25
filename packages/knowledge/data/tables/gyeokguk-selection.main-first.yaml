@@ -1,0 +1,64 @@
+# 격국 취격 단계 변형 — 월지 본기가 투출하면 회국보다 먼저 본기로 격을 잡는다 (T4.4, 규칙표 4-① 판정자 셋. docs/tasks/T4.4-rule-calibration.md)
+kind: table
+id: gyeokguk-selection
+variant: main-first
+title: 격국 취격 단계 (본기 투출 먼저)
+description: '월지(월령)로 격을 잡는 순서. 기준(basis)이 같은 행을 위에서부터 보고 처음 격을 낸 단계를 쓴다. 투간은 연·월·시 천간(일간 제외)에 드러난 것이다. 비견은 건록, 겁재는 양간의 양인 지지이면 양인, 아니면 월겁(건록과 같은 격)으로 부른다. 사령 기준인데 절입 후 경과 일수를 모르면 투간 기준으로 잡는다.'
+sources:
+  - {
+      id: DV-D34,
+      locator: '「论用神」(8)·「论用神变化」(10)·「论杂气如何取用」(16)·「论阳刃」(43)·「论建禄月劫」(45)',
+    }
+  - { id: SJ-P18, locator: 'p.203·p.210 (투간·회합으로 취격하는 쪽과 사령으로 취격하는 쪽)' }
+rows:
+  - basis: tugan
+    step: revealed-main
+    description: '월지 본기가 투간했으면 본기의 십신으로 격을 잡는다.'
+    sources:
+      - {
+          id: DV-D34,
+          locator: '「论用神」 八字用神，专求月令 / 「论用神变化」 即以寅论，甲为本主，如郡之有府',
+        }
+  - basis: tugan
+    step: combination
+    description: '월지가 삼합을 온전히 이루면 그 국의 오행으로 격이 바뀐다. 그 오행 천간이 투간했으면 그 천간, 아니면 국의 가운데 지지 본기로 십신을 정한다. 국이 비겁인데 월지 본기가 투간했으면 본래 격을 지킨다.'
+    sources:
+      - {
+          id: DV-D34,
+          locator: '「论用神变化」 故若丁生亥月，本为正官，支全卯未，则化为印 … 乙生寅月，月劫秉令，会午会戌，则劫化为食伤 … 丙生寅月，午戌会劫，而又或透甲 … 则仍为印而格不破',
+        }
+  - basis: tugan
+    step: rok
+    description: '월지가 일간의 녹(12운성 건록 자리)이면 건록격이다. 녹이 투간해도 그것을 용신으로 삼지 않고 다른 투간·회지에서 재관살식을 찾는다.'
+    sources:
+      - {
+          id: DV-D34,
+          locator: '「论用神」 然亦有月令无用神者 … 是建禄月劫之格 / 「论建禄月劫」 建禄者，月建逢禄堂也，禄即是劫 … 或以禄堂透出，即可依以用者，非也',
+        }
+  - basis: tugan
+    step: yangin
+    description: '양간의 월지가 양인 지지(녹 다음 자리)이면 양인격이다. 양인은 양간에만 있다.'
+    sources: [{ id: DV-D34, locator: '「论阳刃」 阳刃者，劫我正财之神 … 禄前一位，惟五阳有之' }]
+  - basis: tugan
+    step: wolgeop
+    description: '음간의 월지 본기가 겁재이면 월겁이고 건록과 같은 격으로 본다.'
+    sources: [{ id: DV-D34, locator: '「论建禄月劫」 故建禄与月劫，可同一格，不必加分' }]
+  - basis: tugan
+    step: revealed-other
+    description: '본기가 투간하지 않았으면 중기, 여기 순으로 투간한 지장간을 쓴다. 子午卯酉는 본기만 본다. 辰戌丑未(잡기)에서 비겁이 투간하면 월겁이다.'
+    sources:
+      - {
+          id: DV-D34,
+          locator: '「论用神变化」 除子午卯酉外，余皆有藏 … 不透甲而透丙，则如知府不临郡，而同知得以作主 … 己生申月，本属伤官。藏庚透壬，则化为财 / 「论杂气如何取用」 如甲生辰月，透戊则用偏财，透癸则用正印，透乙则用月劫是也',
+        }
+  - basis: tugan
+    step: unrevealed-main
+    description: '월지 지장간이 하나도 투간하지 않았으면 본기로 격을 잡는다.'
+    sources:
+      - { id: DV-D31, locator: '卷一 「看月令法」 (本支為主: 월지는 본기 천간을 먼저 본다)' }
+      - { id: DV-D34, locator: '「论用神」 八字用神，专求月令' }
+  - basis: saryeong
+    step: saryeong
+    description: '절입 후 경과 일수로 정한 사령 천간의 십신으로 격을 잡는다 (사령파).'
+    sources:
+      - { id: SJ-P18, locator: 'p.203·p.210 (인원용사: 사령 천간으로 격을 잡는 쪽)' }

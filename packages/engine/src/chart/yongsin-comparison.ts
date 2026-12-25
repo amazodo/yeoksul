@@ -4,15 +4,20 @@
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
+  type Branch,
   type FiveElement,
   type HiddenStemsVariant,
   type MonthHalf,
   type YongsinRelation,
+  type SpecialStructureSettings,
   type YongsinRole,
 } from '@yeoksul/knowledge';
 
+import { stemAttributes } from '../ganji/attributes';
+import { hiddenStemsOf } from '../ganji/hidden-stems';
 import type { FourPillars } from '../types/pillars';
-import type { YongsinRoleOptions } from './eokbu-yongsin';
+import type { EokbuRuleOptions, YongsinRoleOptions } from './eokbu-yongsin';
+import { knownPillars } from './known-pillars';
 import { johuYongsin, type JohuYongsin } from './johu-yongsin';
 import { eokbuJudgment, type EokbuJudgment } from './special-structures';
 import type { StrengthAnalysis } from './strength';
@@ -24,6 +29,8 @@ export interface YongsinComparison {
   /** 조후 용신 (T3.5) */
   readonly johu: JohuYongsin;
   readonly relation: YongsinRelation;
+  /** 조후 급: 한겨울에 火가, 한여름에 水가 원국에 없어 조후를 앞세울 만한지 (T4.4, 규칙표 3-②) */
+  readonly johuUrgent: boolean;
 }
 
 export interface YongsinComparisonOptions {
@@ -32,6 +39,30 @@ export interface YongsinComparisonOptions {
   readonly monthHalf?: MonthHalf;
   /** 희신·기신 정의 (기본: 기본 프로파일) */
   readonly roles?: YongsinRoleOptions;
+  /** 억부 규칙 변형·경계 처리 (T4.4) */
+  readonly rules?: EokbuRuleOptions;
+  /** 특수 구조 조건 (T4.4) */
+  readonly special?: SpecialStructureSettings;
+}
+
+/** 조후 급을 보는 계절과 그때 원국에 있어야 할 오행 (亥子丑월 火, 巳午未월 水) */
+const URGENT_SEASONS: readonly {
+  readonly months: readonly Branch[];
+  readonly needed: FiveElement;
+}[] = [
+  { months: ['亥', '子', '丑'], needed: 'fire' },
+  { months: ['巳', '午', '未'], needed: 'water' },
+];
+
+/** 조후 급: 극단 계절에 그 기후를 푸는 오행이 일간 밖의 천간·지장간에 하나도 없다 */
+export function johuUrgentOf(pillars: FourPillars, variant: HiddenStemsVariant): boolean {
+  const season = URGENT_SEASONS.find((item) => item.months.includes(pillars.month.branch));
+  if (season === undefined) return false;
+  const stems = knownPillars(pillars).flatMap(([position, ganji]) => [
+    ...(position === 'day' ? [] : [ganji.stem]),
+    ...hiddenStemsOf(ganji.branch, variant).map((item) => item.stem),
+  ]);
+  return !stems.some((stem) => stemAttributes(stem).element === season.needed);
 }
 
 /** 조후 주용신이 억부 역할로 이것이면 부딪힘 */
@@ -59,11 +90,15 @@ export function compareYongsin(
   strength: StrengthAnalysis,
   options: YongsinComparisonOptions = {},
 ): YongsinComparison {
-  const eokbu = eokbuJudgment(pillars, strength, options.roles);
-  const johu = johuYongsin(
-    pillars,
-    options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT,
-    options.monthHalf,
-  );
-  return { eokbu, johu, relation: yongsinRelationOf(eokbu, johu) };
+  const { roles, rules, special } = options;
+  const variant = options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT;
+  const eokbu = eokbuJudgment(pillars, strength, {
+    ...(roles === undefined ? {} : { roles }),
+    ...(rules === undefined ? {} : { rules }),
+    ...(special === undefined ? {} : { special }),
+    hiddenStemsVariant: variant,
+  });
+  const johu = johuYongsin(pillars, variant, options.monthHalf);
+  const johuUrgent = johuUrgentOf(pillars, variant);
+  return { eokbu, johu, relation: yongsinRelationOf(eokbu, johu), johuUrgent };
 }

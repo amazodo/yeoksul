@@ -3,11 +3,13 @@
  * 취격 단계 순서는 gyeokguk-selection, 성패 조건은 gyeokguk-outcomes 표가 정한다.
  */
 import {
+  DEFAULT_GYEOKGUK_SELECTION_VARIANT,
   DEFAULT_HIDDEN_STEMS_VARIANT,
   type Branch,
   type GyeokgukBasis,
   type GyeokgukOutcomeRow,
   type GyeokgukSelectionStep,
+  type GyeokgukSelectionVariant,
   type HiddenStemsVariant,
   type RegularGyeokguk,
   type Stem,
@@ -35,6 +37,8 @@ export interface GyeokgukOptions {
   /** 월 절입 후 경과 일수: 사령 기준일 때만 쓴다 */
   readonly elapsedDaysInMonth?: number;
   readonly hiddenStemsVariant?: HiddenStemsVariant;
+  /** 취격 단계 순서 (gyeokguk-selection 표 변형, T4.4. 기본 회국 먼저) */
+  readonly selectionVariant?: GyeokgukSelectionVariant;
 }
 
 /** 취격 결과 */
@@ -47,6 +51,8 @@ export interface GyeokgukSelection {
   readonly basis: GyeokgukBasis;
   /** 월지 지장간 가운데 투간한 천간 (함께 쓰는 격 참고, 「论杂气如何取用」 兼透则兼用) */
   readonly revealedMonthStems: readonly Stem[];
+  /** 쓴 취격 단계 순서 (T4.4) */
+  readonly selectionVariant: GyeokgukSelectionVariant;
 }
 
 /** 성패: 성격 / 패격 / 패격이지만 모두 구응됨 / 맞는 규칙 없음 */
@@ -67,6 +73,7 @@ interface SelectionContext {
   readonly revealed: readonly Stem[];
   readonly elapsedDays: number | undefined;
   readonly variant: HiddenStemsVariant;
+  readonly selectionVariant: GyeokgukSelectionVariant;
 }
 
 type StepResult = Pick<GyeokgukSelection, 'gyeokguk' | 'stem'> | null;
@@ -181,7 +188,8 @@ function selectWith(
   context: SelectionContext,
   basis: GyeokgukBasis,
 ): (StepResult & { step: GyeokgukSelectionStep }) | null {
-  for (const row of getJudgmentRows('gyeokguk-selection').filter((item) => item.basis === basis)) {
+  const rows = getJudgmentRows('gyeokguk-selection', context.selectionVariant);
+  for (const row of rows.filter((item) => item.basis === basis)) {
     const result = runStep(row.step, context);
     if (result !== null) return { ...result, step: row.step };
   }
@@ -200,6 +208,7 @@ function contextOf(pillars: FourPillars, options: GyeokgukOptions): SelectionCon
     ),
     elapsedDays: options.elapsedDaysInMonth,
     variant: options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT,
+    selectionVariant: options.selectionVariant ?? DEFAULT_GYEOKGUK_SELECTION_VARIANT,
   };
 }
 
@@ -217,7 +226,7 @@ export function selectGyeokguk(
   const revealedMonthStems = hiddenStemsOf(context.month, context.variant)
     .map((item) => item.stem)
     .filter((stem) => context.revealed.includes(stem));
-  return { ...chosen, basis, revealedMonthStems };
+  return { ...chosen, basis, revealedMonthStems, selectionVariant: context.selectionVariant };
 }
 
 /** 성패 규칙 한 행이 맞는지 */

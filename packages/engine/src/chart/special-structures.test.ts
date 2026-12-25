@@ -3,14 +3,14 @@
  * 예제 명조 뒤 괄호는 T3.2 테스트셋 caseId 끝 세 자리다.
  */
 
-import { STEMS } from '@yeoksul/knowledge';
+import { STEMS, type SpecialStructureSettings } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
 import { loadClassicalCharts } from './classical-charts.fixture';
-import { eokbuJudgment, specialStructuresOf } from './special-structures';
+import { DEFAULT_SPECIAL_SETTINGS, eokbuJudgment, specialStructuresOf } from './special-structures';
 import { analyzeStrength } from './strength';
 import { isSpecialGyeokguk } from './structure-match';
 
@@ -155,9 +155,64 @@ describe('고전 명조 대조 (T3.2 테스트셋)', () => {
     ).toBeGreaterThanOrEqual(21);
   });
 
-  it('특수격이 아닌 209건 중 보류는 36건 이하 (T3.7 기록 시점)', () => {
+  it('특수격이 아닌 210건 중 보류는 36건 이하 (T3.7 기록 시점)', () => {
     const others = outcomes.filter((item) => !isSpecialGyeokguk(item.expected));
-    expect(others).toHaveLength(209);
+    expect(others).toHaveLength(210);
     expect(others.filter((item) => item.kinds.length > 0).length).toBeLessThanOrEqual(36);
+  });
+});
+
+describe('특수 구조 조건 옵션 (T4.4, 규칙표 3-①)', () => {
+  /** 설정 하나를 바꿔 찾은 특수 구조를 '규칙 ID:이름'으로 */
+  function foundWith(
+    patch: Partial<SpecialStructureSettings>,
+    ...pillars: [string, string, string, string]
+  ): string[] {
+    const four = chart(...pillars);
+    const settings = { ...DEFAULT_SPECIAL_SETTINGS, ...patch };
+    return specialStructuresOf(four, analyzeStrength(four), settings).map(
+      (item) => `${item.rule.id}:${item.kind}`,
+    );
+  }
+
+  it('boundRoots: 이웃 지지와 합·반합에 묶인 뿌리는 뿌리로 치지 않는다 (戊辰 일지가 子월과 子辰 반합)', () => {
+    const pillars = ['辛亥', '庚子', '戊辰', '癸亥'] as const;
+    expect(found(...pillars)).toEqual([]);
+    expect(foundWith({ boundRoots: true }, ...pillars)).toEqual(['follow-weak:jongjae']);
+  });
+
+  it('falseFollow: 돕는 힘 20~30%이고 뿌리가 없으면 가종으로 보류한다 (「假从」)', () => {
+    const pillars = ['乙丑', '甲申', '甲申', '辛未'] as const;
+    expect(found(...pillars)).toEqual([]);
+    expect(foundWith({ falseFollow: true }, ...pillars)).toEqual(['follow-weak-false:jongsal']);
+  });
+
+  it('followChild wealth: 종아는 재성이 있어야 한다', () => {
+    const noWealth = ['己未', '丁丑', '丙戌', '戊戌'] as const;
+    expect(found(...noWealth)).toEqual(['follow-child:jonga']);
+    expect(foundWith({ followChild: 'wealth' }, ...noWealth)).toEqual([]);
+  });
+
+  it('followStrong ratio: 인성이 비겁보다 셀 때만 종강, 아니면 종왕', () => {
+    const pillars = ['戊辰', '戊午', '戊申', '己未'] as const;
+    expect(found(...pillars)).toEqual(['follow-strong:jonggang']);
+    expect(foundWith({ followStrong: 'ratio' }, ...pillars)).toEqual(['follow-strong:jongwang']);
+  });
+
+  it('hwagi strict: 합할 짝이 둘이면 화기로 보지 않는다 (乙卯 乙酉 庚寅 壬午)', () => {
+    expect(found('乙卯', '乙酉', '庚寅', '壬午')).toEqual(['hwagi-metal:hwagi.metal']);
+    expect(foundWith({ hwagi: 'strict' }, '乙卯', '乙酉', '庚寅', '壬午')).toEqual([]);
+    // 짝 丁이 하나, 뿌리·극하는 金이 없으면 strict에서도 화기 (종아와 함께 보류)
+    expect(foundWith({ hwagi: 'strict' }, '己卯', '丁卯', '壬午', '癸卯')).toContain(
+      'hwagi-wood:hwagi.wood',
+    );
+  });
+
+  it('jeonwang no-wealth: 재성이 드러나면 전왕으로 보지 않는다 (戊 일간에 壬)', () => {
+    expect(found('辛未', '辛丑', '戊辰', '壬戌')).toEqual(['jeonwang-earth:jeonwang.earth']);
+    expect(foundWith({ jeonwang: 'no-wealth' }, '辛未', '辛丑', '戊辰', '壬戌')).toEqual([]);
+    expect(foundWith({ jeonwang: 'no-wealth' }, '甲寅', '丁卯', '乙未', '丁亥')).toEqual([
+      'jeonwang-wood:jeonwang.wood',
+    ]);
   });
 });

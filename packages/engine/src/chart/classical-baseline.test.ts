@@ -1,5 +1,5 @@
 /**
- * 고전 명조 대조 기준선 (T3.10): 판단 309건의 대조 결과를 골든 파일(__snapshots__/classical-baseline.tsv)로 고정하고,
+ * 고전 명조 대조 기준선 (T3.10): 판단 310건의 대조 결과를 골든 파일(__snapshots__/classical-baseline.tsv)로 고정하고,
  * 항목별 일치 수가 기준선보다 줄거나 엔진 오류 갈래가 늘면 실패한다.
  * 엔진을 고쳐 일치가 늘면 골든 파일을 `-u`로 다시 쓰고 아래 기준선 수치를 올린다 (docs/tasks/T3.10-classical-baseline.md).
  */
@@ -14,9 +14,9 @@ import {
 } from './classical-baseline';
 import { loadClassicalCharts } from './classical-charts.fixture';
 
-/** 기준선 (2026-12-24, 기본 프로파일·시점 모름) */
+/** 기준선 (2026-12-24, 기본 프로파일·시점 모름. 2026-12-25 T4.4: 「合局」 例6·例7 해설 짝을 바로잡아 용신 145건) */
 const BASELINE = [
-  { item: 'yongsin', total: 144, matched: 69, eokbu: 40, johu: 48 },
+  { item: 'yongsin', total: 145, matched: 69, eokbu: 40, johu: 48 },
   { item: 'huisin', total: 8, matched: 2, eokbu: 2, johu: 0 },
   { item: 'strength', total: 87, matched: 67, eokbu: 0, johu: 0 },
   { item: 'gyeokguk', total: 63, matched: 39, eokbu: 0, johu: 0 },
@@ -52,7 +52,7 @@ function goldenLine(outcome: BaselineOutcome): string {
   ].join('\t');
 }
 
-describe('고전 명조 대조 기준선 (T3.10, classical-charts 판단 309건)', () => {
+describe('고전 명조 대조 기준선 (T3.10, classical-charts 판단 310건)', () => {
   const { charts, judgments } = loadClassicalCharts();
   const outcomes = classicalBaseline(charts, judgments);
 

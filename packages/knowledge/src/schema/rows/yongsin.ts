@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import { kebabIdSchema } from '../common';
 import {
+  BORDER_ROW_STEPS,
   BRANCHES,
   MONTH_HALVES,
   STEMS,
@@ -25,6 +26,20 @@ export const eokbuYongsinRowSchema = defineRowSchema({
   monthDraining: z.boolean().optional(),
   /** 원국에 있어야 하는 십신 묶음 */
   present: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 득령 천간의 십신 묶음이 이것이어야 한다 (bigeop이면 건록·양인 자리, T4.4) */
+  monthGroup: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 연·월·시간에 투출해 있어야 하는 묶음 (T4.4) */
+  revealed: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 네 지지의 지장간에 그 오행이 있어야 하는 묶음 (통근, T4.4) */
+  rooted: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 월간이 이 묶음이면 쓰지 않는다 (T4.4) */
+  monthStemNot: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 일간 밖 천간이나 네 지지 본기에 보여야 하는 묶음 (T4.4) */
+  seen: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 일간 밖 천간과 네 지지 본기에 보이지 않아야 하는 묶음 (T4.4) */
+  unseen: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 경계(중화) 잠정 용신에서 borderOutput 설정이 이 단계를 켤 때만 쓰는 행 (T4.4) */
+  border: z.enum(BORDER_ROW_STEPS).optional(),
   /** 용신의 십신 묶음. month는 득령 천간의 묶음 */
   yongsin: z.union([z.enum(TEN_GOD_GROUPS), z.literal('month')]),
   /** 규칙 한 줄 설명 (화면의 이유 문장 바탕) */

@@ -6,10 +6,55 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
   {
     "kind": "table",
     "id": "eokbu-yongsin",
-    "variant": "default",
-    "title": "억부 용신 규칙",
+    "variant": "officer-first",
+    "title": "억부 용신 규칙 (신강이면 관살 먼저)",
     "description": "신약하면 일간을 돕는 인성·비겁을, 신강하면 일간의 힘을 빼는 식상·관성·재성을 용신으로 쓴다(旺则宜抑, 衰则宜扶). 강약이 같은 행 가운데 위에서부터 조건이 모두 맞는 첫 행을 쓴다. 가장 센 묶음이 같으면 신약은 관성·식상·재성, 신강은 비겁·인성 순으로 앞을 고른다. 중화(경계)이면 용신을 정하지 않는다.",
     "rows": [
+      {
+        "id": "border-output-no-resource",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "unseen": "inseong",
+        "border": "bigeop",
+        "yongsin": "bigeop",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (无印绶，宜用比劫)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-weak",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-strong",
+        "strength": "strong",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
       {
         "id": "weak-official",
         "strength": "weak",
@@ -92,6 +137,445 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
           {
             "id": "DV-D33",
             "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+          }
+        ]
+      },
+      {
+        "id": "strong-officer",
+        "strength": "strong",
+        "present": "gwanseong",
+        "yongsin": "gwanseong",
+        "description": "신강하면 먼저 관살로 일간을 누른다 (극제, 建禄格의 禄劫用官을 모든 신강에 넓혀 쓴다)",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 (禄劫用官)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「五、何知章」 任氏曰 (身旺财旺无食伤者, 必须有官有杀)"
+          }
+        ]
+      },
+      {
+        "id": "strong-output",
+        "strength": "strong",
+        "present": "siksang",
+        "yongsin": "siksang",
+        "description": "관살이 없으면 식상으로 남는 힘을 흘려보낸다 (설기)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「五、何知章」 任氏曰 (身旺财弱无官者, 必要有食伤)"
+          }
+        ]
+      },
+      {
+        "id": "strong-wealth",
+        "strength": "strong",
+        "present": "jaeseong",
+        "yongsin": "jaeseong",
+        "description": "식상·관살이 없으면 재성으로 힘을 뺀다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+          }
+        ]
+      },
+      {
+        "id": "strong-default",
+        "strength": "strong",
+        "yongsin": "siksang",
+        "description": "빼는 글자가 원국에 없으면 식상을 용신으로 둔다. 종왕·종강 여부는 판단 보류(T3.7)에서 본다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D33",
+        "locator": "通神论 「十二、八格」 任氏曰 (旺则宜抑, 衰则宜扶)"
+      },
+      {
+        "id": "DV-D31",
+        "locator": "「看日主法」 (木日弱, 则用水生之, 用木助之)"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
+    "id": "eokbu-yongsin",
+    "variant": "output-first",
+    "title": "억부 용신 규칙 (신강이면 식상 먼저)",
+    "description": "신약하면 일간을 돕는 인성·비겁을, 신강하면 일간의 힘을 빼는 식상·관성·재성을 용신으로 쓴다(旺则宜抑, 衰则宜扶). 강약이 같은 행 가운데 위에서부터 조건이 모두 맞는 첫 행을 쓴다. 가장 센 묶음이 같으면 신약은 관성·식상·재성, 신강은 비겁·인성 순으로 앞을 고른다. 중화(경계)이면 용신을 정하지 않는다.",
+    "rows": [
+      {
+        "id": "border-output-no-resource",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "unseen": "inseong",
+        "border": "bigeop",
+        "yongsin": "bigeop",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (无印绶，宜用比劫)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-weak",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-strong",
+        "strength": "strong",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
+      {
+        "id": "weak-official",
+        "strength": "weak",
+        "dominant": "gwanseong",
+        "yongsin": "inseong",
+        "description": "신약한데 관살이 가장 세면 인성으로 관살의 힘을 일간에게 돌린다 (살인상생)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (日主弱, 官杀旺, 则以印绶为用)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「九、干支总论」 任氏曰 (杀强身弱, 则以印绶化杀)"
+          }
+        ]
+      },
+      {
+        "id": "weak-output",
+        "strength": "weak",
+        "dominant": "siksang",
+        "yongsin": "inseong",
+        "description": "신약한데 식상이 가장 세면 인성으로 식상을 누르고 일간을 생한다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (日主弱, 伤官旺, 宜用印)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看傷官法」 (日主衰弱则喜印)"
+          }
+        ]
+      },
+      {
+        "id": "weak-wealth",
+        "strength": "weak",
+        "dominant": "jaeseong",
+        "yongsin": "bigeop",
+        "description": "신약한데 재성이 가장 세면 비겁으로 재성을 나눠 갖는다 (인성은 재성에 깨진다)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十、形象」 任氏曰 (日主衰弱, 柱中财星重叠, 印绶助之反坏, 帮则去财星之有余)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看比劫祿刃法」 (比与劫, 身弱财多则用之)"
+          }
+        ]
+      },
+      {
+        "id": "strong-resource",
+        "strength": "strong",
+        "dominant": "inseong",
+        "yongsin": "jaeseong",
+        "description": "신강한데 인성이 비겁보다 세면 재성으로 인성을 누른다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (日主旺, 印绶多, 必要财星为用)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十二、八格」 任氏曰 (印旺泄官宜财星)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看正偏印法」 (局印太多须以财运制之)"
+          }
+        ]
+      },
+      {
+        "id": "strong-month",
+        "strength": "strong",
+        "monthDraining": true,
+        "yongsin": "month",
+        "description": "신강하고 월령이 식상·재성·관성이면 그 월령을 쓴다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+          }
+        ]
+      },
+      {
+        "id": "strong-output",
+        "strength": "strong",
+        "present": "siksang",
+        "yongsin": "siksang",
+        "description": "신강하면 먼저 식상으로 남는 힘을 흘려보낸다 (설기)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「五、何知章」 任氏曰 (身旺财弱无官者, 必要有食伤)"
+          }
+        ]
+      },
+      {
+        "id": "strong-officer",
+        "strength": "strong",
+        "present": "gwanseong",
+        "yongsin": "gwanseong",
+        "description": "식상이 없으면 관살로 일간을 누른다 (극제)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「五、何知章」 任氏曰 (身旺财旺无食伤者, 必须有官有杀)"
+          }
+        ]
+      },
+      {
+        "id": "strong-wealth",
+        "strength": "strong",
+        "present": "jaeseong",
+        "yongsin": "jaeseong",
+        "description": "식상·관살이 없으면 재성으로 힘을 뺀다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+          }
+        ]
+      },
+      {
+        "id": "strong-default",
+        "strength": "strong",
+        "yongsin": "siksang",
+        "description": "빼는 글자가 원국에 없으면 식상을 용신으로 둔다. 종왕·종강 여부는 판단 보류(T3.7)에서 본다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十七、衰旺」 原注 (旺则宜泄宜伤)"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D33",
+        "locator": "通神论 「十二、八格」 任氏曰 (旺则宜抑, 衰则宜扶)"
+      },
+      {
+        "id": "DV-D31",
+        "locator": "「看日主法」 (木日弱, 则用水生之, 用木助之)"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
+    "id": "eokbu-yongsin",
+    "variant": "rok-officer",
+    "title": "억부 용신 규칙 (건록·양인에 관살이 통근하면 관살 먼저)",
+    "description": "신약하면 일간을 돕는 인성·비겁을, 신강하면 일간의 힘을 빼는 식상·관성·재성을 용신으로 쓴다(旺则宜抑, 衰则宜扶). 강약이 같은 행 가운데 위에서부터 조건이 모두 맞는 첫 행을 쓴다. 가장 센 묶음이 같으면 신약은 관성·식상·재성, 신강은 비겁·인성 순으로 앞을 고른다. 중화(경계)이면 용신을 정하지 않는다.",
+    "rows": [
+      {
+        "id": "border-output-no-resource",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "unseen": "inseong",
+        "border": "bigeop",
+        "yongsin": "bigeop",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (无印绶，宜用比劫)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-weak",
+        "strength": "weak",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
+      {
+        "id": "border-output-wealth-strong",
+        "strength": "strong",
+        "monthGroup": "siksang",
+        "seen": "jaeseong",
+        "border": "wealth",
+        "yongsin": "jaeseong",
+        "description": "경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)"
+          }
+        ]
+      },
+      {
+        "id": "weak-official",
+        "strength": "weak",
+        "dominant": "gwanseong",
+        "yongsin": "inseong",
+        "description": "신약한데 관살이 가장 세면 인성으로 관살의 힘을 일간에게 돌린다 (살인상생)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (日主弱, 官杀旺, 则以印绶为用)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「九、干支总论」 任氏曰 (杀强身弱, 则以印绶化杀)"
+          }
+        ]
+      },
+      {
+        "id": "weak-output",
+        "strength": "weak",
+        "dominant": "siksang",
+        "yongsin": "inseong",
+        "description": "신약한데 식상이 가장 세면 인성으로 식상을 누르고 일간을 생한다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十二、伤官」 任氏曰 (日主弱, 伤官旺, 宜用印)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看傷官法」 (日主衰弱则喜印)"
+          }
+        ]
+      },
+      {
+        "id": "weak-wealth",
+        "strength": "weak",
+        "dominant": "jaeseong",
+        "yongsin": "bigeop",
+        "description": "신약한데 재성이 가장 세면 비겁으로 재성을 나눠 갖는다 (인성은 재성에 깨진다)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十、形象」 任氏曰 (日主衰弱, 柱中财星重叠, 印绶助之反坏, 帮则去财星之有余)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看比劫祿刃法」 (比与劫, 身弱财多则用之)"
+          }
+        ]
+      },
+      {
+        "id": "strong-resource",
+        "strength": "strong",
+        "dominant": "inseong",
+        "yongsin": "jaeseong",
+        "description": "신강한데 인성이 비겁보다 세면 재성으로 인성을 누른다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (日主旺, 印绶多, 必要财星为用)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十二、八格」 任氏曰 (印旺泄官宜财星)"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "「看正偏印法」 (局印太多须以财运制之)"
+          }
+        ]
+      },
+      {
+        "id": "strong-month",
+        "strength": "strong",
+        "monthDraining": true,
+        "yongsin": "month",
+        "description": "신강하고 월령이 식상·재성·관성이면 그 월령을 쓴다",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「十三、体用」 任氏曰 (如日主旺, 提纲或官或财或食伤, 皆可为用)"
+          }
+        ]
+      },
+      {
+        "id": "strong-rok-officer",
+        "strength": "strong",
+        "present": "jaeseong",
+        "monthGroup": "bigeop",
+        "revealed": "gwanseong",
+        "rooted": "gwanseong",
+        "monthStemNot": "siksang",
+        "yongsin": "gwanseong",
+        "description": "건록·양인 월령에 관살이 투출해 지지에 뿌리를 두고 재성이 돕고 월간이 식상이 아니면 관살로 일간을 누른다",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 (禄劫用官，干头透出为奇)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 (又要财印相随)"
           }
         ]
       },
@@ -805,8 +1289,8 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
   {
     "kind": "table",
     "id": "gyeokguk-selection",
-    "variant": "default",
-    "title": "격국 취격 단계",
+    "variant": "combination-first",
+    "title": "격국 취격 단계 (회국 먼저)",
     "description": "월지(월령)로 격을 잡는 순서. 기준(basis)이 같은 행을 위에서부터 보고 처음 격을 낸 단계를 쓴다. 투간은 연·월·시 천간(일간 제외)에 드러난 것이다. 비견은 건록, 겁재는 양간의 양인 지지이면 양인, 아니면 월겁(건록과 같은 격)으로 부른다. 사령 기준인데 절입 후 경과 일수를 모르면 투간 기준으로 잡는다.",
     "rows": [
       {
@@ -916,10 +1400,122 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
   },
   {
     "kind": "table",
+    "id": "gyeokguk-selection",
+    "variant": "main-first",
+    "title": "격국 취격 단계 (본기 투출 먼저)",
+    "description": "월지(월령)로 격을 잡는 순서. 기준(basis)이 같은 행을 위에서부터 보고 처음 격을 낸 단계를 쓴다. 투간은 연·월·시 천간(일간 제외)에 드러난 것이다. 비견은 건록, 겁재는 양간의 양인 지지이면 양인, 아니면 월겁(건록과 같은 격)으로 부른다. 사령 기준인데 절입 후 경과 일수를 모르면 투간 기준으로 잡는다.",
+    "rows": [
+      {
+        "basis": "tugan",
+        "step": "revealed-main",
+        "description": "월지 본기가 투간했으면 본기의 십신으로 격을 잡는다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神」 八字用神，专求月令 / 「论用神变化」 即以寅论，甲为本主，如郡之有府"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "combination",
+        "description": "월지가 삼합을 온전히 이루면 그 국의 오행으로 격이 바뀐다. 그 오행 천간이 투간했으면 그 천간, 아니면 국의 가운데 지지 본기로 십신을 정한다. 국이 비겁인데 월지 본기가 투간했으면 본래 격을 지킨다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神变化」 故若丁生亥月，本为正官，支全卯未，则化为印 … 乙生寅月，月劫秉令，会午会戌，则劫化为食伤 … 丙生寅月，午戌会劫，而又或透甲 … 则仍为印而格不破"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "rok",
+        "description": "월지가 일간의 녹(12운성 건록 자리)이면 건록격이다. 녹이 투간해도 그것을 용신으로 삼지 않고 다른 투간·회지에서 재관살식을 찾는다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神」 然亦有月令无用神者 … 是建禄月劫之格 / 「论建禄月劫」 建禄者，月建逢禄堂也，禄即是劫 … 或以禄堂透出，即可依以用者，非也"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "yangin",
+        "description": "양간의 월지가 양인 지지(녹 다음 자리)이면 양인격이다. 양인은 양간에만 있다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论阳刃」 阳刃者，劫我正财之神 … 禄前一位，惟五阳有之"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "wolgeop",
+        "description": "음간의 월지 본기가 겁재이면 월겁이고 건록과 같은 격으로 본다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 故建禄与月劫，可同一格，不必加分"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "revealed-other",
+        "description": "본기가 투간하지 않았으면 중기, 여기 순으로 투간한 지장간을 쓴다. 子午卯酉는 본기만 본다. 辰戌丑未(잡기)에서 비겁이 투간하면 월겁이다.",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神变化」 除子午卯酉外，余皆有藏 … 不透甲而透丙，则如知府不临郡，而同知得以作主 … 己生申月，本属伤官。藏庚透壬，则化为财 / 「论杂气如何取用」 如甲生辰月，透戊则用偏财，透癸则用正印，透乙则用月劫是也"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "unrevealed-main",
+        "description": "월지 지장간이 하나도 투간하지 않았으면 본기로 격을 잡는다.",
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看月令法」 (本支為主: 월지는 본기 천간을 먼저 본다)"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论用神」 八字用神，专求月令"
+          }
+        ]
+      },
+      {
+        "basis": "saryeong",
+        "step": "saryeong",
+        "description": "절입 후 경과 일수로 정한 사령 천간의 십신으로 격을 잡는다 (사령파).",
+        "sources": [
+          {
+            "id": "SJ-P18",
+            "locator": "p.203·p.210 (인원용사: 사령 천간으로 격을 잡는 쪽)"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D34",
+        "locator": "「论用神」(8)·「论用神变化」(10)·「论杂气如何取用」(16)·「论阳刃」(43)·「论建禄月劫」(45)"
+      },
+      {
+        "id": "SJ-P18",
+        "locator": "p.203·p.210 (투간·회합으로 취격하는 쪽과 사령으로 취격하는 쪽)"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
     "id": "johu-yongsin",
     "variant": "default",
     "title": "조후 용신",
-    "description": "일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다. 그달 중기(中氣) 앞뒤로 용신을 나눠 든 3칸(乙 午·酉월, 癸 辰월)은 halves에 보름별 값을 두고, 날짜를 모르면 primary·auxiliary를 쓴다(T3.8).",
+    "description": "일간과 월지(태어난 달)로 정하는 조후 용신 120칸. primary는 으뜸으로 쓰는 천간, auxiliary는 다음으로 쓰거나 돕는 천간이고 원문 순서를 지킨다. 원문이 조건(若·如·或…)을 붙여 든 천간은 넣지 않고 note에 적는다. 쓰라는 말 없이 좋은 조합만 든 칸은 unranked이다. scope가 season이면 그 달 단락이 없거나 계절 단락에서 그 달을 든 것이다. 그달 중기(中氣) 앞뒤로 용신을 나눠 든 4칸(乙 午·酉월, 癸 辰월, 壬 丑월)은 halves에 보름별 값을 두고, 날짜를 모르면 primary·auxiliary를 쓴다(T3.8, 壬 丑월은 T4.4).",
     "rows": [
       {
         "dayStem": "甲",
@@ -2441,7 +3037,26 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         ],
         "scope": "month",
         "locator": "論壬水 · 三冬壬水 · 十二月壬水",
-        "quote": "臘月壬水，先取丙火，丁甲為佐"
+        "quote": "臘月壬水，先取丙火，丁甲為佐",
+        "halves": {
+          "early": {
+            "primary": [
+              "丙"
+            ],
+            "auxiliary": [],
+            "quote": "專用丙火"
+          },
+          "late": {
+            "primary": [
+              "丙"
+            ],
+            "auxiliary": [
+              "甲"
+            ],
+            "quote": "亦用丙火，甲木佐之"
+          }
+        },
+        "note": "上半月(大寒 앞)은 丙만, 下半月(大寒 뒤)은 甲으로 돕는다. 끝 줄 요약이 丁甲을 함께 든다."
       },
       {
         "dayStem": "癸",
@@ -2542,7 +3157,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         "scope": "month",
         "locator": "論癸水 · 三夏癸水 · 六月癸水",
         "quote": "所以專用庚辛",
-        "note": "丁이 드러나는 것을 꺼린다."
+        "note": "丁이 드러나는 것을 꺼린다. 上半月은 庚辛이 休囚라 比劫으로 돕고 下半月은 比劫이 없어도 된다고 나누지만 용신은 같아 halves를 두지 않는다(T4.4)."
       },
       {
         "dayStem": "癸",
@@ -2651,6 +3266,23 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
           {
             "id": "DV-D33",
             "locator": "六亲论 「从象」 任氏曰 (从势: 日主无根，四柱财官食伤并旺)"
+          }
+        ]
+      },
+      {
+        "id": "follow-weak-false",
+        "rule": "follow-weak",
+        "name": "假从",
+        "minSupportRatio": 0.2,
+        "maxSupportRatio": 0.3,
+        "minDominantShare": 0.5,
+        "falseFollow": true,
+        "quote": "假从亦可发其身",
+        "description": "일간을 돕는 힘이 2할을 넘어 진종에는 못 미치지만 3할 이하이고 비겁·인성에 녹왕·장생 뿌리가 없으면 가종으로 보고 억부 용신을 보류한다. 프로파일 설정 falseFollow가 켜졌을 때만 쓴다 (T4.4).",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「十四、假从」 (假从亦可发其身)"
           }
         ]
       },
@@ -2934,7 +3566,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
       }
     ],
     "references": [],
-    "note": "비율 문턱(0.2·0.4·0.85, 묶음 몫 0.5·0.75)은 원문 수치가 아니라 고전 명조 테스트셋(T3.2)으로 맞춘 값이다. 화기의 辰(龙以运之), 진종·가종과 진화·가화의 구분, 两气成形은 아직 따지지 않고 모두 보류로 묶는다."
+    "note": "비율 문턱(0.2·0.4·0.85, 묶음 몫 0.5·0.75)은 원문 수치가 아니라 고전 명조 테스트셋(T3.2)으로 맞춘 값이다. 화기의 辰(龙以运之), 진화·가화의 구분, 两气成形은 아직 따지지 않고 모두 보류로 묶는다. 가종(follow-weak-false)과 종아·종강·화기·전왕의 다른 조건은 프로파일 settings.special을 켤 때만 본다(T4.4)."
   },
   {
     "kind": "table",

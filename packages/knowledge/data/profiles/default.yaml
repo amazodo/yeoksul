@@ -6,18 +6,37 @@ description: '정자시, 진태양시(경도 보정), 억부 용신 + 조후 병
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
-  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk], diseaseHuisin: keep }
+  yongsin:
+    {
+      primary: eokbu,
+      alsoShow: [johu],
+      expertOnly: [gyeokguk],
+      diseaseHuisin: keep,
+      balanced: hold,
+      borderOutput: keep,
+    }
   gyeokgukBasis: tugan
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
   elementDistribution: { hiddenStems: main-first }
-  strength: { monthBasis: main }
+  strength: { monthBasis: main, border: none }
+  special:
+    {
+      boundRoots: false,
+      falseFollow: false,
+      followChild: ratio,
+      followStrong: month,
+      hwagi: season,
+      jeonwang: basic,
+    }
 tableVariants:
   hidden-stems: modern-common
   twelve-stages: yin-reverse
   branch-destructions: modern-common
   sinsal-yangin: yang-stems
   yongsin-roles: hansin-example
+  eokbu-yongsin: output-first
+  gyeokguk-selection: combination-first
 sources:
   - { id: CM-P02, locator: '초록 (출생지 경도 기준 진태양시, 정자시)' }
   - { id: CM-P04, locator: '초록 (명리학에는 정자시설)' }

@@ -1,7 +1,8 @@
-# 격국 취격 단계 — 『子平真诠』 (T3.6, docs/tasks/T3.6-gyeokguk.md)
+# 격국 취격 단계 — 『子平真诠』 (T3.6, docs/tasks/T3.6-gyeokguk.md). 본기 투출 먼저 변형은 T4.4
 kind: table
 id: gyeokguk-selection
-title: 격국 취격 단계
+variant: combination-first
+title: 격국 취격 단계 (회국 먼저)
 description: '월지(월령)로 격을 잡는 순서. 기준(basis)이 같은 행을 위에서부터 보고 처음 격을 낸 단계를 쓴다. 투간은 연·월·시 천간(일간 제외)에 드러난 것이다. 비견은 건록, 겁재는 양간의 양인 지지이면 양인, 아니면 월겁(건록과 같은 격)으로 부른다. 사령 기준인데 절입 후 경과 일수를 모르면 투간 기준으로 잡는다.'
 sources:
   - {

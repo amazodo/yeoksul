@@ -21,6 +21,8 @@ const PROFILE_TABLES = [
   ['branch-destructions', 'modern-common'],
   ['sinsal-yangin', 'yang-stems'],
   ['yongsin-roles', 'hansin-example'],
+  ['eokbu-yongsin', 'output-first'],
+  ['gyeokguk-selection', 'combination-first'],
 ] as const;
 
 // 테스트용 행 스키마 등록부
@@ -92,18 +94,29 @@ title: 기본
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
-  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk], diseaseHuisin: keep }
+  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk], diseaseHuisin: keep, balanced: hold, borderOutput: keep }
   gyeokgukBasis: tugan
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
   elementDistribution: { hiddenStems: main-first }
-  strength: { monthBasis: main }
+  strength: { monthBasis: main, border: none }
+  special:
+    {
+      boundRoots: false,
+      falseFollow: false,
+      followChild: ratio,
+      followStrong: month,
+      hwagi: season,
+      jeonwang: basic,
+    }
 tableVariants:
   hidden-stems: modern-common
   twelve-stages: yin-reverse
   branch-destructions: modern-common
   sinsal-yangin: yang-stems
   yongsin-roles: hansin-example
+  eokbu-yongsin: output-first
+  gyeokguk-selection: combination-first
 sources: [SJ-P18]
 `;
 

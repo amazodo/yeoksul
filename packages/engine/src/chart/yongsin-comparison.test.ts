@@ -178,3 +178,19 @@ describe('고전 명조 대조 (T3.2 테스트셋, 특수격 제외 용신 137�
     expect(conflict.filter((item) => item.johu)).toHaveLength(5);
   });
 });
+
+describe('조후 급 표시 (T4.4, 규칙표 3-②)', () => {
+  it('한여름 巳午未월에 水가 일간 밖의 천간·지장간에 하나도 없으면 조후 급', () => {
+    expect(compare('丁卯 乙巳 丁卯 乙巳').johuUrgent).toBe(true);
+    expect(compare('己巳 庚午 丙午 甲午').johuUrgent).toBe(true);
+  });
+
+  it('한겨울 亥子丑월은 火를 본다. 일간 자신의 火는 세지 않는다', () => {
+    expect(compare('癸亥 甲子 丙子 庚子').johuUrgent).toBe(true);
+    expect(compare('丙子 己亥 乙丑 壬午').johuUrgent).toBe(false); // 연간 丙, 午의 丁
+  });
+
+  it('극단 계절이 아니면 조후 급이 아니다', () => {
+    expect(compare('甲戌 丙寅 戊寅 丙辰').johuUrgent).toBe(false);
+  });
+});

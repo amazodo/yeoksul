@@ -9,15 +9,15 @@ import { describe, expect, it } from 'vitest';
 import { profileJudgmentOf, type ProfileJudgment } from './profile-comparison';
 import {
   classOf,
+  engineHolds,
   EXPERTS,
-  FOLLOW_CLASS,
   majorityOf,
   readPanel,
   UNDECIDED,
   type PanelRow,
 } from './q3-panel.fixture';
 import { q3SheetCases } from './q3-sheet.fixture';
-import { specialKindsOf, structureOutcome, type StructureJudgmentKind } from './structure-match';
+import { structureOutcome, type StructureJudgmentKind } from './structure-match';
 
 const ITEMS: readonly StructureJudgmentKind[] = [
   'strength',
@@ -94,15 +94,6 @@ const SUMMARY = [
     engine: 0,
   },
 ];
-
-/** 엔진이 그 묶음과 같은 판단인지 (용신은 조후 주용신도 맞춰 본다) */
-function engineHolds(judgment: ProfileJudgment, item: StructureJudgmentKind, cls: string): boolean {
-  if (item === 'gyeokguk' && cls === FOLLOW_CLASS) {
-    return specialKindsOf(judgment).some((kind) => kind.startsWith(FOLLOW_CLASS));
-  }
-  if (item === 'gyeokguk' && cls === UNDECIDED) return specialKindsOf(judgment).length > 0;
-  return structureOutcome(judgment, item, cls).holds;
-}
 
 /** 엔진이 경계·보류로 판단을 미뤘는지 */
 function engineDeferred(judgment: ProfileJudgment, item: StructureJudgmentKind): boolean {

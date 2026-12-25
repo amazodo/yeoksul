@@ -33,7 +33,7 @@ function eokbuSources(eokbu: EokbuJudgment): readonly Citation[] {
     const table = getJudgmentSources('special-structures');
     return eokbu.special.flatMap((item) => rowSources(item.rule, table));
   }
-  const table = getJudgmentSources('eokbu-yongsin');
+  const table = getJudgmentSources('eokbu-yongsin', eokbu.ruleOptions.variant);
   return eokbu.rule === null ? table : rowSources(eokbu.rule, table);
 }
 
@@ -47,8 +47,8 @@ function johuSources(johu: JohuYongsin): readonly Citation[] {
 
 /** 격국: 격을 정한 취격 단계 행과 성패 규칙 행 */
 function gyeokgukSources(result: GyeokgukResult): readonly Citation[] {
-  const table = getJudgmentSources('gyeokguk-selection');
-  const step = getJudgmentRows('gyeokguk-selection').find(
+  const table = getJudgmentSources('gyeokguk-selection', result.selectionVariant);
+  const step = getJudgmentRows('gyeokguk-selection', result.selectionVariant).find(
     (row) => row.basis === result.basis && row.step === result.step,
   );
   const outcomes = getJudgmentSources('gyeokguk-outcomes');

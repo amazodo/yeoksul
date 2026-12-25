@@ -7,7 +7,12 @@ import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
-import { analyzeStrength, elapsedDaysSinceJeol, type StrengthAnalysis } from './strength';
+import {
+  analyzeStrength,
+  BORDER_ROOT_MIN_RATIO,
+  elapsedDaysSinceJeol,
+  type StrengthAnalysis,
+} from './strength';
 
 /** 간지 두 글자 → 간지 */
 function g(text: string): Ganji {
@@ -109,5 +114,36 @@ describe('사령 기준 득령 (사령파 프로파일)', () => {
       instant: { epochMilliseconds: jeolMs },
     } as Parameters<typeof elapsedDaysSinceJeol>[1]);
     expect(days).toBe(2.5);
+  });
+});
+
+describe('경계 보정 day-root (T4.4, 규칙표 2-③)', () => {
+  it('day-year-root: 일지가 아니어도 연지가 녹왕이면 경계로 올린다 (「伤官」 例6 日主坐长生·年支禄旺): 庚 일간 癸酉 연지', () => {
+    const pillars = chart('癸酉', '戊午', '庚寅', '丁丑');
+    expect(analyzeStrength(pillars, { border: 'day-root' }).level).toBe('weak');
+    const lifted = analyzeStrength(pillars, { border: 'day-year-root' });
+    expect(lifted).toMatchObject({ level: 'balanced', leaning: 'weak', borderLifted: true });
+  });
+
+  it('40~45% 신약에 일지가 녹왕·장생 뿌리면 중화(경계)로 올린다: 辛 일간 酉 녹왕', () => {
+    const pillars = chart('庚申', '壬午', '辛酉', '甲午');
+    const base = analyzeStrength(pillars);
+    expect(base.level).toBe('weak');
+    expect(base.supportRatio).toBeGreaterThanOrEqual(BORDER_ROOT_MIN_RATIO);
+    expect(base.borderLifted).toBe(false);
+    const lifted = analyzeStrength(pillars, { border: 'day-root' });
+    expect(lifted).toMatchObject({ level: 'balanced', leaning: 'weak', borderLifted: true });
+    expect(lifted.supportRatio).toBe(base.supportRatio);
+  });
+
+  it('일지가 무거운 뿌리가 아니면 그대로 신약: 甲 일간 子 일지', () => {
+    const result = analyzeStrength(chart('戊辰', '庚申', '甲子', '甲子'), { border: 'day-root' });
+    expect(result).toMatchObject({ level: 'weak', borderLifted: false });
+  });
+
+  it('40% 아래 신약은 일지 뿌리가 있어도 그대로: 甲 일간 寅 녹왕', () => {
+    const result = analyzeStrength(chart('庚申', '庚申', '甲寅', '庚午'), { border: 'day-root' });
+    expect(result.supportRatio).toBeLessThan(BORDER_ROOT_MIN_RATIO);
+    expect(result).toMatchObject({ level: 'weak', borderLifted: false });
   });
 });

@@ -3,13 +3,26 @@
  * 고전 명조 용신 대조는 classical-baseline.test.ts의 기준선(T3.10)이 맡는다.
  */
 
-import { YONGSIN_ROLES_VARIANTS, type FiveElement } from '@yeoksul/knowledge';
+import {
+  EOKBU_YONGSIN_VARIANTS,
+  YONGSIN_ROLES_VARIANTS,
+  type FiveElement,
+  type StrengthBorderRule,
+} from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
-import { eokbuYongsin, type EokbuYongsin, type YongsinRoleOptions } from './eokbu-yongsin';
+import {
+  DEFAULT_EOKBU_RULE_OPTIONS,
+  DEFAULT_YONGSIN_ROLE_OPTIONS,
+  eokbuYongsin,
+  type EokbuRuleOptions,
+  type EokbuYongsin,
+  type YongsinRoleOptions,
+} from './eokbu-yongsin';
+import { eokbuChartFactsOf } from './eokbu-facts';
 import { analyzeStrength } from './strength';
 
 /** 간지 두 글자 → 간지 */
@@ -108,16 +121,44 @@ describe('대표 사례 (손 계산)', () => {
 });
 
 describe('규칙 표', () => {
-  it('억부 규칙은 모든 행에 출처가 있고, 강약마다 조건 없는 마지막 행이 있거나 빼는 힘 셋을 모두 다룬다', () => {
-    const rows = getJudgmentRows('eokbu-yongsin');
-    for (const row of rows) expect(row.sources?.length ?? 0).toBeGreaterThan(0);
-    const weak = rows.filter((row) => row.strength === 'weak').map((row) => row.dominant);
-    expect(new Set(weak)).toEqual(new Set(['gwanseong', 'siksang', 'jaeseong']));
-    const lastStrong = rows.filter((row) => row.strength === 'strong').at(-1);
-    expect(lastStrong).toMatchObject({ id: 'strong-default' });
-    expect(
-      lastStrong?.dominant ?? lastStrong?.present ?? lastStrong?.monthDraining,
-    ).toBeUndefined();
+  it('억부 규칙은 변형마다 모든 행에 출처가 있고, 강약마다 조건 없는 마지막 행이 있거나 빼는 힘 셋을 모두 다룬다', () => {
+    for (const variant of EOKBU_YONGSIN_VARIANTS) {
+      const rows = getJudgmentRows('eokbu-yongsin', variant);
+      for (const row of rows) expect(row.sources?.length ?? 0).toBeGreaterThan(0);
+      const plain = rows.filter((row) => row.border === undefined);
+      const weak = plain.filter((row) => row.strength === 'weak').map((row) => row.dominant);
+      expect(new Set(weak)).toEqual(new Set(['gwanseong', 'siksang', 'jaeseong']));
+      const lastStrong = plain.filter((row) => row.strength === 'strong').at(-1);
+      expect(lastStrong).toMatchObject({ id: 'strong-default' });
+      expect(
+        lastStrong?.dominant ?? lastStrong?.present ?? lastStrong?.monthDraining,
+      ).toBeUndefined();
+    }
+  });
+
+  it('officer-first 변형은 신강일 때 관살 행이 식상 행보다 앞이고, 나머지 순서는 같다 (T4.4)', () => {
+    const idsOf = (variant: (typeof EOKBU_YONGSIN_VARIANTS)[number]) =>
+      getJudgmentRows('eokbu-yongsin', variant).map((row) => row.id);
+    const base = idsOf('output-first');
+    const swapped = idsOf('officer-first');
+    expect(swapped.indexOf('strong-officer')).toBeLessThan(swapped.indexOf('strong-output'));
+    expect([...swapped].sort()).toEqual([...base].sort());
+    const rok = idsOf('rok-officer');
+    expect(rok.filter((id) => id !== 'strong-rok-officer')).toEqual(base);
+    expect(rok.indexOf('strong-rok-officer')).toBe(rok.indexOf('strong-output') - 1);
+  });
+
+  it('경계 단계 행은 변형마다 같고 맨 앞에 있다 (T4.4)', () => {
+    for (const variant of EOKBU_YONGSIN_VARIANTS) {
+      const rows = getJudgmentRows('eokbu-yongsin', variant);
+      const steps = rows.filter((row) => row.border !== undefined).map((row) => row.id);
+      expect(steps).toEqual(rows.slice(0, steps.length).map((row) => row.id));
+      expect(steps).toEqual([
+        'border-output-no-resource',
+        'border-output-wealth-weak',
+        'border-output-wealth-strong',
+      ]);
+    }
   });
 
   it('역할 정의 변형마다 많고 적음별로 용신 말고 네 오행을 빠짐없이 맡기고, 희신·기신은 하나씩이다', () => {
@@ -197,5 +238,102 @@ describe('희신·기신 정의 옵션 (T4.3)', () => {
     const result = yongsinWith(options, '戊辰', '戊戌', '甲辰', '戊辰');
     expect(result.huisinShifted).toBe(false);
     expect(roleElements(result)).toMatchObject({ yongsin: 'wood', huisin: 'water' });
+  });
+});
+
+describe('억부 규칙 옵션 (T4.4)', () => {
+  /** 억부 규칙만 바꿔 억부 용신 (역할 정의는 기본) */
+  function yongsinRuled(
+    rules: Partial<EokbuRuleOptions>,
+    ...pillars: [string, string, string, string]
+  ): EokbuYongsin {
+    return yongsinWithBorder(rules, 'none', ...pillars);
+  }
+
+  /** 강약 경계 보정까지 바꿔 억부 용신 (원국 사실을 넘긴다) */
+  function yongsinWithBorder(
+    rules: Partial<EokbuRuleOptions>,
+    border: StrengthBorderRule,
+    ...pillars: [string, string, string, string]
+  ): EokbuYongsin {
+    const ruleOptions = { ...DEFAULT_EOKBU_RULE_OPTIONS, ...rules };
+    const pillarsOf = chart(...pillars);
+    const strength = analyzeStrength(pillarsOf, { border });
+    const facts = eokbuChartFactsOf(pillarsOf);
+    return eokbuYongsin(strength, DEFAULT_YONGSIN_ROLE_OPTIONS, ruleOptions, facts);
+  }
+  const bordered = (
+    rules: Partial<EokbuRuleOptions>,
+    ...pillars: [string, string, string, string]
+  ) => yongsinWithBorder(rules, 'day-root', ...pillars);
+
+  it('rok-officer: 건록 월령에 관살이 투출·통근하고 재성이 있으면 관살 (「論建祿月劫」 禄劫用官·财印相随): 庚 일간 壬戌 戊申 庚寅 丙戌', () => {
+    const pillars = ['壬戌', '戊申', '庚寅', '丙戌'] as const;
+    expect(roleElements(yongsinRuled({}, ...pillars)).yongsin).toBe('water');
+    const result = yongsinRuled({ variant: 'rok-officer' }, ...pillars);
+    expect(result.rule?.id).toBe('strong-rok-officer');
+    expect(roleElements(result).yongsin).toBe('fire');
+    // 원국 사실을 넘기지 않으면 원국 조건이 있는 행은 쓰지 않는다
+    const strength = analyzeStrength(chart(...pillars));
+    const bare = eokbuYongsin(strength, DEFAULT_YONGSIN_ROLE_OPTIONS, {
+      ...DEFAULT_EOKBU_RULE_OPTIONS,
+      variant: 'rok-officer',
+    });
+    expect(roleElements(bare).yongsin).toBe('water');
+  });
+
+  it('rok-officer: 관살이 지지에 뿌리가 없으면 식상 먼저 그대로: 甲 일간 辛卯 庚寅 甲辰 丙寅', () => {
+    const result = yongsinRuled({ variant: 'rok-officer' }, '辛卯', '庚寅', '甲辰', '丙寅');
+    expect(roleElements(result).yongsin).toBe('fire');
+  });
+
+  it('borderOutput bigeop: 경계 식상격이 약 쪽이고 인성이 보이지 않으면 비겁 (「伤官」 无印绶，宜用比劫)', () => {
+    const pillars = ['己未', '癸酉', '戊戌', '庚申'] as const; // 돕는 힘 43%, 일지 戌 뿌리
+    expect(roleElements(bordered({ balanced: 'leaning' }, ...pillars)).yongsin).toBe('fire');
+    const result = bordered({ balanced: 'leaning', borderOutput: 'bigeop' }, ...pillars);
+    expect(result).toMatchObject({ provisional: true, rule: { id: 'border-output-no-resource' } });
+    expect(roleElements(result).yongsin).toBe('earth');
+    // hold이면 경계 단계 행도 쓰지 않는다
+    expect(bordered({ borderOutput: 'bigeop' }, ...pillars).status).toBe('undecided');
+  });
+
+  it('borderOutput bigeop-wealth: 인성이 있으면 재성이 보일 때 재성 (「伤官」 伤官亦旺，宜用财)', () => {
+    const weakSide = ['癸亥', '乙卯', '壬申', '乙巳'] as const; // 인성 申
+    const bigeop = bordered({ balanced: 'leaning', borderOutput: 'bigeop' }, ...weakSide);
+    expect(roleElements(bigeop).yongsin).toBe('metal');
+    const wealth = bordered({ balanced: 'leaning', borderOutput: 'bigeop-wealth' }, ...weakSide);
+    expect(wealth.rule?.id).toBe('border-output-wealth-weak');
+    expect(roleElements(wealth).yongsin).toBe('fire');
+    const strongSide = ['己卯', '庚午', '甲寅', '丁卯'] as const; // 돕는 힘 52%
+    const strong = bordered({ balanced: 'leaning', borderOutput: 'bigeop-wealth' }, ...strongSide);
+    expect(strong.rule?.id).toBe('border-output-wealth-strong');
+    expect(roleElements(strong).yongsin).toBe('earth');
+  });
+
+  it('officer-first: 신강에 식상·관살이 다 있으면 관살 (「論建祿月劫」): 甲 일간 辛卯 庚寅 甲辰 丙寅', () => {
+    const pillars = ['辛卯', '庚寅', '甲辰', '丙寅'] as const;
+    expect(roleElements(bordered({}, ...pillars)).yongsin).toBe('fire');
+    const result = bordered({ variant: 'officer-first' }, ...pillars);
+    expect(result.ruleOptions.variant).toBe('officer-first');
+    expect(roleElements(result).yongsin).toBe('metal');
+  });
+
+  it('leaning: 경계이면 기우는 쪽 규칙으로 잠정 용신을 내고 provisional로 표시한다', () => {
+    const weakSide = ['己亥', '丁卯', '庚申', '庚辰'] as const; // 돕는 힘 48%
+    expect(yongsinRuled({}, ...weakSide)).toMatchObject({
+      status: 'undecided',
+      provisional: false,
+    });
+    const leaning = yongsinRuled({ balanced: 'leaning' }, ...weakSide);
+    expect(leaning).toMatchObject({ status: 'decided', provisional: true });
+    expect(roleElements(leaning).yongsin).toBe('metal');
+    // 돕는 힘 52%: 신강 쪽 규칙(월령 관살)
+    const strongSide = yongsinRuled({ balanced: 'leaning' }, '庚申', '壬午', '辛酉', '癸巳');
+    expect(roleElements(strongSide).yongsin).toBe('fire');
+  });
+
+  it('leaning이어도 경계가 아닌 명조는 provisional이 아니다', () => {
+    const result = yongsinRuled({ balanced: 'leaning' }, '辛卯', '庚寅', '甲辰', '丙寅');
+    expect(result.provisional).toBe(false);
   });
 });

@@ -2,9 +2,18 @@ import { z } from 'zod';
 
 import { kebabIdSchema, provenanceShape } from './common';
 import {
+  BALANCED_YONGSIN_RULES,
+  BORDER_OUTPUT_RULES,
   BRANCH_DESTRUCTIONS_VARIANTS,
   DISEASE_HUISIN_RULES,
+  EOKBU_YONGSIN_VARIANTS,
+  FOLLOW_CHILD_RULES,
+  FOLLOW_STRONG_RULES,
+  GYEOKGUK_SELECTION_VARIANTS,
   HIDDEN_STEMS_VARIANTS,
+  HWAGI_RULES,
+  JEONWANG_RULES,
+  STRENGTH_BORDER_RULES,
   TWELVE_STAGES_VARIANTS,
   YANGIN_VARIANTS,
   YONGSIN_ROLES_VARIANTS,
@@ -59,6 +68,20 @@ export const profileTableVariantsSchema = z.strictObject({
   'branch-destructions': z.enum(BRANCH_DESTRUCTIONS_VARIANTS),
   'sinsal-yangin': z.enum(YANGIN_VARIANTS),
   'yongsin-roles': z.enum(YONGSIN_ROLES_VARIANTS),
+  'eokbu-yongsin': z.enum(EOKBU_YONGSIN_VARIANTS),
+  'gyeokguk-selection': z.enum(GYEOKGUK_SELECTION_VARIANTS),
+});
+
+/** 특수 구조(종격·화기·전왕) 성립 조건 (T4.4, 규칙표 5) */
+export const specialStructureSettingsSchema = z.strictObject({
+  /** 종격의 무거운 뿌리를 볼 때 이웃 지지와 육합·반합으로 묶인 뿌리는 뺀다 */
+  boundRoots: z.boolean(),
+  /** 돕는 몫 3할 이하·무거운 뿌리 없음을 가종(假从)으로 보류한다 */
+  falseFollow: z.boolean(),
+  followChild: z.enum(FOLLOW_CHILD_RULES),
+  followStrong: z.enum(FOLLOW_STRONG_RULES),
+  hwagi: z.enum(HWAGI_RULES),
+  jeonwang: z.enum(JEONWANG_RULES),
 });
 
 /** 학파 프로파일: 학파에 따라 갈리는 설정의 묶음 (PRD 6.1) */
@@ -75,6 +98,8 @@ export const schoolProfileDocumentSchema = z.strictObject({
       alsoShow: z.array(z.enum(YONGSIN_METHODS)).default([]),
       expertOnly: z.array(z.enum(YONGSIN_METHODS)).default([]),
       diseaseHuisin: z.enum(DISEASE_HUISIN_RULES),
+      balanced: z.enum(BALANCED_YONGSIN_RULES),
+      borderOutput: z.enum(BORDER_OUTPUT_RULES),
     }),
     gyeokgukBasis: z.enum(GYEOKGUK_BASES),
     sinsal: z.strictObject({
@@ -87,7 +112,9 @@ export const schoolProfileDocumentSchema = z.strictObject({
     }),
     strength: z.strictObject({
       monthBasis: z.enum(STRENGTH_MONTH_BASES),
+      border: z.enum(STRENGTH_BORDER_RULES),
     }),
+    special: specialStructureSettingsSchema,
   }),
   tableVariants: profileTableVariantsSchema,
   ...provenanceShape,
@@ -95,6 +122,7 @@ export const schoolProfileDocumentSchema = z.strictObject({
 
 export type SchoolProfileDocument = z.output<typeof schoolProfileDocumentSchema>;
 export type ProfileTableVariants = z.output<typeof profileTableVariantsSchema>;
+export type SpecialStructureSettings = z.output<typeof specialStructureSettingsSchema>;
 export type JasiRule = (typeof JASI_RULES)[number];
 export type TrueSolarTimeMode = (typeof TRUE_SOLAR_TIME_MODES)[number];
 export type YongsinMethod = (typeof YONGSIN_METHODS)[number];

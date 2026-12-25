@@ -116,6 +116,49 @@ export const YONGSIN_ABUNDANCES = ['deficient', 'abundant'] as const;
  */
 export const YONGSIN_ROLES_VARIANTS = ['hansin-example', 'controls-yongsin'] as const;
 
+/**
+ * 억부 용신 규칙 변형 (eokbu-yongsin 표, T4.4): 신강일 때 식상 먼저(기본) / 관살 먼저 (규칙표 2-⑥·⑦) /
+ * rok-officer: 건록·양인 월령에 관살이 투출·통근하고 재성이 있으며 월간이 식상이 아닐 때만 관살 먼저 (AI 자문 교차 검증 2026-12-25)
+ */
+export const EOKBU_YONGSIN_VARIANTS = ['output-first', 'officer-first', 'rok-officer'] as const;
+
+/** 격국 취격 단계 변형 (gyeokguk-selection 표, T4.4): 회국 먼저(기본) / 본기 투출이 회국보다 먼저 (규칙표 4-①) */
+export const GYEOKGUK_SELECTION_VARIANTS = ['combination-first', 'main-first'] as const;
+
+/** 억부 규칙·취격 단계의 기본 변형 (T4.4) */
+export const DEFAULT_EOKBU_YONGSIN_VARIANT = 'output-first';
+export const DEFAULT_GYEOKGUK_SELECTION_VARIANT = 'combination-first';
+
+/**
+ * 강약 경계 보정 (T4.4, 규칙표 1-③): none / day-root: 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리면 경계 /
+ * day-year-root: 일지나 연지가 녹왕·장생 뿌리면 경계 (「伤官」 例6 日主坐长生·年支禄旺, AI 자문 교차 검증 2026-12-25)
+ */
+export const STRENGTH_BORDER_RULES = ['none', 'day-root', 'day-year-root'] as const;
+
+/** 경계(중화)일 때 억부 용신 (T4.4, 규칙표 2-⑩): hold 정하지 않음(기본) / leaning 기운 쪽 규칙으로 잠정 용신 */
+export const BALANCED_YONGSIN_RULES = ['hold', 'leaning'] as const;
+
+/**
+ * 경계 식상격의 잠정 용신 (AI 자문 교차 검증 2026-12-25, balanced: leaning일 때만): keep 기운 쪽 규칙 그대로(기본) /
+ * bigeop: 약 쪽이고 인성이 보이지 않으면 비겁 (「伤官」 无印绶，宜用比劫) / bigeop-wealth: 그다음 재성이 보이면 재성
+ */
+export const BORDER_OUTPUT_RULES = ['keep', 'bigeop', 'bigeop-wealth'] as const;
+
+/** 억부 규칙 행의 경계 단계 (border 필드): bigeop은 bigeop·bigeop-wealth에서, wealth는 bigeop-wealth에서만 쓴다 */
+export const BORDER_ROW_STEPS = ['bigeop', 'wealth'] as const;
+
+/** 종아 조건 (T4.4, 규칙표 5-②): ratio 돕는 몫 4할 이하(기본) / wealth 돕는 몫 대신 재성이 있어야 한다 */
+export const FOLLOW_CHILD_RULES = ['ratio', 'wealth'] as const;
+
+/** 종강·종왕 가르기 (T4.4, 규칙표 5-③): month 월지 본기가 인성이면 종강(기본) / ratio 인성이 비겁보다 세면 종강 */
+export const FOLLOW_STRONG_RULES = ['month', 'ratio'] as const;
+
+/** 화기 조건 (T4.4, 규칙표 5-⑤): season 신강하지 않음(기본) / strict 일간 무근·爭合 없음·화신을 극하는 글자 없음 */
+export const HWAGI_RULES = ['season', 'strict'] as const;
+
+/** 일행득기 조건 (T4.4): basic 극하는 오행이 없음(기본) / no-wealth 재성도 천간에 투출하지 않음 */
+export const JEONWANG_RULES = ['basic', 'no-wealth'] as const;
+
 /** 희신·기신 정의 기본 변형 (T4.3, 확정은 Phase 7 자문) */
 export const DEFAULT_YONGSIN_ROLES_VARIANT = 'hansin-example';
 
@@ -317,6 +360,16 @@ export type StrengthLevel = (typeof STRENGTH_LEVELS)[number];
 export type YongsinRole = (typeof YONGSIN_ROLES)[number];
 export type YongsinAbundance = (typeof YONGSIN_ABUNDANCES)[number];
 export type YongsinRolesVariant = (typeof YONGSIN_ROLES_VARIANTS)[number];
+export type EokbuYongsinVariant = (typeof EOKBU_YONGSIN_VARIANTS)[number];
+export type GyeokgukSelectionVariant = (typeof GYEOKGUK_SELECTION_VARIANTS)[number];
+export type StrengthBorderRule = (typeof STRENGTH_BORDER_RULES)[number];
+export type BalancedYongsinRule = (typeof BALANCED_YONGSIN_RULES)[number];
+export type BorderOutputRule = (typeof BORDER_OUTPUT_RULES)[number];
+export type BorderRowStep = (typeof BORDER_ROW_STEPS)[number];
+export type FollowChildRule = (typeof FOLLOW_CHILD_RULES)[number];
+export type FollowStrongRule = (typeof FOLLOW_STRONG_RULES)[number];
+export type HwagiRule = (typeof HWAGI_RULES)[number];
+export type JeonwangRule = (typeof JEONWANG_RULES)[number];
 export type DiseaseHuisinRule = (typeof DISEASE_HUISIN_RULES)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];

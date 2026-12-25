@@ -3706,7 +3706,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "expertOnly": [
             "gyeokguk"
           ],
-          "diseaseHuisin": "keep"
+          "diseaseHuisin": "keep",
+          "balanced": "hold",
+          "borderOutput": "keep"
         },
         "gyeokgukBasis": "tugan",
         "sinsal": {
@@ -3722,7 +3724,16 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "hiddenStems": "main-first"
         },
         "strength": {
-          "monthBasis": "main"
+          "monthBasis": "main",
+          "border": "none"
+        },
+        "special": {
+          "boundRoots": false,
+          "falseFollow": false,
+          "followChild": "ratio",
+          "followStrong": "month",
+          "hwagi": "season",
+          "jeonwang": "basic"
         }
       },
       "tableVariants": {
@@ -3730,7 +3741,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
         "sinsal-yangin": "yang-stems",
-        "yongsin-roles": "hansin-example"
+        "yongsin-roles": "hansin-example",
+        "eokbu-yongsin": "output-first",
+        "gyeokguk-selection": "combination-first"
       },
       "sources": [
         {
@@ -3807,7 +3820,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "expertOnly": [
             "gyeokguk"
           ],
-          "diseaseHuisin": "keep"
+          "diseaseHuisin": "keep",
+          "balanced": "hold",
+          "borderOutput": "keep"
         },
         "gyeokgukBasis": "saryeong",
         "sinsal": {
@@ -3823,7 +3838,16 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "hiddenStems": "day-ratio"
         },
         "strength": {
-          "monthBasis": "saryeong"
+          "monthBasis": "saryeong",
+          "border": "none"
+        },
+        "special": {
+          "boundRoots": false,
+          "falseFollow": false,
+          "followChild": "ratio",
+          "followStrong": "month",
+          "hwagi": "season",
+          "jeonwang": "basic"
         }
       },
       "tableVariants": {
@@ -3831,7 +3855,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
         "sinsal-yangin": "yang-stems",
-        "yongsin-roles": "hansin-example"
+        "yongsin-roles": "hansin-example",
+        "eokbu-yongsin": "output-first",
+        "gyeokguk-selection": "combination-first"
       },
       "sources": [
         {

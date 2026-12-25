@@ -171,7 +171,7 @@ describe('성패 — 「论用神成败救应」', () => {
 
 describe('규칙 표', () => {
   it('취격 단계: 투간은 회국 → 건록 → 양인 → 월겁 → 본기 투간 → 중기·여기 투간 → 본기, 사령은 사령', () => {
-    const rows = getJudgmentRows('gyeokguk-selection');
+    const rows = getJudgmentRows('gyeokguk-selection', 'combination-first');
     expect(rows.filter((row) => row.basis === 'tugan').map((row) => row.step)).toEqual([
       'combination',
       'rok',
@@ -185,6 +185,10 @@ describe('규칙 표', () => {
       'saryeong',
     ]);
     for (const row of rows) expect(row.sources?.length ?? 0).toBeGreaterThan(0);
+    const mainFirst = getJudgmentRows('gyeokguk-selection', 'main-first')
+      .filter((row) => row.basis === 'tugan')
+      .map((row) => row.step);
+    expect(mainFirst.slice(0, 2)).toEqual(['revealed-main', 'combination']);
   });
 
   it('성패: 격마다 성격·패격 행이 있고, 구응 행은 같은 격의 패격 행을 가리킨다', () => {

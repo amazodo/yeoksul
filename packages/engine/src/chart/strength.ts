@@ -17,6 +17,7 @@ import {
   type FiveElement,
   type HiddenStemsVariant,
   type Stem,
+  type StrengthBorderRule,
   type StrengthLevel,
   type StrengthMonthBasis,
   type TenGodGroup,
@@ -127,6 +128,8 @@ export interface StrengthAnalysis {
   readonly monthBasis: StrengthMonthBasis;
   /** 득령을 본 월지 천간 */
   readonly monthStem: Stem;
+  /** 경계 보정(T4.4)으로 신약을 경계로 올렸는지 */
+  readonly borderLifted: boolean;
 }
 
 /** 강약 판단 설정 (학파 프로파일 settings.strength·tableVariants) */
@@ -135,7 +138,15 @@ export interface StrengthOptions {
   /** 월 절입 후 경과 일수: 사령 기준일 때만 쓴다 */
   readonly elapsedDaysInMonth?: number;
   readonly hiddenStemsVariant?: HiddenStemsVariant;
+  /** 경계 보정 (T4.4): day-root면 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리일 때 경계로 본다 */
+  readonly border?: StrengthBorderRule;
 }
+
+/** 경계 보정을 보는 돕는 몫의 아래 끝 (T4.4, 규칙표 1-③ 판정자 의견 40~45%) */
+export const BORDER_ROOT_MIN_RATIO = 0.4;
+
+/** 무거운 뿌리 (녹왕·장생) */
+const HEAVY_ROOT_KINDS: ReadonlySet<StrengthRootKind> = new Set(['rokwang', 'jangsaeng']);
 
 /** 일간 오행에서 본 천간의 십신 묶음 */
 function groupOf(dayElement: FiveElement, stem: Stem): TenGodGroup {
@@ -295,6 +306,34 @@ function levelOf(supportRatio: number): StrengthLevel {
   return supportRatio > HALF ? 'strong' : 'weak';
 }
 
+/** 경계 보정에서 녹왕·장생 뿌리를 보는 지지 자리 */
+const BORDER_ROOT_POSITIONS: Readonly<Record<StrengthBorderRule, readonly PillarPosition[]>> = {
+  none: [],
+  'day-root': ['day'],
+  'day-year-root': ['day', 'year'],
+};
+
+/**
+ * 경계 보정 (T4.4): 신약이어도 돕는 몫이 40% 이상이고 일지가 녹왕·장생 뿌리면 경계로 끌어올린다.
+ * 일지는 일간에 가장 가깝다 (DV-D31 「看日主法」). day-year-root는 연지도 본다 (DV-D33 「伤官」 例6 日主坐长生·年支禄旺).
+ * 월지는 득령으로 이미 두 배를 받으므로 보지 않는다.
+ */
+function borderLifted(
+  supportRatio: number,
+  contributions: readonly StrengthContribution[],
+  rule: StrengthBorderRule,
+): boolean {
+  const positions = BORDER_ROOT_POSITIONS[rule];
+  if (positions.length === 0 || supportRatio < BORDER_ROOT_MIN_RATIO) return false;
+  return contributions.some(
+    (item) =>
+      positions.includes(item.position) &&
+      item.part === 'branch' &&
+      item.root !== null &&
+      HEAVY_ROOT_KINDS.has(item.root),
+  );
+}
+
 /** 아는 기둥의 글자마다 기여 (일간은 빼고, 월지는 득령 천간으로 본다) */
 function contributionsOf(
   pillars: FourPillars,
@@ -330,9 +369,13 @@ export function analyzeStrength(
   const support = total(contributions.filter((item) => item.factor !== null));
   const opposition = total(contributions.filter((item) => item.factor === null));
   const supportRatio = support / (support + opposition);
+  const baseLevel = levelOf(supportRatio);
+  const lifted =
+    baseLevel === 'weak' && borderLifted(supportRatio, contributions, options.border ?? 'none');
   return {
     dayMaster,
-    level: levelOf(supportRatio),
+    level: lifted ? 'balanced' : baseLevel,
+    borderLifted: lifted,
     leaning: supportRatio > HALF ? 'strong' : 'weak',
     supportRatio,
     support,
