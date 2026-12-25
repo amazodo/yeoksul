@@ -16,6 +16,7 @@ export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
 export * from './calendar';
 export * from './chart';
 export * from './ganji';
+export * from './interpret';
 export * from './pillars';
 export * from './place';
 export * from './luck';
