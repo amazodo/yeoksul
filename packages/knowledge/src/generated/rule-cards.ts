@@ -5,6 +5,243 @@ import type { RuleCardDocument } from '../schema';
 export const RULE_CARDS: RuleCardDocument[] = [
   {
     "kind": "ruleCards",
+    "id": "career",
+    "title": "적성·직업 규칙",
+    "cards": [
+      {
+        "id": "career-gyeokguk-jeonggwan",
+        "title": "정관격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "eq",
+          "value": "jeonggwan"
+        },
+        "then": {
+          "statement": "격국이 정관격이다. 『子平真詮』 「论正官」은 정관을 마땅히 받들 것으로 보아 나라의 임금, 집안의 어버이와 같다고 하고(正官者分所当尊，如在国有君，在家有亲), 재와 인이 함께 드러나 서로 막지 않으면 그 귀(貴)가 크다고 한다(其贵也大). 옛 책의 귀는 벼슬과 지위를 말한다. 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 정관격이에요. 옛 책은 정관을 나라의 임금처럼 받드는 자리로 보고, 잘 갖추면 벼슬과 지위로 이어진다고 봐요. 오늘날에는 규칙과 체계가 있는 조직이나 공적인 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论正官」 正官者分所当尊，如在国有君，在家有亲 · 以财印并透者论之，两不相碍，其贵也大"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-pyeongwan",
+        "title": "편관(칠살)격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "eq",
+          "value": "pyeongwan"
+        },
+        "then": {
+          "statement": "격국이 편관(칠살)격이다. 『子平真詮』 「论偏官」은 살이 몸을 쳐서 좋은 것이 아닌 듯하지만(煞以攻身，似非美物), 다스리기 어려운 큰 영웅호걸도 다루는 법이 있으면 천지를 놀라게 할 공을 세운다고 하고(如大英雄大豪杰，似难驾驭，而处之有方，则惊天动地之功), 그래서 왕후장상에 칠살이 많다고 한다(此王侯将相所以多存七煞也). 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 편관격이에요. 옛 책은 편관을 다루기 어려운 큰 힘으로 보면서도, 잘 다스리면 큰 공을 세운다고 봐요. 오늘날에는 결단과 추진력이 필요한 일이나 어려운 일을 맡아 해내는 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论偏官」 煞以攻身，似非美物 · 如大英雄大豪杰，似难驾驭，而处之有方，则惊天动地之功 · 此王侯将相所以多存七煞也"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-jaeseong",
+        "title": "재격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "in",
+          "value": [
+            "jeongjae",
+            "pyeonjae"
+          ]
+        },
+        "then": {
+          "statement": "격국이 재격(정재·편재)이다. 『子平真詮』 「论财」는 재가 내가 다스리는 것으로 쓰는 물건이며 관을 낳을 수 있어 아름답다고 하고(财为我克，使用之物也，以能生官，所以为美), 재는 재물·아내·재능·역마가 된다고 한다(为财帛，为妻妾，为才能，为驿马). 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 재격이에요. 옛 책은 재성을 내가 다스려 쓰는 재물이자 재능으로 봐요. 오늘날에는 살림을 꾸리고 셈과 관리가 필요한 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论财」 财为我克，使用之物也，以能生官，所以为美 · 为财帛，为妻妾，为才能，为驿马"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-inseong",
+        "title": "인수격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "in",
+          "value": [
+            "jeongin",
+            "pyeonin"
+          ]
+        },
+        "then": {
+          "statement": "격국이 인수격(정인·편인)이다. 『子平真詮』 「论印绶」는 인수가 나를 낳아 주는 것을 반기며 정인·편인 모두 좋은 격이라고 한다(印绶喜其生身，正偏同为美格). 같은 장은 인수격의 예로 장원(状元)의 명조를 든다(如茅状元命). 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 인수격이에요. 옛 책은 나를 낳아 주는 인성을 반기는 격으로 보고, 과거에서 장원을 한 사람의 사주를 예로 들어요. 오늘날에는 배우고 가르치는 일, 연구처럼 깊이 파고드는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论印绶」 印绶喜其生身，正偏同为美格 · 如茅状元命"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-siksin",
+        "title": "식신격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "eq",
+          "value": "siksin"
+        },
+        "then": {
+          "statement": "격국이 식신격이다. 『子平真詮』 「论食神」은 식신이 본래 기운을 빼는 것이지만 정재를 낳을 수 있어 반긴다고 한다(食神本属泄气，以其能生正财，所以喜之). 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 식신격이에요. 옛 책은 식신을 내 기운을 밖으로 내어 재물을 낳는 기운으로 봐요. 오늘날에는 솜씨로 무언가를 만들어 내는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论食神」 食神本属泄气，以其能生正财，所以喜之"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-sanggwan",
+        "title": "상관격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "eq",
+          "value": "sanggwan"
+        },
+        "then": {
+          "statement": "격국이 상관격이다. 『子平真詮』 「论伤官」은 상관이 길신은 아니지만 실로 빼어난 기운이라, 글하는 선비와 학자가 상관격에서 많이 나온다고 한다(伤官虽非吉神，实为秀气，故文人学士，多于伤官格内得之). 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 상관격이에요. 옛 책은 상관을 빼어난 재주의 기운으로 보고, 글하는 사람과 학자가 이 격에서 많이 나온다고 봐요. 오늘날에는 글·말·예술처럼 재주를 드러내는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论伤官」 伤官虽非吉神，实为秀气，故文人学士，多于伤官格内得之"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "career-gyeokguk-rok-in",
+        "title": "건록·양인격 (적성)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.gyeokguk",
+          "op": "in",
+          "value": [
+            "geollok",
+            "yangin"
+          ]
+        },
+        "then": {
+          "statement": "격국이 건록·월겁 또는 양인격이다. 『子平真詮』 「论建禄月劫」은 겁을 재로 바꾸거나 겁을 생으로 바꾸면 더욱 빼어난 기운이라고 하고(化劫为财，与化劫为生，尤为秀气), 「论阳刃」은 관살이 드러나고 뿌리가 깊으면 그 귀가 크다고 한다(官煞露而根深，其贵也大). 일간의 힘이 강한 격이라 그 힘을 재·관·식상으로 쓰는지를 본다. 격국은 학파 프로파일의 취격 기준을 따르므로 학파에 따라 달라질 수 있다.",
+          "easy": "격국이 건록격이나 양인격이에요. 내 기운이 강한 격이라, 옛 책은 그 힘을 재물이나 일로 바꿔 쓸 때 빼어나다고 봐요. 오늘날에는 스스로 서서 이끌고 앞장서는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요. 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.",
+          "tags": [
+            "career",
+            "gyeokguk"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 至于化劫为财，与化劫为生，尤为秀气"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论阳刃」 官煞露而根深，其贵也大"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "격국·십신을 오늘날 직업 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
     "id": "chart-structure",
     "title": "원국 구조 (오행·십신 묶음의 많고 없음)",
     "cards": [
@@ -1039,6 +1276,514 @@ export const RULE_CARDS: RuleCardDocument[] = [
           {
             "id": "DV-D35",
             "locator": "「歲運論」 和好視其孰切"
+          }
+        ],
+        "references": []
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
+    "id": "personality",
+    "title": "성격 규칙",
+    "cards": [
+      {
+        "id": "personality-day-master-wood",
+        "title": "일간이 목(木)",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.dayMaster.element",
+          "op": "eq",
+          "value": "wood"
+        },
+        "then": {
+          "statement": "일간이 목(木)이다. 『三命通會』 「論五行」은 목의 성품을 인(仁)으로 들고(木者其性仁), 목의 성질은 위로 오르며 그치지 않는다고 한다(木性騰上而無所止). 일간 하나로 성격을 정하지 않고 십신 분포·강약과 함께 본다.",
+          "easy": "나를 나타내는 글자가 목(木)이에요. 옛 책은 목을 어진 마음(仁)과 위로 뻗어 오르는 기운으로 그려요. 남을 아끼고 앞으로 나아가려는 성향으로 읽기도 해요.",
+          "tags": [
+            "personality",
+            "day-master"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」: 木者其性仁 · 木性騰上而無所止"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간 오행을 성향으로 풀어 읽는 현대 입문서 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "personality-day-master-fire",
+        "title": "일간이 화(火)",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.dayMaster.element",
+          "op": "eq",
+          "value": "fire"
+        },
+        "then": {
+          "statement": "일간이 화(火)이다. 『三命通會』 「論五行」은 화의 성품을 예(禮)로 들고(火者其性禮), 화는 큰 양(太陽)이라 위로 타오른다고 한다(火為太陽性炎上). 일간 하나로 성격을 정하지 않고 십신 분포·강약과 함께 본다.",
+          "easy": "나를 나타내는 글자가 화(火)예요. 옛 책은 화를 예의(禮)와 위로 타오르는 밝은 기운으로 그려요. 예의를 중히 여기고 마음을 밝게 드러내는 성향으로 읽기도 해요.",
+          "tags": [
+            "personality",
+            "day-master"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」: 火者其性禮 · 火為太陽性炎上"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간 오행을 성향으로 풀어 읽는 현대 입문서 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "personality-day-master-earth",
+        "title": "일간이 토(土)",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.dayMaster.element",
+          "op": "eq",
+          "value": "earth"
+        },
+        "then": {
+          "statement": "일간이 토(土)이다. 『三命通會』 「論五行」은 토만이 믿음(信)을 맡아 두텁고 너그러워 받아들이지 않는 것이 없다고 하고(惟土主信重厚寛博無所不容), 토는 정해진 성질이 없어 계절을 따른다고 한다(土無常性視四時所乘). 일간 하나로 성격을 정하지 않고 십신 분포·강약과 함께 본다.",
+          "easy": "나를 나타내는 글자가 토(土)예요. 옛 책은 토를 믿음(信)과 두텁고 너그러운 기운으로 그려요. 믿음직하고 여러 사람을 품는 성향으로 읽기도 해요.",
+          "tags": [
+            "personality",
+            "day-master"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」: 惟土主信重厚寛博無所不容 · 土無常性視四時所乘"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간 오행을 성향으로 풀어 읽는 현대 입문서 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "personality-day-master-metal",
+        "title": "일간이 금(金)",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.dayMaster.element",
+          "op": "eq",
+          "value": "metal"
+        },
+        "then": {
+          "statement": "일간이 금(金)이다. 『三命通會』 「論五行」은 금의 성품을 의(義)로 들고(金者其性義), 금은 작은 음(少陰)이라 아래로 가라앉되 그칠 데가 있다고 한다(金為少陰性沈下而有所止). 일간 하나로 성격을 정하지 않고 십신 분포·강약과 함께 본다.",
+          "easy": "나를 나타내는 글자가 금(金)이에요. 옛 책은 금을 의로움(義)과 가라앉아 멈출 줄 아는 기운으로 그려요. 옳고 그름을 가리고 맺고 끊음이 또렷한 성향으로 읽기도 해요.",
+          "tags": [
+            "personality",
+            "day-master"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」: 金者其性義 · 金為少陰性沈下而有所止"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간 오행을 성향으로 풀어 읽는 현대 입문서 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "personality-day-master-water",
+        "title": "일간이 수(水)",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "chart.dayMaster.element",
+          "op": "eq",
+          "value": "water"
+        },
+        "then": {
+          "statement": "일간이 수(水)이다. 『三命通會』 「論五行」은 수의 성품을 지(智)로 들고(水者其性智), 수는 큰 음(太陰)이라 적시며 아래로 흐른다고 한다(水為太陰性潤下). 일간 하나로 성격을 정하지 않고 십신 분포·강약과 함께 본다.",
+          "easy": "나를 나타내는 글자가 수(水)예요. 옛 책은 수를 지혜(智)와 낮은 곳으로 스며 흐르는 기운으로 그려요. 생각이 깊고 상황에 맞춰 유연하게 움직이는 성향으로 읽기도 해요.",
+          "tags": [
+            "personality",
+            "day-master"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」: 水者其性智 · 水為太陰性潤下"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간 오행을 성향으로 풀어 읽는 현대 입문서 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "personality-elements-balanced",
+        "title": "오행이 고루 있다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.elements.wood",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.wood",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        "then": {
+          "statement": "오행 다섯이 모두 있고 어느 것도 4글자 이상으로 몰리지 않았다. 『滴天髓』 「性情論」은 오행이 어그러지지 않으면 성정이 바르고 맑고 온화하다고 하고(五行不戾，惟正清和), 탁하고 어지럽거나 한쪽으로 치우쳐 메마르면 성정이 어긋난다고 한다(濁亂偏枯，性情乖逆). 글자 수만으로 어그러짐을 다 볼 수는 없어 신뢰도를 낮게 둔다.",
+          "easy": "다섯 기운이 모두 있고 한쪽으로 크게 몰리지 않았어요. 옛 책은 기운이 어그러지지 않으면 성품이 바르고 온화한 쪽으로 봐요.",
+          "tags": [
+            "personality",
+            "five-elements"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「性情論」 五行不戾，惟正清和，濁亂偏枯，性情乖逆"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-fire-fierce",
+        "title": "센 화(火)가 금(金)·수(水)를 만남",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.elements.fire",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        "then": {
+          "statement": "화(火)가 4글자 이상으로 세고 금(金)·수(水)도 있다. 『滴天髓』 「性情論」은 불이 세서 성미가 조급한 사람은 금·수가 부딪쳐 오면 격해진다고 한다(火烈而性燥者，遇金水之激). 『三命通會』가 인용한 서대승은 강한 화는 토를 만나야 불길이 멎는다고 본다(强火得土 方止其焰).",
+          "easy": "화(火) 기운이 센데, 그 불을 건드리는 금(金)·수(水)도 함께 있어요. 옛 책은 이럴 때 마음이 급해지고 쉽게 격해질 수 있다고 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 센 불은 흙(土)을 만나야 누그러진다고 봐요. 급한 마음이 들 때 한 박자 쉬어 가면 도움이 될 수 있어요.",
+          "tags": [
+            "personality",
+            "five-elements",
+            "excess"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「性情論」 火烈而性燥者，遇金水之激"
+          },
+          {
+            "id": "DV-D29",
+            "locator": "卷一 「論五行」 土 항목의 徐大升 인용: 强火得土 方止其焰"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-water-gentle",
+        "title": "많은 수(水)에 금(金)·목(木)이 갖춰짐",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.wood",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        "then": {
+          "statement": "수(水)가 4글자 이상으로 많고 금(金)·목(木)이 함께 있다. 『滴天髓』 「性情論」은 물이 세차게 흐르면서도 성품이 부드러운 것은 금과 목의 신(神)이 갖추어졌기 때문이라고 한다(水奔而性柔者，全金木之神). 금은 물의 근원이 되고 목은 물을 흘려 보낸다.",
+          "easy": "수(水) 기운이 많은데 금(金)과 목(木)이 함께 있어요. 옛 책은 이럴 때 세찬 물이 부드럽게 흐르듯 성품이 유연한 쪽으로 봐요.",
+          "tags": [
+            "personality",
+            "five-elements"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「性情論」 水奔而性柔者，全金木之神"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-metal-meets-water",
+        "title": "금(金) 일간이 수(水)를 만남",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.dayMaster.element",
+              "op": "eq",
+              "value": "metal"
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 2
+            }
+          ]
+        },
+        "then": {
+          "statement": "일간이 금(金)이고 수(水)가 2글자 이상이다. 『滴天髓』 「性情論」은 금이 물을 보면 막힘없이 흘러 통한다고 한다(金見水以流通).",
+          "easy": "나를 나타내는 금(金)이 수(水)를 만났어요. 옛 책은 이럴 때 막힘없이 잘 통하는 성품으로 봐요.",
+          "tags": [
+            "personality",
+            "five-elements"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「性情論」 金見水以流通"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-ten-god-bigeop",
+        "title": "비겁이 많다 (성격)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.tenGodGroups.bigeop",
+          "op": "gte",
+          "value": 3
+        },
+        "then": {
+          "statement": "일간과 같은 기운인 비겁이 3글자 이상이다. 『三命通會』 「論陽刃」은 겁재·양인이 많으면 조상을 떠나 스스로 집을 이룬다고 하고(刼財羊刃離祖成家), 양인은 성품이 굳세고 마음이 높다고 한다(性剛心髙). 『命理約言』은 일간이 강건하면 재를 반긴다고 한다.",
+          "easy": "나와 같은 기운이 많은 사주예요. 옛 책은 이럴 때 물려받기보다 스스로 터를 일구고, 자기 뜻이 굳센 쪽으로 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 강한 내 기운을 재성, 곧 내가 다스리는 일로 쓰는 것을 반겨요. 힘을 쏟을 목표를 정해 두면 좋아요.",
+          "tags": [
+            "personality",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷五 「論陽刃」: 刼財羊刃離祖成家 · 性剛心髙"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看傷官法」: 用伤官大法，日主强健则喜财"
+          }
+        ],
+        "references": [],
+        "note": "같은 대목의 사람을 낮추는 표현은 옮기지 않았다 (PRD 7.2)"
+      },
+      {
+        "id": "personality-ten-god-siksang",
+        "title": "식상이 많다 (성격)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.tenGodGroups.siksang",
+          "op": "gte",
+          "value": 3
+        },
+        "then": {
+          "statement": "내가 낳는 기운인 식상이 3글자 이상이다. 『三命通會』 「論食神」은 식신이 있으면 넉넉하고 여유로워 스스로 만족한다고 하고(優游自足), 「論傷官」은 상관이 재주가 많고 능하지만 남을 낮추고 기세가 높다고 한다(多藝多能使心機而傲物氣髙). 『命理約言』은 상관을 다스리는 데 인성이 으뜸이라고 한다.",
+          "easy": "내가 낳는 기운인 식상이 많은 사주예요. 옛 책은 이럴 때 재주가 많고 여유롭지만, 자기 재주를 믿어 남을 가볍게 보기 쉽다고 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 나를 돕는 기운인 인성이 이 힘을 다스려 준다고 봐요. 배우고 다듬는 시간을 가지면 재주가 더 빛나기 쉬워요.",
+          "tags": [
+            "personality",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷五 「論食神」: 優游自足 · 「論傷官」: 多藝多能使心機而傲物氣髙"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看傷官法」: 制伤之法，印运为上"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-ten-god-jaeseong",
+        "title": "재성이 많다 (성격)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.tenGodGroups.jaeseong",
+          "op": "gte",
+          "value": 3
+        },
+        "then": {
+          "statement": "내가 다스리는 기운인 재성이 3글자 이상이다. 『三命通會』 「論正財」는 정재가 성실하고 일을 검소하게 하며 총명하다고 하고(主人誠實行事儉約賦性聰明), 「論偏財」는 편재가 시원스러워 재물에 인색하지 않고 사람에게 정이 있다고 한다(主人慷慨不甚吝財與人有情). 같은 대목은 인색하거나 속이는 면도 함께 든다.",
+          "easy": "내가 다스리는 기운인 재성이 많은 사주예요. 옛 책은 이럴 때 성실하고 셈이 밝으며, 사람을 잘 챙기는 쪽으로 봐요.",
+          "tags": [
+            "personality",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷五 「論正財」: 主人誠實行事儉約賦性聰明 · 「論偏財」: 主人慷慨不甚吝財與人有情"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-ten-god-gwanseong",
+        "title": "관성이 많다 (성격)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.tenGodGroups.gwanseong",
+          "op": "gte",
+          "value": 3
+        },
+        "then": {
+          "statement": "나를 다스리는 기운인 관성이 3글자 이상이다. 『三命通會』 「論正官」은 관성이 온화하고 기품이 높다고 하고(官星愷悌貴氣軒昂), 「論偏官」은 편관의 성정이 범 같고 바람처럼 급하다고 한다(性情如虎急躁如風). 『命理約言』은 관성이 너무 많으면 식상으로 다스린다고 한다.",
+          "easy": "나를 다스리는 기운인 관성이 많은 사주예요. 옛 책은 이럴 때 온화하고 기품이 있다고 보면서도, 편관이 많으면 마음이 급해지기 쉽다고 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 내가 낳는 기운인 식상이 이 힘을 조절해 준다고 봐요. 하고 싶은 말과 생각을 밖으로 풀어내는 시간을 가지면 좋아요.",
+          "tags": [
+            "personality",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷五 「論正官」: 官星愷悌貴氣軒昂 · 「論偏官」: 性情如虎急躁如風"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看正官法」: 若官星太多，亦需食伤制之"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "personality-ten-god-inseong",
+        "title": "인성이 많다 (성격)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.tenGodGroups.inseong",
+          "op": "gte",
+          "value": 3
+        },
+        "then": {
+          "statement": "나를 돕는 기운인 인성이 3글자 이상이다. 『三命通會』 「論印綬」는 인수가 총명하고 지혜가 많으며 성품이 자애롭고, 말은 착하되 더디다고 한다(主聰明多智慧性慈恵語善良遲訥).",
+          "easy": "나를 돕는 기운인 인성이 많은 사주예요. 옛 책은 이럴 때 총명하고 마음이 너그러우며, 말은 신중하고 느린 편으로 봐요.",
+          "tags": [
+            "personality",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷五 「論印綬」: 主聰明多智慧性慈恵語善良遲訥"
           }
         ],
         "references": []

@@ -1,3 +1,4 @@
+import { REGULAR_GYEOKGUK, type RegularGyeokguk } from './chart-judgments';
 import {
   FIVE_ELEMENTS,
   STRENGTH_LEVELS,
@@ -40,6 +41,7 @@ export type RuleFactName =
   | 'chart.dayMaster.element'
   | 'chart.dayMaster.strength'
   | 'chart.yongsin.relation'
+  | 'chart.gyeokguk'
   | `chart.elements.${FiveElement}`
   | `chart.tenGodGroups.${TenGodGroup}`
   | LuckRuleFactName;
@@ -132,6 +134,12 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
     description:
       '억부 용신과 조후 용신의 관계 (T3.8). 억부가 보류(특수 구조·중화)이면 eokbu-held·eokbu-undecided',
   },
+  'chart.gyeokguk': {
+    kind: 'enum',
+    values: REGULAR_GYEOKGUK,
+    description:
+      '정격 격국 이름 (T3.6 취격). 학파 프로파일의 취격 기준·순서를 따르므로, 이 사실을 쓰는 카드는 학파 차이를 문장에 밝힌다 (FR-INT-07)',
+  },
   ...ELEMENT_FACTS,
   ...TEN_GOD_GROUP_FACTS,
   ...LUCK_FACTS,
@@ -143,6 +151,7 @@ export type RuleFacts = Readonly<
     Record<'chart.dayMaster.element', FiveElement> &
     Record<'chart.dayMaster.strength', StrengthLevel> &
     Record<'chart.yongsin.relation', YongsinRelation> &
+    Record<'chart.gyeokguk', RegularGyeokguk> &
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number> &
     Record<'luck.stem.role' | 'luck.branch.role', LuckRole> &

@@ -13,6 +13,7 @@ import { tenGodGroupOf } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
 import type { ChartAnalysis } from './analyze';
 import { elementDistribution } from './element-distribution';
+import { gyeokguk, type GyeokgukResult } from './gyeokguk';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
 import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
 
@@ -49,12 +50,14 @@ function elementCounts(pillars: FourPillars): Record<FiveElement, number> {
  * 오행은 천간·지지 겉 글자, 십신 묶음은 일간을 뺀 글자(지지는 정기 기준)로 센다.
  * 일간 강약은 넘긴 결과를 쓰고, 없으면 기본 설정(월지 본기)으로 판단한다 (T3.3).
  * 억부·조후 관계도 넘긴 비교 결과를 쓰고, 없으면 그 강약으로 비교한다 (T3.8).
+ * 격국도 넘긴 결과(프로파일의 취격 기준)를 쓰고, 없으면 그 강약과 기본 취격으로 정한다 (T5.3).
  */
 export function chartFacts(
   pillars: FourPillars,
   analysis: ChartAnalysis,
   strength: StrengthAnalysis = analyzeStrength(pillars),
   yongsin: YongsinComparison = compareYongsin(pillars, strength),
+  gyeokgukResult: GyeokgukResult = gyeokguk(pillars, strength),
 ): RuleFacts {
   const elements = elementCounts(pillars);
   const groups = tenGodGroupCounts(analysis);
@@ -63,6 +66,7 @@ export function chartFacts(
     'chart.dayMaster.element': stemAttributes(analysis.dayMaster).element,
     'chart.dayMaster.strength': strength.level,
     'chart.yongsin.relation': yongsin.relation,
+    'chart.gyeokguk': gyeokgukResult.gyeokguk,
     ...(Object.fromEntries(
       FIVE_ELEMENTS.map((element) => [`chart.elements.${element}`, elements[element]]),
     ) as Record<`chart.elements.${FiveElement}`, number>),

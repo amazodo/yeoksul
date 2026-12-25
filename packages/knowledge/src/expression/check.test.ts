@@ -158,10 +158,10 @@ describe('지금 규칙 카드 전체', () => {
     expect(failures).toEqual([]);
   });
 
-  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 13장 + 운 5장', () => {
+  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 구조 13장 + 성격 4장(T5.3) + 운 5장', () => {
     expect(cards.filter(isMissingRemedy)).toEqual([]);
     const caution = cards.filter((card) => card.then.caution === true);
-    expect(caution).toHaveLength(18);
+    expect(caution).toHaveLength(22);
     expect(caution.filter((card) => card.id.startsWith('luck-')).map((card) => card.id)).toEqual([
       'luck-role-gisin',
       'luck-role-gusin',

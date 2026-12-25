@@ -76,7 +76,13 @@ export function luckContextOf(result: CalculationResult, analysis: ChartAnalysis
   return {
     pillars: result.pillars,
     eokbu: judgment.yongsin.eokbu,
-    facts: chartFacts(result.pillars, analysis, judgment.strength, judgment.yongsin),
+    facts: chartFacts(
+      result.pillars,
+      analysis,
+      judgment.strength,
+      judgment.yongsin,
+      judgment.gyeokguk,
+    ),
     destructionVariant: profile.tableVariants['branch-destructions'],
   };
 }

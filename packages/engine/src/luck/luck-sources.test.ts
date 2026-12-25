@@ -82,7 +82,7 @@ describe('운 판단별 근거 (T4.9)', () => {
       return {
         pillars,
         eokbu: judgment.yongsin.eokbu,
-        base: chartFacts(pillars, analysis, judgment.strength, judgment.yongsin),
+        base: chartFacts(pillars, analysis, judgment.strength, judgment.yongsin, judgment.gyeokguk),
         variant: profile.tableVariants['branch-destructions'],
       };
     }),

@@ -72,7 +72,13 @@ export function yongsinReportOf(result: CalculationResult, analysis: ChartAnalys
   const judgment =
     comparison.judgments.find((item) => item.profileId === options.profileId) ??
     profileJudgmentOf(pillars, getSchoolProfile(options.profileId), timing);
-  const facts = chartFacts(pillars, analysis, judgment.strength, judgment.yongsin);
+  const facts = chartFacts(
+    pillars,
+    analysis,
+    judgment.strength,
+    judgment.yongsin,
+    judgment.gyeokguk,
+  );
   const [relationCard] = matchRuleCards(YONGSIN_CARDS, facts);
   return {
     judgment,
