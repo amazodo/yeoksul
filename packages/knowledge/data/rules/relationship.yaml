@@ -1,0 +1,63 @@
+# 관계 규칙 카드 (T5.4, FR-INT-01·06)
+# 근거: 『子平真詮』 「论妻子」(DV-D34, 算准网 293), 『命理約言』 卷一 「看六亲法二」(DV-D31, 算准网 930).
+# 옛 책은 남자 사주의 아내 자리(日支为妻)로 말했다. 여기서는 성별을 가르지 않고 일지를 배우자 자리로 읽는다.
+# 관계를 단정하지 않는다: 자리의 짜임과 옛 책의 경계만 옮기고, 결과는 사주 전체와 두 사람에게 달렸다고 쓴다 (PRD 7.3 관계 단정).
+kind: ruleCards
+id: relationship
+title: '관계 규칙'
+cards:
+  - id: relationship-spouse-palace-wealth-officer
+    title: '배우자 자리에 재성·관성'
+    school: common
+    confidence: low
+    when:
+      fact: chart.dayBranch.tenGod
+      op: in
+      value: [jeongjae, pyeonjae, jeonggwan, pyeongwan]
+    then:
+      statement: '일지(배우자 자리)에 재성이나 관성이 앉아 있다. 『子平真詮』 「论妻子」는 배우자 자리에 재·관이 앉으면 배우자가 어질고 귀하다고 하면서도(坐下财官，妻当贤贵), 재·관이 앉아도 좋지 않거나 상관·양인이 앉아도 오히려 좋은 경우가 있는 것은 월령 용신이 희기를 이루기 때문이라고 한다(此盖月令用神，配成喜忌). 옛 책은 남자 사주의 아내 자리로 말했지만 여기서는 배우자 자리로 읽는다.'
+      easy: '배우자 자리(일지)에 재성이나 관성이 앉아 있어요. 옛 책은 이럴 때 배우자가 어질고 반듯하기 쉽다고 보되, 사주 전체의 쓰임에 따라 달라진다고 해요.'
+      tags: [relationship, spouse-palace]
+    sources:
+      - { id: DV-D34, locator: '「论妻子」 以妻论之，坐下财官，妻当贤贵 · 此盖月令用神，配成喜忌' }
+      - { id: DV-D31, locator: '卷一 「看六亲法二」: 日支为妻' }
+  - id: relationship-spouse-palace-hurting-rob
+    title: '배우자 자리에 상관·겁재'
+    school: common
+    confidence: low
+    when: { fact: chart.dayBranch.tenGod, op: in, value: [sanggwan, geopjae] }
+    then:
+      statement: '일지(배우자 자리)에 상관이나 겁재가 앉아 있다(일간이 양간이면 이 겁재가 양인이다). 『子平真詮』 「论妻子」는 배우자 자리에 상관이나 양인이 앉으면 흉하다고 보지만(妻坐伤官，凶也 · 妻坐阳刃，凶也), 재격·살격이 이를 만나거나 일간이 약해 일지의 도움에 기대면 오히려 배우자가 안에서 돕는다고 한다(反主妻能内助). 옛 책은 남자 사주의 아내 자리로 말했지만 여기서는 배우자 자리로 읽는다.'
+      easy: '배우자 자리(일지)에 상관이나 겁재가 앉아 있어요. 옛 책은 이 자리를 조심스럽게 보면서도, 사주의 짜임에 따라 오히려 배우자가 든든한 짝이 된다고 해요.'
+      caution: true
+      remedy: '옛 책은 격이 맞으면 배우자가 안에서 돕는 짝이 된다고 봐요. 서로 돕는 역할을 함께 정해 보면 좋아요.'
+      tags: [relationship, spouse-palace]
+    sources:
+      - {
+          id: DV-D34,
+          locator: '「论妻子」 妻坐伤官，凶也 … 煞格逢之，可以制煞，反主妻能内助 · 妻坐阳刃，凶也',
+        }
+  - id: relationship-spouse-palace-favorable
+    title: '배우자 자리가 필요한 기운'
+    school: common
+    confidence: low
+    when: { fact: chart.dayBranch.role, op: in, value: [yongsin, huisin] }
+    then:
+      statement: '일지(배우자 자리)의 오행이 억부에서 용신이나 희신이다. 『命理約言』 「看六亲法二」는 일지를 아내 자리로 보는 옛 법을 이치 있다고 하고(日支为妻), 길신이 일지에 있으면 배우자의 힘을 입는다고 한다(吉神居日支 … 主受妻室之力). 억부 용신은 학파 설정에 따라 달라질 수 있다.'
+      easy: '배우자 자리(일지)의 기운이 사주에 필요한 기운이에요. 옛 책은 이럴 때 배우자의 도움을 받기 쉽다고 봐요.'
+      tags: [relationship, spouse-palace]
+    sources:
+      - { id: DV-D31, locator: '卷一 「看六亲法二」: 日支为妻 · 如吉神居日支 … 主受妻室之力' }
+  - id: relationship-spouse-palace-clashed
+    title: '배우자 자리가 충을 받는다'
+    school: common
+    confidence: low
+    when: { fact: chart.dayBranch.clashed, op: eq, value: true }
+    then:
+      statement: '일지(배우자 자리)가 원국의 다른 지지와 충한다. 『子平真詮』 「论妻子」는 배우자 자리가 쓸모 있어도 그 자리가 형충을 받으면 경계한다고 한다(妻宫有用而坐下刑冲). 충의 뜻은 일지 글자가 희신인지 기신인지에 따라 달라진다.'
+      easy: '배우자 자리(일지)를 흔드는 글자가 사주 안에 있어요. 옛 책은 이 자리가 흔들리면 관계에 마음을 더 쓰라고 봐요.'
+      caution: true
+      remedy: '흔들리는 자리일수록 서로의 생각을 자주 나누면 좋아요. 충의 뜻은 그 글자가 사주에 필요한 기운인지에 따라 달라져요.'
+      tags: [relationship, spouse-palace, clash]
+    sources:
+      - { id: DV-D34, locator: '「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲' }

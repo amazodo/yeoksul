@@ -3,17 +3,19 @@ import {
   NO_LUCK_FACTS,
   TEN_GOD_GROUPS,
   type FiveElement,
+  type LuckRole,
   type RuleFacts,
   type TenGod,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
 
-import { stemAttributes } from '../ganji/attributes';
+import { branchAttributes, stemAttributes } from '../ganji/attributes';
 import { tenGodGroupOf } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
 import type { ChartAnalysis } from './analyze';
 import { elementDistribution } from './element-distribution';
 import { gyeokguk, type GyeokgukResult } from './gyeokguk';
+import type { EokbuJudgment } from './special-structures';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
 import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
 
@@ -32,6 +34,26 @@ function tenGodGroupCounts(analysis: ChartAnalysis): Record<TenGodGroup, number>
   >;
   for (const tenGod of tenGodsWithoutDayMaster(analysis)) counts[tenGodGroupOf(tenGod)] += 1;
   return counts;
+}
+
+/** 오행이 억부에서 맡는 역할. 억부가 용신을 정하지 않았으면 none (운 역할과 같은 규칙, T4.7) */
+export function eokbuRoleOf(eokbu: EokbuJudgment, element: FiveElement): LuckRole {
+  if (eokbu.status !== 'decided') return 'none';
+  return eokbu.roles.find((item) => item.element === element)?.role ?? 'none';
+}
+
+/** 일지(배우자 자리) 사실: 정기 십신, 오행의 억부 역할, 원국 안의 충 (T5.4) */
+function dayBranchFacts(analysis: ChartAnalysis, yongsin: YongsinComparison) {
+  const day = analysis.pillars.find((pillar) => pillar.position === 'day');
+  if (day === undefined) throw new Error('일주가 없는 원국입니다');
+  const clashed = analysis.branchRelations.some(
+    (pair) => pair.positions.includes('day') && pair.relation.kind === 'clash',
+  );
+  return {
+    'chart.dayBranch.tenGod': day.branchTenGod,
+    'chart.dayBranch.role': eokbuRoleOf(yongsin.eokbu, branchAttributes(day.ganji.branch).element),
+    'chart.dayBranch.clashed': clashed,
+  } as const;
 }
 
 /** 오행별 천간·지지 겉 글자 수 (지장간 제외, 오행 막대의 '천간·지지' 보기와 같다) */
@@ -67,6 +89,7 @@ export function chartFacts(
     'chart.dayMaster.strength': strength.level,
     'chart.yongsin.relation': yongsin.relation,
     'chart.gyeokguk': gyeokgukResult.gyeokguk,
+    ...dayBranchFacts(analysis, yongsin),
     ...(Object.fromEntries(
       FIVE_ELEMENTS.map((element) => [`chart.elements.${element}`, elements[element]]),
     ) as Record<`chart.elements.${FiveElement}`, number>),

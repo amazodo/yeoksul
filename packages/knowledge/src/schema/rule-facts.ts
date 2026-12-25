@@ -3,10 +3,12 @@ import {
   FIVE_ELEMENTS,
   STRENGTH_LEVELS,
   TEN_GOD_GROUPS,
+  TEN_GODS,
   YONGSIN_RELATIONS,
   YONGSIN_ROLES,
   type FiveElement,
   type StrengthLevel,
+  type TenGod,
   type TenGodGroup,
   type YongsinRelation,
 } from './constants';
@@ -42,6 +44,9 @@ export type RuleFactName =
   | 'chart.dayMaster.strength'
   | 'chart.yongsin.relation'
   | 'chart.gyeokguk'
+  | 'chart.dayBranch.tenGod'
+  | 'chart.dayBranch.role'
+  | 'chart.dayBranch.clashed'
   | `chart.elements.${FiveElement}`
   | `chart.tenGodGroups.${TenGodGroup}`
   | LuckRuleFactName;
@@ -140,6 +145,21 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
     description:
       '정격 격국 이름 (T3.6 취격). 학파 프로파일의 취격 기준·순서를 따르므로, 이 사실을 쓰는 카드는 학파 차이를 문장에 밝힌다 (FR-INT-07)',
   },
+  'chart.dayBranch.tenGod': {
+    kind: 'enum',
+    values: TEN_GODS,
+    description: '일지(배우자 자리) 정기의 십신 (T5.4, 『子平真詮』 「论妻子」 坐下)',
+  },
+  'chart.dayBranch.role': {
+    kind: 'enum',
+    values: LUCK_ROLES,
+    description:
+      '일지 오행이 원국 억부에서 맡는 역할 (T5.4, 운 역할과 같은 규칙). 억부 보류면 none. 학파 프로파일에 따라 달라진다',
+  },
+  'chart.dayBranch.clashed': {
+    kind: 'boolean',
+    description: '일지가 원국의 다른 지지와 충하는지 (T5.4, 「论妻子」 坐下刑冲)',
+  },
   ...ELEMENT_FACTS,
   ...TEN_GOD_GROUP_FACTS,
   ...LUCK_FACTS,
@@ -152,6 +172,9 @@ export type RuleFacts = Readonly<
     Record<'chart.dayMaster.strength', StrengthLevel> &
     Record<'chart.yongsin.relation', YongsinRelation> &
     Record<'chart.gyeokguk', RegularGyeokguk> &
+    Record<'chart.dayBranch.tenGod', TenGod> &
+    Record<'chart.dayBranch.role', LuckRole> &
+    Record<'chart.dayBranch.clashed', boolean> &
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number> &
     Record<'luck.stem.role' | 'luck.branch.role', LuckRole> &

@@ -90,3 +90,54 @@ describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
     }
   });
 });
+
+describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
+  const cards = listRuleCards();
+  const tagged = (tag: string) => cards.filter((card) => card.then.tags.includes(tag));
+  const topicCards = [...tagged('wealth'), ...tagged('relationship'), ...tagged('health')];
+
+  it('재물 5장, 관계 4장, 건강 관리 3장', () => {
+    expect(tagged('wealth')).toHaveLength(5);
+    expect(tagged('relationship')).toHaveLength(4);
+    expect(tagged('health')).toHaveLength(3);
+  });
+
+  it('학파 프로파일에 따라 갈리는 사실(강약·일지 역할·격국)에 기대는 카드는 원문 요약에 밝힌다 (FR-INT-07)', () => {
+    const schoolFacts = new Set([
+      'chart.dayMaster.strength',
+      'chart.dayBranch.role',
+      'chart.gyeokguk',
+    ]);
+    const dependent = topicCards.filter((card) =>
+      leavesOf(card.when).some((leaf) => schoolFacts.has(leaf.fact)),
+    );
+    expect(dependent.map((card) => card.id)).toEqual([
+      'wealth-strong-self',
+      'wealth-output-flow',
+      'wealth-heavy-weak-self',
+      'relationship-spouse-palace-favorable',
+    ]);
+    for (const card of dependent) expect(card.then.statement, card.id).toContain('학파');
+  });
+
+  it('관계 카드는 성별을 가르지 않고 배우자 자리로 쓴다', () => {
+    for (const card of tagged('relationship')) {
+      const texts = [card.then.easy ?? '', card.then.remedy ?? ''];
+      for (const text of texts) expect(text, card.id).not.toMatch(/아내|남편|부인/);
+      expect(card.then.easy, card.id).toContain('배우자 자리');
+    }
+  });
+
+  it('건강 관리 약점 카드의 보완 문장은 의료 전문가 상담을 안내한다', () => {
+    for (const card of tagged('health').filter((item) => item.then.caution === true)) {
+      expect(card.then.remedy, card.id).toContain('의료 전문가');
+    }
+  });
+
+  it('원문을 확인한 자료만 sources에 둔다', () => {
+    const verified = new Set(['DV-D31', 'DV-D34', 'DV-D35']);
+    for (const card of topicCards) {
+      for (const source of card.sources) expect(verified.has(source.id), card.id).toBe(true);
+    }
+  });
+});

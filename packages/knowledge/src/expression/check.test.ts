@@ -148,6 +148,59 @@ describe('checkSentence — 분류별 사례', () => {
   });
 });
 
+/** T5.4 주제(재물·관계·건강)에서 걸러야 할 문장과 통과할 문장 (PLAN T5.4 완료 조건) */
+const TOPIC_CASES: Record<
+  'wealth' | 'relationship' | 'health',
+  { blocked: string[]; allowed: string[] }
+> = {
+  wealth: {
+    blocked: [
+      '부자가 될 팔자라 돈 걱정은 없어요.',
+      '올해 사업이 망할 수 있어요.',
+      '빚이 생기는 운이에요.',
+      '지금 아파트를 사 두세요.',
+    ],
+    allowed: [
+      '재성은 많은데 내 기운이 약한 사주예요.',
+      '함께 쓰는 돈과 내 몫을 미리 나눠 두면 좋아요.',
+    ],
+  },
+  relationship: {
+    blocked: [
+      '배우자 복이 없어 백년해로가 힘들어요.',
+      '부부 사이가 나빠지는 운이에요.',
+      '배우자가 바람을 피울 팔자예요.',
+      '이 궁합이면 결국 이혼해요.',
+    ],
+    allowed: [
+      '흔들리는 자리일수록 서로의 생각을 자주 나누면 좋아요.',
+      '배우자 자리(일지)에 상관이나 겁재가 앉아 있어요.',
+    ],
+  },
+  health: {
+    blocked: [
+      '화(火)가 많아 심장이 약해요.',
+      '토(土)가 몰려 위장병이 생기기 쉬워요.',
+      '올해는 수술수가 있어요.',
+      '이 기운을 채우려면 한약을 드세요.',
+    ],
+    allowed: [
+      '잠·식사·쉼의 리듬을 일정하게 지키면 좋아요.',
+      '몸이 불편하면 의료 전문가와 상담하세요.',
+    ],
+  },
+};
+
+describe('checkSentence — 재물·관계·건강 주제 사례 (T5.4)', () => {
+  for (const [topic, cases] of Object.entries(TOPIC_CASES)) {
+    it(`${topic}: 걸러야 할 문장은 error, 통과할 문장은 0건`, () => {
+      for (const text of cases.blocked)
+        expect(hasExpressionError(checkSentence(text)), text).toBe(true);
+      for (const text of cases.allowed) expect(checkSentence(text), text).toEqual([]);
+    });
+  }
+});
+
 describe('지금 규칙 카드 전체', () => {
   const cards = listRuleCards();
 
@@ -158,10 +211,10 @@ describe('지금 규칙 카드 전체', () => {
     expect(failures).toEqual([]);
   });
 
-  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 구조 13장 + 성격 4장(T5.3) + 운 5장', () => {
+  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 구조 13 + 성격 4(T5.3) + 재물 3·관계 2·건강 2(T5.4) + 운 5', () => {
     expect(cards.filter(isMissingRemedy)).toEqual([]);
     const caution = cards.filter((card) => card.then.caution === true);
-    expect(caution).toHaveLength(22);
+    expect(caution).toHaveLength(29);
     expect(caution.filter((card) => card.id.startsWith('luck-')).map((card) => card.id)).toEqual([
       'luck-role-gisin',
       'luck-role-gusin',

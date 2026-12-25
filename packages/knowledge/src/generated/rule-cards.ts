@@ -855,6 +855,196 @@ export const RULE_CARDS: RuleCardDocument[] = [
   },
   {
     "kind": "ruleCards",
+    "id": "health",
+    "title": "건강 관리 규칙",
+    "cards": [
+      {
+        "id": "health-elements-balanced",
+        "title": "오행이 고루 있다 (건강 관리)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.elements.wood",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.elements.wood",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "lte",
+              "value": 3
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "lte",
+              "value": 3
+            }
+          ]
+        },
+        "then": {
+          "statement": "오행 다섯이 모두 있고 어느 것도 4글자 이상으로 몰리지 않았다. 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 글자 수로만 본 조화라 신뢰도를 낮게 둔다. 몸의 상태는 의료 전문가가 판단한다.",
+          "easy": "다섯 기운이 고루 있어요. 옛 책은 오행이 조화로우면 탈이 적다고 봐요. 지금의 생활 리듬을 꾸준히 이어 가면 좋아요.",
+          "tags": [
+            "health",
+            "five-elements"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「疾病論」 五行和者，一世無災"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "health-element-crowded",
+        "title": "한 오행이 몰려 있다 (건강 관리)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "any": [
+            {
+              "fact": "chart.elements.wood",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "gte",
+              "value": 4
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "gte",
+              "value": 4
+            }
+          ]
+        },
+        "then": {
+          "statement": "한 오행이 4글자 이상으로 몰려 있다. 『滴天髓』 「疾病論」은 오행이 조화로우면 탈이 적고(五行和者，一世無災) 혈기가 어지러우면 평생 탈이 잦다고 한다(血氣亂者，平生多疾). 같은 장의 장부·병증 대목은 의료 판단이 되므로 옮기지 않는다.",
+          "easy": "한 기운이 크게 몰린 사주예요. 옛 책은 기운이 한쪽으로 치우치면 몸의 균형도 흐트러지기 쉽다고 봐요.",
+          "caution": true,
+          "remedy": "잠·식사·쉼의 리듬을 일정하게 지키면 좋아요. 몸이 불편하면 의료 전문가와 상담하세요.",
+          "tags": [
+            "health",
+            "five-elements",
+            "excess"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「疾病論」 五行和者，一世無災 · 血氣亂者，平生多疾"
+          }
+        ],
+        "references": [],
+        "note": "보완 문장은 의료 판단 금지(PRD 7.3)에 따라 생활 습관과 전문가 상담 안내로만 쓴다"
+      },
+      {
+        "id": "health-element-missing",
+        "title": "없는 오행이 있다 (건강 관리)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "any": [
+            {
+              "fact": "chart.elements.wood",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "fact": "chart.elements.fire",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "fact": "chart.elements.earth",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "fact": "chart.elements.metal",
+              "op": "eq",
+              "value": 0
+            },
+            {
+              "fact": "chart.elements.water",
+              "op": "eq",
+              "value": 0
+            }
+          ]
+        },
+        "then": {
+          "statement": "오행 가운데 원국에 없는 것이 있다. 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 없는 오행이 있으면 이 조화가 덜하다고 읽는다. 같은 장의 장부·병증 대목은 의료 판단이 되므로 옮기지 않는다.",
+          "easy": "다섯 기운 가운데 비어 있는 기운이 있어요. 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.",
+          "caution": true,
+          "remedy": "한쪽으로 치우치지 않게 잠·식사·움직임을 고르게 챙기면 좋아요. 몸이 불편하면 의료 전문가와 상담하세요.",
+          "tags": [
+            "health",
+            "five-elements",
+            "missing"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「疾病論」 五行和者，一世無災"
+          }
+        ],
+        "references": [],
+        "note": "없는 오행을 조화가 덜한 것으로 읽는 것은 원문 문장을 뒤집어 읽은 것이라 신뢰도를 낮게 둔다"
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
     "id": "luck-interaction",
     "title": "운과 원국의 상호작용",
     "cards": [
@@ -1784,6 +1974,357 @@ export const RULE_CARDS: RuleCardDocument[] = [
           {
             "id": "DV-D29",
             "locator": "卷五 「論印綬」: 主聰明多智慧性慈恵語善良遲訥"
+          }
+        ],
+        "references": []
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
+    "id": "relationship",
+    "title": "관계 규칙",
+    "cards": [
+      {
+        "id": "relationship-spouse-palace-wealth-officer",
+        "title": "배우자 자리에 재성·관성",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.dayBranch.tenGod",
+          "op": "in",
+          "value": [
+            "jeongjae",
+            "pyeonjae",
+            "jeonggwan",
+            "pyeongwan"
+          ]
+        },
+        "then": {
+          "statement": "일지(배우자 자리)에 재성이나 관성이 앉아 있다. 『子平真詮』 「论妻子」는 배우자 자리에 재·관이 앉으면 배우자가 어질고 귀하다고 하면서도(坐下财官，妻当贤贵), 재·관이 앉아도 좋지 않거나 상관·양인이 앉아도 오히려 좋은 경우가 있는 것은 월령 용신이 희기를 이루기 때문이라고 한다(此盖月令用神，配成喜忌). 옛 책은 남자 사주의 아내 자리로 말했지만 여기서는 배우자 자리로 읽는다.",
+          "easy": "배우자 자리(일지)에 재성이나 관성이 앉아 있어요. 옛 책은 이럴 때 배우자가 어질고 반듯하기 쉽다고 보되, 사주 전체의 쓰임에 따라 달라진다고 해요.",
+          "tags": [
+            "relationship",
+            "spouse-palace"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论妻子」 以妻论之，坐下财官，妻当贤贵 · 此盖月令用神，配成喜忌"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看六亲法二」: 日支为妻"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "relationship-spouse-palace-hurting-rob",
+        "title": "배우자 자리에 상관·겁재",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.dayBranch.tenGod",
+          "op": "in",
+          "value": [
+            "sanggwan",
+            "geopjae"
+          ]
+        },
+        "then": {
+          "statement": "일지(배우자 자리)에 상관이나 겁재가 앉아 있다(일간이 양간이면 이 겁재가 양인이다). 『子平真詮』 「论妻子」는 배우자 자리에 상관이나 양인이 앉으면 흉하다고 보지만(妻坐伤官，凶也 · 妻坐阳刃，凶也), 재격·살격이 이를 만나거나 일간이 약해 일지의 도움에 기대면 오히려 배우자가 안에서 돕는다고 한다(反主妻能内助). 옛 책은 남자 사주의 아내 자리로 말했지만 여기서는 배우자 자리로 읽는다.",
+          "easy": "배우자 자리(일지)에 상관이나 겁재가 앉아 있어요. 옛 책은 이 자리를 조심스럽게 보면서도, 사주의 짜임에 따라 오히려 배우자가 든든한 짝이 된다고 해요.",
+          "caution": true,
+          "remedy": "옛 책은 격이 맞으면 배우자가 안에서 돕는 짝이 된다고 봐요. 서로 돕는 역할을 함께 정해 보면 좋아요.",
+          "tags": [
+            "relationship",
+            "spouse-palace"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论妻子」 妻坐伤官，凶也 … 煞格逢之，可以制煞，反主妻能内助 · 妻坐阳刃，凶也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "relationship-spouse-palace-favorable",
+        "title": "배우자 자리가 필요한 기운",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.dayBranch.role",
+          "op": "in",
+          "value": [
+            "yongsin",
+            "huisin"
+          ]
+        },
+        "then": {
+          "statement": "일지(배우자 자리)의 오행이 억부에서 용신이나 희신이다. 『命理約言』 「看六亲法二」는 일지를 아내 자리로 보는 옛 법을 이치 있다고 하고(日支为妻), 길신이 일지에 있으면 배우자의 힘을 입는다고 한다(吉神居日支 … 主受妻室之力). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "배우자 자리(일지)의 기운이 사주에 필요한 기운이에요. 옛 책은 이럴 때 배우자의 도움을 받기 쉽다고 봐요.",
+          "tags": [
+            "relationship",
+            "spouse-palace"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看六亲法二」: 日支为妻 · 如吉神居日支 … 主受妻室之力"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "relationship-spouse-palace-clashed",
+        "title": "배우자 자리가 충을 받는다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "chart.dayBranch.clashed",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "일지(배우자 자리)가 원국의 다른 지지와 충한다. 『子平真詮』 「论妻子」는 배우자 자리가 쓸모 있어도 그 자리가 형충을 받으면 경계한다고 한다(妻宫有用而坐下刑冲). 충의 뜻은 일지 글자가 희신인지 기신인지에 따라 달라진다.",
+          "easy": "배우자 자리(일지)를 흔드는 글자가 사주 안에 있어요. 옛 책은 이 자리가 흔들리면 관계에 마음을 더 쓰라고 봐요.",
+          "caution": true,
+          "remedy": "흔들리는 자리일수록 서로의 생각을 자주 나누면 좋아요. 충의 뜻은 그 글자가 사주에 필요한 기운인지에 따라 달라져요.",
+          "tags": [
+            "relationship",
+            "spouse-palace",
+            "clash"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲"
+          }
+        ],
+        "references": []
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
+    "id": "wealth",
+    "title": "재물 규칙",
+    "cards": [
+      {
+        "id": "wealth-strong-self",
+        "title": "일간이 강하고 재성이 있다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.dayMaster.strength",
+              "op": "eq",
+              "value": "strong"
+            },
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.tenGodGroups.siksang",
+              "op": "eq",
+              "value": 0
+            }
+          ]
+        },
+        "then": {
+          "statement": "일간이 강하고 재성이 있다. 『命理約言』 「看偏正財法」은 재를 볼 때 일간의 강약이 먼저라, 일간이 강하면 재를 돕고 약하면 일간을 도와야 한다고 하고(日干强，则当扶财，日干弱，则当扶日), 근원이 멀고 흐름이 길면 써도 걱정할 것이 없다고 한다(源远流长，挥霍岂忧睥睨). 강약 판단은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "내 기운이 강하고 재성도 있는 사주예요. 옛 책은 이럴 때 재물을 감당할 힘이 있다고 보고, 바탕이 든든하면 쓰는 일에도 걱정이 적다고 봐요.",
+          "tags": [
+            "wealth",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看偏正財法」: 日干强，则当扶财，日干弱，则当扶日 · 源远流长，挥霍岂忧睥睨"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "wealth-output-flow",
+        "title": "식상이 재성을 낳는 흐름",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.dayMaster.strength",
+              "op": "eq",
+              "value": "strong"
+            },
+            {
+              "fact": "chart.tenGodGroups.siksang",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        "then": {
+          "statement": "일간이 강하고 식상과 재성이 함께 있다. 『子平真詮』 「论财」는 재가 식신의 생을 받고 일간이 강하면 정이 있다고 하고(有财用食生者，身强而不露官，略带一位比劫，益觉有情), 「论食神」은 식신이 정재를 낳아 반긴다고 한다(以其能生正财，所以喜之). 강약 판단은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "내 기운이 강하고, 식상이 재성을 낳는 흐름이 있어요. 옛 책은 이 흐름을 정이 있다고 반겨요. 솜씨와 재주로 재물을 만드는 쪽으로 읽기도 해요.",
+          "tags": [
+            "wealth",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论财」 有财用食生者，身强而不露官，略带一位比劫，益觉有情"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论食神」 食神本属泄气，以其能生正财，所以喜之"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "식상생재를 솜씨로 재물을 만드는 성향으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "wealth-heavy-weak-self",
+        "title": "재성이 많고 일간이 약하다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "fact": "chart.dayMaster.strength",
+              "op": "eq",
+              "value": "weak"
+            }
+          ]
+        },
+        "then": {
+          "statement": "재성이 3글자 이상인데 일간이 약하다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 하고(日干弱，则当扶日), 재가 너무 왕해 비겁을 쓰는 것은 재를 나누려는 것이 아니라 일간을 돕기 위해서라고 한다(财神太旺，而用比劫，盖爱其助主，非取其分财). 힘이 약하면 지키기 어렵다고도 한다(力微势弱，扃钥何难劫夺乎). 강약 판단은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "재성은 많은데 내 기운이 약한 사주예요. 옛 책은 이럴 때 들어온 재물을 지키기 어렵기 쉽다고 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 나와 같은 기운(비겁)이 나를 도와 재물을 감당하게 해 준다고 봐요. 혼자 다 맡기보다 믿을 만한 사람과 나누어 맡으면 좋아요.",
+          "tags": [
+            "wealth",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看偏正財法」: 日干弱，则当扶日 · 财神太旺，而用比劫，盖爱其助主，非取其分财 · 力微势弱，扃钥何难劫夺乎"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "wealth-light-output",
+        "title": "재성이 가볍고 식상이 있다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "lte",
+              "value": 1
+            },
+            {
+              "fact": "chart.tenGodGroups.siksang",
+              "op": "gte",
+              "value": 1
+            }
+          ]
+        },
+        "then": {
+          "statement": "재성이 1글자 이하이고 식상이 있다. 『命理約言』 「看偏正財法」은 재가 너무 약하면 식상을 써서 재를 낳게 하되, 일간의 기운이 새는 것을 막아야 한다고 한다(财神太衰，而用食伤，虽籍其生财，亦防其泄主).",
+          "easy": "재성은 적지만 식상이 있어요. 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.",
+          "caution": true,
+          "remedy": "다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요. 일하는 만큼 쉬는 때도 챙기면 좋아요.",
+          "tags": [
+            "wealth",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看偏正財法」: 财神太衰，而用食伤，虽籍其生财，亦防其泄主"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "wealth-rivals",
+        "title": "비겁이 많고 재성이 가볍다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "chart.tenGodGroups.bigeop",
+              "op": "gte",
+              "value": 3
+            },
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "gte",
+              "value": 1
+            },
+            {
+              "fact": "chart.tenGodGroups.jaeseong",
+              "op": "lte",
+              "value": 2
+            }
+          ]
+        },
+        "then": {
+          "statement": "비겁이 3글자 이상이고 재성은 1~2글자로 가볍다. 『子平真詮』 「论阳刃」은 양인을 내 정재를 빼앗는 신이라 하고(阳刃者，劫我正财之神), 「论财」는 재가 가볍고 겁이 드러나면 부득이 상관을 쓴다고 한다(财轻透劫，不得己而用之). 「论建禄月劫」은 겁을 재로 바꾸면 빼어나다고 한다(化劫为财).",
+          "easy": "나와 같은 기운이 많고 재성은 가벼운 사주예요. 옛 책은 이럴 때 같은 기운이 재물을 나누어 가져가기 쉽다고 봐요.",
+          "caution": true,
+          "remedy": "옛 책은 식상이 그 기운을 재물로 바꿔 준다고 봐요. 함께 쓰는 돈과 내 몫을 미리 나눠 두면 좋아요.",
+          "tags": [
+            "wealth",
+            "ten-gods"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论阳刃」 阳刃者，劫我正财之神"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论财」 盖伤官本非美物，财轻透劫，不得己而用之"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 至于化劫为财，与化劫为生，尤为秀气"
           }
         ],
         "references": []

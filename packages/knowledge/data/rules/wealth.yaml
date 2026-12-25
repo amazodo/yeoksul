@@ -1,0 +1,100 @@
+# 재물 규칙 카드 (T5.4, FR-INT-01·06)
+# 근거: 『命理約言』 卷一 「看偏正財法」(DV-D31, 算准网 924), 『子平真詮』 「论财」·「论食神」·「论阳刃」·「论建禄月劫」(DV-D34).
+# 재물의 양이나 투자 시기를 말하지 않고, 재성과 일간 강약의 짜임만 옛 책의 말로 옮긴다 (PRD 7.3 재무 권유).
+kind: ruleCards
+id: wealth
+title: '재물 규칙'
+cards:
+  - id: wealth-strong-self
+    title: '일간이 강하고 재성이 있다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.dayMaster.strength, op: eq, value: strong }
+        - { fact: chart.tenGodGroups.jaeseong, op: gte, value: 1 }
+        - { fact: chart.tenGodGroups.siksang, op: eq, value: 0 }
+    then:
+      statement: '일간이 강하고 재성이 있다. 『命理約言』 「看偏正財法」은 재를 볼 때 일간의 강약이 먼저라, 일간이 강하면 재를 돕고 약하면 일간을 도와야 한다고 하고(日干强，则当扶财，日干弱，则当扶日), 근원이 멀고 흐름이 길면 써도 걱정할 것이 없다고 한다(源远流长，挥霍岂忧睥睨). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '내 기운이 강하고 재성도 있는 사주예요. 옛 책은 이럴 때 재물을 감당할 힘이 있다고 보고, 바탕이 든든하면 쓰는 일에도 걱정이 적다고 봐요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - {
+          id: DV-D31,
+          locator: '卷一 「看偏正財法」: 日干强，则当扶财，日干弱，则当扶日 · 源远流长，挥霍岂忧睥睨',
+        }
+  - id: wealth-output-flow
+    title: '식상이 재성을 낳는 흐름'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.dayMaster.strength, op: eq, value: strong }
+        - { fact: chart.tenGodGroups.siksang, op: gte, value: 1 }
+        - { fact: chart.tenGodGroups.jaeseong, op: gte, value: 1 }
+    then:
+      statement: '일간이 강하고 식상과 재성이 함께 있다. 『子平真詮』 「论财」는 재가 식신의 생을 받고 일간이 강하면 정이 있다고 하고(有财用食生者，身强而不露官，略带一位比劫，益觉有情), 「论食神」은 식신이 정재를 낳아 반긴다고 한다(以其能生正财，所以喜之). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '내 기운이 강하고, 식상이 재성을 낳는 흐름이 있어요. 옛 책은 이 흐름을 정이 있다고 반겨요. 솜씨와 재주로 재물을 만드는 쪽으로 읽기도 해요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D34, locator: '「论财」 有财用食生者，身强而不露官，略带一位比劫，益觉有情' }
+      - { id: DV-D34, locator: '「论食神」 食神本属泄气，以其能生正财，所以喜之' }
+    references:
+      - {
+          id: SJ-B27,
+          note: '식상생재를 솜씨로 재물을 만드는 성향으로 풀어 읽는 방식 (원문 미확인)',
+        }
+  - id: wealth-heavy-weak-self
+    title: '재성이 많고 일간이 약하다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: gte, value: 3 }
+        - { fact: chart.dayMaster.strength, op: eq, value: weak }
+    then:
+      statement: '재성이 3글자 이상인데 일간이 약하다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 하고(日干弱，则当扶日), 재가 너무 왕해 비겁을 쓰는 것은 재를 나누려는 것이 아니라 일간을 돕기 위해서라고 한다(财神太旺，而用比劫，盖爱其助主，非取其分财). 힘이 약하면 지키기 어렵다고도 한다(力微势弱，扃钥何难劫夺乎). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재성은 많은데 내 기운이 약한 사주예요. 옛 책은 이럴 때 들어온 재물을 지키기 어렵기 쉽다고 봐요.'
+      caution: true
+      remedy: '옛 책은 나와 같은 기운(비겁)이 나를 도와 재물을 감당하게 해 준다고 봐요. 혼자 다 맡기보다 믿을 만한 사람과 나누어 맡으면 좋아요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - {
+          id: DV-D31,
+          locator: '卷一 「看偏正財法」: 日干弱，则当扶日 · 财神太旺，而用比劫，盖爱其助主，非取其分财 · 力微势弱，扃钥何难劫夺乎',
+        }
+  - id: wealth-light-output
+    title: '재성이 가볍고 식상이 있다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: lte, value: 1 }
+        - { fact: chart.tenGodGroups.siksang, op: gte, value: 1 }
+    then:
+      statement: '재성이 1글자 이하이고 식상이 있다. 『命理約言』 「看偏正財法」은 재가 너무 약하면 식상을 써서 재를 낳게 하되, 일간의 기운이 새는 것을 막아야 한다고 한다(财神太衰，而用食伤，虽籍其生财，亦防其泄主).'
+      easy: '재성은 적지만 식상이 있어요. 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.'
+      caution: true
+      remedy: '다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요. 일하는 만큼 쉬는 때도 챙기면 좋아요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D31, locator: '卷一 「看偏正財法」: 财神太衰，而用食伤，虽籍其生财，亦防其泄主' }
+  - id: wealth-rivals
+    title: '비겁이 많고 재성이 가볍다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.bigeop, op: gte, value: 3 }
+        - { fact: chart.tenGodGroups.jaeseong, op: gte, value: 1 }
+        - { fact: chart.tenGodGroups.jaeseong, op: lte, value: 2 }
+    then:
+      statement: '비겁이 3글자 이상이고 재성은 1~2글자로 가볍다. 『子平真詮』 「论阳刃」은 양인을 내 정재를 빼앗는 신이라 하고(阳刃者，劫我正财之神), 「论财」는 재가 가볍고 겁이 드러나면 부득이 상관을 쓴다고 한다(财轻透劫，不得己而用之). 「论建禄月劫」은 겁을 재로 바꾸면 빼어나다고 한다(化劫为财).'
+      easy: '나와 같은 기운이 많고 재성은 가벼운 사주예요. 옛 책은 이럴 때 같은 기운이 재물을 나누어 가져가기 쉽다고 봐요.'
+      caution: true
+      remedy: '옛 책은 식상이 그 기운을 재물로 바꿔 준다고 봐요. 함께 쓰는 돈과 내 몫을 미리 나눠 두면 좋아요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D34, locator: '「论阳刃」 阳刃者，劫我正财之神' }
+      - { id: DV-D34, locator: '「论财」 盖伤官本非美物，财轻透劫，不得己而用之' }
+      - { id: DV-D34, locator: '「论建禄月劫」 至于化劫为财，与化劫为生，尤为秀气' }

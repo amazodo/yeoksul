@@ -16,6 +16,7 @@ import {
   type Stem,
 } from '@yeoksul/knowledge';
 
+import { eokbuRoleOf } from '../chart/facts';
 import type { EokbuJudgment } from '../chart/special-structures';
 import { branchAttributes, stemAttributes } from '../ganji/attributes';
 import {
@@ -78,8 +79,7 @@ function knownPillarsOf(pillars: FourPillars): [PillarPosition, Ganji][] {
 
 /** 오행이 억부에서 맡는 역할. 억부가 용신을 정하지 않았으면 none */
 export function luckRoleOf(eokbu: EokbuJudgment, element: FiveElement): LuckRole {
-  if (eokbu.status !== 'decided') return 'none';
-  return eokbu.roles.find((item) => item.element === element)?.role ?? 'none';
+  return eokbuRoleOf(eokbu, element);
 }
 
 /** 묶음이 같은지 (종류·오행) */
