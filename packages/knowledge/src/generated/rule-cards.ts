@@ -592,6 +592,425 @@ export const RULE_CARDS: RuleCardDocument[] = [
   },
   {
     "kind": "ruleCards",
+    "id": "luck-interaction",
+    "title": "운과 원국의 상호작용",
+    "cards": [
+      {
+        "id": "luck-role-yongsin",
+        "title": "운이 용신 오행이다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "any": [
+            {
+              "fact": "luck.stem.role",
+              "op": "eq",
+              "value": "yongsin"
+            },
+            {
+              "fact": "luck.branch.role",
+              "op": "eq",
+              "value": "yongsin"
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간이나 지지가 원국의 용신 오행이다. 『子平真詮』은 운을 보는 법이 명을 보는 법과 같아서 운의 간지를 팔자의 희기에 맞춰 본다고 하고, 용신을 돕는 운을 좋은 운으로 든다.",
+          "easy": "이 운에는 사주에 가장 필요한 기운이 들어와요.",
+          "tags": [
+            "luck",
+            "yongsin"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 论运与看命无二法也 · 皆美运也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-role-huisin",
+        "title": "운이 희신 오행이다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "any": [
+            {
+              "fact": "luck.stem.role",
+              "op": "eq",
+              "value": "huisin"
+            },
+            {
+              "fact": "luck.branch.role",
+              "op": "eq",
+              "value": "huisin"
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간이나 지지가 용신을 돕는 희신 오행이다. 용신 쪽을 거드는 운이라 좋은 운으로 본다.",
+          "easy": "이 운에는 필요한 기운을 거드는 기운이 들어와요.",
+          "tags": [
+            "luck",
+            "huisin"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 以运之干，配八字之喜忌 · 皆美运也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-role-gisin",
+        "title": "운이 기신 오행이다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "any": [
+            {
+              "fact": "luck.stem.role",
+              "op": "eq",
+              "value": "gisin"
+            },
+            {
+              "fact": "luck.branch.role",
+              "op": "eq",
+              "value": "gisin"
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간이나 지지가 원국의 기신 오행이다. 『子平真詮』은 팔자의 희기를 거스르는 운을 나쁜 운으로 든다. 원국에서 그 기운을 막아 주는 글자가 있는지 함께 본다.",
+          "easy": "이 운에는 사주가 꺼리는 기운이 들어와요. 조심할 부분을 미리 살펴보면 좋아요.",
+          "tags": [
+            "luck",
+            "gisin"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 我逆而施之者是也 · 皆败运也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-role-gusin",
+        "title": "운이 구신 오행이다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "any": [
+            {
+              "fact": "luck.stem.role",
+              "op": "eq",
+              "value": "gusin"
+            },
+            {
+              "fact": "luck.branch.role",
+              "op": "eq",
+              "value": "gusin"
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간이나 지지가 기신을 돕는 구신 오행이다. 기신 쪽을 거드는 운이라 나쁜 운 쪽으로 본다.",
+          "easy": "이 운에는 꺼리는 기운을 거드는 기운이 들어와요.",
+          "tags": [
+            "luck",
+            "gusin"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 以运之干，配八字之喜忌 · 皆败运也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-role-hansin",
+        "title": "운이 한신 오행이다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "any": [
+            {
+              "fact": "luck.stem.role",
+              "op": "eq",
+              "value": "hansin"
+            },
+            {
+              "fact": "luck.branch.role",
+              "op": "eq",
+              "value": "hansin"
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간이나 지지가 용신·기신 어느 쪽에도 크게 기울지 않는 한신 오행이다. 이 글자만으로는 운의 좋고 나쁨이 크게 갈리지 않고, 원국 글자와의 합·충을 함께 본다.",
+          "easy": "이 운의 기운은 좋고 나쁨이 뚜렷하지 않아요.",
+          "tags": [
+            "luck",
+            "hansin"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 以运之干，配八字之喜忌"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-role-split",
+        "title": "운의 천간과 지지가 갈린다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "any": [
+            {
+              "all": [
+                {
+                  "fact": "luck.stem.role",
+                  "op": "in",
+                  "value": [
+                    "yongsin",
+                    "huisin"
+                  ]
+                },
+                {
+                  "fact": "luck.branch.role",
+                  "op": "in",
+                  "value": [
+                    "gisin",
+                    "gusin"
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "fact": "luck.stem.role",
+                  "op": "in",
+                  "value": [
+                    "gisin",
+                    "gusin"
+                  ]
+                },
+                {
+                  "fact": "luck.branch.role",
+                  "op": "in",
+                  "value": [
+                    "yongsin",
+                    "huisin"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "운의 천간과 지지가 한쪽은 용신 쪽, 한쪽은 기신 쪽이다. 『子平真詮』은 천간은 드러나 움직이고 지지는 고요히 쓰임을 기다린다고 하여 천간과 지지의 희기를 따로 본다. 두 글자를 나눠 읽는다.",
+          "easy": "이 운은 앞뒤 기운이 서로 달라요. 좋은 면과 조심할 면을 나눠서 봐요.",
+          "tags": [
+            "luck",
+            "stem-branch"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论喜忌干支有别」(27) 干主天，动而有为"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-clash-day",
+        "title": "운의 지지가 일지와 충한다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "luck.clash.day",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "운의 지지가 일간이 앉은 일지와 충한다. 충은 두 글자가 부딪히는 것이라, 『滴天髓』은 충과 싸움은 어느 쪽이 꺾이는지를 본다고 한다. 일지 글자가 희신인지 기신인지에 따라 뜻이 달라진다.",
+          "easy": "이 운에는 내 자리를 흔드는 기운이 들어와요. 변화가 생기기 쉬운 때예요.",
+          "tags": [
+            "luck",
+            "clash"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 衝戰視其孰降"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 以运之干，配八字之喜忌"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-clash-month",
+        "title": "운의 지지가 월지(월령)와 충한다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "luck.clash.month",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "운의 지지가 월지와 충한다. 『子平真詮』은 용신을 월령에서 찾으므로, 월령이 충을 받으면 격과 용신의 바탕이 흔들릴 수 있다. 어느 쪽이 꺾이는지는 원국 전체의 힘으로 본다.",
+          "easy": "이 운은 사주의 중심 자리를 흔들어요. 큰 흐름이 바뀔 수 있는 때예요.",
+          "tags": [
+            "luck",
+            "clash",
+            "month"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论用神」 八字用神，专求月令"
+          },
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 衝戰視其孰降"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-combination-day-master",
+        "title": "운의 천간이 일간과 합한다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "luck.combination.dayMaster",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "운의 천간이 일간과 합한다. 합은 서로 끌어당겨 묶이는 것이라, 『滴天髓』은 합은 어느 쪽이 더 절실한지를 본다고 한다. 합으로 생기는 오행이 용신 쪽인지 함께 본다.",
+          "easy": "이 운에는 나와 끌어당기는 기운이 들어와요. 새로운 인연이나 묶임이 생기기 쉬워요.",
+          "tags": [
+            "luck",
+            "combination"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 和好視其孰切"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-group",
+        "title": "운의 지지가 원국과 삼합·방합을 이룬다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "luck.group",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "운의 지지가 원국의 두 지지와 만나 삼합이나 방합을 갖춘다. 그 오행의 힘이 크게 늘어나므로, 그 오행이 용신 쪽인지 기신 쪽인지가 이 운의 성격을 크게 좌우한다.",
+          "easy": "이 운이 들어오면 사주의 한 기운이 크게 뭉쳐요.",
+          "tags": [
+            "luck",
+            "combination",
+            "group"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D29",
+            "locator": "卷二 「論支元三合」"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」(25) 以运之干，配八字之喜忌"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-versus-clash",
+        "title": "세운이 대운과 충한다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "luck.versus.clash",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "그해 세운이 지금 대운과 천간이나 지지에서 충한다. 『滴天髓』은 길흉이 운에 달렸고 세에 더욱 달렸다고 하며, 운과 세가 부딪히면 어느 쪽이 꺾이는지를 본다. 꺾이는 쪽이 용신 쪽인지 기신 쪽인지로 그해를 읽는다.",
+          "easy": "올해의 기운이 지금 10년 운과 부딪혀요. 변화가 큰 해가 되기 쉬워요.",
+          "tags": [
+            "luck",
+            "clash",
+            "seun"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 休咎係乎運，尤係乎歲 · 衝戰視其孰降"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "luck-versus-combination",
+        "title": "세운이 대운과 합한다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "fact": "luck.versus.combination",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "그해 세운이 지금 대운과 천간 합이나 지지 육합을 이룬다. 『滴天髓』은 운과 세가 화합하면 어느 쪽이 더 절실한지를 본다. 합으로 생기는 오행이 용신 쪽이면 돕고, 기신 쪽이면 해롭다.",
+          "easy": "올해의 기운이 지금 10년 운과 손을 잡아요.",
+          "tags": [
+            "luck",
+            "combination",
+            "seun"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 和好視其孰切"
+          }
+        ],
+        "references": []
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
     "id": "yongsin-comparison",
     "title": "억부·조후 용신 비교",
     "cards": [

@@ -82,7 +82,7 @@ describe('억부·조후 관계', () => {
 });
 
 describe('설명 규칙 카드 (yongsin-comparison)', () => {
-  const cards = listRuleCards().filter((card) => card.then.tags.includes('yongsin'));
+  const cards = listRuleCards().filter((card) => card.id.startsWith('yongsin-relation-'));
 
   it('관계마다 카드가 하나씩 있고, 카드마다 근거 자료 ID가 있다', () => {
     expect(cards).toHaveLength(YONGSIN_RELATIONS.length);

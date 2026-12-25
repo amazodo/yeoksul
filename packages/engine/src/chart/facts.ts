@@ -1,5 +1,6 @@
 import {
   FIVE_ELEMENTS,
+  NO_LUCK_FACTS,
   TEN_GOD_GROUPS,
   type FiveElement,
   type RuleFacts,
@@ -68,5 +69,6 @@ export function chartFacts(
     ...(Object.fromEntries(
       TEN_GOD_GROUPS.map((group) => [`chart.tenGodGroups.${group}`, groups[group]]),
     ) as Record<`chart.tenGodGroups.${TenGodGroup}`, number>),
+    ...NO_LUCK_FACTS,
   };
 }

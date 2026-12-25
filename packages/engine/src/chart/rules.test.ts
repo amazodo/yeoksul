@@ -1,4 +1,4 @@
-import type { Condition } from '@yeoksul/knowledge';
+import { NO_LUCK_FACTS, type Condition } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
@@ -53,6 +53,8 @@ describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
       'chart.tenGodGroups.jaeseong': 2,
       'chart.tenGodGroups.gwanseong': 3,
       'chart.tenGodGroups.inseong': 1,
+      // 원국만 볼 때 운 사실은 비어 있다 (T4.7)
+      ...NO_LUCK_FACTS,
     });
   });
 
