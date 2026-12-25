@@ -1,0 +1,118 @@
+import type { DisplayTopic } from '@/features/refine/display';
+import {
+  emptyTopicNote,
+  evidenceCardsOf,
+  type EvidenceCard,
+} from '@/features/saju/interpretation-view';
+import { webfontText } from '@/lib/hanja-forms';
+import type { ViewMode } from '@/stores/view-mode-store';
+
+/** 주제 제목 (올해 운은 세운 연도를 붙인다) */
+function headingOf(topic: DisplayTopic): string {
+  return topic.year === null ? topic.title : `${topic.title} (${String(topic.year)}년)`;
+}
+
+/** 문단 글의 출처 안내 (FR-INT-04: AI는 규칙 문장만 다듬는다) */
+function sourceNote(topic: DisplayTopic): string {
+  return topic.source === 'ai'
+    ? '이 문단은 아래 규칙 카드의 문장을 AI가 읽기 쉽게 다듬은 글이에요. 자동 검사를 통과한 글만 보여요.'
+    : '이 문단은 아래 규칙 카드의 문장을 그대로 이은 글이에요.';
+}
+
+/** 근거 카드 목록: 카드 제목과 옛 책 자료 (전문가 모드는 카드 ID까지) */
+function EvidenceList({ cards, showIds }: { cards: readonly EvidenceCard[]; showIds: boolean }) {
+  return (
+    <ul className="space-y-1 text-xs leading-relaxed" aria-label="근거 카드">
+      {cards.map((card) => (
+        <li key={card.id} className="break-words" data-evidence-card={card.id}>
+          <span className="font-semibold">{webfontText(card.title)}</span>
+          {showIds && <span className="ml-1 font-mono text-muted-foreground">{card.id}</span>}
+          <span className="block text-muted-foreground">근거: {webfontText(card.citations)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 쉬운 모드: 문단 하나와 접어 둔 '근거 보기' (FR-INT-03) */
+function EasyTopic({ topic }: { topic: DisplayTopic }) {
+  const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
+  const omitted = topic.omittedCardIds.length;
+  return (
+    <>
+      <p className="text-sm leading-relaxed">
+        {webfontText(topic.sentences.map((sentence) => sentence.text).join(' '))}
+      </p>
+      <details className="text-xs" data-evidence>
+        <summary className="cursor-pointer text-muted-foreground">
+          근거 보기 (카드 {cards.length}장)
+        </summary>
+        <div className="space-y-1.5 pt-1.5">
+          <p className="text-muted-foreground">{sourceNote(topic)}</p>
+          <EvidenceList cards={cards} showIds={false} />
+          {omitted > 0 && (
+            <p className="text-muted-foreground" data-omitted>
+              문장 수를 줄이느라 카드 {omitted}장의 풀이는 뺐어요. 전문가 모드에서 모두 볼 수
+              있어요.
+            </p>
+          )}
+        </div>
+      </details>
+    </>
+  );
+}
+
+/** 전문가 모드: 문장마다 카드 ID·자료 ID를 펼쳐 보이고, 아래에 근거 카드 (FR-INT-02·03·07) */
+function ExpertTopic({ topic }: { topic: DisplayTopic }) {
+  const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
+  return (
+    <>
+      <ol className="space-y-1.5 text-sm leading-relaxed" aria-label={`${topic.title} 문장과 근거`}>
+        {topic.sentences.map((sentence) => (
+          <li key={sentence.text} data-sentence>
+            {webfontText(sentence.text)}
+            {sentence.schoolDependent && (
+              <span
+                className="ml-1 inline-block rounded border px-1 text-xs whitespace-nowrap"
+                data-school-dependent
+              >
+                학파에 따라 다름
+              </span>
+            )}
+            <span className="block text-xs break-words text-muted-foreground">
+              카드 {sentence.cardIds.join(', ')} · 자료 {sentence.sourceIds.join(', ')}
+            </span>
+          </li>
+        ))}
+      </ol>
+      <div className="space-y-1" data-evidence>
+        <p className="text-xs font-semibold">근거 카드</p>
+        <EvidenceList cards={cards} showIds />
+      </div>
+    </>
+  );
+}
+
+/** 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1) */
+export function InterpretationTopic({ topic, mode }: { topic: DisplayTopic; mode: ViewMode }) {
+  const headingId = `interpretation-${topic.topic}-${String(topic.year)}`;
+  const empty = topic.sentences.length === 0;
+  return (
+    <article
+      aria-labelledby={headingId}
+      className="space-y-1.5"
+      data-topic={topic.topic}
+      data-source={topic.source}
+      data-empty={empty ? '' : undefined}
+    >
+      <h3 id={headingId} className="text-sm font-semibold">
+        {headingOf(topic)}
+      </h3>
+      {empty && (
+        <p className="text-sm text-muted-foreground">{emptyTopicNote(topic.topic, topic.title)}</p>
+      )}
+      {!empty && mode === 'easy' && <EasyTopic topic={topic} />}
+      {!empty && mode === 'expert' && <ExpertTopic topic={topic} />}
+    </article>
+  );
+}

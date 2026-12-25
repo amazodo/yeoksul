@@ -9,27 +9,38 @@ import type { RefineResponse, RefineSentence } from './contract';
 /** 문단 글의 출처 */
 export type TopicSource = 'ai' | 'rule';
 
-/** 화면 문장 하나: 근거 카드 ID와 자료 ID (FR-INT-02) */
+/** 화면 문장 하나: 근거 카드 ID와 자료 ID (FR-INT-02), 학파에 따라 갈리는 카드인지 (FR-INT-07) */
 export interface DisplaySentence {
   readonly text: string;
   readonly cardIds: readonly string[];
   readonly sourceIds: readonly string[];
+  readonly schoolDependent: boolean;
 }
 
 /** 화면 문단 하나 */
-export interface DisplayTopic extends Pick<TopicInterpretation, 'topic' | 'title' | 'year'> {
+export interface DisplayTopic extends Pick<
+  TopicInterpretation,
+  'topic' | 'title' | 'year' | 'omittedCardIds'
+> {
   readonly sentences: readonly DisplaySentence[];
   readonly source: TopicSource;
 }
 
+/** 문단 머리 (주제·연도·뺀 카드) */
+function headOf(topic: TopicInterpretation) {
+  const { topic: id, title, year, omittedCardIds } = topic;
+  return { topic: id, title, year, omittedCardIds };
+}
+
 /** 규칙 원문 문단 */
 function ruleTopic(topic: TopicInterpretation): DisplayTopic {
-  const sentences = topic.sentences.map(({ text, cardIds, sourceIds }) => ({
+  const sentences = topic.sentences.map(({ text, cardIds, sourceIds, schoolDependent }) => ({
     text,
     cardIds,
     sourceIds,
+    schoolDependent,
   }));
-  return { topic: topic.topic, title: topic.title, year: topic.year, sentences, source: 'rule' };
+  return { ...headOf(topic), sentences, source: 'rule' };
 }
 
 /** 카드 ID → 자료 ID (규칙 원문 문장에서 모은다) */
@@ -52,12 +63,16 @@ function aiTopic(
 ): DisplayTopic | null {
   const sources = sourcesByCard(topic);
   if (refined.some((sentence) => sentence.cardIds.some((id) => !sources.has(id)))) return null;
+  const dependent = new Set(
+    topic.sentences.filter((s) => s.schoolDependent).flatMap((s) => s.cardIds),
+  );
   const sentences = refined.map((sentence) => ({
     text: sentence.text,
     cardIds: sentence.cardIds,
     sourceIds: [...new Set(sentence.cardIds.flatMap((id) => [...(sources.get(id) ?? [])]))],
+    schoolDependent: sentence.cardIds.some((id) => dependent.has(id)),
   }));
-  return { topic: topic.topic, title: topic.title, year: topic.year, sentences, source: 'ai' };
+  return { ...headOf(topic), sentences, source: 'ai' };
 }
 
 /**

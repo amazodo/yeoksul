@@ -14,8 +14,13 @@ import {
 import { displayTopicsOf } from './display';
 
 /** 규칙 원문 문장 */
-function sentence(text: string, cardIds: string[], sourceIds: string[]): InterpretationSentence {
-  return { text, cardIds, sourceIds, role: 'reading', schoolDependent: false };
+function sentence(
+  text: string,
+  cardIds: string[],
+  sourceIds: string[],
+  schoolDependent = false,
+): InterpretationSentence {
+  return { text, cardIds, sourceIds, role: 'reading', schoolDependent };
 }
 
 /** 맞는 카드가 없는 주제 */
@@ -42,7 +47,7 @@ const TOPICS: TopicInterpretation[] = [
     year: 2026,
     sentences: [
       sentence('올해는 일이 많아요.', ['y1'], ['DV-D31']),
-      sentence('옛 책은 쉬어 가라고 봐요.', ['y1', 'y2'], ['DV-D31', 'DV-D34']),
+      sentence('옛 책은 쉬어 가라고 봐요.', ['y1', 'y2'], ['DV-D31', 'DV-D34'], true),
     ],
     omittedCardIds: [],
   },
@@ -95,6 +100,7 @@ describe('화면 문단 고르기', () => {
         text: '올해는 일이 많아 쉬어 가는 것도 좋아요.',
         cardIds: ['y1', 'y2'],
         sourceIds: ['DV-D31', 'DV-D34'],
+        schoolDependent: true,
       },
     ]);
     expect(shown[2]?.year).toBe(2026);

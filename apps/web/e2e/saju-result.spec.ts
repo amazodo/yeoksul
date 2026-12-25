@@ -546,7 +546,7 @@ test('AI 다듬기: 통과한 주제만 다듬은 글, 나머지와 장애 때�
   await expect(first).toContainText(REFINED_TEXT);
   const rest = section.locator('article[data-source="rule"]');
   expect(await rest.count()).toBeGreaterThan(0);
-  await expect(rest.first().locator('p')).not.toBeEmpty();
+  await expect(rest.first().locator('p').first()).not.toBeEmpty();
   // 전문가 모드는 규칙 원문만 보이고 다시 부르지 않는다
   await switchMode(page, '전문가 모드');
   await expect(section.locator('article[data-source="ai"]')).toHaveCount(0);
@@ -564,4 +564,69 @@ test('AI 다듬기 장애(월 한도 초과)면 모든 주제가 규칙 원문�
   await expect(section.locator('article[data-source="ai"]')).toHaveCount(0);
   expect(await section.locator('article[data-source="rule"]').count()).toBeGreaterThan(0);
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+});
+
+/** AI 다듬기를 꺼진 것으로 흉내 낸다 (규칙 원문만) */
+async function refineDisabled(page: Page) {
+  await page.route(`**${REFINE_PATH}`, (route) =>
+    route.fulfill({ status: 503, json: { ok: false, reason: 'disabled' } }),
+  );
+}
+
+test('주제별 풀이 쉬운 모드: 여섯 주제, 근거 보기는 접혀 있고 열면 근거 카드·자료, 360px 넘침 없음 (FR-INT-03, T5.8)', async ({
+  page,
+}) => {
+  await refineDisabled(page);
+  await openResult(page);
+  const section = page.getByRole('region', { name: '주제별 풀이' });
+  const articles = section.getByRole('article');
+  await expect(articles).toHaveCount(6);
+  await expect(articles.getByRole('heading')).toHaveText([
+    '성격',
+    '적성·직업',
+    '재물',
+    '관계',
+    '건강 관리',
+    /^올해 운 \(\d{4}년\)$/,
+  ]);
+  const first = articles.first();
+  const evidence = first.getByRole('list', { name: '근거 카드' });
+  await expect(first.locator('details')).not.toHaveAttribute('open');
+  await expect(evidence).toBeHidden();
+  await first.getByText(/^근거 보기/).click();
+  await expect(evidence).toBeVisible();
+  await expect(evidence.getByRole('listitem').first()).toContainText('근거: DV-');
+  // 맞는 카드가 없는 주제는 지어내지 않고 안내만 보인다
+  for (const empty of await section.locator('article[data-empty]').all()) {
+    await expect(empty).toContainText('규칙 카드');
+  }
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await section.screenshot({
+    path: 'test-results/saju-interpretation-easy-360-section.png',
+    animations: 'disabled',
+  });
+});
+
+test('주제별 풀이 전문가 모드: 문장마다 카드 ID·자료 ID를 펼쳐 보이고, 면책 문구가 두 모드 모두 하단에 있다 (FR-INT-02·03, PRD 7.4)', async ({
+  page,
+}) => {
+  await refineDisabled(page);
+  await openResult(page);
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
+  await switchMode(page, '전문가 모드');
+  const section = page.getByRole('region', { name: '주제별 풀이' });
+  await expect(section.locator('details')).toHaveCount(0);
+  const sentences = section.locator('[data-sentence]');
+  expect(await sentences.count()).toBeGreaterThan(6);
+  for (const sentence of await sentences.all()) {
+    await expect(sentence).toContainText(/카드 [a-z0-9-]+.* · 자료 DV-/);
+  }
+  await expect(section.getByRole('list', { name: '근거 카드' }).first()).toBeVisible();
+  await expect(footer).toContainText('전문가와 상담하세요');
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await section.screenshot({
+    path: 'test-results/saju-interpretation-expert-360-section.png',
+    animations: 'disabled',
+  });
 });
