@@ -57,7 +57,7 @@ function clockMarginMinutes(approximate: boolean): number {
 }
 
 /** 절입 경계 판정 폭 (분): 절입 표 오차 폭, 시각이 대략이면 10분과 큰 쪽 */
-function solarTermMarginMinutes(
+export function solarTermMarginMinutes(
   source: keyof typeof SOLAR_TERM_BOUNDARY_MARGIN_MINUTES,
   approximate: boolean,
 ): number {

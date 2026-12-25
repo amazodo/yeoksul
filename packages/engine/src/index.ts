@@ -8,6 +8,7 @@
  * - pillars: 4주 산출 — 입춘·12절(UTC 순간), 일진·시주(사주 시계), 정자시·야자시 (T1.8),
  *   경계 출생 감지와 시각 모름의 삼주·후보 (T1.9)
  * - chart: 원국 분석 — 십신·지장간·12운성·합충·공망·신살 1군 (T1.15)
+ * - luck: 대운 — 순역·절입까지 거리·대운수·교운 순간·대운표, 시각 모름 하루 범위 (T4.5)
  * - saju: 사주 계산 진입점 calculateSaju — 옵션 풀기, 지원 범위 확인, 계산 과정(trace) 기록 (T1.10)
  */
 export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
@@ -17,6 +18,7 @@ export * from './chart';
 export * from './ganji';
 export * from './pillars';
 export * from './place';
+export * from './luck';
 export * from './saju';
 export * from './time';
 export * from './types';
