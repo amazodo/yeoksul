@@ -1,10 +1,12 @@
 /**
  * 운의 흐름 보기 (T4.8): 대운표(FR-LUCK-01~03), 세운(FR-LUCK-04), 월운(FR-LUCK-05), 운과 원국(FR-LUCK-06).
  * 계산은 브라우저에서 한다 (NFR-PRIV-02). 좋고 나쁨의 문장은 규칙 카드(luck-interaction)가 맡는다.
+ * 세운은 올해 운 카드(year-luck, T5.5)도 함께 맞춘다. 화면에 붙이는 것은 해석 조립(T5.6)이다.
  */
 import {
   calculateDaeun,
   chartFacts,
+  daeunHandoverIn,
   luckFacts,
   luckInteractionOf,
   luckPairRelationOf,
@@ -25,6 +27,7 @@ import {
   type LuckPairRelation,
   type Seun,
   type UtcInstant,
+  type YearLuck,
 } from '@yeoksul/engine';
 import {
   getSchoolProfile,
@@ -36,6 +39,9 @@ import { listRuleCards } from '@yeoksul/knowledge/rules';
 
 /** 운 규칙 카드 (luck-interaction) */
 const LUCK_CARDS = listRuleCards().filter((card) => card.id.startsWith('luck-'));
+
+/** 올해 운 규칙 카드 (year-luck, T5.5): 세운을 올해 운으로 볼 때만 맞는다 */
+const YEAR_CARDS = listRuleCards().filter((card) => card.id.startsWith('year-'));
 
 /** 세운을 고를 수 있는 햇수: 태어난 해부터 100년 */
 const SEUN_YEARS_AFTER_BIRTH = 100;
@@ -67,6 +73,10 @@ export interface SeunView extends LuckReading {
   readonly seun: Seun;
   readonly daeun: DaeunPillar | null;
   readonly versus: LuckPairRelation | null;
+  /** 그해 안에 교운하는 대운 칸 (없으면 null, T4.8 결정 6) */
+  readonly handover: DaeunPillar | null;
+  /** 올해 운 카드 (일·재물·관계·건강 관리, T5.5) */
+  readonly yearCards: readonly RuleCard[];
 }
 
 /** 계산에 쓴 프로파일로 운을 볼 바탕을 만든다 (억부 역할은 강약·용신 영역과 같다) */
@@ -102,28 +112,30 @@ export function daeunViewOf(input: BirthInput, now: UtcInstant): DaeunView | nul
   return { calculation: outcome.value, current: daeunPillarAt(outcome.value.primary, now) };
 }
 
-/** 운 간지 하나를 원국에 맞춰 읽는다 */
+/** 운 간지 하나를 원국에 맞춰 읽는다. 세운을 올해 운으로 볼 때만 year를 넘긴다 */
 function readLuck(
   context: LuckContext,
   luck: DaeunPillar['ganji'],
   versus: LuckPairRelation | null,
-): LuckReading {
+  year: YearLuck | null = null,
+): LuckReading & { readonly facts: RuleFacts } {
   const interaction = luckInteractionOf(
     context.pillars,
     luck,
     context.eokbu,
     context.destructionVariant,
   );
-  const cards = matchRuleCards(LUCK_CARDS, luckFacts(context.facts, interaction, versus));
-  return { interaction, cards };
+  const facts = luckFacts(context.facts, interaction, versus, year);
+  return { interaction, facts, cards: matchRuleCards(LUCK_CARDS, facts) };
 }
 
 /** 대운 한 칸과 원국 */
 export function daeunReadingOf(context: LuckContext, pillar: DaeunPillar): LuckReading {
-  return readLuck(context, pillar.ganji, null);
+  const { interaction, cards } = readLuck(context, pillar.ganji, null);
+  return { interaction, cards };
 }
 
-/** 세운 한 해: 원국과의 관계, 그해 입춘에 흐르는 대운과의 관계 (「歲運論」) */
+/** 세운 한 해: 원국과의 관계, 그해 입춘에 흐르는 대운과의 관계 (「歲運論」), 올해 운 카드 */
 export function seunViewOf(context: LuckContext, daeun: Daeun | null, year: number): SeunView {
   const seun = seunOf(year);
   const running = daeun === null ? null : daeunPillarAt(daeun, seun.start.instant);
@@ -131,7 +143,12 @@ export function seunViewOf(context: LuckContext, daeun: Daeun | null, year: numb
     running === null
       ? null
       : luckPairRelationOf(running.ganji, seun.ganji, context.destructionVariant);
-  return { seun, daeun: running, versus, ...readLuck(context, seun.ganji, versus) };
+  const handover = daeun === null ? null : daeunHandoverIn(daeun, seun);
+  const { interaction, facts, cards } = readLuck(context, seun.ganji, versus, {
+    handover: handover !== null,
+  });
+  const yearCards = matchRuleCards(YEAR_CARDS, facts);
+  return { seun, daeun: running, versus, handover, interaction, cards, yearCards };
 }
 
 /** 세운을 고를 수 있는 해: 태어난 사주 연도부터 100년 (절입 시각 표 범위 안) */

@@ -174,6 +174,119 @@ describe('세운 보기 (T4.8)', () => {
   });
 });
 
+describe('올해 운 카드 (T5.5): 2026-12-25 기준 올해·내년', () => {
+  /** 화면과 같은 차례로 고른 올해·내년 */
+  const shownYears = shownSeunYears(initialSeunYear({ first: 1900, last: 2149 }, NOW), {
+    last: 2149,
+  });
+
+  /** 해마다 세운을 보고 올해 운 카드 id (기본은 올해·내년) */
+  function yearCardsOf(input: BirthInput, years: readonly number[] = shownYears) {
+    const view = viewOf(input, NOW);
+    const context = contextOf(input);
+    return years.map((year) => {
+      const seun = seunViewOf(context, view.calculation.primary, year);
+      return {
+        year: `${String(year)} ${ganjiText(seun.seun.ganji)}`,
+        handover: seun.handover === null ? null : ganjiText(seun.handover.ganji),
+        cards: seun.yearCards.map((card) => card.id),
+      };
+    });
+  }
+
+  it('1990-05-15 14:30 여자: 올해 丙午·내년 丁未, 교운 없음', () => {
+    expect(yearCardsOf(SAMPLE)).toMatchInlineSnapshot(`
+      [
+        {
+          "cards": [
+            "year-career-officer-favorable",
+          ],
+          "handover": null,
+          "year": "2026 丙午",
+        },
+        {
+          "cards": [
+            "year-career-officer-favorable",
+          ],
+          "handover": null,
+          "year": "2027 丁未",
+        },
+      ]
+    `);
+  });
+
+  it('같은 날 남자: 2027년 8월 乙酉 대운으로 교운하는 해는 교운 카드가 맞는다 (T4.8 결정 6)', () => {
+    const result = yearCardsOf({ ...SAMPLE, sex: 'male' });
+    expect(result.map((item) => item.handover)).toEqual([null, '乙酉']);
+    expect(result[0]?.cards).not.toContain('year-handover');
+    expect(result[1]?.cards).toContain('year-handover');
+    expect(result).toMatchInlineSnapshot(`
+      [
+        {
+          "cards": [
+            "year-career-officer-favorable",
+          ],
+          "handover": null,
+          "year": "2026 丙午",
+        },
+        {
+          "cards": [
+            "year-handover",
+            "year-career-officer-favorable",
+          ],
+          "handover": "乙酉",
+          "year": "2027 丁未",
+        },
+      ]
+    `);
+  });
+
+  it('억부를 보류한 사주(1985-02-03 12:00)는 올해·내년부터 10년 동안 역할 카드 없이 합·충·오행 카드만 맞는다 (T4.9)', () => {
+    const input: BirthInput = {
+      ...SAMPLE,
+      date: { calendar: 'solar', year: 1985, month: 2, day: 3 },
+      time: { known: true, hour: 12, minute: 0 },
+    };
+    const roleFree = [
+      'year-handover',
+      'year-relationship-day-clash',
+      'year-relationship-combination',
+      'year-health-crowded',
+      'year-health-fills',
+    ];
+    const tenYears = Array.from({ length: 10 }, (_, index) => (shownYears[0] ?? 0) + index);
+    const result = yearCardsOf(input, tenYears);
+    expect(result.some((item) => item.cards.length > 0)).toBe(true);
+    for (const item of result) {
+      expect(
+        item.cards.filter((id) => !roleFree.includes(id)),
+        item.year,
+      ).toEqual([]);
+    }
+    expect(result.map((item) => `${item.year}: ${item.cards.join(' ')}`)).toMatchInlineSnapshot(`
+      [
+        "2026 丙午: ",
+        "2027 丁未: ",
+        "2028 戊申: year-relationship-combination",
+        "2029 己酉: ",
+        "2030 庚戌: ",
+        "2031 辛亥: ",
+        "2032 壬子: ",
+        "2033 癸丑: ",
+        "2034 甲寅: year-handover",
+        "2035 乙卯: year-relationship-day-clash",
+      ]
+    `);
+  });
+
+  it('대운 한 칸을 볼 때는 올해 운 카드가 섞이지 않는다', () => {
+    const current = viewOf(SAMPLE, NOW).current;
+    if (current === null) throw new Error('지금 대운 없음');
+    const reading = daeunReadingOf(contextOf(SAMPLE), current);
+    expect(reading.cards.some((card) => card.id.startsWith('year-'))).toBe(false);
+  });
+});
+
 describe('easyLines — 쉬운 모드 카드 문장', () => {
   const cardsOf = (...ids: string[]) => listRuleCards().filter((card) => ids.includes(card.id));
 

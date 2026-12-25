@@ -2333,6 +2333,975 @@ export const RULE_CARDS: RuleCardDocument[] = [
   },
   {
     "kind": "ruleCards",
+    "id": "year-luck",
+    "title": "올해 운 규칙",
+    "cards": [
+      {
+        "id": "year-handover",
+        "title": "올해 안에 대운이 바뀐다",
+        "school": "common",
+        "confidence": "medium",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "luck.handover",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 입춘부터 다음 입춘 사이에 대운이 바뀐다(교운). 『命理約言』 「行运赋」은 교운이 어느 해에 드는지 알아야 한다고 하면서도(知人命之交运，应在何年), 교운에 꼭 탈이 있다는 말은 따르지 않는다(谓交接必咎，岂行运福利而亦然). 이 풀이는 그해 입춘에 흐르는 대운과 맞춰 본 것이라, 교운 뒤의 달은 새 대운과 함께 다시 본다.",
+          "easy": "올해 안에 10년 운이 바뀌어요. 올해 풀이는 입춘 때의 10년 운으로 본 것이라, 바뀐 뒤에는 새 10년 운과 함께 다시 보면 좋아요.",
+          "tags": [
+            "year",
+            "handover"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 知人命之郊运，应在何年 · 谓郊接必咎，岂行运福利而亦然"
+          },
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 休咎係乎運，尤係乎歲"
+          }
+        ],
+        "references": [],
+        "note": "세운과 대운의 관계는 그해 입춘에 흐르는 대운으로 본다 (T4.8 결정 6)"
+      },
+      {
+        "id": "year-career-officer-favorable",
+        "title": "올해 관성이 용신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "gwanseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "gwanseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 관성이고, 그 오행이 억부에서 용신·희신이다. 『命理約言』 「行运赋」은 운에서 재·관·인·식을 만나면 반긴다고 하고(吉若财官印食，喜于相见), 『子平真詮』 「论行运」은 원국이 반기는 신을 운이 도우면 좋은 운이라 한다(命中所喜之神，我得而助之者是也). 관성은 맡은 자리와 책임으로 읽는다. 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주에 필요한 기운이 일의 자리(관성)로 들어와요. 맡은 일과 책임에서 힘을 내기 좋은 해로 읽어요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 吉若财官印食，喜于相见"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 何为喜？命中所喜之神，我得而助之者是也"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "관성 운을 직장·책임으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-career-officer-caution",
+        "title": "올해 관성이 기신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "gwanseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "gwanseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 관성이고, 그 오행이 억부에서 기신·구신이다. 『子平真詮』 「论行运」은 원국이 꺼리는 것을 운이 거스르면 나쁜 운이라 하고(命中所忌，我逆而施之者是也), 『命理約言』 「看流年法」은 원국과 운의 기신이 모일 때 흉을 늘리는지 줄이는지 따져 보라고 한다(柱运忌神交会，能增凶乎，能减凶乎). 원국에서 그 기운을 막아 주는 글자가 있는지 함께 본다. 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주가 꺼리는 기운이 일의 자리(관성)로 들어와요. 맡은 일의 부담이 커지기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "일을 한꺼번에 늘리기보다 우선순위를 정해 나누어 맡으면 좋아요. 원국에 그 기운을 막아 주는 글자가 있으면 부담이 줄어들 수 있어요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 何谓忌？命中所忌，我逆而施之者是也"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看流年大运法」 看流年法: 柱运忌神郊会，能增凶乎，能减凶乎"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-career-output-favorable",
+        "title": "올해 식상이 용신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "siksang"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "siksang"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 식상이고, 그 오행이 억부에서 용신·희신이다. 『命理約言』 「行运赋」은 운에서 재·관·인·식을 만나면 반긴다고 하고(吉若财官印食，喜于相见), 『子平真詮』 「论行运」은 원국이 반기는 신을 운이 도우면 좋은 운이라 한다(命中所喜之神，我得而助之者是也). 식상은 솜씨와 표현으로 읽는다. 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주에 필요한 기운이 솜씨의 자리(식상)로 들어와요. 생각과 재주를 드러내기 좋은 해로 읽어요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 吉若财官印食，喜于相见"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 何为喜？命中所喜之神，我得而助之者是也"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "식상 운을 솜씨·표현을 드러내는 해로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-career-output-caution",
+        "title": "올해 식상이 기신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "siksang"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "siksang"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 식상이고, 그 오행이 억부에서 기신·구신이다. 『子平真詮』 「论行运」은 정관에 인이 없는데 상관 운이 오는 것을 나쁜 운의 예로 들고(正官无印，而运行伤), 『命理約言』 「看食神法」은 식신이 재를 낳지 못하면 내 기운만 샌다고 한다(徒泄我气耳). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주가 꺼리는 기운이 솜씨의 자리(식상)로 들어와요. 힘을 많이 쏟아 지치기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "하고 싶은 일을 한꺼번에 벌이기보다 끝낼 일부터 고르면 좋아요. 일하는 만큼 쉬는 때도 챙기면 좋아요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 如正官无印，而运行伤"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看食神法」: 否则顽而不灵，徒泄我气耳"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-career-seal-favorable",
+        "title": "올해 인성이 용신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "inseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "inseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 인성이고, 그 오행이 억부에서 용신·희신이다. 『子平真詮』 「论行运」은 일간이 가벼울 때 인 운을 만나는 것을 좋은 운의 예로 들고(身轻而运逢印), 『命理約言』 「行运赋」은 운에서 재·관·인·식을 만나면 반긴다고 한다(吉若财官印食，喜于相见). 인성은 배움과 도움으로 읽는다. 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주에 필요한 기운이 배움의 자리(인성)로 들어와요. 배우고 도움을 받기 좋은 해로 읽어요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 食带煞以成格，身轻而运逢印"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 吉若财官印食，喜于相见"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "인성 운을 배움·문서·도움의 해로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-career-seal-caution",
+        "title": "올해 인성이 기신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "inseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "inseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 인성이고, 그 오행이 억부에서 기신·구신이다. 『命理約言』 「行运赋」은 운에서 형·충·효·겁을 만나면 편안하지 않은 일이 많다고 하고(凶若刑冲枭劫，多主不安), 『子平真詮』 「论行运」은 칠살을 식신으로 다스리는데 효신(편인) 운이 오는 것을 나쁜 운의 예로 든다(七煞食制，而运逢枭). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주가 꺼리는 기운이 배움의 자리(인성)로 들어와요. 생각이 많아지고 움직임이 더뎌지기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "계획을 작게 나누어 하나씩 해 보면 좋아요. 생각을 적어 두고 할 일을 정하면 움직이기 쉬워요.",
+          "tags": [
+            "year",
+            "career"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 凶若刑冲枭劫，多主不安"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 七煞食制，而运逢枭"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "기신 인성 운을 생각이 많아지는 해로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-wealth-favorable",
+        "title": "올해 재성이 용신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "jaeseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "jaeseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 재성이고, 그 오행이 억부에서 용신·희신이다. 『子平真詮』 「论财」는 재를 내가 다스려 쓰는 것이라 하고(财为我克，使用之物也), 『命理約言』 「行运赋」은 운에서 재·관·인·식을 만나면 반긴다고 한다(吉若财官印食，喜于相见). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주에 필요한 기운이 재물의 자리(재성)로 들어와요. 재물을 다루는 일에 힘을 쓰기 좋은 해로 읽어요.",
+          "tags": [
+            "year",
+            "wealth"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论财」 财为我克，使用之物也"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 吉若财官印食，喜于相见"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-wealth-caution",
+        "title": "올해 재성이 기신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "jaeseong"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "jaeseong"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 재성이고, 그 오행이 억부에서 기신·구신이다. 『命理約言』 「看偏正財法」은 일간이 약하면 재보다 일간을 도와야 한다고 하고(日干弱，则当扶日), 『子平真詮』 「论行运」은 원국이 꺼리는 것을 운이 거스르면 나쁜 운이라 한다(命中所忌，我逆而施之者是也). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 사주가 꺼리는 기운이 재물의 자리(재성)로 들어와요. 돈이 드나드는 일에 마음을 더 쓰기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "들어오고 나가는 돈의 흐름을 적어 두고, 큰돈이 드는 결정은 여유를 두고 정하면 좋아요.",
+          "tags": [
+            "year",
+            "wealth"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看偏正財法」: 日干弱，则当扶日"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 何谓忌？命中所忌，我逆而施之者是也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-wealth-rivals",
+        "title": "올해 비겁이 기신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "bigeop"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "bigeop"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "gisin",
+                        "gusin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 비겁이고, 그 오행이 억부에서 기신·구신이다. 『命理約言』 「行运赋」은 운에서 형·충·효·겁을 만나면 편안하지 않은 일이 많다고 하고(凶若刑冲枭劫，多主不安), 『子平真詮』 「论阳刃」은 양인을 내 정재를 빼앗는 신이라 한다(劫我正财之神). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 나와 같은 기운(비겁)이 사주가 꺼리는 쪽으로 들어와요. 재물이 나뉘어 나가기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "함께 쓰는 돈과 내 몫을 미리 나눠 두면 좋아요. 옛 책은 식상이 그 기운을 재물로 바꿔 준다고 봐요.",
+          "tags": [
+            "year",
+            "wealth"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「行运赋」: 凶若刑冲枭劫，多主不安"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论阳刃」 阳刃者，劫我正财之神"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 至于化劫为财，与化劫为生，尤为秀气"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-relationship-day-clash",
+        "title": "올해 세운 지지가 일지(배우자 자리)와 충한다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "luck.clash.day",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 지지가 일지(배우자 자리)와 충한다. 『子平真詮』 「论妻子」는 배우자 자리가 형충을 받는 것을 경계하고(坐下刑冲), 「论行运」은 운이 일·시를 충하면 느리게 온다고 한다(冲年月则急，冲日时则缓也). 충의 뜻은 일지 글자가 희신인지 기신인지에 따라 달라진다.",
+          "easy": "올해는 배우자 자리(일지)를 흔드는 기운이 들어와요. 가까운 관계에 마음을 더 쓰면 좋은 해로 읽어요.",
+          "caution": true,
+          "remedy": "가까운 사람과 생각을 자주 나누고, 큰 약속은 충분히 이야기한 뒤에 정하면 좋아요. 흔들리는 일지 글자가 꺼리는 기운이면 오히려 도움이 되기도 해요.",
+          "tags": [
+            "year",
+            "relationship"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 冲年月则急，冲日时则缓也"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "year-relationship-combination",
+        "title": "올해 세운 천간이 일간과 합한다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "luck.combination.dayMaster",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이 일간과 합한다. 『命理約言』 「流年赋」은 일간과 합하는 글자는 일간의 바른 짝으로 관 아니면 재라고 하고(合必日助之正配，非官即财), 『滴天髓』 「歲運論」은 합은 어느 쪽이 더 절실한지를 본다고 한다(和好視其孰切). 합으로 생기는 오행이 용신 쪽인지 함께 본다.",
+          "easy": "올해는 나와 짝을 이루는 기운이 들어와요. 사람과의 인연이 가까워지기 쉬운 해로 읽기도 해요.",
+          "tags": [
+            "year",
+            "relationship"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D31",
+            "locator": "卷二 「流年赋」: 合必日助之正配，非官即财，正喜相逢"
+          },
+          {
+            "id": "DV-D35",
+            "locator": "「歲運論」 和好視其孰切"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "일간과 합하는 세운을 인연이 가까워지는 해로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-relationship-peer-favorable",
+        "title": "올해 비겁이 용신 쪽으로 들어온다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "any": [
+                {
+                  "all": [
+                    {
+                      "fact": "luck.stem.tenGodGroup",
+                      "op": "eq",
+                      "value": "bigeop"
+                    },
+                    {
+                      "fact": "luck.stem.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "luck.branch.tenGodGroup",
+                      "op": "eq",
+                      "value": "bigeop"
+                    },
+                    {
+                      "fact": "luck.branch.role",
+                      "op": "in",
+                      "value": [
+                        "yongsin",
+                        "huisin"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지가 비겁이고, 그 오행이 억부에서 용신·희신이다. 『子平真詮』 「论行运」은 재가 관을 낳는데 일간이 가벼울 때 운이 일간을 돕는 것을 좋은 운의 예로 들고(财生官而身轻，而运助身), 『命理約言』 「看偏正財法」은 재가 왕할 때 비겁을 쓰는 것은 일간을 돕기 위해서라고 한다(盖爱其助主). 억부 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "올해는 나와 같은 기운(비겁)이 사주에 필요한 쪽으로 들어와요. 곁의 사람에게서 힘을 얻기 쉬운 해로 읽어요.",
+          "tags": [
+            "year",
+            "relationship"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论行运」 财生官而身轻，而运助身"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看偏正財法」: 财神太旺，而用比劫，盖爱其助主，非取其分财"
+          }
+        ],
+        "references": [
+          {
+            "id": "SJ-B27",
+            "note": "비겁 운을 동료·벗의 도움으로 풀어 읽는 방식 (원문 미확인)"
+          }
+        ]
+      },
+      {
+        "id": "year-health-crowded",
+        "title": "올해 몰린 오행이 더 들어온다 (건강 관리)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "luck.element.crowded",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지 오행이 원국에 이미 4글자 이상 몰린 오행이다. 『滴天髓』 「疾病論」은 오행이 조화로우면 탈이 적고 혈기가 어지러우면 탈이 잦다고 한다(五行和者，一世無災 · 血氣亂者，平生多疾). 『命理約言』 「看流年法」은 세운이 대운만큼 무겁지는 않아도 원국과 대운을 누르거나 도울 수 있다고 한다(虽不若大运之重，然于原柱及大运，亦能抑扶). 같은 장의 장부·병증 대목은 옮기지 않는다.",
+          "easy": "올해는 사주에 이미 많은 기운이 더 들어와요. 기운이 한쪽으로 더 치우치기 쉬운 해로 읽어요.",
+          "caution": true,
+          "remedy": "잠·식사·쉼의 리듬을 일정하게 지키면 좋아요. 몸이 불편하면 의료 전문가와 상담하세요.",
+          "tags": [
+            "year",
+            "health"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「疾病論」 五行和者，一世無災 · 血氣亂者，平生多疾"
+          },
+          {
+            "id": "DV-D31",
+            "locator": "卷一 「看流年大运法」 看流年法: 虽不若大运之重，然于原柱及大运，亦能抑扶"
+          }
+        ],
+        "references": [],
+        "note": "보완 문장은 의료 판단 금지(PRD 7.3)에 따라 생활 습관과 전문가 상담 안내로만 쓴다"
+      },
+      {
+        "id": "year-health-fills",
+        "title": "올해 원국에 없는 오행이 들어온다 (건강 관리)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "luck.year",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "luck.element.fills",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        },
+        "then": {
+          "statement": "그해 세운의 천간이나 지지 오행이 원국에 없는 오행이다. 『滴天髓』 「疾病論」은 오행이 조화로우면 탈이 적다고 한다(五行和者，一世無災). 비어 있던 오행이 들어오므로 조화 쪽으로 읽는다. 그 오행이 용신 쪽인지 기신 쪽인지는 역할 카드로 따로 본다.",
+          "easy": "올해는 사주에 비어 있던 기운이 들어와요. 다섯 기운이 고루 어울리는 쪽으로 읽어요. 생활 리듬을 고르게 이어 가면 좋아요.",
+          "tags": [
+            "year",
+            "health"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D35",
+            "locator": "「疾病論」 五行和者，一世無災"
+          }
+        ],
+        "references": [],
+        "note": "없는 오행이 들어오는 것을 조화로 읽는 것은 원문을 넓혀 읽은 것이라 신뢰도를 낮게 둔다"
+      }
+    ]
+  },
+  {
+    "kind": "ruleCards",
     "id": "yongsin-comparison",
     "title": "억부·조후 용신 비교",
     "cards": [

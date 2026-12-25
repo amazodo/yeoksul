@@ -4,9 +4,11 @@
  * - 운 지지가 원국 두 지지와 새로 이루는 삼합·방합
  * - 운 천간·지지 오행이 원국 억부에서 맡는 역할 (T4.3 역할 정의)
  * - 세운과 대운 사이의 합·충 (『滴天髓』 「歲運論」 運沖歲·和好)
+ * - 올해 운 사실 (T5.5): 운 글자의 십신 묶음, 원국 오행 분포에서의 자리, 그해 교운
  * 길흉 문장은 규칙 카드(luck-interaction)가 맡는다. 엔진은 사실만 낸다.
  */
 import {
+  CROWDED_ELEMENT_COUNT,
   DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
   type Branch,
   type BranchDestructionsVariant,
@@ -28,6 +30,7 @@ import {
   type StemRelation,
 } from '../ganji/relations';
 import type { Ganji } from '../ganji/sexagenary';
+import { tenGodGroupOfElement } from '../ganji/ten-gods';
 import type { FourPillars, PillarPosition } from '../types/pillars';
 
 /** 운 천간과 원국 기둥 천간의 관계 */
@@ -166,6 +169,26 @@ export function luckPairRelationOf(
   };
 }
 
+/** 세운을 올해 운으로 볼 때 넘기는 것 (T5.5) */
+export interface YearLuck {
+  /** 그해(입춘부터 다음 입춘 전까지) 안에 대운이 바뀌는지 (daeunHandoverIn) */
+  readonly handover: boolean;
+}
+
+/** 운 천간·지지 오행이 일간에게 무슨 십신 묶음이고, 원국 오행 분포에서 어떤 자리인지 (T5.5) */
+function luckElementFacts(base: RuleFacts, luck: Ganji) {
+  const dayElement = base['chart.dayMaster.element'];
+  const stemElement = stemAttributes(luck.stem).element;
+  const branchElement = branchAttributes(luck.branch).element;
+  const counts = [stemElement, branchElement].map((element) => base[`chart.elements.${element}`]);
+  return {
+    'luck.stem.tenGodGroup': tenGodGroupOfElement(dayElement, stemElement),
+    'luck.branch.tenGodGroup': tenGodGroupOfElement(dayElement, branchElement),
+    'luck.element.crowded': counts.some((count) => count >= CROWDED_ELEMENT_COUNT),
+    'luck.element.fills': counts.some((count) => count === 0),
+  } as const;
+}
+
 /** 지지 관계가 한 자리에서 이 종류인지 */
 function branchAt(
   interaction: LuckInteraction,
@@ -178,13 +201,14 @@ function branchAt(
 }
 
 /**
- * 원국 사실에 운 사실을 덮어 규칙 카드(luck-interaction)에 넘긴다.
- * 세운을 대운과 함께 볼 때만 versus(세운과 대운 관계)를 넘긴다.
+ * 원국 사실에 운 사실을 덮어 규칙 카드(luck-interaction, 올해 운)에 넘긴다.
+ * 세운을 대운과 함께 볼 때만 versus(세운과 대운 관계)를, 세운을 올해 운으로 볼 때만 year를 넘긴다.
  */
 export function luckFacts(
   base: RuleFacts,
   interaction: LuckInteraction,
   versus: LuckPairRelation | null = null,
+  year: YearLuck | null = null,
 ): RuleFacts {
   const stemAt = (kind: StemRelation['kind']) =>
     interaction.stemRelations.some(
@@ -204,5 +228,8 @@ export function luckFacts(
     'luck.group': interaction.groups.length > 0,
     'luck.versus.clash': versusHas('clash', 'clash'),
     'luck.versus.combination': versusHas('combination', 'six-combination'),
+    ...luckElementFacts(base, interaction.luck),
+    'luck.year': year !== null,
+    'luck.handover': year?.handover ?? false,
   };
 }

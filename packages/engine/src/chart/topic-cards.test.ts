@@ -7,6 +7,8 @@ import { listSchoolProfiles, type RuleCard } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
+import { luckFacts, luckInteractionOf } from '../luck/interaction';
+import { seunOf } from '../luck/seun';
 import type { FourPillars } from '../types/pillars';
 import { analyzeChart } from './analyze';
 import { loadClassicalCharts } from './classical-charts.fixture';
@@ -18,17 +20,19 @@ import { matchRuleCards } from './rule-match';
 const TOPICS = ['personality', 'career', 'wealth', 'relationship', 'health'] as const;
 type Topic = (typeof TOPICS)[number];
 
-/** 주제 태그가 붙은 카드 */
+/** 주제 태그가 붙은 원국 카드 (올해 운 카드는 year 태그가 있어 빼고, 아래 T5.5 분포에서 본다) */
 function cardsTagged(topic: Topic): RuleCard[] {
-  return listRuleCards().filter((card) => card.then.tags.includes(topic));
+  return listRuleCards().filter(
+    (card) => card.then.tags.includes(topic) && !card.then.tags.includes('year'),
+  );
 }
 
 const TOPIC_CARDS = Object.fromEntries(
   TOPICS.map((topic): [Topic, RuleCard[]] => [topic, cardsTagged(topic)]),
 ) as Record<Topic, RuleCard[]>;
 
-/** 명조 × 프로파일마다 주제별로 맞은 카드 id */
-function matchedByTopic(): Record<Topic, string[]>[] {
+/** 명조 × 프로파일마다 원국과 판단, 원국 사실 (프로파일 순서대로, 프로파일마다 274개) */
+function chartContexts() {
   const charts: FourPillars[] = [
     ...loadClassicalCharts().charts.values(),
     ...q3SheetCases().map((item) => item.pillars),
@@ -43,12 +47,41 @@ function matchedByTopic(): Record<Topic, string[]>[] {
         judgment.yongsin,
         judgment.gyeokguk,
       );
-      const ids = (topic: Topic) =>
-        matchRuleCards(TOPIC_CARDS[topic], facts).map((card) => card.id);
-      return Object.fromEntries(TOPICS.map((topic) => [topic, ids(topic)])) as Record<
-        Topic,
-        string[]
-      >;
+      return { pillars, profile, judgment, facts };
+    }),
+  );
+}
+
+/** 명조 × 프로파일마다 주제별로 맞은 카드 id */
+function matchedByTopic(): Record<Topic, string[]>[] {
+  return chartContexts().map(({ facts }) => {
+    const ids = (topic: Topic) => matchRuleCards(TOPIC_CARDS[topic], facts).map((card) => card.id);
+    return Object.fromEntries(TOPICS.map((topic) => [topic, ids(topic)])) as Record<
+      Topic,
+      string[]
+    >;
+  });
+}
+
+/** 올해 운 카드 (T5.5) */
+const YEAR_CARDS = listRuleCards().filter((card) => card.id.startsWith('year-'));
+
+/** 분포를 보는 해: 이 TASK를 한 해(2026)와 다음 해 */
+const SAMPLE_YEARS = [2026, 2027] as const;
+
+/** 명조 × 프로파일 × 해마다 올해 운 카드 (대운 없이 세운만, 교운 없음) */
+function yearReadings() {
+  return chartContexts().flatMap(({ pillars, profile, judgment, facts }) =>
+    SAMPLE_YEARS.map((year) => {
+      const eokbu = judgment.yongsin.eokbu;
+      const variant = profile.tableVariants['branch-destructions'];
+      const interaction = luckInteractionOf(pillars, seunOf(year).ganji, eokbu, variant);
+      const ids = (withYear: boolean) =>
+        matchRuleCards(
+          YEAR_CARDS,
+          luckFacts(facts, interaction, null, withYear ? { handover: false } : null),
+        ).map((card) => card.id);
+      return { held: eokbu.status !== 'decided', ids: ids(true), withoutYear: ids(false) };
     }),
   );
 }
@@ -161,6 +194,52 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
         "wealth-output-flow": 112,
         "wealth-rivals": 84,
         "wealth-strong-self": 34,
+      }
+    `);
+  });
+});
+
+describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () => {
+  const readings = yearReadings();
+  // 운 역할(용신·기신 쪽)에 기대는 카드: 억부 보류면 역할이 none이라 맞지 않는다
+  const roleCards = new Set(
+    YEAR_CARDS.filter((card) => /favorable|caution|rivals/u.test(card.id)).map((card) => card.id),
+  );
+
+  it('세운을 올해 운으로 볼 때만 맞고, 억부 보류 판단에는 역할 카드가 맞지 않는다 (T4.9)', () => {
+    expect(readings).toHaveLength(1096);
+    expect(readings.filter((reading) => reading.withoutYear.length > 0)).toEqual([]);
+    const heldRole = readings.filter(
+      (reading) => reading.held && reading.ids.some((id) => roleCards.has(id)),
+    );
+    expect(heldRole).toEqual([]);
+  });
+
+  it('카드별로 맞은 횟수와 한 장도 맞지 않는 건수 (교운 카드는 대운이 있어야 해서 여기서는 0)', () => {
+    expect({
+      empty: readings.filter((reading) => reading.ids.length === 0).length,
+      emptyHeld: readings.filter((reading) => reading.held && reading.ids.length === 0).length,
+      held: readings.filter((reading) => reading.held).length,
+      ...tally(readings.flatMap((reading) => reading.ids)),
+    }).toMatchInlineSnapshot(`
+      {
+        "empty": 294,
+        "emptyHeld": 236,
+        "held": 412,
+        "year-career-officer-caution": 34,
+        "year-career-officer-favorable": 94,
+        "year-career-output-caution": 104,
+        "year-career-output-favorable": 124,
+        "year-career-seal-caution": 72,
+        "year-career-seal-favorable": 98,
+        "year-health-crowded": 150,
+        "year-health-fills": 284,
+        "year-relationship-combination": 76,
+        "year-relationship-day-clash": 72,
+        "year-relationship-peer-favorable": 112,
+        "year-wealth-caution": 106,
+        "year-wealth-favorable": 18,
+        "year-wealth-rivals": 22,
       }
     `);
   });

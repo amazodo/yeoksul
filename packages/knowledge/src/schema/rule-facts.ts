@@ -23,10 +23,23 @@ export const CHART_TEN_GOD_CHARACTER_COUNT = CHART_CHARACTER_COUNT - 1;
 export const LUCK_ROLES = [...YONGSIN_ROLES, 'none'] as const;
 export type LuckRole = (typeof LUCK_ROLES)[number];
 
-/** 운 사실 이름 (T4.7): 운 하나(대운·세운·월운)와 원국, 세운과 대운 사이 */
+/** 오행이 몰렸다고 보는 원국 글자 수 (T5.4 건강 관리 카드 health-element-crowded와 같다) */
+export const CROWDED_ELEMENT_COUNT = 4;
+
+/** 운 천간·지지가 일간에게 무슨 십신 묶음인지 (T5.5). none: 운을 넣지 않음 */
+export const LUCK_TEN_GOD_GROUPS = [...TEN_GOD_GROUPS, 'none'] as const;
+export type LuckTenGodGroup = (typeof LUCK_TEN_GOD_GROUPS)[number];
+
+/** 운 사실 이름 (T4.7·T5.5): 운 하나(대운·세운·월운)와 원국, 세운과 대운 사이, 올해 운 */
 export type LuckRuleFactName =
   | 'luck.stem.role'
   | 'luck.branch.role'
+  | 'luck.stem.tenGodGroup'
+  | 'luck.branch.tenGodGroup'
+  | 'luck.element.crowded'
+  | 'luck.element.fills'
+  | 'luck.year'
+  | 'luck.handover'
   | 'luck.clash.day'
   | 'luck.clash.month'
   | 'luck.combination.dayMaster'
@@ -102,6 +115,32 @@ const LUCK_FACTS: Readonly<Record<LuckRuleFactName, RuleFactSpec>> = {
     values: LUCK_ROLES,
     description: '운 지지 오행이 원국 억부에서 맡는 역할. 운이 없거나 억부 보류면 none',
   },
+  'luck.stem.tenGodGroup': {
+    kind: 'enum',
+    values: LUCK_TEN_GOD_GROUPS,
+    description: '운 천간 오행이 일간에게 무슨 십신 묶음인지 (T5.5). 운이 없으면 none',
+  },
+  'luck.branch.tenGodGroup': {
+    kind: 'enum',
+    values: LUCK_TEN_GOD_GROUPS,
+    description: '운 지지 오행(정기와 같다)이 일간에게 무슨 십신 묶음인지 (T5.5). 운이 없으면 none',
+  },
+  'luck.element.crowded': {
+    kind: 'boolean',
+    description: '운 천간이나 지지 오행이 원국에 이미 4글자 이상 있는 오행인지 (T5.5, 「疾病論」)',
+  },
+  'luck.element.fills': {
+    kind: 'boolean',
+    description: '운 천간이나 지지 오행이 원국에 없는 오행인지 (T5.5, 「疾病論」)',
+  },
+  'luck.year': {
+    kind: 'boolean',
+    description: '세운(그해 운)으로 볼 때만 참 (T5.5 올해 운 카드). 대운·월운은 거짓',
+  },
+  'luck.handover': {
+    kind: 'boolean',
+    description: '그해(입춘부터 다음 입춘 전까지) 안에 대운이 바뀌는지 (T5.5, T4.8 결정 6)',
+  },
   'luck.clash.day': { kind: 'boolean', description: '운 지지가 일지와 충하는지' },
   'luck.clash.month': { kind: 'boolean', description: '운 지지가 월지(월령)와 충하는지' },
   'luck.combination.dayMaster': { kind: 'boolean', description: '운 천간이 일간과 합하는지' },
@@ -165,6 +204,10 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
   ...LUCK_FACTS,
 };
 
+/** 운 사실 가운데 값이 enum인 것 (나머지는 참·거짓) */
+type LuckEnumFactName =
+  'luck.stem.role' | 'luck.branch.role' | 'luck.stem.tenGodGroup' | 'luck.branch.tenGodGroup';
+
 /** 사실 값 (엔진의 chartFacts가 채운다). 이름마다 값의 타입이 RULE_FACTS의 종류와 같다 */
 export type RuleFacts = Readonly<
   Record<'chart.hourKnown', boolean> &
@@ -178,13 +221,20 @@ export type RuleFacts = Readonly<
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number> &
     Record<'luck.stem.role' | 'luck.branch.role', LuckRole> &
-    Record<Exclude<LuckRuleFactName, 'luck.stem.role' | 'luck.branch.role'>, boolean>
+    Record<'luck.stem.tenGodGroup' | 'luck.branch.tenGodGroup', LuckTenGodGroup> &
+    Record<Exclude<LuckRuleFactName, LuckEnumFactName>, boolean>
 >;
 
 /** 운을 넣지 않은 사실 값: 원국만 볼 때 (운 카드는 하나도 맞지 않는다) */
 export const NO_LUCK_FACTS: Pick<RuleFacts, LuckRuleFactName> = {
   'luck.stem.role': 'none',
   'luck.branch.role': 'none',
+  'luck.stem.tenGodGroup': 'none',
+  'luck.branch.tenGodGroup': 'none',
+  'luck.element.crowded': false,
+  'luck.element.fills': false,
+  'luck.year': false,
+  'luck.handover': false,
   'luck.clash.day': false,
   'luck.clash.month': false,
   'luck.combination.dayMaster': false,

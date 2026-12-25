@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { listRuleCards } from './rules';
 import { REGULAR_GYEOKGUK } from './schema/chart-judgments';
 import { FIVE_ELEMENTS } from './schema/constants';
-import type { Condition, ConditionValue } from './schema/rule-card';
+import type { Condition, ConditionValue, RuleCard } from './schema/rule-card';
 
 /** 조건 말단(사실·값)을 모두 모은다 */
 function leavesOf(condition: Condition): { fact: string; value: ConditionValue }[] {
@@ -48,7 +48,8 @@ describe('원국 구조 규칙 카드 (T2.8)', () => {
 });
 
 describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
-  const cards = listRuleCards();
+  // 원국 카드만 센다 (올해 운 카드는 같은 주제 태그에 year 태그를 더해 T5.5 묶음에서 따로 본다)
+  const cards = listRuleCards().filter((card) => !card.then.tags.includes('year'));
   const personality = cards.filter((card) => card.then.tags.includes('personality'));
   const career = cards.filter((card) => card.then.tags.includes('career'));
 
@@ -92,7 +93,8 @@ describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
 });
 
 describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
-  const cards = listRuleCards();
+  // 원국 카드만 센다 (올해 운 카드는 같은 주제 태그에 year 태그를 더해 T5.5 묶음에서 따로 본다)
+  const cards = listRuleCards().filter((card) => !card.then.tags.includes('year'));
   const tagged = (tag: string) => cards.filter((card) => card.then.tags.includes(tag));
   const topicCards = [...tagged('wealth'), ...tagged('relationship'), ...tagged('health')];
 
@@ -137,6 +139,64 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
   it('원문을 확인한 자료만 sources에 둔다', () => {
     const verified = new Set(['DV-D31', 'DV-D34', 'DV-D35']);
     for (const card of topicCards) {
+      for (const source of card.sources) expect(verified.has(source.id), card.id).toBe(true);
+    }
+  });
+});
+
+describe('올해 운 규칙 카드 (T5.5)', () => {
+  const cards = listRuleCards().filter((card) => card.id.startsWith('year-'));
+  const topicOf = (card: RuleCard) =>
+    card.then.tags.find((tag) => ['career', 'wealth', 'relationship', 'health'].includes(tag));
+
+  it('15장: 교운 1, 일 6(관성·식상·인성), 재물 3, 관계 3, 건강 관리 2. 모두 year 태그', () => {
+    expect(cards.map((card) => card.then.tags.includes('year'))).toEqual(cards.map(() => true));
+    expect(cards.map((card) => topicOf(card) ?? 'handover')).toEqual([
+      ...['handover', 'career', 'career', 'career', 'career', 'career', 'career'],
+      ...['wealth', 'wealth', 'wealth', 'relationship', 'relationship', 'relationship'],
+      ...['health', 'health'],
+    ]);
+  });
+
+  it('세운을 올해 운으로 볼 때(luck.year)만 맞는다: 조건 맨 위 all에 luck.year = true', () => {
+    for (const card of cards) {
+      const top = 'all' in card.when ? card.when.all : [];
+      expect(top, card.id).toContainEqual({ fact: 'luck.year', op: 'eq', value: true });
+    }
+  });
+
+  it('운 역할에 기대는 카드는 학파 차이를 밝히고, 역할 없는 카드는 억부 보류 사주에도 맞는다 (T4.9)', () => {
+    const roleBased = cards.filter((card) =>
+      leavesOf(card.when).some((leaf) => leaf.fact.endsWith('.role')),
+    );
+    expect(roleBased.map((card) => card.id)).toEqual([
+      'year-career-officer-favorable',
+      'year-career-officer-caution',
+      'year-career-output-favorable',
+      'year-career-output-caution',
+      'year-career-seal-favorable',
+      'year-career-seal-caution',
+      'year-wealth-favorable',
+      'year-wealth-caution',
+      'year-wealth-rivals',
+      'year-relationship-peer-favorable',
+    ]);
+    for (const card of roleBased) expect(card.then.statement, card.id).toContain('학파');
+  });
+
+  it('건강 관리 약점 카드는 의료 전문가 상담을 안내하고, 관계 카드는 성별 낱말을 쓰지 않는다', () => {
+    for (const card of cards.filter((item) => topicOf(item) === 'health' && item.then.caution)) {
+      expect(card.then.remedy, card.id).toContain('의료 전문가');
+    }
+    for (const card of cards.filter((item) => topicOf(item) === 'relationship')) {
+      const texts = [card.then.easy ?? '', card.then.remedy ?? ''].join(' ');
+      expect(texts, card.id).not.toMatch(/아내|남편|부인/);
+    }
+  });
+
+  it('원문을 확인한 자료만 sources에 둔다', () => {
+    const verified = new Set(['DV-D31', 'DV-D34', 'DV-D35']);
+    for (const card of cards) {
       for (const source of card.sources) expect(verified.has(source.id), card.id).toBe(true);
     }
   });

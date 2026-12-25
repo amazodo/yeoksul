@@ -18,6 +18,8 @@ import { monthPillarOf, yearPillarOf } from '../pillars/four-pillars';
 import type { UtcInstant } from '../types/calendar';
 import { itemAt, positiveModulo } from '../util/math';
 
+import type { Daeun, DaeunPillar } from './daeun';
+
 /** 입춘 황경 (寅월의 절) */
 const IPCHUN_LONGITUDE = 315;
 
@@ -130,4 +132,18 @@ export function wolunAt(instant: UtcInstant): Wolun {
   const order =
     positiveModulo(BRANCHES.indexOf(branch) - FIRST_MONTH_BRANCH_INDEX, MONTHS_PER_YEAR) + 1;
   return wolunOfOrder(sajuYear, order);
+}
+
+/**
+ * 그해(입춘부터 다음 입춘 전까지) 안에 교운하는 대운 칸 (T5.5, T4.8 결정 6). 없으면 null.
+ * 세운은 그해 입춘에 흐르는 대운과 맞춰 보므로, 이 칸이 있으면 해 가운데서 대운이 바뀐다.
+ */
+export function daeunHandoverIn(daeun: Daeun, seun: Seun): DaeunPillar | null {
+  const start = seun.start.instant.epochMilliseconds;
+  const end = seun.end.instant.epochMilliseconds;
+  const found = daeun.pillars.find((pillar) => {
+    const at = pillar.handover.epochMilliseconds;
+    return at >= start && at < end;
+  });
+  return found ?? null;
 }
