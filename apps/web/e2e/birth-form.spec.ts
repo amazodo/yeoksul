@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-import { SAMPLE_ENTRY, chartPillars, fillBirth } from './helpers';
+import { SAMPLE_ENTRY, chartPillars, fillBirth, waitForHydration } from './helpers';
 
 /** 작은 휴대폰 화면 (NFR-WEB-01). 주소창·자판을 뺀 높이를 넉넉히 잡은 값 */
 const MOBILE = { width: 360, height: 640 } as const;
@@ -74,6 +74,7 @@ test('없는 날짜는 이유를 설명하고, 고치면 메시지가 사라진�
 
 test('출생지는 자판으로도 고른다: 화살표와 Enter (FR-IN-04)', async ({ page }) => {
   await page.goto('/');
+  await waitForHydration(page);
   const place = page.getByRole('combobox', { name: '출생지' });
   await place.fill('수원');
   await expect(page.getByRole('listbox', { name: '출생지 검색 결과' })).toBeVisible();

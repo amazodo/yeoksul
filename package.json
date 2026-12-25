@@ -34,6 +34,7 @@
     "web:build": "pnpm --filter @yeoksul/web build",
     "web:e2e": "pnpm --filter @yeoksul/web e2e",
     "web:e2e:devices": "pnpm --filter @yeoksul/web e2e:devices",
+    "web:e2e:browsers": "pnpm --filter @yeoksul/web e2e:browsers",
     "refine:measure": "pnpm --filter @yeoksul/knowledge exec tsx --env-file-if-exists=../../apps/web/.env.local ../../apps/web/scripts/refine-measure.ts",
     "kasi:ping": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env.local scripts/kasi-ping.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm reference:check && pnpm solar-terms:check && pnpm lunar:check && pnpm timezone:check && pnpm places:check && pnpm format:check"

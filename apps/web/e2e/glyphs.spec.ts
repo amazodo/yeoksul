@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 import { webfontText } from '../src/lib/hanja-forms';
+import { waitForHydration } from './helpers';
 import { knowledgeHanja } from './knowledge-hanja';
 
 /** 화면에 나오는 한자: 지식 데이터 한자에서 웹폰트에 없는 간체자를 정자로 바꾼 것 (T3.9) */
@@ -73,6 +74,8 @@ test('지식 데이터의 한자를 font-hanja로 그리면 필요한 웹폰트�
   page,
 }) => {
   await page.goto('/');
+  // 이어받기 전에 붙인 요소는 React가 지운다
+  await waitForHydration(page);
   const text = displayedHanja().join('');
   const loaded = await page.evaluate(async (glyphs) => {
     const block = document.createElement('p');

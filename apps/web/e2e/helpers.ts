@@ -77,9 +77,21 @@ export function jsonKeys(value: unknown, keys = new Set<string>()): Set<string> 
   return keys;
 }
 
+/**
+ * React가 서버 HTML을 이어받을 때까지(하이드레이션) 기다린다. 그 전에 친 글이나 붙인 요소는
+ * 이어받을 때 지워진다 (WebKit이 느려 T6.7에서 드러남). 이어받은 요소에는 React 내부 속성이 붙는다
+ */
+export async function waitForHydration(page: Page) {
+  await page.waitForFunction(() => {
+    const form = document.querySelector('form');
+    return form !== null && Object.keys(form).some((key) => key.startsWith('__reactFiber'));
+  });
+}
+
 /** 폼을 채워 결과 화면으로 간다 */
 export async function openResult(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
   await page.goto('/');
+  await waitForHydration(page);
   await fillBirth(page, entry);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();

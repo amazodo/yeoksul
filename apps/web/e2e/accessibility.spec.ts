@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 
-import { SAMPLE_ENTRY, fillBirth, switchMode } from './helpers';
+import { SAMPLE_ENTRY, fillBirth, switchMode, waitForHydration } from './helpers';
 
 /**
  * 접근성 검사 (NFR-WEB-06, T6.5). 대비는 axe 없이 브라우저 안에서 잰다:
@@ -215,6 +215,7 @@ async function tabTo(page: Page, target: Locator) {
 
 test('키보드만으로 입력 → 결과 → 모드 전환 (NFR-WEB-06, T6.5)', async ({ page }) => {
   await page.goto('/');
+  await waitForHydration(page);
   await tabTo(page, page.getByLabel('태어난 해'));
   await page.keyboard.type(SAMPLE_ENTRY.year);
   await page.keyboard.press('Tab');
@@ -245,13 +246,16 @@ test('키보드만으로 입력 → 결과 → 모드 전환 (NFR-WEB-06, T6.5)'
   );
 });
 
-test('키보드로 결과 칸 바로가기와 접힌 칸을 연다', async ({ page }) => {
+test('키보드로 결과 칸 바로가기와 접힌 칸을 연다', async ({ page, browserName }) => {
   await page.goto('/');
   await fillBirth(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
   const nav = page.getByRole('navigation', { name: '결과 칸 바로가기' });
   const luck = nav.getByRole('link', { name: '운의 흐름' });
-  await tabTo(page, luck);
+  // Safari는 기본 설정에서 Tab이 링크를 건너뛴다 (Option+Tab이면 간다). Playwright WebKit은 둘 다 건너뛰어
+  // 초점을 직접 주고 Enter로 여는지만 본다. Option+Tab은 실기기 점검표에서 본다 (T6.7)
+  if (browserName === 'webkit') await luck.focus();
+  else await tabTo(page, luck);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#luck-title$/);
   const summary = page.locator('details > summary').first();
