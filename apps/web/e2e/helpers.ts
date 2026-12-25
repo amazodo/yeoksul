@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 
 /** 폼에 넣을 출생 정보 */
 export interface BirthEntry {
@@ -55,4 +55,30 @@ export async function chartPillars(page: Page): Promise<string[]> {
   const read = (row: number) => rows.nth(row).locator('td > span:first-child').allTextContents();
   const [stems, branches] = await Promise.all([read(0), read(1)]);
   return stems.map((stem, index) => `${stem}${branches[index] ?? ''}`);
+}
+
+/** JSON 값의 모든 키 */
+export function jsonKeys(value: unknown, keys = new Set<string>()): Set<string> {
+  if (Array.isArray(value)) value.forEach((item) => jsonKeys(item, keys));
+  else if (typeof value === 'object' && value !== null) {
+    for (const [key, item] of Object.entries(value)) {
+      keys.add(key);
+      jsonKeys(item, keys);
+    }
+  }
+  return keys;
+}
+
+/** 폼을 채워 결과 화면으로 간다 */
+export async function openResult(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
+  await page.goto('/');
+  await fillBirth(page, entry);
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+}
+
+/** 화면 모드를 바꾼다 (머리글의 모드 전환, FR-MODE-01) */
+export async function switchMode(page: Page, name: '쉬운 모드' | '전문가 모드') {
+  await page.getByRole('button', { name }).click();
+  await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
 }

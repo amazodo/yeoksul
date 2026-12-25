@@ -7,6 +7,7 @@ import type { RuleCard } from '@yeoksul/knowledge';
 
 import {
   MAX_REQUEST_BYTES,
+  REFINE_FAILURE_STATUS,
   type RefineFailure,
   type RefineRequest,
   type RefineResponse,
@@ -59,19 +60,6 @@ export interface RefineDeps {
 /** 성공 HTTP 상태 */
 const OK_STATUS = 200;
 
-/** 까닭별 HTTP 상태 */
-const FAILURE_STATUS: Readonly<Record<RefineFailure, number>> = {
-  disabled: 503,
-  invalid: 400,
-  'too-large': 413,
-  'rate-limited': 429,
-  'spend-limit': 503,
-  timeout: 504,
-  busy: 503,
-  refused: 502,
-  upstream: 502,
-};
-
 /** 응답 (저장하지 않게 한다) */
 function respond(body: RefineResponse, status: number): Response {
   return Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
@@ -99,7 +87,7 @@ async function readRequest(request: Request, cards: readonly RuleCard[]) {
 
 /** 실패 응답과 로그 */
 function fail(deps: RefineDeps, startMs: number, reason: RefineFailure, call?: RefineCall) {
-  const status = FAILURE_STATUS[reason];
+  const status = REFINE_FAILURE_STATUS[reason];
   const usage = call?.usage;
   deps.logger.info({ status, reason, ms: deps.now() - startMs, ...usage }, 'refine');
   return respond({ ok: false, reason }, status);

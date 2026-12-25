@@ -50,6 +50,19 @@ export const REFINE_FAILURES = [
 ] as const;
 export type RefineFailure = (typeof REFINE_FAILURES)[number];
 
+/** 까닭별 HTTP 상태 */
+export const REFINE_FAILURE_STATUS: Readonly<Record<RefineFailure, number>> = {
+  disabled: 503,
+  invalid: 400,
+  'too-large': 413,
+  'rate-limited': 429,
+  'spend-limit': 503,
+  timeout: 504,
+  busy: 503,
+  refused: 502,
+  upstream: 502,
+};
+
 /**
  * 응답. ok면 요청 주제 차례대로 다듬은 문장을 돌려주고,
  * 출력 검사에 걸린 주제는 null이다 (그 주제만 규칙 원문을 보인다)

@@ -43,10 +43,10 @@ export function InterpretationSection(props: {
     () => interpretationOf(input, result, now, mode),
     [input, result, now, mode],
   );
-  const shown = useRefinedTopics(topics, mode === 'easy');
+  const { topics: shown, state } = useRefinedTopics(topics, mode === 'easy');
   if (shown.length === 0) return null;
   return (
-    <section aria-labelledby="interpretation-title" className="space-y-3">
+    <section aria-labelledby="interpretation-title" className="space-y-3" data-refine={state}>
       <SectionHead mode={mode} />
       {shown.map((topic) => (
         <InterpretationTopic

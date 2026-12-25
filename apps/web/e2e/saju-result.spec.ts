@@ -2,7 +2,15 @@ import { expect, test, type Page, type Request, type Route } from '@playwright/t
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 
-import { SAMPLE_ENTRY, chartPillars, fillBirth, type BirthEntry } from './helpers';
+import {
+  SAMPLE_ENTRY,
+  chartPillars,
+  fillBirth,
+  jsonKeys,
+  openResult,
+  switchMode,
+  type BirthEntry,
+} from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
 const MOBILE = { width: 360, height: 740 } as const;
@@ -26,18 +34,6 @@ const LEAK_PATTERN = /1990|14:30|종로/;
 /** AI 다듬기 흉내에 쓰는 글 */
 const REFINED_TEXT = 'AI가 다듬은 글이에요.';
 
-/** JSON 값의 모든 키 */
-function jsonKeys(value: unknown, keys = new Set<string>()): Set<string> {
-  if (Array.isArray(value)) value.forEach((item) => jsonKeys(item, keys));
-  else if (typeof value === 'object' && value !== null) {
-    for (const [key, item] of Object.entries(value)) {
-      keys.add(key);
-      jsonKeys(item, keys);
-    }
-  }
-  return keys;
-}
-
 /** URL 인코딩을 풀어 본다 (잘못된 % 표기면 그대로) */
 function safeDecode(text: string): string {
   try {
@@ -45,20 +41,6 @@ function safeDecode(text: string): string {
   } catch {
     return text;
   }
-}
-
-/** 폼을 채워 결과 화면으로 간다 */
-async function openResult(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
-  await page.goto('/');
-  await fillBirth(page, entry);
-  await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
-}
-
-/** 화면 모드를 바꾼다 (머리글의 모드 전환, FR-MODE-01) */
-async function switchMode(page: Page, name: '쉬운 모드' | '전문가 모드') {
-  await page.getByRole('button', { name }).click();
-  await expect(page.getByRole('button', { name })).toHaveAttribute('aria-pressed', 'true');
 }
 
 /** 문서와 원국표의 가로 넘침(px) */
