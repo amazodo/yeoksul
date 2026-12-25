@@ -52,6 +52,9 @@ function collectTargets(document: KnowledgeDocument): ProvenanceTarget[] {
       return tableTargets(document);
     case 'schoolProfile':
       return [{ path: '', ...document, requireSources: true }];
+    case 'expressionPolicy':
+      // 표현 정책의 근거는 제품 정책(PRD 7.2·7.3)이라 자료 ID는 참고(references)로만 둔다
+      return [{ path: '', ...document, requireSources: false }];
   }
 }
 

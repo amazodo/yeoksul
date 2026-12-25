@@ -2,6 +2,7 @@ export * from './chart-judgments';
 export * from './common';
 export * from './constants';
 export * from './document';
+export * from './expression-policy';
 export * from './glossary';
 export * from './reference-dataset';
 export * from './rows/ganji';

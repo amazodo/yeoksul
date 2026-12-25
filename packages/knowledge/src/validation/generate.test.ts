@@ -16,19 +16,24 @@ entries:
 }
 
 describe('renderKnowledgeModules', () => {
-  it('빈 묶음도 타입이 붙은 모듈 네 개(표·프로파일, 판단 표, 용어집, 규칙 카드)로 만든다', () => {
-    const { core, judgments, glossaries, ruleCards } = renderKnowledgeModules(buildBundle([]));
+  it('빈 묶음도 타입이 붙은 모듈 다섯 개(표·프로파일, 판단 표, 용어집, 규칙 카드, 표현 정책)로 만든다', () => {
+    const modules = renderKnowledgeModules(buildBundle([]));
+    const { core, judgments, glossaries, ruleCards, expressionPolicies } = modules;
     expect(core).toContain('// 자동 생성 파일');
     expect(core).toContain("import type { KnowledgeCore } from '../schema';");
     expect(core).toContain('export const KNOWLEDGE_CORE: KnowledgeCore = {');
     expect(core).not.toContain('glossaries');
     expect(core).not.toContain('ruleCards');
+    expect(core).not.toContain('expressionPolicies');
     expect(core.endsWith('};\n')).toBe(true);
     expect(judgments).toContain('export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];');
     expect(glossaries).toContain("import type { GlossaryDocument } from '../schema';");
     expect(glossaries).toContain('export const GLOSSARIES: GlossaryDocument[] = [];');
     expect(ruleCards).toContain("import type { RuleCardDocument } from '../schema';");
     expect(ruleCards).toContain('export const RULE_CARDS: RuleCardDocument[] = [];');
+    expect(expressionPolicies).toContain(
+      'export const EXPRESSION_POLICIES: ExpressionPolicyDocument[] = [];',
+    );
   });
 
   it('파일 순서와 관계없이 같은 결과를 만든다 (결정론)', () => {

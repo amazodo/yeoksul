@@ -38,6 +38,14 @@ function itemKeys(parsed: ParsedDocument): KeyedLocation[] {
       path: `cards[${String(index)}].id`,
     }));
   }
+  if (document.kind === 'expressionPolicy') {
+    return document.rules.map((rule, index) => ({
+      key: `expression-rule:${rule.id}`,
+      label: `표현 규칙 '${rule.id}'`,
+      file,
+      path: `rules[${String(index)}].id`,
+    }));
+  }
   return [];
 }
 
@@ -148,6 +156,7 @@ function checkDocumentReferences(parsed: ParsedDocument, index: ReferenceIndex):
     case 'ruleCards':
       return ruleCardSchoolIssues(file, document.cards, index);
     case 'table':
+    case 'expressionPolicy':
       return [];
   }
 }

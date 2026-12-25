@@ -1,5 +1,6 @@
 import { analyzeChart, calculateSaju, type BirthInput, type UtcInstant } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
+import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -14,6 +15,7 @@ import {
 import {
   daeunReadingOf,
   daeunViewOf,
+  easyLines,
   initialSeunYear,
   luckContextOf,
   seunViewOf,
@@ -169,5 +171,21 @@ describe('세운 보기 (T4.8)', () => {
     const seun = seunViewOf(contextOf(SAMPLE), view.calculation.primary, 1991);
     expect(seun.daeun).toBeNull();
     expect(seun.versus).toBeNull();
+  });
+});
+
+describe('easyLines — 쉬운 모드 카드 문장', () => {
+  const cardsOf = (...ids: string[]) => listRuleCards().filter((card) => ids.includes(card.id));
+
+  it('약점 카드는 쉬운 문장 바로 뒤에 보완 문장을 붙인다 (FR-INT-06), 같은 문장은 한 번만', () => {
+    const lines = easyLines([
+      ...cardsOf('luck-role-gisin'),
+      ...cardsOf('luck-role-gisin', 'luck-role-hansin'),
+    ]);
+    expect(lines).toEqual([
+      '이 운에는 사주가 꺼리는 기운이 들어와요.',
+      '원국에 그 기운을 눌러 주는 글자가 있으면 부담이 줄어들 수 있어요. 조심할 부분을 미리 살펴보면 좋아요.',
+      '이 운의 기운은 좋고 나쁨이 뚜렷하지 않아요.',
+    ]);
   });
 });

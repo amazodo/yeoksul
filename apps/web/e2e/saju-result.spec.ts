@@ -446,6 +446,10 @@ test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 
     '대운 丁丑 · 세운 丁未: 충',
   );
   await expect(next.locator('[data-luck-card="luck-versus-clash"]')).toContainText(/근거: DV-D35/);
+  // 약점 카드는 보완 방향을 함께 보여 준다 (FR-INT-06, T5.2)
+  await expect(
+    next.locator('[data-luck-card="luck-versus-clash"] [data-luck-remedy]'),
+  ).toContainText('보완: 부딪혀서 꺾이는 쪽이');
   await section.getByText('2026년 월운 보기').click();
   await expect(
     section.getByRole('list', { name: '2026년 월운' }).getByRole('listitem'),

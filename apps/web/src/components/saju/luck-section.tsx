@@ -62,7 +62,7 @@ function LineList({ lines, label }: { lines: readonly string[]; label: string })
   );
 }
 
-/** 카드 문장: 쉬운 모드는 쉬운 문장, 전문가 모드는 원문 근거와 함께 */
+/** 카드 문장: 쉬운 모드는 쉬운 문장·보완 문장, 전문가 모드는 원문 요약·보완 문장·근거 */
 function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode }) {
   if (mode === 'easy') {
     return (
@@ -78,6 +78,11 @@ function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode
       {cards.map((card) => (
         <li key={card.id} data-luck-card={card.id}>
           <span className="font-semibold">{card.title}</span> {webfontText(card.then.statement)}
+          {card.then.remedy !== undefined && (
+            <span className="block" data-luck-remedy>
+              보완: {webfontText(card.then.remedy)}
+            </span>
+          )}
           <span className="block text-muted-foreground">
             근거: {webfontText(citationsLabel(card.sources))}
           </span>

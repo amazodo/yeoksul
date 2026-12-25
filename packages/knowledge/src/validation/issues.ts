@@ -20,7 +20,12 @@ export type IssueCode =
   | 'REFERENCE_FILE_UNLISTED'
   | 'REFERENCE_FILE_CHECKSUM'
   | 'REFERENCE_FILE_FORMAT'
-  | 'REFERENCE_CHART_CASE';
+  | 'REFERENCE_CHART_CASE'
+  | 'MISSING_EXPRESSION_POLICY'
+  | 'EXPRESSION_EXAMPLE'
+  | 'EXPRESSION_ERROR'
+  | 'EXPRESSION_WARNING'
+  | 'MISSING_REMEDY';
 
 /** 검증 오류 한 건: 어느 파일의 어느 위치에서 무엇이 잘못됐는지 */
 export interface ValidationIssue {

@@ -49,6 +49,10 @@ export const ruleCardSchema = z.strictObject({
   then: z.strictObject({
     statement: z.string().min(1),
     easy: z.string().min(1).optional(),
+    /** 약점·조심할 점을 말하는 카드 (FR-INT-06). true면 remedy가 있어야 한다 (검증기가 검사) */
+    caution: z.boolean().optional(),
+    /** 보완 방향: 사용자에게 보이는 쉬운 문장. 쉬운 문장 뒤에 붙여 보여 준다 */
+    remedy: z.string().min(1).optional(),
     tags: z.array(kebabIdSchema).default([]),
   }),
   ...provenanceShape,

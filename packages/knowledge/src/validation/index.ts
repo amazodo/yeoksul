@@ -1,4 +1,5 @@
 export * from './bundle';
+export * from './expressions';
 export * from './generate';
 export * from './issues';
 export * from './parse';

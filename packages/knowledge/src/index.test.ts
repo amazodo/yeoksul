@@ -11,6 +11,7 @@ import { JUDGMENT_TABLE_IDS } from './schema/table-rows';
 describe('knowledge 패키지 진입점', () => {
   it('전체 묶음은 용어집과 표·프로파일을 합친 것이다', () => {
     expect(Object.keys(KNOWLEDGE).sort()).toEqual([
+      'expressionPolicies',
       'glossaries',
       'ruleCards',
       'schoolProfiles',

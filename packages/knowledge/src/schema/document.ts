@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { expressionPolicyDocumentSchema, type ExpressionPolicyDocument } from './expression-policy';
 import { glossaryDocumentSchema, type GlossaryDocument } from './glossary';
 import { ruleCardDocumentSchema, type RuleCardDocument } from './rule-card';
 import { schoolProfileDocumentSchema, type SchoolProfileDocument } from './school-profile';
@@ -11,6 +12,7 @@ export const knowledgeDocumentSchema = z.discriminatedUnion('kind', [
   tableDocumentSchema,
   ruleCardDocumentSchema,
   schoolProfileDocumentSchema,
+  expressionPolicyDocumentSchema,
 ]);
 
 export type KnowledgeDocument = z.output<typeof knowledgeDocumentSchema>;
@@ -21,7 +23,11 @@ export interface KnowledgeBundle {
   tables: TableDocument[];
   ruleCards: RuleCardDocument[];
   schoolProfiles: SchoolProfileDocument[];
+  expressionPolicies: ExpressionPolicyDocument[];
 }
 
-/** 용어집·규칙 카드를 뺀 묶음: 계산에 쓰는 표·학파 프로파일 (generated/knowledge.ts의 형태) */
-export type KnowledgeCore = Omit<KnowledgeBundle, 'glossaries' | 'ruleCards'>;
+/** 용어집·규칙 카드·표현 정책을 뺀 묶음: 계산에 쓰는 표·학파 프로파일 (generated/knowledge.ts의 형태) */
+export type KnowledgeCore = Omit<
+  KnowledgeBundle,
+  'glossaries' | 'ruleCards' | 'expressionPolicies'
+>;

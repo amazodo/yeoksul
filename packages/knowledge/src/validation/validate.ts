@@ -1,6 +1,7 @@
 import type { KnowledgeBundle } from '../schema/document';
 import { TABLE_ROW_SCHEMAS } from '../schema/table-rows';
 import { buildBundle } from './bundle';
+import { checkExpressions } from './expressions';
 import { sortIssues, type ValidationIssue } from './issues';
 import { parseKnowledgeFile, type ParsedDocument } from './parse';
 import { checkProvenance } from './provenance';
@@ -19,6 +20,8 @@ export interface ValidationOptions {
   knownSourceIds: ReadonlySet<string>;
   /** 테이블 행 스키마 등록부 (테스트에서 바꿔 끼울 수 있음) */
   rowSchemas?: RowSchemaRegistry;
+  /** 표현 정책 문서가 꼭 있어야 하는지 (CLI는 true, 일부 문서만 넣는 테스트는 기본값 false) */
+  requireExpressionPolicy?: boolean;
 }
 
 export interface ValidationResult {
@@ -64,6 +67,7 @@ export function validateKnowledge(
   }
   issues.push(...checkDuplicates(parsedDocuments));
   issues.push(...checkCrossReferences(parsedDocuments));
+  issues.push(...checkExpressions(parsedDocuments, options.requireExpressionPolicy ?? false));
   const bundle = buildBundle(parsedDocuments.map((parsed) => parsed.document));
   return { bundle, issues: sortIssues(issues) };
 }

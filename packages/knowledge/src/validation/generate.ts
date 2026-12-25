@@ -12,7 +12,7 @@ const NOTICE_LINES = [
 /** 판단 표 ID (generated/judgments.ts로 나눈다) */
 const JUDGMENT_TABLES: ReadonlySet<string> = new Set(JUDGMENT_TABLE_IDS);
 
-/** 생성 모듈 네 개의 소스 */
+/** 생성 모듈 다섯 개의 소스 */
 export interface KnowledgeModules {
   /** 표·학파 프로파일 (계산에 쓰는 데이터, generated/knowledge.ts). 판단 표는 뺀다 */
   readonly core: string;
@@ -22,6 +22,8 @@ export interface KnowledgeModules {
   readonly glossaries: string;
   /** 규칙 카드 (해석 문장과 조건, generated/rule-cards.ts, T2.8) */
   readonly ruleCards: string;
+  /** 표현 정책 (해석 문장 검사 사전, generated/expression-policy.ts, T5.2) */
+  readonly expressionPolicies: string;
 }
 
 /** 타입 import 한 줄과 상수 선언 하나로 된 모듈 소스 */
@@ -31,11 +33,12 @@ function renderModule(typeName: string, declaration: string, value: unknown): st
 }
 
 /**
- * 지식 묶음을 TypeScript 모듈 소스 네 개로 만든다 (같은 입력이면 같은 출력).
- * 용어집(T2.7), 규칙 카드(T2.8), 판단 표(T3.9)를 따로 두어 입력 화면이 설명·해석 문장과 판단 표까지 받지 않게 한다
+ * 지식 묶음을 TypeScript 모듈 소스 다섯 개로 만든다 (같은 입력이면 같은 출력).
+ * 용어집(T2.7), 규칙 카드(T2.8), 판단 표(T3.9), 표현 정책(T5.2)을 따로 두어
+ * 입력 화면이 설명·해석 문장과 판단 표·검사 사전까지 받지 않게 한다
  */
 export function renderKnowledgeModules(bundle: KnowledgeBundle): KnowledgeModules {
-  const { glossaries, ruleCards, tables, ...rest } = bundle;
+  const { glossaries, ruleCards, tables, expressionPolicies, ...rest } = bundle;
   const isJudgment = (table: (typeof tables)[number]) => JUDGMENT_TABLES.has(table.id);
   const core = { tables: tables.filter((table) => !isJudgment(table)), ...rest };
   return {
@@ -47,5 +50,10 @@ export function renderKnowledgeModules(bundle: KnowledgeBundle): KnowledgeModule
     ),
     glossaries: renderModule('GlossaryDocument', 'GLOSSARIES: GlossaryDocument[]', glossaries),
     ruleCards: renderModule('RuleCardDocument', 'RULE_CARDS: RuleCardDocument[]', ruleCards),
+    expressionPolicies: renderModule(
+      'ExpressionPolicyDocument',
+      'EXPRESSION_POLICIES: ExpressionPolicyDocument[]',
+      expressionPolicies,
+    ),
   };
 }

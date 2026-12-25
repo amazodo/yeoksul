@@ -13,6 +13,7 @@ export * from './schema/constants';
 export * from './schema/rule-facts';
 export type * from './schema/common';
 export type * from './schema/document';
+export type * from './schema/expression-policy';
 export type * from './schema/glossary';
 export type * from './schema/rows/ganji';
 export type * from './schema/rows/gyeokguk';

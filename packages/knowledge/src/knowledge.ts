@@ -1,3 +1,4 @@
+import { EXPRESSION_POLICIES } from './generated/expression-policy';
 import { GLOSSARIES } from './generated/glossaries';
 import { KNOWLEDGE_JUDGMENTS } from './generated/judgments';
 import { KNOWLEDGE_CORE } from './generated/knowledge';
@@ -12,6 +13,7 @@ import type { KnowledgeBundle } from './schema/document';
 export const KNOWLEDGE: KnowledgeBundle = {
   glossaries: GLOSSARIES,
   ruleCards: RULE_CARDS,
+  expressionPolicies: EXPRESSION_POLICIES,
   ...KNOWLEDGE_CORE,
   tables: [...KNOWLEDGE_CORE.tables, ...KNOWLEDGE_JUDGMENTS],
 };

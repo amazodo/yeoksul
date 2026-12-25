@@ -151,9 +151,8 @@ export function shownSeunYears(selected: number, range: { last: number }): numbe
   return selected < range.last ? [selected, selected + 1] : [selected];
 }
 
-/** 카드의 쉬운 문장 (같은 문장은 한 번만) */
+/** 카드의 쉬운 문장과 보완 문장 (약점 카드는 보완 방향을 바로 뒤에, FR-INT-06. 같은 문장은 한 번만) */
 export function easyLines(cards: readonly RuleCard[]): string[] {
-  return [
-    ...new Set(cards.flatMap((card) => (card.then.easy === undefined ? [] : [card.then.easy]))),
-  ];
+  const lines = cards.flatMap((card) => [card.then.easy, card.then.remedy]);
+  return [...new Set(lines.filter((line) => line !== undefined))];
 }

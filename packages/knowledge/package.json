@@ -7,6 +7,7 @@
   "sideEffects": false,
   "exports": {
     ".": "./src/index.ts",
+    "./expression": "./src/expression/index.ts",
     "./glossary": "./src/glossary.ts",
     "./judgments": "./src/judgments.ts",
     "./rules": "./src/rules.ts",
