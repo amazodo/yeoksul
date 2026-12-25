@@ -6,7 +6,7 @@ description: '출생일이 그달 어느 지장간의 기간인지(사령)로 �
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
-  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk] }
+  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk], diseaseHuisin: keep }
   gyeokgukBasis: saryeong
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
@@ -17,6 +17,7 @@ tableVariants:
   twelve-stages: yin-reverse
   branch-destructions: modern-common
   sinsal-yangin: yang-stems
+  yongsin-roles: hansin-example
 sources:
   - {
       id: SJ-P18,

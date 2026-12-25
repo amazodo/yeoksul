@@ -1,0 +1,25 @@
+# 희신·기신·구신·한신 — 기신을 용신을 극하는 오행으로 둔 변형 (T4.3, docs/tasks/T4.3-yongsin-role-options.md)
+kind: table
+id: yongsin-roles
+variant: controls-yongsin
+title: 용신 계열 역할 (기신 = 용신을 극하는 오행)
+description: '희신은 용신을 돕는 오행(辅格助用), 기신은 용신을 해치는 오행(破格损用)이다. 용신이 모자라면 용신을 생하는 오행이 희신, 용신을 극하는 오행이 기신, 기신을 생하는 오행(용신이 극하는 오행)이 구신, 용신이 생하는 오행이 한신이다. 용신이 남으면 用木 예시의 木有余 문장과 같다: 용신이 생하는 오행이 희신, 용신을 극하는 오행이 기신, 용신을 생하는 오행이 구신, 용신이 극하는 오행이 한신이다. relation은 용신 오행에서 본 관계다.'
+sources:
+  - {
+      id: DV-D33,
+      locator: '六亲论 「十一、闲神」 任氏曰 (喜神者, 辅格助用之神也 / 忌神者, 破格损用之神也; 木有余, 以金为忌神, 以水为仇神)',
+    }
+  - {
+      id: DV-D33,
+      locator: '六亲论 「五、何知章」 任氏曰 (用甲木 忌神必是庚辛申酉之金 / 寅中丙火用神 以水为忌神 / 何知其人凶 甲木为当令之忌神, 又遇水之生)',
+    }
+note: '「闲神」 用木 예시의 木不足 문장(土가 忌神, 金이 仇神)과 기신·구신 이름만 서로 바뀌고, 나쁜 두 오행은 같다. 「何知章」 任氏曰은 기신을 용신을 극하는 오행으로 쓰고, 기신을 생하는 오행을 해롭게 다룬다. 일반 정의 문장만 따라 나머지 둘을 모두 한신으로 두는 안은 用木 예시의 木不足 줄과 「闲神」 例1이 기신으로 든 오행(庚金)을 한신으로 만들어 뺐다 (AI 자문 교차 검증, 2026-12-25).'
+rows:
+  - { abundance: deficient, role: huisin, relation: generatesMe }
+  - { abundance: deficient, role: gisin, relation: controlsMe }
+  - { abundance: deficient, role: gusin, relation: iControl }
+  - { abundance: deficient, role: hansin, relation: iGenerate }
+  - { abundance: abundant, role: huisin, relation: iGenerate }
+  - { abundance: abundant, role: gisin, relation: controlsMe }
+  - { abundance: abundant, role: gusin, relation: generatesMe }
+  - { abundance: abundant, role: hansin, relation: iControl }

@@ -3,9 +3,11 @@ import { z } from 'zod';
 import { kebabIdSchema, provenanceShape } from './common';
 import {
   BRANCH_DESTRUCTIONS_VARIANTS,
+  DISEASE_HUISIN_RULES,
   HIDDEN_STEMS_VARIANTS,
   TWELVE_STAGES_VARIANTS,
   YANGIN_VARIANTS,
+  YONGSIN_ROLES_VARIANTS,
 } from './constants';
 
 /** 자시 처리: 정자시(23시에 일진 변경) / 야자시·조자시 구분(자정에 일진 변경) */
@@ -56,6 +58,7 @@ export const profileTableVariantsSchema = z.strictObject({
   'twelve-stages': z.enum(TWELVE_STAGES_VARIANTS),
   'branch-destructions': z.enum(BRANCH_DESTRUCTIONS_VARIANTS),
   'sinsal-yangin': z.enum(YANGIN_VARIANTS),
+  'yongsin-roles': z.enum(YONGSIN_ROLES_VARIANTS),
 });
 
 /** 학파 프로파일: 학파에 따라 갈리는 설정의 묶음 (PRD 6.1) */
@@ -71,6 +74,7 @@ export const schoolProfileDocumentSchema = z.strictObject({
       primary: z.enum(YONGSIN_METHODS),
       alsoShow: z.array(z.enum(YONGSIN_METHODS)).default([]),
       expertOnly: z.array(z.enum(YONGSIN_METHODS)).default([]),
+      diseaseHuisin: z.enum(DISEASE_HUISIN_RULES),
     }),
     gyeokgukBasis: z.enum(GYEOKGUK_BASES),
     sinsal: z.strictObject({

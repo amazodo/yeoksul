@@ -7,7 +7,9 @@ import {
   DEFAULT_SCHOOL_PROFILE_ID,
   DEFAULT_TWELVE_STAGES_VARIANT,
   DEFAULT_YANGIN_VARIANT,
+  DEFAULT_YONGSIN_ROLES_VARIANT,
 } from './schema/constants';
+import { getJudgmentRows } from './judgments';
 import { getTableRows } from './tables';
 
 describe('기본 학파 프로파일 (T0.11)', () => {
@@ -22,7 +24,12 @@ describe('기본 학파 프로파일 (T0.11)', () => {
     expect(profile.settings).toEqual({
       jasiRule: 'jeongJasi',
       trueSolarTime: 'longitude',
-      yongsin: { primary: 'eokbu', alsoShow: ['johu'], expertOnly: ['gyeokguk'] },
+      yongsin: {
+        primary: 'eokbu',
+        alsoShow: ['johu'],
+        expertOnly: ['gyeokguk'],
+        diseaseHuisin: 'keep',
+      },
       gyeokgukBasis: 'tugan',
       sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
       gongmang: { basis: 'day', showAlternateBasis: true },
@@ -37,6 +44,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
       'twelve-stages': DEFAULT_TWELVE_STAGES_VARIANT,
       'branch-destructions': DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
       'sinsal-yangin': DEFAULT_YANGIN_VARIANT,
+      'yongsin-roles': DEFAULT_YONGSIN_ROLES_VARIANT,
     });
   });
 
@@ -48,6 +56,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
       getTableRows('branch-destructions', tableVariants['branch-destructions']),
     ).not.toHaveLength(0);
     expect(getTableRows('sinsal-yangin', tableVariants['sinsal-yangin'])).not.toHaveLength(0);
+    expect(getJudgmentRows('yongsin-roles', tableVariants['yongsin-roles'])).not.toHaveLength(0);
   });
 
   it('출처가 있고, 용신 기본값의 최종 확정 조건(Q3)을 남긴다', () => {

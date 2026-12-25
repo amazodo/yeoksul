@@ -20,6 +20,7 @@ const PROFILE_TABLES = [
   ['twelve-stages', 'yin-reverse'],
   ['branch-destructions', 'modern-common'],
   ['sinsal-yangin', 'yang-stems'],
+  ['yongsin-roles', 'hansin-example'],
 ] as const;
 
 // 테스트용 행 스키마 등록부
@@ -91,7 +92,7 @@ title: 기본
 settings:
   jasiRule: jeongJasi
   trueSolarTime: longitude
-  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk] }
+  yongsin: { primary: eokbu, alsoShow: [johu], expertOnly: [gyeokguk], diseaseHuisin: keep }
   gyeokgukBasis: tugan
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
@@ -102,6 +103,7 @@ tableVariants:
   twelve-stages: yin-reverse
   branch-destructions: modern-common
   sinsal-yangin: yang-stems
+  yongsin-roles: hansin-example
 sources: [SJ-P18]
 `;
 

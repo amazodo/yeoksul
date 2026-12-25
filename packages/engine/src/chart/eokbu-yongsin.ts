@@ -2,15 +2,19 @@
  * 억부 용신 (T3.4, FR-YS-01): 일간 강약(T3.3)에 따라 용신의 십신 묶음을 고르고,
  * 용신 오행과의 관계로 희신·기신·구신·한신을 정한다. 구신·한신은 전문가 모드에서만 보인다 (T3.9).
  * 규칙과 출처는 지식 데이터 eokbu-yongsin·yongsin-roles 표에 있다 (docs/tasks/T3.4-eokbu-yongsin.md).
+ * 희신·기신 정의는 학파 프로파일의 yongsin-roles 변형과 diseaseHuisin 설정으로 고른다 (T4.3).
  */
 import {
+  DEFAULT_YONGSIN_ROLES_VARIANT,
   FIVE_ELEMENTS,
   TEN_GOD_GROUPS,
+  type DiseaseHuisinRule,
   type EokbuYongsinRow,
   type FiveElement,
   type TenGodGroup,
   type YongsinAbundance,
   type YongsinRole,
+  type YongsinRolesVariant,
 } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
@@ -26,6 +30,18 @@ const STRONG_DOMINANT_ORDER: readonly TenGodGroup[] = ['bigeop', 'inseong'];
 
 /** 일간을 돕는 묶음 */
 const HELPING_GROUPS: readonly TenGodGroup[] = ['bigeop', 'inseong'];
+
+/** 희신·기신 정의 옵션 (학파 프로파일의 tableVariants['yongsin-roles']·settings.yongsin.diseaseHuisin) */
+export interface YongsinRoleOptions {
+  readonly variant: YongsinRolesVariant;
+  readonly diseaseHuisin: DiseaseHuisinRule;
+}
+
+/** 기본 프로파일의 역할 정의 */
+export const DEFAULT_YONGSIN_ROLE_OPTIONS: YongsinRoleOptions = {
+  variant: DEFAULT_YONGSIN_ROLES_VARIANT,
+  diseaseHuisin: 'keep',
+};
 
 /** 역할 하나: 오행과, 일간에서 본 십신 묶음 */
 export interface YongsinRoleElement {
@@ -44,8 +60,12 @@ export interface EokbuYongsin {
   readonly rule: EokbuYongsinRow | null;
   /** 신약이면 가장 센 빼는 힘, 신강이면 가장 센 돕는 힘. 보류면 null */
   readonly dominant: TenGodGroup | null;
-  /** 용신·희신·기신·구신·한신 순. 보류면 빈 배열 */
+  /** 용신·희신·기신·구신·한신 순 (정의에 따라 한신이 둘일 수 있다). 보류면 빈 배열 */
   readonly roles: readonly YongsinRoleElement[];
+  /** 쓴 역할 정의 */
+  readonly roleOptions: YongsinRoleOptions;
+  /** 희신이 병이라 용신이 생하는 오행으로 넘겼는지 (diseaseHuisin: next) */
+  readonly huisinShifted: boolean;
   /** 십신 묶음별 강약 점수 (계산 과정) */
   readonly groupScores: Readonly<Record<TenGodGroup, number>>;
 }
@@ -92,8 +112,19 @@ function ruleHolds(
   );
 }
 
+/** 역할 한 줄을 만든다 (십신 묶음과 원국에 있는지 붙임) */
+function roleElementOf(
+  dayElement: FiveElement,
+  scores: Readonly<Record<TenGodGroup, number>>,
+  role: YongsinRole,
+  element: FiveElement,
+): YongsinRoleElement {
+  const group = tenGodGroupOfElement(dayElement, element);
+  return { role, element, tenGodGroup: group, inChart: scores[group] > 0 };
+}
+
 /**
- * 용신 오행에서 희신·기신·구신·한신을 정한다 (yongsin-roles 표, 「闲神」).
+ * 용신 오행에서 희신·기신·구신·한신을 정한다 (yongsin-roles 표의 변형, 「闲神」).
  * 억부 용신은 모자란 기운이라 기본이 deficient다.
  */
 export function yongsinRolesOf(
@@ -101,12 +132,11 @@ export function yongsinRolesOf(
   yongsin: FiveElement,
   abundance: YongsinAbundance,
   scores: Readonly<Record<TenGodGroup, number>>,
+  variant: YongsinRolesVariant = DEFAULT_YONGSIN_ROLES_VARIANT,
 ): YongsinRoleElement[] {
-  const toRole = (role: YongsinRole, element: FiveElement): YongsinRoleElement => {
-    const group = tenGodGroupOfElement(dayElement, element);
-    return { role, element, tenGodGroup: group, inChart: scores[group] > 0 };
-  };
-  const others = getJudgmentRows('yongsin-roles')
+  const toRole = (role: YongsinRole, element: FiveElement) =>
+    roleElementOf(dayElement, scores, role, element);
+  const others = getJudgmentRows('yongsin-roles', variant)
     .filter((row) => row.abundance === abundance)
     .map((row) => {
       const element = FIVE_ELEMENTS.find(
@@ -119,14 +149,75 @@ export function yongsinRolesOf(
 }
 
 /**
+ * 희신이 억부와 거꾸로 가면(신약인데 일간을 빼는 묶음, 신강인데 일간을 돕는 묶음) 병으로 보고,
+ * 용신이 생하는 오행과 역할을 맞바꾼다 (T4.3).
+ * 예: 신약에 인성 용신이면 희신이 관살이 되는데, 이때 비겁을 희신으로 본다 (Q3 규칙표 질문 5).
+ * 신강에 식상 용신이면 희신이 비겁이 되는데, 이때 재성을 희신으로 본다.
+ */
+export function shiftDiseaseHuisin(
+  roles: readonly YongsinRoleElement[],
+  weak: boolean,
+  dayElement: FiveElement,
+  scores: Readonly<Record<TenGodGroup, number>>,
+): YongsinRoleElement[] | null {
+  const yongsin = roles.find((item) => item.role === 'yongsin')?.element;
+  const huisin = roles.find((item) => item.role === 'huisin');
+  if (yongsin === undefined || huisin === undefined) return null;
+  if (HELPING_GROUPS.includes(huisin.tenGodGroup) === weak) return null;
+  const next = FIVE_ELEMENTS.find((element) => elementRelation(yongsin, element) === 'iGenerate');
+  const nextRole = roles.find((item) => item.element === next)?.role;
+  if (next === undefined || nextRole === undefined) return null;
+  return roles.map((item) => {
+    if (item.role === 'huisin') return roleElementOf(dayElement, scores, 'huisin', next);
+    if (item.element === next) return roleElementOf(dayElement, scores, nextRole, huisin.element);
+    return item;
+  });
+}
+
+/**
+ * 억부와 거꾸로 가는 희신을 넘길지: next는 늘, month는 희신 묶음이 월령을 차지할 때만.
+ * month 근거: 「闲神」 例1(신강, 월령 인성)은 비겁을, 「八、地支」 例3(신약, 월령 식상)은 관을 희신으로 두고,
+ * 「何知章」 例16(신약, 월령 관살)은 비겁을 희신으로 둔다.
+ */
+function shouldShift(
+  rule: DiseaseHuisinRule,
+  base: readonly YongsinRoleElement[],
+  monthGroup: TenGodGroup,
+): boolean {
+  if (rule === 'next') return true;
+  const huisin = base.find((item) => item.role === 'huisin');
+  return rule === 'month' && huisin?.tenGodGroup === monthGroup;
+}
+
+/** 용신 묶음에서 역할을 정하고, 설정에 따라 억부와 거꾸로 가는 희신을 넘긴다 */
+function decidedRolesOf(
+  dayElement: FiveElement,
+  groups: { readonly yongsin: TenGodGroup; readonly month: TenGodGroup },
+  weak: boolean,
+  scores: Readonly<Record<TenGodGroup, number>>,
+  options: YongsinRoleOptions,
+): Pick<EokbuYongsin, 'roles' | 'huisinShifted'> {
+  const yongsin = elementOfGroup(dayElement, groups.yongsin);
+  const base = yongsinRolesOf(dayElement, yongsin, 'deficient', scores, options.variant);
+  const shifted = shouldShift(options.diseaseHuisin, base, groups.month)
+    ? shiftDiseaseHuisin(base, weak, dayElement, scores)
+    : null;
+  return { roles: shifted ?? base, huisinShifted: shifted !== null };
+}
+
+/**
  * 억부 용신을 정한다 (FR-YS-01). 중화(경계)이면 용신을 단정하지 않는다.
  * 규칙은 eokbu-yongsin 표의 강약이 같은 행 가운데 조건이 맞는 첫 행이다.
  */
-export function eokbuYongsin(strength: StrengthAnalysis): EokbuYongsin {
+export function eokbuYongsin(
+  strength: StrengthAnalysis,
+  roleOptions: YongsinRoleOptions = DEFAULT_YONGSIN_ROLE_OPTIONS,
+): EokbuYongsin {
   const groupScores = groupScoresOf(strength);
   const { level } = strength;
   if (level === 'balanced') {
-    return { status: 'undecided', rule: null, dominant: null, roles: [], groupScores };
+    const undecided = { rule: null, dominant: null, roles: [], huisinShifted: false };
+    return { status: 'undecided', ...undecided, groupScores, roleOptions };
   }
   const dayElement = stemAttributes(strength.dayMaster).element;
   const monthGroup = tenGodGroupOfElement(dayElement, stemAttributes(strength.monthStem).element);
@@ -139,11 +230,7 @@ export function eokbuYongsin(strength: StrengthAnalysis): EokbuYongsin {
   );
   if (rule === undefined) throw new Error(`억부 용신 규칙이 없습니다: ${level}·${dominant}`);
   const group = rule.yongsin === 'month' ? monthGroup : rule.yongsin;
-  const roles = yongsinRolesOf(
-    dayElement,
-    elementOfGroup(dayElement, group),
-    'deficient',
-    groupScores,
-  );
-  return { status: 'decided', rule, dominant, roles, groupScores };
+  const groups = { yongsin: group, month: monthGroup };
+  const roles = decidedRolesOf(dayElement, groups, level === 'weak', groupScores, roleOptions);
+  return { status: 'decided', rule, dominant, ...roles, groupScores, roleOptions };
 }

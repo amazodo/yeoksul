@@ -1,7 +1,8 @@
-# 희신·기신·구신·한신 — 용신 오행과의 관계 (T3.4, docs/tasks/T3.4-eokbu-yongsin.md)
+# 희신·기신·구신·한신 — 「闲神」 用木 예시 문장을 따른 정의 (T3.4 기본, 변형은 T4.3, docs/tasks/T4.3-yongsin-role-options.md)
 kind: table
 id: yongsin-roles
-title: 용신 계열 역할
+variant: hansin-example
+title: 용신 계열 역할 (「闲神」 예시)
 description: '용신이 정해지면 나머지 오행의 역할을 용신과의 관계로 정한다. 용신이 모자라면 용신을 생하는 오행이 희신, 용신이 극하는 오행이 기신, 용신을 극하는 오행이 구신, 용신이 생하는 오행이 한신이다. 용신이 남으면 용신이 생하는 오행이 희신, 용신을 극하는 오행이 기신, 용신을 생하는 오행이 구신, 용신이 극하는 오행이 한신이다. relation은 용신 오행에서 본 관계다.'
 sources:
   - {

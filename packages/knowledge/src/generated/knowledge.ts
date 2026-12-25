@@ -3705,7 +3705,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           ],
           "expertOnly": [
             "gyeokguk"
-          ]
+          ],
+          "diseaseHuisin": "keep"
         },
         "gyeokgukBasis": "tugan",
         "sinsal": {
@@ -3728,7 +3729,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "hidden-stems": "modern-common",
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
-        "sinsal-yangin": "yang-stems"
+        "sinsal-yangin": "yang-stems",
+        "yongsin-roles": "hansin-example"
       },
       "sources": [
         {
@@ -3804,7 +3806,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           ],
           "expertOnly": [
             "gyeokguk"
-          ]
+          ],
+          "diseaseHuisin": "keep"
         },
         "gyeokgukBasis": "saryeong",
         "sinsal": {
@@ -3827,7 +3830,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "hidden-stems": "yeonhae-japyeong",
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
-        "sinsal-yangin": "yang-stems"
+        "sinsal-yangin": "yang-stems",
+        "yongsin-roles": "hansin-example"
       },
       "sources": [
         {

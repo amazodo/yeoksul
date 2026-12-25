@@ -8,6 +8,7 @@ import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
   DEFAULT_TWELVE_STAGES_VARIANT,
   DEFAULT_YANGIN_VARIANT,
+  DEFAULT_YONGSIN_ROLES_VARIANT,
   type Branch,
   type ExtendedSinsalId,
   type FiveElement,
@@ -144,6 +145,7 @@ export const DEFAULT_TABLE_VARIANTS: ProfileTableVariants = {
   'twelve-stages': DEFAULT_TWELVE_STAGES_VARIANT,
   'branch-destructions': DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
   'sinsal-yangin': DEFAULT_YANGIN_VARIANT,
+  'yongsin-roles': DEFAULT_YONGSIN_ROLES_VARIANT,
 };
 
 /** 기둥 하나: 십신·지장간·12운성 (지장간·12운성 표는 프로파일의 변형) */

@@ -64,7 +64,10 @@ export function judgmentSourcesOf(judgment: ProfileJudgment): JudgmentSources {
   return {
     strength: STRENGTH_SOURCES,
     eokbu: eokbuSources(eokbu),
-    roles: eokbu.status === 'decided' ? getJudgmentSources('yongsin-roles') : [],
+    roles:
+      eokbu.status === 'decided'
+        ? getJudgmentSources('yongsin-roles', eokbu.roleOptions.variant)
+        : [],
     johu: johuSources(johu),
     gyeokguk: gyeokgukSources(judgment.gyeokguk),
   };

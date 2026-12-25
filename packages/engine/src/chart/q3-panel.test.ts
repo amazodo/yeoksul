@@ -3,28 +3,21 @@
  * 판정자 간 일치, 엔진 대 다수 의견 일치, 불일치 갈래를 골든 파일(__snapshots__/q3-panel.tsv)과 아래 수치로 고정한다.
  * 실제 자문(expert-judgments, Phase 7) 결과가 들어오면 같은 방식으로 따로 잰다 (docs/tasks/T3.11-m3-review.md).
  */
-import { readFileSync } from 'node:fs';
-import { dirname, join, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-import { FOLLOW_GYEOKGUK, getSchoolProfile, REGULAR_GYEOKGUK } from '@yeoksul/knowledge';
+import { getSchoolProfile } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { profileJudgmentOf, type ProfileJudgment } from './profile-comparison';
-import { q3SheetCases } from './q3-sheet.fixture';
 import {
-  elementOfJudgment,
-  groupOfGyeokguk,
-  specialKindsOf,
-  structureOutcome,
-  type StructureJudgmentKind,
-} from './structure-match';
-
-/** 데이터셋 폴더 */
-const DATASET_DIR = resolve(
-  dirname(fileURLToPath(import.meta.url)),
-  '../../../../data/reference/ai-panel-judgments',
-);
+  classOf,
+  EXPERTS,
+  FOLLOW_CLASS,
+  majorityOf,
+  readPanel,
+  UNDECIDED,
+  type PanelRow,
+} from './q3-panel.fixture';
+import { q3SheetCases } from './q3-sheet.fixture';
+import { specialKindsOf, structureOutcome, type StructureJudgmentKind } from './structure-match';
 
 const ITEMS: readonly StructureJudgmentKind[] = [
   'strength',
@@ -33,9 +26,6 @@ const ITEMS: readonly StructureJudgmentKind[] = [
   'huisin',
   'gisin',
 ];
-const EXPERTS = ['ai-p1', 'ai-p2', 'ai-r1'] as const;
-const FOLLOW_CLASS = 'jong';
-const UNDECIDED = 'undecided';
 
 /** 불일치 갈래: 학파 차이 / 엔진 경계·보류 / 역할 정의 차이 / 용신이 달라 따라 갈림 / 엔진 규칙 문제 / 판정자 의견 갈림 */
 type PanelCategory =
@@ -105,43 +95,6 @@ const SUMMARY = [
   },
 ];
 
-interface PanelRow {
-  readonly caseId: string;
-  readonly expert: string;
-  readonly item: string;
-  readonly value: string;
-  readonly method: string;
-}
-
-/** 판정 표를 읽는다 (따옴표 없는 단순 CSV) */
-function readPanel(): PanelRow[] {
-  const [header = '', ...lines] = readFileSync(join(DATASET_DIR, 'judgments.csv'), 'utf8')
-    .trim()
-    .split(/\r?\n/);
-  const columns = header.split(',');
-  return lines.map((line) => {
-    const cells = new Map(line.split(',').map((cell, at) => [columns[at] ?? '', cell]));
-    const cell = (name: string) => cells.get(name) ?? '';
-    return {
-      caseId: cell('caseId'),
-      expert: cell('expert'),
-      item: cell('item'),
-      value: cell('value'),
-      method: cell('method'),
-    };
-  });
-}
-
-/** 같은 판단으로 묶는 값: 강약 3단계(보류=경계), 정격은 십신 묶음, 종격은 하나, 용신 계열은 오행 */
-function classOf(item: StructureJudgmentKind, value: string): string {
-  if (item === 'strength') return value === UNDECIDED ? 'balanced' : value.replace(/^extreme-/, '');
-  if (value === UNDECIDED) return UNDECIDED;
-  if (item !== 'gyeokguk') return elementOfJudgment(value);
-  if (FOLLOW_GYEOKGUK.some((kind) => kind === value)) return FOLLOW_CLASS;
-  const regular = REGULAR_GYEOKGUK.find((name) => name === value);
-  return regular === undefined ? value : groupOfGyeokguk(regular);
-}
-
 /** 엔진이 그 묶음과 같은 판단인지 (용신은 조후 주용신도 맞춰 본다) */
 function engineHolds(judgment: ProfileJudgment, item: StructureJudgmentKind, cls: string): boolean {
   if (item === 'gyeokguk' && cls === FOLLOW_CLASS) {
@@ -149,11 +102,6 @@ function engineHolds(judgment: ProfileJudgment, item: StructureJudgmentKind, cls
   }
   if (item === 'gyeokguk' && cls === UNDECIDED) return specialKindsOf(judgment).length > 0;
   return structureOutcome(judgment, item, cls).holds;
-}
-
-/** 판정자 셋의 묶음 값 중 둘 이상이 고른 것 (없으면 undefined) */
-function majorityOf(classes: readonly string[]): string | undefined {
-  return classes.find((cls) => classes.filter((other) => other === cls).length >= 2);
 }
 
 /** 엔진이 경계·보류로 판단을 미뤘는지 */

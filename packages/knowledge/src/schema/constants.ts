@@ -110,6 +110,23 @@ export const YONGSIN_ROLES = ['yongsin', 'huisin', 'gisin', 'gusin', 'hansin'] a
 export const YONGSIN_ABUNDANCES = ['deficient', 'abundant'] as const;
 
 /**
+ * 희신·기신 정의 변형 (yongsin-roles 표, T4.3)
+ * hansin-example: 「闲神」 任氏의 用木 예시 문장 (木不足이면 기신 = 용신이 극하는 오행, 기본)
+ * controls-yongsin: 기신 = 용신을 극하는 오행(「何知章」·일반 정의 破格损用), 구신 = 기신을 생하는 오행. 나쁜 두 오행은 예시와 같고 이름만 바뀐다
+ */
+export const YONGSIN_ROLES_VARIANTS = ['hansin-example', 'controls-yongsin'] as const;
+
+/** 희신·기신 정의 기본 변형 (T4.3, 확정은 Phase 7 자문) */
+export const DEFAULT_YONGSIN_ROLES_VARIANT = 'hansin-example';
+
+/**
+ * 희신이 억부와 거꾸로 갈 때 — 신약인데 일간을 빼는 묶음(인성 용신의 관살), 신강인데 돕는 묶음(식상 용신의 비겁) (T4.3, Q3 규칙표 질문 5)
+ * keep: 그대로 둔다 (기본) / next: 용신이 생하는 오행을 희신으로 넘긴다
+ * month: 그 묶음이 월령(득령에 쓴 월지 천간)을 차지할 때만 넘긴다 (AI 자문 교차 검증 2026-12-25, 「何知章」 当令之忌神)
+ */
+export const DISEASE_HUISIN_RULES = ['keep', 'next', 'month'] as const;
+
+/**
  * 일간 기준 오행 관계 — 출처: CM-D07 「십성의 분류」 (동일·가생·가극·피극·피생)
  * same: 같은 오행 / iGenerate: 일간이 생함 / iControl: 일간이 극함 /
  * controlsMe: 일간을 극함 / generatesMe: 일간을 생함
@@ -299,6 +316,8 @@ export type TenGodGroup = (typeof TEN_GOD_GROUPS)[number];
 export type StrengthLevel = (typeof STRENGTH_LEVELS)[number];
 export type YongsinRole = (typeof YONGSIN_ROLES)[number];
 export type YongsinAbundance = (typeof YONGSIN_ABUNDANCES)[number];
+export type YongsinRolesVariant = (typeof YONGSIN_ROLES_VARIANTS)[number];
+export type DiseaseHuisinRule = (typeof DISEASE_HUISIN_RULES)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];
 export type HiddenStemsVariant = (typeof HIDDEN_STEMS_VARIANTS)[number];

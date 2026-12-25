@@ -165,6 +165,7 @@ describe('학파 프로파일의 표 변형 반영 (T2.6)', () => {
     'twelve-stages': 'same-birth-death',
     'branch-destructions': 'sammyeong-tonghoe',
     'sinsal-yangin': 'all-stems',
+    'yongsin-roles': 'controls-yongsin',
   };
   const hidden = (analysis: ChartAnalysis, position: string) =>
     analysis.pillars

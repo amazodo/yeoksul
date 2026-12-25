@@ -12,6 +12,7 @@ import {
 } from '@yeoksul/knowledge';
 
 import type { FourPillars } from '../types/pillars';
+import type { YongsinRoleOptions } from './eokbu-yongsin';
 import { johuYongsin, type JohuYongsin } from './johu-yongsin';
 import { eokbuJudgment, type EokbuJudgment } from './special-structures';
 import type { StrengthAnalysis } from './strength';
@@ -29,6 +30,8 @@ export interface YongsinComparisonOptions {
   readonly hiddenStemsVariant?: HiddenStemsVariant;
   /** 그달 중기 앞/뒤: 조후의 보름 나뉜 칸에 쓴다 */
   readonly monthHalf?: MonthHalf;
+  /** 희신·기신 정의 (기본: 기본 프로파일) */
+  readonly roles?: YongsinRoleOptions;
 }
 
 /** 조후 주용신이 억부 역할로 이것이면 부딪힘 */
@@ -56,7 +59,7 @@ export function compareYongsin(
   strength: StrengthAnalysis,
   options: YongsinComparisonOptions = {},
 ): YongsinComparison {
-  const eokbu = eokbuJudgment(pillars, strength);
+  const eokbu = eokbuJudgment(pillars, strength, options.roles);
   const johu = johuYongsin(
     pillars,
     options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT,

@@ -1,6 +1,7 @@
 /**
  * 학파 프로파일 비교 (T3.8, FR-YS-06): 같은 원국을 프로파일마다 강약·용신(억부·조후)·격국으로 판단해 나란히 낸다.
- * 프로파일 설정 가운데 강약 득령 기준(settings.strength), 취격 기준(gyeokgukBasis), 지장간 변형(tableVariants)을 쓴다.
+ * 프로파일 설정 가운데 강약 득령 기준(settings.strength), 취격 기준(gyeokgukBasis), 지장간·역할 정의 변형(tableVariants),
+ * 병인 희신 처리(settings.yongsin.diseaseHuisin)를 쓴다.
  */
 import {
   listSchoolProfiles,
@@ -10,6 +11,7 @@ import {
 
 import type { FourPillars } from '../types/pillars';
 import type { MonthTiming } from '../types/result';
+import type { YongsinRoleOptions } from './eokbu-yongsin';
 import { gyeokguk, type GyeokgukResult } from './gyeokguk';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
 import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
@@ -39,6 +41,14 @@ export interface ProfileComparison {
   readonly differences: readonly ProfileComparisonAspect[];
 }
 
+/** 프로파일의 희신·기신 정의 (역할 표 변형과 병인 희신 처리) */
+export function roleOptionsOf(profile: SchoolProfileDocument): YongsinRoleOptions {
+  return {
+    variant: profile.tableVariants['yongsin-roles'],
+    diseaseHuisin: profile.settings.yongsin.diseaseHuisin,
+  };
+}
+
 /** 프로파일 설정으로 강약·용신·격국을 판단한다. 시점을 모르면 사령은 본기·투간으로 돌아간다 */
 export function profileJudgmentOf(
   pillars: FourPillars,
@@ -57,7 +67,11 @@ export function profileJudgmentOf(
     profileId: profile.id,
     title: profile.title,
     strength,
-    yongsin: compareYongsin(pillars, strength, { hiddenStemsVariant, ...half }),
+    yongsin: compareYongsin(pillars, strength, {
+      hiddenStemsVariant,
+      ...half,
+      roles: roleOptionsOf(profile),
+    }),
     gyeokguk: gyeokguk(pillars, strength, {
       basis: profile.settings.gyeokgukBasis,
       hiddenStemsVariant,

@@ -18,7 +18,13 @@ import { mainStemOf } from '../ganji/hidden-stems';
 import { completeBranchGroupsIn } from '../ganji/relations';
 import { tenGodOf } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
-import { eokbuYongsin, groupScoresOf, type EokbuYongsin } from './eokbu-yongsin';
+import {
+  DEFAULT_YONGSIN_ROLE_OPTIONS,
+  eokbuYongsin,
+  groupScoresOf,
+  type EokbuYongsin,
+  type YongsinRoleOptions,
+} from './eokbu-yongsin';
 import type { StrengthAnalysis } from './strength';
 
 /** 특수 구조 이름: 종격, 또는 전왕·화기 + 오행 (T3.2 격국 어휘와 같다) */
@@ -209,8 +215,12 @@ export function specialStructuresOf(
 /**
  * 억부 용신을 내되, 특수 구조가 하나라도 있으면 용신 대신 판단 보류와 이유를 낸다 (FR-YS-05).
  */
-export function eokbuJudgment(pillars: FourPillars, strength: StrengthAnalysis): EokbuJudgment {
+export function eokbuJudgment(
+  pillars: FourPillars,
+  strength: StrengthAnalysis,
+  roleOptions: YongsinRoleOptions = DEFAULT_YONGSIN_ROLE_OPTIONS,
+): EokbuJudgment {
   const special = specialStructuresOf(pillars, strength);
-  if (special.length === 0) return eokbuYongsin(strength);
+  if (special.length === 0) return eokbuYongsin(strength, roleOptions);
   return { status: 'held', special, groupScores: groupScoresOf(strength) };
 }
