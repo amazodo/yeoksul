@@ -1,7 +1,8 @@
 /**
  * 주제별 해석 문단 재료 (T5.7 규칙 원문과 AI 대체, T5.8 근거 보기·빈 주제 안내).
  * 지금 학파 프로파일의 사실로 조립하고, 다른 프로파일과 견줘 학파 차이를 밝힌다 (T5.6).
- * 올해 운은 지금 사주 연도 하나만 본다. 계산은 모두 브라우저에서 한다 (NFR-PRIV-02).
+ * 운 문단은 '운의 흐름'에서 고른 세운 연도 한 해를 본다 (고르기 전에는 지금 사주 연도, T6.2).
+ * 계산은 모두 브라우저에서 한다 (NFR-PRIV-02).
  */
 import {
   assembleInterpretation,
@@ -42,20 +43,48 @@ export function evidenceCardsOf(cardIds: readonly string[]): EvidenceCard[] {
   });
 }
 
-/** 맞는 카드가 없는 주제의 안내 (풀이를 지어내지 않고 비워 둔 까닭) */
-export function emptyTopicNote(topic: InterpretationTopic, title: string): string {
-  if (topic === 'year') {
-    return '올해 운에 맞는 규칙 카드가 없어요. 운의 흐름 칸에서 대운·세운과 원국의 관계를 볼 수 있어요.';
-  }
-  return `이 사주에는 ${title} 주제에 맞는 규칙 카드가 아직 없어요. 근거가 없는 풀이는 지어내지 않고 비워 둬요.`;
+/** 화면 문단의 머리 (주제·제목·연도) */
+type TopicHead = Pick<TopicInterpretation, 'topic' | 'title' | 'year'>;
+
+/** 주제 이름: 운 문단은 지금 연도면 '올해 운', 다른 해면 '2027년 운' */
+export function topicLabelOf(topic: TopicHead, currentYear: number | null): string {
+  if (topic.year === null || topic.year === currentYear) return topic.title;
+  return `${String(topic.year)}년 운`;
 }
 
-/** 올해 운으로 볼 해: 지금이 든 사주 연도와 그해 입춘의 대운·교운 여부 (대운을 못 구하면 없음) */
-export function yearLuckRequestsOf(input: BirthInput, now: UtcInstant): YearLuckRequest[] {
+/** 주제 제목: 올해 운은 연도를 붙인다 ('올해 운 (2026년)') */
+export function topicHeadingOf(topic: TopicHead, currentYear: number | null): string {
+  const label = topicLabelOf(topic, currentYear);
+  return topic.year === currentYear && topic.year !== null
+    ? `${label} (${String(topic.year)}년)`
+    : label;
+}
+
+/** 운 문단 아래 안내: 연도는 '운의 흐름'에서 바꾼다 (T6.2) */
+export const YEAR_TOPIC_HINT =
+  "'운의 흐름' 칸에서 보고 싶은 해를 바꾸면 이 문단도 그해 운으로 바뀌어요.";
+
+/** 맞는 카드가 없는 주제의 안내 (풀이를 지어내지 않고 비워 둔 까닭). label은 topicLabelOf */
+export function emptyTopicNote(topic: InterpretationTopic, label: string): string {
+  if (topic === 'year') {
+    return `${label}에 맞는 규칙 카드가 없어요. 운의 흐름 칸에서 대운·세운과 원국의 관계를 볼 수 있어요.`;
+  }
+  return `이 사주에는 ${label} 주제에 맞는 규칙 카드가 아직 없어요. 근거가 없는 풀이는 지어내지 않고 비워 둬요.`;
+}
+
+/**
+ * 운 문단으로 볼 해: 고른 해(없으면 지금이 든 사주 연도)와 그해 입춘의 대운·교운 여부.
+ * 대운을 못 구하면 없음
+ */
+export function yearLuckRequestsOf(
+  input: BirthInput,
+  now: UtcInstant,
+  picked?: number,
+): YearLuckRequest[] {
   const view = daeunViewOf(input, now);
   if (view === null) return [];
   const daeun = view.calculation.primary;
-  const year = initialSeunYear(seunYearRangeOf(daeun.start.birth), now);
+  const year = picked ?? initialSeunYear(seunYearRangeOf(daeun.start.birth), now);
   const seun = seunOf(year);
   return [
     {
@@ -66,14 +95,15 @@ export function yearLuckRequestsOf(input: BirthInput, now: UtcInstant): YearLuck
   ];
 }
 
-/** 결과 화면의 주제별 문단 (성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 올해 운) */
+/** 결과 화면의 주제별 문단 (성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 운). year는 고른 세운 연도 */
 export function interpretationOf(
   input: BirthInput,
   result: CalculationResult,
   now: UtcInstant,
   mode: InterpretationMode,
+  year?: number,
 ): TopicInterpretation[] {
-  const years = yearLuckRequestsOf(input, now);
+  const years = yearLuckRequestsOf(input, now, year);
   const current = getSchoolProfile(result.options.profileId);
   const factsOf = (profile: typeof current) =>
     profileFactsOf(result.pillars, profile, years, result.monthTiming);

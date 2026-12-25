@@ -11,7 +11,7 @@ import {
   refineRequestOf,
   type RefineResponse,
 } from './contract';
-import { displayTopicsOf } from './display';
+import { displayTopicsOf, withPickedYear } from './display';
 
 /** 규칙 원문 문장 */
 function sentence(
@@ -130,5 +130,35 @@ describe('화면 문단 고르기', () => {
     expect(sources({ ok: true, topics: [REFINED[0] ?? null] })).toEqual(['rule', 'rule', 'rule']);
     const foreign = [[{ text: '새 카드 글이에요.', cardIds: ['zz'] }], REFINED[1] ?? null];
     expect(sources({ ok: true, topics: foreign })).toEqual(['rule', 'rule', 'ai']);
+  });
+});
+
+describe('고른 해의 운 문단 (T6.2)', () => {
+  /** 2027년으로 다시 조립한 운 문단 */
+  const PICKED: TopicInterpretation[] = [
+    ...TOPICS.slice(0, 2),
+    {
+      topic: 'year',
+      title: '올해 운',
+      year: 2027,
+      sentences: [sentence('그해는 배움이 늘어요.', ['y3'], ['DV-D35'])],
+      omittedCardIds: [],
+    },
+  ];
+
+  it('운 문단만 고른 해의 규칙 원문으로 바꾸고 다른 주제의 다듬은 글은 둔다', () => {
+    const shown = displayTopicsOf(TOPICS, { ok: true, topics: REFINED });
+    const picked = withPickedYear(shown, PICKED);
+    expect(picked.map((topic) => topic.source)).toEqual(['ai', 'rule', 'rule']);
+    expect(picked[0]).toBe(shown[0]);
+    expect(picked[2]?.year).toBe(2027);
+    expect(picked[2]?.sentences.map((s) => [s.text, s.sourceIds])).toEqual([
+      ['그해는 배움이 늘어요.', ['DV-D35']],
+    ]);
+  });
+
+  it('고른 해의 조립에 운 문단이 없으면 그대로 둔다', () => {
+    const shown = displayTopicsOf(TOPICS, null);
+    expect(withPickedYear(shown, TOPICS.slice(0, 2))).toEqual(shown);
   });
 });

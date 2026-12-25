@@ -94,10 +94,12 @@ function ElementHeader({
 }) {
   return (
     <figcaption className="space-y-1">
-      <span className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-semibold">오행 분포</span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="element-title" className="font-semibold">
+          오행 분포
+        </h2>
         <ViewToggle view={view} onChange={onChange} />
-      </span>
+      </div>
       <span className="block text-xs text-muted-foreground">{caption}</span>
     </figcaption>
   );

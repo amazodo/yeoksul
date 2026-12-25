@@ -93,4 +93,9 @@
   body {
     @apply bg-background text-foreground font-sans antialiased;
   }
+
+  /* 결과 칸 바로가기로 옮겨 가도 위에 붙은 머리글(3.5rem)과 바로가기 줄에 제목이 가리지 않게 (T6.2) */
+  main :is(h2, h3)[id] {
+    scroll-margin-top: 7rem;
+  }
 }

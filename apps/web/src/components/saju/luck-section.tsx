@@ -6,10 +6,8 @@ import {
   type CalculationResult,
   type ChartAnalysis,
   type DaeunPillar,
-  type UtcInstant,
 } from '@yeoksul/engine';
 import type { RuleCard } from '@yeoksul/knowledge';
-import { useState } from 'react';
 
 import {
   alternativeLines,
@@ -24,18 +22,16 @@ import {
 } from '@/features/saju/luck-labels';
 import {
   daeunReadingOf,
-  daeunViewOf,
   easyLines,
-  initialSeunYear,
   luckContextOf,
   seunViewOf,
-  seunYearRangeOf,
   shownSeunYears,
   type DaeunView,
   type LuckContext,
   type LuckReading,
 } from '@/features/saju/luck-view';
 import { formatLocal, localClockOf } from '@/features/saju/time-format';
+import type { LuckTimeline, SeunYearRange } from '@/features/saju/use-luck-timeline';
 import { citationsLabel } from '@/features/saju/yongsin-view';
 import { cn } from '@/lib/utils';
 import { webfontText } from '@/lib/hanja-forms';
@@ -247,7 +243,7 @@ function WolunList({ year }: { year: number }) {
 
 /** 세운 연도 고르기 (native select: 모바일에서 휠 목록) */
 function SeunYearSelect(props: {
-  range: { first: number; last: number };
+  range: SeunYearRange;
   selected: number;
   onSelect: (year: number) => void;
 }) {
@@ -273,20 +269,33 @@ function SeunYearSelect(props: {
   );
 }
 
-/** 세운: 연도 고르기와 두 해 (기본은 올해·내년) */
+/** 고른 해가 주제별 풀이의 운 문단에도 반영된다는 안내 (T6.2) */
+function SeunLinkHint() {
+  return (
+    <p className="text-xs text-muted-foreground">
+      고른 해는 &apos;주제별 풀이&apos;의 운 문단에도 반영돼요.{' '}
+      <a href="#interpretation-year" className="underline underline-offset-2">
+        그해 풀이 보기
+      </a>
+    </p>
+  );
+}
+
+/** 세운: 연도 고르기와 두 해 (기본은 올해·내년). 고른 해는 결과 화면이 함께 쓴다 (T6.2) */
 function SeunPart(props: {
   view: DaeunView;
   context: LuckContext;
   mode: ViewMode;
-  now: UtcInstant;
+  range: SeunYearRange;
+  selected: number;
+  onSelect: (year: number) => void;
 }) {
-  const { view, context, mode, now } = props;
-  const range = seunYearRangeOf(view.calculation.primary.start.birth);
-  const [selected, setSelected] = useState(() => initialSeunYear(range, now));
+  const { view, context, mode, range, selected, onSelect } = props;
   return (
     <div aria-labelledby="seun-title" role="group" className="space-y-2">
       <SubTitle id="seun-title">세운 (해마다의 운)</SubTitle>
-      <SeunYearSelect range={range} selected={selected} onSelect={setSelected} />
+      <SeunYearSelect range={range} selected={selected} onSelect={onSelect} />
+      <SeunLinkHint />
       {shownSeunYears(selected, range).map((year) => (
         <SeunCard key={year} view={view} context={context} year={year} mode={mode} />
       ))}
@@ -298,17 +307,18 @@ function SeunPart(props: {
 /**
  * 운의 흐름 (T4.8): 대운표와 지금 대운, 세운 연도 고르기(기본 올해·내년).
  * 쉬운 모드는 요약과 쉬운 문장, 전문가 모드는 계산 방식·관계 줄·카드 근거·월운.
+ * 대운·고른 해는 결과 화면의 운 시점(useLuckTimeline)을 받는다 (T6.2).
  */
 export function LuckSection(props: {
   input: BirthInput;
   result: CalculationResult;
   analysis: ChartAnalysis;
   mode: ViewMode;
+  timeline: LuckTimeline;
 }) {
-  const { input, result, analysis, mode } = props;
-  const [now] = useState<UtcInstant>(() => ({ epochMilliseconds: Date.now() }));
-  const view = daeunViewOf(input, now);
-  if (view === null) return null;
+  const { input, result, analysis, mode, timeline } = props;
+  const { view, range, year } = timeline;
+  if (view === null || range === null || year === null) return null;
   const context = luckContextOf(result, analysis);
   return (
     <section aria-labelledby="luck-title" className="space-y-4">
@@ -321,7 +331,11 @@ export function LuckSection(props: {
         </p>
       )}
       <DaeunPart view={view} context={context} mode={mode} sex={input.sex} />
-      <SeunPart view={view} context={context} mode={mode} now={now} />
+      <SeunPart
+        {...{ view, context, mode, range }}
+        selected={year}
+        onSelect={timeline.selectYear}
+      />
     </section>
   );
 }

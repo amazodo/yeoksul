@@ -6,7 +6,14 @@ import { calculateSaju, NATAL_TOPICS, TOPIC_TITLES, type BirthInput } from '@yeo
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
-import { emptyTopicNote, evidenceCardsOf, interpretationOf } from './interpretation-view';
+import {
+  emptyTopicNote,
+  evidenceCardsOf,
+  interpretationOf,
+  topicHeadingOf,
+  topicLabelOf,
+  YEAR_TOPIC_HINT,
+} from './interpretation-view';
 
 /** e2e 기본 입력과 같은 1990-05-15 14:30 여자 종로 */
 const SAMPLE: BirthInput = {
@@ -59,7 +66,34 @@ describe('주제별 풀이 재료', () => {
     const notes = [...NATAL_TOPICS, 'year' as const].map((topic) =>
       emptyTopicNote(topic, TOPIC_TITLES[topic]),
     );
+    notes.push(emptyTopicNote('year', '2027년 운'), YEAR_TOPIC_HINT);
     expect(notes.flatMap((note) => checkSentence(note, 'user'))).toEqual([]);
     expect(notes[2]).toContain('재물');
+    expect(notes.at(-2)).toMatch(/^2027년 운에 맞는/);
+  });
+});
+
+describe('고른 세운 연도의 운 문단 (T6.2)', () => {
+  it('고른 해로 운 문단을 다시 조립하고, 원국 다섯 주제는 그대로다', () => {
+    const result = resultOf(SAMPLE);
+    const current = interpretationOf(SAMPLE, result, NOW, 'easy');
+    const next = interpretationOf(SAMPLE, result, NOW, 'easy', 2028);
+    expect(next.at(-1)?.year).toBe(2028);
+    expect(next.slice(0, -1)).toEqual(current.slice(0, -1));
+    // e2e(연도를 바꾸면 운 문단이 바뀜)의 전제: 기본 입력은 2026·2028년 문장이 다르다
+    // (2027년은 문장 글이 2026년과 같고 카드 ID만 다르다)
+    const texts = (topics: typeof current) => topics.at(-1)?.sentences.map((s) => s.text);
+    expect(texts(next)).not.toEqual(texts(current));
+    expect(texts(next)?.length).toBeGreaterThan(0);
+  });
+
+  it('제목: 지금 연도는 올해 운(연도), 다른 해는 그해 운', () => {
+    const year = { topic: 'year' as const, title: '올해 운', year: 2026 };
+    const natal = { topic: 'personality' as const, title: '성격', year: null };
+    expect(topicHeadingOf(year, 2026)).toBe('올해 운 (2026년)');
+    expect(topicHeadingOf({ ...year, year: 2027 }, 2026)).toBe('2027년 운');
+    expect(topicLabelOf({ ...year, year: 2027 }, 2026)).toBe('2027년 운');
+    expect(topicHeadingOf(natal, 2026)).toBe('성격');
+    expect(topicHeadingOf(year, null)).toBe('2026년 운');
   });
 });

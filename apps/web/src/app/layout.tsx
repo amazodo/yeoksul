@@ -5,12 +5,22 @@ import { Disclaimer } from '@/components/layout/disclaimer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { ViewModeHydrator } from '@/components/layout/view-mode-hydrator';
 import { notoSerifKr, notoSerifTc } from '@/lib/fonts';
+import { SERVICE_DESCRIPTION, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
 
 import './globals.css';
 
+/** 문서 제목·메타 정보 (Q9 서비스 이름). 화면마다 제목은 '사주 원국 — 코도사'처럼 붙는다 */
 export const metadata: Metadata = {
-  title: '역술 — 근거를 보여주는 사주 분석',
-  description: '생년월일시로 사주를 세우고, 판단마다 근거 문헌을 함께 보여주는 사주 분석 서비스',
+  title: { default: `${SERVICE_NAME} — ${SERVICE_TAGLINE}`, template: `%s — ${SERVICE_NAME}` },
+  description: SERVICE_DESCRIPTION,
+  applicationName: SERVICE_NAME,
+  openGraph: {
+    title: SERVICE_NAME,
+    description: SERVICE_DESCRIPTION,
+    siteName: SERVICE_NAME,
+    locale: 'ko_KR',
+    type: 'website',
+  },
 };
 
 export const viewport: Viewport = {

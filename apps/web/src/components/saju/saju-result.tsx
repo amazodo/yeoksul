@@ -8,10 +8,17 @@ import {
 } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
 import Link from 'next/link';
+import { Fragment, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { describeInput } from '@/features/saju/input-summary';
+import {
+  resultSectionLinksOf,
+  resultSectionsOf,
+  type ResultSectionId,
+} from '@/features/saju/result-sections';
+import { useLuckTimeline, type LuckTimeline } from '@/features/saju/use-luck-timeline';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 
@@ -23,6 +30,7 @@ import { ElementBars } from './element-bars';
 import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { PillarChart } from './pillar-chart';
+import { ResultNav } from './result-nav';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
@@ -77,17 +85,8 @@ function ChartSection({
   );
 }
 
-/** 모드별 아래쪽: 전문가는 계산 과정, 쉬운 모드는 안내 한 줄 */
-function ModeDetail({
-  mode,
-  result,
-  elapsedMs,
-}: {
-  mode: ViewMode;
-  result: CalculationResult;
-  elapsedMs: number;
-}) {
-  if (mode === 'expert') return <TracePanel result={result} elapsedMs={elapsedMs} />;
+/** 쉬운 모드 맨 아래 안내 한 줄 (전문가 모드는 그 자리에 계산 과정 칸) */
+function EasyModeHint() {
   return (
     <p className="text-sm text-muted-foreground">
       전문가 모드로 바꾸면 계산 과정(표준시·진태양시·절입 시각)과 근거 자료 ID를 볼 수 있습니다.
@@ -95,46 +94,88 @@ function ModeDetail({
   );
 }
 
-/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 강약·용신, 원국 풀이, 주제별 풀이, 운, 신살, 모드별 아래쪽 */
-function ResultBody({
-  input,
-  result,
-  mode,
-  elapsedMs,
-}: {
+/** 결과 칸 하나를 그리는 데 쓰는 값 */
+interface SectionContext {
+  readonly input: BirthInput;
+  readonly result: CalculationResult;
+  readonly analysis: ChartAnalysis;
+  readonly mode: ViewMode;
+  readonly elapsedMs: number;
+  readonly timeline: LuckTimeline;
+}
+
+/** 결과 칸 하나 */
+function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
+  const { input, result, analysis, mode, elapsedMs, timeline } = context;
+  const { pillars } = result;
+  switch (id) {
+    case 'chart':
+      return <ChartSection result={result} analysis={analysis} mode={mode} />;
+    case 'elements':
+      return <ElementBars pillars={pillars} profileId={result.options.profileId} mode={mode} />;
+    case 'interpretation': {
+      const { now, currentYear, year } = timeline;
+      const props = { input, result, mode, now, currentYear, year };
+      return <InterpretationSection {...props} />;
+    }
+    case 'yongsin':
+      return <YongsinSection result={result} analysis={analysis} mode={mode} />;
+    case 'luck':
+      return <LuckSection {...{ input, result, analysis, mode, timeline }} />;
+    case 'reading':
+      return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
+    case 'sinsal':
+      return <SinsalReference analysis={analysis} mode={mode} />;
+    case 'trace':
+      return <TracePanel result={result} elapsedMs={elapsedMs} />;
+  }
+}
+
+/**
+ * 계산이 성공했을 때의 본문: 칸 바로가기, 전문가 모드의 계산 설정, 경계 안내, 모드별 차례의 칸들 (T6.2).
+ * 쉬운 모드는 원국표·오행 다음에 주제별 풀이, 전문가 모드는 근거 차례 (result-sections.ts)
+ */
+function ResultBody(props: {
   input: BirthInput;
   result: CalculationResult;
   mode: ViewMode;
   elapsedMs: number;
+  settings: ReactNode;
 }) {
+  const { input, result, mode } = props;
+  const timeline = useLuckTimeline(input);
   // 순수 계산이라 렌더 중에 해도 된다 (입력·설정이 바뀔 때만 새 결과가 온다).
   // 표 변형(지장간·12운성·파·양인)은 계산에 쓴 학파 프로파일을 따른다 (T2.6)
   const analysis = analyzeChart(
     result.pillars,
     getSchoolProfile(result.options.profileId).tableVariants,
   );
+  const sections = resultSectionsOf(mode, { luck: timeline.view !== null });
+  const context = { ...props, analysis, timeline };
   return (
     <>
+      <ResultNav links={resultSectionLinksOf(sections)} />
+      {props.settings}
       <BoundaryNotice result={result} mode={mode} />
-      <ChartSection result={result} analysis={analysis} mode={mode} />
-      <ElementBars pillars={result.pillars} profileId={result.options.profileId} mode={mode} />
-      <YongsinSection result={result} analysis={analysis} mode={mode} />
-      <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
-      <InterpretationSection input={input} result={result} mode={mode} />
-      <LuckSection input={input} result={result} analysis={analysis} mode={mode} />
-      <SinsalReference analysis={analysis} mode={mode} />
-      <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />
+      {sections.map((id) => (
+        <Fragment key={id}>{sectionNode(id, context)}</Fragment>
+      ))}
+      {mode === 'easy' && <EasyModeHint />}
     </>
   );
 }
 
-/** 사주 결과 화면: 적용 설정, 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 운의 흐름, 전문가 모드의 계산 설정·계산 과정 */
+/**
+ * 사주 결과 화면: 머리글(입력·적용 설정), 결과 본문(바로가기 줄 바로 아래 전문가 모드의 계산 설정),
+ * 입력 고치기. 계산이 실패해도 전문가 모드는 계산 설정을 보인다
+ */
 export function SajuResult() {
   const entry = useBirthInputStore((state) => state.entry);
   const mode = useViewModeStore((state) => state.mode);
   const calculation = useBirthInputStore((state) => state.calculation);
   if (entry === null || calculation === null) return <NoInput />;
   const { outcome, elapsedMs } = calculation;
+  const settings = mode === 'expert' ? <CalcSettingsPanel /> : null;
   return (
     <div className="space-y-6" data-calc-ms={elapsedMs.toFixed(1)}>
       <header className="space-y-1">
@@ -142,11 +183,17 @@ export function SajuResult() {
         <p className="text-sm text-muted-foreground">{describeInput(entry.input)}</p>
         {outcome.ok && <AppliedSettingsLine options={outcome.result.options} mode={mode} />}
       </header>
-      {mode === 'expert' && <CalcSettingsPanel />}
       {outcome.ok ? (
-        <ResultBody input={entry.input} result={outcome.result} mode={mode} elapsedMs={elapsedMs} />
+        <ResultBody
+          {...{ mode, elapsedMs, settings }}
+          input={entry.input}
+          result={outcome.result}
+        />
       ) : (
-        <p className="text-sm text-destructive">{birthDateErrorMessage(outcome.error)}</p>
+        <>
+          {settings}
+          <p className="text-sm text-destructive">{birthDateErrorMessage(outcome.error)}</p>
+        </>
       )}
       <BackToForm label="입력 고치기" />
     </div>

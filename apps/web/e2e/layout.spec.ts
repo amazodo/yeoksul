@@ -18,7 +18,7 @@ for (const viewport of VIEWPORTS) {
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    await expect(page.getByRole('link', { name: /역술/ })).toBeVisible();
+    await expect(page.getByRole('link', { name: '코도사' })).toBeVisible();
     await expect(page.getByRole('group', { name: '화면 모드' })).toBeVisible();
     await expect(page.getByRole('region', { name: '천간' }).getByText('甲')).toBeVisible();
     const disclaimer = page.getByText('전통 역학 이론에 기반한 참고 정보');

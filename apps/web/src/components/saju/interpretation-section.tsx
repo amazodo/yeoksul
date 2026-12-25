@@ -1,9 +1,10 @@
 'use client';
 
 import type { BirthInput, CalculationResult, UtcInstant } from '@yeoksul/engine';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 
-import { useRefinedTopics } from '@/features/refine/use-refined-topics';
+import { withPickedYear } from '@/features/refine/display';
+import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
 import { interpretationOf } from '@/features/saju/interpretation-view';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -27,23 +28,48 @@ function SectionHead({ mode }: { mode: ViewMode }) {
   );
 }
 
+/** 주제별 풀이 칸의 입력: 계산 결과와 결과 화면이 함께 쓰는 운 시점 (T6.2) */
+interface SectionProps {
+  readonly input: BirthInput;
+  readonly result: CalculationResult;
+  readonly mode: ViewMode;
+  readonly now: UtcInstant;
+  /** 지금이 든 사주 연도 */
+  readonly currentYear: number | null;
+  /** '운의 흐름'에서 고른 해 */
+  readonly year: number | null;
+}
+
 /**
- * 주제별 풀이 (T5.7 AI 대체, T5.8 화면): 성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 올해 운.
- * 쉬운 모드는 규칙 원문을 먼저 보이고 AI가 다듬어 검사를 통과한 주제만 바꾼다 (FR-INT-04·05, LCP 보호).
- * 근거는 쉬운 모드에서 접고 전문가 모드에서 펼친다 (FR-INT-03). 면책 문구는 화면 맨 아래 바닥글이 늘 보인다.
+ * 화면에 보일 문단. AI 다듬기는 지금 연도의 문단으로 한 번만 부르고,
+ * 다른 해를 고르면 운 문단만 그해 규칙 원문으로 바꾼다 (요청 수 제한·비용, FR-INT-05)
  */
-export function InterpretationSection(props: {
-  input: BirthInput;
-  result: CalculationResult;
-  mode: ViewMode;
-}) {
-  const { input, result, mode } = props;
-  const [now] = useState<UtcInstant>(() => ({ epochMilliseconds: Date.now() }));
-  const topics = useMemo(
-    () => interpretationOf(input, result, now, mode),
-    [input, result, now, mode],
+function useShownTopics(props: SectionProps): RefinedTopics {
+  const { input, result, mode, now, currentYear, year } = props;
+  const base = useMemo(
+    () => interpretationOf(input, result, now, mode, currentYear ?? undefined),
+    [input, result, now, mode, currentYear],
   );
-  const { topics: shown, state } = useRefinedTopics(topics, mode === 'easy');
+  const picked = useMemo(
+    () =>
+      year === null || year === currentYear
+        ? null
+        : interpretationOf(input, result, now, mode, year),
+    [input, result, now, mode, currentYear, year],
+  );
+  const refined = useRefinedTopics(base, mode === 'easy');
+  return picked === null ? refined : { ...refined, topics: withPickedYear(refined.topics, picked) };
+}
+
+/**
+ * 주제별 풀이 (T5.7 AI 대체, T5.8 화면): 성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 운.
+ * 쉬운 모드는 규칙 원문을 먼저 보이고 AI가 다듬어 검사를 통과한 주제만 바꾼다 (FR-INT-04·05, LCP 보호).
+ * 운 문단은 '운의 흐름'에서 고른 해를 따른다 (T6.2). 근거는 쉬운 모드에서 접고 전문가 모드에서 펼친다
+ * (FR-INT-03). 면책 문구는 화면 맨 아래 바닥글이 늘 보인다.
+ */
+export function InterpretationSection(props: SectionProps) {
+  const { mode, currentYear } = props;
+  const { topics: shown, state } = useShownTopics(props);
   if (shown.length === 0) return null;
   return (
     <section aria-labelledby="interpretation-title" className="space-y-3" data-refine={state}>
@@ -53,6 +79,7 @@ export function InterpretationSection(props: {
           key={`${topic.topic}-${String(topic.year)}`}
           topic={topic}
           mode={mode}
+          currentYear={currentYear}
         />
       ))}
     </section>

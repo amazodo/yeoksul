@@ -2,15 +2,13 @@ import type { DisplayTopic } from '@/features/refine/display';
 import {
   emptyTopicNote,
   evidenceCardsOf,
+  topicHeadingOf,
+  topicLabelOf,
+  YEAR_TOPIC_HINT,
   type EvidenceCard,
 } from '@/features/saju/interpretation-view';
 import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
-
-/** 주제 제목 (올해 운은 세운 연도를 붙인다) */
-function headingOf(topic: DisplayTopic): string {
-  return topic.year === null ? topic.title : `${topic.title} (${String(topic.year)}년)`;
-}
 
 /** 문단 글의 출처 안내 (FR-INT-04: AI는 규칙 문장만 다듬는다) */
 function sourceNote(topic: DisplayTopic): string {
@@ -63,11 +61,11 @@ function EasyTopic({ topic }: { topic: DisplayTopic }) {
 }
 
 /** 전문가 모드: 문장마다 카드 ID·자료 ID를 펼쳐 보이고, 아래에 근거 카드 (FR-INT-02·03·07) */
-function ExpertTopic({ topic }: { topic: DisplayTopic }) {
+function ExpertTopic({ topic, label }: { topic: DisplayTopic; label: string }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
   return (
     <>
-      <ol className="space-y-1.5 text-sm leading-relaxed" aria-label={`${topic.title} 문장과 근거`}>
+      <ol className="space-y-1.5 text-sm leading-relaxed" aria-label={`${label} 문장과 근거`}>
         {topic.sentences.map((sentence) => (
           <li key={sentence.text} data-sentence>
             {webfontText(sentence.text)}
@@ -93,26 +91,49 @@ function ExpertTopic({ topic }: { topic: DisplayTopic }) {
   );
 }
 
-/** 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1) */
-export function InterpretationTopic({ topic, mode }: { topic: DisplayTopic; mode: ViewMode }) {
-  const headingId = `interpretation-${topic.topic}-${String(topic.year)}`;
+/** 운 문단 아래: 해는 '운의 흐름'에서 바꾼다 (T6.2) */
+function YearHint() {
+  return (
+    <p className="text-xs text-muted-foreground">
+      {YEAR_TOPIC_HINT}{' '}
+      <a href="#seun-title" className="underline underline-offset-2">
+        해 바꾸기
+      </a>
+    </p>
+  );
+}
+
+/**
+ * 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1).
+ * 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2)
+ */
+export function InterpretationTopic(props: {
+  topic: DisplayTopic;
+  mode: ViewMode;
+  currentYear: number | null;
+}) {
+  const { topic, mode, currentYear } = props;
+  const headingId = `interpretation-${topic.topic}`;
+  const label = topicLabelOf(topic, currentYear);
   const empty = topic.sentences.length === 0;
   return (
     <article
       aria-labelledby={headingId}
       className="space-y-1.5"
       data-topic={topic.topic}
+      data-year={topic.year ?? undefined}
       data-source={topic.source}
       data-empty={empty ? '' : undefined}
     >
       <h3 id={headingId} className="text-sm font-semibold">
-        {headingOf(topic)}
+        {topicHeadingOf(topic, currentYear)}
       </h3>
       {empty && (
-        <p className="text-sm text-muted-foreground">{emptyTopicNote(topic.topic, topic.title)}</p>
+        <p className="text-sm text-muted-foreground">{emptyTopicNote(topic.topic, label)}</p>
       )}
       {!empty && mode === 'easy' && <EasyTopic topic={topic} />}
-      {!empty && mode === 'expert' && <ExpertTopic topic={topic} />}
+      {!empty && mode === 'expert' && <ExpertTopic topic={topic} label={label} />}
+      {topic.topic === 'year' && <YearHint />}
     </article>
   );
 }

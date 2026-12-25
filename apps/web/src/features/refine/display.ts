@@ -94,3 +94,17 @@ export function displayTopicsOf(
     return ai ?? ruleTopic(topic);
   });
 }
+
+/**
+ * 고른 해가 지금 연도가 아닐 때: 운 문단만 고른 해의 규칙 원문으로 바꾼다 (T6.2).
+ * AI 다듬기는 지금 연도로 한 번만 부르므로 다른 주제의 다듬은 글은 그대로 둔다.
+ */
+export function withPickedYear(
+  shown: readonly DisplayTopic[],
+  picked: readonly TopicInterpretation[],
+): DisplayTopic[] {
+  const year = picked.find((topic) => topic.topic === 'year');
+  return shown.map((topic) =>
+    topic.topic === 'year' && year !== undefined ? ruleTopic(year) : topic,
+  );
+}

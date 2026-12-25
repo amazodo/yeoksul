@@ -28,7 +28,7 @@ function RelationsBlock({ analysis, mode }: { analysis: ChartAnalysis; mode: Vie
   );
 }
 
-/** 제목, 판단 문장을 아직 쓰지 않는다는 안내, 셀 수 있는 구조 요약 */
+/** 제목, 주제 풀이는 다른 칸에 있다는 안내, 셀 수 있는 구조 요약 */
 function ReadingSummary({ pillars, analysis }: { pillars: FourPillars; analysis: ChartAnalysis }) {
   return (
     <>
@@ -37,8 +37,8 @@ function ReadingSummary({ pillars, analysis }: { pillars: FourPillars; analysis:
           원국 풀이
         </h2>
         <p className="text-xs leading-relaxed text-muted-foreground">
-          글자와 관계의 뜻을 문헌의 용어 정의로 풀었습니다. 성격·운세 판단은 근거 규칙을 갖춘 뒤
-          보여 드립니다.
+          글자와 관계의 뜻을 문헌의 용어 정의로 풀었습니다. 성격·재물·올해 운 같은 풀이는
+          &apos;주제별 풀이&apos; 칸에 있습니다.
         </p>
       </div>
       <ul className="list-disc space-y-1 pl-5 text-sm leading-relaxed">
@@ -52,7 +52,7 @@ function ReadingSummary({ pillars, analysis }: { pillars: FourPillars; analysis:
 
 /**
  * 원국 풀이 (T1.15): 셀 수 있는 구조 요약과, 글자·관계마다 출처 있는 용어 설명.
- * 성격·운세 같은 판단 문장은 근거 규칙 카드를 갖춘 뒤 붙인다 (PRD 7.1).
+ * 성격·운세 같은 판단 문장은 규칙 카드로 조립한 '주제별 풀이' 칸에 있다 (T5.8, PRD 7.1).
  */
 export function ChartReading({
   pillars,
