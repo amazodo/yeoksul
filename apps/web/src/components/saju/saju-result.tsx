@@ -1,6 +1,11 @@
 'use client';
 
-import { analyzeChart, type CalculationResult, type ChartAnalysis } from '@yeoksul/engine';
+import {
+  analyzeChart,
+  type BirthInput,
+  type CalculationResult,
+  type ChartAnalysis,
+} from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
 import Link from 'next/link';
 
@@ -15,6 +20,7 @@ import { BoundaryNotice } from './boundary-notice';
 import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
+import { LuckSection } from './luck-section';
 import { PillarChart } from './pillar-chart';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
@@ -90,10 +96,12 @@ function ModeDetail({
 
 /** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 강약·용신, 원국 풀이, 신살, 모드별 아래쪽 */
 function ResultBody({
+  input,
   result,
   mode,
   elapsedMs,
 }: {
+  input: BirthInput;
   result: CalculationResult;
   mode: ViewMode;
   elapsedMs: number;
@@ -111,13 +119,14 @@ function ResultBody({
       <ElementBars pillars={result.pillars} profileId={result.options.profileId} mode={mode} />
       <YongsinSection result={result} analysis={analysis} mode={mode} />
       <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
+      <LuckSection input={input} result={result} analysis={analysis} mode={mode} />
       <SinsalReference analysis={analysis} mode={mode} />
       <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />
     </>
   );
 }
 
-/** 사주 결과 화면: 적용 설정, 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 전문가 모드의 계산 설정·계산 과정 */
+/** 사주 결과 화면: 적용 설정, 원국표, 경계 출생 안내, 오행 분포, 원국 풀이, 운의 흐름, 전문가 모드의 계산 설정·계산 과정 */
 export function SajuResult() {
   const entry = useBirthInputStore((state) => state.entry);
   const mode = useViewModeStore((state) => state.mode);
@@ -133,7 +142,7 @@ export function SajuResult() {
       </header>
       {mode === 'expert' && <CalcSettingsPanel />}
       {outcome.ok ? (
-        <ResultBody result={outcome.result} mode={mode} elapsedMs={elapsedMs} />
+        <ResultBody input={entry.input} result={outcome.result} mode={mode} elapsedMs={elapsedMs} />
       ) : (
         <p className="text-sm text-destructive">{birthDateErrorMessage(outcome.error)}</p>
       )}

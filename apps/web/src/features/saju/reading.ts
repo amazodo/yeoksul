@@ -98,7 +98,9 @@ export function stageUses(analysis: ChartAnalysis): TermUse[] {
 }
 
 /** 지지 관계 → 용어집 ID와 이름 (원진은 신살 영역에서 다룬다) */
-const BRANCH_RELATION_TERMS: Readonly<Record<BranchRelation['kind'], readonly [string, string]>> = {
+export const BRANCH_RELATION_TERMS: Readonly<
+  Record<BranchRelation['kind'], readonly [string, string]>
+> = {
   'six-combination': ['yukhap', '육합'],
   'half-combination': ['banhap', '반합'],
   clash: ['chung', '충'],
@@ -115,7 +117,7 @@ export interface RelationLine {
 }
 
 /** 합화 오행 표기 '(화(火))' */
-function elementSuffix(element: FiveElement | undefined): string {
+export function elementSuffix(element: FiveElement | undefined): string {
   return element === undefined ? '' : ` → ${elementLabel(element)}`;
 }
 
@@ -132,7 +134,7 @@ function stemLine(item: StemPairRelation): RelationLine {
 }
 
 /** 지지 관계의 오행과 덧붙임 (반합에 왕지가 없으면 그 사실을 적는다) */
-function branchRelationDetail(relation: BranchPairRelation['relation']): string {
+export function branchRelationDetail(relation: BranchPairRelation['relation']): string {
   if (relation.kind === 'six-combination') return elementSuffix(relation.element);
   if (relation.kind !== 'half-combination') return '';
   return `${elementSuffix(relation.element)}${relation.hasCardinal ? '' : ' (왕지 없음)'}`;

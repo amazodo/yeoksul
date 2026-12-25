@@ -1,0 +1,316 @@
+'use client';
+
+import {
+  wolunOf,
+  type BirthInput,
+  type CalculationResult,
+  type ChartAnalysis,
+  type DaeunPillar,
+  type UtcInstant,
+} from '@yeoksul/engine';
+import type { RuleCard } from '@yeoksul/knowledge';
+import { useState } from 'react';
+
+import {
+  alternativeLines,
+  daeunAgeLabel,
+  daeunMethodLines,
+  daeunSummary,
+  ganjiText,
+  luckRelationLines,
+  roleLine,
+  versusLines,
+} from '@/features/saju/luck-labels';
+import {
+  daeunReadingOf,
+  daeunViewOf,
+  easyLines,
+  initialSeunYear,
+  luckContextOf,
+  seunViewOf,
+  seunYearRangeOf,
+  shownSeunYears,
+  type DaeunView,
+  type LuckContext,
+  type LuckReading,
+} from '@/features/saju/luck-view';
+import { formatLocal, localClockOf } from '@/features/saju/time-format';
+import { citationsLabel } from '@/features/saju/yongsin-view';
+import { cn } from '@/lib/utils';
+import { webfontText } from '@/lib/hanja-forms';
+import type { ViewMode } from '@/stores/view-mode-store';
+
+/** 소제목 */
+function SubTitle({ id, children }: { id: string; children: string }) {
+  return (
+    <h3 id={id} className="text-sm font-semibold">
+      {children}
+    </h3>
+  );
+}
+
+/** 글줄 목록 (전문가 모드 관계·계산 방식) */
+function LineList({ lines, label }: { lines: readonly string[]; label: string }) {
+  if (lines.length === 0) return null;
+  return (
+    <ul aria-label={label} className="list-disc space-y-0.5 pl-4 text-xs leading-relaxed">
+      {lines.map((line) => (
+        <li key={line}>{webfontText(line)}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** 카드 문장: 쉬운 모드는 쉬운 문장, 전문가 모드는 원문 근거와 함께 */
+function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode }) {
+  if (mode === 'easy') {
+    return (
+      <ul className="space-y-0.5 text-sm leading-relaxed">
+        {easyLines(cards).map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <ul aria-label="운 해석 카드" className="space-y-1.5 text-xs leading-relaxed">
+      {cards.map((card) => (
+        <li key={card.id} data-luck-card={card.id}>
+          <span className="font-semibold">{card.title}</span> {webfontText(card.then.statement)}
+          <span className="block text-muted-foreground">
+            근거: {webfontText(citationsLabel(card.sources))}
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 운 하나의 읽기: 역할 줄, 전문가는 관계 줄(세운은 대운과의 관계까지), 카드 */
+function ReadingBlock(props: { reading: LuckReading; mode: ViewMode; versus?: readonly string[] }) {
+  const { reading, mode, versus = [] } = props;
+  return (
+    <div className="space-y-1">
+      <p className="text-xs text-muted-foreground">{roleLine(reading.interaction)}</p>
+      {mode === 'expert' && (
+        <>
+          <LineList lines={luckRelationLines(reading.interaction)} label="운과 원국의 관계" />
+          <LineList lines={versus} label="세운과 대운의 관계" />
+        </>
+      )}
+      <CardLines cards={reading.cards} mode={mode} />
+    </div>
+  );
+}
+
+/** 대운표 칸 하나 */
+function DaeunCell({
+  pillar,
+  current,
+  mode,
+}: {
+  pillar: DaeunPillar;
+  current: boolean;
+  mode: ViewMode;
+}) {
+  return (
+    <li
+      aria-current={current ? 'true' : undefined}
+      data-daeun-order={pillar.order}
+      className={cn('rounded border px-0.5 py-1 text-center', current && 'border-2 border-primary')}
+    >
+      <span className="block text-[11px] text-muted-foreground">만 {pillar.startAge}</span>
+      <span className="block font-hanja text-lg leading-tight">{ganjiText(pillar.ganji)}</span>
+      {mode === 'expert' && (
+        <span className="block text-[10px] text-muted-foreground">
+          {localClockOf(pillar.handover).year}
+        </span>
+      )}
+    </li>
+  );
+}
+
+/** 대운표: 10칸을 다섯 칸씩 두 줄로 (360px에서 가로 넘침 없음) */
+function DaeunGrid({ view, mode }: { view: DaeunView; mode: ViewMode }) {
+  return (
+    <ol aria-label="대운표" className="grid grid-cols-5 gap-1">
+      {view.calculation.primary.pillars.map((pillar) => (
+        <DaeunCell
+          key={pillar.order}
+          pillar={pillar}
+          current={view.current?.order === pillar.order}
+          mode={mode}
+        />
+      ))}
+    </ol>
+  );
+}
+
+/** 시각 모름·경계 출생이면 다른 대운이 있을 수 있다는 안내 */
+function DaeunAlternatives({ view, mode }: { view: DaeunView; mode: ViewMode }) {
+  const lines = alternativeLines(view.calculation);
+  if (lines.length === 0) return null;
+  const reason =
+    view.calculation.basis === 'day-range' ? '출생 시각을 몰라' : '출생이 절입 경계에 가까워';
+  return (
+    <div className="rounded border border-dashed p-2 text-xs" data-daeun-alternatives>
+      <p>{reason} 대운이 아래처럼 달라질 수 있습니다.</p>
+      {mode === 'expert' ? (
+        <LineList lines={lines} label="다른 대운" />
+      ) : (
+        <p>{lines.length}가지 다른 대운이 있습니다. 전문가 모드에서 볼 수 있습니다.</p>
+      )}
+    </div>
+  );
+}
+
+/** 대운: 요약, 대운표, 지금 대운 읽기, 전문가 계산 방식 */
+function DaeunPart(props: {
+  view: DaeunView;
+  context: LuckContext;
+  mode: ViewMode;
+  sex: BirthInput['sex'];
+}) {
+  const { view, context, mode, sex } = props;
+  return (
+    <div aria-labelledby="daeun-title" role="group" className="space-y-2">
+      <SubTitle id="daeun-title">대운 (10년마다 바뀌는 운)</SubTitle>
+      <p className="text-sm leading-relaxed" data-daeun-summary>
+        {daeunSummary(view)}
+      </p>
+      <DaeunAlternatives view={view} mode={mode} />
+      <DaeunGrid view={view} mode={mode} />
+      {view.current !== null && (
+        <CurrentDaeun pillar={view.current} context={context} mode={mode} />
+      )}
+      {mode === 'expert' && (
+        <LineList lines={daeunMethodLines(view.calculation.primary, sex)} label="대운 계산 방식" />
+      )}
+    </div>
+  );
+}
+
+/** 지금 대운과 원국 */
+function CurrentDaeun(props: { pillar: DaeunPillar; context: LuckContext; mode: ViewMode }) {
+  const { pillar, context, mode } = props;
+  return (
+    <div className="space-y-1 rounded bg-muted/40 p-2">
+      <p className="text-sm font-medium">
+        지금 대운 <span className="font-hanja">{ganjiText(pillar.ganji)}</span> (
+        {daeunAgeLabel(pillar)})
+      </p>
+      <ReadingBlock reading={daeunReadingOf(context, pillar)} mode={mode} />
+    </div>
+  );
+}
+
+/** 세운 한 해 */
+function SeunCard(props: { view: DaeunView; context: LuckContext; year: number; mode: ViewMode }) {
+  const { view, context, year, mode } = props;
+  const seun = seunViewOf(context, view.calculation.primary, year);
+  const versus =
+    seun.daeun === null || seun.versus === null
+      ? []
+      : versusLines(seun.daeun, seun.seun.ganji, seun.versus);
+  return (
+    <article className="space-y-1 rounded border p-2" data-seun-year={year}>
+      <p className="text-sm font-medium">
+        {year}년 <span className="font-hanja text-base">{ganjiText(seun.seun.ganji)}</span>
+      </p>
+      <p className="text-xs text-muted-foreground">
+        입춘 {formatLocal(localClockOf(seun.seun.start.instant))}부터
+      </p>
+      <ReadingBlock reading={seun} mode={mode} versus={versus} />
+    </article>
+  );
+}
+
+/** 고른 해의 월운 12개 (전문가 모드, FR-LUCK-05) */
+function WolunList({ year }: { year: number }) {
+  const lines = wolunOf(year).map(
+    (month) =>
+      `${month.branch}월 ${ganjiText(month.ganji)} · ${month.start.term.korean} ${formatLocal(localClockOf(month.start.instant))}부터`,
+  );
+  return (
+    <details className="text-xs">
+      <summary className="cursor-pointer text-muted-foreground">{year}년 월운 보기</summary>
+      <LineList lines={lines} label={`${String(year)}년 월운`} />
+    </details>
+  );
+}
+
+/** 세운 연도 고르기 (native select: 모바일에서 휠 목록) */
+function SeunYearSelect(props: {
+  range: { first: number; last: number };
+  selected: number;
+  onSelect: (year: number) => void;
+}) {
+  const { range, selected, onSelect } = props;
+  const years = Array.from({ length: range.last - range.first + 1 }, (_, i) => range.first + i);
+  return (
+    <label className="flex items-center gap-2 text-sm">
+      <span>보고 싶은 해</span>
+      <select
+        value={selected}
+        onChange={(event) => {
+          onSelect(Number(event.target.value));
+        }}
+        className="rounded border bg-background px-2 py-1"
+      >
+        {years.map((year) => (
+          <option key={year} value={year}>
+            {year}년
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+/** 세운: 연도 고르기와 두 해 (기본은 올해·내년) */
+function SeunPart(props: {
+  view: DaeunView;
+  context: LuckContext;
+  mode: ViewMode;
+  now: UtcInstant;
+}) {
+  const { view, context, mode, now } = props;
+  const range = seunYearRangeOf(view.calculation.primary.start.birth);
+  const [selected, setSelected] = useState(() => initialSeunYear(range, now));
+  return (
+    <div aria-labelledby="seun-title" role="group" className="space-y-2">
+      <SubTitle id="seun-title">세운 (해마다의 운)</SubTitle>
+      <SeunYearSelect range={range} selected={selected} onSelect={setSelected} />
+      {shownSeunYears(selected, range).map((year) => (
+        <SeunCard key={year} view={view} context={context} year={year} mode={mode} />
+      ))}
+      {mode === 'expert' && <WolunList year={selected} />}
+    </div>
+  );
+}
+
+/**
+ * 운의 흐름 (T4.8): 대운표와 지금 대운, 세운 연도 고르기(기본 올해·내년).
+ * 쉬운 모드는 요약과 쉬운 문장, 전문가 모드는 계산 방식·관계 줄·카드 근거·월운.
+ */
+export function LuckSection(props: {
+  input: BirthInput;
+  result: CalculationResult;
+  analysis: ChartAnalysis;
+  mode: ViewMode;
+}) {
+  const { input, result, analysis, mode } = props;
+  const [now] = useState<UtcInstant>(() => ({ epochMilliseconds: Date.now() }));
+  const view = daeunViewOf(input, now);
+  if (view === null) return null;
+  const context = luckContextOf(result, analysis);
+  return (
+    <section aria-labelledby="luck-title" className="space-y-4">
+      <h2 id="luck-title" className="font-semibold">
+        운의 흐름
+      </h2>
+      <DaeunPart view={view} context={context} mode={mode} sex={input.sex} />
+      <SeunPart view={view} context={context} mode={mode} now={now} />
+    </section>
+  );
+}

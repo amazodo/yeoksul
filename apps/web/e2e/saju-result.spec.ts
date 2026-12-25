@@ -387,6 +387,73 @@ test('경계·판단 보류: 중화는 경계로, 특수 구조는 억부 용신
   });
 });
 
+/** 운 화면은 '지금'에 따라 지금 대운·올해 세운이 바뀌므로 시계를 고정한다 */
+const LUCK_NOW = new Date('2026-12-25T12:00:00+09:00');
+
+test('운의 흐름 쉬운 모드: 대운 요약, 10칸 대운표, 지금 대운, 올해·내년 세운, 연도 고르기 (T4.8)', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(LUCK_NOW);
+  await openResult(page);
+  const section = page.getByRole('region', { name: '운의 흐름' });
+  await expect(
+    section.getByText(
+      /^대운은 만 3세\(1993년 7월\)부터 10년마다 바뀝니다\(역행\)\. 지금은 丁丑 대운/,
+    ),
+  ).toBeVisible();
+  const grid = section.getByRole('list', { name: '대운표' });
+  await expect(grid.getByRole('listitem')).toHaveCount(10);
+  await expect(grid.locator('[aria-current="true"]')).toContainText('丁丑');
+  await expect(section.locator('article[data-seun-year]')).toHaveCount(2);
+  await expect(section.locator('article[data-seun-year="2026"]')).toContainText('丙午');
+  await expect(section.locator('article[data-seun-year="2027"]')).toContainText('丁未');
+  // 쉬운 모드는 계산 방식·관계 줄·월운을 숨긴다
+  await expect(section.getByRole('list', { name: '대운 계산 방식' })).toHaveCount(0);
+  await expect(section.getByRole('list', { name: '운과 원국의 관계' })).toHaveCount(0);
+  await expect(section.getByText(/월운 보기$/)).toHaveCount(0);
+  await section.getByLabel('보고 싶은 해').selectOption('2030');
+  await expect(section.locator('article[data-seun-year]')).toHaveText([
+    /2030년 庚戌/,
+    /2031년 辛亥/,
+  ]);
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await section.screenshot({
+    path: 'test-results/saju-luck-easy-360-section.png',
+    animations: 'disabled',
+  });
+});
+
+test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 줄, 세운↔대운, 카드 근거, 월운 12개, 360px 넘침 없음 (T4.8)', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(LUCK_NOW);
+  await openResult(page);
+  await switchMode(page, '전문가 모드');
+  const section = page.getByRole('region', { name: '운의 흐름' });
+  const method = section.getByRole('list', { name: '대운 계산 방식' });
+  await expect(method.getByRole('listitem')).toHaveCount(6);
+  await expect(method.getByText(/^순역: 연간 庚\(양\) · 여자 → 역행/)).toBeVisible();
+  await expect(method.getByText('출생부터 절입까지: 9일 10시간 55분')).toBeVisible();
+  await expect(section.getByRole('list', { name: '운과 원국의 관계' }).first()).toContainText(
+    '운 丑 · 시지 未: 충',
+  );
+  const next = section.locator('article[data-seun-year="2027"]');
+  await expect(next.getByRole('list', { name: '세운과 대운의 관계' })).toContainText(
+    '대운 丁丑 · 세운 丁未: 충',
+  );
+  await expect(next.locator('[data-luck-card="luck-versus-clash"]')).toContainText(/근거: DV-D35/);
+  await section.getByText('2026년 월운 보기').click();
+  await expect(
+    section.getByRole('list', { name: '2026년 월운' }).getByRole('listitem'),
+  ).toHaveCount(12);
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
+  await screenshot(page, 'saju-luck-expert-360');
+  await section.screenshot({
+    path: 'test-results/saju-luck-expert-360-section.png',
+    animations: 'disabled',
+  });
+});
+
 test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
   page,
 }) => {
