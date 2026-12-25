@@ -229,8 +229,8 @@ function expertSchoolText(title: string, added: RuleCard[], removed: RuleCard[])
   return `${title} 설정에서는 ${titleList(removed)} 카드가 맞지 않는다.`;
 }
 
-/** 쉬운 모드 학파 차이 문장 */
-const EASY_SCHOOL_TEXT = '학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.';
+/** 쉬운 모드 학파 차이 문장 (AI 다듬기 서버가 허용 문장으로 확인한다, T5.7) */
+export const EASY_SCHOOL_TEXT = '학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.';
 
 /** 지금 프로파일과 다른 프로파일의 카드 차이: 다른 쪽에서 더 맞는 카드, 맞지 않는 카드 */
 function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {

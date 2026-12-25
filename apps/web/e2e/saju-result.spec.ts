@@ -1,4 +1,6 @@
-import { expect, test, type Page, type Request } from '@playwright/test';
+import { expect, test, type Page, type Request, type Route } from '@playwright/test';
+
+import { REFINE_PATH } from '../src/features/refine/contract';
 
 import { SAMPLE_ENTRY, chartPillars, fillBirth, type BirthEntry } from './helpers';
 
@@ -20,6 +22,21 @@ const IPCHUN_UNKNOWN: BirthEntry = {
 
 /** 요청에 들어가면 안 되는 입력값: 생년, 시각, 출생지 이름 */
 const LEAK_PATTERN = /1990|14:30|종로/;
+
+/** AI 다듬기 흉내에 쓰는 글 */
+const REFINED_TEXT = 'AI가 다듬은 글이에요.';
+
+/** JSON 값의 모든 키 */
+function jsonKeys(value: unknown, keys = new Set<string>()): Set<string> {
+  if (Array.isArray(value)) value.forEach((item) => jsonKeys(item, keys));
+  else if (typeof value === 'object' && value !== null) {
+    for (const [key, item] of Object.entries(value)) {
+      keys.add(key);
+      jsonKeys(item, keys);
+    }
+  }
+  return keys;
+}
 
 /** URL 인코딩을 풀어 본다 (잘못된 % 표기면 그대로) */
 function safeDecode(text: string): string {
@@ -462,12 +479,18 @@ test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 
   });
 });
 
-test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월일·출생지가 없다 (NFR-PRIV-02)', async ({
+test('입력값을 서버로 보내지 않는다: AI 다듬기 요청 본문에도 생년월일시·출생지가 없다 (NFR-PRIV-02·03)', async ({
   page,
 }) => {
   const requests: Request[] = [];
   page.on('request', (request) => requests.push(request));
+  // 실제 Claude는 부르지 않는다 (서버도 e2e에서는 꺼 둔다)
+  await page.route(`**${REFINE_PATH}`, (route) =>
+    route.fulfill({ status: 503, json: { ok: false, reason: 'disabled' } }),
+  );
+  const refine = page.waitForRequest((request) => request.url().endsWith(REFINE_PATH));
   await openResult(page);
+  const body = (await refine).postData() ?? '';
   await switchMode(page, '전문가 모드');
   await switchMode(page, '쉬운 모드');
   const leaked = requests.filter((request) => {
@@ -483,7 +506,62 @@ test('입력값을 서버로 보내지 않는다: 요청 어디에도 생년월�
   );
   expect(stored).not.toMatch(LEAK_PATTERN);
   expect(leaked.map((request) => request.url())).toEqual([]);
+  // GET 말고는 AI 다듬기 POST 하나뿐이고, 그 본문은 주제·문장·카드 ID만 담는다 (T5.7)
   expect(
-    requests.filter((request) => request.method() !== 'GET').map((request) => request.url()),
-  ).toEqual([]);
+    requests
+      .filter((request) => request.method() !== 'GET')
+      .map((request) => `${request.method()} ${new URL(request.url()).pathname}`),
+  ).toEqual([`POST ${REFINE_PATH}`]);
+  expect(body).not.toMatch(LEAK_PATTERN);
+  expect([...jsonKeys(JSON.parse(body))].sort()).toEqual([
+    'cardIds',
+    'sentences',
+    'text',
+    'topic',
+    'topics',
+  ]);
+});
+
+/** AI 다듬기 응답을 흉내 낸다: 첫 주제만 다듬은 글, 나머지는 검사 실패(null) */
+async function fulfillFirstTopic(route: Route) {
+  const request = JSON.parse(route.request().postData() ?? '{}') as {
+    topics: { sentences: { cardIds: string[] }[] }[];
+  };
+  const topics = request.topics.map((topic, index) =>
+    index === 0
+      ? [{ text: REFINED_TEXT, cardIds: [...new Set(topic.sentences.flatMap((s) => s.cardIds))] }]
+      : null,
+  );
+  await route.fulfill({ json: { ok: true, topics } });
+}
+
+test('AI 다듬기: 통과한 주제만 다듬은 글, 나머지와 장애 때는 규칙 원문 (FR-INT-04·05)', async ({
+  page,
+}) => {
+  await page.route(`**${REFINE_PATH}`, fulfillFirstTopic);
+  await openResult(page);
+  const section = page.getByRole('region', { name: '주제별 풀이' });
+  const first = section.locator('article').first();
+  await expect(first).toHaveAttribute('data-source', 'ai');
+  await expect(first).toContainText(REFINED_TEXT);
+  const rest = section.locator('article[data-source="rule"]');
+  expect(await rest.count()).toBeGreaterThan(0);
+  await expect(rest.first().locator('p')).not.toBeEmpty();
+  // 전문가 모드는 규칙 원문만 보이고 다시 부르지 않는다
+  await switchMode(page, '전문가 모드');
+  await expect(section.locator('article[data-source="ai"]')).toHaveCount(0);
+});
+
+test('AI 다듬기 장애(월 한도 초과)면 모든 주제가 규칙 원문이다 (FR-INT-05)', async ({ page }) => {
+  await page.route(`**${REFINE_PATH}`, (route) =>
+    route.fulfill({ status: 503, json: { ok: false, reason: 'spend-limit' } }),
+  );
+  const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+  await openResult(page);
+  await refine;
+  const section = page.getByRole('region', { name: '주제별 풀이' });
+  await expect(section.locator('article').first()).toBeVisible();
+  await expect(section.locator('article[data-source="ai"]')).toHaveCount(0);
+  expect(await section.locator('article[data-source="rule"]').count()).toBeGreaterThan(0);
+  expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
 });

@@ -185,7 +185,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | `docs/proposal-q3.md` | 미결 사항 Q3 용신 자문 대상·방식 제안 | ✅ 확정 |
 | `docs/PLAN.md` | 구현 계획 — **어떻게** 만드는가 (Phase 0~3 TASK) | 📝 초안 0.2 |
 | `docs/adr/` | 설계 결정 기록 (ADR) | ADR-0001~0004 |
-| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.9 완료 (M2 달성), T3.1~T3.11 완료 (M3 달성), T4.1~T4.9 완료 (M4 달성), T5.1~T5.6 완료 |
+| `docs/tasks/` | TASK별 정의·검증 기록 | T0.1~T0.12 완료 (M0 달성), T1.1~T1.15 완료 (M1 달성), T2.1~T2.9 완료 (M2 달성), T3.1~T3.11 완료 (M3 달성), T4.1~T4.9 완료 (M4 달성), T5.1~T5.7 완료 |
 | `docs/consultation/` | Q3 용신 자문 판정지·규칙표·응답 양식 (자문자용) | ✅ 준비 (T3.10), 1차는 AI 모의 자문으로 대조 (T3.11), 실제 자문은 Phase 7 |
 | `docs/kasi-openapi.md` | 한국천문연구원 OpenAPI 활용 요약 (인증키 제외) | ✅ |
 
@@ -245,8 +245,14 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm web:dev` · `web:build` | 웹 앱 개발 서버·운영 빌드 (`apps/web`) |
 | `pnpm web:e2e` | 웹 화면 검사 (Playwright: 360·768·1280px 레이아웃, 한자 웹폰트 깨짐) |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
+| `pnpm refine:measure` | AI 문장 다듬기 세 모델 비교 측정 (실제 API 호출, 비용 발생, 키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
+- AI 문장 다듬기(T5.7)의 서버 환경 변수는 `apps/web/.env.local`에 둔다. 없으면 AI는 꺼지고 규칙 원문만 보인다 ([설명](docs/tasks/T5.7-ai-refine.md#1-환경-변수-서버-전용-appsweb.envlocal)).
+  - `ANTHROPIC_API_KEY`: Console 앱 전용 작업 공간의 키. 월 지출 한도는 그 작업 공간에 건다.
+  - `YEOKSUL_AI_ENABLED=true`: AI 켜기
+  - `YEOKSUL_AI_MODEL`: 선택, 기본 `claude-opus-5-6`
+  - `NEXT_PUBLIC_` 접두사는 쓰지 않는다 (브라우저로 가지 않게).
 
 ## 8. 디렉터리 구조
 
@@ -358,7 +364,7 @@ yeoksul/
 - [x] T5.4 재물·관계·건강 관리 규칙 카드 — 재물 5장·관계 4장(배우자 자리, 단정 없이)·건강 관리 3장(생활 습관만, 병명 없음), 약점 7장에 보완 문장. 이 주제의 금지 표현(해로 단정·장기 약함·수술수·파산 예언 등)을 사전과 사례 테스트에 추가 ([기록](docs/tasks/T5.4-wealth-relationship-health-cards.md))
 - [x] T5.5 올해 운 규칙 카드 — 올해 세운을 일·재물·관계·건강 관리 문장으로 잇는 카드 15장(교운 해 밝힘, 억부 보류면 합·충·오행 카드만), 약점 7장에 보완 문장. 올해·내년 사례 테스트 ([기록](docs/tasks/T5.5-year-luck-cards.md))
 - [x] T5.6 해석 조립기 (규칙 원문 해석) — 맞은 카드를 주제별 문단으로 묶는 순수 함수(주제 차례, 같은 뜻 합치기, 쉬운 모드 8문장, 약점 뒤 보완, 학파 차이 문장). 명조 274개 × 프로파일 × 두 모드 전수 검사에서 근거·금지 표현 0건 ([기록](docs/tasks/T5.6-interpretation-assembler.md))
-- [ ] T5.7 AI 문장 다듬기 서버와 대체
+- [x] T5.7 AI 문장 다듬기 서버와 대체 — `POST /api/refine`(Opus 5.6, 구조화 출력), 카드 문장만 받고 출력 검사에 걸리거나 장애·월 한도면 규칙 원문. 세 모델 측정에서 Opus 5.6 주제 통과 100%·요청당 $0.037. AI 요청 본문에 출생 정보 없음 e2e ([기록](docs/tasks/T5.7-ai-refine.md))
 - [ ] T5.8 해석 화면 (쉬운·전문가 모드, 근거 보기, 면책)
 - [ ] T5.9 M5 통합 검증·회고
 

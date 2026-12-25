@@ -20,6 +20,7 @@ import { BoundaryNotice } from './boundary-notice';
 import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
+import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { PillarChart } from './pillar-chart';
 import { SinsalReference } from './sinsal-reference';
@@ -94,7 +95,7 @@ function ModeDetail({
   );
 }
 
-/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 강약·용신, 원국 풀이, 신살, 모드별 아래쪽 */
+/** 계산이 성공했을 때의 본문: 경계 안내, 원국표, 오행, 강약·용신, 원국 풀이, 주제별 풀이, 운, 신살, 모드별 아래쪽 */
 function ResultBody({
   input,
   result,
@@ -119,6 +120,7 @@ function ResultBody({
       <ElementBars pillars={result.pillars} profileId={result.options.profileId} mode={mode} />
       <YongsinSection result={result} analysis={analysis} mode={mode} />
       <ChartReading pillars={result.pillars} analysis={analysis} mode={mode} />
+      <InterpretationSection input={input} result={result} mode={mode} />
       <LuckSection input={input} result={result} analysis={analysis} mode={mode} />
       <SinsalReference analysis={analysis} mode={mode} />
       <ModeDetail mode={mode} result={result} elapsedMs={elapsedMs} />

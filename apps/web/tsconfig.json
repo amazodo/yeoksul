@@ -22,6 +22,7 @@
     "src/**/*.tsx",
     ".next/types/**/*.ts",
     "e2e/**/*.ts",
+    "scripts/**/*.ts",
     "*.config.ts"
   ],
   "exclude": ["node_modules"]

@@ -21,5 +21,7 @@ export default defineConfig({
     url: `http://localhost:${String(PORT)}`,
     timeout: SERVER_TIMEOUT_MS,
     reuseExistingServer: false,
+    // .env.local에 키가 있어도 e2e는 Claude를 부르지 않는다 (AI 응답은 page.route로 흉내 낸다, T5.7)
+    env: { YEOKSUL_AI_ENABLED: 'false' },
   },
 });
