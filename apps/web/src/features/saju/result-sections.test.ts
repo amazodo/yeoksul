@@ -16,6 +16,7 @@ describe('결과 화면 칸 차례', () => {
       'luck',
       'reading',
       'sinsal',
+      'share',
     ]);
   });
 
@@ -41,6 +42,7 @@ describe('결과 화면 칸 차례', () => {
       '주제별 풀이',
       '운의 흐름',
       '신살',
+      '이미지 공유',
       '계산 과정',
     ]);
     expect(new Set(links.map((link) => link.anchor)).size).toBe(links.length);

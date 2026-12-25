@@ -31,6 +31,7 @@ import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { PillarChart } from './pillar-chart';
 import { ResultNav } from './result-nav';
+import { ShareSection } from './share-section';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
@@ -126,6 +127,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
     case 'sinsal':
       return <SinsalReference analysis={analysis} mode={mode} />;
+    case 'share':
+      return <ShareSection input={input} result={result} analysis={analysis} />;
     case 'trace':
       return <TracePanel result={result} elapsedMs={elapsedMs} />;
   }
