@@ -17,6 +17,7 @@ import {
   daeunMethodLines,
   daeunSummary,
   ganjiText,
+  LUCK_ROLE_HELD_NOTE,
   luckRelationLines,
   roleLine,
   versusLines,
@@ -309,6 +310,11 @@ export function LuckSection(props: {
       <h2 id="luck-title" className="font-semibold">
         운의 흐름
       </h2>
+      {context.eokbu.status !== 'decided' && (
+        <p className="rounded border border-dashed p-2 text-sm" data-luck-role-held>
+          {LUCK_ROLE_HELD_NOTE}
+        </p>
+      )}
       <DaeunPart view={view} context={context} mode={mode} sex={input.sex} />
       <SeunPart view={view} context={context} mode={mode} now={now} />
     </section>

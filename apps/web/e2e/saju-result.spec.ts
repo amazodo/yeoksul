@@ -376,6 +376,10 @@ test('경계·판단 보류: 중화는 경계로, 특수 구조는 억부 용신
   await expect(
     section.getByText(/화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다/),
   ).toBeVisible();
+  // 운의 흐름: 억부를 보류했으니 운의 역할도 보류라고 한 번 알린다 (T4.9)
+  const luck = page.getByRole('region', { name: '운의 흐름' });
+  await expect(luck.locator('[data-luck-role-held]')).toContainText('억부 용신을 보류해');
+  await expect(luck.getByText(/역할 보류/).first()).toBeVisible();
   await switchMode(page, '전문가 모드');
   const held = section.getByRole('listitem').filter({ hasText: '판단 보류: 화기 戊癸化火' });
   await expect(held.getByText(/근거: DV-D33 通神论 「七、天干」/)).toBeVisible();

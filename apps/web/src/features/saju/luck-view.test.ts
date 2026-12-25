@@ -112,6 +112,23 @@ describe('대운 보기 (T4.8)', () => {
       alternativeLines(viewOf({ ...SAMPLE, time: { known: false } }, NOW).calculation),
     ).toEqual([]);
   });
+
+  it('억부를 보류한 사주(1985-02-03 12:00, 화기 戊癸化火)는 운의 역할도 보류', () => {
+    const input: BirthInput = {
+      ...SAMPLE,
+      date: { calendar: 'solar', year: 1985, month: 2, day: 3 },
+      time: { known: true, hour: 12, minute: 0 },
+    };
+    const context = contextOf(input);
+    expect(context.eokbu.status).not.toBe('decided');
+    const current = viewOf(input, NOW).current;
+    if (current === null) throw new Error('지금 대운 없음');
+    const reading = daeunReadingOf(context, current);
+    expect(roleLine(reading.interaction)).toMatch(
+      /^천간 . .\(.\) 역할 보류 · 지지 . .\(.\) 역할 보류$/u,
+    );
+    expect(reading.cards.some((card) => card.id.startsWith('luck-role-'))).toBe(false);
+  });
 });
 
 describe('세운 보기 (T4.8)', () => {

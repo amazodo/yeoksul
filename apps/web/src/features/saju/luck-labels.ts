@@ -55,10 +55,14 @@ export function daeunAgeLabel(pillar: DaeunPillar): string {
   return `만 ${String(pillar.startAge)}~${String(last)}세`;
 }
 
-/** 역할 이름 (억부 보류면 '역할 없음') */
+/** 역할 이름 (억부 보류면 '역할 보류') */
 export function roleLabel(role: LuckRole): string {
-  return role === 'none' ? '역할 없음' : YONGSIN_ROLE_LABELS[role];
+  return role === 'none' ? '역할 보류' : YONGSIN_ROLE_LABELS[role];
 }
+
+/** 억부 용신을 보류한 사주의 운 안내 (T4.9: 고전·판정지 명조 548 판단 중 206이 보류) */
+export const LUCK_ROLE_HELD_NOTE =
+  "위 '강약과 용신'에서 억부 용신을 보류해, 운이 용신 쪽인지 기신 쪽인지는 정하지 않았습니다. 아래에는 원국과의 합·충만 나옵니다.";
 
 /** 운 천간·지지의 오행과 역할 한 줄 */
 export function roleLine(interaction: LuckInteraction): string {
