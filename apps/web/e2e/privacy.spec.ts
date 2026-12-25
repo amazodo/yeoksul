@@ -1,0 +1,279 @@
+/**
+ * 개인정보·보안 전체 점검 (T6.6, NFR-PRIV-01~05). 국내·해외 입력으로 입력 → 결과 → 두 모드 → 이미지 저장까지
+ * 가면서, 입력값(생년월일시·출생지)이 나가거나 남는 곳이 없는지 본다.
+ * - 나가는 곳: 모든 요청의 주소·본문·머리글, 거쳐 간 화면 주소, 다른 출처로 가는 요청
+ * - 남는 곳: localStorage·sessionStorage·쿠키·IndexedDB·Cache Storage·history.state
+ * - 공유 이미지: 캔버스에 그린 글, PNG 메타데이터 덩어리
+ * - 브라우저 묶음·화면 HTML: 서버 키와 서버 환경 변수 이름 (NFR-PRIV-05)
+ */
+import { readFileSync, readdirSync } from 'node:fs';
+import path from 'node:path';
+
+import { expect, test, type Page, type Request } from '@playwright/test';
+
+import { REFINE_PATH } from '../src/features/refine/contract';
+
+import { fillBirth, fillDateTimeSex, jsonKeys, switchMode } from './helpers';
+
+/** 국내 입력(helpers의 1990-05-15 14:30 서울 종로)이 새면 보이는 글 */
+const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
+/** 해외 입력: 1990-06-15 14:30 (경도는 화면에서 읽어 새는 글에 더한다) */
+const OVERSEAS_ENTRY = { year: '1990', month: '6', day: '15', time: '14:30', sex: '여' } as const;
+/** 해외 입력의 시간대: 미국 시카고 */
+const OVERSEAS_ZONE = 'America/Chicago';
+/** AI 다듬기 요청 본문에 있어도 되는 키 (Q8 결정, NFR-PRIV-03) */
+const REFINE_KEYS = ['cardIds', 'sentences', 'text', 'topic', 'topics'];
+/** PNG 안에 글을 담을 수 있는 덩어리 */
+const PNG_TEXT_CHUNKS = new Set(['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME']);
+/** 브라우저로 가면 안 되는 서버 전용 글: 키 접두어, 서버 환경 변수 이름, AI SDK의 머리글 이름 */
+const SERVER_ONLY = [
+  /sk-ant-/,
+  /ANTHROPIC_API_KEY/,
+  /YEOKSUL_AI_(?:ENABLED|MODEL)/,
+  /LOG_LEVEL/,
+  /anthropic-version/,
+];
+
+/** 나간 요청과 거쳐 간 화면 주소를 모은다 */
+function recordTraffic(page: Page) {
+  const requests: Request[] = [];
+  const urls: string[] = [];
+  page.on('request', (request) => requests.push(request));
+  page.on('framenavigated', (frame) => urls.push(frame.url()));
+  return { requests, urls };
+}
+
+/** URL 인코딩을 풀어 본다 (잘못된 % 표기면 그대로) */
+function safeDecode(text: string): string {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
+
+/** 요청에서 새면 보일 글: 빌드 파일은 이름이 해시라(숫자가 우연히 맞을 수 있다) 조회 문자열만 본다 */
+function requestText(request: Request): string {
+  const url = new URL(request.url());
+  const where = url.pathname.startsWith('/_next/static/') ? url.search : url.href;
+  const text = [where, request.postData() ?? '', JSON.stringify(request.headers())].join(' ');
+  return `${text} ${safeDecode(text)}`;
+}
+
+/** 다른 출처로 간 요청의 출처 (blob:·data:는 브라우저 안이라 뺀다) */
+function foreignOrigins(requests: readonly Request[], origin: string): string[] {
+  const origins = requests
+    .map((request) => new URL(request.url()))
+    .filter((url) => url.protocol !== 'blob:' && url.protocol !== 'data:')
+    .map((url) => url.origin)
+    .filter((other) => other !== origin);
+  return [...new Set(origins)];
+}
+
+/** AI 다듬기는 모든 주제가 검사에 걸린 응답으로 흉내 낸다 (성공 응답이라 세션 저장소에 남는다) */
+async function stubRefine(page: Page) {
+  await page.route(`**${REFINE_PATH}`, async (route) => {
+    const body = JSON.parse(route.request().postData() ?? '{}') as { topics?: unknown[] };
+    await route.fulfill({ json: { ok: true, topics: (body.topics ?? []).map(() => null) } });
+  });
+}
+
+/** 캔버스에 그린 글을 window.drawnText에 모은다 */
+async function recordDrawnText(page: Page) {
+  await page.addInitScript(() => {
+    const drawn: string[] = [];
+    Object.assign(window, { drawnText: drawn });
+    const prototype = CanvasRenderingContext2D.prototype;
+    for (const name of ['fillText', 'strokeText'] as const) {
+      const original = Object.getOwnPropertyDescriptor(prototype, name)?.value as (
+        this: CanvasRenderingContext2D,
+        ...args: unknown[]
+      ) => void;
+      Object.defineProperty(prototype, name, {
+        value(this: CanvasRenderingContext2D, ...args: unknown[]) {
+          drawn.push(String(args[0]));
+          original.apply(this, args);
+        },
+      });
+    }
+  });
+}
+
+/** 그린 글 */
+async function drawnText(page: Page): Promise<string> {
+  return page.evaluate(() => (window as unknown as { drawnText: string[] }).drawnText.join('\n'));
+}
+
+/** 브라우저에 남은 것: 저장소·쿠키·데이터베이스·캐시·history.state */
+async function storedState(page: Page) {
+  const browser = await page.evaluate(async () => {
+    const dump = (storage: Storage) =>
+      Object.keys(storage).map((key) => [key, storage.getItem(key)]);
+    const databases = await indexedDB.databases();
+    return {
+      local: dump(localStorage),
+      session: dump(sessionStorage),
+      cookie: document.cookie,
+      databases: databases.map((database) => database.name),
+      caches: await caches.keys(),
+      history: JSON.stringify(history.state),
+    };
+  });
+  return { ...browser, cookies: await page.context().cookies() };
+}
+
+/** 결과 화면에서 이미지를 만들어 저장하고 PNG 바이트를 돌려준다 */
+async function saveShareImage(page: Page, withBirth: boolean): Promise<Buffer> {
+  await page
+    .getByRole('navigation', { name: '결과 칸 바로가기' })
+    .getByRole('link', { name: '이미지 공유' })
+    .click();
+  const section = page.getByRole('region', { name: '결과 이미지' });
+  if (withBirth) await section.getByLabel('생년월일시·성별·출생지 넣기').check();
+  await section.getByRole('button', { name: '이미지 만들기' }).click();
+  await expect(section).toHaveAttribute('data-share', 'ready');
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('link', { name: '저장하기' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('kodosa-saju.png');
+  return readFileSync(await download.path());
+}
+
+/** PNG 덩어리 종류 (8바이트 서명 뒤로 길이 4 · 종류 4 · 내용 · CRC 4) */
+function pngChunkTypes(png: Buffer): string[] {
+  const types: string[] = [];
+  for (let offset = 8; offset < png.length; offset += png.readUInt32BE(offset) + 12) {
+    types.push(png.toString('latin1', offset + 4, offset + 8));
+  }
+  return types;
+}
+
+/** 사주 보기를 누르고 결과와 AI 다듬기 요청 본문을 기다린다 */
+async function submitAndRefine(page: Page): Promise<string> {
+  const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  return (await refine).request().postData() ?? '';
+}
+
+/** 결과 → 두 모드 → 이미지 저장까지 간 뒤, 새면 안 되는 곳을 모두 본다 */
+async function expectNoLeak(page: Page, traffic: ReturnType<typeof recordTraffic>, leak: RegExp) {
+  const refineBody = await submitAndRefine(page);
+  await switchMode(page, '전문가 모드');
+  await switchMode(page, '쉬운 모드');
+  const png = await saveShareImage(page, false);
+  const origin = new URL(page.url()).origin;
+  const leaked = traffic.requests.filter((request) => leak.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.urls.filter((url) => leak.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, origin)).toEqual([]);
+  expect([...jsonKeys(JSON.parse(refineBody))].sort()).toEqual(REFINE_KEYS);
+  const stored = await storedState(page);
+  // 세션 저장소에 AI 다듬기 응답이 실제로 남았는데도 입력값은 없다
+  expect(stored.session.length).toBeGreaterThan(0);
+  expect(stored.cookies).toEqual([]);
+  expect(JSON.stringify(stored)).not.toMatch(leak);
+  const drawn = await drawnText(page);
+  expect(drawn).toContain('사주');
+  expect(drawn).not.toMatch(leak);
+  expect(pngChunkTypes(png).filter((type) => PNG_TEXT_CHUNKS.has(type))).toEqual([]);
+}
+
+test('국내 입력: 입력 → 결과 → 두 모드 → 이미지 저장까지 입력값이 요청·주소·저장소·이미지에 없다 (NFR-PRIV-01~04)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await recordDrawnText(page);
+  await stubRefine(page);
+  await page.goto('/');
+  await fillBirth(page);
+  await expectNoLeak(page, traffic, DOMESTIC_LEAK);
+});
+
+test('해외 입력: 나라·시간대·경도도 요청·주소·저장소·이미지에 없다 (NFR-PRIV-01~04)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await recordDrawnText(page);
+  await stubRefine(page);
+  await page.goto('/');
+  await fillDateTimeSex(page, OVERSEAS_ENTRY);
+  await page.getByRole('radiogroup', { name: '출생지 지역' }).getByText('해외').click();
+  await page.getByLabel('나라').selectOption({ label: '미국' });
+  await page.getByLabel('시간대').selectOption(OVERSEAS_ZONE);
+  const longitude = await page.getByLabel('경도', { exact: true }).inputValue();
+  expect(longitude).toMatch(/^\d+\.\d+$/);
+  const leak = new RegExp(
+    ['1990', '14:30', '미국', 'America', 'Chicago', longitude.replace('.', '\\.')].join('|'),
+  );
+  await expectNoLeak(page, traffic, leak);
+});
+
+test('공유 이미지: 넣기를 고르면 그린 글에 입력값이 있다 (검사가 실제로 잡는지 확인), PNG에 글 덩어리 없음', async ({
+  page,
+}) => {
+  await recordDrawnText(page);
+  await stubRefine(page);
+  await page.goto('/');
+  await fillBirth(page);
+  await submitAndRefine(page);
+  const png = await saveShareImage(page, true);
+  const drawn = await drawnText(page);
+  expect(drawn).toMatch(/1990/);
+  expect(drawn).toMatch(/종로/);
+  const types = pngChunkTypes(png);
+  expect([types[0], types.at(-1)]).toEqual(['IHDR', 'IEND']);
+  expect(types.filter((type) => PNG_TEXT_CHUNKS.has(type))).toEqual([]);
+});
+
+/** 폴더 아래 모든 파일 */
+function filesUnder(directory: string): string[] {
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(directory, entry.name);
+    return entry.isDirectory() ? filesUnder(full) : [full];
+  });
+}
+
+/** 글에서 찾은 서버 전용 글의 이름 (값은 적지 않는다) */
+function serverOnlyHits(label: string, text: string): string[] {
+  return SERVER_ONLY.filter((pattern) => pattern.test(text)).map(
+    (pattern) => `${label}: ${pattern.source}`,
+  );
+}
+
+test('브라우저 묶음(.next/static 전부)과 화면 HTML에 서버 키·서버 환경 변수 이름이 없다 (NFR-PRIV-05)', async ({
+  request,
+}) => {
+  // e2e 서버는 .env.local을 읽는 같은 빌드다: 키가 묶음에 들어갔다면 여기서 보인다
+  const root = path.dirname(test.info().config.configFile ?? '');
+  const files = filesUnder(path.join(root, '.next', 'static'));
+  expect(files.length).toBeGreaterThan(20);
+  const hits = files.flatMap((file) =>
+    serverOnlyHits(path.relative(root, file), readFileSync(file, 'latin1')),
+  );
+  for (const target of ['/', '/saju']) {
+    hits.push(...serverOnlyHits(target, await (await request.get(target)).text()));
+  }
+  expect(hits).toEqual([]);
+});
+
+test('보안 머리글: 다른 사이트로 주소를 보내지 않고, 틀 안에 넣을 수 없고, 서버 종류를 알리지 않는다', async ({
+  request,
+}) => {
+  for (const target of ['/', '/saju']) {
+    const headers = (await request.get(target)).headers();
+    expect(headers).toMatchObject({
+      'x-content-type-options': 'nosniff',
+      'referrer-policy': 'no-referrer',
+      'x-frame-options': 'DENY',
+    });
+    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    expect(headers['permissions-policy']).toContain('geolocation=()');
+    expect(headers['x-powered-by']).toBeUndefined();
+  }
+  // AI 다듬기 응답은 캐시에 남지 않는다 (e2e 서버는 AI를 꺼 둔다)
+  const api = await request.post(REFINE_PATH, { data: {} });
+  expect(api.status()).toBe(503);
+  expect(api.headers()['cache-control']).toBe('no-store');
+});
