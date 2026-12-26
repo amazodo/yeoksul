@@ -77,18 +77,28 @@ test('지식 데이터의 한자를 font-hanja로 그리면 필요한 웹폰트�
   // 이어받기 전에 붙인 요소는 React가 지운다
   await waitForHydration(page);
   const text = displayedHanja().join('');
-  const loaded = await page.evaluate(async (glyphs) => {
-    const block = document.createElement('p');
-    block.className = 'font-hanja text-2xl break-all';
-    block.dataset.testid = 'all-hanja';
-    block.textContent = glyphs;
-    document.querySelector('main')?.append(block);
-    const family = getComputedStyle(block).fontFamily;
-    await document.fonts.load(`24px ${family}`, glyphs);
-    await document.fonts.ready;
-    return document.fonts.check(`24px ${family}`, glyphs);
-  }, text);
-  expect(loaded).toBe(true);
+  // 한자 덩어리를 본문에 붙이고 그 글꼴로 load → check. WebKit은 두 가지가 가끔 어긋난다 (T7.9).
+  // - 조각이 200개 넘게 걸린 load를 일부만 부르고 끝낸다 (12번 중 1번, 191개가 'unloaded'로 남음)
+  // - 이어받은 뒤에도 React가 본문을 다시 그리며 붙인 덩어리를 지울 때가 있다
+  // 그래서 볼 때마다 덩어리가 없으면 다시 붙이고, 다 받아질 때까지 load → check를 되풀이한다
+  const loadAll = () =>
+    page.evaluate(async (glyphs) => {
+      let block = document.querySelector<HTMLElement>('[data-testid="all-hanja"]');
+      if (block === null) {
+        block = document.createElement('p');
+        block.className = 'font-hanja text-2xl break-all';
+        block.dataset.testid = 'all-hanja';
+        block.textContent = glyphs;
+        document.querySelector('main')?.append(block);
+      }
+      const family = getComputedStyle(block).fontFamily;
+      await document.fonts.load(`24px ${family}`, glyphs);
+      await document.fonts.ready;
+      return document.fonts.check(`24px ${family}`, glyphs);
+    }, text);
+  await expect.poll(loadAll).toBe(true);
+  // 스크린샷 직전에도 덩어리가 있는지 확인한다
+  await expect.poll(loadAll).toBe(true);
   await page
     .locator('[data-testid="all-hanja"]')
     .screenshot({ path: 'test-results/all-hanja.png' });
