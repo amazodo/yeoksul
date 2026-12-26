@@ -1,0 +1,401 @@
+caseId,expert,item,value,method,confidence,note
+B2-01,ai-p1,strength,weak,,2,사령은 월지 본기로 봄 · 寅월 辛은 囚 · 壬壬癸 상관 셋이 洩 · 뿌리는 申 丑뿐
+B2-01,ai-p1,gyeokguk,jeongjae,,2,寅 본기 甲 정재 · 甲丙戊 투출 없음(『命理約言』看月令法 '本支为主') · 상관 셋 투출이라 상관생재 꼴
+B2-01,ai-p1,yongsin,己,eokbu,2,신약 상관중 → 丑 中 己 印이 상관을 누르고 몸을 생함(『命理約言』看傷官法 '日主衰弱则喜印') · 둘째 후보 金
+B2-01,ai-p1,huisin,fire,,1,巳·寅 中 丙 官이 印을 생함(『滴天髓』傷官見官 대목 '見印而可見官') · 이른 봄이라 辛金 대목 '寒則喜丁'
+B2-01,ai-p1,gisin,wood,,2,기신=용신을 극하는 오행 · 희신=용신을 생하는 오행을 먼저 보되 일간 균형을 해치면 용신 편의 다른 오행 · 여기선 寅 甲 財가 印을 깸
+B2-02,ai-p1,strength,weak,,2,子월 庚 洩 · 子子 상관과 申子 반합 · 丙丙 칠살 · 申 祿과 己 印만 도움
+B2-02,ai-p1,gyeokguk,sanggwan,,3,子 본기 癸 상관 · 金水傷官
+B2-02,ai-p1,yongsin,己,eokbu,2,己 印이 상관을 누르고 庚을 생함 · 조후로 丙이 둘째 후보(『滴天髓』燥濕 '金水傷官要燥')
+B2-02,ai-p1,huisin,fire,,2,丙이 己를 생하고 寒氣를 풂 · 殺印相生 · 丙은 뿌리 없어 水에 눌림
+B2-02,ai-p1,gisin,wood,,2,卯 乙 財가 己 印을 깸
+B2-03,ai-p1,strength,weak,,1,申 祿월이나 申子 반합으로 뿌리가 水로 기울고 甲壬丁 천간이 모두 극설 · 丑만 도움(『命理約言』看月令法 '势孤克众') · 신강으로 볼 여지 큼
+B2-03,ai-p1,gyeokguk,geollok,,2,申 본기 庚 = 祿 · 壬 식신 투출(『子平真诠』论建禄月劫 '别取财官煞食')
+B2-03,ai-p1,yongsin,己,eokbu,1,丑 中 己 潤土가 水를 막고 庚을 생함(『滴天髓』庚金 '土潤則生') · 신강으로 보면 丁
+B2-03,ai-p1,huisin,fire,,1,丁 官이 印을 생하고 金을 단련 · 官印相生
+B2-03,ai-p1,gisin,wood,,1,甲 財가 土 印을 깸 · 뿌리 없어 힘은 약함
+B2-04,ai-p1,strength,strong,,1,午 칠살이 戌未辰 印을 생해 殺印相生 · 庚 겁재 · 戌未 燥土라 약하게 볼 여지
+B2-04,ai-p1,gyeokguk,pyeongwan,,2,午 본기 丁 칠살 · 丁己 투출 없음 · 壬 상관이 殺을 누름
+B2-04,ai-p1,yongsin,壬,eokbu,2,印 많은 신강을 상관이 洩 · 여름 조후 겸(『滴天髓』辛金 '樂水之盈' '熱則喜母')
+B2-04,ai-p1,huisin,metal,,1,庚이 壬을 생함 · 木 財로 土를 누르는 것도 가능하나 午 殺과 열을 키워 뒤로 둠
+B2-04,ai-p1,gisin,earth,,2,土가 壬을 막고 金을 묻음(『滴天髓』辛金 '畏土之疊')
+B2-05,ai-p1,strength,weak,,1,午 祿월과 丁 비견이 있으나 戊戊 辰未 상관이 두텁고 일지 酉 財 · 득령만 함(『命理約言』看月令法 '势孤克众')
+B2-05,ai-p1,gyeokguk,geollok,,2,午 본기 丁 = 丁의 祿 · 時干 투출 · 火土傷官 꼴
+B2-05,ai-p1,yongsin,wood,eokbu,1,辰·未 中 乙 印이 상관을 누르고 몸을 생함(『命理約言』看傷官法 '日主衰弱则喜印') · 투출 없어 약함 · 신강으로 보면 酉 財
+B2-05,ai-p1,huisin,water,,1,辰 中 癸 官이 印을 생함('見印而可見官') · 여름 조후도 됨
+B2-05,ai-p1,gisin,metal,,2,酉 財가 印을 깸
+B2-06,ai-p1,strength,weak,,2,亥 印월이나 戌丑戌 財 셋 · 辛 칠살 뿌리 셋 · 丙 상관 · 뿌리는 亥 中 甲뿐
+B2-06,ai-p1,gyeokguk,jeongin,,3,亥 본기 壬 정인 年干 투출
+B2-06,ai-p1,yongsin,壬,eokbu,2,殺印相生으로 몸을 도움 · 丙 조후·制殺(『滴天髓』乙木 '懷丁抱丙')는 둘째
+B2-06,ai-p1,huisin,wood,,1,殺은 이미 뿌리 셋이라 金은 뒤로 두고 比劫 木 · 木이 財 土를 눌러 壬을 지킴
+B2-06,ai-p1,gisin,earth,,2,戌 戊 財가 壬 印을 깸 · 年 壬이 戌 위에 앉음
+B2-07,ai-p1,strength,extreme-strong,,2,午 刃월 午 일지 巳 祿 乙 印 · 壬과 子가 있어 종왕은 아님
+B2-07,ai-p1,gyeokguk,yangin,,3,丙 午월 양인 · 壬 칠살 투출로 刃殺
+B2-07,ai-p1,yongsin,壬,eokbu,3,『子平真诠』论阳刃 '刃宜伏制' · 子에 뿌리 · 조후 겸 · 『滴天髓』丙火 '水猖顯節'
+B2-07,ai-p1,huisin,metal,,2,巳 中 庚이 壬을 생함 · 金이 드러나지 않아 운에서 필요
+B2-07,ai-p1,gisin,earth,,2,戊 식신이 子와 壬 칠살을 극함
+B2-08,ai-p1,strength,strong,,1,亥월 실령이나 辛 비견 戊 인 丑戌 뿌리로 土金이 두꺼움 · 중화에 가까움
+B2-08,ai-p1,gyeokguk,sanggwan,,3,亥 본기 壬 상관 年干 투출 · 金水傷官
+B2-08,ai-p1,yongsin,甲,eokbu,1,신강 상관격은 財를 씀(『命理約言』看傷官法 '日主强健则喜财') · 寅 財가 土疊을 덜고 火를 생함 · 둘째 후보 壬(『滴天髓』辛金 '樂水之盈')
+B2-08,ai-p1,huisin,fire,,1,官이 比劫을 눌러 財를 지킴(같은 대목 '官制比劫') · 겨울 조후 '寒則喜丁'
+B2-08,ai-p1,gisin,metal,,2,辛 비견이 寅 財를 극함(比劫奪財)
+B2-09,ai-p1,strength,extreme-strong,,2,戌월 戊戊 비견과 未午 · 辛과 子가 있어 종왕(稼穡)은 아님
+B2-09,ai-p1,gyeokguk,sanggwan,,2,戌 본기 戊 비견 · 人元 辛 투출이라 상관(『滴天髓』'戊己日生於四季' 대목)
+B2-09,ai-p1,yongsin,辛,eokbu,2,『命理約言』看傷官法 '止一二点伤官' 대목 그대로 · 『滴天髓』'旺則宜洩宜傷' · 辛이 子 財로 흐름
+B2-09,ai-p1,huisin,water,,2,傷官은 財를 생해야 쓸모(같은 대목) · 『滴天髓』戊土 '火燥囍潤' · 土는 이미 넘쳐 뺌
+B2-09,ai-p1,gisin,fire,,2,午未戌 中 丁 印이 辛을 극함
+B2-10,ai-p1,strength,weak,,2,卯월 정관 · 乙 투출과 卯未 반합으로 木 왕 · 癸 財 · 申 식신 · 丙 辰 未만 도움
+B2-10,ai-p1,gyeokguk,jeonggwan,,3,卯 본기 乙 정관 투출
+B2-10,ai-p1,yongsin,丙,eokbu,2,官旺身弱이라 丙 印이 官을 化함 · 官印相生
+B2-10,ai-p1,huisin,earth,,1,木은 이미 많아 일간을 더 누르므로 비겁 土 · 土가 癸를 막음
+B2-10,ai-p1,gisin,water,,2,癸 財가 丙 印을 깸
+B2-11,ai-p1,strength,weak,,1,戌월 상관 · 戊辛癸 천간 셋이 극설 · 卯卯 印과 巳가 도움 · 卯戌 합은 火 쪽
+B2-11,ai-p1,gyeokguk,sanggwan,,3,戌 본기 戊 상관 투출(『滴天髓』'只當取土為格')
+B2-11,ai-p1,yongsin,乙,eokbu,2,卯 中 乙 印으로 傷官佩印(『命理約言』看傷官法 '日主衰弱则喜印') · 『滴天髓』丁火 대목 '抱乙'
+B2-11,ai-p1,huisin,water,,1,癸 殺이 印을 생함('見印而可見官') · 癸는 뿌리 없음 · 火 비겁도 가능
+B2-11,ai-p1,gisin,metal,,2,辛 財가 卯 印을 깸 · 辛이 卯 위에 앉음
+B2-12,ai-p1,strength,strong,,2,酉 刃월 辛 투출 · 酉丑 반합 金 · 子午 沖으로 午가 약해짐
+B2-12,ai-p1,gyeokguk,yangin,,3,酉 본기 辛 겁재(양인) 투출
+B2-12,ai-p1,yongsin,丙,eokbu,2,『子平真诠』论阳刃 '刃宜伏制' '官煞皆宜' · 午에 뿌리 · 『滴天髓』庚金 '得火而銳'
+B2-12,ai-p1,huisin,wood,,1,木이 火를 생하고 水를 洩함 · 명조에 없음
+B2-12,ai-p1,gisin,water,,2,癸子 상관이 丙丁을 극함 · 子午 沖
+B2-13,ai-p1,strength,weak,,1,巳 祿월과 丙 비견이 있으나 己己 未辰 상관 濕土가 洩하고 빛을 가림 · 申 財 · 득령만 함(『滴天髓』丙火 '土眾成慈')
+B2-13,ai-p1,gyeokguk,geollok,,2,巳 본기 丙 = 祿 · 時干 투출 · 火土傷官 꼴
+B2-13,ai-p1,yongsin,wood,eokbu,1,未·辰 中 乙 印이 土를 누르고 火를 생함(『命理約言』看傷官法 '日主衰弱则喜印') · 신강으로 보면 申 財
+B2-13,ai-p1,huisin,water,,1,申 中 壬과 辰 中 癸 官殺이 印을 생함('見印而可見官') · 여름 조후
+B2-13,ai-p1,gisin,metal,,2,申 庚 財가 印을 깸
+B2-14,ai-p1,strength,weak,,2,巳월 甲은 休 · 丁 상관과 巳 식신이 洩 · 戊 財 申 殺 · 寅 祿 甲 비견 子 印이 도움
+B2-14,ai-p1,gyeokguk,siksin,,2,巳 본기 丙 식신(『命理約言』看月令法 '本支为主') · 戊 편재 투출이라 편재격으로 볼 수도
+B2-14,ai-p1,yongsin,癸,eokbu,2,신약 洩重이라 子 中 癸 印 · 여름 조후 겸(『滴天髓』甲木 '火熾乘龍')
+B2-14,ai-p1,huisin,metal,,2,申 庚이 子 癸를 생함 · 殺印相生
+B2-14,ai-p1,gisin,earth,,2,戊 財가 印을 깸
+B2-15,ai-p1,strength,weak,,2,未월 득령이나 申酉申과 辛 식상 金이 매우 강함 · 壬 財 · 甲 官(『滴天髓』己土 '宜助宜幫')
+B2-15,ai-p1,gyeokguk,geollok,,1,未 본기 己 비견 · 丁乙 투출 없음이라 비겁 월령(『命理約言』'戊己遇辰戌丑未为比劫') · 『滴天髓』'無格可言' 대목에 가까움 · 세력은 식상
+B2-15,ai-p1,yongsin,丁,eokbu,2,未 中 丁 印이 金을 누르고 土를 생함 · 투출 없어 약함 · 둘째 후보 土 비겁
+B2-15,ai-p1,huisin,wood,,1,甲 官이 丁을 생함('見印而可見官') · 甲은 뿌리 없어 과하지 않음 · 土 비겁도 가능
+B2-15,ai-p1,gisin,water,,2,壬 財가 丁 印을 깸 · 申申에 뿌리
+B2-16,ai-p1,strength,extreme-weak,,2,申子辰 水국 · 甲乙 卯 관살 · 年 戊만 도움
+B2-16,ai-p1,gyeokguk,jeongjae,,1,子 본기 癸 정재 · 年 戊 비견이 있어 진종 아님(『滴天髓』假從 '中有所助者') · 假從으로 볼 여지
+B2-16,ai-p1,yongsin,fire,eokbu,1,명조에 火 없음 · 印이 殺을 化하고 몸을 생하며 겨울 조후 겸 · 둘째 후보 土 비겁(『命理約言』'身弱财多则用之')
+B2-16,ai-p1,huisin,earth,,1,木은 이미 많아 비겁 土 · 土가 水를 막음
+B2-16,ai-p1,gisin,water,,2,水국 財가 印을 깸
+B2-17,ai-p1,strength,weak,,1,辰월 濕土 식신이 洩하고 빛을 가림 · 壬 酉 戌 · 甲 印과 寅 일지 丁이 도움 · 득지·득세로 신강 볼 여지
+B2-17,ai-p1,gyeokguk,siksin,,2,辰 본기 戊 식신 · 戊乙癸 투출 없음(『滴天髓』'只當取土為格')
+B2-17,ai-p1,yongsin,甲,eokbu,1,甲이 辰土를 덜고 丙을 생함 · 戊가 투출 안 해 梟食 충돌은 약함(『命理約言』看正偏印法 '干支异处') · 신강으로 보면 土 식신
+B2-17,ai-p1,huisin,water,,1,壬 殺이 甲을 생함 · 殺印相生
+B2-17,ai-p1,gisin,metal,,2,酉 財가 甲 印을 깸
+B2-18,ai-p1,strength,strong,,1,申 印월 庚辛 투출 · 戌戌 殺이 印을 생함 · 殺이 강해 중화로 볼 여지
+B2-18,ai-p1,gyeokguk,pyeonin,,3,申 본기 庚 편인 時干 투출
+B2-18,ai-p1,yongsin,丙,eokbu,1,印重이라 財로 누름(『命理約言』看正偏印法 '局印太多须以财运制之') · 巳에 뿌리 · 丙辛 합이 흠
+B2-18,ai-p1,huisin,wood,,1,식상 木이 丙을 생하고 戌 殺을 누름 · 명조에 없음
+B2-18,ai-p1,gisin,water,,1,水 비겁이 丙 財를 극함
+B2-19,ai-p1,strength,weak,,1,辰월 겁재 득령이나 庚庚과 酉 식상 · 辰酉 합과 乙庚 합으로 金이 커짐 · 午 祿 未가 도움
+B2-19,ai-p1,gyeokguk,pyeongwan,,2,辰 본기 戊 겁재 · 人元 乙 투출이라 칠살(『滴天髓』'戊己日生於四季' 대목) · 乙庚 합으로 殺이 묶임
+B2-19,ai-p1,yongsin,丁,eokbu,2,午 中 丁 印으로 傷官佩印 · 金을 누르고 土를 생함
+B2-19,ai-p1,huisin,wood,,1,木이 丁을 생함 · 乙은 庚에 묶여 약함 · 土 비겁도 가능
+B2-19,ai-p1,gisin,water,,2,水 財가 丁 印을 깸 · 辰 中 癸
+B2-20,ai-p1,strength,strong,,1,午 祿월 · 丙 印 투출 · 寅午 반합 · 甲 官이 印을 생함 · 酉酉 식신 洩이 있어 중화로 볼 여지
+B2-20,ai-p1,gyeokguk,geollok,,1,己 祿 午 · 午 본기 丁으로 보면 편인격 · 丙 정인 투출
+B2-20,ai-p1,yongsin,癸,eokbu,2,印重 신강이라 財(『命理約言』看偏正財法 '则当扶财') · 여름 燥土 조후 겸 · 酉酉가 癸의 근원
+B2-20,ai-p1,huisin,metal,,2,酉酉 식신이 癸를 생함 · 食神生財
+B2-20,ai-p1,gisin,earth,,1,土 비겁이 癸 財를 극함 · 명조엔 午 中 己뿐
+B2-01,ai-p2,strength,weak,,2,寅월 辛 실령·壬壬癸 설기 과다
+B2-01,ai-p2,gyeokguk,jeongjae,,2,월지 본기 甲 불투라 본기로 정재·식상생재의 뜻
+B2-01,ai-p2,yongsin,己,eokbu,2,窮通 正月辛 「先己後壬」·물이 많아 己 생신을 앞세움·丑중 己
+B2-01,ai-p2,huisin,庚,,2,己를 설해 水로 가지 않게 돕는 비겁·窮通 庚爲佐
+B2-01,ai-p2,gisin,甲,,2,기신은 용신을 극하거나 격을 깨는 것으로 봄·甲이 己土를 극함
+B2-02,ai-p2,strength,weak,,2,子월 실령·申子 반합과 丙丙 칠살·申록과 己인으로 버팀
+B2-02,ai-p2,gyeokguk,sanggwan,,3,子월 본기 癸 상관·申子 수국 성향
+B2-02,ai-p2,yongsin,丙,johu,2,겨울 庚 난조·窮通 十一月庚 丁甲 다음 丙·丁이 없어 丙
+B2-02,ai-p2,huisin,wood,,2,丙을 생함
+B2-02,ai-p2,gisin,water,,2,癸壬이 丙을 극함
+B2-03,ai-p2,strength,strong,,1,申월 건록 득령·다만 壬子水 甲午丁 설·재·관이 많아 중화에 가까움
+B2-03,ai-p2,gyeokguk,geollok,,3,申월 庚 건록
+B2-03,ai-p2,yongsin,丁,johu,3,窮通 七月庚 「專用丁火」·丁甲 투간 午에 뿌리·子平 祿劫用官
+B2-03,ai-p2,huisin,甲,,3,丁을 인화·재생관
+B2-03,ai-p2,gisin,water,,2,壬이 丁을 극합(떨어져 있어 합은 약함)
+B2-04,ai-p2,strength,balanced,,1,午월 실령이나 辰戌未 인성과 庚 비겁이 두터움
+B2-04,ai-p2,gyeokguk,pyeongwan,,2,午월 본기 丁 칠살·丁 불투
+B2-04,ai-p2,yongsin,壬,johu,2,窮通 五月辛 壬己兼用·壬 투간 己는 午未에 암장·식상제살
+B2-04,ai-p2,huisin,庚,,2,壬을 생함
+B2-04,ai-p2,gisin,戊,,2,조토가 壬을 막음
+B2-05,ai-p2,strength,strong,,2,午월 건록·丁 투간·午未 합·土 설기가 큼
+B2-05,ai-p2,gyeokguk,geollok,,3,午월 丁 건록·戊 상관 투
+B2-05,ai-p2,yongsin,metal,other,1,祿劫用傷生財로 酉 재를 씀·水 조후(壬癸)는 원국에 투간 없음
+B2-05,ai-p2,huisin,earth,,2,상관이 화를 설해 재를 생함
+B2-05,ai-p2,gisin,wood,,2,甲乙이 상관을 극함·窮通 五月丁 「不宜亂用甲木」
+B2-06,ai-p2,strength,balanced,,2,亥월 인수 득령·戌丑戌 재와 辛丙의 소모
+B2-06,ai-p2,gyeokguk,jeongin,,3,亥 본기 壬 연간 투
+B2-06,ai-p2,yongsin,丙,johu,3,窮通 十月乙 取丙爲用 戊土次之
+B2-06,ai-p2,huisin,戊,,2,水를 막아 丙을 지킴
+B2-06,ai-p2,gisin,壬,,2,壬水가 丙을 극함
+B2-07,ai-p2,strength,strong,,3,午午월일 양인 왕·乙 인성·子와 충
+B2-07,ai-p2,gyeokguk,yangin,,3,午월 丙 양인
+B2-07,ai-p2,yongsin,壬,johu,3,子平 陽刃用官煞·窮通 五月丙 壬 고투·子에 뿌리
+B2-07,ai-p2,huisin,庚,,2,壬을 생함·원국은 巳중에만 있음
+B2-07,ai-p2,gisin,戊,,3,식신 戊가 壬을 극함
+B2-08,ai-p2,strength,balanced,,2,亥월 실령·丑戌戊 인성과 辛 비견
+B2-08,ai-p2,gyeokguk,sanggwan,,3,亥 본기 壬 연간 투·寅亥 합은 참고
+B2-08,ai-p2,yongsin,壬,johu,2,窮通 十月辛 先壬後丙·金水 설수·丙은 둘째 후보
+B2-08,ai-p2,huisin,丙,,2,한기를 풀고 관인을 도움·寅戌에 암장
+B2-08,ai-p2,gisin,戊,,2,戊土가 壬을 극함
+B2-09,ai-p2,strength,extreme-strong,,2,戌월 戊戊戊와 戌未午·재 子와 상관 辛만 있음
+B2-09,ai-p2,gyeokguk,yangin,,2,戌월 월겁·辛 상관 투라 상관격으로 부를 여지
+B2-09,ai-p2,yongsin,辛,eokbu,2,子平 祿劫에 식상으로 설수·窮通 九月戊 甲癸는 甲 없음·癸(子)가 둘째
+B2-09,ai-p2,huisin,water,,2,辛이 생하는 재로 유통
+B2-09,ai-p2,gisin,fire,,2,丁火가 辛을 극함·午未에 암장
+B2-10,ai-p2,strength,weak,,1,卯월 실령·卯未 반합 관·丙과 辰未가 도움
+B2-10,ai-p2,gyeokguk,jeonggwan,,3,卯 본기 乙 월간 투
+B2-10,ai-p2,yongsin,丙,johu,2,窮通 二月戊 先丙後甲·관인상생·丙 투
+B2-10,ai-p2,huisin,wood,,2,관이 인수를 생함
+B2-10,ai-p2,gisin,water,,2,癸가 丙을 극함·다만 떨어져 있음
+B2-11,ai-p2,strength,balanced,,2,戌월 실령이나 巳 제왕과 卯卯 인성
+B2-11,ai-p2,gyeokguk,sanggwan,,3,戌 본기 戊 월간 투
+B2-11,ai-p2,yongsin,辛,other,1,傷官生財(辛 투)·窮通 九月丁 甲庚을 따르면 木(卯)이 둘째 후보
+B2-11,ai-p2,huisin,earth,,2,상관이 재를 생함
+B2-11,ai-p2,gisin,fire,,2,丁巳 비겁이 辛을 극함
+B2-12,ai-p2,strength,strong,,3,酉월 양인·辛 투·丑酉 반합
+B2-12,ai-p2,gyeokguk,yangin,,3,酉월 庚 양인
+B2-12,ai-p2,yongsin,丙,other,2,子平 陽刃喜官煞·시간 丙 투·午에 뿌리·窮通 八月庚 丁이 불투라 丙
+B2-12,ai-p2,huisin,wood,,2,재가 칠살을 생함·원국에 없음
+B2-12,ai-p2,gisin,water,,2,癸水가 丙을 극함
+B2-13,ai-p2,strength,balanced,,2,巳월 건록이나 己己辰未 설기와 申 재
+B2-13,ai-p2,gyeokguk,geollok,,3,巳월 丙 건록
+B2-13,ai-p2,yongsin,壬,johu,2,窮通 四月丙 專用壬水·申 장생의 壬·祿劫 식상생재
+B2-13,ai-p2,huisin,庚,,2,壬의 수원·申중 庚
+B2-13,ai-p2,gisin,earth,,2,己戊土가 壬을 극함
+B2-14,ai-p2,strength,balanced,,2,巳월 실령·寅록 子인 甲 비견이 도움
+B2-14,ai-p2,gyeokguk,siksin,,2,巳 본기 丙 불투·戊 연간 투라 편재격 견해도 가능
+B2-14,ai-p2,yongsin,癸,johu,2,窮通 四月甲 「先癸後丁」·子중 癸
+B2-14,ai-p2,huisin,metal,,2,癸를 생함
+B2-14,ai-p2,gisin,戊,,2,戊土가 癸를 극합
+B2-15,ai-p2,strength,weak,,2,未월 월겁이나 申酉申 金과 壬甲의 설·극
+B2-15,ai-p2,gyeokguk,yangin,,2,未월 己 월겁·甲官 壬財 辛食 투라 別取 용
+B2-15,ai-p2,yongsin,壬,johu,2,窮通 六月己 癸를 요함·癸가 없어 壬·辛生壬生甲 유통
+B2-15,ai-p2,huisin,metal,,2,壬을 생함·다만 일간은 더 설기
+B2-15,ai-p2,gisin,earth,,2,戊己土가 水를 극함
+B2-16,ai-p2,strength,extreme-weak,,2,子월·申子辰 수국에 甲乙 관살·년간 戊만 남아 종하지 않음으로 봄
+B2-16,ai-p2,gyeokguk,jeongjae,,2,子월 본기 癸 정재·수국으로 재 왕·甲乙 관살 투
+B2-16,ai-p2,yongsin,丙,johu,1,窮通 十一月戊 丙火爲專·원국에 火 전무·억부로는 戊 비견이 둘째
+B2-16,ai-p2,huisin,earth,,1,戊土가 水를 막아 丙을 지킴
+B2-16,ai-p2,gisin,water,,2,壬癸水가 丙을 극함
+B2-17,ai-p2,strength,balanced,,2,辰월 실령·寅 장생 甲丁이 도움·辰戌 충
+B2-17,ai-p2,gyeokguk,siksin,,2,辰중 투간 없어 본기 戊 식신
+B2-17,ai-p2,yongsin,壬,johu,3,窮通 三月丙 用壬 甲爲輔·壬甲 양투
+B2-17,ai-p2,huisin,甲,,3,土를 소통·살인상생
+B2-17,ai-p2,gisin,戊,,2,戊土가 壬을 극함(辰戌에 암장)
+B2-18,ai-p2,strength,balanced,,2,申월 庚辛 인성 득령·巳戌戌 재살
+B2-18,ai-p2,gyeokguk,pyeonin,,3,申 본기 庚 시간 투
+B2-18,ai-p2,yongsin,戊,johu,1,窮通 七月壬 專用戊土 次丁·戌에 암장·丙은 辛과 합
+B2-18,ai-p2,huisin,丁,,1,戊를 생하고 庚을 제함
+B2-18,ai-p2,gisin,甲,,2,甲木이 戊를 극함
+B2-19,ai-p2,strength,balanced,,2,辰월 득령·未午의 뿌리와 庚庚酉 설기
+B2-19,ai-p2,gyeokguk,yangin,,1,辰월 월겁·乙 칠살 투했으나 乙庚 합거·庚 상관 양투로 상관격 여지
+B2-19,ai-p2,yongsin,丙,johu,2,窮通 三月己 先丙後癸·庚을 병으로 봄·午중 丁으로 佩印
+B2-19,ai-p2,huisin,wood,,1,丙을 생함
+B2-19,ai-p2,gisin,water,,2,壬癸水가 丙丁을 극함
+B2-20,ai-p2,strength,strong,,1,午월 건록·寅午와 丙·酉酉 식신과 甲癸가 덜어 중화에 가까움
+B2-20,ai-p2,gyeokguk,geollok,,3,午월 己 건록(丙 투로 인수격 견해 가능)
+B2-20,ai-p2,yongsin,癸,johu,2,窮通 五月己 癸爲要·酉가 생수·甲官과 재관인 배치
+B2-20,ai-p2,huisin,metal,,2,癸의 수원
+B2-20,ai-p2,gisin,戊,,2,戊土가 癸를 합·극함
+B2-01,ai-r1,strength,weak,,2,寅月 辛金 失令에 壬壬癸가 투간해 설기가 큼. 뿌리는 申(庚)과 丑(辛·己). 窮通寶鑑 三春辛金 正月 '辛金失令'
+B2-01,ai-r1,gyeokguk,jeongjae,,2,寅 본기 甲 正財(투간 없음). 傷官 壬이 강함. 원문은 curl로 받은 원문 그대로 읽었고 요약 도구는 쓰지 않음
+B2-01,ai-r1,yongsin,己,eokbu,2,丑 中 己土 印으로 水를 막고 生身. 窮通寶鑑 正月辛金 '先己后壬'·'己为君 庚为佐'. 壬은 이미 넘쳐 己를 앞세움. 戊(巳·寅 藏)도 같은 편
+B2-01,ai-r1,huisin,fire,,1,丙(巳·寅 藏)이 己土를 생하고 寒氣를 녹임. 窮通寶鑑 같은 대목 '得丙照暖'. 窮通 기준 佐는 庚(金)
+B2-01,ai-r1,gisin,wood,,2,기신 정의: 용신을 극하는 오행. 희신 정의: 용신을 생하는 오행(그 오행이 사주의 병이면 일간 쪽 보조 오행). 寅 甲이 己를 破함. 窮通寶鑑 '忌甲木司权'. 넘치는 水도 해로움
+B2-02,ai-r1,strength,weak,,2,子月 庚金 死地에 子子·申子 半合으로 洩氣가 크고 丙丙 七殺이 침. 申 祿과 己 印이 받침
+B2-02,ai-r1,gyeokguk,sanggwan,,3,子 본기 癸 傷官. 窮通寶鑑 三冬庚金 十一月 '此乃伤官格'(支成水局 二見丙丁 대목)
+B2-02,ai-r1,yongsin,丙,johu,2,金寒水冷이라 丙으로 照暖. 窮通寶鑑 十一月庚金 '次取丙火照暖'(丁甲 없음). 子平真诠 论用神配气候得失 傷官帶殺 '用之冬金 其秀百倍'. 억부로는 己(印)가 대안
+B2-02,ai-r1,huisin,wood,,2,卯(乙)가 丙을 생함. 窮通 '仍取丁甲'의 甲과 같은 쪽
+B2-02,ai-r1,gisin,water,,2,子子·申子 水가 丙을 극함. 窮通寶鑑 같은 대목 '若见癸透 一介寒儒'
+B2-03,ai-r1,strength,strong,,1,申月 建祿 得令에 丑 印. 申子 半合과 壬 투간으로 洩氣가 커 중화에 가까움
+B2-03,ai-r1,gyeokguk,geollok,,2,申 본기 庚 建祿. 子平真诠 论建禄月劫 '别取财官煞食为用'. 壬(申 中氣) 투간으로 食神격 견해 가능
+B2-03,ai-r1,yongsin,丁,eokbu,2,午에 뿌리 둔 丁 官으로 剛金 煅煉. 窮通寶鑑 三秋庚金 七月 '专用丁火煅炼'·丁甲 兩透. 子平真诠 论用神配气候得失 庚生申月 天干透丁 대목과 같은 모양이나 '只要壬癸不透露干头'에 걸림(壬 투간)
+B2-03,ai-r1,huisin,甲,,2,甲이 水를 받아 丁을 생함(食→財→官 흐름). 窮通 '次取甲木引丁'
+B2-03,ai-r1,gisin,water,,2,壬·子·申子가 丁을 극함. 窮通寶鑑 七月庚金 '壬癸相逢总不宜'
+B2-04,ai-r1,strength,strong,,2,午月 失令이나 戌·未·辰 印 셋과 庚 劫·戌 辛 뿌리. 滴天髓 天干論 辛金 '畏土之疊' 형국. 滴天髓阐微 예제 하나와 年·月·時 세 기둥이 같고 日柱만 다름(그 풀이는 읽지 않음)
+B2-04,ai-r1,gyeokguk,pyeongwan,,2,午 본기 丁 七殺이고 藏干은 투간 없음. 壬壬 傷官 투간
+B2-04,ai-r1,yongsin,壬,johu,3,辰에 뿌리 둔 壬으로 洗淘·조후하고 金氣를 洩함. 窮通寶鑑 三夏辛金 五月 '须己壬兼用'이나 己는 이미 많음. 滴天髓 辛金 '樂水之盈'
+B2-04,ai-r1,huisin,wood,,2,窮通寶鑑 五月辛金 '若水土多见 见甲方妙'. 木이 疏土해 壬을 지킴. 辰·未 中 乙로만 있음
+B2-04,ai-r1,gisin,earth,,3,土가 壬을 막고 金을 묻음
+B2-05,ai-r1,strength,balanced,,1,午 建祿·丁 比肩·未(丁)이 받치나 戊戊辰未 土 다섯 자리가 洩함. 命理約言 看月令法 '势孤克众' 쪽으로 보면 약
+B2-05,ai-r1,gyeokguk,geollok,,2,午는 丁의 祿. 子平真诠 论建禄月劫 '禄劫用财 须带食伤'(戊戊 傷官과 酉 財)
+B2-05,ai-r1,yongsin,water,johu,1,火炎土燥라 辰 中 癸로 조후. 窮通寶鑑 三夏丁火 五月 '得庚壬两透者' 대목인데 壬 없고 癸만 藏. 억부·子平으로는 酉金(財) 傷官生財가 대안
+B2-05,ai-r1,huisin,metal,,2,酉(辛)가 土를 洩하고 水를 생함. 窮通 五月丁火의 庚 佐와 같은 쪽
+B2-05,ai-r1,gisin,earth,,2,戊戊가 水를 극함. 窮通寶鑑 五月丁火 '土透制壬 常人'
+B2-06,ai-r1,strength,weak,,2,亥月 印 得令이나 戌·丑·戌 財 셋과 辛 殺 투간. 일간 뿌리는 亥 中 甲뿐
+B2-06,ai-r1,gyeokguk,jeongin,,3,亥 본기 壬 正印이 年干에 투간
+B2-06,ai-r1,yongsin,壬,eokbu,1,壬·亥 印이 生身하고 辛殺을 化함(殺印相生). 子平真诠 论用神 '印喜官煞以相生'. 고전 갈림: 窮通寶鑑 三冬乙木 十月 '取丙为用 戊土次之'와 滴天髓 乙木 '懷丁抱丙'은 丙이 대안. 子平 冬木逢火 대목은 '身印两旺' 조건이라 이 명조에는 덜 맞음
+B2-06,ai-r1,huisin,wood,,1,亥 中 甲 比劫이 財를 나눔. 窮通 같은 대목 '得甲制戊'와도 맞음
+B2-06,ai-r1,gisin,earth,,2,戌丑戌 財가 印을 破함. 窮通寶鑑 十月乙木 '一点壬水即多见戊土亦为不妙'
+B2-07,ai-r1,strength,strong,,2,巳 祿·午午 刃·乙 印으로 매우 강함. 壬·子가 있어 炎上(전왕)으로는 보지 않음
+B2-07,ai-r1,gyeokguk,yangin,,3,午는 丙의 羊刃. 子平真诠 论阳刃 '刃宜伏制'·壬殺 투간으로 陽刃駕殺. 窮通寶鑑 五月丙火 炎上은 '不可见水'
+B2-07,ai-r1,yongsin,壬,johu,3,壬殺이 刃을 누르고 조후함. 窮通寶鑑 三夏丙火 五月 '得壬高透 方为上命'. 子平 刃格 用殺·억부와 같음. 壬 뿌리가 子뿐이고 子午沖이라 약한 것이 흠
+B2-07,ai-r1,huisin,metal,,2,巳 中 庚이 壬의 源. 窮通 三夏丙火 '金为佐'. 子平真诠 论阳刃 丙生午月 '尤宜带财佩印'
+B2-07,ai-r1,gisin,earth,,3,子 위의 戊가 壬을 극함. 窮通 五月丙火 '犹防戊己出干'. 子平 刃格 用殺 '忌制伏'
+B2-08,ai-r1,strength,balanced,,1,亥月 失令이나 辛 比肩·丑戌 印·戊 印 투간. 壬·亥·寅으로 洩함. 印이 두터워 강 쪽에 가까움
+B2-08,ai-r1,gyeokguk,sanggwan,,3,亥 본기 壬 傷官이 年干에 투간
+B2-08,ai-r1,yongsin,壬,johu,2,金白水清. 窮通寶鑑 三冬辛金 十月 '先用壬水 次取丙火'·'戊壬在柱 积富之人'. 滴天髓 辛金 '樂水之盈'
+B2-08,ai-r1,huisin,metal,,1,辛 比肩이 壬을 생함. 窮通 기준 둘째는 丙(寅 藏)이고 滴天髓 辛金 '寒則喜丁'(戌 中 丁)도 쓸 만함
+B2-08,ai-r1,gisin,earth,,2,戊·戌·丑이 壬을 막음. 窮通 十月辛金 '己多有戊 壬水被困'. 滴天髓 '畏土之疊'
+B2-09,ai-r1,strength,extreme-strong,,2,戊 셋 투간에 未·戌·午 土火 뿌리. 반대는 子(財)와 辛(傷官)뿐. 稼穡(전왕 土) 견해 가능하나 子·辛이 있어 정격으로 봄
+B2-09,ai-r1,gyeokguk,sanggwan,,1,戌 雜氣 본기 戊 比肩이고 中氣 辛이 年干에 투간. 子平真诠 论杂气如何取用 '透干会取其清者用之'
+B2-09,ai-r1,yongsin,辛,eokbu,2,比劫이 무거워 財만 쓰면 爭財라 戌에 뿌리 둔 辛 傷官으로 洩秀. 窮通寶鑑 三秋戊土 九月 '见金先用癸水' 쪽이면 子水(財)를 앞세움
+B2-09,ai-r1,huisin,water,,2,子水가 燥土를 적심. 滴天髓 戊土 '火燥囍潤'(판본 글자)·窮通 九月戊土 '得金水两透 此人清高'
+B2-09,ai-r1,gisin,fire,,2,午·戌·未 中 丁이 辛을 극하고 土를 더 마르게 함. 窮通 九月戊土 '支成火局 名土燥'
+B2-10,ai-r1,strength,weak,,3,卯月 木旺이라 土 失令이고 乙 官 투간 뿌리가 깊음. 辰·未·丙이 받침
+B2-10,ai-r1,gyeokguk,jeonggwan,,3,卯 본기 乙 正官이 月干에 투간. 窮通寶鑑 三春戊土 예제 하나와 年·月·時가 같고 日柱만 戊寅→戊申(그 예제는 명조만 있음)
+B2-10,ai-r1,yongsin,丙,eokbu,3,未 中 丁에 뿌리 둔 丙 印으로 官印相生. 窮通寶鑑 三春戊土 '正二月先丙后甲' 조후도 같음
+B2-10,ai-r1,huisin,earth,,2,辰·未 比劫이 生身. 窮通 순서로는 甲(木)이 둘째이나 木이 이미 많아 土를 앞세움
+B2-10,ai-r1,gisin,water,,2,癸와 申辰 半合 水가 丙을 극함(財破印)
+B2-11,ai-r1,strength,weak,,2,戌月 火 退氣에 戊 傷官 투간·辛 財·癸 殺. 卯卯 印·巳(丙)·卯戌合이 받침. 窮通寶鑑 三秋丁火 '退气柔弱'
+B2-11,ai-r1,gyeokguk,sanggwan,,3,戌 본기 戊 傷官이 月干에 투간
+B2-11,ai-r1,yongsin,wood,eokbu,2,卯(乙) 印으로 傷官佩印. 窮通寶鑑 三秋丁火 九月 '耑用甲庚'이나 甲이 없어 乙로 씀
+B2-11,ai-r1,huisin,water,,1,癸가 卯를 생함(殺印相生). 窮通 '乙不离丙' 쪽이면 巳 中 丙(火)이 희신
+B2-11,ai-r1,gisin,metal,,2,辛이 卯 위에서 印을 극함(財破印)
+B2-12,ai-r1,strength,strong,,3,酉 羊刃 得令에 辛 劫 투간·丑 印. 癸·子가 洩함
+B2-12,ai-r1,gyeokguk,yangin,,3,酉는 庚의 羊刃. 子平真诠 论阳刃 '刃宜伏制 官煞皆宜'
+B2-12,ai-r1,yongsin,丙,eokbu,2,丙殺(午 中 丁과 함께)로 刃을 누름. 窮通寶鑑 三秋庚金 八月 '用丁用甲 丙不可少'. 丙은 子 위이고 午는 子에 沖되어 火가 약함
+B2-12,ai-r1,huisin,wood,,2,木이 火를 생함(柱에는 없음). 窮通 八月庚金의 甲
+B2-12,ai-r1,gisin,water,,3,癸·子가 丙丁을 극하고 子午沖
+B2-13,ai-r1,strength,weak,,1,巳 建祿·丙 比肩이나 己己·辰·未 濕土가 많아 火가 어두워짐. 滴天髓 丙火 '土眾成慈'·己土 '火少火晦'
+B2-13,ai-r1,gyeokguk,geollok,,2,巳는 丙의 祿. 己己 傷官 투간으로 祿劫 用傷官 모양
+B2-13,ai-r1,yongsin,wood,eokbu,1,辰·未 中 乙 印으로 疏土·生火(傷官佩印·病藥). 窮通寶鑑 三春丙火 '或成土局 取甲为辅' 같은 뜻. 窮通 四月丙火 '宜专用壬水'를 따르면 水가 대안
+B2-13,ai-r1,huisin,water,,2,申 中 壬과 申辰 半合 水가 木을 생하고 조후. 窮通 三夏丙火 '用申宫长生之水'
+B2-13,ai-r1,gisin,metal,,2,申 庚이 木을 극함
+B2-14,ai-r1,strength,weak,,2,巳月 木 退氣에 丁 傷官 투간·戊 財·申 殺. 寅 祿·甲·子 印이 받침
+B2-14,ai-r1,gyeokguk,siksin,,1,巳 본기 丙 食神(투간 없음). 巳 餘氣 戊의 투간을 취하면 偏財격
+B2-14,ai-r1,yongsin,癸,johu,3,子 中 癸 印. 窮通寶鑑 三夏甲木 四月 '先癸后丁'. 子平真诠 论用神配气候得失 傷官佩印 '用之夏木 其秀百倍'. 억부와 같음
+B2-14,ai-r1,huisin,metal,,1,申·巳 中 庚이 癸를 생함(巳申合). 窮通 '庚金次之'. 비겁 木도 이로움
+B2-14,ai-r1,gisin,earth,,2,戊가 子水를 극함
+B2-15,ai-r1,strength,weak,,2,未月 比肩 得令이나 申·酉·申과 辛 食傷이 크게 洩하고 壬 財·甲 官. 滴天髓 己土 '金多金明' 이어 '宜助宜幫'
+B2-15,ai-r1,gyeokguk,siksin,,1,未 본기 己 比肩(祿劫류)이고 藏干 丁·乙은 투간 없음. 辛 투간과 申酉 金이 가장 강해 食神격으로 봄
+B2-15,ai-r1,yongsin,fire,eokbu,2,未 中 丁 印으로 生身하고 金을 누름(食傷佩印). 窮通寶鑑 三夏己土 '取癸为要 次用丙火'인데 水는 이미 있어 '无丙曰孤阴' 쪽
+B2-15,ai-r1,huisin,wood,,1,甲 官이 火를 생함(申 위라 약함). 비겁 土도 이로움
+B2-15,ai-r1,gisin,water,,2,壬과 申 中 壬이 火를 극함(財破印)
+B2-16,ai-r1,strength,extreme-weak,,2,子月에 申子辰 水局 財와 甲·乙·卯 官殺. 뿌리는 辰과 申 中 戊뿐
+B2-16,ai-r1,gyeokguk,jeongjae,,1,子 본기 癸 正財·水局. 고전 갈림: 窮通寶鑑 三冬戊土 十一二月 '即有比劫 得甲出干'은 從才로 보지 않음. 滴天髓 從化論－假 '中有所助者 便假'를 따르면 假從(jongse)
+B2-16,ai-r1,yongsin,丙,johu,2,寒土라 丙이 필요하고 殺印相生의 印도 火. 窮通寶鑑 十一二月戊土 '丙火为专 甲木为佐'. 柱에 火가 없음(窮通 '寒土无丙')
+B2-16,ai-r1,huisin,earth,,1,木이 이미 넘쳐 비겁 戊를 희신으로 둠
+B2-16,ai-r1,gisin,water,,2,水局이 火를 극함
+B2-17,ai-r1,strength,weak,,1,辰月 사령 戊(食)로 失令이고 辰戌冲·壬殺·酉財. 寅 長生·甲 印·丁 劫이 받쳐 중화에 가까움
+B2-17,ai-r1,gyeokguk,siksin,,1,辰 본기 戊 食神이고 藏干 투간 없음(壬은 辰 藏干 아님). 辰戌冲으로 土動. 子平真诠 论杂气如何取用 丙生辰月 透壬为煞 대목과 가까운 모양
+B2-17,ai-r1,yongsin,甲,eokbu,2,寅에 뿌리 둔 甲 印이 壬殺을 化하고 辰戌 土를 疏함. 窮通寶鑑 三春丙火 三月 '壬甲两透 科甲定宜'. 窮通은 壬을 앞세움
+B2-17,ai-r1,huisin,壬,,1,壬殺이 甲을 생함(殺印相生). 窮通 三月丙火 '壬不可离'
+B2-17,ai-r1,gisin,metal,,2,酉와 戌 中 辛이 甲을 극함. 窮通 三月丙火 '惟忌庚出制甲'
+B2-18,ai-r1,strength,balanced,,2,申月 長生에 庚辛 印 투간이나 戌戌 殺·丙巳 財가 맞섬. 丙辛合. 滴天髓阐微 예제 하나와 年·月·時 세 기둥이 같고 日柱만 다름(그 풀이는 읽지 않음)
+B2-18,ai-r1,gyeokguk,pyeonin,,3,申 본기 庚 偏印이 時干에 투간. 命理約言 看正偏印法 '印不论正偏'
+B2-18,ai-r1,yongsin,庚,eokbu,1,申에 뿌리 둔 庚이 戌殺을 받아 生身(殺印相生). 子平真诠 论用神 '印喜官煞以相生'. 고전 갈림: 窮通寶鑑 三秋壬水 七月 '专用戊土 次取丁火' → 戌 中 戊가 대안
+B2-18,ai-r1,huisin,water,,1,비겁 水가 印을 지킴(子平 같은 대목 '劫才以护印'). 戌殺이 무거워 土는 희신으로 두지 않음
+B2-18,ai-r1,gisin,fire,,2,丙·巳·戌 中 丁이 庚을 극함(財破印). 窮通 七月壬水는 丁을 佐로 봐 정반대
+B2-19,ai-r1,strength,weak,,1,辰月 劫財 得令에 未·午 뿌리가 있으나 庚庚·酉 食傷과 乙庚合·辰酉合 金으로 洩이 큼
+B2-19,ai-r1,gyeokguk,pyeongwan,,1,辰 藏干 乙이 年干에 투간해 七殺격(子平真诠 论杂气如何取用 透干 取用). 乙庚合으로 殺이 묶임. 본기 戊 기준 월겁 견해 가능
+B2-19,ai-r1,yongsin,fire,eokbu,2,午·未 中 丁 印으로 金을 누르고 生身(傷官佩印). 窮通寶鑑 三春己土 三月 '先丙后癸'·'却以庚金为病'
+B2-19,ai-r1,huisin,wood,,1,乙이 火를 생함(합으로 약함). 窮通 같은 대목 '随用甲疏'
+B2-19,ai-r1,gisin,water,,2,辰 中 癸와 金生水가 火를 극함(財破印)
+B2-20,ai-r1,strength,strong,,2,午는 己의 祿이고 丙 印·寅午 半合·甲己合. 酉酉 食神·癸 財가 洩함
+B2-20,ai-r1,gyeokguk,geollok,,2,子平真诠 论建禄月劫 '建禄者 月建逢禄堂'(己祿在午). 午 본기 丁 기준 偏印격 견해 가능
+B2-20,ai-r1,yongsin,癸,johu,2,夏土에 癸 時干 투간. 窮通寶鑑 三夏己土 '取癸为要 次用丙火'. 억부로도 財가 印을 누름
+B2-20,ai-r1,huisin,metal,,3,酉酉가 癸를 생함(食神生財)
+B2-20,ai-r1,gisin,earth,,2,비겁 土가 癸를 극함
+B2-01,ai-l1,strength,weak,,2,월령 실령(寅)·일지 丑 인성 득지·申 뿌리·식상 壬壬癸 많음
+B2-01,ai-l1,gyeokguk,jeongjae,,2,월지 寅 본기 甲 정재·투출 없음
+B2-01,ai-l1,yongsin,earth,eokbu,2,신약이라 인성 土로 생신하고 식상 水 제어
+B2-01,ai-l1,huisin,fire,,1,용신 土를 생함
+B2-01,ai-l1,gisin,wood,,2,기신은 용신을 극하는 오행으로 정함·木극土
+B2-02,ai-l1,strength,weak,,2,월령 실령(子)·일지 申 득지·丙 둘에 설기와 극
+B2-02,ai-l1,gyeokguk,sanggwan,,3,子월 본기 癸 상관
+B2-02,ai-l1,yongsin,earth,eokbu,2,인성 己로 생신하고 살인상생·丁 火 조후도 후보
+B2-02,ai-l1,huisin,fire,,1,土를 생함
+B2-02,ai-l1,gisin,wood,,2,木극土
+B2-03,ai-l1,strength,balanced,,1,월령 득령(申)·일지 子 뿌리 없음·丑 인성 하나
+B2-03,ai-l1,gyeokguk,geollok,,2,申월 본기 庚 비견·壬 투출로 식신도 후보
+B2-03,ai-l1,yongsin,丁,eokbu,1,건록이라 관성 丁으로 다듬음·午 뿌리
+B2-03,ai-l1,huisin,wood,,1,재가 관을 생함
+B2-03,ai-l1,gisin,water,,2,水극火
+B2-04,ai-l1,strength,balanced,,2,월령 실령(午)·일지 未 득지·土金 득세
+B2-04,ai-l1,gyeokguk,pyeongwan,,2,午 본기 丁 편관·투출 없음
+B2-04,ai-l1,yongsin,壬,johu,2,여름 辛金이라 壬水로 식히고 씻음
+B2-04,ai-l1,huisin,metal,,2,金생水
+B2-04,ai-l1,gisin,earth,,2,土극水
+B2-05,ai-l1,strength,balanced,,1,월령 득령(午)·일지 酉 뿌리 없음·土 식상이 많아 설기 큼
+B2-05,ai-l1,gyeokguk,geollok,,3,午월 丁 건록
+B2-05,ai-l1,yongsin,wood,eokbu,1,인성 木으로 식상 土 누르고 생신·원국 木 약함
+B2-05,ai-l1,huisin,water,,1,水생木
+B2-05,ai-l1,gisin,metal,,2,金극木
+B2-06,ai-l1,strength,weak,,2,월령 득령(亥)·일지 丑 뿌리 없음·재 土가 많음
+B2-06,ai-l1,gyeokguk,jeongin,,3,亥 본기 壬 정인 투출
+B2-06,ai-l1,yongsin,wood,eokbu,1,재가 많은 신약이라 비겁·조후로는 丙도 후보
+B2-06,ai-l1,huisin,water,,2,水생木
+B2-06,ai-l1,gisin,metal,,2,金극木
+B2-07,ai-l1,strength,strong,,3,월령 득령·일지 午 득지·巳 뿌리
+B2-07,ai-l1,gyeokguk,yangin,,3,午월 丙 일간 겁재(양인)
+B2-07,ai-l1,yongsin,壬,eokbu,3,강한 火를 壬水로 제어·조후 겸함·子 뿌리
+B2-07,ai-l1,huisin,metal,,2,金생水
+B2-07,ai-l1,gisin,earth,,2,土극水
+B2-08,ai-l1,strength,balanced,,2,월령 실령(亥)·일지 丑 득지·戊戌 인성 득세
+B2-08,ai-l1,gyeokguk,sanggwan,,3,亥 본기 壬 상관 투출
+B2-08,ai-l1,yongsin,丙,johu,2,겨울 金水라 火로 데움·寅 中 丙
+B2-08,ai-l1,huisin,wood,,2,木생火
+B2-08,ai-l1,gisin,water,,2,水극火
+B2-09,ai-l1,strength,strong,,3,월령 득령·일지 子 실지지만 土 득세 많음
+B2-09,ai-l1,gyeokguk,yangin,,2,戌월 본기 戊 비견(월겁)·건록으로 보기도
+B2-09,ai-l1,yongsin,辛,eokbu,2,강한 土를 辛金으로 설기
+B2-09,ai-l1,huisin,water,,2,식상생재로 흐름
+B2-09,ai-l1,gisin,fire,,2,火극金
+B2-10,ai-l1,strength,weak,,2,월령 실령(卯)·일지 申 뿌리 없음·丙辰未 도움
+B2-10,ai-l1,gyeokguk,jeonggwan,,3,卯 본기 乙 정관 투출
+B2-10,ai-l1,yongsin,丙,eokbu,2,인성 丙으로 관인상생
+B2-10,ai-l1,huisin,wood,,2,木생火
+B2-10,ai-l1,gisin,water,,2,水극火
+B2-11,ai-l1,strength,balanced,,2,월령 실령(戌)·일지 巳 득지·卯 둘 인성
+B2-11,ai-l1,gyeokguk,sanggwan,,3,戌 본기 戊 상관 투출
+B2-11,ai-l1,yongsin,wood,eokbu,2,인성 木으로 상관 제어하고 생신
+B2-11,ai-l1,huisin,water,,1,水생木
+B2-11,ai-l1,gisin,metal,,2,金극木
+B2-12,ai-l1,strength,strong,,2,월령 득령(酉)·일지 午 실지·辛丑 도움
+B2-12,ai-l1,gyeokguk,yangin,,3,酉월 庚 일간 양인·辛 투출
+B2-12,ai-l1,yongsin,丙,eokbu,2,강한 金을 관살 丙으로 제련·午 뿌리
+B2-12,ai-l1,huisin,wood,,2,木생火
+B2-12,ai-l1,gisin,water,,2,水극火
+B2-13,ai-l1,strength,balanced,,1,월령 득령(巳)·일지 辰 뿌리 없음·土 식상 많음
+B2-13,ai-l1,gyeokguk,geollok,,3,巳월 丙 건록
+B2-13,ai-l1,yongsin,wood,eokbu,1,인성 木으로 식상 누름·申 中 壬 조후도 후보
+B2-13,ai-l1,huisin,water,,1,水생木
+B2-13,ai-l1,gisin,metal,,2,金극木
+B2-14,ai-l1,strength,balanced,,2,월령 실령(巳)·일지 寅 득지·甲子 도움
+B2-14,ai-l1,gyeokguk,pyeonjae,,1,巳 中 戊 투출·본기 丙으로 보면 식신
+B2-14,ai-l1,yongsin,water,johu,2,여름 甲木이라 子水로 적심
+B2-14,ai-l1,huisin,metal,,1,金생水
+B2-14,ai-l1,gisin,earth,,2,土극水
+B2-15,ai-l1,strength,weak,,2,월령 득령(未)·일지 酉 뿌리 없음·식상 金 많음
+B2-15,ai-l1,gyeokguk,yangin,,1,未월 본기 己 비견(월겁)·투출 없어 모호
+B2-15,ai-l1,yongsin,fire,eokbu,2,인성 火로 생신하고 식상 제어·未 中 丁뿐
+B2-15,ai-l1,huisin,wood,,1,木생火
+B2-15,ai-l1,gisin,water,,2,水극火
+B2-16,ai-l1,strength,weak,,3,월령 실령(子)·일지 申 뿌리 없음·재관 많음
+B2-16,ai-l1,gyeokguk,jeongjae,,2,子 본기 癸 정재·申子辰 수국
+B2-16,ai-l1,yongsin,丙,eokbu,1,인성으로 관인상생과 조후·원국에 없음·土 비겁도 후보
+B2-16,ai-l1,huisin,earth,,1,비겁이 일간을 도움
+B2-16,ai-l1,gisin,water,,2,水극火
+B2-17,ai-l1,strength,balanced,,1,월령 실령(辰)·일지 寅 득지·甲丁 도움
+B2-17,ai-l1,gyeokguk,siksin,,2,辰 본기 戊 식신
+B2-17,ai-l1,yongsin,壬,johu,1,丙火에 壬水를 씀·억부로는 뚜렷하지 않음
+B2-17,ai-l1,huisin,metal,,2,金생水
+B2-17,ai-l1,gisin,earth,,2,土극水
+B2-18,ai-l1,strength,balanced,,1,월령 득령(申)·일지 戌 뿌리 없음·庚辛 인성 있으나 재관 많음
+B2-18,ai-l1,gyeokguk,pyeonin,,3,申 본기 庚 편인 투출
+B2-18,ai-l1,yongsin,metal,eokbu,1,인성으로 관살을 돌려 생신·水 비겁도 후보
+B2-18,ai-l1,huisin,water,,1,비겁이 도움
+B2-18,ai-l1,gisin,fire,,2,火극金
+B2-19,ai-l1,strength,balanced,,2,월령 득령(辰)·일지 酉 뿌리 없음·未午 도움·庚 설기
+B2-19,ai-l1,gyeokguk,pyeongwan,,1,辰월 잡기라 투출한 乙을 봄·본기로는 월겁
+B2-19,ai-l1,yongsin,fire,eokbu,2,인성 火로 상관 제어하고 생신·午 中 丁
+B2-19,ai-l1,huisin,wood,,2,木생火
+B2-19,ai-l1,gisin,water,,2,水극火
+B2-20,ai-l1,strength,balanced,,2,월령 득령(午)·일지 酉 뿌리 없음·丙寅 도움
+B2-20,ai-l1,gyeokguk,jeongin,,2,午 中 丙 투출·본기 丁으로 보면 편인
+B2-20,ai-l1,yongsin,癸,johu,2,여름 己土라 癸水로 적심
+B2-20,ai-l1,huisin,metal,,2,金생水
+B2-20,ai-l1,gisin,earth,,2,土극水

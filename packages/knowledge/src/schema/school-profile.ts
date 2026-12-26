@@ -13,7 +13,10 @@ import {
   HIDDEN_STEMS_VARIANTS,
   HWAGI_RULES,
   JEONWANG_RULES,
+  JEONWANG_YONGSIN_RULES,
   STRENGTH_BORDER_RULES,
+  STRENGTH_COMBINATION_RULES,
+  STRENGTH_ROOT_RULES,
   TWELVE_STAGES_VARIANTS,
   YANGIN_VARIANTS,
   YONGSIN_ROLES_VARIANTS,
@@ -82,6 +85,7 @@ export const specialStructureSettingsSchema = z.strictObject({
   followStrong: z.enum(FOLLOW_STRONG_RULES),
   hwagi: z.enum(HWAGI_RULES),
   jeonwang: z.enum(JEONWANG_RULES),
+  jeonwangYongsin: z.enum(JEONWANG_YONGSIN_RULES),
 });
 
 /** 학파 프로파일: 학파에 따라 갈리는 설정의 묶음 (PRD 6.1) */
@@ -113,6 +117,8 @@ export const schoolProfileDocumentSchema = z.strictObject({
     strength: z.strictObject({
       monthBasis: z.enum(STRENGTH_MONTH_BASES),
       border: z.enum(STRENGTH_BORDER_RULES),
+      roots: z.enum(STRENGTH_ROOT_RULES),
+      combinations: z.enum(STRENGTH_COMBINATION_RULES),
     }),
     special: specialStructureSettingsSchema,
   }),

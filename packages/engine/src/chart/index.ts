@@ -6,6 +6,7 @@ export * from './judgment-match';
 export * from './structure-match';
 export * from './classical-baseline';
 export * from './strength';
+export * from './strength-combinations';
 export * from './eokbu-yongsin';
 export * from './johu-yongsin';
 export * from './gyeokguk';

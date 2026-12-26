@@ -97,7 +97,7 @@ const SUMMARY = [
   },
 ];
 
-/** 2026-12-26 T7.4 기본값 (시점 모름) */
+/** 2026-12-27 T8.3 기본값 (시점 모름). T7.4 기본값과 달라진 것: Q3-02(dv-d33-224 전왕)가 순세 용신을 내 희신 보류 2 → 1·역할 정의 3 → 4, 기신 보류 2 → 1·일치 10 → 11 */
 const SUMMARY_DEFAULT: typeof SUMMARY = [
   {
     item: 'strength',
@@ -142,8 +142,8 @@ const SUMMARY_DEFAULT: typeof SUMMARY = [
     majority: 21,
     match: 8,
     school: 0,
-    held: 2,
-    roleDefinition: 3,
+    held: 1,
+    roleDefinition: 4,
     followsYongsin: 8,
     engine: 0,
   },
@@ -152,9 +152,9 @@ const SUMMARY_DEFAULT: typeof SUMMARY = [
     pairAgree: 48,
     unanimous: 13,
     majority: 22,
-    match: 10,
+    match: 11,
     school: 0,
-    held: 2,
+    held: 1,
     roleDefinition: 1,
     followsYongsin: 9,
     engine: 0,
@@ -278,7 +278,7 @@ describe('Q3 1차 대조: AI 모의 자문 (T3.11)', () => {
     expect(ITEMS.map((item) => summarize(preReview, item))).toEqual(SUMMARY);
   });
 
-  it('지금 기본값(T7.4 자문 전 기본값)의 항목별 일치 수', () => {
+  it('지금 기본값(T7.4·T8.3 자문 전 기본값)의 항목별 일치 수', () => {
     expect(ITEMS.map((item) => summarize(outcomes, item))).toEqual(SUMMARY_DEFAULT);
   });
 

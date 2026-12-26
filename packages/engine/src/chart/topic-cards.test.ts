@@ -138,7 +138,7 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
     }).toMatchInlineSnapshot(`
       {
         "health": 42,
-        "relationship": 170,
+        "relationship": 166,
         "wealth": 58,
       }
     `);
@@ -162,9 +162,9 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
     }
     expect(counts).toMatchInlineSnapshot(`
       {
-        "career-gyeokguk-geollok": 84,
+        "career-gyeokguk-geollok": 82,
         "career-gyeokguk-inseong": 76,
-        "career-gyeokguk-jaeseong": 78,
+        "career-gyeokguk-jaeseong": 80,
         "career-gyeokguk-jeonggwan": 52,
         "career-gyeokguk-pyeongwan": 57,
         "career-gyeokguk-sanggwan": 106,
@@ -188,14 +188,14 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
         "personality-ten-god-jaeseong": 60,
         "personality-ten-god-siksang": 96,
         "personality-water-gentle": 18,
-        "relationship-spouse-palace-clashed": 34,
-        "relationship-spouse-palace-clashed-neutral": 40,
+        "relationship-spouse-palace-clashed": 36,
+        "relationship-spouse-palace-clashed-neutral": 38,
         "relationship-spouse-palace-clashed-unneeded": 26,
-        "relationship-spouse-palace-favorable": 112,
+        "relationship-spouse-palace-favorable": 116,
         "relationship-spouse-palace-hurting": 14,
         "relationship-spouse-palace-officer": 30,
-        "relationship-spouse-palace-rob": 36,
-        "relationship-spouse-palace-unfavorable": 122,
+        "relationship-spouse-palace-rob": 34,
+        "relationship-spouse-palace-unfavorable": 126,
         "relationship-spouse-palace-wealth": 30,
         "wealth-heavy-weak-self": 50,
         "wealth-hidden-strong": 16,
@@ -236,14 +236,14 @@ describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () =
       ...tally(readings.flatMap((reading) => reading.ids)),
     }).toMatchInlineSnapshot(`
       {
-        "empty": 232,
-        "emptyHeld": 166,
-        "held": 324,
+        "empty": 214,
+        "emptyHeld": 150,
+        "held": 300,
         "year-career-officer-caution": 42,
         "year-career-officer-favorable": 76,
-        "year-career-output-caution": 130,
-        "year-career-output-favorable": 126,
-        "year-career-seal-caution": 74,
+        "year-career-output-caution": 132,
+        "year-career-output-favorable": 142,
+        "year-career-seal-caution": 78,
         "year-career-seal-favorable": 98,
         "year-health-crowded": 150,
         "year-health-fills": 284,
@@ -251,10 +251,10 @@ describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () =
         "year-relationship-day-clash": 30,
         "year-relationship-day-clash-neutral": 18,
         "year-relationship-day-clash-unneeded": 24,
-        "year-relationship-peer-favorable": 114,
+        "year-relationship-peer-favorable": 120,
         "year-wealth-caution": 104,
         "year-wealth-favorable": 66,
-        "year-wealth-rivals": 60,
+        "year-wealth-rivals": 64,
       }
     `);
   });

@@ -18,8 +18,10 @@ import {
   type HiddenStemsVariant,
   type Stem,
   type StrengthBorderRule,
+  type StrengthCombinationRule,
   type StrengthLevel,
   type StrengthMonthBasis,
+  type StrengthRootRule,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
 
@@ -30,6 +32,11 @@ import { tenGodGroupOfElement } from '../ganji/ten-gods';
 import type { UtcInstant } from '../types/calendar';
 import type { FourPillars, PillarPosition } from '../types/pillars';
 import { knownPillars } from './known-pillars';
+import {
+  strengthCombinationsOf,
+  type StrengthCombination,
+  type StrengthCombinationKind,
+} from './strength-combinations';
 
 /** 강약 점수 가중치. 천간 한 글자를 1로 둔다 */
 export const STRENGTH_WEIGHTS = {
@@ -82,6 +89,12 @@ const SAENGJI: readonly Branch[] = ['寅', '巳', '申', '亥'];
 /** 고지: 여기는 餘氣, 중기는 墓庫 (예: 辰의 乙은 목의 여기, 癸는 수의 묘고) */
 const GOJI: readonly Branch[] = ['辰', '未', '戌', '丑'];
 
+/** noon-earth (RV-032): 午 안의 己는 戊·己 일간의 녹왕 뿌리 (己祿在午, 戊의 양인) */
+const NOON_EARTH_ROOT: { readonly branch: Branch; readonly element: FiveElement } = {
+  branch: '午',
+  element: 'earth',
+};
+
 /** 뿌리 종류별 점수 */
 const ROOT_SCORE: Readonly<Record<StrengthRootKind, number>> = {
   rokwang: STRENGTH_WEIGHTS.heavyRoot,
@@ -101,6 +114,8 @@ export interface StrengthContribution {
   readonly root: StrengthRootKind | null;
   /** 점수 (0보다 크다) */
   readonly score: number;
+  /** 지지가 합으로 화신 오행이 되어 그 오행으로 셌으면 합의 종류 (T8.3 settings.strength.combinations) */
+  readonly combined?: StrengthCombinationKind;
 }
 
 /** 요소 하나의 결과 */
@@ -140,6 +155,10 @@ export interface StrengthOptions {
   readonly hiddenStemsVariant?: HiddenStemsVariant;
   /** 경계 보정 (T4.4): day-root면 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리일 때 경계로 본다. 빠지면 기본(day-root) */
   readonly border?: StrengthBorderRule;
+  /** 뿌리 (T8.3): noon-earth면 午 안의 己도 戊·己의 녹왕 뿌리. 빠지면 기본 */
+  readonly roots?: StrengthRootRule;
+  /** 지지 합 (T8.3): full이면 월지를 낀 온전한 삼합·방합을 화신 오행으로 센다. 빠지면 기본 */
+  readonly combinations?: StrengthCombinationRule;
 }
 
 /** 경계 보정을 보는 돕는 몫의 아래 끝 (T4.4, 규칙표 1-③ 판정자 의견 40~45%) */
@@ -158,18 +177,36 @@ function helps(group: TenGodGroup): boolean {
   return group === 'bigeop' || group === 'inseong';
 }
 
-/** 지지에 있는 일간의 뿌리 (가장 무거운 것 하나) */
-function rootOf(
+/** 뿌리를 볼 때 쓰는 표와 규칙 */
+export interface RootTable {
+  readonly variant: HiddenStemsVariant;
+  readonly roots: StrengthRootRule;
+}
+
+/** noon-earth 규칙에서 午 안의 己가 일간의 녹왕 뿌리인지 */
+function noonEarthRoot(dayElement: FiveElement, branch: Branch, roots: StrengthRootRule): boolean {
+  return (
+    roots === 'noon-earth' &&
+    branch === NOON_EARTH_ROOT.branch &&
+    dayElement === NOON_EARTH_ROOT.element
+  );
+}
+
+/** 지지에 있는 그 오행의 뿌리 (가장 무거운 것 하나). 억부 규칙의 통근(rootedFree)에도 쓴다 */
+export function rootOf(
   dayElement: FiveElement,
   branch: Branch,
-  variant: HiddenStemsVariant,
+  table: RootTable,
 ): { readonly kind: StrengthRootKind; readonly stem: Stem } | null {
-  const same = hiddenStemsOf(branch, variant).filter(
+  const same = hiddenStemsOf(branch, table.variant).filter(
     (hidden) => stemAttributes(hidden.stem).element === dayElement,
   );
   const main = same.find((hidden) => hidden.role === 'jeonggi');
   if (main !== undefined) return { kind: 'rokwang', stem: main.stem };
   const middle = same.find((hidden) => hidden.role === 'junggi');
+  if (middle !== undefined && noonEarthRoot(dayElement, branch, table.roots)) {
+    return { kind: 'rokwang', stem: middle.stem };
+  }
   if (SAENGJI.includes(branch) && middle !== undefined) {
     return { kind: 'jangsaeng', stem: middle.stem };
   }
@@ -235,13 +272,13 @@ function branchContributions(
   position: PillarPosition,
   branch: Branch,
   commanding: Stem,
-  variant: HiddenStemsVariant,
+  table: RootTable,
 ): StrengthContribution[] {
   const support = branchSupport(
     dayElement,
     position,
     commanding,
-    rootOf(dayElement, branch, variant),
+    rootOf(dayElement, branch, table),
   );
   const group = groupOf(dayElement, commanding);
   const scale = position === 'month' ? STRENGTH_WEIGHTS.month : 1;
@@ -257,6 +294,38 @@ function branchContributions(
         score: STRENGTH_WEIGHTS.branch * scale,
       };
   return [support, opposition].filter((item): item is StrengthContribution => item !== null);
+}
+
+/**
+ * 합으로 화신 오행이 된 지지의 기여: 화신이 비겁이면 녹왕처럼, 인성이면 본기처럼 돕고, 그 밖이면 뺀다.
+ * 지장간 뿌리는 화신으로 바뀌었으므로 따로 보지 않는다 (RV-033 '화신 오행으로 센다')
+ */
+function combinedContribution(
+  dayElement: FiveElement,
+  position: PillarPosition,
+  combination: StrengthCombination,
+): StrengthContribution {
+  const group = groupOf(dayElement, combination.stem);
+  const scale = position === 'month' ? STRENGTH_WEIGHTS.month : 1;
+  const bigeop = group === 'bigeop';
+  const base = bigeop ? STRENGTH_WEIGHTS.heavyRoot : STRENGTH_WEIGHTS.branch;
+  const factor: StrengthFactor | null = !helps(group)
+    ? null
+    : position === 'month'
+      ? 'deukryeong'
+      : bigeop
+        ? 'deukji'
+        : 'deukse';
+  return {
+    position,
+    part: 'branch',
+    stem: combination.stem,
+    tenGodGroup: group,
+    factor,
+    root: bigeop ? 'rokwang' : null,
+    score: base * scale,
+    combined: combination.kind,
+  };
 }
 
 /** 득령을 볼 월지 천간: 사령 기준이고 경과 일수를 알면 사령 천간, 아니면 본기 */
@@ -309,6 +378,12 @@ function levelOf(supportRatio: number): StrengthLevel {
 /** 기본 프로파일의 경계 보정 (T7.4 자문 전 기본값, 경계 잠정 용신 leaning과 함께 쓴다) */
 export const DEFAULT_STRENGTH_BORDER: StrengthBorderRule = 'day-root';
 
+/** 기본 프로파일의 뿌리 (T8.3 자문 전 기본값) */
+export const DEFAULT_STRENGTH_ROOTS: StrengthRootRule = 'basic';
+
+/** 기본 프로파일의 지지 합 (T8.3 자문 전 기본값) */
+export const DEFAULT_STRENGTH_COMBINATIONS: StrengthCombinationRule = 'none';
+
 /** 경계 보정에서 녹왕·장생 뿌리를 보는 지지 자리 */
 const BORDER_ROOT_POSITIONS: Readonly<Record<StrengthBorderRule, readonly PillarPosition[]>> = {
   none: [],
@@ -337,23 +412,59 @@ function borderLifted(
   );
 }
 
-/** 아는 기둥의 글자마다 기여 (일간은 빼고, 월지는 득령 천간으로 본다) */
-function contributionsOf(
-  pillars: FourPillars,
+/** 기여를 셀 때 함께 보는 것 */
+interface ContributionContext {
+  readonly dayElement: FiveElement;
+  readonly monthStem: Stem;
+  readonly table: RootTable;
+  readonly combinations: ReadonlyMap<PillarPosition, StrengthCombination>;
+}
+
+/** 아는 기둥의 글자마다 기여 (일간은 빼고, 월지는 득령 천간으로, 합으로 바뀐 지지는 화신 오행으로 본다) */
+function contributionsOf(pillars: FourPillars, ctx: ContributionContext): StrengthContribution[] {
+  const { dayElement, table } = ctx;
+  return knownPillars(pillars).flatMap(([position, ganji]) => {
+    const stem = position === 'day' ? [] : [stemContribution(dayElement, position, ganji.stem)];
+    const combination = ctx.combinations.get(position);
+    if (combination !== undefined) {
+      return [...stem, combinedContribution(dayElement, position, combination)];
+    }
+    const commanding =
+      position === 'month' ? ctx.monthStem : mainStemOf(ganji.branch, table.variant);
+    return [...stem, ...branchContributions(dayElement, position, ganji.branch, commanding, table)];
+  });
+}
+
+/** 득령했는지: 월지가 합으로 바뀌었으면 화신 오행, 아니면 득령 천간으로 본다 */
+function monthHelpsOf(
   dayElement: FiveElement,
   monthStem: Stem,
+  combinations: ReadonlyMap<PillarPosition, StrengthCombination>,
+): boolean {
+  return helps(groupOf(dayElement, combinations.get('month')?.stem ?? monthStem));
+}
+
+/** 설정에 맞춰 글자마다 기여를 셈한다 (뿌리 규칙·지지 합) */
+function contributionsFor(
+  pillars: FourPillars,
+  monthStem: Stem,
   variant: HiddenStemsVariant,
-): StrengthContribution[] {
-  return knownPillars(pillars).flatMap(([position, ganji]) => [
-    ...(position === 'day' ? [] : [stemContribution(dayElement, position, ganji.stem)]),
-    ...branchContributions(
-      dayElement,
-      position,
-      ganji.branch,
-      position === 'month' ? monthStem : mainStemOf(ganji.branch, variant),
-      variant,
-    ),
-  ]);
+  options: StrengthOptions,
+): {
+  readonly contributions: StrengthContribution[];
+  readonly combinations: ReadonlyMap<PillarPosition, StrengthCombination>;
+} {
+  const combinations = strengthCombinationsOf(
+    pillars,
+    options.combinations ?? DEFAULT_STRENGTH_COMBINATIONS,
+  );
+  const contributions = contributionsOf(pillars, {
+    dayElement: stemAttributes(pillars.day.stem).element,
+    monthStem,
+    table: { variant, roots: options.roots ?? DEFAULT_STRENGTH_ROOTS },
+    combinations,
+  });
+  return { contributions, combinations };
 }
 
 /**
@@ -368,7 +479,7 @@ export function analyzeStrength(
   const dayElement = stemAttributes(dayMaster).element;
   const variant = options.hiddenStemsVariant ?? DEFAULT_HIDDEN_STEMS_VARIANT;
   const month = monthCommand(pillars.month.branch, options, variant);
-  const contributions = contributionsOf(pillars, dayElement, month.stem, variant);
+  const { contributions, combinations } = contributionsFor(pillars, month.stem, variant, options);
   const support = total(contributions.filter((item) => item.factor !== null));
   const opposition = total(contributions.filter((item) => item.factor === null));
   const supportRatio = support / (support + opposition);
@@ -384,7 +495,7 @@ export function analyzeStrength(
     supportRatio,
     support,
     opposition,
-    factors: factorResults(contributions, helps(groupOf(dayElement, month.stem))),
+    factors: factorResults(contributions, monthHelpsOf(dayElement, month.stem, combinations)),
     contributions,
     monthBasis: month.basis,
     monthStem: month.stem,

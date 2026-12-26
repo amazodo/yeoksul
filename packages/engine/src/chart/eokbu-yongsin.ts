@@ -113,7 +113,7 @@ function dominantOf(
 }
 
 /** 일간 오행에서 십신 묶음에 해당하는 오행 */
-function elementOfGroup(dayElement: FiveElement, group: TenGodGroup): FiveElement {
+export function elementOfGroup(dayElement: FiveElement, group: TenGodGroup): FiveElement {
   const found = FIVE_ELEMENTS.find(
     (element) => tenGodGroupOfElement(dayElement, element) === group,
   );

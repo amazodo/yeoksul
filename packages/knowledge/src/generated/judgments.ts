@@ -587,11 +587,10 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         "strength": "strong",
         "monthGroup": "bigeop",
         "revealedTenGod": "pyeongwan",
-        "rooted": "gwanseong",
-        "monthStemNot": "siksang",
+        "rootedFree": "gwanseong",
         "seen": "siksang",
         "yongsin": "gwanseong",
-        "description": "건록·양인 월령에 편관이 투출해 지지에 뿌리를 두고 월간 밖의 식상이 편관을 다스리면 편관으로 일간을 누른다. 월간이 식상이면 그 식상을 쓴다",
+        "description": "건록·양인 월령에 편관이 투출해, 일간 쪽 합에 묶이지 않은 지지에 뿌리를 두고, 식상이 편관을 다스리면 편관으로 일간을 누른다. 편관의 뿌리가 일간 쪽 합에 묶이면 통근으로 보지 않는다",
         "sources": [
           {
             "id": "DV-D34",
@@ -599,7 +598,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
           },
           {
             "id": "DV-D33",
-            "locator": "六亲论 「九、奋郁」 例1 (月干甲木为用)"
+            "locator": "六亲论 「九、奋郁」 例1 (子辰拱水，则戊土之根不固)"
           }
         ]
       },
@@ -1475,23 +1474,27 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
       },
       {
         "basis": "tugan",
-        "step": "wolgeop",
-        "description": "음간의 월지 본기가 겁재이면 월겁이고 건록과 같은 격으로 본다.",
-        "sources": [
-          {
-            "id": "DV-D34",
-            "locator": "「论建禄月劫」 故建禄与月劫，可同一格，不必加分"
-          }
-        ]
-      },
-      {
-        "basis": "tugan",
         "step": "revealed-other",
         "description": "본기가 투간하지 않았으면 중기, 여기 순으로 투간한 지장간을 쓴다. 子午卯酉는 본기만 본다. 辰戌丑未(잡기)에서 비겁이 투간하면 월겁이다.",
         "sources": [
           {
             "id": "DV-D34",
             "locator": "「论用神变化」 除子午卯酉外，余皆有藏 … 不透甲而透丙，则如知府不临郡，而同知得以作主 … 己生申月，本属伤官。藏庚透壬，则化为财 / 「论杂气如何取用」 如甲生辰月，透戊则用偏财，透癸则用正印，透乙则用月劫是也"
+          }
+        ]
+      },
+      {
+        "basis": "tugan",
+        "step": "wolgeop",
+        "description": "음간의 월지 본기가 겁재이고 다른 지장간이 투간하지 않았으면 월겁이고 건록과 같은 격으로 본다. 다른 지장간이 투간했으면 그 지장간으로 격을 잡는다(앞 단계).",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 故建禄与月劫，可同一格，不必加分"
+          },
+          {
+            "id": "DV-D34",
+            "locator": "「论杂气如何取用」 透干会取其清者用之"
           }
         ]
       },

@@ -19,7 +19,7 @@ settings:
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
   elementDistribution: { hiddenStems: day-ratio }
-  strength: { monthBasis: saryeong, border: day-root }
+  strength: { monthBasis: saryeong, border: day-root, roots: basic, combinations: none }
   special:
     {
       boundRoots: false,
@@ -28,6 +28,7 @@ settings:
       followStrong: month,
       hwagi: season,
       jeonwang: no-wealth,
+      jeonwangYongsin: output,
     }
 tableVariants:
   hidden-stems: yeonhae-japyeong

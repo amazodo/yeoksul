@@ -178,6 +178,32 @@ describe('취격 — 지금 기본값 (T7.4 자문 전 기본값, RV-004)', () =
       stem: '戊',
     });
   });
+
+  it('월겁은 다른 지장간이 투간하지 않을 때만 (T8.3 RV-043, 「论杂气如何取用」 透干会取其清者用之): 己 辰월에 乙 투간이면 편관', () => {
+    expect(selectGyeokguk(chart('乙未', '庚辰', '己酉', '庚午'))).toMatchObject({
+      gyeokguk: 'pyeongwan',
+      step: 'revealed-other',
+      stem: '乙',
+    });
+    expect(selectGyeokguk(chart('丙午', '壬辰', '己巳', ''))).toMatchObject({
+      gyeokguk: 'geollok',
+      step: 'wolgeop',
+      stem: '戊',
+    });
+  });
+
+  it('지금 기본 취격 단계: 본기 투간 → 회국 → 건록 → 양인 → 중기·여기 투간 → 월겁 → 본기', () => {
+    const rows = getJudgmentRows('gyeokguk-selection', 'main-first');
+    expect(rows.filter((row) => row.basis === 'tugan').map((row) => row.step)).toEqual([
+      'revealed-main',
+      'combination',
+      'rok',
+      'yangin',
+      'revealed-other',
+      'wolgeop',
+      'unrevealed-main',
+    ]);
+  });
 });
 
 describe('규칙 표', () => {

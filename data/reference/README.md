@@ -19,6 +19,7 @@ data/reference/
 ├── classical-charts/       meta.yaml + charts.csv + judgments.csv   고전 수록 명조 (Phase 3)
 ├── expert-judgments/       meta.yaml + charts.csv + judgments.csv   용신 자문 블라인드 판정 (메타만, 실제 자문은 Phase 7)
 ├── ai-panel-judgments/     meta.yaml + charts.csv + judgments.csv   AI 모의 자문 블라인드 판정 (T3.11)
+├── ai-panel-2-judgments/   meta.yaml + charts.csv + judgments.csv   AI 모의 검수 2차 블라인드 판정 (T8.2)
 └── daeun-cases/            meta.yaml + cases.csv + conversions.csv  대운 대조 사례 (T4.2)
 ```
 
@@ -126,6 +127,12 @@ data/reference/
 - 실제 자문을 대신하지 않는다. 같은 언어 모델이라 서로 닮을 수 있고, 고전 예제를 알아볼 수 있다. 용신 기본값 확정에는 쓰지 않고, 실제 자문에서 물을 것을 고르는 데 쓴다.
 - 판정자 열이 있는 판단 표는 `reference:check`가 판정자마다 겹침을 센다. `charts`에 `source` 열이 없으면 자료 ID 검사를 건너뛴다.
 - 엔진 대조: `packages/engine/src/chart/q3-panel.test.ts` (골든 파일 `__snapshots__/q3-panel.tsv`).
+
+### 4.8.1 `ai-panel-2-judgments` — AI 모의 검수 2차 블라인드 판정 (T8.2)
+
+- 출처: AI 판정자 넷(`ai-p1`·`ai-r1` Opus, `ai-p2`·`ai-l1` Sonnet, `ai-l1`은 원문을 보지 않는 학습자)이 명조 20개를 블라인드로 판정한 답([docs/review/ai-panel-2/](../../docs/review/ai-panel-2/))을 판정자 열만 더해 옮겼다. 표와 어휘는 4.8과 같고, `charts`에 고른 갈래(`category`) 열이 더 있다.
+- 다수 의견은 넷 중 셋이다. 실제 자문을 대신하지 않는다 (4.8과 같은 한계).
+- 엔진 대조: `packages/engine/src/chart/panel-2.test.ts` (골든 파일 `__snapshots__/panel-2.tsv`, T8.3).
 
 ### 4.9 `daeun-cases` — 대운 대조 사례 (T4.2)
 

@@ -40,6 +40,11 @@ export const eokbuYongsinRowSchema = defineRowSchema({
   revealedTenGod: z.enum(TEN_GODS).optional(),
   /** 네 지지의 지장간에 그 오행이 있어야 하는 묶음 (통근, T4.4) */
   rooted: z.enum(TEN_GOD_GROUPS).optional(),
+  /**
+   * 네 지지의 지장간에 그 오행이 있고, 그 지지가 일간을 돕는 오행의 합(반합·삼합·방합)에 묶이지 않아야 하는 묶음
+   * (T8.3 RV-036, 「奋郁」 例1 子辰拱水·戊土之根不固)
+   */
+  rootedFree: z.enum(TEN_GOD_GROUPS).optional(),
   /** 월간이 이 묶음이면 쓰지 않는다 (T4.4) */
   monthStemNot: z.enum(TEN_GOD_GROUPS).optional(),
   /** 일간 밖 천간이나 네 지지 본기에 보여야 하는 묶음 (T4.4) */

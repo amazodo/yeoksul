@@ -6,9 +6,9 @@ Q3-01	random-7	huisin	wood	wood	fire	wood	eokbu:fire	NNY	follows-yongsin
 Q3-01	random-7	gisin	water	water	water	water	eokbu:wood	NNN	follows-yongsin
 Q3-02	dv-d33-224	strength	strong	strong	strong	strong	strong	YYY	match
 Q3-02	dv-d33-224	gyeokguk	pyeonjae	geollok	pyeonjae	jaeseong	pyeonjae	YNY	match
-Q3-02	dv-d33-224	yongsin	fire	丁	fire	fire	eokbu:held johu:丙	YYY	match
-Q3-02	dv-d33-224	huisin	earth	earth	earth	earth	eokbu:held	NNN	held
-Q3-02	dv-d33-224	gisin	water	water	water	water	eokbu:held	NNN	held
+Q3-02	dv-d33-224	yongsin	fire	丁	fire	fire	eokbu:fire johu:丙	YYY	match
+Q3-02	dv-d33-224	huisin	earth	earth	earth	earth	eokbu:wood	NNN	role-definition
+Q3-02	dv-d33-224	gisin	water	water	water	water	eokbu:water	YYY	match
 Q3-03	dv-d33-245	strength	weak	weak	weak	weak	weak	YYY	match
 Q3-03	dv-d33-245	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
 Q3-03	dv-d33-245	yongsin	earth	戊	earth	earth	eokbu:earth johu:己	YYY	match

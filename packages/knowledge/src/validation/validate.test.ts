@@ -99,7 +99,7 @@ settings:
   sinsal: { display: reference, basis: day, showAlternateBasis: true }
   gongmang: { basis: day, showAlternateBasis: true }
   elementDistribution: { hiddenStems: main-first }
-  strength: { monthBasis: main, border: none }
+  strength: { monthBasis: main, border: none, roots: basic, combinations: none }
   special:
     {
       boundRoots: false,
@@ -108,6 +108,7 @@ settings:
       followStrong: month,
       hwagi: season,
       jeonwang: basic,
+      jeonwangYongsin: hold,
     }
 tableVariants:
   hidden-stems: modern-common

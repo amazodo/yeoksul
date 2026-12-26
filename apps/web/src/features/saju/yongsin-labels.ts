@@ -3,6 +3,7 @@ import type {
   JohuPresence,
   SpecialStructure,
   StrengthFactor,
+  StrengthCombinationKind,
   StrengthRootKind,
 } from '@yeoksul/engine';
 import type {
@@ -54,6 +55,13 @@ export const STRENGTH_ROOT_LABELS: ReadonlyMap<StrengthRootKind, string> = new M
   ['jangsaeng', '장생 뿌리'],
   ['yeogi-myogo', '여기·묘고 뿌리'],
 ]);
+
+/** 강약 셈에서 지지를 화신 오행으로 바꾼 합 (T8.3 settings.strength.combinations) */
+export const STRENGTH_COMBINATION_LABELS: Readonly<Record<StrengthCombinationKind, string>> = {
+  'three-combination': '삼합',
+  'directional-combination': '방합',
+  'half-combination': '반합',
+};
 
 /** 득령 기준 (학파 프로파일 settings.strength.monthBasis) */
 export const MONTH_BASIS_LABELS: Readonly<Record<StrengthMonthBasis, string>> = {

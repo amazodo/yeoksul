@@ -3694,7 +3694,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "schoolProfile",
       "id": "default",
       "title": "기본 프로파일",
-      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주, 강약의 득령은 월지 본기로 본다. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인. 용신·희신·기신과 특수 구조를 고르는 세부 규칙은 사람 검수 전의 자문 전 기본값이다.",
+      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주, 강약의 득령은 월지 본기로 본다. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인. 용신·희신·기신과 특수 구조(전왕의 순세 용신, 편관 뿌리가 합에 묶임)·취격 순서(월겁은 투간 여기 뒤)를 고르는 세부 규칙은 사람 검수 전의 자문 전 기본값이다 (T7.4·T8.3).",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3725,7 +3725,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "strength": {
           "monthBasis": "main",
-          "border": "day-root"
+          "border": "day-root",
+          "roots": "basic",
+          "combinations": "none"
         },
         "special": {
           "boundRoots": false,
@@ -3733,7 +3735,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "followChild": "ratio",
           "followStrong": "month",
           "hwagi": "season",
-          "jeonwang": "no-wealth"
+          "jeonwang": "no-wealth",
+          "jeonwangYongsin": "output"
         }
       },
       "tableVariants": {
@@ -3839,7 +3842,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "strength": {
           "monthBasis": "saryeong",
-          "border": "day-root"
+          "border": "day-root",
+          "roots": "basic",
+          "combinations": "none"
         },
         "special": {
           "boundRoots": false,
@@ -3847,7 +3852,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "followChild": "ratio",
           "followStrong": "month",
           "hwagi": "season",
-          "jeonwang": "no-wealth"
+          "jeonwang": "no-wealth",
+          "jeonwangYongsin": "output"
         }
       },
       "tableVariants": {

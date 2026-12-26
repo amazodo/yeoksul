@@ -372,7 +372,7 @@ describe('억부·특수 구조 규칙 옵션 측정 (T4.4)', () => {
   });
 });
 
-/** T7.4 기본값에서 옵션 하나를 되돌리거나(−) 켠(+) 프로파일 */
+/** 지금 기본값(T7.4·T8.3)에서 옵션 하나를 되돌리거나(−) 켠(+) 프로파일 */
 const DEFAULT_PATCHES: ReadonlyMap<string, ProfilePatch> = new Map<string, ProfilePatch>([
   ['default', (base) => base],
   ['-controls-yongsin', variant('yongsin-roles', 'hansin-example')],
@@ -384,10 +384,15 @@ const DEFAULT_PATCHES: ReadonlyMap<string, ProfilePatch> = new Map<string, Profi
   ['-bigeop', yongsinSetting({ borderOutput: 'keep' })],
   ['-falseFollow', special({ falseFollow: false })],
   ['-no-wealth', special({ jeonwang: 'basic' })],
+  ['-jeonwang-output', special({ jeonwangYongsin: 'hold' })],
   ['+boundRoots', special({ boundRoots: true })],
   ['+followChild:wealth', special({ followChild: 'wealth' })],
+  ['+followChild:ratio-month', special({ followChild: 'ratio-month' })],
   ['+day-year-root', strengthBorder('day-year-root')],
   ['+bigeop-wealth', yongsinSetting({ borderOutput: 'bigeop-wealth' })],
+  ['+noon-earth', strengthSetting({ roots: 'noon-earth' })],
+  ['+combinations:full', strengthSetting({ combinations: 'full' })],
+  ['+combinations:full-half', strengthSetting({ combinations: 'full-half' })],
 ]);
 
 /** 표 변형 하나만 바꾼다 */
@@ -408,32 +413,50 @@ function yongsinSetting(
   });
 }
 
+/** 강약 설정 하나만 바꾼다 */
+function strengthSetting(
+  patch: Partial<SchoolProfileDocument['settings']['strength']>,
+): ProfilePatch {
+  return (base) => ({
+    ...base,
+    settings: { ...base.settings, strength: { ...base.settings.strength, ...patch } },
+  });
+}
+
 /** 강약 경계 보정만 바꾼다 */
 function strengthBorder(
   border: SchoolProfileDocument['settings']['strength']['border'],
 ): ProfilePatch {
-  return (base) => ({
-    ...base,
-    settings: { ...base.settings, strength: { ...base.settings.strength, border } },
-  });
+  return strengthSetting({ border });
 }
 
-/** 2026-12-26 측정 (T7.4, 시점 모름): 고전 [강약 격국 용신 희신 기신] | Q3 [같은 순서] */
+/**
+ * 2026-12-27 측정 (T8.3, 시점 모름): 고전 [강약 격국 용신 희신 기신] | Q3 [같은 순서].
+ * T7.4 기본값(2026-12-26)은 고전 [67 41 78 3 4] | Q3 [20 21 15 8 10]이었다. T8.3에서 전왕 순세 용신을 켜고
+ * (−jeonwang-output이 T7.4 값), 편관 줄 통근을 합에 묶이지 않은 뿌리로 바꾸고, 월겁 단계를 투간 여기 뒤로 옮겼다
+ * (뒤 둘은 고전·Q3 수가 같다. 2차 블라인드는 panel-2.test.ts). +noon-earth·+combinations·+ratio-month는
+ * 2차 판정자 넷 중 셋이 바꾸자고 했지만 고전 항목이 줄어 옵션으로만 둔다 (docs/tasks/T8.3-yongsin-errors.md)
+ */
 const MEASURED_DEFAULT: Readonly<Record<string, { classical: Counts; panel: Counts }>> = {
-  default: counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '-controls-yongsin': counts([67, 41, 78, 3, 1], [20, 21, 15, 8, 3]),
-  '-month': counts([67, 41, 78, 2, 4], [20, 21, 15, 5, 10]),
-  '-main-first': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '-rok-officer': counts([67, 41, 78, 3, 4], [20, 21, 14, 8, 7]),
-  '-day-root': counts([67, 41, 75, 3, 4], [19, 21, 15, 8, 10]),
-  '-leaning': counts([67, 41, 69, 3, 2], [20, 21, 14, 8, 9]),
-  '-bigeop': counts([67, 41, 74, 3, 3], [20, 21, 15, 8, 10]),
-  '-falseFollow': counts([67, 39, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '-no-wealth': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '+boundRoots': counts([67, 43, 78, 3, 4], [20, 22, 15, 8, 10]),
-  '+followChild:wealth': counts([67, 40, 76, 3, 4], [20, 21, 14, 8, 9]),
-  '+day-year-root': counts([68, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '+bigeop-wealth': counts([67, 41, 80, 3, 4], [20, 21, 15, 9, 10]),
+  default: counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '-controls-yongsin': counts([67, 41, 79, 3, 1], [20, 21, 15, 8, 3]),
+  '-month': counts([67, 41, 79, 2, 5], [20, 21, 15, 5, 11]),
+  '-main-first': counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '-rok-officer': counts([67, 41, 79, 3, 5], [20, 21, 14, 8, 8]),
+  '-day-root': counts([67, 41, 76, 3, 5], [19, 21, 15, 8, 11]),
+  '-leaning': counts([67, 41, 70, 3, 3], [20, 21, 14, 8, 10]),
+  '-bigeop': counts([67, 41, 75, 3, 4], [20, 21, 15, 8, 11]),
+  '-falseFollow': counts([67, 39, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '-no-wealth': counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '-jeonwang-output': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '+boundRoots': counts([67, 43, 79, 3, 5], [20, 22, 15, 8, 11]),
+  '+followChild:wealth': counts([67, 40, 77, 3, 5], [20, 21, 14, 8, 10]),
+  '+followChild:ratio-month': counts([67, 40, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '+day-year-root': counts([68, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
+  '+bigeop-wealth': counts([67, 41, 81, 3, 5], [20, 21, 15, 9, 11]),
+  '+noon-earth': counts([67, 40, 80, 3, 5], [20, 21, 15, 8, 11]),
+  '+combinations:full': counts([66, 42, 77, 3, 4], [20, 21, 15, 8, 11]),
+  '+combinations:full-half': counts([66, 42, 76, 3, 4], [20, 22, 15, 8, 11]),
 };
 
 /** 항목 순서대로 적은 수 → 항목별 수 */
@@ -453,7 +476,7 @@ function notBelow(
   );
 }
 
-describe('기본값 측정 (T7.4 자문 전 기본값)', () => {
+describe('기본값 측정 (T7.4·T8.3 자문 전 기본값)', () => {
   const measured = Object.fromEntries(
     [...DEFAULT_PATCHES].map(([name, patch]) => [name, measure(patch(getSchoolProfile()))]),
   );

@@ -238,6 +238,38 @@ describe('지금 기본값 (T7.4 자문 전 기본값)', () => {
     expect(DEFAULT_SPECIAL_SETTINGS).toEqual(getSchoolProfile().settings.special);
   });
 
+  it('전왕은 보류하지 않고 식상으로 흘려보내는 순세 용신을 낸다 (T8.3 RV-037, 「形象」 独象喜行化地): 戊 일간 辛未 辛丑 戊辰 壬戌 (006)', () => {
+    const four = chart('辛未', '辛丑', '戊辰', '壬戌');
+    const result = eokbuJudgment(four, analyzeStrength(four));
+    expect(result.status).toBe('decided');
+    if (result.status !== 'decided' || !('special' in result)) throw new Error('순세 용신이 아님');
+    expect(result.special.map((item) => item.kind)).toEqual(['jeonwang.earth']);
+    expect(result.roles.find((role) => role.role === 'yongsin')).toMatchObject({
+      element: 'metal',
+      tenGodGroup: 'siksang',
+    });
+    const held = eokbuJudgment(four, analyzeStrength(four), {
+      special: { ...DEFAULT_SPECIAL_SETTINGS, jeonwangYongsin: 'hold' },
+    });
+    expect(held.status).toBe('held');
+  });
+
+  it('식상이 보이지 않는 전왕은 그대로 보류한다: 乙 일간 癸未 乙卯 乙亥 癸未', () => {
+    const four = chart('癸未', '乙卯', '乙亥', '癸未');
+    const strength = analyzeStrength(four);
+    expect(specialStructuresOf(four, strength).map((item) => item.kind)).toEqual(['jeonwang.wood']);
+    expect(eokbuJudgment(four, strength).status).toBe('held');
+  });
+
+  it('followChild ratio-month: 월령이 식상이 아니면 종아로 보지 않는다 (T8.3 RV-039 옵션, 기본 끔 — 「顺局」 例7 辰월 종아를 놓친다)', () => {
+    const four = chart('庚子', '庚辰', '戊申', '辛酉');
+    const strength = analyzeStrength(four);
+    const kinds = (settings: SpecialStructureSettings) =>
+      specialStructuresOf(four, strength, settings).map((item) => item.rule.id);
+    expect(kinds(DEFAULT_SPECIAL_SETTINGS)).toEqual(['follow-child']);
+    expect(kinds({ ...DEFAULT_SPECIAL_SETTINGS, followChild: 'ratio-month' })).toEqual([]);
+  });
+
   it('가종을 보류로 본다 (RV-010): 甲 일간 乙丑 甲申 甲申 辛未', () => {
     const four = chart('乙丑', '甲申', '甲申', '辛未');
     const kinds = specialStructuresOf(four, analyzeStrength(four)).map((item) => item.rule.id);

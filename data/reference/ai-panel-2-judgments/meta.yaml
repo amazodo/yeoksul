@@ -1,0 +1,73 @@
+# AI 모의 검수 2차 블라인드 판정 (T8.2, docs/tasks/T8.2-ai-review-2.md). 실제 자문(expert-judgments)이 아니다
+kind: referenceDataset
+id: ai-panel-2-judgments
+title: AI 모의 검수 2차 블라인드 판정
+purpose: '사람 검수자 없이 v1.1 기본값을 다시 볼 때(T8.1 P1), 역할을 나눈 AI 판정자 네 명의 강약·격국·용신·희신·기신 블라인드 판정을 엔진 결과와 견준다. 넷 중 셋 이상이 같은 값을 다수 의견으로 보고, 엔진 규칙을 바꿀 때 다수 의견과 맞는 수가 줄지 않는지(골든 하한) 본다 (T8.3). 기본값을 정하는 근거 하나일 뿐이고 사람 판정을 대신하지 않는다'
+status: collected
+collection:
+  method: manual
+  procedure: '명조 20개(지금 기본값과 결과가 갈리는 갈래별로 seed 20261226 무작위 명조 3,000개에서 고른 19개와 1차 P-6)를 AI 판정자 네 명이 엔진 결과와 저장소 파일을 보지 않고 판정했다. 판정자는 같은 대화 안의 서로 다른 하위 에이전트이며 서로의 답을 보지 않았다. ai-p1은 『滴天髓』·『命理約言』 중심의 억부 쪽 역술인(Opus), ai-p2는 『子平真诠』·『窮通寶鑑』 중심의 격국·조후 쪽 역술인(Sonnet), ai-r1은 문헌 대조 연구자(Opus), ai-l1은 원문을 보지 않는 1~2년 차 학습자(Sonnet)다. 받은 답(docs/review/ai-panel-2/round1-*.csv)에 판정자 열만 더해 그대로 옮겼다. 명조 목록은 docs/review/ai-panel-2/charts.csv와 같다.'
+  collectedAt: 2026-12-27
+coverage: '명조 20개 × AI 판정자 4명 × 항목 5개(강약·격국·용신·희신·기신) = 400행'
+license: '판정 값과 메모는 이 저장소에서 AI 판정자가 만든 것이다. 메모의 고전 구절은 저작권이 끝난 원문(DV-D31~D34 공개 판본)의 짧은 인용이다'
+tables:
+  - name: charts
+    description: '블라인드 명조 하나에 한 행 (ai-panel-judgments와 같은 열에 고른 갈래를 더함)'
+    columns:
+      - { name: caseId, type: text, description: '명조 번호 (B2-01 ~ B2-20)' }
+      - {
+          name: origin,
+          type: text,
+          description: '명조 출처: random-<번호>(seed 20261226 무작위) 또는 T7.3-P-6(1차 문장 표본, 지어낸 입력) (판정자에게는 보이지 않음)',
+        }
+      - {
+          name: category,
+          type: text,
+          description: '고른 갈래: 지금 기본값과 결과가 갈리는 설정 (판정자에게는 보이지 않음)',
+        }
+      - { name: yearPillar, type: ganji, description: '연주' }
+      - { name: monthPillar, type: ganji, description: '월주' }
+      - { name: dayPillar, type: ganji, description: '일주' }
+      - { name: hourPillar, type: ganji, description: '시주' }
+  - name: judgments
+    description: '판정자 한 명의 판단 하나에 한 행 (항목·값 어휘: chart-judgments.ts, classical-charts와 같음)'
+    columns:
+      - { name: caseId, type: text, description: '명조 번호' }
+      - { name: expert, type: text, description: 'AI 판정자 (ai-p1·ai-p2·ai-r1·ai-l1)' }
+      - {
+          name: item,
+          type: text,
+          description: '판단 항목 코드 (strength, gyeokguk, yongsin, huisin, gisin)',
+        }
+      - {
+          name: value,
+          type: text,
+          description: '판단 값 (강약 5단계, 격국 ID, 천간 한자 또는 오행, 판단 보류는 undecided)',
+        }
+      - {
+          name: method,
+          type: text,
+          description: '용신을 고른 방법 (eokbu·johu·tonggwan·byeongyak·sunse·other, other는 격국 용신)',
+          optional: true,
+        }
+      - { name: confidence, type: integer, description: '확신 1~3' }
+      - { name: note, type: text, description: '판정 메모 (쉼표 없이)', optional: true }
+sources:
+  - DV-D31
+  - DV-D32
+  - DV-D33
+  - DV-D34
+note: 'AI 판정자는 같은 회사의 언어 모델이라(Opus 둘·Sonnet 둘) 실제 사람 자문자보다 서로 비슷하게 판단할 수 있다. 판정자 셋은 원문을 요약 도구 없이 내려받아 직접 읽었지만 전문을 다 읽지는 않았다. B2-20은 1차 문장 표본 P-6(지어낸 입력)이다. 그래서 이 데이터셋은 실제 자문(expert-judgments)을 대신하지 않는다 (docs/review/opinions.md 5절 한계).'
+files:
+  - {
+      path: charts.csv,
+      table: charts,
+      rows: 20,
+      sha256: 1c9ec4008d5d38f47a2a483f69d29a7447d660292537c73619b9c4212735ca97,
+    }
+  - {
+      path: judgments.csv,
+      table: judgments,
+      rows: 400,
+      sha256: b6016dfb07edf1a7c24eb5c9ca75b7fca221c2568bcd4fa2d135c186e075ee6b,
+    }

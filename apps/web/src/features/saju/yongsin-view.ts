@@ -38,6 +38,7 @@ import {
   GYEOKGUK_LABELS,
   STRENGTH_FACTOR_LABELS,
   STRENGTH_LEVEL_LABELS,
+  STRENGTH_COMBINATION_LABELS,
   STRENGTH_ROOT_LABELS,
   TEN_GOD_GROUP_LABELS,
   specialStructureLabel,
@@ -140,6 +141,12 @@ export function eokbuSentence(eokbu: EokbuJudgment): string {
     const element = roleElement(eokbu, role);
     return element === undefined ? '' : withSubject(elementLabel(element));
   };
+  const roles = `${phrase('yongsin')} 용신, ${phrase('huisin')} 희신, ${phrase('gisin')} 기신입니다.`;
+  // 전왕은 억부로 누르지 않고 왕한 기운을 식상으로 흘려보내는 쪽(순세)으로 본다 (T8.3 RV-037)
+  if ('special' in eokbu) {
+    const names = [...new Set(eokbu.special.map(specialStructureLabel))].join('·');
+    return `${names} 같은 특수 구조로 보여, 억누르지 않고 왕한 기운을 흘려보내는 쪽으로 보면 ${roles}`;
+  }
   // 경계인데 기운 쪽 규칙으로 낸 용신은 잠정이라고 밝힌다 (T7.4, balanced: leaning)
   const lead = eokbu.provisional
     ? '단정하지는 않지만 조금 기운 쪽을 따라 억부로 보면'
@@ -180,11 +187,13 @@ export function contributionRows(strength: StrengthAnalysis): ContributionRow[] 
   return strength.contributions.map((item) => {
     const factor = item.factor === null ? undefined : STRENGTH_FACTOR_LABELS[item.factor];
     const root = item.root === null ? undefined : STRENGTH_ROOT_LABELS.get(item.root);
+    const combined =
+      item.combined === undefined ? undefined : STRENGTH_COMBINATION_LABELS[item.combined];
     return {
       where: slotLabel(item.position, item.part),
       stem: item.stem,
       group: TEN_GOD_GROUP_LABELS[item.tenGodGroup],
-      basis: [factor, root].filter((text) => text !== undefined).join(' · ') || '빼는 힘',
+      basis: [combined, factor, root].filter((text) => text !== undefined).join(' · ') || '빼는 힘',
       score: String(item.score),
     };
   });

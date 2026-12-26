@@ -12,9 +12,12 @@ import {
   analyzeStrength,
   BORDER_ROOT_MIN_RATIO,
   DEFAULT_STRENGTH_BORDER,
+  DEFAULT_STRENGTH_COMBINATIONS,
+  DEFAULT_STRENGTH_ROOTS,
   elapsedDaysSinceJeol,
   type StrengthAnalysis,
 } from './strength';
+import { strengthCombinationsOf } from './strength-combinations';
 
 /** 간지 두 글자 → 간지 */
 function g(text: string): Ganji {
@@ -153,5 +156,51 @@ describe('경계 보정 day-root (T4.4, 규칙표 2-③)', () => {
     expect(DEFAULT_STRENGTH_BORDER).toBe(getSchoolProfile().settings.strength.border);
     const lifted = analyzeStrength(chart('庚申', '壬午', '辛酉', '甲午'));
     expect(lifted).toMatchObject({ level: 'balanced', borderLifted: true });
+  });
+});
+
+describe('뿌리·합 옵션 (T8.3 측정용, 기본 끔)', () => {
+  /** 기둥 자리 하나의 지지 기여 */
+  function branchOf(result: StrengthAnalysis, position: string) {
+    return result.contributions.find(
+      (item) => item.position === position && item.part === 'branch',
+    );
+  }
+
+  it('roots noon-earth: 戊己 일간에 午 안의 己를 녹왕 뿌리로 센다 (RV-032): 戊 일간 甲子 丙寅 戊午 庚申', () => {
+    const pillars = chart('甲子', '丙寅', '戊午', '庚申');
+    const basic = analyzeStrength(pillars);
+    const noon = analyzeStrength(pillars, { roots: 'noon-earth' });
+    expect(branchOf(basic, 'day')).toMatchObject({ root: null, score: 2 });
+    expect(branchOf(noon, 'day')).toMatchObject({ root: 'rokwang', score: 2.5 });
+    expect(noon.supportRatio).toBeGreaterThan(basic.supportRatio);
+  });
+
+  it('combinations full: 월지를 넣은 삼합이 갖춰지면 세 지지를 화신 오행으로 센다 (RV-033): 甲 일간 甲申 丙子 甲辰', () => {
+    const pillars = chart('甲申', '丙子', '甲辰', '');
+    expect(strengthCombinationsOf(pillars, 'none').size).toBe(0);
+    const found = strengthCombinationsOf(pillars, 'full');
+    expect([...found.keys()]).toEqual(['year', 'month', 'day']);
+    expect(found.get('month')).toEqual({ kind: 'three-combination', element: 'water', stem: '壬' });
+    const result = analyzeStrength(pillars, { combinations: 'full' });
+    expect(branchOf(result, 'year')).toMatchObject({
+      tenGodGroup: 'inseong',
+      combined: 'three-combination',
+    });
+  });
+
+  it('combinations full-half: 월지와 왕지의 반합도 세되, 충을 받으면 세지 않는다', () => {
+    expect([...strengthCombinationsOf(chart('甲辰', '丙子', '甲寅', ''), 'full').keys()]).toEqual(
+      [],
+    );
+    const half = strengthCombinationsOf(chart('甲辰', '丙子', '甲寅', ''), 'full-half');
+    expect(half.get('year')).toMatchObject({ kind: 'half-combination', element: 'water' });
+    // 일지 午가 월지 子를 충한다
+    expect(strengthCombinationsOf(chart('甲辰', '丙子', '甲午', ''), 'full-half').size).toBe(0);
+  });
+
+  it('기본은 basic·none이고 기본 프로파일과 같다', () => {
+    const { roots, combinations } = getSchoolProfile().settings.strength;
+    expect([DEFAULT_STRENGTH_ROOTS, DEFAULT_STRENGTH_COMBINATIONS]).toEqual([roots, combinations]);
   });
 });

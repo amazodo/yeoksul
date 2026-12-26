@@ -5,7 +5,7 @@ dv-d33-003	yongsin	fire	用神必在巳火	eokbu:wood johu:丁	johu	match
 dv-d33-004	yongsin	fire	寒木必须用火	eokbu:fire johu:庚丁	eokbu+johu	match	
 dv-d33-005	yongsin	fire	伤官用印	eokbu:fire johu:丙	eokbu+johu	match	
 dv-d33-005	huisin	wood	喜神即是官星	eokbu:wood	eokbu	match	
-dv-d33-006	yongsin	辛	用神之辛金	eokbu:held johu:丙		engine-held	held
+dv-d33-006	yongsin	辛	用神之辛金	eokbu:metal johu:丙	eokbu	match	
 dv-d33-007	yongsin	壬	壬水用神	eokbu:held johu:壬	johu	match	
 dv-d33-008	yongsin	辛	以丑中辛金为用	eokbu:earth johu:甲		johu-auxiliary	school
 dv-d33-009	yongsin	fire	足以用官	eokbu:metal johu:丁	johu	match	
@@ -31,11 +31,11 @@ dv-d33-027	strength	extreme-strong	旺之极矣	balanced		engine-balanced	held
 dv-d33-028	gyeokguk	jonggang	从其强势	jonggang+jeonwang.metal		match	
 dv-d33-029	strength	weak	日主孤弱	weak		match	
 dv-d33-030	gyeokguk	jonggang	从强之木局	jonggang+jeonwang.wood		match	
-dv-d33-031	yongsin	丁	取丁火食神秀气	eokbu:held johu:丙	johu	match	
+dv-d33-031	yongsin	丁	取丁火食神秀气	eokbu:fire johu:丙	eokbu+johu	match	
 dv-d33-032	strength	strong	身旺用财	strong		match	
-dv-d33-032	yongsin	earth	当以财星为用	eokbu:held johu:庚		engine-held	held
-dv-d33-032	huisin	丙	丙火为喜	eokbu:held		engine-held	held
-dv-d33-032	gisin	癸	癸水为忌	eokbu:held		engine-held	held
+dv-d33-032	yongsin	earth	当以财星为用	eokbu:fire johu:庚		yongsin-selection	engine
+dv-d33-032	huisin	丙	丙火为喜	eokbu:wood		adjacent-role	expression
+dv-d33-032	gisin	癸	癸水为忌	eokbu:water	eokbu	match	
 dv-d33-033	yongsin	fire	制煞为用	eokbu:fire johu:丙	eokbu+johu	match	
 dv-d33-034	yongsin	undecided	用神无所着落	eokbu:metal johu:丙		source-undecided	held
 dv-d33-035	strength	balanced	中和纯粹	balanced		match	
@@ -277,7 +277,7 @@ dv-d33-221	yongsin	wood	用神在木	eokbu:wood johu:壬	eokbu	match
 dv-d33-222	yongsin	earth	用神在土	eokbu:wood johu:甲		yongsin-selection	engine
 dv-d33-223	yongsin	wood	用神在木	eokbu:wood johu:壬	eokbu	match	
 dv-d33-224	gyeokguk	siksin	格取食神	pyeonjae		other-month-stem	school
-dv-d33-224	yongsin	water	食神用印	eokbu:held johu:丙		engine-held	held
+dv-d33-224	yongsin	water	食神用印	eokbu:fire johu:丙		johu-auxiliary	school
 dv-d33-225	gyeokguk	jonga	格成顺局从儿			special-missed	engine
 dv-d33-226	gyeokguk	jongjae	格成假从财			special-missed	engine
 dv-d33-226	yongsin	water	以水为用	eokbu:metal johu:丙		adjacent-role	expression

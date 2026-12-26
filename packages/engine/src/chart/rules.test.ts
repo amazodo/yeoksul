@@ -38,8 +38,8 @@ describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
     expect(chartFacts(pillars, analyzeChart(pillars))).toEqual({
       'chart.hourKnown': true,
       'chart.dayMaster.element': 'wood',
-      // 寅월 乙 일간: 寅 본기 甲이 겁재 → 월겁, 「论建禄月劫」 건록과 같은 격 (T5.3)
-      'chart.gyeokguk': 'geollok',
+      // 寅월 乙 일간: 寅 본기 甲이 겁재라 투간이 없으면 월겁이지만 (T5.3), 여기 戊가 투간해 정재격이다
+      'chart.gyeokguk': 'jeongjae',
       // 일지 亥: 정기 壬이 乙의 정인, 원국 억부에서 수(水)는 한신, 巳가 없어 충 없음 (T5.4)
       'chart.dayBranch.tenGod': 'jeongin',
       'chart.dayBranch.role': 'hansin',

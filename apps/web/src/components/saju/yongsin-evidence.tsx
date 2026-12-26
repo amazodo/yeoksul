@@ -1,3 +1,5 @@
+import { FOLLOWED_YONGSIN_BASIS, type EokbuJudgment } from '@yeoksul/engine';
+
 import { specialStructureLabel } from '@/features/saju/yongsin-labels';
 import { citationsLabel, type YongsinReport } from '@/features/saju/yongsin-view';
 import { webfontText } from '@/lib/hanja-forms';
@@ -30,20 +32,35 @@ function EvidenceItem({
 const STRENGTH_METHOD_TEXT =
   '득령·득지·득세로 일간을 돕는 힘과 빼는 힘을 점수로 셈합니다. 돕는 몫이 45~55%면 경계로 두고 단정하지 않습니다.';
 
-/** 특수 구조 보류 이유와 억부 규칙 */
+/** 특수 구조의 규칙 행들: 보류 이유, 전왕 순세 용신이면 순세 근거도 (T8.3 RV-037) */
+function SpecialEvidence({ eokbu }: { eokbu: Extract<EokbuJudgment, { special: unknown }> }) {
+  const held = eokbu.status === 'held';
+  const items = eokbu.special.map((item) => (
+    <EvidenceItem
+      key={item.rule.id}
+      title={`${held ? '판단 보류' : '특수 구조'}: ${specialStructureLabel(item)}`}
+      body={item.rule.description}
+      quote={item.rule.quote}
+      sources={citationsLabel(item.rule.sources)}
+    />
+  ));
+  if (held) return items;
+  return [
+    ...items,
+    <EvidenceItem
+      key="followed-yongsin"
+      title="순세 용신"
+      body={FOLLOWED_YONGSIN_BASIS.description}
+      quote={FOLLOWED_YONGSIN_BASIS.quote}
+      sources={citationsLabel(FOLLOWED_YONGSIN_BASIS.sources)}
+    />,
+  ];
+}
+
+/** 특수 구조 이유와 억부 규칙 */
 function EokbuEvidence({ report }: { report: YongsinReport }) {
   const { eokbu } = report.judgment.yongsin;
-  if (eokbu.status === 'held') {
-    return eokbu.special.map((item) => (
-      <EvidenceItem
-        key={item.rule.id}
-        title={`판단 보류: ${specialStructureLabel(item)}`}
-        body={item.rule.description}
-        quote={item.rule.quote}
-        sources={citationsLabel(item.rule.sources)}
-      />
-    ));
-  }
+  if ('special' in eokbu) return <SpecialEvidence eokbu={eokbu} />;
   if (eokbu.status === 'undecided' || eokbu.rule === null) return null;
   return (
     <EvidenceItem

@@ -1,4 +1,5 @@
 # 격국 취격 단계 변형 — 월지 본기가 투출하면 회국보다 먼저 본기로 격을 잡는다 (T4.4, 규칙표 4-① 판정자 셋. docs/tasks/T4.4-rule-calibration.md)
+# T8.3: 월겁 단계를 투간 지장간 뒤로 옮겼다 (RV-043 B2-19 판정자 넷 중 셋, 「论杂气如何取用」 透干会取其清者用之)
 kind: table
 id: gyeokguk-selection
 variant: main-first
@@ -40,10 +41,6 @@ rows:
     description: '양간의 월지가 양인 지지(녹 다음 자리)이면 양인격이다. 양인은 양간에만 있다.'
     sources: [{ id: DV-D34, locator: '「论阳刃」 阳刃者，劫我正财之神 … 禄前一位，惟五阳有之' }]
   - basis: tugan
-    step: wolgeop
-    description: '음간의 월지 본기가 겁재이면 월겁이고 건록과 같은 격으로 본다.'
-    sources: [{ id: DV-D34, locator: '「论建禄月劫」 故建禄与月劫，可同一格，不必加分' }]
-  - basis: tugan
     step: revealed-other
     description: '본기가 투간하지 않았으면 중기, 여기 순으로 투간한 지장간을 쓴다. 子午卯酉는 본기만 본다. 辰戌丑未(잡기)에서 비겁이 투간하면 월겁이다.'
     sources:
@@ -51,6 +48,12 @@ rows:
           id: DV-D34,
           locator: '「论用神变化」 除子午卯酉外，余皆有藏 … 不透甲而透丙，则如知府不临郡，而同知得以作主 … 己生申月，本属伤官。藏庚透壬，则化为财 / 「论杂气如何取用」 如甲生辰月，透戊则用偏财，透癸则用正印，透乙则用月劫是也',
         }
+  - basis: tugan
+    step: wolgeop
+    description: '음간의 월지 본기가 겁재이고 다른 지장간이 투간하지 않았으면 월겁이고 건록과 같은 격으로 본다. 다른 지장간이 투간했으면 그 지장간으로 격을 잡는다(앞 단계).'
+    sources:
+      - { id: DV-D34, locator: '「论建禄月劫」 故建禄与月劫，可同一格，不必加分' }
+      - { id: DV-D34, locator: '「论杂气如何取用」 透干会取其清者用之' }
   - basis: tugan
     step: unrevealed-main
     description: '월지 지장간이 하나도 투간하지 않았으면 본기로 격을 잡는다.'

@@ -97,14 +97,13 @@ rows:
     strength: strong
     monthGroup: bigeop
     revealedTenGod: pyeongwan
-    rooted: gwanseong
+    rootedFree: gwanseong
     seen: siksang
-    monthStemNot: siksang
     yongsin: gwanseong
-    description: '건록·양인 월령에 편관이 투출해 지지에 뿌리를 두고 월간 밖의 식상이 편관을 다스리면 편관으로 일간을 누른다. 월간이 식상이면 그 식상을 쓴다'
+    description: '건록·양인 월령에 편관이 투출해, 일간 쪽 합에 묶이지 않은 지지에 뿌리를 두고, 식상이 편관을 다스리면 편관으로 일간을 누른다. 편관의 뿌리가 일간 쪽 합에 묶이면 통근으로 보지 않는다'
     sources:
       - { id: DV-D34, locator: '「论建禄月劫」 (禄劫用煞，必须制伏)' }
-      - { id: DV-D33, locator: '六亲论 「九、奋郁」 例1 (月干甲木为用)' }
+      - { id: DV-D33, locator: '六亲论 「九、奋郁」 例1 (子辰拱水，则戊土之根不固)' }
   - id: strong-output
     strength: strong
     present: siksang

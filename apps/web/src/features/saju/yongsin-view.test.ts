@@ -1,10 +1,20 @@
-import { analyzeChart, calculateSaju, type CalculationResult } from '@yeoksul/engine';
+import {
+  analyzeChart,
+  analyzeStrength,
+  calculateSaju,
+  eokbuJudgment,
+  ganjiAt,
+  ganjiIndex,
+  type CalculationResult,
+  type Ganji,
+} from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import {
   contributionRows,
   easySummary,
+  eokbuSentence,
   percentLabel,
   profileRows,
   relationLabel,
@@ -80,6 +90,22 @@ describe('강약·용신 보고서 (T3.9)', () => {
       score: '2.5',
     });
     expect(rows[0]?.basis).toBe('빼는 힘');
+  });
+
+  it('전왕은 순세 용신을 흘려보내는 쪽으로 풀어 쓴다 (T8.3 RV-037): 戊 일간 辛未 辛丑 戊辰 壬戌', () => {
+    const ganji = (text: string): Ganji =>
+      ganjiAt(ganjiIndex(text.charAt(0) as Ganji['stem'], text.charAt(1) as Ganji['branch']) ?? 0);
+    const pillars = {
+      year: ganji('辛未'),
+      month: ganji('辛丑'),
+      day: ganji('戊辰'),
+      hour: ganji('壬戌'),
+    };
+    const sentence = eokbuSentence(eokbuJudgment(pillars, analyzeStrength(pillars)));
+    expect(sentence).toMatch(
+      /^전왕 .+ 같은 특수 구조로 보여, 억누르지 않고 왕한 기운을 흘려보내는 쪽으로 보면 /,
+    );
+    expect(sentence).toContain('금(金)이 용신');
   });
 
   it('백분율과 관계 이름', () => {

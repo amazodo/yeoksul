@@ -63,10 +63,10 @@ function roleValue(eokbu: EokbuJudgment, role: YongsinRole): string {
   return eokbu.roles.find((item) => item.role === role)?.element ?? '';
 }
 
-/** 특수 구조 보류의 이름들 (보류가 아니면 빈 배열) */
+/** 특수 구조의 이름들: 보류이거나 전왕 순세 용신일 때 (아니면 빈 배열) */
 export function specialKindsOf(judgment: ProfileJudgment): string[] {
   const { eokbu } = judgment.yongsin;
-  return eokbu.status === 'held' ? eokbu.special.map((item) => item.kind) : [];
+  return 'special' in eokbu ? eokbu.special.map((item) => item.kind) : [];
 }
 
 /** 강약: 원문 보류는 엔진 경계와 같다고 본다 */

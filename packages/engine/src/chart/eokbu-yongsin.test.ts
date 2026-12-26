@@ -301,7 +301,11 @@ describe('억부 규칙 옵션 (T4.4)', () => {
     expect(result.rule?.id).toBe('strong-officer');
   });
 
-  it('rok-officer: 편관을 다스리는 식상이 월간이면 그 식상을 쓴다 (「奋郁」 例1 月干甲木为用): 壬 일간 戊辰 甲子 壬子 辛亥', () => {
+  it('rok-officer: 편관의 뿌리가 일간 쪽 합에 묶이면 통근으로 보지 않고 식상을 쓴다 (T8.3 RV-036, 「奋郁」 例1 子辰拱水): 壬 일간 戊辰 甲子 壬子 辛亥', () => {
+    const facts = eokbuChartFactsOf(chart('戊辰', '甲子', '壬子', '辛亥'));
+    // 戊의 뿌리 辰은 子辰 반합(수, 일간 쪽 비겁)에 묶인다
+    expect(facts.rooted.has('gwanseong')).toBe(true);
+    expect(facts.rootedFree.has('gwanseong')).toBe(false);
     const result = yongsinRuled({ variant: 'rok-officer' }, '戊辰', '甲子', '壬子', '辛亥');
     expect(result.rule?.id).not.toBe('strong-rok-killing');
     expect(roleElements(result).yongsin).toBe('wood');

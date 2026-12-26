@@ -5,6 +5,7 @@
 import {
   FIVE_ELEMENTS,
   type Branch,
+  type Citation,
   type FiveElement,
   type FollowGyeokguk,
   type HiddenStemsVariant,
@@ -22,12 +23,17 @@ import { tenGodGroupOfElement, tenGodOf } from '../ganji/ten-gods';
 import type { FourPillars, PillarPosition } from '../types/pillars';
 import { eokbuChartFactsOf } from './eokbu-facts';
 import {
+  DEFAULT_EOKBU_RULE_OPTIONS,
+  DEFAULT_YONGSIN_ROLE_OPTIONS,
+  elementOfGroup,
   eokbuYongsin,
   groupScoresOf,
+  yongsinRolesOf,
   type EokbuRuleOptions,
   type EokbuYongsin,
   type YongsinRoleOptions,
 } from './eokbu-yongsin';
+import type { EokbuChartFacts } from './eokbu-facts';
 import type { StrengthAnalysis, StrengthContribution } from './strength';
 
 /** 특수 구조 이름: 종격, 또는 전왕·화기 + 오행 (T3.2 격국 어휘와 같다) */
@@ -48,8 +54,28 @@ export interface HeldYongsin {
   readonly groupScores: Readonly<Record<TenGodGroup, number>>;
 }
 
-/** 억부 용신 또는 판단 보류 */
-export type EokbuJudgment = EokbuYongsin | HeldYongsin;
+/**
+ * 전왕 순세 용신 (T8.3 RV-037, settings.special.jeonwangYongsin: output): 억부 규칙 행이 아니라
+ * 일행득기의 기세를 따라 식상을 용신으로 낸 결과. rule은 null이고 special에 전왕 규칙 행이 있다
+ */
+export interface FollowedYongsin extends EokbuYongsin {
+  readonly special: readonly SpecialStructure[];
+}
+
+/** 전왕 순세 용신의 근거 (화면의 근거 항목·자료 ID, T8.3 RV-037) */
+export const FOLLOWED_YONGSIN_BASIS: {
+  readonly description: string;
+  readonly quote: string;
+  readonly sources: readonly Citation[];
+} = {
+  description:
+    '일행득기(전왕)는 한 오행이 왕해 억누르지 않는다. 식상이 투출하거나 지지 본기에 있으면 그 식상으로 왕한 기운을 흘려보낸다(순세). 식상이 없으면 판단을 보류한다.',
+  quote: '独象喜行化地',
+  sources: [{ id: 'DV-D33', locator: '通神论 「十、形象」 (独象喜行化地，而化神要昌)' }],
+};
+
+/** 억부 용신 또는 판단 보류 (전왕 순세 용신 포함) */
+export type EokbuJudgment = EokbuYongsin | HeldYongsin | FollowedYongsin;
 
 /** 일간에서 힘을 빼는 십신 묶음 (같은 점수면 앞의 것) */
 const DRAINING_GROUPS = ['siksang', 'jaeseong', 'gwanseong'] as const;
@@ -79,6 +105,7 @@ export const DEFAULT_SPECIAL_SETTINGS: SpecialStructureSettings = {
   followStrong: 'month',
   hwagi: 'season',
   jeonwang: 'no-wealth',
+  jeonwangYongsin: 'output',
 };
 
 /** 판정 함수가 함께 보는 값 */
@@ -158,13 +185,19 @@ function followWeakOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStr
   return share >= (row.minDominantShare ?? 0) ? FOLLOW_KIND_OF[group] : 'jongse';
 }
 
-/** 종아 (从儿): 식상이 빼는 힘을 거의 차지하고 관성·인성이 없다. wealth면 비율 대신 재성이 있어야 한다 */
+/** 종아의 문턱: ratio 돕는 몫, wealth 재성, ratio-month 돕는 몫과 월령 식상 (T8.3 RV-039) */
+function followChildGate(row: SpecialStructureRow, ctx: SpecialContext): boolean {
+  const { scores, strength } = ctx;
+  if (ctx.settings.followChild === 'wealth') return scores.jaeseong > 0;
+  const ratio = ratioFits(row, strength.supportRatio);
+  if (ctx.settings.followChild === 'ratio') return ratio;
+  return ratio && tenGodOf(ctx.pillars.day.stem, strength.monthStem).group === 'siksang';
+}
+
+/** 종아 (从儿): 식상이 빼는 힘을 거의 차지하고 관성·인성이 없다. 문턱은 settings.followChild */
 function followChildOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
   const { scores } = ctx;
-  const gate =
-    ctx.settings.followChild === 'wealth'
-      ? scores.jaeseong > 0
-      : ratioFits(row, ctx.strength.supportRatio);
+  const gate = followChildGate(row, ctx);
   if (!gate || scores.gwanseong > 0 || scores.inseong > 0) return null;
   const { group, share } = dominantDrainOf(scores);
   return group === 'siksang' && share >= (row.minDominantShare ?? 0) ? 'jonga' : null;
@@ -307,7 +340,41 @@ export interface EokbuJudgmentOptions {
 }
 
 /**
+ * 전왕 순세 용신 (T8.3 RV-037): 찾은 특수 구조가 모두 전왕이고 식상이 투출하거나 지지 본기에 있으면
+ * 그 식상을 용신으로 낸다 (「形象」 独象喜行化地). 아니면 null (보류)
+ */
+function followedYongsinOf(
+  strength: StrengthAnalysis,
+  special: readonly SpecialStructure[],
+  facts: EokbuChartFacts,
+  options: EokbuJudgmentOptions,
+): FollowedYongsin | null {
+  const settings = options.special ?? DEFAULT_SPECIAL_SETTINGS;
+  const jeonwangOnly = special.every((item) => item.kind.startsWith('jeonwang.'));
+  if (settings.jeonwangYongsin !== 'output' || !jeonwangOnly || !facts.seen.has('siksang')) {
+    return null;
+  }
+  const roleOptions = options.roles ?? DEFAULT_YONGSIN_ROLE_OPTIONS;
+  const groupScores = groupScoresOf(strength);
+  const dayElement = stemAttributes(strength.dayMaster).element;
+  const yongsin = elementOfGroup(dayElement, 'siksang');
+  return {
+    status: 'decided',
+    rule: null,
+    dominant: 'bigeop',
+    roles: yongsinRolesOf(dayElement, yongsin, 'deficient', groupScores, roleOptions.variant),
+    roleOptions,
+    ruleOptions: options.rules ?? DEFAULT_EOKBU_RULE_OPTIONS,
+    provisional: false,
+    huisinShifted: false,
+    groupScores,
+    special,
+  };
+}
+
+/**
  * 억부 용신을 내되, 특수 구조가 하나라도 있으면 용신 대신 판단 보류와 이유를 낸다 (FR-YS-05).
+ * 전왕은 settings.special.jeonwangYongsin이 output이면 식상 순세 용신을 낸다 (T8.3).
  */
 export function eokbuJudgment(
   pillars: FourPillars,
@@ -315,9 +382,8 @@ export function eokbuJudgment(
   options: EokbuJudgmentOptions = {},
 ): EokbuJudgment {
   const special = specialStructuresOf(pillars, strength, options.special);
-  if (special.length === 0) {
-    const facts = eokbuChartFactsOf(pillars, options.hiddenStemsVariant);
-    return eokbuYongsin(strength, options.roles, options.rules, facts);
-  }
-  return { status: 'held', special, groupScores: groupScoresOf(strength) };
+  const facts = eokbuChartFactsOf(pillars, options.hiddenStemsVariant);
+  if (special.length === 0) return eokbuYongsin(strength, options.roles, options.rules, facts);
+  const followed = followedYongsinOf(strength, special, facts, options);
+  return followed ?? { status: 'held', special, groupScores: groupScoresOf(strength) };
 }
