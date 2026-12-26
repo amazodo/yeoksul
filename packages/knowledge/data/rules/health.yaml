@@ -2,12 +2,13 @@
 # 근거: 『滴天髓』 「疾病論」(DV-D35, 위키문헌) 첫 두 줄만 쓴다.
 # 같은 장의 장부·병증 줄(忌神入五臟而病凶, 木不受水者血病, 土不受火者氣傷)은 의료 판단이 되므로 옮기지 않는다 (PRD 7.3 의료 판단).
 # 보완 문장은 생활 습관과 의료 전문가 상담 안내로만 쓴다.
+# T7.5 (RV-018): 和는 글자를 다 갖춘 것이 아니라 기운의 어울림이라, 빈 오행 대신 강약의 치우침과 중화로 본다.
 kind: ruleCards
 id: health
 title: '건강 관리 규칙'
 cards:
   - id: health-elements-balanced
-    title: '오행이 고루 있다 (건강 관리)'
+    title: '오행이 고루 있고 중화에 가깝다 (건강 관리)'
     school: common
     confidence: low
     when:
@@ -22,9 +23,10 @@ cards:
         - { fact: chart.elements.earth, op: lte, value: 3 }
         - { fact: chart.elements.metal, op: lte, value: 3 }
         - { fact: chart.elements.water, op: lte, value: 3 }
+        - { fact: chart.dayMaster.strength, op: eq, value: balanced }
     then:
-      statement: '오행 다섯이 모두 있고 어느 것도 4글자 이상으로 몰리지 않았다. 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 글자 수로만 본 조화라 신뢰도를 낮게 둔다. 몸의 상태는 의료 전문가가 판단한다.'
-      easy: '다섯 기운이 고루 있어요. 옛 책은 오행이 조화로우면 탈이 적다고 봐요. 지금의 생활 리듬을 꾸준히 이어 가면 좋아요.'
+      statement: '오행 다섯이 모두 있고 어느 것도 4글자 이상으로 몰리지 않았으며, 일간 강약도 중화에 가깝다. 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 조화는 글자를 다 갖춘 것이 아니라 기운이 어울린 것이라 강약이 경계일 때만 본다. 강약 판단은 학파 설정에 따라 달라질 수 있다. 몸의 상태는 의료 전문가가 판단한다.'
+      easy: '다섯 기운이 모두 있고, 내 기운도 한쪽으로 크게 기울지 않았어요. 옛 책은 다섯 기운이 어울리면 탈이 적다고 봐요. 지금의 생활 리듬을 꾸준히 이어 가면 좋아요.'
       tags: [health, five-elements]
     sources:
       - { id: DV-D35, locator: '「疾病論」 五行和者，一世無災' }
@@ -48,23 +50,24 @@ cards:
     sources:
       - { id: DV-D35, locator: '「疾病論」 五行和者，一世無災 · 血氣亂者，平生多疾' }
     note: '보완 문장은 의료 판단 금지(PRD 7.3)에 따라 생활 습관과 전문가 상담 안내로만 쓴다'
-  - id: health-element-missing
-    title: '없는 오행이 있다 (건강 관리)'
+  - id: health-strength-tilted
+    title: '기운이 한쪽으로 기울었다 (건강 관리)'
     school: common
     confidence: low
     when:
-      any:
-        - { fact: chart.elements.wood, op: eq, value: 0 }
-        - { fact: chart.elements.fire, op: eq, value: 0 }
-        - { fact: chart.elements.earth, op: eq, value: 0 }
-        - { fact: chart.elements.metal, op: eq, value: 0 }
-        - { fact: chart.elements.water, op: eq, value: 0 }
+      all:
+        - { fact: chart.dayMaster.strength, op: in, value: [strong, weak] }
+        - { fact: chart.elements.wood, op: lte, value: 3 }
+        - { fact: chart.elements.fire, op: lte, value: 3 }
+        - { fact: chart.elements.earth, op: lte, value: 3 }
+        - { fact: chart.elements.metal, op: lte, value: 3 }
+        - { fact: chart.elements.water, op: lte, value: 3 }
     then:
-      statement: '오행 가운데 원국에 없는 것이 있다. 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 없는 오행이 있으면 이 조화가 덜하다고 읽는다. 같은 장의 장부·병증 대목은 의료 판단이 되므로 옮기지 않는다.'
-      easy: '다섯 기운 가운데 비어 있는 기운이 있어요. 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.'
+      statement: '일간이 강하거나 약해 기운이 한쪽으로 기울었다(한 오행이 4글자 이상 몰린 경우는 따로 본다). 『滴天髓』 「疾病論」은 오행이 조화로우면 한평생 탈이 적다고 한다(五行和者，一世無災). 조화는 글자를 다 갖추는 것이 아니라 기운이 어울리는 것이라, 빈 오행보다 강약의 치우침으로 읽는다. 강약 판단은 학파 설정에 따라 달라질 수 있다. 같은 장의 장부·병증 대목은 의료 판단이 되므로 옮기지 않는다.'
+      easy: '내 기운이 한쪽으로 기운 사주예요. 옛 책은 다섯 기운이 서로 어울릴 때 탈이 적다고 봐요.'
       caution: true
       remedy: '한쪽으로 치우치지 않게 잠·식사·움직임을 고르게 챙기면 좋아요. 몸이 불편하면 의료 전문가와 상담하세요.'
-      tags: [health, five-elements, missing]
+      tags: [health, five-elements, strength]
     sources:
       - { id: DV-D35, locator: '「疾病論」 五行和者，一世無災' }
-    note: '없는 오행을 조화가 덜한 것으로 읽는 것은 원문 문장을 뒤집어 읽은 것이라 신뢰도를 낮게 둔다'
+    note: '和를 강약의 중화로 읽는 것은 『滴天髓阐微』 任氏 주(非生而不克，全而不缺为和也)를 따른 T7.3 의견(RV-018)이라 신뢰도를 낮게 둔다'

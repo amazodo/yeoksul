@@ -53,9 +53,9 @@ describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
   const personality = cards.filter((card) => card.then.tags.includes('personality'));
   const career = cards.filter((card) => card.then.tags.includes('career'));
 
-  it('성격 14장(일간 오행 5·「性情論」 4·십신 묶음 5), 적성·직업 7장', () => {
-    expect(personality).toHaveLength(14);
-    expect(career).toHaveLength(7);
+  it('성격 15장(일간 오행 5·「性情論」 4·십신 묶음 6), 적성·직업 8장 (T7.5: 비겁은 강약으로, 건록·양인은 격으로 나눔)', () => {
+    expect(personality).toHaveLength(15);
+    expect(career).toHaveLength(8);
     const dayMaster = personality.filter((card) => card.then.tags.includes('day-master'));
     expect(dayMaster.flatMap((card) => leavesOf(card.when).map((leaf) => leaf.value))).toEqual([
       ...FIVE_ELEMENTS,
@@ -98,9 +98,9 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
   const tagged = (tag: string) => cards.filter((card) => card.then.tags.includes(tag));
   const topicCards = [...tagged('wealth'), ...tagged('relationship'), ...tagged('health')];
 
-  it('재물 5장, 관계 4장, 건강 관리 3장', () => {
-    expect(tagged('wealth')).toHaveLength(5);
-    expect(tagged('relationship')).toHaveLength(4);
+  it('재물 10장, 관계 9장, 건강 관리 3장 (T7.5: 재물 빈 주제 보강, 관계는 일지 역할로 결론을 나눔)', () => {
+    expect(tagged('wealth')).toHaveLength(10);
+    expect(tagged('relationship')).toHaveLength(9);
     expect(tagged('health')).toHaveLength(3);
   });
 
@@ -113,12 +113,9 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
     const dependent = topicCards.filter((card) =>
       leavesOf(card.when).some((leaf) => schoolFacts.has(leaf.fact)),
     );
-    expect(dependent.map((card) => card.id)).toEqual([
-      'wealth-strong-self',
-      'wealth-output-flow',
-      'wealth-heavy-weak-self',
-      'relationship-spouse-palace-favorable',
-    ]);
+    // T7.5부터 비겁·글자 수만 보는 두 장을 빼면 모두 강약이나 일지 역할에 기댄다
+    const independent = topicCards.filter((card) => !dependent.includes(card));
+    expect(independent.map((card) => card.id)).toEqual(['wealth-rivals', 'health-element-crowded']);
     for (const card of dependent) expect(card.then.statement, card.id).toContain('학파');
   });
 
@@ -149,11 +146,12 @@ describe('올해 운 규칙 카드 (T5.5)', () => {
   const topicOf = (card: RuleCard) =>
     card.then.tags.find((tag) => ['career', 'wealth', 'relationship', 'health'].includes(tag));
 
-  it('15장: 교운 1, 일 6(관성·식상·인성), 재물 3, 관계 3, 건강 관리 2. 모두 year 태그', () => {
+  it('17장: 교운 1, 일 6(관성·식상·인성), 재물 3, 관계 5(일지 충은 T7.5에 일지 역할로 셋), 건강 관리 2. 모두 year 태그', () => {
     expect(cards.map((card) => card.then.tags.includes('year'))).toEqual(cards.map(() => true));
     expect(cards.map((card) => topicOf(card) ?? 'handover')).toEqual([
       ...['handover', 'career', 'career', 'career', 'career', 'career', 'career'],
-      ...['wealth', 'wealth', 'wealth', 'relationship', 'relationship', 'relationship'],
+      ...['wealth', 'wealth', 'wealth'],
+      ...['relationship', 'relationship', 'relationship', 'relationship', 'relationship'],
       ...['health', 'health'],
     ]);
   });
@@ -179,6 +177,9 @@ describe('올해 운 규칙 카드 (T5.5)', () => {
       'year-wealth-favorable',
       'year-wealth-caution',
       'year-wealth-rivals',
+      'year-relationship-day-clash',
+      'year-relationship-day-clash-unneeded',
+      'year-relationship-day-clash-neutral',
       'year-relationship-peer-favorable',
     ]);
     for (const card of roleBased) expect(card.then.statement, card.id).toContain('학파');

@@ -236,18 +236,53 @@ cards:
       - { id: DV-D34, locator: '「论阳刃」 阳刃者，劫我正财之神' }
       - { id: DV-D34, locator: '「论建禄月劫」 至于化劫为财，与化劫为生，尤为秀气' }
   - id: year-relationship-day-clash
-    title: '올해 세운 지지가 일지(배우자 자리)와 충한다'
+    title: '올해 세운 지지가 일지(배우자 자리)의 필요한 기운과 충한다'
     school: common
     confidence: low
     when:
       all:
         - { fact: luck.year, op: eq, value: true }
         - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [yongsin, huisin] }
     then:
-      statement: '그해 세운의 지지가 일지(배우자 자리)와 충한다. 『子平真詮』 「论妻子」는 배우자 자리가 형충을 받는 것을 경계하고(坐下刑冲), 「论行运」은 운이 일·시를 충하면 느리게 온다고 한다(冲年月则急，冲日时则缓也). 충의 뜻은 일지 글자가 희신인지 기신인지에 따라 달라진다.'
+      statement: '그해 세운의 지지가 일지(배우자 자리)와 충하고, 일지 오행이 억부에서 용신·희신이다. 『子平真詮』 「论妻子」는 배우자 자리가 쓸모 있는데 형충을 받는 것을 경계하고(妻宫有用而坐下刑冲), 「论行运」은 운이 일·시를 충하면 느리게 온다고 한다(冲年月则急，冲日时则缓也). 억부 역할은 학파 설정에 따라 달라질 수 있다.'
+      easy: '올해는 배우자 자리(일지)의 필요한 기운을 흔드는 기운이 들어와요. 옛 책은 이럴 때 가까운 관계에 마음을 더 쓰라고 봐요.'
+      caution: true
+      remedy: '가까운 사람과 생각을 자주 나누고, 큰 약속은 충분히 이야기한 뒤에 정하면 좋아요.'
+      tags: [year, relationship]
+    sources:
+      - { id: DV-D34, locator: '「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲' }
+      - { id: DV-D34, locator: '「论行运」 冲年月则急，冲日时则缓也' }
+  - id: year-relationship-day-clash-unneeded
+    title: '올해 세운 지지가 일지(배우자 자리)의 꺼리는 기운과 충한다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: luck.year, op: eq, value: true }
+        - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [gisin, gusin] }
+    then:
+      statement: '그해 세운의 지지가 일지(배우자 자리)와 충하지만, 일지 오행이 억부에서 기신·구신이다. 『子平真詮』 「论妻子」의 경계는 배우자 자리가 쓸모 있을 때의 형충이라(妻宫有用而坐下刑冲), 꺼리는 기운이 흔들리는 이 해에는 그대로 붙이지 않는다. 「论行运」은 운이 일·시를 충하면 느리게 온다고 한다(冲年月则急，冲日时则缓也). 억부 역할은 학파 설정에 따라 달라질 수 있다.'
+      easy: '올해는 배우자 자리(일지)를 흔드는 기운이 들어오지만, 흔들리는 것은 이 사주에서 꺼리는 기운이에요. 옛 책의 경계는 필요한 기운이 흔들릴 때라, 크게 걱정할 일로 읽지 않아요.'
+      tags: [year, relationship]
+    sources:
+      - { id: DV-D34, locator: '「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲' }
+      - { id: DV-D34, locator: '「论行运」 冲年月则急，冲日时则缓也' }
+  - id: year-relationship-day-clash-neutral
+    title: '올해 세운 지지가 일지(배우자 자리)와 충한다 (역할 한신·보류)'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: luck.year, op: eq, value: true }
+        - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [hansin, none] }
+    then:
+      statement: '그해 세운의 지지가 일지(배우자 자리)와 충한다. 일지 오행은 억부에서 한신이거나 억부 용신을 보류했다. 『子平真詮』 「论妻子」는 배우자 자리가 형충을 받는 것을 경계하고(妻宫有用而坐下刑冲), 「论行运」은 운이 일·시를 충하면 느리게 온다고 한다(冲年月则急，冲日时则缓也). 억부 역할은 학파 설정에 따라 달라질 수 있다.'
       easy: '올해는 배우자 자리(일지)를 흔드는 기운이 들어와요. 가까운 관계에 마음을 더 쓰면 좋은 해로 읽어요.'
       caution: true
-      remedy: '가까운 사람과 생각을 자주 나누고, 큰 약속은 충분히 이야기한 뒤에 정하면 좋아요. 흔들리는 일지 글자가 꺼리는 기운이면 오히려 도움이 되기도 해요.'
+      remedy: '가까운 사람과 생각을 자주 나누고, 큰 약속은 충분히 이야기한 뒤에 정하면 좋아요.'
       tags: [year, relationship]
     sources:
       - { id: DV-D34, locator: '「论妻子」 又有妻透成格，或妻宫有用而坐下刑冲' }

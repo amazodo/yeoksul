@@ -30,11 +30,25 @@ function StatusTags({ report }: { report: YongsinReport }) {
   );
 }
 
-/** 용신을 고르는 세부 규칙이 사람 검수 전 기본값임을 알린다 (T7.4) */
+/**
+ * 용신을 고르는 세부 규칙이 사람 검수 전 기본값임을 알린다 (T7.4).
+ * 기신·구신 같은 이름과 고르는 법이 책마다 다르다는 것도 밝힌다 (T7.3 RV-001)
+ */
 function AdvisoryNote() {
   return (
     <p className="text-xs text-muted-foreground" data-yongsin-advisory>
       용신·희신·기신을 고르는 세부 규칙은 역술인 검수를 받기 전의 기본값(자문 전 기본값)이에요.
+      기신·구신 같은 이름과 고르는 법은 책마다 조금씩 달라요.
+    </p>
+  );
+}
+
+/** 남반구 출생: 조후는 옛 책의 북반구 계절로 본 값임을 알린다 (T7.3 RV-015) */
+function SouthernNote() {
+  return (
+    <p className="text-xs text-muted-foreground" data-yongsin-southern>
+      남반구 출생이라 실제 계절은 반대예요. 조후 용신은 옛 책대로 북반구 계절(태어난 달의 차고
+      더움)로 본 값이에요.
     </p>
   );
 }
@@ -58,10 +72,13 @@ export function YongsinSection({
   result,
   analysis,
   mode,
+  southern = false,
 }: {
   result: CalculationResult;
   analysis: ChartAnalysis;
   mode: ViewMode;
+  /** 남반구 출생이면 조후 안내를 붙인다 */
+  southern?: boolean;
 }) {
   const report = yongsinReportOf(result, analysis);
   return (
@@ -73,6 +90,7 @@ export function YongsinSection({
       <p className="text-sm leading-relaxed" data-yongsin-summary>
         {easySummary(report).join(' ')}
       </p>
+      {southern && <SouthernNote />}
       <YongsinDetail report={report} mode={mode} />
       <AdvisoryNote />
     </section>

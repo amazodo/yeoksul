@@ -6,9 +6,11 @@
  */
 import {
   assembleInterpretation,
+  branchAttributes,
   daeunHandoverIn,
   profileFactsOf,
   seunOf,
+  stemAttributes,
   type BirthInput,
   type CalculationResult,
   type InterpretationMode,
@@ -20,6 +22,7 @@ import {
 import { getSchoolProfile, listSchoolProfiles } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 
+import { elementLabel } from './labels';
 import { daeunPillarAt, daeunViewOf, initialSeunYear, seunYearRangeOf } from './luck-view';
 import { citationsLabel } from './yongsin-view';
 
@@ -64,12 +67,28 @@ export function topicHeadingOf(topic: TopicHead, currentYear: number | null): st
 export const YEAR_TOPIC_HINT =
   "'운의 흐름' 칸에서 보고 싶은 해를 바꾸면 이 문단도 그해 운으로 바뀌어요.";
 
-/** 맞는 카드가 없는 주제의 안내 (풀이를 지어내지 않고 비워 둔 까닭). label은 topicLabelOf */
-export function emptyTopicNote(topic: InterpretationTopic, label: string): string {
+/** 그해 세운으로 들어오는 기운 (좋고 나쁨을 붙이지 않는 사실만, T7.5 RV-026) */
+export function yearEnergyText(year: number): string {
+  const { stem, branch } = seunOf(year).ganji;
+  const stemElement = elementLabel(stemAttributes(stem).element);
+  const branchElement = elementLabel(branchAttributes(branch).element);
+  return `${String(year)}년에 들어오는 세운 ${stem}${branch}의 천간은 ${stemElement}, 지지는 ${branchElement} 기운이에요.`;
+}
+
+/**
+ * 맞는 카드가 없는 주제의 안내 (풀이를 지어내지 않고 비워 둔 까닭). label은 topicLabelOf.
+ * 비어 있는 것이 '재물·인연이 없다'나 '나쁜 해'로 읽히지 않게 좋고 나쁨이 아님을 밝힌다 (T7.5 RV-025·026)
+ */
+export function emptyTopicNote(
+  topic: InterpretationTopic,
+  label: string,
+  year: number | null = null,
+): string {
   if (topic === 'year') {
-    return `${label}에 맞는 규칙 카드가 없어요. 운의 흐름 칸에서 대운·세운과 원국의 관계를 볼 수 있어요.`;
+    const energy = year === null ? '' : `${yearEnergyText(year)} `;
+    return `${energy}${label}에는 이 사주에 따로 짚을 규칙 카드가 맞지 않아 풀지 않았어요. 좋거나 나쁜 해라는 뜻은 아니에요. 운의 흐름 칸에서 대운·세운과 원국의 관계를 볼 수 있어요.`;
   }
-  return `이 사주에는 ${label} 주제에 맞는 규칙 카드가 아직 없어요. 근거가 없는 풀이는 지어내지 않고 비워 둬요.`;
+  return `이 사주에는 ${label} 주제에서 두드러지게 짚을 짜임이 없어 따로 풀지 않았어요. 좋거나 나쁘다는 뜻은 아니에요. 근거가 없는 풀이는 지어내지 않아요.`;
 }
 
 /**

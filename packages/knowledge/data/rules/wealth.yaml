@@ -64,21 +64,113 @@ cards:
           locator: '卷一 「看偏正財法」: 日干弱，则当扶日 · 财神太旺，而用比劫，盖爱其助主，非取其分财 · 力微势弱，扃钥何难劫夺乎',
         }
   - id: wealth-light-output
-    title: '재성이 가볍고 식상이 있다'
+    title: '재성이 가볍고 식상이 있으며 일간이 강하다'
     school: common
     confidence: low
     when:
       all:
         - { fact: chart.tenGodGroups.jaeseong, op: lte, value: 1 }
         - { fact: chart.tenGodGroups.siksang, op: gte, value: 1 }
+        - { fact: chart.dayMaster.strength, op: eq, value: strong }
     then:
-      statement: '재성이 1글자 이하이고 식상이 있다. 『命理約言』 「看偏正財法」은 재가 너무 약하면 식상을 써서 재를 낳게 하되, 일간의 기운이 새는 것을 막아야 한다고 한다(财神太衰，而用食伤，虽籍其生财，亦防其泄主).'
-      easy: '재성은 적지만 식상이 있어요. 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.'
-      caution: true
-      remedy: '다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요. 일하는 만큼 쉬는 때도 챙기면 좋아요.'
+      statement: '일간이 강하고, 재성이 1글자 이하이며 식상이 있다. 『命理約言』 「看偏正財法」은 일간이 강하면 재를 도와야 한다고 하고(日干强，则当扶财), 재가 너무 약하면 식상을 써서 재를 낳게 하되 일간의 기운이 새는 것을 막아야 한다고 한다(财神太衰，而用食伤，虽籍其生财，亦防其泄主). 일간이 강해 새는 걱정은 적다. 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재성은 적지만 식상(솜씨·표현의 기운)이 있고 내 기운도 강해요. 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.'
       tags: [wealth, ten-gods]
     sources:
-      - { id: DV-D31, locator: '卷一 「看偏正財法」: 财神太衰，而用食伤，虽籍其生财，亦防其泄主' }
+      - {
+          id: DV-D31,
+          locator: '卷一 「看偏正財法」: 日干强，则当扶财 · 财神太衰，而用食伤，虽籍其生财，亦防其泄主',
+        }
+  - id: wealth-light-output-weak
+    title: '재성이 가볍고 식상이 있으나 일간이 강하지 않다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: lte, value: 1 }
+        - { fact: chart.tenGodGroups.siksang, op: gte, value: 1 }
+        - { fact: chart.dayMaster.strength, op: in, value: [weak, balanced] }
+    then:
+      statement: '재성이 1글자 이하이고 식상이 있지만 일간이 강하지 않다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 한다고 하고(日干弱，则当扶日), 재가 너무 약해 식상을 쓰더라도 일간의 기운이 새는 것을 막아야 한다고 한다(财神太衰，而用食伤，虽籍其生财，亦防其泄主). 그래서 재주로 재물을 낳는다고 바로 읽지 않는다(T7.5 RV-019). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재성은 적고 식상(솜씨·표현의 기운)은 있지만, 내 기운이 넉넉하지 않아요. 옛 책은 이럴 때 재주를 쓰느라 내 힘이 빠지기 쉬워, 먼저 나를 받쳐 주라고 봐요.'
+      caution: true
+      remedy: '일하는 만큼 쉬고 배우는 때를 챙겨 바탕 힘을 기르면 좋아요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - {
+          id: DV-D31,
+          locator: '卷一 「看偏正財法」: 日干弱，则当扶日 · 财神太衰，而用食伤，虽籍其生财，亦防其泄主',
+        }
+  - id: wealth-pair-weak-helped
+    title: '재성이 둘이고 일간이 약하나 비겁이 곁에 있다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: eq, value: 2 }
+        - { fact: chart.tenGodGroups.siksang, op: eq, value: 0 }
+        - { fact: chart.dayMaster.strength, op: eq, value: weak }
+        - { fact: chart.tenGodGroups.bigeop, op: gte, value: 1 }
+        - { fact: chart.tenGodGroups.bigeop, op: lte, value: 2 }
+    then:
+      statement: '재성이 2글자이고 식상은 없으며 일간이 약한데, 비겁이 곁에 있다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 한다고 하고(日干弱，则当扶日), 재가 왕할 때 비겁을 쓰는 것은 재를 나누려는 것이 아니라 일간을 돕기 위해서라고 한다(财神太旺，而用比劫，盖爱其助主，非取其分财). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재성(재물의 기운)이 있고 내 기운은 약한 편이지만, 나와 같은 기운이 곁에서 받쳐 줘요. 옛 책은 이럴 때 같은 기운이 나를 도와 재물을 감당하게 한다고 봐요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - {
+          id: DV-D31,
+          locator: '卷一 「看偏正財法」: 日干弱，则当扶日 · 财神太旺，而用比劫，盖爱其助主，非取其分财',
+        }
+  - id: wealth-pair-weak-alone
+    title: '재성이 둘이고 일간이 약하며 받쳐 줄 비겁이 없다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: eq, value: 2 }
+        - { fact: chart.tenGodGroups.siksang, op: eq, value: 0 }
+        - { fact: chart.dayMaster.strength, op: eq, value: weak }
+        - { fact: chart.tenGodGroups.bigeop, op: eq, value: 0 }
+    then:
+      statement: '재성이 2글자이고 식상과 비겁이 없으며 일간이 약하다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 한다고 하고(日干弱，则当扶日), 힘이 약하면 지키기 어렵다고 한다(力微势弱，扃钥何难劫夺乎). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재성(재물의 기운)은 있는데 내 기운이 약하고, 곁에서 받쳐 줄 같은 기운도 없어요. 옛 책은 이럴 때 들어온 재물을 지키기 어렵기 쉽다고 봐요.'
+      caution: true
+      remedy: '감당할 수 있는 만큼만 맡고, 믿을 만한 사람의 도움을 받아 함께 관리하면 좋아요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D31, locator: '卷一 「看偏正財法」: 日干弱，则当扶日 · 力微势弱，扃钥何难劫夺乎' }
+  - id: wealth-output-heavy-weak
+    title: '재성이 둘이고 식상이 많으나 일간이 약하다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: eq, value: 2 }
+        - { fact: chart.tenGodGroups.siksang, op: gte, value: 2 }
+        - { fact: chart.dayMaster.strength, op: eq, value: weak }
+    then:
+      statement: '재성이 2글자이고 식상이 2글자 이상인데 일간이 약하다. 『命理約言』 「看偏正財法」은 일간이 약하면 일간을 도와야 한다고 한다(日干弱，则当扶日). 식상이 재를 낳는 흐름이 있어도 일간이 약하면 그 흐름이 일간의 기운을 빼므로, 먼저 일간을 돕는 쪽으로 읽는다(T7.5 RV-029). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '재주(식상)가 재물(재성)을 낳는 흐름은 있지만, 내 기운이 약해 그 흐름을 감당하기 벅찰 수 있어요. 옛 책은 일간이 약하면 먼저 나를 받쳐 주라고 봐요.'
+      caution: true
+      remedy: '일을 크게 벌이기보다 배우고 쉬며 바탕 힘을 기르면 재물도 오래 가기 쉬워요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D31, locator: '卷一 「看偏正財法」: 日干弱，则当扶日' }
+  - id: wealth-hidden-strong
+    title: '재성·식상이 없고 일간이 강하다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: chart.tenGodGroups.jaeseong, op: eq, value: 0 }
+        - { fact: chart.tenGodGroups.siksang, op: eq, value: 0 }
+        - { fact: chart.dayMaster.strength, op: eq, value: strong }
+    then:
+      statement: '원국 글자에 재성과 식상이 없고 일간이 강하다. 『命理約言』 「看偏正財法」은 일간이 강하면 재를 도와야 한다고 한다(日干强，则当扶财). 원국에 재도 재를 낳는 식상도 없으니, 재는 재성·식상이 들어오는 운에서 본다(T7.5 RV-029). 강약 판단은 학파 설정에 따라 달라질 수 있다.'
+      easy: '원국에는 재성(재물의 기운)과 식상(솜씨·표현의 기운)이 없고, 내 기운은 강해요. 옛 책은 일간이 강하면 재를 북돋아야 한다고 봐요. 재물은 이 기운들이 들어오는 운에서 더 잘 보여요.'
+      tags: [wealth, ten-gods]
+    sources:
+      - { id: DV-D31, locator: '卷一 「看偏正財法」: 日干强，则当扶财' }
   - id: wealth-rivals
     title: '비겁이 많고 재성이 가볍다'
     school: common

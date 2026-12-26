@@ -60,11 +60,15 @@ describe('요청 읽기', () => {
   });
 
   it('학파 차이 문장은 그 주제 카드를 근거로 받는다', () => {
-    const sample = SAMPLES.find((item) =>
-      item.request.topics.some((topic) => topic.sentences.some((s) => s.text === EASY_SCHOOL_TEXT)),
-    );
-    expect(sample).toBeDefined();
-    if (sample !== undefined) expect(parse(sample.request).ok).toBe(true);
+    // T7.5부터 쉬운 모드는 본문에 학파 안내가 있는 적성 문단에 이 문장을 또 붙이지 않아, 표본에 없을 수 있다.
+    // 그래서 첫 주제 끝에 그 주제 카드를 근거로 한 학파 차이 문장을 붙여 받는지 본다
+    const request = firstRequest();
+    const [topic, ...rest] = request.topics;
+    const cardId = topic?.sentences[0]?.cardIds[0];
+    if (topic === undefined || cardId === undefined) throw new Error('표본 문장 없음');
+    const school = { text: EASY_SCHOOL_TEXT, cardIds: [cardId] };
+    const withSchool = { topics: [{ ...topic, sentences: [...topic.sentences, school] }, ...rest] };
+    expect(parse(withSchool).ok).toBe(true);
   });
 
   it('모르는 필드(출생 정보 등)가 끼면 받지 않는다 (NFR-PRIV-03)', () => {

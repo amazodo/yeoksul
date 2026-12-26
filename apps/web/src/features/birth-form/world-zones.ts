@@ -1,3 +1,4 @@
+import type { BirthPlace } from '@yeoksul/engine';
 import type * as WorldTimeZones from '@yeoksul/engine/world-time-zones';
 import { useEffect, useState } from 'react';
 
@@ -30,6 +31,16 @@ export function loadWorldZones(): Promise<WorldZonesModule> {
 /** 이미 받은 해외 시간대 묶음 (입력 검증용, 아직이면 null) */
 export function loadedWorldZones(): WorldZonesModule | null {
   return loaded;
+}
+
+/**
+ * 남반구 출생인지 (고른 시간대 대표 도시의 위도로 본다, T7.5 RV-015).
+ * 해외 입력은 묶음을 받은 뒤에만 통과하므로 결과 화면에서는 묶음이 있다. 없으면 false
+ */
+export function isSouthernBirth(place: BirthPlace): boolean {
+  if (place.region !== 'overseas' || loaded === null) return false;
+  const zone = loaded.findWorldZone(place.zoneId);
+  return zone !== undefined && zone.latitude < 0;
 }
 
 /** 묶음 상태: 받은 묶음, 받는 중, 실패 */

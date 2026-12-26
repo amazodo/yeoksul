@@ -66,10 +66,14 @@ describe('주제별 풀이 재료', () => {
     const notes = [...NATAL_TOPICS, 'year' as const].map((topic) =>
       emptyTopicNote(topic, TOPIC_TITLES[topic]),
     );
-    notes.push(emptyTopicNote('year', '2027년 운'), YEAR_TOPIC_HINT);
+    notes.push(emptyTopicNote('year', '2027년 운', 2027), YEAR_TOPIC_HINT);
     expect(notes.flatMap((note) => checkSentence(note, 'user'))).toEqual([]);
     expect(notes[2]).toContain('재물');
-    expect(notes.at(-2)).toMatch(/^2027년 운에 맞는/);
+    // 비어 있는 것이 좋고 나쁨이 아님을 밝히고 (T7.5 RV-025), 운은 그해 들어오는 기운을 먼저 적는다 (RV-026)
+    expect(notes[2]).toContain('좋거나 나쁘다는 뜻은 아니에요');
+    expect(notes.at(-2)).toBe(
+      '2027년에 들어오는 세운 丁未의 천간은 화(火), 지지는 토(土) 기운이에요. 2027년 운에는 이 사주에 따로 짚을 규칙 카드가 맞지 않아 풀지 않았어요. 좋거나 나쁜 해라는 뜻은 아니에요. 운의 흐름 칸에서 대운·세운과 원국의 관계를 볼 수 있어요.',
+    );
   });
 });
 

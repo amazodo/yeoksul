@@ -120,19 +120,16 @@ describe('같은 뜻 카드 합치기와 보완 문장 (FR-INT-06)', () => {
     expect(flowReading.every((s) => s.cardIds.includes('wealth-light-output'))).toBe(true);
   });
 
-  it('몰린 오행·없는 오행: 두 풀이 뒤에 보완 문장 하나, 상담 안내는 한 번만', () => {
-    const both = (topics: TopicInterpretation[]) =>
-      ['health-element-crowded', 'health-element-missing'].every((id) =>
-        cardIdsIn(topicOf(topics, 'health')).includes(id),
-      );
-    const health = topicOf(assemble(chartWhere(both), 'easy'), 'health');
+  it('몰린 오행: 풀이 뒤에 보완 문장, 상담 안내는 한 번만 (T7.5)', () => {
+    // T7.5(RV-018)에 빈 오행 카드를 강약 카드로 바꾸며 몰림·치우침·중화가 서로 겹치지 않게 했다
+    const crowded = (topics: TopicInterpretation[]) =>
+      cardIdsIn(topicOf(topics, 'health')).includes('health-element-crowded');
+    const health = topicOf(assemble(chartWhere(crowded), 'easy'), 'health');
     expect(health.sentences.map((s) => `${s.role}:${s.cardIds.join('+')}`)).toEqual([
       'reading:health-element-crowded',
       'reading:health-element-crowded',
-      'reading:health-element-missing',
-      'reading:health-element-missing',
-      'remedy:health-element-crowded+health-element-missing',
-      'remedy:health-element-crowded+health-element-missing',
+      'remedy:health-element-crowded',
+      'remedy:health-element-crowded',
     ]);
     const consult = health.sentences.filter((s) => s.text.includes('의료 전문가'));
     expect(consult).toHaveLength(1);
@@ -179,18 +176,32 @@ describe('학파 차이 문장 (FR-INT-07)', () => {
   const run = (profiles: readonly [ProfileFacts, ...ProfileFacts[]], mode: InterpretationMode) =>
     assembleInterpretation({ cards: CARDS, profiles, mode });
 
-  it('다른 프로파일에서 적성 카드가 갈리면 문단 끝에 학파 차이 문장, 갈린 카드 문장에 표시', () => {
+  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 본문의 학파 안내로 갈음한다 (T7.5 RV-028)', () => {
     const easy = topicOf(run([current, changed], 'easy'), 'career');
-    const note = easy.sentences.at(-1);
-    expect(note?.role).toBe('school');
-    expect(note?.text).toBe('학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.');
-    expect(note?.cardIds).toHaveLength(2);
+    expect(easy.sentences.filter((sentence) => sentence.role === 'school')).toEqual([]);
+    expect(easy.sentences.some((sentence) => sentence.text.includes('학파'))).toBe(true);
     const readings = easy.sentences.filter((sentence) => sentence.role === 'reading');
     expect(readings.every((sentence) => sentence.schoolDependent)).toBe(true);
     const expert = topicOf(run([current, changed], 'expert'), 'career').sentences.at(-1);
     expect(expert?.text).toMatch(
       /^견줄 프로파일 설정에서는 「.+」 카드가 더 맞고 「.+」 카드는 맞지 않는다\.$/u,
     );
+  });
+
+  it('본문에 학파 안내가 없는 주제는 쉬운 모드도 문단 끝에 학파 차이 문장을 붙인다', () => {
+    const strength =
+      current.natal['chart.dayMaster.strength'] === 'balanced' ? 'strong' : 'balanced';
+    const other: ProfileFacts = {
+      ...changed,
+      natal: { ...current.natal, 'chart.dayMaster.strength': strength },
+    };
+    const notes = run([current, other], 'easy')
+      .map((topic) => topic.sentences.at(-1))
+      .filter((sentence) => sentence?.role === 'school');
+    expect(notes.length).toBeGreaterThan(0);
+    for (const note of notes) {
+      expect(note?.text).toBe('학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.');
+    }
   });
 
   it('프로파일이 하나뿐이거나 카드가 같으면 학파 차이 문장이 없다', () => {
@@ -283,42 +294,42 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       {
         "career": {
           "empty": 0,
-          "maxSentences": 5,
+          "maxSentences": 4,
           "omitted": 0,
-          "school": 4,
+          "school": 0,
         },
         "easyCharacters": {
-          "max": 1446,
-          "mean": 835,
+          "max": 1370,
+          "mean": 856,
         },
         "health": {
-          "empty": 0,
-          "maxSentences": 6,
+          "empty": 42,
+          "maxSentences": 4,
           "omitted": 0,
           "school": 0,
         },
         "personality": {
           "empty": 0,
-          "maxSentences": 7,
-          "omitted": 92,
+          "maxSentences": 8,
+          "omitted": 80,
           "school": 0,
         },
         "relationship": {
-          "empty": 154,
-          "maxSentences": 8,
+          "empty": 170,
+          "maxSentences": 6,
           "omitted": 0,
           "school": 0,
         },
         "wealth": {
-          "empty": 128,
-          "maxSentences": 8,
+          "empty": 58,
+          "maxSentences": 7,
           "omitted": 0,
           "school": 0,
         },
         "year": {
           "empty": 232,
           "maxSentences": 8,
-          "omitted": 106,
+          "omitted": 100,
           "school": 0,
         },
       }

@@ -53,7 +53,9 @@ test('해외 출생 칸 확인: 나라를 고르지 않으면 알리고, 경도�
   await expect(page.getByText('경도는 0~180 사이 숫자로 넣으세요. (예: 74.01)')).toBeVisible();
 });
 
-test('해외 출생 안내: 1970년 이전 합쳐진 시간대, 음력 기준, 남반구 월주', async ({ page }) => {
+test('해외 출생 안내: 1970년 이전 합쳐진 시간대, 음력 기준, 남반구 월주와 조후 (결과 화면까지)', async ({
+  page,
+}) => {
   await page.goto('/');
   await page.getByRole('radiogroup', { name: '달력' }).getByText('음력').click();
   await fillDateTimeSex(page, { ...ENTRY, year: '1965' });
@@ -66,6 +68,12 @@ test('해외 출생 안내: 1970년 이전 합쳐진 시간대, 음력 기준, �
   await page.getByText('당시 표준시 직접 정하기 (전문가)').click();
   await page.getByLabel('당시 표준시').selectOption({ label: 'UTC+10:00 (서머타임 없음)' });
   await expect(page.getByLabel('당시 표준시')).toHaveValue('600');
+  await expect(notes).toContainText('양력 날짜를 알면 양력으로 넣는 것이 가장 정확해요');
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  // 결과 화면도 한국 음력 기준임을 밝히고, 조후는 북반구 계절로 본 값이라고 알린다 (T7.5 RV-015·016)
+  await expect(page.getByText(/음력\(한국 음력 기준\) 1965년/).first()).toBeVisible();
+  await expect(page.locator('[data-yongsin-southern]')).toContainText('북반구 계절');
 });
 
 // 02:59(뉴욕): 전이 전 오프셋이면 지방평균태양시 03:03(寅시), 바뀐 오프셋이면 02:03(丑시)이라 시주가 갈린다

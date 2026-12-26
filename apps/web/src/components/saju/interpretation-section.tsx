@@ -10,9 +10,12 @@ import type { ViewMode } from '@/stores/view-mode-store';
 
 import { InterpretationTopic } from './interpretation-topic';
 
-/** 모드별 머리말 */
+/**
+ * 모드별 머리말. 쉬운 모드는 문단마다 나오는 '옛 책'과 '필요한 기운'·'꺼리는 기운'을 한 번 풀어 둔다
+ * (T7.3 학습자 의견 RV-027·028)
+ */
 const INTRO: Readonly<Record<ViewMode, string>> = {
-  easy: "규칙 카드로 풀이한 문장이에요. 문단마다 '근거 보기'에서 근거 카드와 옛 책 자료를 볼 수 있어요.",
+  easy: "규칙 카드로 풀이한 문장이에요. '옛 책'은 『자평진전』·『적천수』 같은 명리 고전이고, '필요한 기운'은 용신·희신, '꺼리는 기운'은 기신·구신이에요('강약과 용신' 칸). 문단마다 '근거 보기'에서 근거 카드와 옛 책 자료를 볼 수 있어요.",
   expert: '규칙 카드 원문 요약입니다. 문장마다 근거 카드 ID와 자료 ID를 붙였습니다.',
 };
 

@@ -12,6 +12,7 @@ import { Fragment, type ReactNode } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
+import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { describeInput } from '@/features/saju/input-summary';
 import {
   resultSectionLinksOf,
@@ -119,8 +120,10 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       const props = { input, result, mode, now, currentYear, year };
       return <InterpretationSection {...props} />;
     }
-    case 'yongsin':
-      return <YongsinSection result={result} analysis={analysis} mode={mode} />;
+    case 'yongsin': {
+      const southern = isSouthernBirth(input.place);
+      return <YongsinSection {...{ result, analysis, mode, southern }} />;
+    }
     case 'luck':
       return <LuckSection {...{ input, result, analysis, mode, timeline }} />;
     case 'reading':

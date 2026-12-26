@@ -249,7 +249,7 @@ describe('올해 운 카드 (T5.5): 2026-12-25 기준 올해·내년', () => {
     };
     const roleFree = [
       'year-handover',
-      'year-relationship-day-clash',
+      'year-relationship-day-clash-neutral',
       'year-relationship-combination',
       'year-health-crowded',
       'year-health-fills',
@@ -274,7 +274,7 @@ describe('올해 운 카드 (T5.5): 2026-12-25 기준 올해·내년', () => {
         "2032 壬子: ",
         "2033 癸丑: ",
         "2034 甲寅: year-handover",
-        "2035 乙卯: year-relationship-day-clash",
+        "2035 乙卯: year-relationship-day-clash-neutral",
       ]
     `);
   });

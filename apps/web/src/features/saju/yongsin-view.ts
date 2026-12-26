@@ -124,11 +124,16 @@ export function strengthSentence(strength: StrengthAnalysis): string {
   return `${subject} ${STRENGTH_LEVEL_LABELS[strength.level]}한 편입니다 (돕는 힘 ${ratio}).`;
 }
 
+/** 종아로 보였지만 재성이 없는 보류의 덧붙임 (「顺局」 必要局中有财 계열, T7.3 RV-012) */
+const JONGA_NO_WEALTH_NOTE = ' 다만 재성이 없어 종아격인지는 분명하지 않습니다.';
+
 /** 억부 한 문장: 용신·희신·기신(경계면 잠정), 또는 보류 이유 */
 export function eokbuSentence(eokbu: EokbuJudgment): string {
   if (eokbu.status === 'held') {
     const names = eokbu.special.map(specialStructureLabel);
-    return `${[...new Set(names)].join('·')} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.`;
+    const jonga = eokbu.special.some((item) => item.kind === 'jonga');
+    const note = jonga && eokbu.groupScores.jaeseong === 0 ? JONGA_NO_WEALTH_NOTE : '';
+    return `${[...new Set(names)].join('·')} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.${note}`;
   }
   if (eokbu.status === 'undecided') return '그래서 억부 용신은 정하지 않습니다.';
   const phrase = (role: YongsinRole) => {

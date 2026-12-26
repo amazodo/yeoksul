@@ -249,17 +249,23 @@ function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {
     .filter((diff) => diff.added.length > 0 || diff.removed.length > 0);
 }
 
-/** 학파 차이 문장 (FR-INT-07). 근거는 프로파일에 따라 갈린 카드다 */
+/**
+ * 학파 차이 문장 (FR-INT-07). 근거는 프로파일에 따라 갈린 카드다.
+ * 쉬운 모드는 본문에 이미 학파 안내가 있으면(격국 카드) 같은 뜻의 문장을 또 붙이지 않는다 (T7.5 RV-028)
+ */
 function schoolSentences(
   diffs: ReturnType<typeof profileDiffs>,
   mode: InterpretationMode,
+  body: readonly InterpretationSentence[],
 ): InterpretationSentence[] {
   const lines = diffs.map((diff) => ({
     text: expertSchoolText(diff.title, diff.added, diff.removed),
     cards: [...diff.removed, ...diff.added],
   }));
   if (mode === 'easy' && lines.length > 0) {
-    lines.splice(0, lines.length, { text: EASY_SCHOOL_TEXT, cards: lines.flatMap((l) => l.cards) });
+    const told = body.some((sentence) => sentence.text.includes('학파'));
+    const easy = { text: EASY_SCHOOL_TEXT, cards: lines.flatMap((l) => l.cards) };
+    lines.splice(0, lines.length, ...(told ? [] : [easy]));
   }
   const none = new Set<string>();
   return lines
@@ -280,7 +286,7 @@ function topicOf(request: TopicRequest, mode: InterpretationMode): TopicInterpre
     topic: request.topic,
     title: TOPIC_TITLES[request.topic],
     year: request.year,
-    sentences: [...sentences, ...schoolSentences(diffs, mode)],
+    sentences: [...sentences, ...schoolSentences(diffs, mode, sentences)],
     omittedCardIds,
   };
 }

@@ -103,6 +103,15 @@ function YearHint() {
   );
 }
 
+/** 맞는 카드가 없는 주제의 안내 (운 문단은 그해 들어오는 기운을 먼저 적는다, T7.5) */
+function EmptyTopicNote({ topic, label }: { topic: DisplayTopic; label: string }) {
+  return (
+    <p className="text-sm text-muted-foreground">
+      {emptyTopicNote(topic.topic, label, topic.year)}
+    </p>
+  );
+}
+
 /**
  * 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1).
  * 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2)
@@ -128,9 +137,7 @@ export function InterpretationTopic(props: {
       <h3 id={headingId} className="text-sm font-semibold">
         {topicHeadingOf(topic, currentYear)}
       </h3>
-      {empty && (
-        <p className="text-sm text-muted-foreground">{emptyTopicNote(topic.topic, label)}</p>
-      )}
+      {empty && <EmptyTopicNote topic={topic} label={label} />}
       {!empty && mode === 'easy' && <EasyTopic topic={topic} />}
       {!empty && mode === 'expert' && <ExpertTopic topic={topic} label={label} />}
       {topic.topic === 'year' && <YearHint />}
