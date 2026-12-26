@@ -864,6 +864,7 @@ ROADMAP Phase 6의 산출물은 결과 화면 전체(쉬운/전문가 모드), �
   - 접속: 평소에는 같은 Wi-Fi로 개발 PC에, 마지막 확인(공유 시트 포함)은 보호된 미리보기 배포로 한다. 배포처·계정·약관은 사용자가 정한다
   - 데스크톱 Chrome·Edge·Safari 최신, 에뮬레이션 e2e(`web:e2e:devices`)는 그대로 돌린다
 - 완료 조건: 실기기 확인 기록, 한자 깨짐 0건 (NFR-WEB-03), 모바일 LCP 2.5초 이하 (NFR-WEB-04)
+- 결과: ✅ 완료 — 사용자 아이폰 Safari·안드로이드 Chrome으로 배포 주소(Vercel)에서 점검표 A~F 모두 확인. 안드로이드에서 이미지 만들기가 실패해(Fallback 글꼴 local("Times New Roman")이 없어 글꼴 받기 실패) 첫 웹폰트만 받고 글꼴 실패에도 그리게 고침. 데스크톱 Chrome·Edge·WebKit e2e와 배포 주소 점검(e2e 194개) 설정을 더함. 한자 깨짐 0건, 모바일 LCP 로컬 `/` 1,436ms·배포 주소 최대 1,868ms. 같은 Wi-Fi 방법은 PC가 공인 주소라 쓰지 않음 ([T6.7](tasks/T6.7-browser-device-check.md))
 
 **T6.8 M6 통합 검증·회고**
 - 작업: M6 기준을 확인하고 회고한 뒤 이 PLAN에 Phase 7 TASK를 추가한다.
