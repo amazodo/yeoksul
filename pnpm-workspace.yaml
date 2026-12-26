@@ -5,3 +5,7 @@ packages:
 # 설치 스크립트를 실행하지 않는 의존성 (esbuild는 미리 빌드된 바이너리로 동작한다)
 allowBuilds:
   esbuild: false
+
+# 보안 패치 (T6.6): next가 품은 postcss 8.4.x의 취약점 4건 (sourceMappingURL 파일 읽기, </style> 출력)
+overrides:
+  next>postcss: ^8.5.23
