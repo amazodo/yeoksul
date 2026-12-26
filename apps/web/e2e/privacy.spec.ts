@@ -13,7 +13,7 @@ import { expect, test, type Page, type Request } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 
-import { fillBirth, fillDateTimeSex, jsonKeys, switchMode } from './helpers';
+import { fillBirth, fillDateTimeSex, jsonKeys, switchMode, waitForHydration } from './helpers';
 
 /** 국내 입력(helpers의 1990-05-15 14:30 서울 종로)이 새면 보이는 글 */
 const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
@@ -242,18 +242,53 @@ function serverOnlyHits(label: string, text: string): string[] {
   );
 }
 
-test('브라우저 묶음(.next/static 전부)과 화면 HTML에 서버 키·서버 환경 변수 이름이 없다 (NFR-PRIV-05)', async ({
-  request,
+/** 배포 주소를 점검하는 중인지 (그때는 로컬 빌드 폴더가 그 배포와 같다는 보장이 없다) */
+const REMOTE = (process.env.E2E_BASE_URL ?? '') !== '';
+
+/** 화면을 돌며 받은 HTML·JS·CSS·데이터 본문을 모은다: 첫 화면, 해외 칸(따로 받는 묶음), 결과, 이미지 */
+async function servedTexts(page: Page): Promise<Map<string, string>> {
+  const texts = new Map<string, string>();
+  const pending: Promise<void>[] = [];
+  page.on('response', (response) => {
+    const type = response.request().resourceType();
+    if (!['document', 'script', 'stylesheet', 'fetch'].includes(type)) return;
+    const name = new URL(response.url()).pathname;
+    pending.push(
+      response.text().then(
+        (text) => void texts.set(name, text),
+        () => undefined,
+      ),
+    );
+  });
+  await stubRefine(page);
+  await page.goto('/');
+  await waitForHydration(page);
+  await page.getByRole('radiogroup', { name: '출생지 지역' }).getByText('해외').click();
+  await expect(page.getByLabel('나라')).toBeVisible();
+  await page.goto('/');
+  await waitForHydration(page);
+  await fillBirth(page);
+  await submitAndRefine(page);
+  await switchMode(page, '전문가 모드');
+  await saveShareImage(page, false);
+  await Promise.all(pending);
+  return texts;
+}
+
+test('브라우저로 가는 파일(HTML·JS·CSS, 로컬은 .next/static 전부)에 서버 키·서버 환경 변수 이름이 없다 (NFR-PRIV-05)', async ({
+  page,
 }) => {
-  // e2e 서버는 .env.local을 읽는 같은 빌드다: 키가 묶음에 들어갔다면 여기서 보인다
-  const root = path.dirname(test.info().config.configFile ?? '');
-  const files = filesUnder(path.join(root, '.next', 'static'));
-  expect(files.length).toBeGreaterThan(20);
-  const hits = files.flatMap((file) =>
-    serverOnlyHits(path.relative(root, file), readFileSync(file, 'latin1')),
-  );
-  for (const target of ['/', '/saju']) {
-    hits.push(...serverOnlyHits(target, await (await request.get(target)).text()));
+  const texts = await servedTexts(page);
+  expect(texts.size).toBeGreaterThan(10);
+  const hits = [...texts].flatMap(([name, text]) => serverOnlyHits(name, text));
+  if (!REMOTE) {
+    // 로컬 e2e 서버는 .env.local을 읽는 같은 빌드다: 받지 않은 조각까지 본다
+    const root = path.dirname(test.info().config.configFile ?? '');
+    const files = filesUnder(path.join(root, '.next', 'static'));
+    expect(files.length).toBeGreaterThan(20);
+    for (const file of files) {
+      hits.push(...serverOnlyHits(path.relative(root, file), readFileSync(file, 'latin1')));
+    }
   }
   expect(hits).toEqual([]);
 });
@@ -272,8 +307,8 @@ test('보안 머리글: 다른 사이트로 주소를 보내지 않고, 틀 안�
     expect(headers['permissions-policy']).toContain('geolocation=()');
     expect(headers['x-powered-by']).toBeUndefined();
   }
-  // AI 다듬기 응답은 캐시에 남지 않는다 (e2e 서버는 AI를 꺼 둔다)
+  // AI 다듬기 응답은 캐시에 남지 않는다. 빈 본문이라 AI를 켠 서버도 Claude를 부르지 않고 거절한다
   const api = await request.post(REFINE_PATH, { data: {} });
-  expect(api.status()).toBe(503);
+  expect(api.ok()).toBe(false);
   expect(api.headers()['cache-control']).toBe('no-store');
 });
