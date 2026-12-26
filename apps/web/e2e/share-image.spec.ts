@@ -166,3 +166,54 @@ test('공유 시트를 닫으면 실패 안내를 보이지 않는다', async ({
     .toBe('aborted');
   await expect(section.getByText('공유하지 못했어요')).toHaveCount(0);
 });
+
+test('안드로이드처럼 Fallback 글꼴(기기의 Times New Roman)이 없는 기기에서도 이미지를 만든다 (T6.7)', async ({
+  page,
+  browserName,
+}) => {
+  await stubShare(page, 'none');
+  // next/font의 Fallback 글꼴은 local("Times New Roman")이다. 그 글꼴이 없는 기기처럼 받을 수 없는 기기 글꼴을 같은 이름으로 더한다
+  await page.addInitScript(() => {
+    for (const family of ['Noto Serif KR Fallback', 'Noto Serif TC Fallback']) {
+      document.fonts.add(new FontFace(family, 'local("No Such Device Font")'));
+    }
+  });
+  const section = await openShare(page);
+  // 흉내가 맞는지: Chrome 계열은 글꼴 목록 전체로 받으면 실패한다 (고치기 전 코드가 하던 일).
+  // WebKit은 기기 글꼴 하나를 못 찾아도 받기를 실패로 끝내지 않아 이 확인만 Chromium에서 한다
+  const listLoad = await page.evaluate(() =>
+    document.fonts.load('400 120px "Noto Serif KR","Noto Serif KR Fallback"', '甲').then(
+      () => 'ok',
+      () => 'rejected',
+    ),
+  );
+  if (browserName === 'chromium') expect(listLoad).toBe('rejected');
+  expect((await makeImage(page)).others).toEqual([]);
+  await expect(section.getByRole('img')).toBeVisible();
+});
+
+test('글꼴 조각을 받지 못해도(망이 끊김) 이미 받은 글꼴과 기기 글꼴로 이미지를 만든다', async ({
+  page,
+}) => {
+  await stubShare(page, 'none');
+  await page.route('**/_next/static/media/*.woff2', (route) => route.abort());
+  const section = await openShare(page);
+  await makeImage(page);
+  await expect(section.getByRole('img')).toBeVisible();
+});
+
+test('그래도 만들지 못하면 어느 단계인지 안내에 붙인다 (PNG 만들기 실패)', async ({ page }) => {
+  await stubShare(page, 'none');
+  await page.addInitScript(() => {
+    HTMLCanvasElement.prototype.toBlob = function (callback: BlobCallback) {
+      callback(null);
+    };
+  });
+  const section = await openShare(page);
+  await section.getByRole('button', { name: '이미지 만들기' }).click();
+  await expect(section).toHaveAttribute('data-share', 'error');
+  await expect(section).toHaveAttribute('data-share-error', 'png');
+  await expect(
+    section.getByText('이미지를 만들지 못했어요. 다시 눌러 주세요. (PNG 만들기 실패)'),
+  ).toBeVisible();
+});
