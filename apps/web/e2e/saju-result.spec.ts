@@ -285,6 +285,30 @@ test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하�
   await expect(panel.getByRole('button', { name: '기본값으로' })).toBeDisabled();
 });
 
+test('관계 풀이의 배우자 별: 기본 켬이면 여명 관성 카드가 나오고, 계산 설정에서 끄면 일지 카드만 남는다 (T8.4)', async ({
+  page,
+}) => {
+  await refineDisabled(page);
+  // 1986-07-04 18:00 여 종로: 丙寅 甲午 己酉 癸酉. 관성 甲이 투출하고 寅에 뿌리를 둔다
+  await openResult(page, { ...SAMPLE_ENTRY, year: '1986', month: '7', day: '4', time: '18:00' });
+  await switchMode(page, '전문가 모드');
+  const section = page.getByRole('region', { name: '주제별 풀이' });
+  const starCard = section.getByText(/카드 relationship-spouse-star-officer-favorable/).first();
+  await expect(starCard).toBeVisible();
+  const panel = page.getByRole('region', { name: '계산 설정' });
+  await panel.getByRole('radiogroup', { name: '관계 풀이의 배우자 별' }).getByText('끔').click();
+  await expect(section.getByText(/카드 relationship-spouse-star/)).toHaveCount(0);
+  await expect(
+    section.getByText(/카드 relationship-spouse-palace-unfavorable/).first(),
+  ).toBeVisible();
+  await expect(page.locator('[data-settings-differ]')).toHaveAttribute(
+    'data-settings-differ',
+    'true',
+  );
+  await panel.getByRole('button', { name: '기본값으로' }).click();
+  await expect(starCard).toBeVisible();
+});
+
 /** 1985-02-03 12:00 서울 종로구: 중화(경계)이고 戊癸 화기라 억부 용신을 보류하는 명조 */
 const BOUNDARY_HELD: BirthEntry = {
   ...SAMPLE_ENTRY,

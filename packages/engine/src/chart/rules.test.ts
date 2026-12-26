@@ -44,6 +44,8 @@ describe('chartFacts: 규칙 카드 사실 값 (T2.8)', () => {
       'chart.dayBranch.tenGod': 'jeongin',
       'chart.dayBranch.role': 'hansin',
       'chart.dayBranch.clashed': false,
+      'chart.spouseStar.kind': 'none',
+      'chart.spouseStar.role': 'none',
       // 寅월 녹왕 5 + 亥 장생 2.5 + 辰 여기 1.5 = 9 대 庚·戊·庚 3 + 申 2 + 辰 2 = 7 → 0.5625
       'chart.dayMaster.strength': 'strong',
       // 억부는 비겁이 센 신강이라 금(관성), 조후(乙 寅월)는 丙: 화는 억부의 구신이라 부딪힘 (T3.8)

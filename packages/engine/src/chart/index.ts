@@ -1,6 +1,7 @@
 export * from './analyze';
 export * from './element-distribution';
 export * from './facts';
+export * from './spouse-star';
 export * from './rule-match';
 export * from './judgment-match';
 export * from './structure-match';

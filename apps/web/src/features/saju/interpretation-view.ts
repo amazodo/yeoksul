@@ -114,18 +114,23 @@ export function yearLuckRequestsOf(
   ];
 }
 
-/** 결과 화면의 주제별 문단 (성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 운). year는 고른 세운 연도 */
+/**
+ * 결과 화면의 주제별 문단 (성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 운). year는 고른 세운 연도.
+ * spouseStar가 켜져 있으면 관계 풀이에 성별로 배우자 별을 읽는다 (T8.4, 계산 설정)
+ */
 export function interpretationOf(
   input: BirthInput,
   result: CalculationResult,
   now: UtcInstant,
   mode: InterpretationMode,
   year?: number,
+  spouseStar = true,
 ): TopicInterpretation[] {
   const years = yearLuckRequestsOf(input, now, year);
   const current = getSchoolProfile(result.options.profileId);
+  const sex = spouseStar ? input.sex : null;
   const factsOf = (profile: typeof current) =>
-    profileFactsOf(result.pillars, profile, years, result.monthTiming);
+    profileFactsOf(result.pillars, profile, years, result.monthTiming, sex);
   const others = listSchoolProfiles().filter((profile) => profile.id !== current.id);
   return assembleInterpretation({
     cards: CARDS,

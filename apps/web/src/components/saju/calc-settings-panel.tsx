@@ -30,6 +30,12 @@ const SOLAR_CHOICES = TRUE_SOLAR_TIME_CHOICES.map((value) => ({
   label: TRUE_SOLAR_TIME_LABELS[value],
 }));
 
+/** 배우자 별 켬·끔 단추 */
+const SPOUSE_STAR_CHOICES = [
+  { value: 'on', label: '켬' },
+  { value: 'off', label: '끔' },
+] as const;
+
 /** 설정 한 줄: 이름, 고르는 단추, 설명 */
 function SettingRow({ title, children }: { title: string; children: ReactNode }) {
   return (
@@ -104,9 +110,32 @@ function TimeRuleRows() {
   );
 }
 
+/** 관계 풀이의 배우자 별 켬·끔과 전제 안내 (T8.4, v1.1 결정 P2) */
+function SpouseStarRow() {
+  const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
+  const setSpouseStar = useCalcSettingsStore((state) => state.setSpouseStar);
+  return (
+    <SettingRow title="관계 풀이의 배우자 별">
+      <SettingChoices
+        name="spouse-star"
+        label="관계 풀이의 배우자 별"
+        choices={SPOUSE_STAR_CHOICES}
+        value={spouseStar ? 'on' : 'off'}
+        onChange={(value) => {
+          setSpouseStar(value === 'on');
+        }}
+      />
+      <p className="text-xs leading-relaxed text-muted-foreground">
+        켜면 입력한 성별로 옛 책의 배우자 별(남자 사주는 재성, 여자 사주는 관성)을 함께 봅니다.
+        성별과 이성 배우자를 전제로 한 옛 규칙입니다. 끄면 배우자 자리(일지)만 봅니다.
+      </p>
+    </SettingRow>
+  );
+}
+
 /**
- * 계산 설정 패널 (전문가 모드, T2.6): 학파 프로파일, 자시 처리, 진태양시.
- * 바꾸면 입력 스토어가 같은 사주를 그 자리에서 다시 계산한다.
+ * 계산 설정 패널 (전문가 모드, T2.6): 학파 프로파일, 자시 처리, 진태양시, 관계 풀이의 배우자 별(T8.4).
+ * 바꾸면 입력 스토어가 같은 사주를 그 자리에서 다시 계산한다(배우자 별은 풀이만 다시 고른다).
  */
 export function CalcSettingsPanel() {
   return (
@@ -116,6 +145,7 @@ export function CalcSettingsPanel() {
       </h2>
       <ProfileRow />
       <TimeRuleRows />
+      <SpouseStarRow />
       <ResetRow />
     </section>
   );

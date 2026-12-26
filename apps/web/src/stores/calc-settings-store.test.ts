@@ -70,7 +70,12 @@ describe('계산 설정 → 엔진 옵션 (T2.6)', () => {
   it('덮어쓰지 않은 항목은 빼서 프로파일 값을 쓰게 한다', () => {
     expect(calculationOptionsOf(DEFAULT_CALC_SETTINGS)).toEqual({ profileId: 'default' });
     expect(
-      calculationOptionsOf({ profileId: 'saryeong', jasiRule: 'yaJasi', trueSolarTime: 'off' }),
+      calculationOptionsOf({
+        profileId: 'saryeong',
+        jasiRule: 'yaJasi',
+        trueSolarTime: 'off',
+        spouseStar: false,
+      }),
     ).toEqual({ profileId: 'saryeong', jasiRule: 'yaJasi', trueSolarTime: 'off' });
   });
 
@@ -84,7 +89,10 @@ describe('계산 설정 → 엔진 옵션 (T2.6)', () => {
       profileId: 'saryeong',
       jasiRule: 'yaJasi',
       trueSolarTime: null,
+      spouseStar: true,
     });
+    expect(sanitizeCalcSettings({ spouseStar: false }).spouseStar).toBe(false);
+    expect(sanitizeCalcSettings({ spouseStar: 'no' }).spouseStar).toBe(true);
   });
 });
 
@@ -107,10 +115,20 @@ describe('계산 설정 스토어 (T2.6)', () => {
     });
   });
 
+  it('배우자 별을 끄면 기본 설정과 달라지고, 프로파일을 바꿔도 그대로다 (T8.4)', () => {
+    const store = useCalcSettingsStore.getState();
+    store.setSpouseStar(false);
+    expect(isDefaultCalcSettings(useCalcSettingsStore.getState())).toBe(false);
+    store.setProfile('saryeong');
+    expect(useCalcSettingsStore.getState().spouseStar).toBe(false);
+    store.reset();
+    expect(useCalcSettingsStore.getState().spouseStar).toBe(true);
+  });
+
   it('계산 설정만 브라우저에 기억하고, 읽을 때 값을 확인한다', async () => {
     useCalcSettingsStore.getState().setTrueSolarTime('off');
     expect(JSON.parse(memory.get(CALC_SETTINGS_STORAGE_KEY) ?? '{}')).toEqual({
-      state: { profileId: 'default', jasiRule: null, trueSolarTime: 'off' },
+      state: { profileId: 'default', jasiRule: null, trueSolarTime: 'off', spouseStar: true },
       version: 0,
     });
     memory.set(
@@ -160,6 +178,12 @@ describe('설정을 바꾸면 같은 입력을 다시 계산한다 (옵션별 �
       profileTitle: '기본 프로파일',
       timeRules: '자시 정자시 · 진태양시 경도 보정',
       differsFromDefault: false,
+    });
+    // 배우자 별을 끄면 계산은 같고 적용 설정 줄에만 덧붙는다 (T8.4)
+    expect(appliedSettings(shownResult().options, false)).toEqual({
+      profileTitle: '기본 프로파일',
+      timeRules: '자시 정자시 · 진태양시 경도 보정 · 관계 풀이 배우자 별 끔',
+      differsFromDefault: true,
     });
   });
 });

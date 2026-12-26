@@ -6,6 +6,7 @@ import { useMemo } from 'react';
 import { withPickedYear } from '@/features/refine/display';
 import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
 import { interpretationOf } from '@/features/saju/interpretation-view';
+import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 import { InterpretationTopic } from './interpretation-topic';
@@ -49,16 +50,17 @@ interface SectionProps {
  */
 function useShownTopics(props: SectionProps): RefinedTopics {
   const { input, result, mode, now, currentYear, year } = props;
+  const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
   const base = useMemo(
-    () => interpretationOf(input, result, now, mode, currentYear ?? undefined),
-    [input, result, now, mode, currentYear],
+    () => interpretationOf(input, result, now, mode, currentYear ?? undefined, spouseStar),
+    [input, result, now, mode, currentYear, spouseStar],
   );
   const picked = useMemo(
     () =>
       year === null || year === currentYear
         ? null
-        : interpretationOf(input, result, now, mode, year),
-    [input, result, now, mode, currentYear, year],
+        : interpretationOf(input, result, now, mode, year, spouseStar),
+    [input, result, now, mode, currentYear, year, spouseStar],
   );
   const refined = useRefinedTopics(base, mode === 'easy');
   return picked === null ? refined : { ...refined, topics: withPickedYear(refined.topics, picked) };

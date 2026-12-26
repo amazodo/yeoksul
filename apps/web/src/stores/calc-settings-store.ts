@@ -15,11 +15,15 @@ export const JASI_RULE_CHOICES: readonly JasiRule[] = ['jeongJasi', 'yaJasi'];
 /** 고를 수 있는 진태양시 처리 (PRD 6.1) */
 export const TRUE_SOLAR_TIME_CHOICES: readonly TrueSolarTimeMode[] = ['longitude', 'off'];
 
-/** 계산 설정: 학파 프로파일과, 그 위에 덮어쓴 자시·진태양시 (null이면 프로파일 값을 따른다) */
+/**
+ * 계산 설정: 학파 프로파일과, 그 위에 덮어쓴 자시·진태양시 (null이면 프로파일 값을 따른다).
+ * spouseStar는 관계 풀이에 배우자 별(성별)을 쓸지다 (T8.4, v1.1 결정 P2: 기본 켬)
+ */
 export interface CalcSettings {
   readonly profileId: string;
   readonly jasiRule: JasiRule | null;
   readonly trueSolarTime: TrueSolarTimeMode | null;
+  readonly spouseStar: boolean;
 }
 
 /** 처음 설정: 기본 프로파일, 덮어쓰기 없음 */
@@ -27,6 +31,7 @@ export const DEFAULT_CALC_SETTINGS: CalcSettings = {
   profileId: DEFAULT_SCHOOL_PROFILE_ID,
   jasiRule: null,
   trueSolarTime: null,
+  spouseStar: true,
 };
 
 /** 브라우저 저장소 키 (계산 설정만 저장하고 사주 정보는 저장하지 않는다, T2.6) */
@@ -38,6 +43,7 @@ interface CalcSettingsState extends CalcSettings {
   readonly setProfile: (profileId: string) => void;
   readonly setJasiRule: (jasiRule: JasiRule) => void;
   readonly setTrueSolarTime: (trueSolarTime: TrueSolarTimeMode) => void;
+  readonly setSpouseStar: (spouseStar: boolean) => void;
   readonly reset: () => void;
 }
 
@@ -55,7 +61,8 @@ export function isDefaultCalcSettings(settings: CalcSettings): boolean {
   return (
     settings.profileId === DEFAULT_SCHOOL_PROFILE_ID &&
     settings.jasiRule === null &&
-    settings.trueSolarTime === null
+    settings.trueSolarTime === null &&
+    settings.spouseStar
   );
 }
 
@@ -81,6 +88,7 @@ export function sanitizeCalcSettings(value: unknown): CalcSettings {
     profileId: oneOf(profileIds, record.profileId) ?? DEFAULT_SCHOOL_PROFILE_ID,
     jasiRule: oneOf(JASI_RULE_CHOICES, record.jasiRule),
     trueSolarTime: oneOf(TRUE_SOLAR_TIME_CHOICES, record.trueSolarTime),
+    spouseStar: typeof record.spouseStar === 'boolean' ? record.spouseStar : true,
   };
 }
 
@@ -103,6 +111,9 @@ export const useCalcSettingsStore = create<CalcSettingsState>()(
         const profile = getSchoolProfile(get().profileId);
         set({ trueSolarTime: overrideOf(trueSolarTime, profile.settings.trueSolarTime) });
       },
+      setSpouseStar: (spouseStar) => {
+        set({ spouseStar });
+      },
       reset: () => {
         set(DEFAULT_CALC_SETTINGS);
       },
@@ -110,10 +121,11 @@ export const useCalcSettingsStore = create<CalcSettingsState>()(
     {
       name: CALC_SETTINGS_STORAGE_KEY,
       storage: createJSONStorage(() => localStorage),
-      partialize: ({ profileId, jasiRule, trueSolarTime }) => ({
+      partialize: ({ profileId, jasiRule, trueSolarTime, spouseStar }) => ({
         profileId,
         jasiRule,
         trueSolarTime,
+        spouseStar,
       }),
       merge: (persisted, current) => ({ ...current, ...sanitizeCalcSettings(persisted) }),
       skipHydration: true,

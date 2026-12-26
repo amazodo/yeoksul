@@ -44,6 +44,28 @@ export const PRE_REVIEW_COMPARISON = {
   special: PRE_REVIEW_SPECIAL,
 } as const;
 
+/** 용신·강약·특수 구조 설정을 T7.4 이전 기본값으로 */
+function preReviewSettings(
+  settings: SchoolProfileDocument['settings'],
+): SchoolProfileDocument['settings'] {
+  return {
+    ...settings,
+    yongsin: { ...settings.yongsin, diseaseHuisin: 'keep', balanced: 'hold', borderOutput: 'keep' },
+    strength: {
+      ...settings.strength,
+      border: PRE_REVIEW_BORDER,
+      roots: 'basic',
+      combinations: 'none',
+    },
+    special: {
+      ...settings.special,
+      falseFollow: false,
+      jeonwang: 'basic',
+      jeonwangYongsin: 'hold',
+    },
+  };
+}
+
 /** 프로파일의 용신·강약·특수 구조 설정과 판단 표 변형을 T7.4 이전 기본값으로 되돌린다 (계산 표·시각 설정은 그대로) */
 export function preReviewProfile(
   profile: SchoolProfileDocument = getSchoolProfile(),
@@ -51,27 +73,7 @@ export function preReviewProfile(
   const { settings, tableVariants } = profile;
   return {
     ...profile,
-    settings: {
-      ...settings,
-      yongsin: {
-        ...settings.yongsin,
-        diseaseHuisin: 'keep',
-        balanced: 'hold',
-        borderOutput: 'keep',
-      },
-      strength: {
-        ...settings.strength,
-        border: PRE_REVIEW_BORDER,
-        roots: 'basic',
-        combinations: 'none',
-      },
-      special: {
-        ...settings.special,
-        falseFollow: false,
-        jeonwang: 'basic',
-        jeonwangYongsin: 'hold',
-      },
-    },
+    settings: preReviewSettings(settings),
     tableVariants: {
       ...tableVariants,
       'yongsin-roles': PRE_REVIEW_ROLES.variant,

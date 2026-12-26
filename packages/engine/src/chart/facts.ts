@@ -11,11 +11,14 @@ import {
 
 import { branchAttributes, stemAttributes } from '../ganji/attributes';
 import { tenGodGroupOf } from '../ganji/ten-gods';
+import type { Sex } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import type { ChartAnalysis } from './analyze';
 import { elementDistribution } from './element-distribution';
+import { elementOfGroup } from './eokbu-yongsin';
 import { gyeokguk, type GyeokgukResult } from './gyeokguk';
 import type { EokbuJudgment } from './special-structures';
+import { spouseStarOf } from './spouse-star';
 import { analyzeStrength, type StrengthAnalysis } from './strength';
 import { compareYongsin, type YongsinComparison } from './yongsin-comparison';
 
@@ -56,6 +59,14 @@ function dayBranchFacts(analysis: ChartAnalysis, yongsin: YongsinComparison) {
   } as const;
 }
 
+/** 배우자 별 사실 (T8.4): 읽은 별과 그 오행의 억부 역할. 성별을 쓰지 않으면 둘 다 none */
+function spouseStarFacts(analysis: ChartAnalysis, eokbu: EokbuJudgment, sex: Sex | null) {
+  const kind = spouseStarOf(analysis, sex);
+  const dayElement = stemAttributes(analysis.dayMaster).element;
+  const role = kind === 'none' ? 'none' : eokbuRoleOf(eokbu, elementOfGroup(dayElement, kind));
+  return { 'chart.spouseStar.kind': kind, 'chart.spouseStar.role': role } as const;
+}
+
 /** 오행별 천간·지지 겉 글자 수 (지장간 제외, 오행 막대의 '천간·지지' 보기와 같다) */
 function elementCounts(pillars: FourPillars): Record<FiveElement, number> {
   const tallies = elementDistribution(pillars);
@@ -73,6 +84,7 @@ function elementCounts(pillars: FourPillars): Record<FiveElement, number> {
  * 일간 강약은 넘긴 결과를 쓰고, 없으면 기본 설정(월지 본기)으로 판단한다 (T3.3).
  * 억부·조후 관계도 넘긴 비교 결과를 쓰고, 없으면 그 강약으로 비교한다 (T3.8).
  * 격국도 넘긴 결과(프로파일의 취격 기준)를 쓰고, 없으면 그 강약과 기본 취격으로 정한다 (T5.3).
+ * 성별을 넘기면 관계 풀이의 배우자 별을 읽고, 넘기지 않으면(null) 일지만 본다 (T8.4).
  */
 export function chartFacts(
   pillars: FourPillars,
@@ -80,6 +92,7 @@ export function chartFacts(
   strength: StrengthAnalysis = analyzeStrength(pillars),
   yongsin: YongsinComparison = compareYongsin(pillars, strength),
   gyeokgukResult: GyeokgukResult = gyeokguk(pillars, strength),
+  sex: Sex | null = null,
 ): RuleFacts {
   const elements = elementCounts(pillars);
   const groups = tenGodGroupCounts(analysis);
@@ -90,6 +103,7 @@ export function chartFacts(
     'chart.yongsin.relation': yongsin.relation,
     'chart.gyeokguk': gyeokgukResult.gyeokguk,
     ...dayBranchFacts(analysis, yongsin),
+    ...spouseStarFacts(analysis, yongsin.eokbu, sex),
     ...(Object.fromEntries(
       FIVE_ELEMENTS.map((element) => [`chart.elements.${element}`, elements[element]]),
     ) as Record<`chart.elements.${FiveElement}`, number>),

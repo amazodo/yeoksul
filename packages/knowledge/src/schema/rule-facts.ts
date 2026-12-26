@@ -23,6 +23,13 @@ export const CHART_TEN_GOD_CHARACTER_COUNT = CHART_CHARACTER_COUNT - 1;
 export const LUCK_ROLES = [...YONGSIN_ROLES, 'none'] as const;
 export type LuckRole = (typeof LUCK_ROLES)[number];
 
+/**
+ * 관계 풀이에서 읽은 배우자 별 (T8.4, RV-030·044). 남명은 재성, 여명은 관성이 明順일 때만 읽는다.
+ * 성별을 쓰지 않거나(계산 설정에서 끔) 별을 읽지 않으면 none
+ */
+export const SPOUSE_STAR_KINDS = ['none', 'jaeseong', 'gwanseong'] as const;
+export type SpouseStarKind = (typeof SPOUSE_STAR_KINDS)[number];
+
 /** 오행이 몰렸다고 보는 원국 글자 수 (T5.4 건강 관리 카드 health-element-crowded와 같다) */
 export const CROWDED_ELEMENT_COUNT = 4;
 
@@ -60,6 +67,8 @@ export type RuleFactName =
   | 'chart.dayBranch.tenGod'
   | 'chart.dayBranch.role'
   | 'chart.dayBranch.clashed'
+  | 'chart.spouseStar.kind'
+  | 'chart.spouseStar.role'
   | `chart.elements.${FiveElement}`
   | `chart.tenGodGroups.${TenGodGroup}`
   | LuckRuleFactName;
@@ -199,6 +208,18 @@ export const RULE_FACTS: Readonly<Record<RuleFactName, RuleFactSpec>> = {
     kind: 'boolean',
     description: '일지가 원국의 다른 지지와 충하는지 (T5.4, 「论妻子」 坐下刑冲)',
   },
+  'chart.spouseStar.kind': {
+    kind: 'enum',
+    values: SPOUSE_STAR_KINDS,
+    description:
+      '읽은 배우자 별 (T8.4, 『滴天髓阐微』 「夫妻」 以财为妻·「女命章」 官星明顺). 남명 재성은 원국에 보일 때, 여명 관성은 투출·통근하고 지나치지 않을 때만. 성별을 쓰지 않으면 none',
+  },
+  'chart.spouseStar.role': {
+    kind: 'enum',
+    values: LUCK_ROLES,
+    description:
+      '배우자 별 오행이 원국 억부에서 맡는 역할 (T8.4). 별을 읽지 않았거나 억부 보류면 none. 학파 프로파일에 따라 달라진다',
+  },
   ...ELEMENT_FACTS,
   ...TEN_GOD_GROUP_FACTS,
   ...LUCK_FACTS,
@@ -218,6 +239,8 @@ export type RuleFacts = Readonly<
     Record<'chart.dayBranch.tenGod', TenGod> &
     Record<'chart.dayBranch.role', LuckRole> &
     Record<'chart.dayBranch.clashed', boolean> &
+    Record<'chart.spouseStar.kind', SpouseStarKind> &
+    Record<'chart.spouseStar.role', LuckRole> &
     Record<`chart.elements.${FiveElement}`, number> &
     Record<`chart.tenGodGroups.${TenGodGroup}`, number> &
     Record<'luck.stem.role' | 'luck.branch.role', LuckRole> &

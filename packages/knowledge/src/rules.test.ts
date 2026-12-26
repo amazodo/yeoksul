@@ -98,9 +98,10 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
   const tagged = (tag: string) => cards.filter((card) => card.then.tags.includes(tag));
   const topicCards = [...tagged('wealth'), ...tagged('relationship'), ...tagged('health')];
 
-  it('재물 10장, 관계 9장, 건강 관리 3장 (T7.5: 재물 빈 주제 보강, 관계는 일지 역할로 결론을 나눔)', () => {
+  it('재물 10장, 관계 14장, 건강 관리 3장 (T7.5: 재물 빈 주제 보강, 관계는 일지 역할로 결론을 나눔. T8.4: 배우자 별 5장)', () => {
     expect(tagged('wealth')).toHaveLength(10);
-    expect(tagged('relationship')).toHaveLength(9);
+    expect(tagged('relationship')).toHaveLength(14);
+    expect(tagged('spouse-star')).toHaveLength(5);
     expect(tagged('health')).toHaveLength(3);
   });
 
@@ -108,6 +109,7 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
     const schoolFacts = new Set([
       'chart.dayMaster.strength',
       'chart.dayBranch.role',
+      'chart.spouseStar.role',
       'chart.gyeokguk',
     ]);
     const dependent = topicCards.filter((card) =>
@@ -119,11 +121,13 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
     for (const card of dependent) expect(card.then.statement, card.id).toContain('학파');
   });
 
-  it('관계 카드는 성별을 가르지 않고 배우자 자리로 쓴다', () => {
+  it('관계 카드는 아내·남편이라 쓰지 않는다. 일지 카드는 배우자 자리로 쓰고, 배우자 별 카드는 이성 배우자 전제를 밝힌다 (T8.4)', () => {
     for (const card of tagged('relationship')) {
       const texts = [card.then.easy ?? '', card.then.remedy ?? ''];
       for (const text of texts) expect(text, card.id).not.toMatch(/아내|남편|부인/);
-      expect(card.then.easy, card.id).toContain('배우자 자리');
+      const star =
+        card.then.tags.includes('spouse-star') && card.id !== 'relationship-spouse-star-mixed';
+      expect(card.then.easy, card.id).toContain(star ? '이성 배우자를 전제로' : '배우자 자리');
     }
   });
 
@@ -133,8 +137,8 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
     }
   });
 
-  it('원문을 확인한 자료만 sources에 둔다', () => {
-    const verified = new Set(['DV-D31', 'DV-D34', 'DV-D35']);
+  it('원문을 확인한 자료만 sources에 둔다 (DV-D33 「夫妻」·「女命章」은 T8.4에 판본 글자를 확인)', () => {
+    const verified = new Set(['DV-D31', 'DV-D33', 'DV-D34', 'DV-D35']);
     for (const card of topicCards) {
       for (const source of card.sources) expect(verified.has(source.id), card.id).toBe(true);
     }

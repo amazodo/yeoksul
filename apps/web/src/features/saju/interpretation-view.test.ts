@@ -34,6 +34,42 @@ function resultOf(input: BirthInput) {
 }
 
 describe('주제별 풀이 재료', () => {
+  it('관계 배우자 별: 켜면 성별로 남명 재성·여명 관성 카드를 더하고, 끄면 일지 카드만 본다 (T8.4)', () => {
+    const idsOf = (input: BirthInput, spouseStar: boolean) => [
+      ...new Set(
+        interpretationOf(input, resultOf(input), NOW, 'expert', undefined, spouseStar)
+          .find((topic) => topic.topic === 'relationship')
+          ?.sentences.flatMap((sentence) => sentence.cardIds),
+      ),
+    ];
+    // 1986-07-04 18:00 종로: 丙寅 甲午 己酉 癸酉 (T8.2 B2-20). 甲이 투출하고 寅에 뿌리를 둔 관성
+    const female: BirthInput = {
+      ...SAMPLE,
+      date: { calendar: 'solar', year: 1986, month: 7, day: 4 },
+      time: { known: true, hour: 18, minute: 0 },
+    };
+    const male: BirthInput = { ...female, sex: 'male' };
+    const off = idsOf(female, false);
+    expect(off.some((id) => id.startsWith('relationship-spouse-star'))).toBe(false);
+    expect(idsOf(male, false)).toEqual(off);
+    expect({ female: idsOf(female, true), male: idsOf(male, true), off }).toMatchInlineSnapshot(`
+      {
+        "female": [
+          "relationship-spouse-palace-unfavorable",
+          "relationship-spouse-star-mixed",
+          "relationship-spouse-star-officer-favorable",
+        ],
+        "male": [
+          "relationship-spouse-palace-unfavorable",
+          "relationship-spouse-star-wealth-unfavorable",
+        ],
+        "off": [
+          "relationship-spouse-palace-unfavorable",
+        ],
+      }
+    `);
+  });
+
   it('원국 다섯 주제 다음에 올해 운(지금 사주 연도)이 온다', () => {
     const topics = interpretationOf(SAMPLE, resultOf(SAMPLE), NOW, 'easy');
     expect(topics.map((topic) => topic.topic)).toEqual([...NATAL_TOPICS, 'year']);

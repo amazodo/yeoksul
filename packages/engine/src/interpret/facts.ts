@@ -10,6 +10,7 @@ import { profileJudgmentOf } from '../chart/profile-comparison';
 import type { Ganji } from '../ganji/sexagenary';
 import { luckFacts, luckInteractionOf, luckPairRelationOf } from '../luck/interaction';
 import { seunOf } from '../luck/seun';
+import type { Sex } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import type { MonthTiming } from '../types/result';
 
@@ -22,12 +23,16 @@ export interface YearLuckRequest {
   readonly handover: boolean;
 }
 
-/** 프로파일 하나로 원국 사실과 해마다 올해 운 사실을 만든다 */
+/**
+ * 프로파일 하나로 원국 사실과 해마다 올해 운 사실을 만든다.
+ * sex를 넘기면 관계 풀이에 배우자 별(남명 재성·여명 관성)을 읽는다 (T8.4, 계산 설정에서 끄면 null)
+ */
 export function profileFactsOf(
   pillars: FourPillars,
   profile: SchoolProfileDocument,
   years: readonly YearLuckRequest[],
   timing?: MonthTiming,
+  sex: Sex | null = null,
 ): ProfileFacts {
   const judgment = profileJudgmentOf(pillars, profile, timing);
   const analysis = analyzeChart(pillars, profile.tableVariants);
@@ -37,6 +42,7 @@ export function profileFactsOf(
     judgment.strength,
     judgment.yongsin,
     judgment.gyeokguk,
+    sex,
   );
   const variant = profile.tableVariants['branch-destructions'];
   const yearFacts = years.map((request) => {

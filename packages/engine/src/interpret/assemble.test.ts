@@ -300,7 +300,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
         },
         "easyCharacters": {
           "max": 1370,
-          "mean": 861,
+          "mean": 866,
         },
         "health": {
           "empty": 42,

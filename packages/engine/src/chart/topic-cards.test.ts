@@ -3,6 +3,7 @@
  * 성격·적성(T5.3)과 재물·관계·건강 관리(T5.4) 카드가 몇 장씩 맞는지 센다.
  * 성격·적성은 빈 주제(맞는 카드 0장)가 없어야 하고, 재물·관계·건강은 빈 주제 수를 기록한다.
  * 수치는 T7.4 기본값으로 다시 쟀다 (T7.4 이전: 빈 재물 126·관계 162, 올해 운 빈 294·보류 412. docs/tasks/T7.4-defaults.md).
+ * 아래 분포는 성별 없이(배우자 별 끔) 센다. 배우자 별(T8.4)은 맨 끝에서 남명·여명으로 따로 센다.
  */
 import { listSchoolProfiles, type RuleCard } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
@@ -10,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 
 import { luckFacts, luckInteractionOf } from '../luck/interaction';
 import { seunOf } from '../luck/seun';
+import type { Sex } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import { analyzeChart } from './analyze';
 import { loadClassicalCharts } from './classical-charts.fixture';
@@ -32,8 +34,8 @@ const TOPIC_CARDS = Object.fromEntries(
   TOPICS.map((topic): [Topic, RuleCard[]] => [topic, cardsTagged(topic)]),
 ) as Record<Topic, RuleCard[]>;
 
-/** 명조 × 프로파일마다 원국과 판단, 원국 사실 (프로파일 순서대로, 프로파일마다 274개) */
-function chartContexts() {
+/** 명조 × 프로파일마다 원국과 판단, 원국 사실 (프로파일 순서대로, 프로파일마다 274개). sex를 넘기면 배우자 별을 읽는다 */
+function chartContexts(sex: Sex | null = null) {
   const charts: FourPillars[] = [
     ...loadClassicalCharts().charts.values(),
     ...q3SheetCases().map((item) => item.pillars),
@@ -47,6 +49,7 @@ function chartContexts() {
         judgment.strength,
         judgment.yongsin,
         judgment.gyeokguk,
+        sex,
       );
       return { pillars, profile, judgment, facts };
     }),
@@ -54,8 +57,8 @@ function chartContexts() {
 }
 
 /** 명조 × 프로파일마다 주제별로 맞은 카드 id */
-function matchedByTopic(): Record<Topic, string[]>[] {
-  return chartContexts().map(({ facts }) => {
+function matchedByTopic(sex: Sex | null = null): Record<Topic, string[]>[] {
+  return chartContexts(sex).map(({ facts }) => {
     const ids = (topic: Topic) => matchRuleCards(TOPIC_CARDS[topic], facts).map((card) => card.id);
     return Object.fromEntries(TOPICS.map((topic) => [topic, ids(topic)])) as Record<
       Topic,
@@ -157,8 +160,12 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
 
   it('카드별로 맞은 횟수 (모든 카드가 한 번 이상 맞는다)', () => {
     const counts = tally(contexts.flatMap((context) => TOPICS.flatMap((topic) => context[topic])));
+    // 배우자 별 카드는 성별이 있어야 맞으므로 맨 끝에서 본다
     for (const topic of TOPICS) {
-      for (const card of TOPIC_CARDS[topic]) expect(counts[card.id], card.id).toBeGreaterThan(0);
+      for (const card of TOPIC_CARDS[topic].filter(
+        (item) => !item.then.tags.includes('spouse-star'),
+      ))
+        expect(counts[card.id], card.id).toBeGreaterThan(0);
     }
     expect(counts).toMatchInlineSnapshot(`
       {
@@ -257,5 +264,53 @@ describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () =
         "year-wealth-rivals": 64,
       }
     `);
+  });
+});
+
+describe('관계 주제 배우자 별 (T8.4): 같은 548건을 남명·여명으로 본다', () => {
+  const bySex = { male: matchedByTopic('male'), female: matchedByTopic('female') };
+  const relationship = (sex: Sex) => bySex[sex].map((context) => context.relationship);
+
+  it('관계 빈 주제: 배우자 별 끔 166 (위) → 남명·여명', () => {
+    const empty = (sex: Sex) => relationship(sex).filter((ids) => ids.length === 0).length;
+    expect({ male: empty('male'), female: empty('female') }).toMatchInlineSnapshot(`
+      {
+        "female": 158,
+        "male": 130,
+      }
+    `);
+  });
+
+  it('배우자 별 카드별로 맞은 횟수 (모든 카드가 한 번 이상 맞는다)', () => {
+    const starIds = (sex: Sex) =>
+      relationship(sex).flatMap((ids) =>
+        ids.filter((id) => id.startsWith('relationship-spouse-star')),
+      );
+    const counts = { male: tally(starIds('male')), female: tally(starIds('female')) };
+    const stars = TOPIC_CARDS.relationship.filter((card) => card.then.tags.includes('spouse-star'));
+    for (const card of stars) {
+      const total = (counts.male[card.id] ?? 0) + (counts.female[card.id] ?? 0);
+      expect(total, card.id).toBeGreaterThan(0);
+    }
+    expect(counts).toMatchInlineSnapshot(`
+      {
+        "female": {
+          "relationship-spouse-star-mixed": 42,
+          "relationship-spouse-star-officer-favorable": 76,
+          "relationship-spouse-star-officer-unfavorable": 34,
+        },
+        "male": {
+          "relationship-spouse-star-mixed": 118,
+          "relationship-spouse-star-wealth-favorable": 114,
+          "relationship-spouse-star-wealth-unfavorable": 140,
+        },
+      }
+    `);
+  });
+
+  it('남명은 재성 카드만, 여명은 관성 카드만 맞는다', () => {
+    const all = (sex: Sex) => relationship(sex).flat();
+    expect(all('male').some((id) => id.includes('officer-'))).toBe(false);
+    expect(all('female').some((id) => id.includes('wealth-'))).toBe(false);
   });
 });
