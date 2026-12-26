@@ -25,8 +25,10 @@ interface ContrastReport {
 
 /** 보이는 글자(본문·입력값·자리 표시 글)의 대비 위반을 모은다 */
 async function contrastReport(page: Page): Promise<ContrastReport> {
-  // 모드 전환 뒤 색이 바뀌는 중(transition)이면 끝난 색을 잰다
-  await page.evaluate(() => Promise.all(document.getAnimations().map((item) => item.finished)));
+  // 모드 전환 뒤 색이 바뀌는 중(transition)이면 끝난 색을 잰다 (도중에 취소된 전환은 AbortError로 끝난다)
+  await page.evaluate(() =>
+    Promise.all(document.getAnimations().map((item) => item.finished.catch(() => undefined))),
+  );
   return page.evaluate(() => {
     const canvas = document.createElement('canvas');
     canvas.width = 1;
