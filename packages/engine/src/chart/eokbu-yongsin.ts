@@ -45,7 +45,7 @@ export interface YongsinRoleOptions {
 /** 기본 프로파일의 역할 정의 */
 export const DEFAULT_YONGSIN_ROLE_OPTIONS: YongsinRoleOptions = {
   variant: DEFAULT_YONGSIN_ROLES_VARIANT,
-  diseaseHuisin: 'keep',
+  diseaseHuisin: 'month',
 };
 
 /** 억부 규칙 옵션 (T4.4): 규칙 표 변형(신강 순서)과 경계(중화)일 때 처리 */
@@ -59,8 +59,8 @@ export interface EokbuRuleOptions {
 /** 기본 프로파일의 억부 규칙 */
 export const DEFAULT_EOKBU_RULE_OPTIONS: EokbuRuleOptions = {
   variant: DEFAULT_EOKBU_YONGSIN_VARIANT,
-  balanced: 'hold',
-  borderOutput: 'keep',
+  balanced: 'leaning',
+  borderOutput: 'bigeop',
 };
 
 /** 역할 하나: 오행과, 일간에서 본 십신 묶음 */
@@ -139,6 +139,7 @@ function ruleHolds(row: EokbuYongsinRow, ctx: RuleContext): boolean {
     (row.monthDraining === undefined || row.monthDraining === monthDraining) &&
     (row.monthGroup === undefined || row.monthGroup === ctx.monthGroup) &&
     (row.present === undefined || ctx.scores[row.present] > 0) &&
+    (row.presentAny === undefined || row.presentAny.some((group) => ctx.scores[group] > 0)) &&
     factsHold(row, ctx.facts) &&
     borderStepHolds(row, ctx.provisional, ctx.borderOutput)
   );

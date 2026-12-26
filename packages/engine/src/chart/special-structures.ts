@@ -15,7 +15,7 @@ import {
 } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 
-import { controlledElement, stemAttributes } from '../ganji/attributes';
+import { controlledElement, generatedElement, stemAttributes } from '../ganji/attributes';
 import { mainStemOf } from '../ganji/hidden-stems';
 import { branchRelationsOf, completeBranchGroupsIn } from '../ganji/relations';
 import { tenGodGroupOfElement, tenGodOf } from '../ganji/ten-gods';
@@ -74,11 +74,11 @@ const POSITION_ORDER: readonly PillarPosition[] = ['year', 'month', 'day', 'hour
 /** 기본 프로파일의 특수 구조 조건 (T4.4) */
 export const DEFAULT_SPECIAL_SETTINGS: SpecialStructureSettings = {
   boundRoots: false,
-  falseFollow: false,
+  falseFollow: true,
   followChild: 'ratio',
   followStrong: 'month',
   hwagi: 'season',
-  jeonwang: 'basic',
+  jeonwang: 'no-wealth',
 };
 
 /** 판정 함수가 함께 보는 값 */
@@ -195,7 +195,10 @@ function presentStems(ctx: SpecialContext): Stem[] {
   return [...ctx.revealedStems, ...ctx.branches.map((branch) => mainStemOf(branch))];
 }
 
-/** 일행득기 (전왕): 방·국(토는 사고)을 갖추고 극하는 오행이 섞이지 않는다. no-wealth면 재성도 투출하지 않는다 */
+/**
+ * 일행득기 (전왕): 방·국(토는 사고)을 갖추고 극하는 오행이 섞이지 않는다.
+ * no-wealth면 재성이 투출하고 식상이 없을 때도 아니다 (T7.4, RV-011: 식상이 있으면 재성과 다투지 않는다)
+ */
 function jeonwangOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStructureKind | null {
   const { element } = row;
   if (element === undefined || stemAttributes(ctx.pillars.day.stem).element !== element) {
@@ -211,10 +214,12 @@ function jeonwangOf(row: SpecialStructureRow, ctx: SpecialContext): SpecialStruc
   const controller = controllerOf(element);
   const mixed = presentStems(ctx).some((stem) => stemAttributes(stem).element === controller);
   const wealth = controlledElement(element);
-  const wealthRevealed =
+  const output = generatedElement(element);
+  const wealthClash =
     ctx.settings.jeonwang === 'no-wealth' &&
-    ctx.revealedStems.some((stem) => stemAttributes(stem).element === wealth);
-  return formed && !mixed && !wealthRevealed ? `jeonwang.${element}` : null;
+    ctx.revealedStems.some((stem) => stemAttributes(stem).element === wealth) &&
+    !presentStems(ctx).some((stem) => stemAttributes(stem).element === output);
+  return formed && !mixed && !wealthClash ? `jeonwang.${element}` : null;
 }
 
 /**

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { analyzeChart } from '../chart/analyze';
 import { chartFacts } from '../chart/facts';
+import { PRE_REVIEW_BORDER, PRE_REVIEW_COMPARISON } from '../chart/pre-review-options.fixture';
 import { matchRuleCards } from '../chart/rule-match';
 import { analyzeStrength } from '../chart/strength';
 import { compareYongsin } from '../chart/yongsin-comparison';
@@ -34,10 +35,15 @@ function chart(year: string, month: string, day: string, hour: string | null): F
   };
 }
 
-/** 기본 프로파일의 억부로 운 하나와 원국의 상호작용 */
+/** T7.4 이전 기본값의 억부·조후 비교 (사례의 역할은 이 기본값으로 적었다) */
+function preReviewYongsin(pillars: FourPillars) {
+  const strength = analyzeStrength(pillars, { border: PRE_REVIEW_BORDER });
+  return { strength, yongsin: compareYongsin(pillars, strength, PRE_REVIEW_COMPARISON) };
+}
+
+/** T7.4 이전 기본값의 억부로 운 하나와 원국의 상호작용 */
 function interactionOf(pillars: FourPillars, luck: string): LuckInteraction {
-  const eokbu = compareYongsin(pillars, analyzeStrength(pillars)).eokbu;
-  return luckInteractionOf(pillars, ganji(luck), eokbu);
+  return luckInteractionOf(pillars, ganji(luck), preReviewYongsin(pillars).yongsin.eokbu);
 }
 
 /** 관계를 '자리:종류' 글로 */
@@ -47,7 +53,8 @@ function relationTexts(items: readonly { position: string; relation: { kind: str
 
 /** 운 카드 가운데 맞는 것의 id */
 function luckCardIds(pillars: FourPillars, luck: string, versus: LuckPairRelation | null = null) {
-  const base = chartFacts(pillars, analyzeChart(pillars));
+  const { strength, yongsin } = preReviewYongsin(pillars);
+  const base = chartFacts(pillars, analyzeChart(pillars), strength, yongsin);
   const facts = luckFacts(base, interactionOf(pillars, luck), versus);
   return matchRuleCards(listRuleCards(), facts)
     .map((card) => card.id)

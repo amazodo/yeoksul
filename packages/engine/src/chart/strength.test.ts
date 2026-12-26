@@ -3,6 +3,7 @@
  * 고전 명조 강약 대조는 classical-baseline.test.ts의 기준선(T3.10)이 맡는다.
  */
 
+import { getSchoolProfile } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
@@ -10,6 +11,7 @@ import type { FourPillars } from '../types/pillars';
 import {
   analyzeStrength,
   BORDER_ROOT_MIN_RATIO,
+  DEFAULT_STRENGTH_BORDER,
   elapsedDaysSinceJeol,
   type StrengthAnalysis,
 } from './strength';
@@ -127,7 +129,7 @@ describe('경계 보정 day-root (T4.4, 규칙표 2-③)', () => {
 
   it('40~45% 신약에 일지가 녹왕·장생 뿌리면 중화(경계)로 올린다: 辛 일간 酉 녹왕', () => {
     const pillars = chart('庚申', '壬午', '辛酉', '甲午');
-    const base = analyzeStrength(pillars);
+    const base = analyzeStrength(pillars, { border: 'none' });
     expect(base.level).toBe('weak');
     expect(base.supportRatio).toBeGreaterThanOrEqual(BORDER_ROOT_MIN_RATIO);
     expect(base.borderLifted).toBe(false);
@@ -145,5 +147,11 @@ describe('경계 보정 day-root (T4.4, 규칙표 2-③)', () => {
     const result = analyzeStrength(chart('庚申', '庚申', '甲寅', '庚午'), { border: 'day-root' });
     expect(result.supportRatio).toBeLessThan(BORDER_ROOT_MIN_RATIO);
     expect(result).toMatchObject({ level: 'weak', borderLifted: false });
+  });
+
+  it('기본은 day-root이고 기본 프로파일과 같다 (T7.4 자문 전 기본값, RV-007)', () => {
+    expect(DEFAULT_STRENGTH_BORDER).toBe(getSchoolProfile().settings.strength.border);
+    const lifted = analyzeStrength(chart('庚申', '壬午', '辛酉', '甲午'));
+    expect(lifted).toMatchObject({ level: 'balanced', borderLifted: true });
   });
 });

@@ -124,7 +124,7 @@ export function strengthSentence(strength: StrengthAnalysis): string {
   return `${subject} ${STRENGTH_LEVEL_LABELS[strength.level]}한 편입니다 (돕는 힘 ${ratio}).`;
 }
 
-/** 억부 한 문장: 용신·희신·기신, 또는 보류 이유 */
+/** 억부 한 문장: 용신·희신·기신(경계면 잠정), 또는 보류 이유 */
 export function eokbuSentence(eokbu: EokbuJudgment): string {
   if (eokbu.status === 'held') {
     const names = eokbu.special.map(specialStructureLabel);
@@ -135,7 +135,12 @@ export function eokbuSentence(eokbu: EokbuJudgment): string {
     const element = roleElement(eokbu, role);
     return element === undefined ? '' : withSubject(elementLabel(element));
   };
-  return `억부로 보면 ${phrase('yongsin')} 용신, ${phrase('huisin')} 희신, ${phrase('gisin')} 기신입니다.`;
+  // 경계인데 기운 쪽 규칙으로 낸 용신은 잠정이라고 밝힌다 (T7.4, balanced: leaning)
+  const lead = eokbu.provisional
+    ? '단정하지는 않지만 조금 기운 쪽을 따라 억부로 보면'
+    : '억부로 보면';
+  const yongsinName = eokbu.provisional ? '잠정 용신' : '용신';
+  return `${lead} ${phrase('yongsin')} ${yongsinName}, ${phrase('huisin')} 희신, ${phrase('gisin')} 기신입니다.`;
 }
 
 /** 조후 천간 목록 '丙 화(火)·癸 수(水)' */

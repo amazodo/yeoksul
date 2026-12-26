@@ -36,7 +36,7 @@ describe('강약·용신 보고서 (T3.9)', () => {
     const report = reportOf(result(1990, 5, 15, 14, 30));
     expect(easySummary(report)).toEqual([
       '일간 庚 금(金)은 신강한 편입니다 (돕는 힘 61%).',
-      '억부로 보면 화(火)가 용신, 목(木)이 희신, 금(金)이 기신입니다.',
+      '억부로 보면 화(火)가 용신, 목(木)이 희신, 수(水)가 기신입니다.',
       '태어난 달의 차고 더움으로 보는 조후 용신은 壬 수(水)입니다.',
       '두 기준의 첫째 답은 다르지만, 힘을 맞추는 기운이 계절을 맞추는 데도 보조로 쓰여요.',
     ]);
@@ -61,6 +61,13 @@ describe('강약·용신 보고서 (T3.9)', () => {
     expect(strength).toContain("'경계'로 둡니다");
     expect(eokbu).toBe('화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.');
     expect(report.judgment.yongsin.relation).toBe('eokbu-held');
+  });
+
+  it('1990-03-15 08:30 (己 卯월 경계): 기운 쪽 규칙으로 낸 용신은 잠정이라고 밝힌다 (T7.4)', () => {
+    const report = reportOf(result(1990, 3, 15, 8, 30));
+    const [strength, eokbu] = easySummary(report);
+    expect(strength).toContain("'경계'로 둡니다");
+    expect(eokbu).toMatch(/^단정하지는 않지만 조금 기운 쪽을 따라 억부로 보면 .+ 잠정 용신, /);
   });
 
   it('기여 표: 자리·글자·십신 묶음·근거(득령·득지·득세, 뿌리)·점수', () => {

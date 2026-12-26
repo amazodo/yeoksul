@@ -2,10 +2,12 @@
  * Q3 1차 대조 (T3.11): AI 모의 자문 판정(data/reference/ai-panel-judgments)과 엔진 결과를 견준다.
  * 판정자 간 일치, 엔진 대 다수 의견 일치, 불일치 갈래를 골든 파일(__snapshots__/q3-panel.tsv)과 아래 수치로 고정한다.
  * 실제 자문(expert-judgments, Phase 7) 결과가 들어오면 같은 방식으로 따로 잰다 (docs/tasks/T3.11-m3-review.md).
+ * 1차 기록은 그때 기본값(T7.4 이전)으로 다시 재고, 골든 파일과 지금 기본값 수치는 T7.4 기본값으로 잰다 (docs/tasks/T7.4-defaults.md).
  */
-import { getSchoolProfile } from '@yeoksul/knowledge';
+import { getSchoolProfile, type SchoolProfileDocument } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
+import { preReviewProfile } from './pre-review-options.fixture';
 import { profileJudgmentOf, type ProfileJudgment } from './profile-comparison';
 import {
   classOf,
@@ -91,6 +93,70 @@ const SUMMARY = [
     held: 4,
     roleDefinition: 7,
     followsYongsin: 10,
+    engine: 0,
+  },
+];
+
+/** 2026-12-26 T7.4 기본값 (시점 모름) */
+const SUMMARY_DEFAULT: typeof SUMMARY = [
+  {
+    item: 'strength',
+    pairAgree: 70,
+    unanimous: 23,
+    majority: 24,
+    match: 20,
+    school: 0,
+    held: 3,
+    roleDefinition: 0,
+    followsYongsin: 0,
+    engine: 1,
+  },
+  {
+    item: 'gyeokguk',
+    pairAgree: 64,
+    unanimous: 21,
+    majority: 22,
+    match: 21,
+    school: 0,
+    held: 0,
+    roleDefinition: 0,
+    followsYongsin: 0,
+    engine: 1,
+  },
+  {
+    item: 'yongsin',
+    pairAgree: 54,
+    unanimous: 16,
+    majority: 22,
+    match: 15,
+    school: 2,
+    held: 0,
+    roleDefinition: 0,
+    followsYongsin: 0,
+    engine: 5,
+  },
+  {
+    item: 'huisin',
+    pairAgree: 49,
+    unanimous: 14,
+    majority: 21,
+    match: 8,
+    school: 0,
+    held: 2,
+    roleDefinition: 3,
+    followsYongsin: 8,
+    engine: 0,
+  },
+  {
+    item: 'gisin',
+    pairAgree: 48,
+    unanimous: 13,
+    majority: 22,
+    match: 10,
+    school: 0,
+    held: 2,
+    roleDefinition: 1,
+    followsYongsin: 9,
     engine: 0,
   },
 ];
@@ -186,22 +252,34 @@ function summarize(outcomes: readonly PanelOutcome[], item: StructureJudgmentKin
   };
 }
 
-describe('Q3 1차 대조: AI 모의 자문 (T3.11)', () => {
-  const rows = readPanel();
-  const profile = getSchoolProfile();
+/** 프로파일 하나로 명조 24개 × 항목 5개를 대조한다 */
+function outcomesWith(profile: SchoolProfileDocument, rows: readonly PanelRow[]) {
   const sheets = q3SheetCases().map((item) => ({
     ...item,
     judgment: profileJudgmentOf(item.pillars, profile),
   }));
-  const outcomes = sheets.flatMap((sheet) => ITEMS.map((item) => outcomeOf(sheet, item, rows)));
+  return {
+    sheets,
+    outcomes: sheets.flatMap((sheet) => ITEMS.map((item) => outcomeOf(sheet, item, rows))),
+  };
+}
+
+describe('Q3 1차 대조: AI 모의 자문 (T3.11)', () => {
+  const rows = readPanel();
+  const { sheets, outcomes: preReview } = outcomesWith(preReviewProfile(), rows);
+  const { outcomes } = outcomesWith(getSchoolProfile(), rows);
 
   it('판정자 셋이 명조 24개 × 항목 5개를 모두 판정했다', () => {
     expect(rows).toHaveLength(EXPERTS.length * sheets.length * ITEMS.length);
     expect(outcomes.every((outcome) => outcome.values.every((value) => value !== ''))).toBe(true);
   });
 
-  it('항목별 일치 수가 1차 기록과 같다', () => {
-    expect(ITEMS.map((item) => summarize(outcomes, item))).toEqual(SUMMARY);
+  it('항목별 일치 수가 1차 기록과 같다 (T7.4 이전 기본값)', () => {
+    expect(ITEMS.map((item) => summarize(preReview, item))).toEqual(SUMMARY);
+  });
+
+  it('지금 기본값(T7.4 자문 전 기본값)의 항목별 일치 수', () => {
+    expect(ITEMS.map((item) => summarize(outcomes, item))).toEqual(SUMMARY_DEFAULT);
   });
 
   it('명조·항목별 대조가 골든 파일과 같다', async () => {

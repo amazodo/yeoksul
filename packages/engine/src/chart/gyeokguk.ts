@@ -37,7 +37,7 @@ export interface GyeokgukOptions {
   /** 월 절입 후 경과 일수: 사령 기준일 때만 쓴다 */
   readonly elapsedDaysInMonth?: number;
   readonly hiddenStemsVariant?: HiddenStemsVariant;
-  /** 취격 단계 순서 (gyeokguk-selection 표 변형, T4.4. 기본 회국 먼저) */
+  /** 취격 단계 순서 (gyeokguk-selection 표 변형, T4.4. 기본은 본기 투간 먼저, T7.4) */
   readonly selectionVariant?: GyeokgukSelectionVariant;
 }
 

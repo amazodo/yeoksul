@@ -2,6 +2,7 @@
  * 주제별 카드 분포 (T5.3·T5.4): 고전 명조 250개와 자문 판정지 명조 24개를 학파 프로파일마다 판단해
  * 성격·적성(T5.3)과 재물·관계·건강 관리(T5.4) 카드가 몇 장씩 맞는지 센다.
  * 성격·적성은 빈 주제(맞는 카드 0장)가 없어야 하고, 재물·관계·건강은 빈 주제 수를 기록한다.
+ * 수치는 T7.4 기본값으로 다시 쟀다 (T7.4 이전: 빈 재물 126·관계 162, 올해 운 빈 294·보류 412. docs/tasks/T7.4-defaults.md).
  */
 import { listSchoolProfiles, type RuleCard } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
@@ -137,8 +138,8 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
     }).toMatchInlineSnapshot(`
       {
         "health": 0,
-        "relationship": 162,
-        "wealth": 126,
+        "relationship": 154,
+        "wealth": 128,
       }
     `);
   });
@@ -161,11 +162,11 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
     }
     expect(counts).toMatchInlineSnapshot(`
       {
-        "career-gyeokguk-inseong": 74,
-        "career-gyeokguk-jaeseong": 80,
+        "career-gyeokguk-inseong": 76,
+        "career-gyeokguk-jaeseong": 78,
         "career-gyeokguk-jeonggwan": 52,
-        "career-gyeokguk-pyeongwan": 55,
-        "career-gyeokguk-rok-in": 148,
+        "career-gyeokguk-pyeongwan": 57,
+        "career-gyeokguk-rok-in": 146,
         "career-gyeokguk-sanggwan": 106,
         "career-gyeokguk-siksin": 33,
         "health-element-crowded": 232,
@@ -186,10 +187,10 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
         "personality-ten-god-siksang": 96,
         "personality-water-gentle": 18,
         "relationship-spouse-palace-clashed": 100,
-        "relationship-spouse-palace-favorable": 158,
+        "relationship-spouse-palace-favorable": 172,
         "relationship-spouse-palace-hurting-rob": 72,
         "relationship-spouse-palace-wealth-officer": 200,
-        "wealth-heavy-weak-self": 52,
+        "wealth-heavy-weak-self": 50,
         "wealth-light-output": 304,
         "wealth-output-flow": 112,
         "wealth-rivals": 84,
@@ -223,23 +224,23 @@ describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () =
       ...tally(readings.flatMap((reading) => reading.ids)),
     }).toMatchInlineSnapshot(`
       {
-        "empty": 294,
-        "emptyHeld": 236,
-        "held": 412,
-        "year-career-officer-caution": 34,
-        "year-career-officer-favorable": 94,
-        "year-career-output-caution": 104,
-        "year-career-output-favorable": 124,
-        "year-career-seal-caution": 72,
+        "empty": 232,
+        "emptyHeld": 166,
+        "held": 324,
+        "year-career-officer-caution": 42,
+        "year-career-officer-favorable": 76,
+        "year-career-output-caution": 130,
+        "year-career-output-favorable": 126,
+        "year-career-seal-caution": 74,
         "year-career-seal-favorable": 98,
         "year-health-crowded": 150,
         "year-health-fills": 284,
         "year-relationship-combination": 76,
         "year-relationship-day-clash": 72,
-        "year-relationship-peer-favorable": 112,
-        "year-wealth-caution": 106,
-        "year-wealth-favorable": 18,
-        "year-wealth-rivals": 22,
+        "year-relationship-peer-favorable": 114,
+        "year-wealth-caution": 104,
+        "year-wealth-favorable": 66,
+        "year-wealth-rivals": 60,
       }
     `);
   });

@@ -1,7 +1,8 @@
 /**
  * 억부·특수 구조 규칙 옵션 측정 (T4.4): 기본 프로파일에서 옵션을 하나씩 켜고
  * 고전 대조(T3.10)와 Q3 1차 대조(T3.11)의 항목별 일치 수를 다시 잰다.
- * 기본 프로파일은 바꾸지 않는다. 기본값 확정은 Phase 7 자문 뒤다 (docs/tasks/T4.4-rule-calibration.md).
+ * 기준은 T4.4 측정 때의 기본 프로파일(T7.4 이전 기본값)이다. 기본값은 T7.4에서 바꿨고,
+ * rok-officer·jeonwang:no-wealth의 조건도 T7.4에서 AI 모의 검수대로 고쳤다 (docs/tasks/T4.4-rule-calibration.md, docs/tasks/T7.4-defaults.md).
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
@@ -14,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 
 import { classicalBaseline, summarizeBaseline } from './classical-baseline';
 import { loadClassicalCharts } from './classical-charts.fixture';
+import { preReviewProfile } from './pre-review-options.fixture';
 import { profileJudgmentOf, type ProfileJudgment } from './profile-comparison';
 import { engineHolds, majorityOf, panelClassesOf, readPanel } from './q3-panel.fixture';
 import { q3SheetCases } from './q3-sheet.fixture';
@@ -138,9 +140,10 @@ const MEASURED: Readonly<Record<string, { classical: Counts; panel: Counts }>> =
     classical: { strength: 67, gyeokguk: 39, yongsin: 65, huisin: 1, gisin: 0 },
     panel: { strength: 19, gyeokguk: 21, yongsin: 15, huisin: 5, gisin: 2 },
   },
+  // T7.4에서 정관·편관 두 행으로 고침 (RV-005). 고치기 전: Q3 용신 14, 희신 4
   'rok-officer': {
     classical: { strength: 67, gyeokguk: 39, yongsin: 69, huisin: 2, gisin: 1 },
-    panel: { strength: 19, gyeokguk: 21, yongsin: 14, huisin: 4, gisin: 2 },
+    panel: { strength: 19, gyeokguk: 21, yongsin: 15, huisin: 5, gisin: 2 },
   },
   'main-first': {
     classical: { strength: 67, gyeokguk: 39, yongsin: 69, huisin: 2, gisin: 1 },
@@ -187,9 +190,10 @@ const MEASURED: Readonly<Record<string, { classical: Counts; panel: Counts }>> =
     classical: { strength: 67, gyeokguk: 33, yongsin: 70, huisin: 2, gisin: 1 },
     panel: { strength: 19, gyeokguk: 21, yongsin: 14, huisin: 2, gisin: 2 },
   },
+  // T7.4에서 '식상이 없을 때만'으로 좁힘 (RV-011). 고치기 전: 고전 용신 70, Q3 기신 2 (dv-d33-006 등은 식상이 있다)
   'jeonwang:no-wealth': {
-    classical: { strength: 67, gyeokguk: 39, yongsin: 70, huisin: 2, gisin: 1 },
-    panel: { strength: 19, gyeokguk: 21, yongsin: 14, huisin: 2, gisin: 2 },
+    classical: { strength: 67, gyeokguk: 39, yongsin: 69, huisin: 2, gisin: 1 },
+    panel: { strength: 19, gyeokguk: 21, yongsin: 14, huisin: 2, gisin: 1 },
   },
 };
 
@@ -213,10 +217,10 @@ const MEASURED_COMBINATIONS: Readonly<Record<string, { classical: Counts; panel:
   },
 };
 
-/** 후보 조합 측정 */
+/** 후보 조합 측정 (T7.4 규칙 고침 뒤. 고치기 전: 고전 용신 79, Q3 용신 14·희신 4·기신 4) */
 const MEASURED_CANDIDATES = {
-  classical: { strength: 67, gyeokguk: 43, yongsin: 79, huisin: 2, gisin: 1 },
-  panel: { strength: 20, gyeokguk: 22, yongsin: 14, huisin: 4, gisin: 4 },
+  classical: { strength: 67, gyeokguk: 43, yongsin: 78, huisin: 2, gisin: 1 },
+  panel: { strength: 20, gyeokguk: 22, yongsin: 15, huisin: 5, gisin: 3 },
 };
 
 /** 조후 급으로 표시된 명조의 용신 판단: 억부·조후 각각과 맞는 수 */
@@ -261,7 +265,7 @@ function measure(profile: SchoolProfileDocument): { classical: Counts; panel: Co
 function profileOf(...names: readonly string[]): SchoolProfileDocument {
   return names.reduce(
     (profile, name) => OPTIONS.get(name)?.(profile) ?? profile,
-    getSchoolProfile(),
+    preReviewProfile(),
   );
 }
 
@@ -280,7 +284,7 @@ function urgentTally(cases: readonly { judgment: ProfileJudgment; value: string 
 
 /** 조후 급 명조의 용신 판단 (고전: 원문 용신, Q3: 다수 의견) */
 function urgentMeasured() {
-  const base = getSchoolProfile();
+  const base = preReviewProfile();
   const urgent = (pillars: Parameters<typeof johuUrgentOf>[0]) =>
     johuUrgentOf(pillars, DEFAULT_HIDDEN_STEMS_VARIANT);
   const classicalIds = [...charts].filter(([, pillars]) => urgent(pillars)).map(([id]) => id);
@@ -320,7 +324,7 @@ describe('억부·특수 구조 규칙 옵션 측정 (T4.4)', () => {
   });
 
   it('판단 수 (분모)', () => {
-    const summary = summarizeBaseline(classicalBaseline(charts, judgments, getSchoolProfile()));
+    const summary = summarizeBaseline(classicalBaseline(charts, judgments, preReviewProfile()));
     const panelTotal = (item: Item) =>
       sheets.filter((sheet) => majorityFor(sheet.sheetId, item) !== undefined).length;
     expect({
@@ -365,5 +369,106 @@ describe('억부·특수 구조 규칙 옵션 측정 (T4.4)', () => {
 
   it('조후 급 명조에서 원문·다수 의견 용신이 억부·조후와 맞는 수', () => {
     expect(urgentMeasured()).toEqual(MEASURED_URGENT);
+  });
+});
+
+/** T7.4 기본값에서 옵션 하나를 되돌리거나(−) 켠(+) 프로파일 */
+const DEFAULT_PATCHES: ReadonlyMap<string, ProfilePatch> = new Map<string, ProfilePatch>([
+  ['default', (base) => base],
+  ['-controls-yongsin', variant('yongsin-roles', 'hansin-example')],
+  ['-month', yongsinSetting({ diseaseHuisin: 'keep' })],
+  ['-main-first', variant('gyeokguk-selection', 'combination-first')],
+  ['-rok-officer', variant('eokbu-yongsin', 'output-first')],
+  ['-day-root', strengthBorder('none')],
+  ['-leaning', yongsinSetting({ balanced: 'hold' })],
+  ['-bigeop', yongsinSetting({ borderOutput: 'keep' })],
+  ['-falseFollow', special({ falseFollow: false })],
+  ['-no-wealth', special({ jeonwang: 'basic' })],
+  ['+boundRoots', special({ boundRoots: true })],
+  ['+followChild:wealth', special({ followChild: 'wealth' })],
+  ['+day-year-root', strengthBorder('day-year-root')],
+  ['+bigeop-wealth', yongsinSetting({ borderOutput: 'bigeop-wealth' })],
+]);
+
+/** 표 변형 하나만 바꾼다 */
+function variant(
+  table: 'yongsin-roles' | 'gyeokguk-selection' | 'eokbu-yongsin',
+  value: string,
+): ProfilePatch {
+  return (base) => ({ ...base, tableVariants: { ...base.tableVariants, [table]: value } });
+}
+
+/** 용신 설정 하나만 바꾼다 */
+function yongsinSetting(
+  patch: Partial<SchoolProfileDocument['settings']['yongsin']>,
+): ProfilePatch {
+  return (base) => ({
+    ...base,
+    settings: { ...base.settings, yongsin: { ...base.settings.yongsin, ...patch } },
+  });
+}
+
+/** 강약 경계 보정만 바꾼다 */
+function strengthBorder(
+  border: SchoolProfileDocument['settings']['strength']['border'],
+): ProfilePatch {
+  return (base) => ({
+    ...base,
+    settings: { ...base.settings, strength: { ...base.settings.strength, border } },
+  });
+}
+
+/** 2026-12-26 측정 (T7.4, 시점 모름): 고전 [강약 격국 용신 희신 기신] | Q3 [같은 순서] */
+const MEASURED_DEFAULT: Readonly<Record<string, { classical: Counts; panel: Counts }>> = {
+  default: counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '-controls-yongsin': counts([67, 41, 78, 3, 1], [20, 21, 15, 8, 3]),
+  '-month': counts([67, 41, 78, 2, 4], [20, 21, 15, 5, 10]),
+  '-main-first': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '-rok-officer': counts([67, 41, 78, 3, 4], [20, 21, 14, 8, 7]),
+  '-day-root': counts([67, 41, 75, 3, 4], [19, 21, 15, 8, 10]),
+  '-leaning': counts([67, 41, 69, 3, 2], [20, 21, 14, 8, 9]),
+  '-bigeop': counts([67, 41, 74, 3, 3], [20, 21, 15, 8, 10]),
+  '-falseFollow': counts([67, 39, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '-no-wealth': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '+boundRoots': counts([67, 43, 78, 3, 4], [20, 22, 15, 8, 10]),
+  '+followChild:wealth': counts([67, 40, 76, 3, 4], [20, 21, 14, 8, 9]),
+  '+day-year-root': counts([68, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
+  '+bigeop-wealth': counts([67, 41, 80, 3, 4], [20, 21, 15, 9, 10]),
+};
+
+/** 항목 순서대로 적은 수 → 항목별 수 */
+function counts(classical: readonly number[], panel: readonly number[]) {
+  const of = (values: readonly number[]) => countBy((item) => values[ITEMS.indexOf(item)] ?? 0);
+  return { classical: of(classical), panel: of(panel) };
+}
+
+/** 앞 수가 뒤 수보다 어느 항목도 작지 않은지 */
+function notBelow(
+  a: { classical: Counts; panel: Counts },
+  b: { classical: Counts; panel: Counts } | undefined,
+): boolean {
+  return ITEMS.every(
+    (item) =>
+      b !== undefined && a.classical[item] >= b.classical[item] && a.panel[item] >= b.panel[item],
+  );
+}
+
+describe('기본값 측정 (T7.4 자문 전 기본값)', () => {
+  const measured = Object.fromEntries(
+    [...DEFAULT_PATCHES].map(([name, patch]) => [name, measure(patch(getSchoolProfile()))]),
+  );
+
+  it('기본값과 옵션 하나씩 되돌리거나 켠 일치 수가 기록과 같다', () => {
+    expect(measured).toEqual(MEASURED_DEFAULT);
+  });
+
+  it('T7.4 이전 기본값(T4.4 기본)보다 어느 항목도 줄지 않았다', () => {
+    expect(notBelow(MEASURED_DEFAULT.default ?? counts([], []), MEASURED.base)).toBe(true);
+  });
+
+  it('채택한 옵션은 하나만 되돌려도 어느 항목도 늘지 않는다', () => {
+    const reverted = Object.entries(MEASURED_DEFAULT).filter(([name]) => name.startsWith('-'));
+    for (const [, value] of reverted)
+      expect(notBelow(MEASURED_DEFAULT.default ?? value, value)).toBe(true);
   });
 });

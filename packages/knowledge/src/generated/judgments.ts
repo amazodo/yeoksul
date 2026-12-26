@@ -561,13 +561,16 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
       {
         "id": "strong-rok-officer",
         "strength": "strong",
-        "present": "jaeseong",
+        "presentAny": [
+          "jaeseong",
+          "inseong"
+        ],
         "monthGroup": "bigeop",
-        "revealed": "gwanseong",
+        "revealedTenGod": "jeonggwan",
         "rooted": "gwanseong",
         "monthStemNot": "siksang",
         "yongsin": "gwanseong",
-        "description": "건록·양인 월령에 관살이 투출해 지지에 뿌리를 두고 재성이 돕고 월간이 식상이 아니면 관살로 일간을 누른다",
+        "description": "건록·양인 월령에 정관이 투출해 지지에 뿌리를 두고 재성이나 인성이 돕고 월간이 식상이 아니면 정관으로 일간을 누른다",
         "sources": [
           {
             "id": "DV-D34",
@@ -576,6 +579,27 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
           {
             "id": "DV-D34",
             "locator": "「论建禄月劫」 (又要财印相随)"
+          }
+        ]
+      },
+      {
+        "id": "strong-rok-killing",
+        "strength": "strong",
+        "monthGroup": "bigeop",
+        "revealedTenGod": "pyeongwan",
+        "rooted": "gwanseong",
+        "monthStemNot": "siksang",
+        "seen": "siksang",
+        "yongsin": "gwanseong",
+        "description": "건록·양인 월령에 편관이 투출해 지지에 뿌리를 두고 월간 밖의 식상이 편관을 다스리면 편관으로 일간을 누른다. 월간이 식상이면 그 식상을 쓴다",
+        "sources": [
+          {
+            "id": "DV-D34",
+            "locator": "「论建禄月劫」 (禄劫用煞，必须制伏)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「九、奋郁」 例1 (月干甲木为用)"
           }
         ]
       },

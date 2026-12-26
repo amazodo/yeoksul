@@ -25,8 +25,9 @@ function chart(year: string, month: string, day: string, hour: string): FourPill
 }
 
 /** 기둥 네 개로 투간 기준 취격 */
+/** 취격 (예제는 T7.4 이전 기본값인 회국 먼저로 쓴 것이라 그 변형으로 본다) */
 function select(...pillars: [string, string, string, string]) {
-  return selectGyeokguk(chart(...pillars));
+  return selectGyeokguk(chart(...pillars), { selectionVariant: 'combination-first' });
 }
 
 describe('취격 — 「论用神变化」 예제', () => {
@@ -165,6 +166,16 @@ describe('성패 — 「论用神成败救应」', () => {
     expect(judge('甲子', '丁卯', '甲申', '')).toMatchObject({
       gyeokguk: 'yangin',
       outcome: 'broken',
+    });
+  });
+});
+
+describe('취격 — 지금 기본값 (T7.4 자문 전 기본값, RV-004)', () => {
+  it('본기 투간을 회국보다 먼저 본다: 甲 辰월에 戊 투간이면 申子 회국이 있어도 편재', () => {
+    expect(selectGyeokguk(chart('甲申', '戊辰', '甲子', ''))).toMatchObject({
+      gyeokguk: 'pyeonjae',
+      step: 'revealed-main',
+      stem: '戊',
     });
   });
 });

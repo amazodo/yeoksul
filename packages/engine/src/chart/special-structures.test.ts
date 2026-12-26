@@ -1,15 +1,17 @@
 /**
  * 특수 구조 (T3.7): 『滴天髓阐微』(DV-D33) 종격·일행득기·화기 원문 예제와 규칙 표, 고전 명조 대조.
  * 예제 명조 뒤 괄호는 T3.2 테스트셋 caseId 끝 세 자리다.
+ * 예제는 T7.4 이전 기본값(가종 끔·전왕 basic·경계 보정 없음)으로 쓴 것이라 그 설정으로 본다. 지금 기본값은 맨 끝에서 본다.
  */
 
-import { STEMS, type SpecialStructureSettings } from '@yeoksul/knowledge';
+import { getSchoolProfile, STEMS, type SpecialStructureSettings } from '@yeoksul/knowledge';
 import { getJudgmentRows } from '@yeoksul/knowledge/judgments';
 import { describe, expect, it } from 'vitest';
 
 import { ganjiAt, ganjiIndex, type Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
 import { loadClassicalCharts } from './classical-charts.fixture';
+import { PRE_REVIEW_BORDER, PRE_REVIEW_SPECIAL } from './pre-review-options.fixture';
 import { DEFAULT_SPECIAL_SETTINGS, eokbuJudgment, specialStructuresOf } from './special-structures';
 import { analyzeStrength } from './strength';
 import { isSpecialGyeokguk } from './structure-match';
@@ -27,9 +29,15 @@ function chart(year: string, month: string, day: string, hour: string): FourPill
 }
 
 /** 찾은 특수 구조를 '규칙 ID:이름'으로 */
+/** T7.4 이전 기본값의 강약 (경계 보정 없음) */
+function preReviewStrength(four: FourPillars) {
+  return analyzeStrength(four, { border: PRE_REVIEW_BORDER });
+}
+
+/** 특수 구조 (T7.4 이전 기본값) */
 function found(...pillars: [string, string, string, string]): string[] {
   const four = chart(...pillars);
-  return specialStructuresOf(four, analyzeStrength(four)).map(
+  return specialStructuresOf(four, preReviewStrength(four), PRE_REVIEW_SPECIAL).map(
     (item) => `${item.rule.id}:${item.kind}`,
   );
 }
@@ -92,7 +100,7 @@ describe('화기 — 「化象」·「天干」', () => {
 describe('억부 용신과 보류', () => {
   it('특수 구조가 있으면 용신 대신 보류와 이유(원문 구절·출처)를 낸다', () => {
     const four = chart('壬寅', '壬寅', '庚寅', '戊寅');
-    const result = eokbuJudgment(four, analyzeStrength(four));
+    const result = eokbuJudgment(four, preReviewStrength(four), { special: PRE_REVIEW_SPECIAL });
     expect(result.status).toBe('held');
     if (result.status !== 'held') return;
     expect(result.special.map((item) => item.kind)).toEqual(['jongjae']);
@@ -102,9 +110,9 @@ describe('억부 용신과 보류', () => {
 
   it('특수 구조가 없으면 억부 용신을 그대로 낸다', () => {
     const four = chart('甲子', '丙寅', '戊午', '庚申');
-    const strength = analyzeStrength(four);
-    expect(specialStructuresOf(four, strength)).toEqual([]);
-    expect(eokbuJudgment(four, strength).status).not.toBe('held');
+    const strength = preReviewStrength(four);
+    expect(specialStructuresOf(four, strength, PRE_REVIEW_SPECIAL)).toEqual([]);
+    expect(eokbuJudgment(four, strength, { special: PRE_REVIEW_SPECIAL }).status).not.toBe('held');
   });
 });
 
@@ -142,7 +150,9 @@ describe('고전 명조 대조 (T3.2 테스트셋)', () => {
   );
   const outcomes = [...charts].map(([caseId, four]) => ({
     expected: gyeokguk.get(caseId) ?? '',
-    kinds: specialStructuresOf(four, analyzeStrength(four)).map((item) => item.kind),
+    kinds: specialStructuresOf(four, preReviewStrength(four), PRE_REVIEW_SPECIAL).map(
+      (item) => item.kind,
+    ),
   }));
 
   it('원문 특수격 40건 중 28건 이상 보류, 그 가운데 21건 이상 이름(전왕·화기는 오행까지) 일치', () => {
@@ -169,8 +179,8 @@ describe('특수 구조 조건 옵션 (T4.4, 규칙표 3-①)', () => {
     ...pillars: [string, string, string, string]
   ): string[] {
     const four = chart(...pillars);
-    const settings = { ...DEFAULT_SPECIAL_SETTINGS, ...patch };
-    return specialStructuresOf(four, analyzeStrength(four), settings).map(
+    const settings = { ...PRE_REVIEW_SPECIAL, ...patch };
+    return specialStructuresOf(four, preReviewStrength(four), settings).map(
       (item) => `${item.rule.id}:${item.kind}`,
     );
   }
@@ -208,11 +218,29 @@ describe('특수 구조 조건 옵션 (T4.4, 규칙표 3-①)', () => {
     );
   });
 
-  it('jeonwang no-wealth: 재성이 드러나면 전왕으로 보지 않는다 (戊 일간에 壬)', () => {
-    expect(found('辛未', '辛丑', '戊辰', '壬戌')).toEqual(['jeonwang-earth:jeonwang.earth']);
-    expect(foundWith({ jeonwang: 'no-wealth' }, '辛未', '辛丑', '戊辰', '壬戌')).toEqual([]);
+  it('jeonwang no-wealth: 재성이 드러나고 식상이 없으면 전왕으로 보지 않는다 (戊 일간에 壬, T7.4 RV-011)', () => {
+    expect(found('壬辰', '己未', '戊戌', '丁丑')).toContain('jeonwang-earth:jeonwang.earth');
+    expect(foundWith({ jeonwang: 'no-wealth' }, '壬辰', '己未', '戊戌', '丁丑')).not.toContain(
+      'jeonwang-earth:jeonwang.earth',
+    );
+    // 식상(辛)이 있으면 재성(壬)과 다투지 않으니 전왕 그대로 (「形象」 독상 先要四柱有食有伤)
+    expect(foundWith({ jeonwang: 'no-wealth' }, '辛未', '辛丑', '戊辰', '壬戌')).toEqual([
+      'jeonwang-earth:jeonwang.earth',
+    ]);
     expect(foundWith({ jeonwang: 'no-wealth' }, '甲寅', '丁卯', '乙未', '丁亥')).toEqual([
       'jeonwang-wood:jeonwang.wood',
     ]);
+  });
+});
+
+describe('지금 기본값 (T7.4 자문 전 기본값)', () => {
+  it('엔진 기본 조건은 기본 프로파일의 특수 구조 설정과 같다', () => {
+    expect(DEFAULT_SPECIAL_SETTINGS).toEqual(getSchoolProfile().settings.special);
+  });
+
+  it('가종을 보류로 본다 (RV-010): 甲 일간 乙丑 甲申 甲申 辛未', () => {
+    const four = chart('乙丑', '甲申', '甲申', '辛未');
+    const kinds = specialStructuresOf(four, analyzeStrength(four)).map((item) => item.rule.id);
+    expect(kinds).toEqual(['follow-weak-false']);
   });
 });

@@ -289,7 +289,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
         },
         "easyCharacters": {
           "max": 1446,
-          "mean": 816,
+          "mean": 835,
         },
         "health": {
           "empty": 0,
@@ -304,21 +304,21 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
           "school": 0,
         },
         "relationship": {
-          "empty": 162,
+          "empty": 154,
           "maxSentences": 8,
           "omitted": 0,
           "school": 0,
         },
         "wealth": {
-          "empty": 126,
+          "empty": 128,
           "maxSentences": 8,
           "omitted": 0,
           "school": 0,
         },
         "year": {
-          "empty": 294,
+          "empty": 232,
           "maxSentences": 8,
-          "omitted": 86,
+          "omitted": 106,
           "school": 0,
         },
       }

@@ -1,11 +1,11 @@
 /**
  * 희신·기신 정의 옵션 측정 (T4.3): 역할 정의 변형 둘 × 희신 넘기기 셋, 여섯 조합으로
  * 고전 대조(T3.10)와 Q3 1차 대조(T3.11)의 희신·기신 일치 수를 다시 잰다.
- * 기본 프로파일은 바꾸지 않는다. 기본값 확정은 Phase 7 자문 뒤다 (docs/tasks/T4.3-yongsin-role-options.md).
+ * 기준은 T4.3 측정 때의 기본 프로파일(T7.4 이전 기본값)이다. 기본값은 T7.4에서 바꿨다
+ * (docs/tasks/T4.3-yongsin-role-options.md, docs/tasks/T7.4-defaults.md).
  */
 import {
   DISEASE_HUISIN_RULES,
-  getSchoolProfile,
   YONGSIN_ROLES_VARIANTS,
   type DiseaseHuisinRule,
   type SchoolProfileDocument,
@@ -15,6 +15,7 @@ import { describe, expect, it } from 'vitest';
 
 import { classicalBaseline, summarizeBaseline } from './classical-baseline';
 import { loadClassicalCharts } from './classical-charts.fixture';
+import { preReviewProfile } from './pre-review-options.fixture';
 import { profileJudgmentOf } from './profile-comparison';
 import {
   classOf,
@@ -95,12 +96,12 @@ const MEASURED = [
   },
 ] as const;
 
-/** 기본 프로파일에서 역할 정의만 바꾼다 */
+/** T7.4 이전 기본 프로파일에서 역할 정의만 바꾼다 */
 function profileWith(
   variant: YongsinRolesVariant,
   diseaseHuisin: DiseaseHuisinRule,
 ): SchoolProfileDocument {
-  const base = getSchoolProfile();
+  const base = preReviewProfile();
   return {
     ...base,
     settings: { ...base.settings, yongsin: { ...base.settings.yongsin, diseaseHuisin } },

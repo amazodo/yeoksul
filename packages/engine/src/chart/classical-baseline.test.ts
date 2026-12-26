@@ -14,17 +14,24 @@ import {
 } from './classical-baseline';
 import { loadClassicalCharts } from './classical-charts.fixture';
 
-/** 기준선 (2026-12-24, 기본 프로파일·시점 모름. 2026-12-25 T4.4: 「合局」 例6·例7 해설 짝을 바로잡아 용신 145건) */
+/**
+ * 기준선 (2026-12-24, 기본 프로파일·시점 모름. 2026-12-25 T4.4: 「合局」 例6·例7 해설 짝을 바로잡아 용신 145건).
+ * 2026-12-26 T7.4: 기본값을 바꿔 용신 69 → 78(억부 40 → 45), 희신 2 → 3, 격국 39 → 41, 기신 1 → 4.
+ */
 const BASELINE = [
-  { item: 'yongsin', total: 145, matched: 69, eokbu: 40, johu: 48 },
-  { item: 'huisin', total: 8, matched: 2, eokbu: 2, johu: 0 },
+  { item: 'yongsin', total: 145, matched: 78, eokbu: 45, johu: 48 },
+  { item: 'huisin', total: 8, matched: 3, eokbu: 3, johu: 0 },
   { item: 'strength', total: 87, matched: 67, eokbu: 0, johu: 0 },
-  { item: 'gyeokguk', total: 63, matched: 39, eokbu: 0, johu: 0 },
-  { item: 'gisin', total: 7, matched: 1, eokbu: 1, johu: 0 },
+  { item: 'gyeokguk', total: 63, matched: 41, eokbu: 0, johu: 0 },
+  { item: 'gisin', total: 7, matched: 4, eokbu: 4, johu: 0 },
 ] as const;
 
-/** 엔진 오류로 나눈 불일치 수의 상한 */
-const ENGINE_ERROR_LIMIT = 36;
+/**
+ * 엔진 오류로 나눈 불일치 수의 상한. T7.4에서 36 → 40: 경계 잠정 용신(leaning)으로 보류(engine-undecided) 23건이
+ * 답을 내면서 8건은 맞고 10건은 용신 고르기·역할(엔진), 5건은 학파·표현 갈래로 옮겨 갔다. 가종 보류로 특수격 놓침은 3건 줄었다
+ * (docs/tasks/T7.4-defaults.md)
+ */
+const ENGINE_ERROR_LIMIT = 40;
 
 /** 골든 파일 열 */
 const GOLDEN_COLUMNS = [

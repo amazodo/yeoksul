@@ -3694,7 +3694,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
       "kind": "schoolProfile",
       "id": "default",
       "title": "기본 프로파일",
-      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주, 강약의 득령은 월지 본기로 본다. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인.",
+      "description": "정자시, 진태양시(경도 보정), 억부 용신 + 조후 병기(격국은 전문가 모드), 투간 취격, 신살은 참고 정보(일간·일지 기준, 연간·연지 병기), 공망은 일주 기준(연주 병기), 오행 분포의 지장간은 본기 위주, 강약의 득령은 월지 본기로 본다. 테이블은 현대 보편 지장간, 음생양사·화토동궁 12운성, 파 6쌍, 양간에만 양인. 용신·희신·기신과 특수 구조를 고르는 세부 규칙은 사람 검수 전의 자문 전 기본값이다.",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3706,9 +3706,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "expertOnly": [
             "gyeokguk"
           ],
-          "diseaseHuisin": "keep",
-          "balanced": "hold",
-          "borderOutput": "keep"
+          "diseaseHuisin": "month",
+          "balanced": "leaning",
+          "borderOutput": "bigeop"
         },
         "gyeokgukBasis": "tugan",
         "sinsal": {
@@ -3725,15 +3725,15 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "strength": {
           "monthBasis": "main",
-          "border": "none"
+          "border": "day-root"
         },
         "special": {
           "boundRoots": false,
-          "falseFollow": false,
+          "falseFollow": true,
           "followChild": "ratio",
           "followStrong": "month",
           "hwagi": "season",
-          "jeonwang": "basic"
+          "jeonwang": "no-wealth"
         }
       },
       "tableVariants": {
@@ -3741,9 +3741,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
         "sinsal-yangin": "yang-stems",
-        "yongsin-roles": "hansin-example",
-        "eokbu-yongsin": "output-first",
-        "gyeokguk-selection": "combination-first"
+        "yongsin-roles": "controls-yongsin",
+        "eokbu-yongsin": "rok-officer",
+        "gyeokguk-selection": "main-first"
       },
       "sources": [
         {
@@ -3802,13 +3802,13 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "id": "SJ-P11"
         }
       ],
-      "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이지만 역술인 자문 후 최종 확정한다 (PRD 미결 Q3)."
+      "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이다. 세부 규칙(희신·기신 정의, 경계 처리, 건록·양인 관살, 본기 투간 먼저, 가종·전왕 조건)은 사람 검수자를 구하지 못해 AI 모의 검수(T7.3)로 정한 자문 전 기본값이고, v1.1 이후 사람 검수로 다시 본다 (PRD Q3, T7.4)."
     },
     {
       "kind": "schoolProfile",
       "id": "saryeong",
       "title": "사령파 (연해자평 계열)",
-      "description": "출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격과 강약의 득령은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.",
+      "description": "출생일이 그달 어느 지장간의 기간인지(사령)로 격과 왕쇠를 보는 학파. 지장간 일수는 『연해자평』 월률분야지도, 격국 취격과 강약의 득령은 사령, 오행 분포의 지장간은 일수 비율로 센다. 자시·진태양시·용신(자문 전 기본값)·신살·공망과 12운성·파·양인 표는 기본 프로파일과 같다.",
       "settings": {
         "jasiRule": "jeongJasi",
         "trueSolarTime": "longitude",
@@ -3820,9 +3820,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "expertOnly": [
             "gyeokguk"
           ],
-          "diseaseHuisin": "keep",
-          "balanced": "hold",
-          "borderOutput": "keep"
+          "diseaseHuisin": "month",
+          "balanced": "leaning",
+          "borderOutput": "bigeop"
         },
         "gyeokgukBasis": "saryeong",
         "sinsal": {
@@ -3839,15 +3839,15 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         },
         "strength": {
           "monthBasis": "saryeong",
-          "border": "none"
+          "border": "day-root"
         },
         "special": {
           "boundRoots": false,
-          "falseFollow": false,
+          "falseFollow": true,
           "followChild": "ratio",
           "followStrong": "month",
           "hwagi": "season",
-          "jeonwang": "basic"
+          "jeonwang": "no-wealth"
         }
       },
       "tableVariants": {
@@ -3855,9 +3855,9 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
         "twelve-stages": "yin-reverse",
         "branch-destructions": "modern-common",
         "sinsal-yangin": "yang-stems",
-        "yongsin-roles": "hansin-example",
-        "eokbu-yongsin": "output-first",
-        "gyeokguk-selection": "combination-first"
+        "yongsin-roles": "controls-yongsin",
+        "eokbu-yongsin": "rok-officer",
+        "gyeokguk-selection": "main-first"
       },
       "sources": [
         {

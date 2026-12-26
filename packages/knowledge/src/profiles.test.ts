@@ -22,7 +22,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
     expect(() => getSchoolProfile('no-such-profile')).toThrow('학파 프로파일을 찾을 수 없습니다');
   });
 
-  it('설정값이 PRD 6.1·확정 결정 사항과 같다', () => {
+  it('설정값이 PRD 6.1·확정 결정 사항과 같다 (용신·강약·특수 구조는 T7.4 자문 전 기본값)', () => {
     expect(profile.settings).toEqual({
       jasiRule: 'jeongJasi',
       trueSolarTime: 'longitude',
@@ -30,22 +30,22 @@ describe('기본 학파 프로파일 (T0.11)', () => {
         primary: 'eokbu',
         alsoShow: ['johu'],
         expertOnly: ['gyeokguk'],
-        diseaseHuisin: 'keep',
-        balanced: 'hold',
-        borderOutput: 'keep',
+        diseaseHuisin: 'month',
+        balanced: 'leaning',
+        borderOutput: 'bigeop',
       },
       gyeokgukBasis: 'tugan',
       sinsal: { display: 'reference', basis: 'day', showAlternateBasis: true },
       gongmang: { basis: 'day', showAlternateBasis: true },
       elementDistribution: { hiddenStems: 'main-first' },
-      strength: { monthBasis: 'main', border: 'none' },
+      strength: { monthBasis: 'main', border: 'day-root' },
       special: {
         boundRoots: false,
-        falseFollow: false,
+        falseFollow: true,
         followChild: 'ratio',
         followStrong: 'month',
         hwagi: 'season',
-        jeonwang: 'basic',
+        jeonwang: 'no-wealth',
       },
     });
   });

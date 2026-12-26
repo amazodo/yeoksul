@@ -1,6 +1,6 @@
 /**
  * 억부 규칙 행의 원국 조건 (T4.4, AI 자문 교차 검증 2026-12-25).
- * 투출·통근·본기 같은 글자 사실을 십신 묶음으로 모아, 규칙 행의 조건 필드(revealed·rooted·seen·unseen·monthStemNot)를 따진다.
+ * 투출·통근·본기 같은 글자 사실을 십신 묶음으로 모아, 규칙 행의 조건 필드(revealed·revealedTenGod·rooted·seen·unseen·monthStemNot)를 따진다.
  */
 import {
   DEFAULT_HIDDEN_STEMS_VARIANT,
@@ -9,6 +9,7 @@ import {
   type EokbuYongsinRow,
   type HiddenStemsVariant,
   type Stem,
+  type TenGod,
   type TenGodGroup,
 } from '@yeoksul/knowledge';
 
@@ -20,6 +21,8 @@ import type { FourPillars } from '../types/pillars';
 export interface EokbuChartFacts {
   /** 연·월·시간에 투출한 묶음 */
   readonly revealed: ReadonlySet<TenGodGroup>;
+  /** 연·월·시간에 투출한 십신 (정관·편관을 나눌 때, T7.4) */
+  readonly revealedTenGods: ReadonlySet<TenGod>;
   /** 네 지지(시각 모름이면 셋)의 지장간에 있는 묶음 */
   readonly rooted: ReadonlySet<TenGodGroup>;
   /** 일간 밖 천간이나 지지 본기에 보이는 묶음 */
@@ -54,6 +57,7 @@ export function eokbuChartFactsOf(
   const hidden = branches.flatMap((branch) => hiddenStemsOf(branch, variant).map((h) => h.stem));
   return {
     revealed: groupsOf(dayStem, others),
+    revealedTenGods: new Set(others.map((stem) => tenGodOf(dayStem, stem).id)),
     rooted: groupsOf(dayStem, hidden),
     seen: groupsOf(dayStem, [...others, ...branches.map((branch) => mainStemOf(branch))]),
     monthStem: tenGodOf(dayStem, pillars.month.stem).group,
@@ -67,10 +71,12 @@ function within(group: TenGodGroup | undefined, set: ReadonlySet<TenGodGroup>): 
 
 /** 규칙 행의 원국 조건이 맞는지. 원국 사실이 없으면 원국 조건이 있는 행은 쓰지 않는다 */
 export function factsHold(row: EokbuYongsinRow, facts: EokbuChartFacts | null): boolean {
-  const needed = row.revealed ?? row.rooted ?? row.seen ?? row.unseen ?? row.monthStemNot;
+  const needed =
+    row.revealed ?? row.revealedTenGod ?? row.rooted ?? row.seen ?? row.unseen ?? row.monthStemNot;
   if (facts === null) return needed === undefined;
   return (
     within(row.revealed, facts.revealed) &&
+    (row.revealedTenGod === undefined || facts.revealedTenGods.has(row.revealedTenGod)) &&
     within(row.rooted, facts.rooted) &&
     within(row.seen, facts.seen) &&
     (row.unseen === undefined || !facts.seen.has(row.unseen)) &&

@@ -117,17 +117,18 @@ export const YONGSIN_ABUNDANCES = ['deficient', 'abundant'] as const;
 export const YONGSIN_ROLES_VARIANTS = ['hansin-example', 'controls-yongsin'] as const;
 
 /**
- * 억부 용신 규칙 변형 (eokbu-yongsin 표, T4.4): 신강일 때 식상 먼저(기본) / 관살 먼저 (규칙표 2-⑥·⑦) /
- * rok-officer: 건록·양인 월령에 관살이 투출·통근하고 재성이 있으며 월간이 식상이 아닐 때만 관살 먼저 (AI 자문 교차 검증 2026-12-25)
+ * 억부 용신 규칙 변형 (eokbu-yongsin 표, T4.4): 신강일 때 식상 먼저 / 관살 먼저 (규칙표 2-⑥·⑦) /
+ * rok-officer(T7.4부터 기본): 건록·양인 월령에 정관이 투출·통근하고 재성이나 인성이 있으며 월간이 식상이 아닐 때,
+ * 또는 편관이 투출·통근하고 월간 밖 식상이 다스릴 때만 관살 먼저 (AI 자문 교차 검증 2026-12-25, T7.4 RV-005)
  */
 export const EOKBU_YONGSIN_VARIANTS = ['output-first', 'officer-first', 'rok-officer'] as const;
 
-/** 격국 취격 단계 변형 (gyeokguk-selection 표, T4.4): 회국 먼저(기본) / 본기 투출이 회국보다 먼저 (규칙표 4-①) */
+/** 격국 취격 단계 변형 (gyeokguk-selection 표, T4.4): 회국 먼저 / 본기 투출이 회국보다 먼저 (규칙표 4-①, T7.4부터 기본) */
 export const GYEOKGUK_SELECTION_VARIANTS = ['combination-first', 'main-first'] as const;
 
-/** 억부 규칙·취격 단계의 기본 변형 (T4.4) */
-export const DEFAULT_EOKBU_YONGSIN_VARIANT = 'output-first';
-export const DEFAULT_GYEOKGUK_SELECTION_VARIANT = 'combination-first';
+/** 억부 규칙·취격 단계의 기본 변형 (T4.4, T7.4 자문 전 기본값) */
+export const DEFAULT_EOKBU_YONGSIN_VARIANT = 'rok-officer';
+export const DEFAULT_GYEOKGUK_SELECTION_VARIANT = 'main-first';
 
 /**
  * 강약 경계 보정 (T4.4, 규칙표 1-③): none / day-root: 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리면 경계 /
@@ -156,11 +157,11 @@ export const FOLLOW_STRONG_RULES = ['month', 'ratio'] as const;
 /** 화기 조건 (T4.4, 규칙표 5-⑤): season 신강하지 않음(기본) / strict 일간 무근·爭合 없음·화신을 극하는 글자 없음 */
 export const HWAGI_RULES = ['season', 'strict'] as const;
 
-/** 일행득기 조건 (T4.4): basic 극하는 오행이 없음(기본) / no-wealth 재성도 천간에 투출하지 않음 */
+/** 일행득기 조건 (T4.4): basic 극하는 오행이 없음 / no-wealth 재성이 투출하면 식상도 있어야 함 (T7.4 RV-011) */
 export const JEONWANG_RULES = ['basic', 'no-wealth'] as const;
 
-/** 희신·기신 정의 기본 변형 (T4.3, 확정은 Phase 7 자문) */
-export const DEFAULT_YONGSIN_ROLES_VARIANT = 'hansin-example';
+/** 희신·기신 정의 기본 변형 (T4.3, T7.4 자문 전 기본값: 기신은 용신을 극하는 오행) */
+export const DEFAULT_YONGSIN_ROLES_VARIANT = 'controls-yongsin';
 
 /**
  * 희신이 억부와 거꾸로 갈 때 — 신약인데 일간을 빼는 묶음(인성 용신의 관살), 신강인데 돕는 묶음(식상 용신의 비겁) (T4.3, Q3 규칙표 질문 5)

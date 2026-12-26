@@ -13,6 +13,7 @@ import { analyzeChart } from './analyze';
 import { loadClassicalCharts } from './classical-charts.fixture';
 import { chartFacts } from './facts';
 import { johuYongsin } from './johu-yongsin';
+import { PRE_REVIEW_BORDER, PRE_REVIEW_COMPARISON } from './pre-review-options.fixture';
 import { matchRuleCards } from './rule-match';
 import { analyzeStrength } from './strength';
 import { elementOfJudgment, isSpecialGyeokguk } from './structure-match';
@@ -32,11 +33,19 @@ function chart(text: string): FourPillars {
   return { year: g(year), month: g(month), day: g(day), hour: unknown ? null : g(hour) };
 }
 
-/** 기본 설정으로 비교 */
+/** T7.4 이전 기본값의 강약 (사례는 이 기본값으로 골랐다) */
+function preReviewStrength(pillars: FourPillars) {
+  return analyzeStrength(pillars, { border: PRE_REVIEW_BORDER });
+}
+
+/** T7.4 이전 기본 설정으로 비교 */
 function compare(text: string, monthHalf?: 'early' | 'late') {
   const pillars = chart(text);
   const options = monthHalf === undefined ? {} : { monthHalf };
-  return compareYongsin(pillars, analyzeStrength(pillars), options);
+  return compareYongsin(pillars, preReviewStrength(pillars), {
+    ...PRE_REVIEW_COMPARISON,
+    ...options,
+  });
 }
 
 /** 조후 주·보조 천간 문자열 */
@@ -93,7 +102,9 @@ describe('설명 규칙 카드 (yongsin-comparison)', () => {
     '%s 명조에는 그 관계의 카드 하나만 걸린다',
     (relation, text) => {
       const pillars = chart(text);
-      const facts = chartFacts(pillars, analyzeChart(pillars));
+      const strength = preReviewStrength(pillars);
+      const yongsin = compareYongsin(pillars, strength, PRE_REVIEW_COMPARISON);
+      const facts = chartFacts(pillars, analyzeChart(pillars), strength, yongsin);
       expect(matchRuleCards(cards, facts).map((card) => card.id)).toEqual([
         `yongsin-relation-${relation}`,
       ]);
@@ -152,7 +163,7 @@ describe('고전 명조 대조 (T3.2 테스트셋, 특수격 제외 용신 137�
       const pillars = charts.get(row.caseId);
       if (pillars === undefined) throw new Error(`명조 없음: ${row.caseId}`);
       const expected = elementOfJudgment(row.value);
-      const result = compareYongsin(pillars, analyzeStrength(pillars));
+      const result = compareYongsin(pillars, preReviewStrength(pillars), PRE_REVIEW_COMPARISON);
       const eokbu =
         result.eokbu.status === 'decided'
           ? result.eokbu.roles.find((item) => item.role === 'yongsin')?.element

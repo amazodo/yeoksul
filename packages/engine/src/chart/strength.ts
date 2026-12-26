@@ -138,7 +138,7 @@ export interface StrengthOptions {
   /** 월 절입 후 경과 일수: 사령 기준일 때만 쓴다 */
   readonly elapsedDaysInMonth?: number;
   readonly hiddenStemsVariant?: HiddenStemsVariant;
-  /** 경계 보정 (T4.4): day-root면 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리일 때 경계로 본다 */
+  /** 경계 보정 (T4.4): day-root면 돕는 몫 40~45%에 일지가 녹왕·장생 뿌리일 때 경계로 본다. 빠지면 기본(day-root) */
   readonly border?: StrengthBorderRule;
 }
 
@@ -306,6 +306,9 @@ function levelOf(supportRatio: number): StrengthLevel {
   return supportRatio > HALF ? 'strong' : 'weak';
 }
 
+/** 기본 프로파일의 경계 보정 (T7.4 자문 전 기본값, 경계 잠정 용신 leaning과 함께 쓴다) */
+export const DEFAULT_STRENGTH_BORDER: StrengthBorderRule = 'day-root';
+
 /** 경계 보정에서 녹왕·장생 뿌리를 보는 지지 자리 */
 const BORDER_ROOT_POSITIONS: Readonly<Record<StrengthBorderRule, readonly PillarPosition[]>> = {
   none: [],
@@ -371,7 +374,8 @@ export function analyzeStrength(
   const supportRatio = support / (support + opposition);
   const baseLevel = levelOf(supportRatio);
   const lifted =
-    baseLevel === 'weak' && borderLifted(supportRatio, contributions, options.border ?? 'none');
+    baseLevel === 'weak' &&
+    borderLifted(supportRatio, contributions, options.border ?? DEFAULT_STRENGTH_BORDER);
   return {
     dayMaster,
     level: lifted ? 'balanced' : baseLevel,

@@ -7,10 +7,14 @@ import {
   MONTH_HALVES,
   STEMS,
   TEN_GOD_GROUPS,
+  TEN_GODS,
   YONGSIN_ABUNDANCES,
   YONGSIN_ROLES,
 } from '../constants';
 import { defineRowSchema } from '../table';
+
+/** presentAny는 둘 이상이어야 뜻이 있다 (하나면 present를 쓴다) */
+const PRESENT_ANY_MIN = 2;
 
 /**
  * 억부 용신 규칙 (eokbu-yongsin, T3.4). 강약이 같은 행 가운데 위에서부터 조건이 모두 맞는 첫 행을 쓴다.
@@ -26,10 +30,14 @@ export const eokbuYongsinRowSchema = defineRowSchema({
   monthDraining: z.boolean().optional(),
   /** 원국에 있어야 하는 십신 묶음 */
   present: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 이 묶음 가운데 하나 이상이 원국에 있어야 한다 (T7.4, 「论建禄月劫」 财印相随) */
+  presentAny: z.array(z.enum(TEN_GOD_GROUPS)).min(PRESENT_ANY_MIN).optional(),
   /** 득령 천간의 십신 묶음이 이것이어야 한다 (bigeop이면 건록·양인 자리, T4.4) */
   monthGroup: z.enum(TEN_GOD_GROUPS).optional(),
   /** 연·월·시간에 투출해 있어야 하는 묶음 (T4.4) */
   revealed: z.enum(TEN_GOD_GROUPS).optional(),
+  /** 연·월·시간에 투출해 있어야 하는 십신. 정관·편관을 나눌 때 쓴다 (T7.4) */
+  revealedTenGod: z.enum(TEN_GODS).optional(),
   /** 네 지지의 지장간에 그 오행이 있어야 하는 묶음 (통근, T4.4) */
   rooted: z.enum(TEN_GOD_GROUPS).optional(),
   /** 월간이 이 묶음이면 쓰지 않는다 (T4.4) */

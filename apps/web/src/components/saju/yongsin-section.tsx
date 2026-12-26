@@ -6,11 +6,13 @@ import type { ViewMode } from '@/stores/view-mode-store';
 import { EvidenceList } from './yongsin-evidence';
 import { YongsinExpert } from './yongsin-expert';
 
-/** '경계'(중화에 가까움)·'판단 보류'(특수 구조) 표시 (FR-STR-03, FR-YS-05) */
+/** '경계'(중화에 가까움)·'잠정 용신'(경계인데 기운 쪽으로 냄)·'판단 보류'(특수 구조) 표시 (FR-STR-03, FR-YS-05) */
 function StatusTags({ report }: { report: YongsinReport }) {
+  const { eokbu } = report.judgment.yongsin;
   const tags = [
     ...(report.judgment.strength.level === 'balanced' ? ['경계'] : []),
-    ...(report.judgment.yongsin.eokbu.status === 'held' ? ['판단 보류'] : []),
+    ...(eokbu.status === 'decided' && eokbu.provisional ? ['잠정 용신'] : []),
+    ...(eokbu.status === 'held' ? ['판단 보류'] : []),
   ];
   if (tags.length === 0) return null;
   return (
@@ -25,6 +27,26 @@ function StatusTags({ report }: { report: YongsinReport }) {
         </span>
       ))}
     </p>
+  );
+}
+
+/** 용신을 고르는 세부 규칙이 사람 검수 전 기본값임을 알린다 (T7.4) */
+function AdvisoryNote() {
+  return (
+    <p className="text-xs text-muted-foreground" data-yongsin-advisory>
+      용신·희신·기신을 고르는 세부 규칙은 역술인 검수를 받기 전의 기본값(자문 전 기본값)이에요.
+    </p>
+  );
+}
+
+/** 전문가 모드는 계산 과정 전체, 쉬운 모드는 접힌 근거 */
+function YongsinDetail({ report, mode }: { report: YongsinReport; mode: ViewMode }) {
+  if (mode === 'expert') return <YongsinExpert report={report} />;
+  return (
+    <details className="text-xs">
+      <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
+      <EvidenceList report={report} />
+    </details>
   );
 }
 
@@ -51,14 +73,8 @@ export function YongsinSection({
       <p className="text-sm leading-relaxed" data-yongsin-summary>
         {easySummary(report).join(' ')}
       </p>
-      {mode === 'expert' ? (
-        <YongsinExpert report={report} />
-      ) : (
-        <details className="text-xs">
-          <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
-          <EvidenceList report={report} />
-        </details>
-      )}
+      <YongsinDetail report={report} mode={mode} />
+      <AdvisoryNote />
     </section>
   );
 }
