@@ -1,0 +1,175 @@
+# 표본 6개의 쉬운 모드 주제별 풀이 문장
+
+표본은 지어낸 입력이다. 올해 운은 2026년. 대괄호 안은 근거 카드 ID다. '(맞는 카드 없음 → 안내만)'은 화면에 '아직 풀이할 근거가 없다'는 안내만 나온다는 뜻이다.
+
+### P-1 (壬子 癸卯 甲子 戊辰)
+- 성격:
+  - [personality-day-master-wood] 나를 나타내는 글자가 목(木)이에요.
+  - [personality-day-master-wood] 옛 책은 목을 어진 마음(仁)과 위로 뻗어 오르는 기운으로 그려요.
+  - [personality-day-master-wood] 남을 아끼고 앞으로 나아가려는 성향으로 읽기도 해요.
+  - [personality-ten-god-inseong] 나를 돕는 기운인 인성이 많은 사주예요.
+  - [personality-ten-god-inseong] 옛 책은 이럴 때 총명하고 마음이 너그러우며, 말은 신중하고 느린 편으로 봐요.
+- 적성·직업:
+  - [career-gyeokguk-rok-in] 격국이 건록격이나 양인격이에요.
+  - [career-gyeokguk-rok-in] 내 기운이 강한 격이라, 옛 책은 그 힘을 재물이나 일로 바꿔 쓸 때 빼어나다고 봐요.
+  - [career-gyeokguk-rok-in] 오늘날에는 스스로 서서 이끌고 앞장서는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요.
+  - [career-gyeokguk-rok-in] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+- 재물:
+  - [wealth-strong-self] 내 기운이 강하고 재성도 있는 사주예요.
+  - [wealth-strong-self] 옛 책은 이럴 때 재물을 감당할 힘이 있다고 보고, 바탕이 든든하면 쓰는 일에도 걱정이 적다고 봐요.
+- 관계: (맞는 카드 없음 → 안내만)
+- 건강 관리:
+  - [health-element-crowded] 한 기운이 크게 몰린 사주예요.
+  - [health-element-crowded] 옛 책은 기운이 한쪽으로 치우치면 몸의 균형도 흐트러지기 쉽다고 봐요.
+  - [health-element-missing] 다섯 기운 가운데 비어 있는 기운이 있어요.
+  - [health-element-missing] 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.
+  - [health-element-crowded,health-element-missing] 잠·식사·쉼의 리듬을 일정하게 지키면 좋아요.
+  - [health-element-crowded,health-element-missing] 몸이 불편하면 의료 전문가와 상담하세요.
+- 올해 운 2026:
+  - [year-career-output-favorable] 올해는 사주에 필요한 기운이 솜씨의 자리(식상)로 들어와요.
+  - [year-career-output-favorable] 생각과 재주를 드러내기 좋은 해로 읽어요.
+  - [year-relationship-day-clash] 올해는 배우자 자리(일지)를 흔드는 기운이 들어와요.
+  - [year-relationship-day-clash] 가까운 관계에 마음을 더 쓰면 좋은 해로 읽어요.
+  - [year-relationship-day-clash] 가까운 사람과 생각을 자주 나누고, 큰 약속은 충분히 이야기한 뒤에 정하면 좋아요.
+  - [year-relationship-day-clash] 흔들리는 일지 글자가 꺼리는 기운이면 오히려 도움이 되기도 해요.
+### P-2 (丁卯 辛亥 甲申 丁卯)
+- 성격:
+  - [personality-day-master-wood] 나를 나타내는 글자가 목(木)이에요.
+  - [personality-day-master-wood] 옛 책은 목을 어진 마음(仁)과 위로 뻗어 오르는 기운으로 그려요.
+  - [personality-day-master-wood] 남을 아끼고 앞으로 나아가려는 성향으로 읽기도 해요.
+- 적성·직업:
+  - [career-gyeokguk-inseong] 격국이 인수격이에요.
+  - [career-gyeokguk-inseong] 옛 책은 나를 낳아 주는 인성을 반기는 격으로 보고, 과거에서 장원을 한 사람의 사주를 예로 들어요.
+  - [career-gyeokguk-inseong] 오늘날에는 배우고 가르치는 일, 연구처럼 깊이 파고드는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요.
+  - [career-gyeokguk-inseong] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+- 재물:
+  - [wealth-light-output] 재성은 적지만 식상이 있어요.
+  - [wealth-light-output] 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.
+  - [wealth-light-output] 다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요.
+  - [wealth-light-output] 일하는 만큼 쉬는 때도 챙기면 좋아요.
+- 관계:
+  - [relationship-spouse-palace-wealth-officer] 배우자 자리(일지)에 재성이나 관성이 앉아 있어요.
+  - [relationship-spouse-palace-wealth-officer] 옛 책은 이럴 때 배우자가 어질고 반듯하기 쉽다고 보되, 사주 전체의 쓰임에 따라 달라진다고 해요.
+- 건강 관리:
+  - [health-element-missing] 다섯 기운 가운데 비어 있는 기운이 있어요.
+  - [health-element-missing] 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.
+  - [health-element-missing] 한쪽으로 치우치지 않게 잠·식사·움직임을 고르게 챙기면 좋아요.
+  - [health-element-missing] 몸이 불편하면 의료 전문가와 상담하세요.
+- 올해 운 2026:
+  - [year-career-output-favorable] 올해는 사주에 필요한 기운이 솜씨의 자리(식상)로 들어와요.
+  - [year-career-output-favorable] 생각과 재주를 드러내기 좋은 해로 읽어요.
+### P-3 (乙丑 丙戌 乙巳 丁亥)
+- 성격:
+  - [personality-day-master-wood] 나를 나타내는 글자가 목(木)이에요.
+  - [personality-day-master-wood] 옛 책은 목을 어진 마음(仁)과 위로 뻗어 오르는 기운으로 그려요.
+  - [personality-day-master-wood] 남을 아끼고 앞으로 나아가려는 성향으로 읽기도 해요.
+  - [personality-ten-god-siksang] 내가 낳는 기운인 식상이 많은 사주예요.
+  - [personality-ten-god-siksang] 옛 책은 이럴 때 재주가 많고 여유롭지만, 자기 재주를 믿어 남을 가볍게 보기 쉽다고 봐요.
+  - [personality-ten-god-siksang] 옛 책은 나를 돕는 기운인 인성이 이 힘을 다스려 준다고 봐요.
+  - [personality-ten-god-siksang] 배우고 다듬는 시간을 가지면 재주가 더 빛나기 쉬워요.
+- 적성·직업:
+  - [career-gyeokguk-siksin] 격국이 식신격이에요.
+  - [career-gyeokguk-siksin] 옛 책은 식신을 내 기운을 밖으로 내어 재물을 낳는 기운으로 봐요.
+  - [career-gyeokguk-siksin] 오늘날에는 솜씨로 무언가를 만들어 내는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요.
+  - [career-gyeokguk-siksin] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+  - [career-gyeokguk-siksin,career-gyeokguk-jaeseong] 학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.
+- 재물: (맞는 카드 없음 → 안내만)
+- 관계:
+  - [relationship-spouse-palace-hurting-rob] 배우자 자리(일지)에 상관이나 겁재가 앉아 있어요.
+  - [relationship-spouse-palace-hurting-rob] 옛 책은 이 자리를 조심스럽게 보면서도, 사주의 짜임에 따라 오히려 배우자가 든든한 짝이 된다고 해요.
+  - [relationship-spouse-palace-hurting-rob] 옛 책은 격이 맞으면 배우자가 안에서 돕는 짝이 된다고 봐요.
+  - [relationship-spouse-palace-hurting-rob] 서로 돕는 역할을 함께 정해 보면 좋아요.
+  - [relationship-spouse-palace-clashed] 배우자 자리(일지)를 흔드는 글자가 사주 안에 있어요.
+  - [relationship-spouse-palace-clashed] 옛 책은 이 자리가 흔들리면 관계에 마음을 더 쓰라고 봐요.
+  - [relationship-spouse-palace-clashed] 흔들리는 자리일수록 서로의 생각을 자주 나누면 좋아요.
+  - [relationship-spouse-palace-clashed] 충의 뜻은 그 글자가 사주에 필요한 기운인지에 따라 달라져요.
+- 건강 관리:
+  - [health-element-missing] 다섯 기운 가운데 비어 있는 기운이 있어요.
+  - [health-element-missing] 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.
+  - [health-element-missing] 한쪽으로 치우치지 않게 잠·식사·움직임을 고르게 챙기면 좋아요.
+  - [health-element-missing] 몸이 불편하면 의료 전문가와 상담하세요.
+- 올해 운 2026: (맞는 카드 없음 → 안내만)
+### P-4 (庚午 己卯 己卯 戊辰)
+- 성격:
+  - [personality-day-master-earth] 나를 나타내는 글자가 토(土)예요.
+  - [personality-day-master-earth] 옛 책은 토를 믿음(信)과 두텁고 너그러운 기운으로 그려요.
+  - [personality-day-master-earth] 믿음직하고 여러 사람을 품는 성향으로 읽기도 해요.
+  - [personality-ten-god-bigeop] 나와 같은 기운이 많은 사주예요.
+  - [personality-ten-god-bigeop] 옛 책은 이럴 때 물려받기보다 스스로 터를 일구고, 자기 뜻이 굳센 쪽으로 봐요.
+  - [personality-ten-god-bigeop] 옛 책은 강한 내 기운을 재성, 곧 내가 다스리는 일로 쓰는 것을 반겨요.
+  - [personality-ten-god-bigeop] 힘을 쏟을 목표를 정해 두면 좋아요.
+- 적성·직업:
+  - [career-gyeokguk-pyeongwan] 격국이 편관격이에요.
+  - [career-gyeokguk-pyeongwan] 옛 책은 편관을 다루기 어려운 큰 힘으로 보면서도, 잘 다스리면 큰 공을 세운다고 봐요.
+  - [career-gyeokguk-pyeongwan] 오늘날에는 결단과 추진력이 필요한 일이나 어려운 일을 맡아 해내는 쪽으로 읽기도 해요.
+  - [career-gyeokguk-pyeongwan] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+  - [career-gyeokguk-pyeongwan,career-gyeokguk-jeonggwan] 학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.
+- 재물:
+  - [wealth-light-output] 재성은 적지만 식상이 있어요.
+  - [wealth-light-output] 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.
+  - [wealth-light-output] 다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요.
+  - [wealth-light-output] 일하는 만큼 쉬는 때도 챙기면 좋아요.
+- 관계:
+  - [relationship-spouse-palace-wealth-officer] 배우자 자리(일지)에 재성이나 관성이 앉아 있어요.
+  - [relationship-spouse-palace-wealth-officer] 옛 책은 이럴 때 배우자가 어질고 반듯하기 쉽다고 보되, 사주 전체의 쓰임에 따라 달라진다고 해요.
+- 건강 관리:
+  - [health-element-crowded] 한 기운이 크게 몰린 사주예요.
+  - [health-element-crowded] 옛 책은 기운이 한쪽으로 치우치면 몸의 균형도 흐트러지기 쉽다고 봐요.
+  - [health-element-missing] 다섯 기운 가운데 비어 있는 기운이 있어요.
+  - [health-element-missing] 옛 책은 오행이 고루 어울려야 탈이 적다고 봐요.
+  - [health-element-crowded,health-element-missing] 잠·식사·쉼의 리듬을 일정하게 지키면 좋아요.
+  - [health-element-crowded,health-element-missing] 몸이 불편하면 의료 전문가와 상담하세요.
+- 올해 운 2026: (맞는 카드 없음 → 안내만)
+### P-5 (己酉 癸酉 乙巳 壬午)
+- 성격:
+  - [personality-day-master-wood] 나를 나타내는 글자가 목(木)이에요.
+  - [personality-day-master-wood] 옛 책은 목을 어진 마음(仁)과 위로 뻗어 오르는 기운으로 그려요.
+  - [personality-day-master-wood] 남을 아끼고 앞으로 나아가려는 성향으로 읽기도 해요.
+  - [personality-elements-balanced] 다섯 기운이 모두 있고 한쪽으로 크게 몰리지 않았어요.
+  - [personality-elements-balanced] 옛 책은 기운이 어그러지지 않으면 성품이 바르고 온화한 쪽으로 봐요.
+- 적성·직업:
+  - [career-gyeokguk-pyeongwan] 격국이 편관격이에요.
+  - [career-gyeokguk-pyeongwan] 옛 책은 편관을 다루기 어려운 큰 힘으로 보면서도, 잘 다스리면 큰 공을 세운다고 봐요.
+  - [career-gyeokguk-pyeongwan] 오늘날에는 결단과 추진력이 필요한 일이나 어려운 일을 맡아 해내는 쪽으로 읽기도 해요.
+  - [career-gyeokguk-pyeongwan] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+- 재물:
+  - [wealth-light-output] 재성은 적지만 식상이 있어요.
+  - [wealth-light-output] 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.
+  - [wealth-light-output] 다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요.
+  - [wealth-light-output] 일하는 만큼 쉬는 때도 챙기면 좋아요.
+- 관계:
+  - [relationship-spouse-palace-hurting-rob] 배우자 자리(일지)에 상관이나 겁재가 앉아 있어요.
+  - [relationship-spouse-palace-hurting-rob] 옛 책은 이 자리를 조심스럽게 보면서도, 사주의 짜임에 따라 오히려 배우자가 든든한 짝이 된다고 해요.
+  - [relationship-spouse-palace-hurting-rob] 옛 책은 격이 맞으면 배우자가 안에서 돕는 짝이 된다고 봐요.
+  - [relationship-spouse-palace-hurting-rob] 서로 돕는 역할을 함께 정해 보면 좋아요.
+- 건강 관리:
+  - [health-elements-balanced] 다섯 기운이 고루 있어요.
+  - [health-elements-balanced] 옛 책은 오행이 조화로우면 탈이 적다고 봐요.
+  - [health-elements-balanced] 지금의 생활 리듬을 꾸준히 이어 가면 좋아요.
+- 올해 운 2026: (맞는 카드 없음 → 안내만)
+### P-6 (丙寅 甲午 己酉 癸酉)
+- 성격:
+  - [personality-day-master-earth] 나를 나타내는 글자가 토(土)예요.
+  - [personality-day-master-earth] 옛 책은 토를 믿음(信)과 두텁고 너그러운 기운으로 그려요.
+  - [personality-day-master-earth] 믿음직하고 여러 사람을 품는 성향으로 읽기도 해요.
+  - [personality-elements-balanced] 다섯 기운이 모두 있고 한쪽으로 크게 몰리지 않았어요.
+  - [personality-elements-balanced] 옛 책은 기운이 어그러지지 않으면 성품이 바르고 온화한 쪽으로 봐요.
+- 적성·직업:
+  - [career-gyeokguk-rok-in] 격국이 건록격이나 양인격이에요.
+  - [career-gyeokguk-rok-in] 내 기운이 강한 격이라, 옛 책은 그 힘을 재물이나 일로 바꿔 쓸 때 빼어나다고 봐요.
+  - [career-gyeokguk-rok-in] 오늘날에는 스스로 서서 이끌고 앞장서는 일에서 힘을 쓰기 쉬운 쪽으로 읽기도 해요.
+  - [career-gyeokguk-rok-in] 격국은 학파마다 정하는 법이 달라 다르게 나올 수 있어요.
+  - [career-gyeokguk-rok-in,career-gyeokguk-inseong] 학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.
+- 재물:
+  - [wealth-light-output] 재성은 적지만 식상이 있어요.
+  - [wealth-light-output] 옛 책은 이럴 때 내 재주가 재물을 낳아 준다고 봐요.
+  - [wealth-light-output] 다만 옛 책은 재주를 쓰느라 내 기운이 빠지는 것을 막으라고 해요.
+  - [wealth-light-output] 일하는 만큼 쉬는 때도 챙기면 좋아요.
+- 관계: (맞는 카드 없음 → 안내만)
+- 건강 관리:
+  - [health-elements-balanced] 다섯 기운이 고루 있어요.
+  - [health-elements-balanced] 옛 책은 오행이 조화로우면 탈이 적다고 봐요.
+  - [health-elements-balanced] 지금의 생활 리듬을 꾸준히 이어 가면 좋아요.
+- 올해 운 2026:
+  - [year-career-seal-favorable] 올해는 사주에 필요한 기운이 배움의 자리(인성)로 들어와요.
+  - [year-career-seal-favorable] 배우고 도움을 받기 좋은 해로 읽어요.
