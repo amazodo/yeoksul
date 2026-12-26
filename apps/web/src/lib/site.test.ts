@@ -1,0 +1,32 @@
+/**
+ * 서비스 안내 상수 (T7.8): 버전이 package.json과 같고, 바닥글 안내가 표현 검사를 통과한다
+ */
+import { readFileSync } from 'node:fs';
+
+import { checkSentence } from '@yeoksul/knowledge/expression';
+import { describe, expect, it } from 'vitest';
+
+import { DISCLAIMER_TEXT, PRIVACY_TEXT, SERVICE_VERSION, SUPPORTED_BROWSERS_TEXT } from './site';
+
+/** package.json의 version 읽기 */
+function packageVersion(relativePath: string): unknown {
+  const text = readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+  return (JSON.parse(text) as { version?: unknown }).version;
+}
+
+describe('서비스 안내 (T7.8)', () => {
+  it('버전은 루트와 apps/web package.json의 version과 같다', () => {
+    expect(packageVersion('../../../../package.json')).toBe(SERVICE_VERSION);
+    expect(packageVersion('../../package.json')).toBe(SERVICE_VERSION);
+  });
+
+  it('바닥글 안내는 표현 검사를 통과한다 (경고 포함)', () => {
+    const sentences = [DISCLAIMER_TEXT, PRIVACY_TEXT, SUPPORTED_BROWSERS_TEXT];
+    expect(sentences.flatMap((sentence) => checkSentence(sentence, 'user'))).toEqual([]);
+  });
+
+  it('개인정보 안내는 저장하지 않음과 이용 통계 없음을 함께 말한다 (NFR-PRIV-02·06)', () => {
+    expect(PRIVACY_TEXT).toContain('저장하지 않습니다');
+    expect(PRIVACY_TEXT).toContain('이용 통계도 모으지 않습니다');
+  });
+});

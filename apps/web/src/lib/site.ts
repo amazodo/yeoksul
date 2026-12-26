@@ -13,6 +13,17 @@ export const SERVICE_TAGLINE = '근거를 보여주는 사주 분석';
 export const SERVICE_DESCRIPTION =
   '생년월일시로 사주를 세우고, 판단마다 근거 문헌을 함께 보여주는 사주 분석 서비스';
 
+/** 서비스 버전. 루트·apps/web package.json의 version과 같아야 한다 (site.test.ts가 본다, T7.8) */
+export const SERVICE_VERSION = '1.0.0';
+
+/** 개인정보 안내 (NFR-PRIV-02·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다 */
+export const PRIVACY_TEXT =
+  '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다. 이용 통계도 모으지 않습니다.';
+
+/** 지원 브라우저 (NFR-WEB-07) */
+export const SUPPORTED_BROWSERS_TEXT =
+  '지원 브라우저: 아이폰 Safari, 안드로이드 Chrome·삼성 인터넷, 데스크톱 Chrome·Edge·Safari 최신 버전';
+
 /** 면책 문구 (PRD 7.4): 화면 바닥글과 결과 이미지가 함께 쓴다 */
 export const DISCLAIMER_TEXT =
   '이 서비스의 결과는 전통 역학 이론에 기반한 참고 정보이며, 과학적으로 검증된 예측이 아닙니다. 건강·법률·재정 등 중요한 결정은 해당 분야 전문가와 상담하세요.';

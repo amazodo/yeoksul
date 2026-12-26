@@ -12,6 +12,7 @@ import path from 'node:path';
 import { expect, test, type Page, type Request } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
+import { SERVICE_VERSION } from '../src/lib/site';
 
 import { fillBirth, fillDateTimeSex, jsonKeys, switchMode, waitForHydration } from './helpers';
 
@@ -311,4 +312,16 @@ test('보안 머리글: 다른 사이트로 주소를 보내지 않고, 틀 안�
   const api = await request.post(REFINE_PATH, { data: {} });
   expect(api.ok()).toBe(false);
   expect(api.headers()['cache-control']).toBe('no-store');
+});
+
+test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 통계 없음)·지원 브라우저·버전이 보인다 (T7.8)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const footer = page.getByRole('contentinfo');
+  await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
+  await expect(footer).toContainText('서버로 보내거나 저장하지 않습니다');
+  await expect(footer).toContainText('이용 통계도 모으지 않습니다');
+  await expect(footer).toContainText('삼성 인터넷');
+  await expect(footer).toContainText(`코도사 v${SERVICE_VERSION}`);
 });

@@ -1,6 +1,6 @@
 {
   "name": "@yeoksul/web",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "역술 모바일 웹 (Next.js App Router): 입력 폼, 원국표, 쉬운/전문가 모드",
   "type": "module",

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 
-import { Disclaimer } from '@/components/layout/disclaimer';
+import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { ViewModeHydrator } from '@/components/layout/view-mode-hydrator';
 import { notoSerifKr, notoSerifTc } from '@/lib/fonts';
@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-/** 모든 화면의 뼈대: 머리글, 본문, 면책 문구 (모바일 우선, NFR-WEB-01) */
+/** 모든 화면의 뼈대: 머리글, 본문, 바닥글(면책·개인정보·지원 브라우저·버전) (모바일 우선, NFR-WEB-01) */
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="ko" className={`${notoSerifKr.variable} ${notoSerifTc.variable}`}>
@@ -36,7 +36,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <ViewModeHydrator />
         <SiteHeader />
         <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-6">{children}</main>
-        <Disclaimer />
+        <SiteFooter />
       </body>
     </html>
   );
