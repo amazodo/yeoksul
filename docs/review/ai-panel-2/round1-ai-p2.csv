@@ -1,0 +1,101 @@
+caseId,item,value,method,confidence,note
+B2-01,strength,weak,,2,寅월 辛 실령·壬壬癸 설기 과다
+B2-01,gyeokguk,jeongjae,,2,월지 본기 甲 불투라 본기로 정재·식상생재의 뜻
+B2-01,yongsin,己,eokbu,2,窮通 正月辛 「先己後壬」·물이 많아 己 생신을 앞세움·丑중 己
+B2-01,huisin,庚,,2,己를 설해 水로 가지 않게 돕는 비겁·窮通 庚爲佐
+B2-01,gisin,甲,,2,기신은 용신을 극하거나 격을 깨는 것으로 봄·甲이 己土를 극함
+B2-02,strength,weak,,2,子월 실령·申子 반합과 丙丙 칠살·申록과 己인으로 버팀
+B2-02,gyeokguk,sanggwan,,3,子월 본기 癸 상관·申子 수국 성향
+B2-02,yongsin,丙,johu,2,겨울 庚 난조·窮通 十一月庚 丁甲 다음 丙·丁이 없어 丙
+B2-02,huisin,wood,,2,丙을 생함
+B2-02,gisin,water,,2,癸壬이 丙을 극함
+B2-03,strength,strong,,1,申월 건록 득령·다만 壬子水 甲午丁 설·재·관이 많아 중화에 가까움
+B2-03,gyeokguk,geollok,,3,申월 庚 건록
+B2-03,yongsin,丁,johu,3,窮通 七月庚 「專用丁火」·丁甲 투간 午에 뿌리·子平 祿劫用官
+B2-03,huisin,甲,,3,丁을 인화·재생관
+B2-03,gisin,water,,2,壬이 丁을 극합(떨어져 있어 합은 약함)
+B2-04,strength,balanced,,1,午월 실령이나 辰戌未 인성과 庚 비겁이 두터움
+B2-04,gyeokguk,pyeongwan,,2,午월 본기 丁 칠살·丁 불투
+B2-04,yongsin,壬,johu,2,窮通 五月辛 壬己兼用·壬 투간 己는 午未에 암장·식상제살
+B2-04,huisin,庚,,2,壬을 생함
+B2-04,gisin,戊,,2,조토가 壬을 막음
+B2-05,strength,strong,,2,午월 건록·丁 투간·午未 합·土 설기가 큼
+B2-05,gyeokguk,geollok,,3,午월 丁 건록·戊 상관 투
+B2-05,yongsin,metal,other,1,祿劫用傷生財로 酉 재를 씀·水 조후(壬癸)는 원국에 투간 없음
+B2-05,huisin,earth,,2,상관이 화를 설해 재를 생함
+B2-05,gisin,wood,,2,甲乙이 상관을 극함·窮通 五月丁 「不宜亂用甲木」
+B2-06,strength,balanced,,2,亥월 인수 득령·戌丑戌 재와 辛丙의 소모
+B2-06,gyeokguk,jeongin,,3,亥 본기 壬 연간 투
+B2-06,yongsin,丙,johu,3,窮通 十月乙 取丙爲用 戊土次之
+B2-06,huisin,戊,,2,水를 막아 丙을 지킴
+B2-06,gisin,壬,,2,壬水가 丙을 극함
+B2-07,strength,strong,,3,午午월일 양인 왕·乙 인성·子와 충
+B2-07,gyeokguk,yangin,,3,午월 丙 양인
+B2-07,yongsin,壬,johu,3,子平 陽刃用官煞·窮通 五月丙 壬 고투·子에 뿌리
+B2-07,huisin,庚,,2,壬을 생함·원국은 巳중에만 있음
+B2-07,gisin,戊,,3,식신 戊가 壬을 극함
+B2-08,strength,balanced,,2,亥월 실령·丑戌戊 인성과 辛 비견
+B2-08,gyeokguk,sanggwan,,3,亥 본기 壬 연간 투·寅亥 합은 참고
+B2-08,yongsin,壬,johu,2,窮通 十月辛 先壬後丙·金水 설수·丙은 둘째 후보
+B2-08,huisin,丙,,2,한기를 풀고 관인을 도움·寅戌에 암장
+B2-08,gisin,戊,,2,戊土가 壬을 극함
+B2-09,strength,extreme-strong,,2,戌월 戊戊戊와 戌未午·재 子와 상관 辛만 있음
+B2-09,gyeokguk,yangin,,2,戌월 월겁·辛 상관 투라 상관격으로 부를 여지
+B2-09,yongsin,辛,eokbu,2,子平 祿劫에 식상으로 설수·窮通 九月戊 甲癸는 甲 없음·癸(子)가 둘째
+B2-09,huisin,water,,2,辛이 생하는 재로 유통
+B2-09,gisin,fire,,2,丁火가 辛을 극함·午未에 암장
+B2-10,strength,weak,,1,卯월 실령·卯未 반합 관·丙과 辰未가 도움
+B2-10,gyeokguk,jeonggwan,,3,卯 본기 乙 월간 투
+B2-10,yongsin,丙,johu,2,窮通 二月戊 先丙後甲·관인상생·丙 투
+B2-10,huisin,wood,,2,관이 인수를 생함
+B2-10,gisin,water,,2,癸가 丙을 극함·다만 떨어져 있음
+B2-11,strength,balanced,,2,戌월 실령이나 巳 제왕과 卯卯 인성
+B2-11,gyeokguk,sanggwan,,3,戌 본기 戊 월간 투
+B2-11,yongsin,辛,other,1,傷官生財(辛 투)·窮通 九月丁 甲庚을 따르면 木(卯)이 둘째 후보
+B2-11,huisin,earth,,2,상관이 재를 생함
+B2-11,gisin,fire,,2,丁巳 비겁이 辛을 극함
+B2-12,strength,strong,,3,酉월 양인·辛 투·丑酉 반합
+B2-12,gyeokguk,yangin,,3,酉월 庚 양인
+B2-12,yongsin,丙,other,2,子平 陽刃喜官煞·시간 丙 투·午에 뿌리·窮通 八月庚 丁이 불투라 丙
+B2-12,huisin,wood,,2,재가 칠살을 생함·원국에 없음
+B2-12,gisin,water,,2,癸水가 丙을 극함
+B2-13,strength,balanced,,2,巳월 건록이나 己己辰未 설기와 申 재
+B2-13,gyeokguk,geollok,,3,巳월 丙 건록
+B2-13,yongsin,壬,johu,2,窮通 四月丙 專用壬水·申 장생의 壬·祿劫 식상생재
+B2-13,huisin,庚,,2,壬의 수원·申중 庚
+B2-13,gisin,earth,,2,己戊土가 壬을 극함
+B2-14,strength,balanced,,2,巳월 실령·寅록 子인 甲 비견이 도움
+B2-14,gyeokguk,siksin,,2,巳 본기 丙 불투·戊 연간 투라 편재격 견해도 가능
+B2-14,yongsin,癸,johu,2,窮通 四月甲 「先癸後丁」·子중 癸
+B2-14,huisin,metal,,2,癸를 생함
+B2-14,gisin,戊,,2,戊土가 癸를 극합
+B2-15,strength,weak,,2,未월 월겁이나 申酉申 金과 壬甲의 설·극
+B2-15,gyeokguk,yangin,,2,未월 己 월겁·甲官 壬財 辛食 투라 別取 용
+B2-15,yongsin,壬,johu,2,窮通 六月己 癸를 요함·癸가 없어 壬·辛生壬生甲 유통
+B2-15,huisin,metal,,2,壬을 생함·다만 일간은 더 설기
+B2-15,gisin,earth,,2,戊己土가 水를 극함
+B2-16,strength,extreme-weak,,2,子월·申子辰 수국에 甲乙 관살·년간 戊만 남아 종하지 않음으로 봄
+B2-16,gyeokguk,jeongjae,,2,子월 본기 癸 정재·수국으로 재 왕·甲乙 관살 투
+B2-16,yongsin,丙,johu,1,窮通 十一月戊 丙火爲專·원국에 火 전무·억부로는 戊 비견이 둘째
+B2-16,huisin,earth,,1,戊土가 水를 막아 丙을 지킴
+B2-16,gisin,water,,2,壬癸水가 丙을 극함
+B2-17,strength,balanced,,2,辰월 실령·寅 장생 甲丁이 도움·辰戌 충
+B2-17,gyeokguk,siksin,,2,辰중 투간 없어 본기 戊 식신
+B2-17,yongsin,壬,johu,3,窮通 三月丙 用壬 甲爲輔·壬甲 양투
+B2-17,huisin,甲,,3,土를 소통·살인상생
+B2-17,gisin,戊,,2,戊土가 壬을 극함(辰戌에 암장)
+B2-18,strength,balanced,,2,申월 庚辛 인성 득령·巳戌戌 재살
+B2-18,gyeokguk,pyeonin,,3,申 본기 庚 시간 투
+B2-18,yongsin,戊,johu,1,窮通 七月壬 專用戊土 次丁·戌에 암장·丙은 辛과 합
+B2-18,huisin,丁,,1,戊를 생하고 庚을 제함
+B2-18,gisin,甲,,2,甲木이 戊를 극함
+B2-19,strength,balanced,,2,辰월 득령·未午의 뿌리와 庚庚酉 설기
+B2-19,gyeokguk,yangin,,1,辰월 월겁·乙 칠살 투했으나 乙庚 합거·庚 상관 양투로 상관격 여지
+B2-19,yongsin,丙,johu,2,窮通 三月己 先丙後癸·庚을 병으로 봄·午중 丁으로 佩印
+B2-19,huisin,wood,,1,丙을 생함
+B2-19,gisin,water,,2,壬癸水가 丙丁을 극함
+B2-20,strength,strong,,1,午월 건록·寅午와 丙·酉酉 식신과 甲癸가 덜어 중화에 가까움
+B2-20,gyeokguk,geollok,,3,午월 己 건록(丙 투로 인수격 견해 가능)
+B2-20,yongsin,癸,johu,2,窮通 五月己 癸爲要·酉가 생수·甲官과 재관인 배치
+B2-20,huisin,metal,,2,癸의 수원
+B2-20,gisin,戊,,2,戊土가 癸를 합·극함

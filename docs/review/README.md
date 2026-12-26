@@ -4,6 +4,7 @@
 
 - 의견은 T7.3·T7.6에서 받아 `opinions.md`에 옮긴다.
 - 처리는 T7.4·T7.5에서 적는다.
+- 2차(T8.2, v1.1) 의견은 RV-032부터 `opinions.md` 5절에 넣고, 처리는 T8.3·T8.4·T8.5에서 적는다. 답 원본은 [ai-panel-2/](ai-panel-2/)에 둔다.
 - 블라인드 판정 값은 여기가 아니라 `data/reference/expert-judgments`에 둔다. 대조 결과는 T7.3 기록에 적는다.
 
 ## 1. 지킬 것

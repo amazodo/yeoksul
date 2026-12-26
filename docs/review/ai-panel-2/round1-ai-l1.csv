@@ -1,0 +1,101 @@
+caseId,item,value,method,confidence,note
+B2-01,strength,weak,,2,월령 실령(寅)·일지 丑 인성 득지·申 뿌리·식상 壬壬癸 많음
+B2-01,gyeokguk,jeongjae,,2,월지 寅 본기 甲 정재·투출 없음
+B2-01,yongsin,earth,eokbu,2,신약이라 인성 土로 생신하고 식상 水 제어
+B2-01,huisin,fire,,1,용신 土를 생함
+B2-01,gisin,wood,,2,기신은 용신을 극하는 오행으로 정함·木극土
+B2-02,strength,weak,,2,월령 실령(子)·일지 申 득지·丙 둘에 설기와 극
+B2-02,gyeokguk,sanggwan,,3,子월 본기 癸 상관
+B2-02,yongsin,earth,eokbu,2,인성 己로 생신하고 살인상생·丁 火 조후도 후보
+B2-02,huisin,fire,,1,土를 생함
+B2-02,gisin,wood,,2,木극土
+B2-03,strength,balanced,,1,월령 득령(申)·일지 子 뿌리 없음·丑 인성 하나
+B2-03,gyeokguk,geollok,,2,申월 본기 庚 비견·壬 투출로 식신도 후보
+B2-03,yongsin,丁,eokbu,1,건록이라 관성 丁으로 다듬음·午 뿌리
+B2-03,huisin,wood,,1,재가 관을 생함
+B2-03,gisin,water,,2,水극火
+B2-04,strength,balanced,,2,월령 실령(午)·일지 未 득지·土金 득세
+B2-04,gyeokguk,pyeongwan,,2,午 본기 丁 편관·투출 없음
+B2-04,yongsin,壬,johu,2,여름 辛金이라 壬水로 식히고 씻음
+B2-04,huisin,metal,,2,金생水
+B2-04,gisin,earth,,2,土극水
+B2-05,strength,balanced,,1,월령 득령(午)·일지 酉 뿌리 없음·土 식상이 많아 설기 큼
+B2-05,gyeokguk,geollok,,3,午월 丁 건록
+B2-05,yongsin,wood,eokbu,1,인성 木으로 식상 土 누르고 생신·원국 木 약함
+B2-05,huisin,water,,1,水생木
+B2-05,gisin,metal,,2,金극木
+B2-06,strength,weak,,2,월령 득령(亥)·일지 丑 뿌리 없음·재 土가 많음
+B2-06,gyeokguk,jeongin,,3,亥 본기 壬 정인 투출
+B2-06,yongsin,wood,eokbu,1,재가 많은 신약이라 비겁·조후로는 丙도 후보
+B2-06,huisin,water,,2,水생木
+B2-06,gisin,metal,,2,金극木
+B2-07,strength,strong,,3,월령 득령·일지 午 득지·巳 뿌리
+B2-07,gyeokguk,yangin,,3,午월 丙 일간 겁재(양인)
+B2-07,yongsin,壬,eokbu,3,강한 火를 壬水로 제어·조후 겸함·子 뿌리
+B2-07,huisin,metal,,2,金생水
+B2-07,gisin,earth,,2,土극水
+B2-08,strength,balanced,,2,월령 실령(亥)·일지 丑 득지·戊戌 인성 득세
+B2-08,gyeokguk,sanggwan,,3,亥 본기 壬 상관 투출
+B2-08,yongsin,丙,johu,2,겨울 金水라 火로 데움·寅 中 丙
+B2-08,huisin,wood,,2,木생火
+B2-08,gisin,water,,2,水극火
+B2-09,strength,strong,,3,월령 득령·일지 子 실지지만 土 득세 많음
+B2-09,gyeokguk,yangin,,2,戌월 본기 戊 비견(월겁)·건록으로 보기도
+B2-09,yongsin,辛,eokbu,2,강한 土를 辛金으로 설기
+B2-09,huisin,water,,2,식상생재로 흐름
+B2-09,gisin,fire,,2,火극金
+B2-10,strength,weak,,2,월령 실령(卯)·일지 申 뿌리 없음·丙辰未 도움
+B2-10,gyeokguk,jeonggwan,,3,卯 본기 乙 정관 투출
+B2-10,yongsin,丙,eokbu,2,인성 丙으로 관인상생
+B2-10,huisin,wood,,2,木생火
+B2-10,gisin,water,,2,水극火
+B2-11,strength,balanced,,2,월령 실령(戌)·일지 巳 득지·卯 둘 인성
+B2-11,gyeokguk,sanggwan,,3,戌 본기 戊 상관 투출
+B2-11,yongsin,wood,eokbu,2,인성 木으로 상관 제어하고 생신
+B2-11,huisin,water,,1,水생木
+B2-11,gisin,metal,,2,金극木
+B2-12,strength,strong,,2,월령 득령(酉)·일지 午 실지·辛丑 도움
+B2-12,gyeokguk,yangin,,3,酉월 庚 일간 양인·辛 투출
+B2-12,yongsin,丙,eokbu,2,강한 金을 관살 丙으로 제련·午 뿌리
+B2-12,huisin,wood,,2,木생火
+B2-12,gisin,water,,2,水극火
+B2-13,strength,balanced,,1,월령 득령(巳)·일지 辰 뿌리 없음·土 식상 많음
+B2-13,gyeokguk,geollok,,3,巳월 丙 건록
+B2-13,yongsin,wood,eokbu,1,인성 木으로 식상 누름·申 中 壬 조후도 후보
+B2-13,huisin,water,,1,水생木
+B2-13,gisin,metal,,2,金극木
+B2-14,strength,balanced,,2,월령 실령(巳)·일지 寅 득지·甲子 도움
+B2-14,gyeokguk,pyeonjae,,1,巳 中 戊 투출·본기 丙으로 보면 식신
+B2-14,yongsin,water,johu,2,여름 甲木이라 子水로 적심
+B2-14,huisin,metal,,1,金생水
+B2-14,gisin,earth,,2,土극水
+B2-15,strength,weak,,2,월령 득령(未)·일지 酉 뿌리 없음·식상 金 많음
+B2-15,gyeokguk,yangin,,1,未월 본기 己 비견(월겁)·투출 없어 모호
+B2-15,yongsin,fire,eokbu,2,인성 火로 생신하고 식상 제어·未 中 丁뿐
+B2-15,huisin,wood,,1,木생火
+B2-15,gisin,water,,2,水극火
+B2-16,strength,weak,,3,월령 실령(子)·일지 申 뿌리 없음·재관 많음
+B2-16,gyeokguk,jeongjae,,2,子 본기 癸 정재·申子辰 수국
+B2-16,yongsin,丙,eokbu,1,인성으로 관인상생과 조후·원국에 없음·土 비겁도 후보
+B2-16,huisin,earth,,1,비겁이 일간을 도움
+B2-16,gisin,water,,2,水극火
+B2-17,strength,balanced,,1,월령 실령(辰)·일지 寅 득지·甲丁 도움
+B2-17,gyeokguk,siksin,,2,辰 본기 戊 식신
+B2-17,yongsin,壬,johu,1,丙火에 壬水를 씀·억부로는 뚜렷하지 않음
+B2-17,huisin,metal,,2,金생水
+B2-17,gisin,earth,,2,土극水
+B2-18,strength,balanced,,1,월령 득령(申)·일지 戌 뿌리 없음·庚辛 인성 있으나 재관 많음
+B2-18,gyeokguk,pyeonin,,3,申 본기 庚 편인 투출
+B2-18,yongsin,metal,eokbu,1,인성으로 관살을 돌려 생신·水 비겁도 후보
+B2-18,huisin,water,,1,비겁이 도움
+B2-18,gisin,fire,,2,火극金
+B2-19,strength,balanced,,2,월령 득령(辰)·일지 酉 뿌리 없음·未午 도움·庚 설기
+B2-19,gyeokguk,pyeongwan,,1,辰월 잡기라 투출한 乙을 봄·본기로는 월겁
+B2-19,yongsin,fire,eokbu,2,인성 火로 상관 제어하고 생신·午 中 丁
+B2-19,huisin,wood,,2,木생火
+B2-19,gisin,water,,2,水극火
+B2-20,strength,balanced,,2,월령 득령(午)·일지 酉 뿌리 없음·丙寅 도움
+B2-20,gyeokguk,jeongin,,2,午 中 丙 투출·본기 丁으로 보면 편인
+B2-20,yongsin,癸,johu,2,여름 己土라 癸水로 적심
+B2-20,huisin,metal,,2,金생水
+B2-20,gisin,earth,,2,土극水
