@@ -7,12 +7,11 @@ import {
   type ChartAnalysis,
 } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
-import Link from 'next/link';
 import { Fragment, type ReactNode } from 'react';
 
-import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { isSouthernBirth } from '@/features/birth-form/world-zones';
+import { RESULT_TITLE } from '@/features/navigation/paths';
 import { describeInput } from '@/features/saju/input-summary';
 import {
   resultSectionLinksOf,
@@ -31,34 +30,13 @@ import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
 import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
+import { BackToForm, NoInput } from './no-input';
 import { PillarChart } from './pillar-chart';
 import { ResultNav } from './result-nav';
 import { ShareSection } from './share-section';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
-
-/** 입력으로 돌아가는 단추 */
-function BackToForm({ label }: { label: string }) {
-  return (
-    <Button asChild variant="outline" className="w-full sm:w-auto">
-      <Link href="/">{label}</Link>
-    </Button>
-  );
-}
-
-/** 입력이 없을 때 (새로 고침하면 입력이 사라진다, NFR-PRIV-02) */
-function NoInput() {
-  return (
-    <section className="space-y-4">
-      <h1 className="text-xl font-bold">입력한 사주 정보가 없습니다</h1>
-      <p className="text-sm leading-relaxed text-muted-foreground">
-        입력값은 이 기기에 저장하지 않아서 새로 고침하면 지워집니다.
-      </p>
-      <BackToForm label="사주 입력하기" />
-    </section>
-  );
-}
 
 /** 원국표 영역: 원국표, 일간 표시 설명, 시각 모름 안내 (FR-CAL-12) */
 function ChartSection({
@@ -192,7 +170,7 @@ export function SajuResult({ chatEnabled = false }: { chatEnabled?: boolean }) {
   return (
     <div className="space-y-6" data-calc-ms={elapsedMs.toFixed(1)}>
       <header className="space-y-1">
-        <h1 className="text-xl font-bold">사주 원국</h1>
+        <h1 className="text-xl font-bold">{RESULT_TITLE}</h1>
         <p className="text-sm text-muted-foreground">{describeInput(entry.input)}</p>
         {outcome.ok && <AppliedSettingsLine options={outcome.result.options} mode={mode} />}
       </header>

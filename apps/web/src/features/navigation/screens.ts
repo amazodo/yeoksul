@@ -1,0 +1,52 @@
+/**
+ * 화면 전환: 첫 화면(/)과 결과 화면(/saju)을 페이지를 새로 열지 않고 바꾼다.
+ * Next 라우터로 옮기면 그사이 새 배포가 올라왔을 때 페이지 전체를 새로 열어, 메모리에만 있는 입력이
+ * 사라진다 (NFR-PRIV-02로 저장하지 않는다). 그래서 주소만 바꾸고 화면은 AppScreens가 고른다.
+ */
+import { useSyncExternalStore, type MouseEvent } from 'react';
+
+import { HOME_PATH } from './paths';
+
+/** 결과 화면 코드를 받는다. 받아 둔 뒤에는 다시 받지 않고, 실패하면 다음에 다시 받는다 */
+export function loadResultScreen() {
+  return import('@/components/saju/saju-result');
+}
+
+/** openScreen이 주소를 바꿨다고 알리는 이벤트 */
+const SCREEN_CHANGE = 'yeoksul:screen';
+
+/** 주소 변화 듣기: openScreen과 뒤로·앞으로 가기 */
+function subscribeToPath(onChange: () => void) {
+  window.addEventListener(SCREEN_CHANGE, onChange);
+  window.addEventListener('popstate', onChange);
+  return () => {
+    window.removeEventListener(SCREEN_CHANGE, onChange);
+    window.removeEventListener('popstate', onChange);
+  };
+}
+
+/**
+ * 지금 화면의 주소. initialPath는 서버가 그린 페이지의 주소다. usePathname은 Next가 이어받기를 마치기
+ * 전에 바꾼 주소를 놓쳐 화면이 멈추므로 쓰지 않는다 (느린 기기에서 뜨자마자 누르면 생긴다)
+ */
+export function useScreenPath(initialPath: string): string {
+  return useSyncExternalStore(
+    subscribeToPath,
+    () => window.location.pathname,
+    () => initialPath,
+  );
+}
+
+/** 서버에 묻지 않고 화면을 바꾼다 */
+export function openScreen(path: string) {
+  if (window.location.pathname !== path) window.history.pushState(null, '', path);
+  window.dispatchEvent(new Event(SCREEN_CHANGE));
+  window.scrollTo(0, 0);
+}
+
+/** 첫 화면 링크를 눌렀을 때: 새 탭으로 여는 누르기는 브라우저에 맡긴다 */
+export function openHomeOnClick(event: MouseEvent<HTMLAnchorElement>) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  openScreen(HOME_PATH);
+}

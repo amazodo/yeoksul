@@ -1,8 +1,7 @@
 'use client';
 
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
 import { Button } from '@/components/ui/button';
@@ -12,6 +11,8 @@ import {
   type BirthFormValues,
 } from '@/features/birth-form/form-values';
 import { birthFormSchema, type BirthFormResult } from '@/features/birth-form/schema';
+import { RESULT_PATH } from '@/features/navigation/paths';
+import { loadResultScreen, openScreen } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 
 import { DateFields } from './date-fields';
@@ -19,12 +20,19 @@ import { PlaceField } from './place-field';
 import { SexField } from './sex-field';
 import { TimeFields } from './time-fields';
 
-/** 결과 화면 주소 */
-const RESULT_PATH = '/saju';
+/** 결과 화면 코드를 못 받았을 때 (연결이 끊겼거나, 첫 화면을 여는 중에 새 배포가 올라옴) */
+function LoadFailedNote() {
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      결과 화면을 불러오지 못했어요. 입력은 그대로 있으니 연결을 확인하고 다시 눌러 주세요. 계속 안
+      되면 새로 고친 뒤 다시 입력해 주세요.
+    </p>
+  );
+}
 
 /** 폼 상태: 결과 화면에서 돌아오면 이전 입력으로 채우고, 통과하면 결과 화면으로 */
 function useBirthForm() {
-  const router = useRouter();
+  const [loadFailed, setLoadFailed] = useState(false);
   const entry = useBirthInputStore((state) => state.entry);
   const setEntry = useBirthInputStore((state) => state.setEntry);
   const form = useForm<BirthFormValues, unknown, BirthFormResult>({
@@ -33,14 +41,23 @@ function useBirthForm() {
       entry === null ? EMPTY_BIRTH_FORM_VALUES : formValuesOf(entry.input, entry.placeCode),
   });
   // 결과 화면 코드(용어집 포함)를 첫 화면이 그려진 뒤 미리 받아 둔다. 입력값은 담기지 않는 GET이다 (T2.7)
+  // 못 받아도 여기서는 넘어간다: '사주 보기'를 누를 때 다시 받는다
   useEffect(() => {
-    router.prefetch(RESULT_PATH);
-  }, [router]);
-  const onSubmit = form.handleSubmit((result) => {
+    loadResultScreen().catch(() => undefined);
+  }, []);
+  const onSubmit = form.handleSubmit(async (result) => {
+    setLoadFailed(false);
+    try {
+      // 미리 받기가 실패 중이면 그 실패를 같이 받으므로 한 번 더 받는다
+      await loadResultScreen().catch(loadResultScreen);
+    } catch {
+      setLoadFailed(true);
+      return;
+    }
     setEntry(result);
-    router.push(RESULT_PATH);
+    openScreen(RESULT_PATH);
   });
-  return { form, onSubmit };
+  return { form, onSubmit, loadFailed };
 }
 
 /**
@@ -48,7 +65,7 @@ function useBirthForm() {
  * 입력값은 메모리에만 두고 서버로 보내거나 브라우저에 저장하지 않는다 (NFR-PRIV-01·02).
  */
 export function BirthForm() {
-  const { form, onSubmit } = useBirthForm();
+  const { form, onSubmit, loadFailed } = useBirthForm();
   return (
     <FormProvider {...form}>
       <form
@@ -64,8 +81,9 @@ export function BirthForm() {
         <SexField />
         <PlaceField />
         <Button type="submit" size="lg" className="w-full">
-          사주 보기
+          {form.formState.isSubmitting ? '불러오는 중…' : '사주 보기'}
         </Button>
+        {loadFailed && <LoadFailedNote />}
       </form>
     </FormProvider>
   );
