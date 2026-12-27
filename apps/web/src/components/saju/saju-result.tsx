@@ -28,6 +28,7 @@ import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChatSection } from './chat-section';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
+import { GunghapEntry } from './gunghap-entry';
 import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { BackToForm, NoInput } from './no-input';
@@ -111,6 +112,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
     case 'sinsal':
       return <SinsalReference analysis={analysis} mode={mode} />;
+    case 'gunghap':
+      return <GunghapEntry />;
     case 'share':
       return <ShareSection input={input} result={result} analysis={analysis} />;
     case 'chat':

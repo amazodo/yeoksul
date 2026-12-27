@@ -121,15 +121,18 @@ export function elementSuffix(element: FiveElement | undefined): string {
   return element === undefined ? '' : ` → ${elementLabel(element)}`;
 }
 
+/** 천간 관계 이름과 합화 오행 ('천간합 → 토(土)', 궁합의 두 일간도 같이 쓴다) */
+export function stemRelationName(relation: StemPairRelation['relation']): string {
+  return relation.kind === 'combination' ? `천간합${elementSuffix(relation.element)}` : '천간충';
+}
+
 /** 천간 합·충 줄 */
 function stemLine(item: StemPairRelation): RelationLine {
   const [p1, p2] = item.positions;
   const [s1, s2] = item.stems;
-  const isCombination = item.relation.kind === 'combination';
-  const element = item.relation.kind === 'combination' ? item.relation.element : undefined;
   return {
-    glossaryId: isCombination ? 'cheongan-hap' : 'chung',
-    text: `${slotLabel(p1, 'stem')} ${s1} · ${slotLabel(p2, 'stem')} ${s2}: 천간${isCombination ? '합' : '충'}${elementSuffix(element)}`,
+    glossaryId: item.relation.kind === 'combination' ? 'cheongan-hap' : 'chung',
+    text: `${slotLabel(p1, 'stem')} ${s1} · ${slotLabel(p2, 'stem')} ${s2}: ${stemRelationName(item.relation)}`,
   };
 }
 
@@ -140,14 +143,20 @@ export function branchRelationDetail(relation: BranchPairRelation['relation']): 
   return `${elementSuffix(relation.element)}${relation.hasCardinal ? '' : ' (왕지 없음)'}`;
 }
 
+/** 지지 관계 이름과 덧붙임 ('육합 → 토(土)', 궁합의 두 일지도 같이 쓴다) */
+export function branchRelationName(relation: BranchPairRelation['relation']): string {
+  const [, name] = BRANCH_RELATION_TERMS[relation.kind];
+  return `${name}${branchRelationDetail(relation)}`;
+}
+
 /** 지지 관계 줄 */
 function branchLine(item: BranchPairRelation): RelationLine {
   const [p1, p2] = item.positions;
   const [b1, b2] = item.branches;
-  const [glossaryId, name] = BRANCH_RELATION_TERMS[item.relation.kind];
+  const [glossaryId] = BRANCH_RELATION_TERMS[item.relation.kind];
   return {
     glossaryId,
-    text: `${slotLabel(p1, 'branch')} ${b1} · ${slotLabel(p2, 'branch')} ${b2}: ${name}${branchRelationDetail(item.relation)}`,
+    text: `${slotLabel(p1, 'branch')} ${b1} · ${slotLabel(p2, 'branch')} ${b2}: ${branchRelationName(item.relation)}`,
   };
 }
 

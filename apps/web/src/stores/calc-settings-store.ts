@@ -56,6 +56,17 @@ export function calculationOptionsOf(settings: CalcSettings): CalculationOptions
   };
 }
 
+/** 사주 계산 결과가 달라지는 설정이 바뀔 때마다 부른다 (저장값을 읽을 때 포함) */
+export function onCalculationOptionsChange(listener: () => void): () => void {
+  return useCalcSettingsStore.subscribe((settings, previous) => {
+    const changed =
+      settings.profileId !== previous.profileId ||
+      settings.jasiRule !== previous.jasiRule ||
+      settings.trueSolarTime !== previous.trueSolarTime;
+    if (changed) listener();
+  });
+}
+
 /** 기본 설정 그대로인지 ('기본값으로' 단추를 끌 때) */
 export function isDefaultCalcSettings(settings: CalcSettings): boolean {
   return (

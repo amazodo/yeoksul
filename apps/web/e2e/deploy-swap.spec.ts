@@ -6,7 +6,14 @@
 import type { Page, Route } from '@playwright/test';
 
 import { expect, test } from './fixtures';
-import { fillBirth, openResult, SAMPLE_ENTRY, waitForHydration } from './helpers';
+import {
+  fillBirth,
+  openGunghap,
+  openPartnerForm,
+  openResult,
+  SAMPLE_ENTRY,
+  waitForHydration,
+} from './helpers';
 
 /** 미리 받아 둔 화면을 Next가 버릴 만큼 긴 시간 (기본 5분) */
 const LONG_INPUT = '10:00';
@@ -118,6 +125,48 @@ test('결과 화면 코드를 못 받으면 입력을 그대로 두고 알리고
   blocked = false;
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expectResultKept(page);
+});
+
+test('결과를 보는 도중 새 배포: 궁합 화면도 미리 받아 두어 그대로 열린다 (T10.5)', async ({
+  page,
+}) => {
+  await openHomeReady(page);
+  await markDocument(page);
+  await fillBirth(page, SAMPLE_ENTRY);
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expectResultKept(page);
+  await swapDeployment(page);
+  await openPartnerForm(page);
+  await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
+  await page.goBack();
+  await expectResultKept(page);
+});
+
+test('궁합 화면 코드를 못 받으면 결과를 그대로 두고 알리고, 다시 누르면 열린다 (T10.5)', async ({
+  page,
+}) => {
+  await openGunghap(page);
+  const scripts = await page.evaluate(() =>
+    performance.getEntriesByType('resource').map((item) => new URL(item.name).pathname),
+  );
+  // 궁합 화면에만 있는 글이 든 조각을 찾아 그것만 막는다
+  const chunks = [...new Set(scripts.filter((name) => name.includes('/chunks/')))];
+  const texts = await Promise.all(
+    chunks.map(async (name) => ({ name, text: await (await page.request.get(name)).text() })),
+  );
+  const own = texts.filter(({ text }) => text.includes('상대에게 알리고 넣어')).map((i) => i.name);
+  expect(own).toHaveLength(1);
+  let blocked = true;
+  await page.route(`**${own[0] ?? ''}`, async (route) => {
+    if (blocked) await route.fulfill({ status: 404 });
+    else await route.fallback();
+  });
+  await openResult(page);
+  await page.getByRole('button', { name: '궁합 보기' }).click();
+  await expect(page.getByText('궁합 화면을 불러오지 못했어요')).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  blocked = false;
+  await openPartnerForm(page);
 });
 
 test('화면을 바꾸면 문서 제목이 바뀌고, 새로 고치면 입력은 지워진다', async ({ page }) => {

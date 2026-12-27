@@ -10,6 +10,7 @@ import {
   emptyTopicNote,
   evidenceCardsOf,
   interpretationOf,
+  relationshipTopicOf,
   topicHeadingOf,
   topicLabelOf,
   YEAR_TOPIC_HINT,
@@ -32,6 +33,25 @@ function resultOf(input: BirthInput) {
   if (!outcome.ok) throw new Error(outcome.error.code);
   return outcome.result;
 }
+
+describe('궁합의 관계 문단 (T10.5)', () => {
+  it('결과 화면의 관계 문단과 같고, 성별이 null이면 배우자 별을 읽지 않는다', () => {
+    const result = resultOf(SAMPLE);
+    for (const spouseStar of [true, false]) {
+      const shown = interpretationOf(SAMPLE, result, NOW, 'expert', undefined, spouseStar);
+      expect(relationshipTopicOf(result, 'expert', spouseStar ? SAMPLE.sex : null)).toEqual(
+        shown.find((topic) => topic.topic === 'relationship'),
+      );
+    }
+  });
+
+  it('쉬운 모드에서 학파 차이 문장만 남으면 비운다 (전문가 모드는 그대로)', () => {
+    const result = resultOf(SAMPLE);
+    const expert = relationshipTopicOf(result, 'expert', null);
+    expect(expert?.sentences.map((sentence) => sentence.role)).toEqual(['school']);
+    expect(relationshipTopicOf(result, 'easy', null)?.sentences).toEqual([]);
+  });
+});
 
 describe('주제별 풀이 재료', () => {
   it('관계 배우자 별: 켜면 성별로 남명 재성·여명 관성 카드를 더하고, 끄면 일지 카드만 본다 (T8.4)', () => {

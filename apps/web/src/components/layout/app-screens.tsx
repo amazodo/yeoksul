@@ -3,26 +3,48 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 
 import { NoInput } from '@/components/saju/no-input';
-import { documentTitleOf, RESULT_PATH } from '@/features/navigation/paths';
-import { loadResultScreen, useScreenPath } from '@/features/navigation/screens';
+import { documentTitleOf, GUNGHAP_PATH, RESULT_PATH } from '@/features/navigation/paths';
+import { loadGunghapScreen, loadResultScreen, useScreenPath } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 
 /** 결과 화면 (입력 폼이 코드를 미리 받아 둔다) */
 const SajuResult = lazy(async () => ({ default: (await loadResultScreen()).SajuResult }));
 
-/** 결과 화면 칸: 입력이 없으면(새로 고침·바로 열기) 결과 코드를 받지 않고 안내만 보인다 */
-function ResultScreen({ chatEnabled }: { chatEnabled: boolean }) {
+/** 궁합 화면 (T10.5) */
+const GunghapScreen = lazy(async () => ({ default: (await loadGunghapScreen()).GunghapScreen }));
+
+/** 입력이 있어야 보이는 화면: 없으면(새로 고침·바로 열기) 화면 코드를 받지 않고 안내만 보인다 */
+function EntryScreen({ children }: { children: ReactNode }) {
   const hasEntry = useBirthInputStore((state) => state.entry !== null);
   if (!hasEntry) return <NoInput />;
   return (
     <Suspense fallback={<p className="text-sm text-muted-foreground">결과를 불러오는 중…</p>}>
-      <SajuResult chatEnabled={chatEnabled} />
+      {children}
     </Suspense>
   );
 }
 
+/** 주소에 맞는 화면 하나 */
+function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNode {
+  if (path === RESULT_PATH) {
+    return (
+      <EntryScreen key={path}>
+        <SajuResult chatEnabled={chatEnabled} />
+      </EntryScreen>
+    );
+  }
+  if (path === GUNGHAP_PATH) {
+    return (
+      <EntryScreen key={path}>
+        <GunghapScreen />
+      </EntryScreen>
+    );
+  }
+  return home;
+}
+
 /**
- * 주소에 맞는 화면. 두 페이지(/·/saju)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
+ * 주소에 맞는 화면. 세 페이지(/·/saju·/gunghap)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
  * 오간다. 화면이 바뀌면 문서 제목을 바꾸고 화면 읽기 프로그램에 알린다.
  */
 export function AppScreens({
@@ -44,7 +66,7 @@ export function AppScreens({
       <p className="sr-only" aria-live="polite">
         {title}
       </p>
-      {path === RESULT_PATH ? <ResultScreen chatEnabled={chatEnabled} /> : home}
+      {screenOf(path, home, chatEnabled)}
     </>
   );
 }

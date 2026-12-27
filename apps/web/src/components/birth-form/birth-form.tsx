@@ -12,7 +12,7 @@ import {
 } from '@/features/birth-form/form-values';
 import { birthFormSchema, type BirthFormResult } from '@/features/birth-form/schema';
 import { RESULT_PATH } from '@/features/navigation/paths';
-import { loadResultScreen, openScreen } from '@/features/navigation/screens';
+import { loadGunghapScreen, loadResultScreen, openScreen } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 
 import { DateFields } from './date-fields';
@@ -41,9 +41,12 @@ function useBirthForm() {
       entry === null ? EMPTY_BIRTH_FORM_VALUES : formValuesOf(entry.input, entry.placeCode),
   });
   // 결과 화면 코드(용어집 포함)를 첫 화면이 그려진 뒤 미리 받아 둔다. 입력값은 담기지 않는 GET이다 (T2.7)
-  // 못 받아도 여기서는 넘어간다: '사주 보기'를 누를 때 다시 받는다
+  // 못 받아도 여기서는 넘어간다: '사주 보기'를 누를 때 다시 받는다.
+  // 궁합 화면도 이어서 받는다: 결과를 보는 사이 새 배포가 올라오면 옛 코드를 못 받는다 (T10.5)
   useEffect(() => {
-    loadResultScreen().catch(() => undefined);
+    loadResultScreen()
+      .then(loadGunghapScreen)
+      .catch(() => undefined);
   }, []);
   const onSubmit = form.handleSubmit(async (result) => {
     setLoadFailed(false);

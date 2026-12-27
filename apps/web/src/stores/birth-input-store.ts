@@ -4,7 +4,11 @@ import type { BirthFormResult } from '@/features/birth-form/schema';
 import { timedCalculation, type TimedCalculation } from '@/features/saju/calculation';
 import { setViewedPlace } from '@/features/saju/viewed-place';
 
-import { calculationOptionsOf, useCalcSettingsStore } from './calc-settings-store';
+import {
+  calculationOptionsOf,
+  onCalculationOptionsChange,
+  useCalcSettingsStore,
+} from './calc-settings-store';
 
 /** 지금 보고 있는 사주 입력과 계산 결과 */
 interface BirthInputState {
@@ -17,8 +21,8 @@ interface BirthInputState {
   readonly recalculate: () => void;
 }
 
-/** 지금 계산 설정으로 계산한다 */
-function calculateEntry(entry: BirthFormResult): TimedCalculation {
+/** 지금 계산 설정으로 계산한다 (궁합의 상대도 같은 설정을 쓴다, T10.5) */
+export function calculateEntry(entry: BirthFormResult): TimedCalculation {
   return timedCalculation(entry.input, calculationOptionsOf(useCalcSettingsStore.getState()));
 }
 
@@ -42,10 +46,6 @@ export const useBirthInputStore = create<BirthInputState>()((set, get) => ({
 }));
 
 // 전문가 설정(또는 저장값 읽기)으로 계산 설정이 바뀌면 보고 있는 사주를 다시 계산한다
-useCalcSettingsStore.subscribe((settings, previous) => {
-  const changed =
-    settings.profileId !== previous.profileId ||
-    settings.jasiRule !== previous.jasiRule ||
-    settings.trueSolarTime !== previous.trueSolarTime;
-  if (changed) useBirthInputStore.getState().recalculate();
+onCalculationOptionsChange(() => {
+  useBirthInputStore.getState().recalculate();
 });

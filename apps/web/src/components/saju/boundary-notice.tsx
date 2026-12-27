@@ -38,8 +38,8 @@ function CandidateRow({ main, candidate }: { main: FourPillars; candidate: Pilla
   );
 }
 
-/** 가능한 다른 사주 목록 */
-function CandidateList({ result }: { result: CalculationResult }) {
+/** 가능한 다른 사주 목록 (궁합 화면도 같이 쓴다) */
+export function CandidateList({ result }: { result: CalculationResult }) {
   if (result.candidates.length === 0) return null;
   return (
     <div className="space-y-1.5">

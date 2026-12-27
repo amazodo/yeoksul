@@ -47,8 +47,14 @@ const DATE_INPUTS = [
   },
 ] as const;
 
-/** 연·월·일 세 칸 */
-function DateInputs({ describedBy }: { describedBy: string | undefined }) {
+/** 연·월·일 세 칸. 내 생일이 아니면(궁합의 상대) 브라우저가 내 생일을 채우지 않게 끈다 */
+function DateInputs({
+  describedBy,
+  ownBirth,
+}: {
+  describedBy: string | undefined;
+  ownBirth: boolean;
+}) {
   const { register, formState } = useFormContext<BirthFormValues>();
   return (
     <div className="grid grid-cols-[1.4fr_1fr_1fr] gap-2">
@@ -56,6 +62,7 @@ function DateInputs({ describedBy }: { describedBy: string | undefined }) {
         <NumberField
           key={path}
           {...field}
+          autoComplete={ownBirth ? field.autoComplete : 'off'}
           registration={register(path, { deps: DATE_DEPS })}
           invalid={formState.errors[path] !== undefined}
           describedBy={describedBy}
@@ -83,7 +90,7 @@ function LeapMonthCheckbox({ describedBy }: { describedBy: string | undefined })
 }
 
 /** 생년월일: 양력/음력, 윤달, 연·월·일 (FR-IN-01·06) */
-export function DateFields() {
+export function DateFields({ ownBirth = true }: { ownBirth?: boolean }) {
   const { register, watch, formState } = useFormContext<BirthFormValues>();
   const { errors } = formState;
   const isLunar = watch('calendar') === 'lunar';
@@ -104,7 +111,7 @@ export function DateFields() {
           />
         </div>
       </div>
-      <DateInputs describedBy={describedBy} />
+      <DateInputs describedBy={describedBy} ownBirth={ownBirth} />
       <FieldError id={FIELD_IDS.dateError} message={message} />
     </div>
   );

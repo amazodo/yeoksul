@@ -3,6 +3,7 @@
  * 쉬운 모드는 읽기 쉬운 풀이(주제별 풀이)를 원국표·오행 바로 다음에 두고, 용어 뜻(원국 풀이)은 뒤로 보낸다.
  * 전문가 모드는 근거가 쌓이는 차례(원국 → 강약·용신 → 원국 풀이 → 주제별 풀이 → 운)를 그대로 둔다.
  * 결과 이미지(T6.3)는 두 모드 모두 풀이 칸들 뒤, 전문가 모드의 계산 과정 앞이다.
+ * 궁합(T10.5)은 내 풀이를 다 읽은 뒤, 결과 이미지 앞이다. 궁합 화면으로 가는 단추만 있다.
  * AI 상담(T8.8)은 결과 이미지 바로 뒤다: 풀이를 다 읽은 뒤 묻는 칸이라 결과 화면 아래에 둔다.
  */
 import type { ViewMode } from '@/stores/view-mode-store';
@@ -16,6 +17,7 @@ export type ResultSectionId =
   | 'luck'
   | 'reading'
   | 'sinsal'
+  | 'gunghap'
   | 'share'
   | 'chat'
   | 'trace';
@@ -37,6 +39,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'luck',
     'reading',
     'sinsal',
+    'gunghap',
     'share',
     'chat',
   ],
@@ -48,6 +51,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'interpretation',
     'luck',
     'sinsal',
+    'gunghap',
     'share',
     'chat',
     'trace',
@@ -63,6 +67,7 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, Omit<ResultSectionLink, 'i
   luck: { label: '운의 흐름', anchor: 'luck-title' },
   reading: { label: '원국 풀이', anchor: 'reading-title' },
   sinsal: { label: '신살', anchor: 'sinsal-title' },
+  gunghap: { label: '궁합', anchor: 'gunghap-title' },
   share: { label: '이미지 공유', anchor: 'share-title' },
   chat: { label: 'AI 상담', anchor: 'chat-title' },
   trace: { label: '계산 과정', anchor: 'trace-title' },

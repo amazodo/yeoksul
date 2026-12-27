@@ -39,8 +39,8 @@ export function EvidenceList({
   );
 }
 
-/** 쉬운 모드 문단에 나온 낱말의 풀이 (접어 둠, T8.5 RV-027·054) */
-function ParagraphTerms({ text }: { text: string }) {
+/** 쉬운 모드 문단에 나온 낱말의 풀이 (접어 둠, T8.5 RV-027·054). 궁합 풀이도 같이 쓴다 */
+export function ParagraphTerms({ text }: { text: string }) {
   const terms = paragraphTermsOf(text);
   if (terms.length === 0) return null;
   return (
@@ -142,16 +142,18 @@ function EmptyTopicNote({ topic, label }: { topic: DisplayTopic; label: string }
 
 /**
  * 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1).
- * 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2)
+ * 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2).
+ * 궁합 화면은 같은 주제를 두 사람 것으로 나란히 두므로 제목과 id를 넘긴다 (named, T10.5)
  */
 export function InterpretationTopic(props: {
   topic: DisplayTopic;
   mode: ViewMode;
   currentYear: number | null;
+  named?: { readonly id: string; readonly heading: string };
 }) {
-  const { topic, mode, currentYear } = props;
-  const headingId = `interpretation-${topic.topic}`;
-  const label = topicLabelOf(topic, currentYear);
+  const { topic, mode, currentYear, named } = props;
+  const headingId = named?.id ?? `interpretation-${topic.topic}`;
+  const label = named?.heading ?? topicLabelOf(topic, currentYear);
   const empty = topic.sentences.length === 0;
   return (
     <article
@@ -163,9 +165,9 @@ export function InterpretationTopic(props: {
       data-empty={empty ? '' : undefined}
     >
       <h3 id={headingId} className="text-sm font-semibold">
-        {topicHeadingOf(topic, currentYear)}
+        {named?.heading ?? topicHeadingOf(topic, currentYear)}
       </h3>
-      {empty && <EmptyTopicNote topic={topic} label={label} />}
+      {empty && <EmptyTopicNote topic={topic} label={topicLabelOf(topic, currentYear)} />}
       {!empty && mode === 'easy' && <EasyTopic topic={topic} />}
       {!empty && mode === 'expert' && <ExpertTopic topic={topic} label={label} />}
       {topic.topic === 'year' && <YearHint />}

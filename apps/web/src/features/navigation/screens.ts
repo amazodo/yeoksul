@@ -1,15 +1,20 @@
 /**
- * 화면 전환: 첫 화면(/)과 결과 화면(/saju)을 페이지를 새로 열지 않고 바꾼다.
+ * 화면 전환: 첫 화면(/)·결과 화면(/saju)·궁합 화면(/gunghap)을 페이지를 새로 열지 않고 바꾼다.
  * Next 라우터로 옮기면 그사이 새 배포가 올라왔을 때 페이지 전체를 새로 열어, 메모리에만 있는 입력이
  * 사라진다 (NFR-PRIV-02로 저장하지 않는다). 그래서 주소만 바꾸고 화면은 AppScreens가 고른다.
  */
 import { useSyncExternalStore, type MouseEvent } from 'react';
 
-import { HOME_PATH } from './paths';
+import { HOME_PATH, RESULT_PATH } from './paths';
 
 /** 결과 화면 코드를 받는다. 받아 둔 뒤에는 다시 받지 않고, 실패하면 다음에 다시 받는다 */
 export function loadResultScreen() {
   return import('@/components/saju/saju-result');
+}
+
+/** 궁합 화면 코드(궁합 카드 포함)를 받는다 (T10.5) */
+export function loadGunghapScreen() {
+  return import('@/components/gunghap/gunghap-screen');
 }
 
 /** openScreen이 주소를 바꿨다고 알리는 이벤트 */
@@ -44,9 +49,19 @@ export function openScreen(path: string) {
   window.scrollTo(0, 0);
 }
 
-/** 첫 화면 링크를 눌렀을 때: 새 탭으로 여는 누르기는 브라우저에 맡긴다 */
-export function openHomeOnClick(event: MouseEvent<HTMLAnchorElement>) {
+/** 화면 링크를 눌렀을 때: 새 탭으로 여는 누르기는 브라우저에 맡긴다 */
+function openOnClick(event: MouseEvent<HTMLAnchorElement>, path: string) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
-  openScreen(HOME_PATH);
+  openScreen(path);
+}
+
+/** 첫 화면 링크를 눌렀을 때 */
+export function openHomeOnClick(event: MouseEvent<HTMLAnchorElement>) {
+  openOnClick(event, HOME_PATH);
+}
+
+/** 결과 화면 링크를 눌렀을 때 (궁합 화면에서 돌아가기) */
+export function openResultOnClick(event: MouseEvent<HTMLAnchorElement>) {
+  openOnClick(event, RESULT_PATH);
 }

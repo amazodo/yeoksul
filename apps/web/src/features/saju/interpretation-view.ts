@@ -15,11 +15,13 @@ import {
   type CalculationResult,
   type InterpretationMode,
   type InterpretationTopic,
+  type Sex,
   type TopicInterpretation,
   type UtcInstant,
   type YearLuckRequest,
 } from '@yeoksul/engine';
 import { getSchoolProfile, listSchoolProfiles } from '@yeoksul/knowledge';
+import type { RuleCard } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 
 import { elementLabel } from './labels';
@@ -37,10 +39,13 @@ export interface EvidenceCard {
   readonly citations: string;
 }
 
-/** 카드 ID들의 근거 카드 (처음 나온 차례, 같은 카드는 한 번) */
-export function evidenceCardsOf(cardIds: readonly string[]): EvidenceCard[] {
+/** 카드 ID들의 근거 카드 (처음 나온 차례, 같은 카드는 한 번). 궁합은 궁합 카드 묶음을 넘긴다 (T10.5) */
+export function evidenceCardsOf(
+  cardIds: readonly string[],
+  cardById: ReadonlyMap<string, RuleCard> = CARD_BY_ID,
+): EvidenceCard[] {
   return [...new Set(cardIds)].flatMap((id) => {
-    const card = CARD_BY_ID.get(id);
+    const card = cardById.get(id);
     if (card === undefined) return [];
     return [{ id, title: card.title, citations: citationsLabel(card.sources) }];
   });
@@ -115,6 +120,38 @@ export function yearLuckRequestsOf(
   ];
 }
 
+/** 지금 프로파일의 문단. 다른 프로파일과 견줘 학파 차이를 밝힌다. sex가 null이면 배우자 별을 읽지 않는다 */
+function topicsOf(
+  result: CalculationResult,
+  years: readonly YearLuckRequest[],
+  mode: InterpretationMode,
+  sex: Sex | null,
+): TopicInterpretation[] {
+  const current = getSchoolProfile(result.options.profileId);
+  const factsOf = (profile: typeof current) =>
+    profileFactsOf(result.pillars, profile, years, result.monthTiming, sex);
+  const others = listSchoolProfiles().filter((profile) => profile.id !== current.id);
+  return assembleInterpretation({
+    cards: CARDS,
+    profiles: [factsOf(current), ...others.map(factsOf)],
+    mode,
+  });
+}
+
+/**
+ * 관계 문단 하나: 궁합 화면이 각자의 배우자 자리를 읽을 때 쓴다 (T10.5, FR-GH-05).
+ * 쉬운 모드에서 풀이 없이 '보는 법에 따라 달라질 수 있다'만 남으면 비운다: 무엇이 달라지는지 알 수 없다
+ */
+export function relationshipTopicOf(
+  result: CalculationResult,
+  mode: InterpretationMode,
+  sex: Sex | null,
+): TopicInterpretation | undefined {
+  const topic = topicsOf(result, [], mode, sex).find((item) => item.topic === 'relationship');
+  const onlySchool = topic?.sentences.every((sentence) => sentence.role === 'school') === true;
+  return topic !== undefined && onlySchool && mode === 'easy' ? { ...topic, sentences: [] } : topic;
+}
+
 /**
  * 결과 화면의 주제별 문단 (성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 운). year는 고른 세운 연도.
  * spouseStar가 켜져 있으면 관계 풀이에 성별로 배우자 별을 읽는다 (T8.4, 계산 설정)
@@ -128,14 +165,5 @@ export function interpretationOf(
   spouseStar = true,
 ): TopicInterpretation[] {
   const years = yearLuckRequestsOf(input, now, year);
-  const current = getSchoolProfile(result.options.profileId);
-  const sex = spouseStar ? input.sex : null;
-  const factsOf = (profile: typeof current) =>
-    profileFactsOf(result.pillars, profile, years, result.monthTiming, sex);
-  const others = listSchoolProfiles().filter((profile) => profile.id !== current.id);
-  return assembleInterpretation({
-    cards: CARDS,
-    profiles: [factsOf(current), ...others.map(factsOf)],
-    mode,
-  });
+  return topicsOf(result, years, mode, spouseStar ? input.sex : null);
 }

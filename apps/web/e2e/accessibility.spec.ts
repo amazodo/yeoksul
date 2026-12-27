@@ -1,7 +1,15 @@
 import { type Locator, type Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
-import { SAMPLE_ENTRY, fillBirth, switchMode, waitForHydration } from './helpers';
+import {
+  SAMPLE_ENTRY,
+  fillBirth,
+  openGunghap,
+  openPartnerForm,
+  openResult,
+  switchMode,
+  waitForHydration,
+} from './helpers';
 
 /**
  * 접근성 검사 (NFR-WEB-06, T6.5). 대비는 axe 없이 브라우저 안에서 잰다:
@@ -350,4 +358,30 @@ test('글자 200%·320px 화면에서 가로 넘침 없음 (WCAG 1.4.4·1.4.10)'
     narrowResult: false,
     largeText: false,
   });
+});
+
+test('궁합 화면: 대비·구조·320px 넘침 위반 0건 (상대 입력, 결과 두 모드, T10.5)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  /** 지금 화면의 위반 */
+  const problems = async () => {
+    await openAllDetails(page);
+    return {
+      contrast: await contrastViolations(page),
+      structure: await structureProblems(page),
+      overflows: await overflows(page),
+    };
+  };
+  await openResult(page);
+  await openPartnerForm(page);
+  await page.getByRole('button', { name: '두 사주 견주기' }).click();
+  await expect(page.getByText('빨간 글이 있는 칸을 확인해 주세요')).toBeVisible();
+  const form = await problems();
+  await openGunghap(page);
+  const easy = await problems();
+  await switchMode(page, '전문가 모드');
+  const expert = await problems();
+  const clean = { contrast: [], structure: [], overflows: false };
+  expect({ form, easy, expert }).toEqual({ form: clean, easy: clean, expert: clean });
 });

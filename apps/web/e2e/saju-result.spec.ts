@@ -55,7 +55,10 @@ async function horizontalOverflow(page: Page) {
   });
 }
 
-/** 맨 위로 올려 전체 화면을 찍는다 */
+/**
+ * 맨 위로 올려 전체 화면을 찍는다. 긴 전문가 모드 화면이 배율 2배 기기에서 사진 한도(한 변 32,767픽셀)를
+ * 넘지 않게 CSS 픽셀 크기로 찍는다 (T10.5)
+ */
 async function screenshot(page: Page, name: string) {
   await page.evaluate(() => {
     window.scrollTo(0, 0);
@@ -63,6 +66,7 @@ async function screenshot(page: Page, name: string) {
   await page.screenshot({
     path: `test-results/${name}.png`,
     fullPage: true,
+    scale: 'css',
     animations: 'disabled',
   });
 }

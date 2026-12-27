@@ -97,6 +97,36 @@ export async function openResult(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
 }
 
+/** 궁합 상대: 1988-03-12 09:10 남 부산 해운대구 (T10.5). 내 입력과 겹치는 글이 없어 새면 드러난다 */
+export const PARTNER_ENTRY: BirthEntry = {
+  year: '1988',
+  month: '3',
+  day: '12',
+  time: '09:10',
+  sex: '남',
+  placeQuery: '해운대',
+  placeLabel: '부산광역시 해운대구',
+};
+
+/** 결과 화면에서 궁합 화면(상대 입력)으로 간다 */
+export async function openPartnerForm(page: Page) {
+  await page.getByRole('button', { name: '궁합 보기' }).click();
+  await expect(page.getByRole('heading', { name: '궁합 — 상대의 사주 입력' })).toBeVisible();
+}
+
+/** 내 결과 → 상대 입력 → 궁합 결과까지 간다 */
+export async function openGunghap(
+  page: Page,
+  partner: BirthEntry = PARTNER_ENTRY,
+  mine: BirthEntry = SAMPLE_ENTRY,
+) {
+  await openResult(page, mine);
+  await openPartnerForm(page);
+  await fillBirth(page, partner);
+  await page.getByRole('button', { name: '두 사주 견주기' }).click();
+  await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
+}
+
 /** 화면 모드를 바꾼다 (머리글의 모드 전환, FR-MODE-01) */
 export async function switchMode(page: Page, name: '쉬운 모드' | '전문가 모드') {
   await page.getByRole('button', { name }).click();

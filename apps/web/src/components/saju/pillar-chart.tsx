@@ -120,22 +120,21 @@ function ChartHead({ columns, wide }: { columns: readonly ChartColumn[]; wide: b
 
 /**
  * 원국표: 4주 × 천간·지지 8글자와 음양·오행 (FR-CHART-01).
- * 전문가 모드는 십신·지장간·12운성 줄을 덧붙인다 (FR-CHART-03~05). 360px에서 가로 스크롤 없음 (NFR-WEB-02)
+ * 전문가 모드는 십신·지장간·12운성 줄을 덧붙인다 (FR-CHART-03~05). 360px에서 가로 스크롤 없음 (NFR-WEB-02).
+ * 궁합은 표가 둘이라 이름(title)을 나눈다 (T10.5)
  */
-export function PillarChart({
-  pillars,
-  analysis,
-  mode,
-}: {
+export function PillarChart(props: {
   pillars: FourPillars;
   analysis: ChartAnalysis;
   mode: ViewMode;
+  title?: string;
 }) {
+  const { pillars, analysis, mode, title = '사주 원국표' } = props;
   const columns = chartColumns(pillars);
   const expert = mode === 'expert';
   return (
     <table className="w-full table-fixed border-separate border-spacing-1 text-center">
-      <caption className="sr-only">사주 원국표: 시주·일주·월주·연주의 천간과 지지</caption>
+      <caption className="sr-only">{title}: 시주·일주·월주·연주의 천간과 지지</caption>
       <ChartHead columns={columns} wide={expert} />
       <tbody>
         {expert &&

@@ -11,10 +11,14 @@ const SEX_CHOICES = [
   { value: 'female', label: '여' },
 ] as const;
 
-/** 성별: 대운 순행·역행에 쓴다 (FR-IN-03) */
-export function SexField() {
+/**
+ * 성별: 대운 순행·역행에 쓴다 (FR-IN-03). 궁합의 상대는 쓰는 곳이 달라 안내를 바꿔 넣는다 (T10.5).
+ * 이 칸의 오류는 고르지 않은 것 하나뿐이다
+ */
+export function SexField({ requiredMessage }: { requiredMessage?: string }) {
   const { register, formState } = useFormContext<BirthFormValues>();
-  const message = formState.errors.sex?.message;
+  const error = formState.errors.sex;
+  const message = error === undefined ? undefined : (requiredMessage ?? error.message);
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between gap-2">

@@ -21,6 +21,7 @@ import {
   fillBirth,
   fillDateTimeSex,
   jsonKeys,
+  openGunghap,
   openResult,
   switchMode,
   waitForHydration,
@@ -288,6 +289,32 @@ test('AI 상담: 질문 요청 본문·주소·저장소에 입력값이 없고,
   expect(stored).not.toMatch(DOMESTIC_LEAK);
   expect(stored).not.toContain(question);
   expect(stored).not.toContain(answer);
+});
+
+test('궁합: 두 사람의 입력값이 요청·주소·저장소에 없고, 새로 고치면 상대도 지워진다 (T10.5, FR-GH-09)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await stubRefine(page);
+  await openGunghap(page);
+  const before = traffic.requests.length;
+  await switchMode(page, '전문가 모드');
+  await switchMode(page, '쉬운 모드');
+  // 상대를 넣은 뒤에도 AI를 부르지 않는다 (FR-GH-10)
+  const later = traffic.requests.slice(before).map((request) => new URL(request.url()).pathname);
+  expect(later.filter((name) => [REFINE_PATH, CHAT_PATH].includes(name))).toEqual([]);
+  const leak = new RegExp(`${DOMESTIC_LEAK.source}|1988|0?9:10|부산|해운대`);
+  const leaked = traffic.requests.filter((request) => leak.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.urls.filter((url) => leak.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).not.toMatch(leak);
+  await expect(page).toHaveURL(/\/gunghap$/);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
+  await openResult(page);
+  await page.getByRole('button', { name: '궁합 보기' }).click();
+  await expect(page.getByLabel('태어난 해')).toHaveValue('');
 });
 
 /** 폴더 아래 모든 파일 */
