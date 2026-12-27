@@ -4,6 +4,7 @@ export * from './constants';
 export * from './document';
 export * from './expression-policy';
 export * from './glossary';
+export * from './gunghap-facts';
 export * from './reference-dataset';
 export * from './rows/ganji';
 export * from './rows/gyeokguk';

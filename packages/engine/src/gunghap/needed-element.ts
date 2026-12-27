@@ -5,21 +5,13 @@
  * 두 예에서 无取는 언제나 반대 방향이라 방향을 먼저 본다. 그래서 신약한 사람의 용신이 인성이면
  * 인성을 낳는 관살도 일간을 누르는 쪽이라 none이다 (자문 전).
  */
-import type { FiveElement } from '@yeoksul/knowledge';
+import type { FiveElement, NeededElementGrade } from '@yeoksul/knowledge';
 
 import { elementDistribution } from '../chart/element-distribution';
 import type { EokbuJudgment } from '../chart/special-structures';
 import { generatedElement } from '../ganji/attributes';
 import { tenGodGroupOfElement } from '../ganji/ten-gods';
 import type { FourPillars } from '../types/pillars';
-
-/**
- * 등급. fills: 필요한 오행 / supports: 그것을 낳는 오행 / assists: 같은 방향의 나머지 /
- * none: 채워 주는 점이 뚜렷하지 않음 (해롭다는 뜻이 아니다)
- */
-export const NEEDED_ELEMENT_GRADES = ['fills', 'supports', 'assists', 'none'] as const;
-
-export type NeededElementGrade = (typeof NEEDED_ELEMENT_GRADES)[number];
 
 /** 상대에게 많다고 보는 최소 글자 수 (여덟 글자 기준, 자문 전) */
 export const ABUNDANT_ELEMENT_COUNT = 3;
@@ -51,7 +43,7 @@ function helpsDayElement(dayElement: FiveElement, element: FiveElement): boolean
   return group === 'bigeop' || group === 'inseong';
 }
 
-/** 상대에게 많은 오행이 내 용신에 얼마나 맞는지 */
+/** 상대에게 많은 오행이 내 용신에 얼마나 맞는지 (등급의 뜻은 knowledge의 NEEDED_ELEMENT_GRADES) */
 export function neededElementGradeOf(
   dayElement: FiveElement,
   needed: FiveElement,

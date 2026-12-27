@@ -1,6 +1,7 @@
 /**
  * 쉬운 모드 문단의 낱말 풀이 (T8.5 RV-027·054): 카드 쉬운 문장의 낱말이 모두 용어집 항목으로 이어지는지 본다.
  */
+import { listGunghapCards } from '@yeoksul/knowledge/gunghap';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
@@ -22,7 +23,8 @@ describe('문단 낱말 풀이', () => {
   });
 
   it('모든 카드 쉬운 문장의 낱말이 용어집에 있다 (없는 ID면 던진다)', () => {
-    const texts = listRuleCards().flatMap((card) => [card.then.easy ?? '', card.then.remedy ?? '']);
+    const cards = [...listRuleCards(), ...listGunghapCards()];
+    const texts = cards.flatMap((card) => [card.then.easy ?? '', card.then.remedy ?? '']);
     const ids = new Set(texts.flatMap((text) => paragraphTermsOf(text).map((entry) => entry.id)));
     expect(ids.size).toBeGreaterThan(10);
     for (const entry of texts.flatMap((text) => paragraphTermsOf(text))) {

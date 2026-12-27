@@ -1,4 +1,9 @@
-import { FIVE_ELEMENTS, getSchoolProfile, type FiveElement } from '@yeoksul/knowledge';
+import {
+  FIVE_ELEMENTS,
+  getSchoolProfile,
+  type FiveElement,
+  type NeededElementGrade,
+} from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
 import { profileJudgmentOf } from '../chart/profile-comparison';
@@ -11,7 +16,6 @@ import {
   comparableYongsinOf,
   neededElementFitOf,
   neededElementGradeOf,
-  type NeededElementGrade,
 } from './needed-element';
 
 /** '연 월 일 시' → 네 기둥. 셋만 적으면 시각 모름 */

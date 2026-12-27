@@ -313,6 +313,32 @@ describe('validateKnowledge — 중복과 참조', () => {
     expect(run({ 'r.yaml': inList }).issues).toEqual([]);
   });
 
+  it('궁합 문서는 두 사람 사실만, 나머지 문서는 원국·운 사실만 쓴다 (T10.3)', () => {
+    const pairCondition = '{ fact: pair.dayStem.same, op: eq, value: true }';
+    const chartCondition = '{ fact: chart.hourKnown, op: eq, value: true }';
+    const document = (id: string, condition: string) => `
+kind: ruleCards
+id: ${id}
+title: 예시 규칙
+cards:
+  - id: sample-card
+    title: 예시
+    school: common
+    confidence: low
+    when: ${condition}
+    then: { statement: 두 글자가 같다 }
+    sources: [SJ-P18]
+`;
+    const codes = (id: string, condition: string) =>
+      codesWithPaths(run({ 'r.yaml': document(id, condition) }));
+    expect(codes('gunghap', pairCondition)).toEqual([]);
+    expect(codes('personality', chartCondition)).toEqual([]);
+    expect(codes('gunghap', chartCondition)).toEqual([['UNKNOWN_RULE_FACT', 'cards[0].when.fact']]);
+    expect(codes('personality', pairCondition)).toEqual([
+      ['UNKNOWN_RULE_FACT', 'cards[0].when.fact'],
+    ]);
+  });
+
   it("규칙 카드의 학파는 'common' 또는 실제 프로파일이어야 한다", () => {
     expect(run({ 'r.yaml': ruleCardsWith('common') }).issues).toEqual([]);
     expect(codesWithPaths(run({ 'r.yaml': ruleCardsWith('unknown-school') }))).toEqual([

@@ -9,6 +9,7 @@ import {
   DEFAULT_BRANCH_DESTRUCTIONS_VARIANT,
   type BranchDestructionsVariant,
   type FiveElement,
+  type NeededElementGrade,
 } from '@yeoksul/knowledge';
 
 import { elementDistribution } from '../chart/element-distribution';
@@ -22,7 +23,7 @@ import {
 } from '../ganji/relations';
 import type { Ganji } from '../ganji/sexagenary';
 import type { FourPillars } from '../types/pillars';
-import { neededElementFitOf, type NeededElementFit } from './needed-element';
+import { neededElementFitOf, neededElementGradeOf, type NeededElementFit } from './needed-element';
 
 /** 없는 오행을 채워 준다고 보는 상대의 최소 글자 수 (자문 전) */
 export const FILLING_ELEMENT_COUNT = 2;
@@ -62,6 +63,11 @@ export interface FilledElement {
   readonly count: number;
   /** 내 여덟 글자에는 없지만 지장간(여기·중기)에는 있는지 */
   readonly hiddenInMine: boolean;
+  /**
+   * 이 오행이 내 용신에 맞는 등급. 쓸 용신이 없으면 null.
+   * 없는 오행이 언제나 필요한 오행은 아니라서(缺者宜缺, T8.5) 함께 낸다
+   */
+  readonly grade: NeededElementGrade | null;
 }
 
 /** 한 사람이 상대에게서 받는 것 */
@@ -99,23 +105,30 @@ function compareDayBranches(
 }
 
 /** 내 여덟 글자에 없는 오행 가운데 상대가 두 글자 이상 가진 것 */
-function filledElementsOf(mine: FourPillars, partner: FourPillars): FilledElement[] {
+function filledElementsOf(
+  mine: FourPillars,
+  partner: FourPillars,
+  needed: FiveElement | null,
+): FilledElement[] {
+  const dayElement = stemAttributes(mine.day.stem).element;
   const partnerCounts = new Map(
     elementDistribution(partner).map(({ element, surface }) => [element, surface]),
   );
   return elementDistribution(mine).flatMap(({ element, surface, hiddenExtra }) => {
     const count = partnerCounts.get(element) ?? 0;
     if (surface > 0 || count < FILLING_ELEMENT_COUNT) return [];
-    return [{ element, count, hiddenInMine: hiddenExtra > 0 }];
+    const grade = needed === null ? null : neededElementGradeOf(dayElement, needed, element);
+    return [{ element, count, hiddenInMine: hiddenExtra > 0, grade }];
   });
 }
 
 /** 한 사람 쪽에서 본 비교 */
 function sideOf(mine: GunghapPerson, partner: GunghapPerson): GunghapSide {
   const dayElement = stemAttributes(mine.pillars.day.stem).element;
+  const neededElement = neededElementFitOf(dayElement, mine.eokbu, partner.pillars);
   return {
-    neededElement: neededElementFitOf(dayElement, mine.eokbu, partner.pillars),
-    filledElements: filledElementsOf(mine.pillars, partner.pillars),
+    neededElement,
+    filledElements: filledElementsOf(mine.pillars, partner.pillars, neededElement?.needed ?? null),
     hourKnown: mine.pillars.hour !== null,
   };
 }

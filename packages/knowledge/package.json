@@ -9,6 +9,7 @@
     ".": "./src/index.ts",
     "./expression": "./src/expression/index.ts",
     "./glossary": "./src/glossary.ts",
+    "./gunghap": "./src/gunghap.ts",
     "./judgments": "./src/judgments.ts",
     "./rules": "./src/rules.ts",
     "./schema": "./src/schema/index.ts",

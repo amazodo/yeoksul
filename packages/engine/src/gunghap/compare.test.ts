@@ -171,8 +171,8 @@ describe('오행 보완', () => {
       person('庚申 戊寅 己卯 丁卯'),
     );
     expect(forFirst.filledElements).toEqual([
-      { element: 'earth', count: 2, hiddenInMine: true },
-      { element: 'metal', count: 2, hiddenInMine: false },
+      { element: 'earth', count: 2, hiddenInMine: true, grade: null },
+      { element: 'metal', count: 2, hiddenInMine: false, grade: null },
     ]);
   });
 
