@@ -30,5 +30,7 @@ describe('서비스 안내 (T7.8)', () => {
     expect(PRIVACY_TEXT).toContain('이용 통계도 모으지 않습니다');
     // AI 다듬기에는 풀이 문장만 보낸다 (NFR-PRIV-03, T8.6)
     expect(PRIVACY_TEXT).toContain('풀이 문장만 AI');
+    // AI 상담은 여덟 글자 같은 계산 결과도 보낸다 (ADR-0005 맥락)
+    expect(PRIVACY_TEXT).toContain('사주 여덟 글자 같은 계산 결과를 보냅니다');
   });
 });
