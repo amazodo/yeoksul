@@ -10,6 +10,7 @@
  *   경계 출생 감지와 시각 모름의 삼주·후보 (T1.9)
  * - chart: 원국 분석 — 십신·지장간·12운성·합충·공망·신살 1군 (T1.15)
  * - luck: 대운 — 순역·절입까지 거리·대운수·교운 순간·대운표, 시각 모름 하루 범위 (T4.5) · 세운·월운 — 입춘·12절 기준 간지와 기간 (T4.6)
+ * - gunghap: 궁합 — 두 사주의 필요한 기운·일지·일간·오행 비교 (T10.2)
  * - saju: 사주 계산 진입점 calculateSaju — 옵션 풀기, 지원 범위 확인, 계산 과정(trace) 기록 (T1.10)
  */
 export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
@@ -17,6 +18,7 @@ export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
 export * from './calendar';
 export * from './chart';
 export * from './ganji';
+export * from './gunghap';
 export * from './interpret';
 export * from './pillars';
 export * from './place';
