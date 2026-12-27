@@ -26,13 +26,18 @@ function blockedBy(text: string): string[] {
   return checkExpression(text, 'user', EXPRESSION_RULES).map((finding) => finding.ruleId);
 }
 
-describe('궁합 카드 (T10.3)', () => {
-  it('24장: 필요한 기운 9, 오행 보완 4, 일지 7, 일간 3, 두드러진 것 없음 1', () => {
-    expect(CARDS).toHaveLength(24);
-    const counts = ['needed-element', 'element-fill', 'day-branch', 'day-stem', 'plain'].map(
-      (tag) => tagged(tag).length,
-    );
-    expect(counts).toEqual([9, 4, 7, 3, 1]);
+describe('궁합 카드 (T10.3, T10.4)', () => {
+  it('31장: 필요한 기운 12, 오행 보완 6, 일지 7, 일간 3, 일주 1, 사이 전체 2', () => {
+    expect(CARDS).toHaveLength(31);
+    const tags = [
+      'needed-element',
+      'element-fill',
+      'day-branch',
+      'day-stem',
+      'day-pillar',
+      'plain',
+    ];
+    expect(tags.map((tag) => tagged(tag).length)).toEqual([12, 6, 7, 3, 1, 2]);
   });
 
   it('개인 풀이 카드와 섞이지 않는다', () => {
@@ -69,7 +74,13 @@ describe('궁합 카드 (T10.3)', () => {
   });
 
   it('채워 주는 점이 뚜렷하지 않은 것은 맞춰 갈 점도 잘 맞는 점도 아니다 (T10.1)', () => {
-    for (const id of ['gunghap-needed-none-mine', 'gunghap-needed-none-partner', 'gunghap-plain']) {
+    for (const id of [
+      'gunghap-needed-none-mine',
+      'gunghap-needed-none-partner',
+      'gunghap-needed-none-mutual',
+      'gunghap-plain',
+      'gunghap-adjust-only',
+    ]) {
       const card = CARDS.find((item) => item.id === id);
       expect(card?.then.caution, id).toBeUndefined();
       expect(card?.then.tags, id).not.toContain('good-fit');
@@ -78,7 +89,7 @@ describe('궁합 카드 (T10.3)', () => {
 
   it('용신에 기대는 카드는 학파 차이를, 일지·일간 카드는 요즘 방식이거나 옛 글이 없음을 밝힌다', () => {
     for (const card of tagged('needed-element')) expect(card.then.statement).toContain('학파');
-    for (const card of [...tagged('day-branch'), ...tagged('day-stem')]) {
+    for (const card of ['day-branch', 'day-stem', 'day-pillar'].flatMap(tagged)) {
       expect(card.then.statement, card.id).toMatch(/요즘 방식|옛 글은 찾지 못했다/);
     }
   });

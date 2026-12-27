@@ -26,6 +26,7 @@ export type PairFilledValue = (typeof PAIR_FILLED_VALUES)[number];
 
 /** 참·거짓인 궁합 사실과 설명 */
 const PAIR_BOOLEAN_DESCRIPTIONS = {
+  'pair.needed.tentative': '경계(중화) 사주의 잠정 용신으로 잘 맞는 점을 읽었는지',
   'pair.dayStem.same': '두 일간이 같은 글자인지',
   'pair.dayStem.combination': '두 일간이 천간합인지',
   'pair.dayStem.clash': '두 일간이 천간충인지',

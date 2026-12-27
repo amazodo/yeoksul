@@ -9,6 +9,205 @@ export const GUNGHAP_CARDS: RuleCardDocument[] = [
     "title": "궁합 규칙",
     "cards": [
       {
+        "id": "gunghap-plain",
+        "title": "두드러진 합·충·형과 채워 주는 기운이 없다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "pair.needed.mine",
+              "op": "in",
+              "value": [
+                "none",
+                "unread"
+              ]
+            },
+            {
+              "fact": "pair.needed.partner",
+              "op": "in",
+              "value": [
+                "none",
+                "unread"
+              ]
+            },
+            {
+              "fact": "pair.filled.mine",
+              "op": "eq",
+              "value": "none"
+            },
+            {
+              "fact": "pair.filled.partner",
+              "op": "eq",
+              "value": "none"
+            },
+            {
+              "fact": "pair.dayStem.combination",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayStem.clash",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayStem.same",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.sixCombination",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.halfCombination",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.clash",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.punishment",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.same",
+              "op": "eq",
+              "value": false
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람의 일간·일지에 합·충·형이나 같은 글자가 없고, 상대에게 많은 오행이 용신을 채우거나 없는 오행을 메우는 점도 나오지 않는다. 『命理探原』 「論男女合婚」도 채울 것이 없을 때 취할 것이 없다고만 하므로(无取) 좋고 나쁨으로 읽지 않는다.",
+          "easy": "두 사람의 사주에는 눈에 띄게 끌어당기거나 부딪치는 점이 없어요. 나쁘다는 뜻이 아니라, 이 네 가지 비교에서 두드러진 점이 없다는 뜻이에요.",
+          "tags": [
+            "gunghap",
+            "plain"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益 · 无取"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "gunghap-adjust-only",
+        "title": "맞춰 갈 점만 보인다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "any": [
+                {
+                  "fact": "pair.dayStem.clash",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "pair.dayBranch.clash",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "fact": "pair.dayBranch.punishment",
+                  "op": "eq",
+                  "value": true
+                }
+              ]
+            },
+            {
+              "fact": "pair.needed.mine",
+              "op": "in",
+              "value": [
+                "none",
+                "unread"
+              ]
+            },
+            {
+              "fact": "pair.needed.partner",
+              "op": "in",
+              "value": [
+                "none",
+                "unread"
+              ]
+            },
+            {
+              "fact": "pair.filled.mine",
+              "op": "neq",
+              "value": "needed"
+            },
+            {
+              "fact": "pair.filled.partner",
+              "op": "neq",
+              "value": "needed"
+            },
+            {
+              "fact": "pair.dayStem.combination",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayStem.same",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "fact": "pair.dayBranch.halfCombination",
+              "op": "eq",
+              "value": false
+            },
+            {
+              "any": [
+                {
+                  "fact": "pair.dayBranch.punishment",
+                  "op": "eq",
+                  "value": true
+                },
+                {
+                  "all": [
+                    {
+                      "fact": "pair.dayBranch.sixCombination",
+                      "op": "eq",
+                      "value": false
+                    },
+                    {
+                      "fact": "pair.dayBranch.same",
+                      "op": "eq",
+                      "value": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람의 일간·일지에 충이나 형이 있고, 합이나 채워 주는 오행처럼 잘 맞는 점으로 읽는 것은 나오지 않는다. 『命理探原』 「論男女合婚」도 채울 것이 없을 때 취할 것이 없다고만 하므로(无取) 해로운 사이로 읽지 않는다.",
+          "easy": "이 비교에서는 맞춰 갈 점이 먼저 보여요. 잘 맞는 점이 없다는 뜻이 아니라, 이 네 가지 비교로는 찾지 못했다는 뜻이에요.",
+          "tags": [
+            "gunghap",
+            "plain"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益 · 无取"
+          }
+        ],
+        "references": []
+      },
+      {
         "id": "gunghap-needed-fills-mine",
         "title": "상대에게 많은 오행이 나의 용신",
         "school": "common",
@@ -266,6 +465,79 @@ export const GUNGHAP_CARDS: RuleCardDocument[] = [
         "references": []
       },
       {
+        "id": "gunghap-needed-assists-mutual",
+        "title": "서로의 용신과 같은 방향",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "pair.needed.mine",
+              "op": "eq",
+              "value": "assists"
+            },
+            {
+              "fact": "pair.needed.partner",
+              "op": "eq",
+              "value": "assists"
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람 모두 상대에게 많은 오행이 자기 용신도, 용신을 낳는 오행도 아니지만 일간을 덜거나 돕는 방향은 같다. 『命理探原』 「論男女合婚」의 세 번째 등급(较次)을 두 방향에 함께 쓴 것이다. 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "서로에게 많은 기운이 서로의 치우침을 고르는 데 조금 도움이 돼요. 옛 책은 필요한 기운을 바로 채워 주는 사이보다는 한 걸음 뒤로 봐요.",
+          "tags": [
+            "gunghap",
+            "needed-element",
+            "mutual",
+            "good-fit"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益 · 较次"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "gunghap-needed-none-mutual",
+        "title": "서로의 용신과 반대 방향",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "pair.needed.mine",
+              "op": "eq",
+              "value": "none"
+            },
+            {
+              "fact": "pair.needed.partner",
+              "op": "eq",
+              "value": "none"
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람 모두 상대에게 많은 오행이 자기 용신과 반대 방향으로 작용한다. 『命理探原』 「論男女合婚」은 취할 것이 없다고만 하고(无取) 해롭다고는 하지 않는다. 그래서 맞춰 갈 점으로 읽지 않는다. 용신은 학파 설정에 따라 달라질 수 있다.",
+          "easy": "서로에게 많은 기운은 서로에게 필요한 기운과 달라요. 이 비교에서 채워 주는 점이 뚜렷하지 않다는 뜻이고, 나쁜 사이라는 뜻은 아니에요.",
+          "tags": [
+            "gunghap",
+            "needed-element",
+            "mutual"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益 · 无取"
+          }
+        ],
+        "references": []
+      },
+      {
         "id": "gunghap-filled-needed-mine",
         "title": "나에게 없고 필요한 오행을 상대가 가졌다",
         "school": "common",
@@ -375,6 +647,110 @@ export const GUNGHAP_CARDS: RuleCardDocument[] = [
           {
             "id": "DV-D33",
             "locator": "六亲论 「二十五、疾病」 原注 不特全而不缺 · 缺者宜缺"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "gunghap-filled-needed-mutual",
+        "title": "서로 없고 필요한 오행을 상대가 가졌다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "pair.filled.mine",
+              "op": "eq",
+              "value": "needed"
+            },
+            {
+              "fact": "pair.filled.partner",
+              "op": "eq",
+              "value": "needed"
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람 모두 자기 여덟 글자에 없는 오행을 상대가 두 글자 이상 가졌고, 그 오행이 자기 용신이거나 같은 방향에서 용신을 낳는 오행이다. 『命理探原』 「論男女合婚」은 두 사람의 오행을 견주어 덜고 보태라고 한다(以男女命之五行，斟酌损益). 『滴天髓阐微』 원주는 없어야 할 것은 없는 것이 조화라고 하므로(缺者宜缺), 필요한 오행일 때만 채워 준다고 읽는다. 두 글자 기준은 이 서비스가 정한 값이다.",
+          "easy": "내게 없는 기운은 상대가, 상대에게 없는 기운은 내가 가졌고, 둘 다 서로에게 도움이 되는 쪽이에요. 서로 다른 점이 힘이 되는 사이로 읽어요.",
+          "tags": [
+            "gunghap",
+            "element-fill",
+            "mutual",
+            "good-fit"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「二十五、疾病」 原注 不特全而不缺 · 缺者宜缺"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "gunghap-filled-different-mutual",
+        "title": "서로 없는 오행을 상대가 가졌다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "all": [
+            {
+              "fact": "pair.filled.mine",
+              "op": "eq",
+              "value": "different"
+            },
+            {
+              "fact": "pair.filled.partner",
+              "op": "eq",
+              "value": "different"
+            }
+          ]
+        },
+        "then": {
+          "statement": "두 사람 모두 자기 여덟 글자에 없는 오행을 상대가 두 글자 이상 가졌지만, 그 오행이 용신도 용신을 낳는 오행도 아니거나 용신을 정하지 않았다. 『滴天髓阐微』 원주는 조화가 다 갖춤이 아니라 없어야 할 것은 없는 것이라고 한다(不特全而不缺 · 缺者宜缺). 그래서 두 사주의 다른 점으로만 적는다. 두 글자 기준은 이 서비스가 정한 값이다.",
+          "easy": "내게 없는 기운은 상대가, 상대에게 없는 기운은 내가 가졌어요. 없는 기운이 언제나 필요한 기운은 아니라서, 좋고 나쁨보다 서로 다른 점으로 읽어요.",
+          "tags": [
+            "gunghap",
+            "element-fill",
+            "mutual"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「二十五、疾病」 原注 不特全而不缺 · 缺者宜缺"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "gunghap-needed-tentative",
+        "title": "경계 사주의 용신으로 읽은 점이 있다",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "pair.needed.tentative",
+          "op": "eq",
+          "value": true
+        },
+        "then": {
+          "statement": "두 사람 가운데 강약이 중화에 가까운(경계) 사주가 있고, 그 사람의 잠정 용신으로 잘 맞는 점을 읽었다. 경계 사주는 어느 쪽으로 보느냐에 따라 용신이 바뀐다. 『命理探原』 「論男女合婚」의 두 예는 한 오행이 뚜렷하게 센 사주라(以男女命之五行，斟酌损益), 경계 사주에는 약하게 쓴다. 용신은 학파 설정에 따라서도 달라질 수 있다.",
+          "easy": "두 사람 가운데 사주의 힘이 한쪽으로 뚜렷하게 기울지 않은 사람이 있어요. 이런 사주는 보는 법에 따라 필요한 기운이 달라질 수 있어서, 위에서 말한 필요한 기운은 가볍게 봐 주세요.",
+          "tags": [
+            "gunghap",
+            "needed-element",
+            "tentative"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D52",
+            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益"
           }
         ],
         "references": []
@@ -773,92 +1149,46 @@ export const GUNGHAP_CARDS: RuleCardDocument[] = [
         "references": []
       },
       {
-        "id": "gunghap-plain",
-        "title": "두드러진 합·충·형과 채워 주는 기운이 없다",
+        "id": "gunghap-day-pillar-same",
+        "title": "두 일주가 같은 글자",
         "school": "common",
         "confidence": "low",
         "when": {
           "all": [
             {
-              "fact": "pair.needed.mine",
-              "op": "in",
-              "value": [
-                "none",
-                "unread"
-              ]
-            },
-            {
-              "fact": "pair.needed.partner",
-              "op": "in",
-              "value": [
-                "none",
-                "unread"
-              ]
-            },
-            {
-              "fact": "pair.filled.mine",
-              "op": "eq",
-              "value": "none"
-            },
-            {
-              "fact": "pair.filled.partner",
-              "op": "eq",
-              "value": "none"
-            },
-            {
-              "fact": "pair.dayStem.combination",
-              "op": "eq",
-              "value": false
-            },
-            {
-              "fact": "pair.dayStem.clash",
-              "op": "eq",
-              "value": false
-            },
-            {
               "fact": "pair.dayStem.same",
               "op": "eq",
-              "value": false
-            },
-            {
-              "fact": "pair.dayBranch.sixCombination",
-              "op": "eq",
-              "value": false
-            },
-            {
-              "fact": "pair.dayBranch.halfCombination",
-              "op": "eq",
-              "value": false
-            },
-            {
-              "fact": "pair.dayBranch.clash",
-              "op": "eq",
-              "value": false
-            },
-            {
-              "fact": "pair.dayBranch.punishment",
-              "op": "eq",
-              "value": false
+              "value": true
             },
             {
               "fact": "pair.dayBranch.same",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "pair.dayBranch.punishment",
               "op": "eq",
               "value": false
             }
           ]
         },
         "then": {
-          "statement": "두 사람의 일간·일지에 합·충·형이나 같은 글자가 없고, 상대에게 많은 오행이 용신을 채우거나 없는 오행을 메우는 점도 나오지 않는다. 『命理探原』 「論男女合婚」도 채울 것이 없을 때 취할 것이 없다고만 하므로(无取) 좋고 나쁨으로 읽지 않는다.",
-          "easy": "두 사람의 사주에는 눈에 띄게 끌어당기거나 부딪치는 점이 없어요. 나쁘다는 뜻이 아니라, 이 네 가지 비교에서 두드러진 점이 없다는 뜻이에요.",
+          "statement": "두 사람의 일주(일간과 일지)가 같다. 일간은 서로에게 비견(오행과 음양이 같은 글자)이고, 일지도 오행과 음양이 같다. 두 사람의 일주가 같을 때를 풀이한 옛 글은 찾지 못했다. 그래서 같은 기운이라는 사실에서 닮은 점만 읽는다.",
+          "easy": "두 사람은 태어난 날의 두 글자(일주)가 똑같아요. 나를 나타내는 글자와 배우자 자리가 모두 같아서, 닮은 점을 찾기 쉬운 사이로 읽어요.",
           "tags": [
             "gunghap",
-            "plain"
+            "day-pillar",
+            "good-fit"
           ]
         },
         "sources": [
           {
-            "id": "DV-D52",
-            "locator": "卷五 「論男女合婚」 以男女命之五行，斟酌损益 · 无取"
+            "id": "SJ-P36",
+            "locator": "p.26~27 (비견)"
+          },
+          {
+            "id": "SJ-P18",
+            "locator": "p.207~208 (『명리약언』 인용: 지지별 오행)"
           }
         ],
         "references": []

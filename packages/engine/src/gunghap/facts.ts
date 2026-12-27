@@ -1,5 +1,5 @@
 /**
- * 궁합 비교 결과를 궁합 카드의 조건(pair.*)으로 옮긴다 (T10.3, FR-GH-02~05).
+ * 궁합 비교 결과를 궁합 카드의 조건(pair.*)으로 옮긴다 (T10.3, FR-GH-02~05). 맞은 카드를 묶어 보여 줄 문장은 reading.ts가 고른다.
  * 첫째 사람이 '나', 둘째 사람이 '상대'다. 카드는 '@yeoksul/knowledge/gunghap'에서 받아 넘긴다.
  */
 import {
@@ -17,7 +17,10 @@ import type { Sex } from '../types/input';
 import type { DayStemComparison, GunghapComparison, GunghapSide } from './compare';
 
 /** 없는 오행이 필요한 쪽이라고 보는 등급 */
-const NEEDED_FILL_GRADES: readonly (NeededElementGrade | null)[] = ['fills', 'supports'];
+export const NEEDED_FILL_GRADES: readonly (NeededElementGrade | null)[] = ['fills', 'supports'];
+
+/** 잘 맞는 점으로 읽는 필요한 기운 값 */
+const FIT_NEEDED_VALUES: readonly PairNeededValue[] = ['fills', 'supports', 'assists'];
 
 /** 필요한 기운: 상대에게 많은 오행이 여럿이면 가장 좋은 등급. 읽을 것이 없으면 unread */
 function neededValueOf({ neededElement }: GunghapSide): PairNeededValue {
@@ -30,6 +33,12 @@ function filledValueOf({ filledElements }: GunghapSide): PairFilledValue {
   if (filledElements.length === 0) return 'none';
   const isNeeded = filledElements.some((item) => NEEDED_FILL_GRADES.includes(item.grade));
   return isNeeded ? 'needed' : 'different';
+}
+
+/** 경계(중화) 사주의 잠정 용신으로 잘 맞는 점을 읽는지. 이때는 가볍게 보라는 카드를 붙인다 (T10.4) */
+function readsTentatively(side: GunghapSide): boolean {
+  if (side.neededElement?.provisional !== true) return false;
+  return FIT_NEEDED_VALUES.includes(neededValueOf(side)) || filledValueOf(side) === 'needed';
 }
 
 /** 두 일간 사실 */
@@ -49,6 +58,7 @@ export function gunghapFacts(comparison: GunghapComparison): GunghapFacts {
   return {
     'pair.needed.mine': neededValueOf(forFirst),
     'pair.needed.partner': neededValueOf(forSecond),
+    'pair.needed.tentative': readsTentatively(forFirst) || readsTentatively(forSecond),
     'pair.filled.mine': filledValueOf(forFirst),
     'pair.filled.partner': filledValueOf(forSecond),
     ...dayStemFacts(dayStems),

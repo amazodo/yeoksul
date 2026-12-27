@@ -121,7 +121,7 @@ function sentencesOf(
 }
 
 /** 모드에 맞는 카드 풀이 글 (쉬운 문장이 없는 카드는 원문 요약) */
-function readingText(card: RuleCard, mode: InterpretationMode): string {
+export function readingText(card: RuleCard, mode: InterpretationMode): string {
   return mode === 'easy' ? (card.then.easy ?? card.then.statement) : card.then.statement;
 }
 
@@ -256,9 +256,9 @@ export function withClassicLeadAgain(text: string): string | undefined {
  * 쉬운 모드는 한 문단에서 '옛 책은'을 처음 한 번만 쓰고, 뒤에 '옛 책은 '으로 시작하는 문장은 '옛 풀이로는 '으로 바꾼다
  * (T8.5 RV-028: 문단마다 '옛 책은'이 되풀이됨. 머리말에서 '옛 책'이 무엇인지 한 번 풀어 둔다)
  */
-function withoutRepeatedLeads(
-  sentences: readonly InterpretationSentence[],
-): InterpretationSentence[] {
+export function withoutRepeatedLeads<T extends { readonly text: string }>(
+  sentences: readonly T[],
+): T[] {
   const firstAt = sentences.findIndex((sentence) => sentence.text.includes(CLASSIC_LEAD.trim()));
   return sentences.map((sentence, index) => {
     const trimmed = index > firstAt ? withClassicLeadAgain(sentence.text) : undefined;
