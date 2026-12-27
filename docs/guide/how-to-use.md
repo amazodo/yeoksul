@@ -79,9 +79,9 @@ Vercel의 프로젝트 → Settings → Environment Variables에서 바꾸고 **
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | 있음 | Claude 키. 다른 곳에 적거나 보내지 마세요 |
 | `YEOKSUL_AI_ENABLED` | `true` | 문장 다듬기. 지우면 AI가 모두 꺼짐 |
-| `YEOKSUL_CHAT_ENABLED` | 없음 | `true`를 넣으면 AI 상담이 켜짐 |
+| `YEOKSUL_CHAT_ENABLED` | `true` | AI 상담. 지우고 다시 배포하면 상담만 꺼짐 |
 
-AI 상담을 켤 때는 먼저 Claude Console 월 한도를 $20으로 올리세요. 켠 뒤에는 저에게 말해 주시면 상담 시험을 돌립니다.
+AI 상담은 2026-12-27에 켰습니다. Claude Console 월 한도는 $20을 권합니다.
 
 ### 살펴볼 것
 
