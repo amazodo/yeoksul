@@ -25,9 +25,10 @@ const LENGTH_RATIO_LIMIT = 1.5;
 
 /**
  * 사주 용어 묶음. 출력에 나온 용어의 묶음이 입력에 하나도 없으면 새 판단이다.
- * 한 글자 말(충·합·목·금 등)과 지지·세운처럼 일상어와 겹치는 말은 넣지 않고, 한자는 따로 본다
+ * 한 글자 말(충·합·목·금 등)과 지지·세운처럼 일상어와 겹치는 말은 넣지 않고, 한자는 따로 본다.
+ * AI 상담 검사(T8.7)도 이 묶음에 상담용 묶음을 더해 쓴다
  */
-const TERM_GROUPS: readonly (readonly string[])[] = [
+export const TERM_GROUPS: readonly (readonly string[])[] = [
   ['오행'],
   ['목(', '목 기운', '나무 기운'],
   ['화(', '화 기운', '불 기운'],
@@ -59,22 +60,26 @@ const TERM_GROUPS: readonly (readonly string[])[] = [
 const COMMON_WORDS = /상관\s?없|상관이 없|일주일/g;
 
 /** 한자 한 글자 (CJK 통합 한자) */
-const HANJA_PATTERN = /\p{Script=Han}/gu;
+export const HANJA_PATTERN = /\p{Script=Han}/gu;
 /** 숫자 묶음 */
-const NUMBER_PATTERN = /\d+/g;
+export const NUMBER_PATTERN = /\d+/g;
 
-/** 입력에 없는 사주 용어를 썼는지 */
-function hasNewTerm(input: string, output: string): boolean {
+/** 입력에 없는 사주 용어를 썼는지 (groups의 묶음 단위로 본다) */
+export function hasNewTerm(
+  input: string,
+  output: string,
+  groups: readonly (readonly string[])[] = TERM_GROUPS,
+): boolean {
   const before = input.replace(COMMON_WORDS, '');
   const after = output.replace(COMMON_WORDS, '');
-  return TERM_GROUPS.some(
+  return groups.some(
     (group) =>
       group.some((term) => after.includes(term)) && !group.some((term) => before.includes(term)),
   );
 }
 
 /** 입력에 없는 글자 묶음(한자·숫자)을 썼는지 */
-function hasNewMatch(input: string, output: string, pattern: RegExp): boolean {
+export function hasNewMatch(input: string, output: string, pattern: RegExp): boolean {
   const known = new Set(input.match(pattern) ?? []);
   return (output.match(pattern) ?? []).some((item) => !known.has(item));
 }
