@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
+import { expect, test } from './fixtures';
 import { SAMPLE_ENTRY, chartPillars, fillBirth, waitForHydration } from './helpers';
 
 /** 작은 휴대폰 화면 (NFR-WEB-01). 주소창·자판을 뺀 높이를 넉넉히 잡은 값 */

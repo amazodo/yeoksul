@@ -28,5 +28,7 @@ describe('서비스 안내 (T7.8)', () => {
   it('개인정보 안내는 저장하지 않음과 이용 통계 없음을 함께 말한다 (NFR-PRIV-02·06)', () => {
     expect(PRIVACY_TEXT).toContain('저장하지 않습니다');
     expect(PRIVACY_TEXT).toContain('이용 통계도 모으지 않습니다');
+    // AI 다듬기에는 풀이 문장만 보낸다 (NFR-PRIV-03, T8.6)
+    expect(PRIVACY_TEXT).toContain('풀이 문장만 AI');
   });
 });

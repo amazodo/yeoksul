@@ -3,10 +3,11 @@
  * 기본 이미지에는 생년월일시를 넣지 않으며, 공유가 되는 기기는 공유 시트·안 되는 기기는 저장.
  * 파일 이름·공유 글에도 입력값이 없다 (NFR-PRIV-01·02). 360px 넘침 없음.
  */
-import { expect, test, type Page, type Request } from '@playwright/test';
+import { type Page, type Request } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 
+import { expect, test } from './fixtures';
 import { openResult } from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */

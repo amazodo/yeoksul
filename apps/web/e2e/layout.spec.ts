@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test } from './fixtures';
 
 /** 확인할 화면 크기 (NFR-WEB-01: 360px 이상) */
 const VIEWPORTS = [

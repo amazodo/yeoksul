@@ -1,7 +1,8 @@
-import { expect, test, type Page, type Request, type Route } from '@playwright/test';
+import { type Page, type Request, type Route } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 
+import { expect, test } from './fixtures';
 import {
   SAMPLE_ENTRY,
   chartPillars,

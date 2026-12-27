@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
+import { expect, test } from './fixtures';
 import { SAMPLE_ENTRY, chartPillars, fillBirth } from './helpers';
 
 /** iOS Safari는 글자 크기 16px 미만 입력란에 초점이 가면 화면을 확대한다 */

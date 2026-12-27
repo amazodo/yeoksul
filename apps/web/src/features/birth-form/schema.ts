@@ -16,6 +16,9 @@ import { birthDateErrorMessage } from './date-messages';
 import type { BirthFormValues } from './form-values';
 import { overseasIssues, overseasPlaceOf } from './overseas-place';
 
+// 전체 CSP는 eval을 막는다 (T8.6). zod가 eval 가능 여부를 new Function으로 시험하다 위반 보고를 남기지 않게 한다
+z.config({ jitless: true });
+
 /** 연도: 네 자리 숫자 */
 const YEAR_PATTERN = /^\d{4}$/;
 /** 월·일·시·분: 한두 자리 숫자 */

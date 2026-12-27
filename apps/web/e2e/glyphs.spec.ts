@@ -1,6 +1,5 @@
-import { expect, test } from '@playwright/test';
-
 import { webfontText } from '../src/lib/hanja-forms';
+import { expect, test } from './fixtures';
 import { waitForHydration } from './helpers';
 import { knowledgeHanja } from './knowledge-hanja';
 

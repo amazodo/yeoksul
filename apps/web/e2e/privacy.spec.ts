@@ -9,12 +9,20 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { expect, test, type Page, type Request } from '@playwright/test';
+import { type Page, type Request } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 import { SERVICE_VERSION } from '../src/lib/site';
 
-import { fillBirth, fillDateTimeSex, jsonKeys, switchMode, waitForHydration } from './helpers';
+import { expect, test } from './fixtures';
+import {
+  fillBirth,
+  fillDateTimeSex,
+  jsonKeys,
+  openResult,
+  switchMode,
+  waitForHydration,
+} from './helpers';
 
 /** 국내 입력(helpers의 1990-05-15 14:30 서울 종로)이 새면 보이는 글 */
 const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
@@ -304,7 +312,19 @@ test('보안 머리글: 다른 사이트로 주소를 보내지 않고, 틀 안�
       'referrer-policy': 'no-referrer',
       'x-frame-options': 'DENY',
     });
-    expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+    const csp = headers['content-security-policy'] ?? '';
+    for (const directive of [
+      "default-src 'self'",
+      "script-src 'self' 'unsafe-inline'",
+      "connect-src 'self'",
+      "img-src 'self' data: blob:",
+      "frame-ancestors 'none'",
+      "object-src 'none'",
+    ]) {
+      expect(csp).toContain(directive);
+    }
+    // 운영 빌드에는 eval을 허용하지 않는다 (개발 서버만, T8.6)
+    expect(csp).not.toContain('unsafe-eval');
     expect(headers['permissions-policy']).toContain('geolocation=()');
     expect(headers['x-powered-by']).toBeUndefined();
   }
@@ -312,6 +332,28 @@ test('보안 머리글: 다른 사이트로 주소를 보내지 않고, 틀 안�
   const api = await request.post(REFINE_PATH, { data: {} });
   expect(api.ok()).toBe(false);
   expect(api.headers()['cache-control']).toBe('no-store');
+});
+
+test('전체 CSP: 입력 → 결과 → 전문가 모드 → 공유 이미지까지 막힌 것이 없다 (T8.6)', async ({
+  page,
+}) => {
+  const violations: string[] = [];
+  await page.exposeFunction('reportCspViolation', (text: string) => violations.push(text));
+  await page.addInitScript(() => {
+    document.addEventListener('securitypolicyviolation', (event) => {
+      const report = (window as unknown as { reportCspViolation: (text: string) => void })
+        .reportCspViolation;
+      report(`${event.violatedDirective} ${event.blockedURI}`);
+    });
+  });
+  await openResult(page);
+  await switchMode(page, '전문가 모드');
+  await switchMode(page, '쉬운 모드');
+  const share = page.getByRole('region', { name: '결과 이미지' });
+  await share.getByRole('button', { name: '이미지 만들기' }).click();
+  await expect(share).toHaveAttribute('data-share', 'ready');
+  await expect(share.getByRole('img')).toBeVisible();
+  expect(violations).toEqual([]);
 });
 
 test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 통계 없음)·지원 브라우저·버전이 보인다 (T7.8)', async ({
@@ -322,6 +364,7 @@ test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 
   await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
   await expect(footer).toContainText('서버로 보내거나 저장하지 않습니다');
   await expect(footer).toContainText('이용 통계도 모으지 않습니다');
+  await expect(footer).toContainText('풀이 문장만 AI(Anthropic Claude)에 보냅니다');
   await expect(footer).toContainText('삼성 인터넷');
   await expect(footer).toContainText(`코도사 v${SERVICE_VERSION}`);
 });

@@ -2,7 +2,7 @@
  * 결과 화면 정리 (T6.2): 칸 바로가기 이동과 모드별 칸 차례, 세운 연도를 바꾸면 주제별 풀이의 운 문단도
  * 그해로 바뀜(AI 다듬기는 다시 부르지 않음), 서비스 이름(머리글·문서 제목·메타 정보), 360px 넘침 없음.
  */
-import { expect, test, type Locator, type Page, type Route } from '@playwright/test';
+import { type Locator, type Page, type Route } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 import {
@@ -11,6 +11,7 @@ import {
   type ResultSectionLink,
 } from '../src/features/saju/result-sections';
 
+import { expect, test } from './fixtures';
 import { openResult, switchMode } from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */

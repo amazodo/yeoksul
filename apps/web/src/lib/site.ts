@@ -16,9 +16,12 @@ export const SERVICE_DESCRIPTION =
 /** 서비스 버전. 루트·apps/web package.json의 version과 같아야 한다 (site.test.ts가 본다, T7.8) */
 export const SERVICE_VERSION = '1.0.0';
 
-/** 개인정보 안내 (NFR-PRIV-02·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다 */
+/**
+ * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다.
+ * AI 다듬기에는 풀이 문장만 보낸다 (T8.6에서 공개 주소에 켬)
+ */
 export const PRIVACY_TEXT =
-  '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다. 이용 통계도 모으지 않습니다.';
+  '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다. 풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다. 이용 통계도 모으지 않습니다.';
 
 /** 지원 브라우저 (NFR-WEB-07) */
 export const SUPPORTED_BROWSERS_TEXT =

@@ -3,7 +3,7 @@
  * 기준 (ROADMAP M5): 해석 문장 근거 100%, 금지 표현 0건, AI 장애 시 규칙 원문 표시,
  * AI 요청에 생년월일시 원본 미포함.
  */
-import { expect, test, type Page, type Route } from '@playwright/test';
+import { type Page, type Route } from '@playwright/test';
 import { checkSentence, type ExpressionAudience } from '@yeoksul/knowledge/expression';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 
@@ -14,6 +14,7 @@ import {
   type RefineFailure,
 } from '../src/features/refine/contract';
 
+import { expect, test } from './fixtures';
 import { SAMPLE_ENTRY, jsonKeys, openResult, switchMode, type BirthEntry } from './helpers';
 
 test.use({ viewport: { width: 360, height: 740 } });

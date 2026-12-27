@@ -6,6 +6,7 @@
  */
 import {
   isRefineResponse,
+  REFINE_FAILURE_STATUS,
   REFINE_PATH,
   type RefineFailure,
   type RefineRequest,
@@ -86,6 +87,9 @@ function writeCache(transport: RefineTransport, key: string, response: RefineRes
   }
 }
 
+/** 요청 수 제한 HTTP 상태 (앱 서버와 Vercel 방화벽이 같다) */
+const RATE_LIMITED_STATUS = REFINE_FAILURE_STATUS['rate-limited'];
+
 /** 서버를 부른다 */
 async function post(transport: RefineTransport, body: string): Promise<RefineResponse> {
   try {
@@ -95,8 +99,10 @@ async function post(transport: RefineTransport, body: string): Promise<RefineRes
       body,
       signal: AbortSignal.timeout(CLIENT_TIMEOUT_MS),
     });
-    const json: unknown = await response.json();
-    return isRefineResponse(json) ? json : failure('upstream');
+    const json: unknown = await response.json().catch(() => null);
+    if (isRefineResponse(json)) return json;
+    // 앱 앞단(Vercel 방화벽 요청 수 규칙)이 막으면 이 앱의 응답 모양이 아니다 (T8.6)
+    return failure(response.status === RATE_LIMITED_STATUS ? 'rate-limited' : 'upstream');
   } catch (error) {
     return failure(
       error instanceof DOMException && error.name === 'TimeoutError' ? 'timeout' : 'upstream',

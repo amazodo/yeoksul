@@ -76,6 +76,19 @@ describe('다듬기 부르기', () => {
     expect(await fetchRefined(REQUEST, slow.transport)).toEqual({ ok: false, reason: 'timeout' });
     const odd = transportOf(() => Promise.resolve(Response.json({ hello: 'world' })));
     expect(await fetchRefined(REQUEST, odd.transport)).toEqual({ ok: false, reason: 'upstream' });
+    const html = transportOf(() => Promise.resolve(new Response('<html></html>', { status: 502 })));
+    expect(await fetchRefined(REQUEST, html.transport)).toEqual({ ok: false, reason: 'upstream' });
+  });
+
+  it('Vercel 방화벽이 막은 429(앱과 다른 모양)는 요청 수 제한으로 읽고, 다음에 다시 부른다 (T8.6)', async () => {
+    const firewall = { error: { code: '429', message: 'Too Many Requests' } };
+    const waf = transportOf(() => Promise.resolve(Response.json(firewall, { status: 429 })));
+    expect(await fetchRefined(REQUEST, waf.transport)).toEqual({
+      ok: false,
+      reason: 'rate-limited',
+    });
+    await fetchRefined(REQUEST, waf.transport);
+    expect(waf.calls).toHaveLength(2);
   });
 
   it('해시는 같은 글에 같고 다른 글에 다르다', () => {

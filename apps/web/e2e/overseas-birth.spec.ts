@@ -1,5 +1,6 @@
-import { expect, test, type Page } from '@playwright/test';
+import { type Page } from '@playwright/test';
 
+import { expect, test } from './fixtures';
 import { fillDateTimeSex, switchMode } from './helpers';
 
 /** 1990-06-15 14:30 여 (출생지는 해외로 따로 고른다) */
