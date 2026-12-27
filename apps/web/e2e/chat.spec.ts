@@ -74,6 +74,7 @@ test('답과 문장별 근거: 쉬운 모드는 계산 결과·카드 제목과 
   await expect(section.getByRole('heading', { name: 'AI 상담' })).toBeVisible();
   await expect(section).toContainText('계산 결과(사주 여덟 글자, 강약·용신, 고른 해의 운)');
   await expect(section).toContainText('생년월일시·출생지·성별은 보내지 않지만');
+  await expect(section).toContainText('최대 30일 보관한 뒤 지워요');
   await ask(page, '제 성격은 어떤 편인가요?');
   const entry = section.locator('[data-chat-entry="answer"]');
   await expect(entry).toContainText('원국을 보면 이 화면의 풀이대로 읽어요.');

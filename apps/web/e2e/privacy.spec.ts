@@ -420,6 +420,7 @@ test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 
   await expect(footer).toContainText('이용 통계도 모으지 않습니다');
   await expect(footer).toContainText('풀이 문장만 AI(Anthropic Claude)에 보냅니다');
   await expect(footer).toContainText('사주 여덟 글자 같은 계산 결과를 보냅니다');
+  await expect(footer).toContainText('최대 30일 보관한 뒤 지웁니다');
   await expect(footer).toContainText('삼성 인터넷');
   await expect(footer).toContainText(`코도사 v${SERVICE_VERSION}`);
 });

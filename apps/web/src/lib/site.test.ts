@@ -32,5 +32,7 @@ describe('서비스 안내 (T7.8)', () => {
     expect(PRIVACY_TEXT).toContain('풀이 문장만 AI');
     // AI 상담은 여덟 글자 같은 계산 결과도 보낸다 (ADR-0005 맥락)
     expect(PRIVACY_TEXT).toContain('사주 여덟 글자 같은 계산 결과를 보냅니다');
+    // AI 제공사의 보관 기간 (Anthropic 안내, 2026-12-27 확인)
+    expect(PRIVACY_TEXT).toContain('최대 30일 보관한 뒤 지웁니다');
   });
 });
