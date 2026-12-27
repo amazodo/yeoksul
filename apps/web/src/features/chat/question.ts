@@ -34,13 +34,33 @@ const LEGAL_PATTERN = /소송|고소|고발|변호사|법적|법률|재판|판�
 const INVESTMENT_PATTERN =
   /주식|코인|비트코인|가상\s?(화폐|자산)|암호\s?화폐|펀드|투자|매수|매도|종목|ETF|로또|복권|도박|경마|카지노|청약/i;
 
+/** 전문 분야와 그 낱말 (앞에 있는 분야의 안내를 보인다) */
+const EXPERT_PATTERNS: readonly (readonly [QuestionIssue, RegExp])[] = [
+  ['expert-medical', MEDICAL_PATTERN],
+  ['expert-legal', LEGAL_PATTERN],
+  ['expert-investment', INVESTMENT_PATTERN],
+];
+
 /** 질문을 검사한다. 걸리지 않으면 null (빈 질문은 보내기 버튼이 막는다) */
 export function questionIssueOf(question: string): QuestionIssue | null {
   const text = question.trim();
   if (text.length > CHAT_LIMITS.questionChars) return 'too-long';
   if (PERSONAL_DATA_PATTERNS.some((pattern) => pattern.test(text))) return 'personal-data';
-  if (MEDICAL_PATTERN.test(text)) return 'expert-medical';
-  if (LEGAL_PATTERN.test(text)) return 'expert-legal';
-  if (INVESTMENT_PATTERN.test(text)) return 'expert-investment';
-  return null;
+  return EXPERT_PATTERNS.find(([, pattern]) => pattern.test(text))?.[0] ?? null;
+}
+
+/** 질문에서 전문 분야로 걸린 낱말 전부 (겹치면 하나만). 무엇을 빼고 다시 물을지 알려 준다 */
+export function expertWordsOf(question: string): string[] {
+  const words = EXPERT_PATTERNS.flatMap(([, pattern]) =>
+    Array.from(question.matchAll(new RegExp(pattern, `g${pattern.flags}`)), ([word]) => word),
+  );
+  return [...new Set(words)];
+}
+
+/** 막힌 질문을 다시 묻는 방법: 전문 분야 낱말에 걸렸을 때만 */
+export function retryHintOf(question: string): string | null {
+  const issue = questionIssueOf(question);
+  if (!issue?.startsWith('expert-')) return null;
+  const words = expertWordsOf(question).map((word) => `'${word}'`);
+  return `질문에 ${words.join(', ')} 이야기가 있어서예요. 그 부분을 빼면 나머지는 다시 물어볼 수 있어요.`;
 }

@@ -2,7 +2,7 @@ import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
 import { CHAT_LIMITS, CHAT_NOTICES } from './contract';
-import { questionIssueOf } from './question';
+import { expertWordsOf, questionIssueOf, retryHintOf } from './question';
 import { SAMPLE_QUESTIONS } from './sample-questions';
 
 describe('표본 질문 (T8.7 완료 조건)', () => {
@@ -46,6 +46,28 @@ describe('보내기 전 질문 검사 (FR-CHAT-04, NFR-PRIV-03)', () => {
     const limit = CHAT_LIMITS.questionChars;
     expect(questionIssueOf(` ${'가'.repeat(limit)} `)).toBeNull();
     expect(questionIssueOf('가'.repeat(limit + 1))).toBe('too-long');
+  });
+});
+
+describe('막힌 질문을 다시 묻는 방법', () => {
+  const MIXED = '새해에 어떤 일을 시작하면 좋을까요? 학업과 투자, 주식 투자가 궁금해요.';
+
+  it('걸린 낱말을 모두, 한 번씩 알려 준다. 그 낱말을 빼면 보낼 수 있다', () => {
+    expect(questionIssueOf(MIXED)).toBe('expert-investment');
+    expect(expertWordsOf(MIXED)).toEqual(['투자', '주식']);
+    expect(retryHintOf(MIXED)).toContain("'투자', '주식'");
+    expect(questionIssueOf(MIXED.replace(/, 주식 투자가|과 투자/g, '이'))).toBeNull();
+  });
+
+  it('안내 문장도 금지 표현·어조 검사를 통과한다', () => {
+    for (const sentence of (retryHintOf('투자가 궁금해요.') ?? '').split(/(?<=\.) /)) {
+      expect(checkSentence(sentence, 'user')).toEqual([]);
+    }
+  });
+
+  it('생년월일·글자 수에 걸렸거나 걸리지 않았으면 낱말 안내가 없다', () => {
+    expect(retryHintOf('1990년 5월 15일생인데 투자는요?')).toBeNull();
+    expect(retryHintOf('재물운은 어때요?')).toBeNull();
   });
 });
 

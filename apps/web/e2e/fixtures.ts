@@ -27,6 +27,8 @@ export const test = base.extend<{ blockAi: undefined }>({
         );
       }
       await use(undefined);
+      // 창이 닫히면 막아 둔 요청이 풀려 서버까지 간다 (WebKit에서 봄). 닫기 전에 망을 끊는다
+      await context.setOffline(true);
     },
     { auto: true },
   ],

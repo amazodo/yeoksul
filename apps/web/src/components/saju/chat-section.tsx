@@ -2,7 +2,7 @@
 
 import { analyzeChart, type BirthInput, type CalculationResult } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
-import { useState, type SyntheticEvent } from 'react';
+import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { chatContextOf } from '@/features/chat/context';
@@ -17,6 +17,7 @@ import {
   ENGINE_SOURCE_LABELS,
   type ChatEntry,
 } from '@/features/chat/conversation';
+import { retryHintOf } from '@/features/chat/question';
 import { useChatConversation, type ChatConversation } from '@/features/chat/use-chat';
 import { evidenceCardsOf } from '@/features/saju/interpretation-view';
 import type { LuckTimeline } from '@/features/saju/use-luck-timeline';
@@ -206,29 +207,62 @@ function QuestionInput(props: {
   );
 }
 
+/** 보내기 전 검사에 막힌 질문: 까닭, 다시 묻는 방법, 몇 번째 막힘인지 */
+interface BlockedQuestion {
+  readonly issue: ChatNotice;
+  readonly hint: string | null;
+  readonly attempt: number;
+}
+
+/**
+ * 막힌 질문 안내. 묻기를 눌러도 반응이 없는 것처럼 보이지 않게 상자로 띄우고 그 자리로 옮긴다
+ * (휴대폰에서는 단추 아래가 화면 밖일 수 있다). 다시 막히면 key가 바뀌어 새로 읽힌다
+ */
+function BlockedNotice({ blocked }: { blocked: BlockedQuestion }) {
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    box.current?.scrollIntoView({ block: 'nearest' });
+  }, []);
+  return (
+    <div
+      ref={box}
+      role="alert"
+      data-chat-issue={blocked.issue}
+      className="scroll-my-4 space-y-1 rounded-md border border-notice-border bg-notice p-3 text-sm leading-relaxed break-words"
+    >
+      <p className="font-semibold">질문을 보내지 않았어요</p>
+      <p>{CHAT_NOTICES[blocked.issue]}</p>
+      {blocked.hint !== null && <p data-chat-hint>{blocked.hint}</p>}
+      <p className="text-xs">쓴 글은 그대로 있고, 남은 질문 수도 줄지 않았어요.</p>
+    </div>
+  );
+}
+
 /** 질문 칸: 보내기 전 검사(질문 글자 수·생년월일·시각·전문 분야)에 걸리면 보내지 않고 안내한다 */
 function ChatForm({ chat }: { chat: ChatConversation }) {
   const [question, setQuestion] = useState('');
-  const [issue, setIssue] = useState<ChatNotice | null>(null);
-  const shown = chat.remaining === 0 ? 'limit' : issue;
+  const [blocked, setBlocked] = useState<BlockedQuestion | null>(null);
+  const closed = chat.remaining === 0;
   const submit = (event: SyntheticEvent) => {
     event.preventDefault();
-    const found = chat.ask(question);
-    setIssue(found);
-    if (found === null) setQuestion('');
+    const issue = chat.ask(question);
+    const attempt = (blocked?.attempt ?? 0) + 1;
+    setBlocked(issue === null ? null : { issue, hint: retryHintOf(question), attempt });
+    if (issue === null) setQuestion('');
   };
   return (
     <form onSubmit={submit} className="space-y-2" aria-label="상담 질문">
       <label htmlFor={QUESTION_ID} className="text-sm font-medium">
         질문
       </label>
-      <QuestionInput value={question} disabled={chat.remaining === 0} onChange={setQuestion} />
+      <QuestionInput value={question} disabled={closed} onChange={setQuestion} />
       <FormFooter chat={chat} length={question.trim().length} empty={question.trim() === ''} />
-      {shown !== null && (
-        <p className="text-sm" role="status" data-chat-issue={shown}>
-          {CHAT_NOTICES[shown]}
+      {closed && (
+        <p className="text-sm" role="status" data-chat-issue="limit">
+          {CHAT_NOTICES.limit}
         </p>
       )}
+      {!closed && blocked !== null && <BlockedNotice key={blocked.attempt} blocked={blocked} />}
     </form>
   );
 }

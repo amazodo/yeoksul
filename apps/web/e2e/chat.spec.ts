@@ -103,9 +103,9 @@ test('고정 안내: 보내기 전 검사에 걸린 질문은 보내지 않고, 
   await openResult(page);
   const section = chatSection(page);
   await ask(page, '1990년 5월 15일생인데 올해 운은요?');
-  await expect(section.locator('[data-chat-issue]')).toHaveText(CHAT_NOTICES['personal-data']);
+  await expect(section.locator('[data-chat-issue]')).toContainText(CHAT_NOTICES['personal-data']);
   await ask(page, '요즘 두통이 심한데 병원에 가야 하나요?');
-  await expect(section.locator('[data-chat-issue]')).toHaveText(CHAT_NOTICES['expert-medical']);
+  await expect(section.locator('[data-chat-issue]')).toContainText(CHAT_NOTICES['expert-medical']);
   expect(bodies).toHaveLength(0);
   await ask(page, '2035년 운은 어때요?');
   await expect(section.locator('[data-chat-notice="not-in-context"]')).toHaveText(
@@ -117,6 +117,31 @@ test('고정 안내: 보내기 전 검사에 걸린 질문은 보내지 않고, 
   );
   await expect(section.locator('[data-chat-issue]')).toHaveCount(0);
   await expect(section.getByText('남은 질문 3개')).toBeVisible();
+});
+
+test('막힌 질문: 묻기를 누르면 화면 안에 상자가 뜨고, 걸린 낱말을 알려 주고, 그 말을 빼면 보낸다', async ({
+  page,
+}) => {
+  await page.setViewportSize(MOBILE);
+  const bodies = await stubChat(page, () => ({ ok: true, kind: 'notice', notice: 'check-failed' }));
+  await openResult(page);
+  const section = chatSection(page);
+  const input = section.getByLabel('질문', { exact: true });
+  const blocked = section.getByRole('alert');
+  const mixed = '새해에 무엇을 시작하면 좋을까요? 학업과 투자를 하고 싶어요.';
+  await ask(page, mixed);
+  await expect(blocked).toContainText('질문을 보내지 않았어요');
+  await expect(blocked.locator('[data-chat-hint]')).toContainText("'투자'");
+  await expect(blocked).toBeInViewport({ ratio: 1 });
+  await expect(input).toHaveValue(mixed);
+  await expect(section.getByText('남은 질문 5개')).toBeVisible();
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  await section.screenshot({ path: 'test-results/chat-blocked-360.png' });
+  expect(bodies).toHaveLength(0);
+  await ask(page, '새해에 무엇을 시작하면 좋을까요? 학업을 하고 싶어요.');
+  await expect(blocked).toHaveCount(0);
+  await expect(section.locator('[data-chat-notice="check-failed"]')).toBeVisible();
+  expect(bodies).toHaveLength(1);
 });
 
 test(`한 대화 ${String(CHAT_LIMITS.questionsPerConversation)}질문: 다 쓰면 질문 칸이 닫히고 안내, 앞 대화에는 검사를 통과한 답만 실린다`, async ({
