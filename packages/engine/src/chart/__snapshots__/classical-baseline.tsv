@@ -6,14 +6,14 @@ dv-d33-004	yongsin	fire	寒木必须用火	eokbu:fire johu:庚丁	eokbu+johu	mat
 dv-d33-005	yongsin	fire	伤官用印	eokbu:fire johu:丙	eokbu+johu	match	
 dv-d33-005	huisin	wood	喜神即是官星	eokbu:wood	eokbu	match	
 dv-d33-006	yongsin	辛	用神之辛金	eokbu:metal johu:丙	eokbu	match	
-dv-d33-007	yongsin	壬	壬水用神	eokbu:held johu:壬	johu	match	
+dv-d33-007	yongsin	壬	壬水用神	eokbu:held tentative:water johu:壬	tentative+johu	match	
 dv-d33-008	yongsin	辛	以丑中辛金为用	eokbu:earth johu:甲		johu-auxiliary	school
 dv-d33-009	yongsin	fire	足以用官	eokbu:metal johu:丁	johu	match	
 dv-d33-010	yongsin	丁	以丁火官星为用	eokbu:wood johu:丁	johu	match	
 dv-d33-011	yongsin	fire	午火真神得用	eokbu:fire johu:己壬	eokbu	match	
 dv-d33-012	yongsin	丁	用午中丁火之杀	eokbu:earth johu:己壬		yongsin-selection	engine
-dv-d33-013	yongsin	metal	用金明矣	eokbu:held johu:壬		engine-held	held
-dv-d33-014	yongsin	wood	可用财矣	eokbu:held johu:壬		engine-held	held
+dv-d33-013	yongsin	metal	用金明矣	eokbu:held tentative:metal johu:壬	tentative	match	
+dv-d33-014	yongsin	wood	可用财矣	eokbu:held tentative:metal johu:壬		engine-held	held
 dv-d33-015	strength	extreme-strong	旺之极矣	strong		match	
 dv-d33-016	yongsin	metal	用杀明矣	eokbu:earth johu:庚	johu	match	
 dv-d33-017	yongsin	庚	庚金可用	eokbu:earth johu:壬		yongsin-selection	engine
@@ -61,7 +61,7 @@ dv-d33-050	strength	extreme-strong	火旺极	strong		match
 dv-d33-051	strength	weak	火衰	weak		match	
 dv-d33-052	strength	extreme-weak	火衰极	weak		match	
 dv-d33-053	strength	strong	土太旺	strong		match	
-dv-d33-053	yongsin	metal	其用在金	eokbu:held johu:壬		engine-held	held
+dv-d33-053	yongsin	metal	其用在金	eokbu:held tentative:metal johu:壬	tentative	match	
 dv-d33-054	strength	extreme-strong	土旺极	strong		match	
 dv-d33-055	strength	weak	土太衰	weak		match	
 dv-d33-056	strength	extreme-weak	土衰极	weak		match	
@@ -81,14 +81,14 @@ dv-d33-069	strength	strong	弱中变旺	strong		match
 dv-d33-069	yongsin	wood	用财滋杀	eokbu:wood johu:丙	eokbu	match	
 dv-d33-070	yongsin	wood	用财滋杀	eokbu:wood johu:丙	eokbu	match	
 dv-d33-071	strength	weak	土衰木盛	weak		match	
-dv-d33-071	yongsin	fire	杀重用印	eokbu:held johu:丙	johu	match	
-dv-d33-072	yongsin	fire	杀重用印	eokbu:held johu:丙	johu	match	
+dv-d33-071	yongsin	fire	杀重用印	eokbu:held tentative:fire johu:丙	tentative+johu	match	
+dv-d33-072	yongsin	fire	杀重用印	eokbu:held tentative:fire johu:丙	tentative+johu	match	
 dv-d33-073	yongsin	water	杀重用印	eokbu:water johu:丁	eokbu	match	
 dv-d33-074	yongsin	earth	杀重用印	eokbu:wood johu:甲		yongsin-selection	engine
 dv-d33-075	yongsin	wood	杀重用印	eokbu:wood johu:甲	eokbu+johu	match	
-dv-d33-076	yongsin	甲	时透食神制杀	eokbu:held johu:癸		engine-held	held
+dv-d33-076	yongsin	甲	时透食神制杀	eokbu:held tentative:wood johu:癸	tentative	match	
 dv-d33-077	yongsin	丙	丙火独透制杀扶身	eokbu:wood johu:庚		control-method	school
-dv-d33-078	yongsin	戊	食神制杀	eokbu:held johu:壬		engine-held	held
+dv-d33-078	yongsin	戊	食神制杀	eokbu:held tentative:earth johu:壬	tentative	match	
 dv-d33-079	yongsin	壬	食神制杀	eokbu:earth johu:壬	johu	match	
 dv-d33-080	strength	extreme-strong	旺之极矣	balanced		engine-balanced	held
 dv-d33-081	yongsin	metal	申金为用	eokbu:wood johu:甲		yongsin-selection	engine
@@ -98,9 +98,9 @@ dv-d33-084	yongsin	earth	足以用财	eokbu:fire johu:丙		adjacent-role	express
 dv-d33-085	yongsin	wood	印星得用	eokbu:wood johu:壬	eokbu	match	
 dv-d33-086	strength	balanced	中和之象	strong		source-balanced	expression
 dv-d33-087	gyeokguk	siksang	火土伤官	sanggwan		match	
-dv-d33-087	yongsin	甲	寅中甲木为用	eokbu:held johu:壬		engine-held	held
+dv-d33-087	yongsin	甲	寅中甲木为用	eokbu:held tentative:wood johu:壬	tentative	match	
 dv-d33-088	gyeokguk	siksang	土金伤官	sanggwan		match	
-dv-d33-088	yongsin	fire	伤官用印	eokbu:held johu:丙	johu	match	
+dv-d33-088	yongsin	fire	伤官用印	eokbu:held tentative:fire johu:丙	tentative+johu	match	
 dv-d33-089	gyeokguk	siksang	金水伤官	sanggwan		match	
 dv-d33-089	yongsin	earth	伤官用印	eokbu:earth johu:丁甲	eokbu	match	
 dv-d33-090	gyeokguk	siksang	木火伤官	sanggwan		match	
@@ -120,8 +120,8 @@ dv-d33-096	yongsin	earth	以劫为用	eokbu:earth johu:丙	eokbu	match
 dv-d33-097	gyeokguk	siksang	水木伤官	sanggwan		match	
 dv-d33-097	yongsin	water	伤官用劫	eokbu:water johu:辛	eokbu	match	
 dv-d33-098	gyeokguk	jonga	从儿格	jonga+jonga		match	
-dv-d33-098	yongsin	丁	未中丁火为用	eokbu:held johu:壬		engine-held	held
-dv-d33-099	yongsin	earth	伤官用劫	eokbu:held johu:癸		engine-held	held
+dv-d33-098	yongsin	丁	未中丁火为用	eokbu:held tentative:wood johu:壬		engine-held	held
+dv-d33-099	yongsin	earth	伤官用劫	eokbu:held tentative:fire johu:癸		engine-held	held
 dv-d33-100	yongsin	wood	以卯木为用	eokbu:metal johu:戊		yongsin-selection	engine
 dv-d33-101	gyeokguk	siksang	水木伤官	jeonggwan		element-pattern	expression
 dv-d33-101	yongsin	wood	必以寅木为用	eokbu:metal johu:辛		yongsin-selection	engine
@@ -143,30 +143,30 @@ dv-d33-109	yongsin	辛	以辛金为用	eokbu:water johu:甲		adjacent-role	expre
 dv-d33-110	yongsin	辛	亦以辛金为用	eokbu:water johu:甲		adjacent-role	expression
 dv-d33-111	yongsin	water	无奈何而用财	eokbu:metal johu:甲		johu-auxiliary	school
 dv-d33-112	strength	weak	以旺变弱	weak		match	
-dv-d33-113	yongsin	庚	用以庚金化煞	eokbu:held johu:庚	johu	match	
-dv-d33-114	yongsin	庚	用以庚金	eokbu:held johu:辛	johu	match	
+dv-d33-113	yongsin	庚	用以庚金化煞	eokbu:held tentative:metal johu:庚	tentative+johu	match	
+dv-d33-114	yongsin	庚	用以庚金	eokbu:held tentative:metal johu:辛	tentative+johu	match	
 dv-d33-115	yongsin	己	必须用己土之印	eokbu:earth johu:壬	eokbu	match	
 dv-d33-116	strength	extreme-strong	旺之极矣	strong		match	
-dv-d33-116	yongsin	壬	用年干壬水	eokbu:held johu:丁		engine-held	held
+dv-d33-116	yongsin	壬	用年干壬水	eokbu:held tentative:water johu:丁	tentative	match	
 dv-d33-117	strength	extreme-strong	旺之极矣	strong		match	
 dv-d33-117	yongsin	丙	必以丙火为用	eokbu:fire johu:丁	eokbu+johu	match	
 dv-d33-118	yongsin	辛	只得用天干辛金	eokbu:wood johu:壬		johu-auxiliary	school
 dv-d33-119	yongsin	fire	用火以攻之	eokbu:metal johu:丙癸	johu	match	
 dv-d33-120	yongsin	earth	用土以成之	eokbu:metal johu:庚		johu-auxiliary	school
 dv-d33-121	yongsin	water	用水以润之	eokbu:water johu:癸	eokbu+johu	match	
-dv-d33-122	yongsin	earth	用土以从之	eokbu:held johu:丁		engine-held	held
+dv-d33-122	yongsin	earth	用土以从之	eokbu:held tentative:wood johu:丁		engine-held	held
 dv-d33-122	gyeokguk	jongsal	格成从杀	jongjae		special-kind	engine
 dv-d33-123	yongsin	fire	用火以暖之	eokbu:earth johu:丁	johu	match	
 dv-d33-124	yongsin	wood	用寅木以升之	eokbu:wood johu:甲戊庚	eokbu+johu	match	
-dv-d33-125	yongsin	庚	用庚金以降之	eokbu:held johu:庚	johu	match	
+dv-d33-125	yongsin	庚	用庚金以降之	eokbu:held tentative:metal johu:庚	tentative+johu	match	
 dv-d33-126	yongsin	fire	足以用火敌寒	eokbu:wood johu:丙	johu	match	
-dv-d33-127	yongsin	乙	必以乙木为用	eokbu:held johu:壬		engine-held	held
+dv-d33-127	yongsin	乙	必以乙木为用	eokbu:held tentative:wood johu:壬	tentative	match	
 dv-d33-128	strength	strong	日主旺比劫多	strong		match	
-dv-d33-129	yongsin	wood	杀重用印	eokbu:held johu:甲	johu	match	
+dv-d33-129	yongsin	wood	杀重用印	eokbu:held tentative:wood johu:甲	tentative+johu	match	
 dv-d33-130	strength	weak	日主衰弱	weak		match	
 dv-d33-131	strength	weak	必作弱推	strong		strength-opposite	engine
 dv-d33-131	yongsin	fire	用以巳火	eokbu:water johu:壬		strength-opposite	engine
-dv-d33-132	yongsin	壬	壬水可用	eokbu:held johu:庚辛		engine-held	held
+dv-d33-132	yongsin	壬	壬水可用	eokbu:held tentative:water johu:庚辛	tentative	match	
 dv-d33-133	strength	strong	身旺	strong		match	
 dv-d33-134	strength	strong	身强杀浅	strong		match	
 dv-d33-135	yongsin	metal	必用酉金之财	eokbu:earth johu:庚	johu	match	
@@ -187,7 +187,7 @@ dv-d33-144	gyeokguk	jeonwang.wood	正曲直仁寿格			special-missed	engine
 dv-d33-145	strength	weak	日元虚弱	weak		match	
 dv-d33-146	yongsin	wood	藏财可用	eokbu:wood johu:壬	eokbu	match	
 dv-d33-147	gyeokguk	jongjae	从财而去	hwagi.wood		special-kind	engine
-dv-d33-148	yongsin	wood	只可用劫	eokbu:held johu:癸		engine-held	held
+dv-d33-148	yongsin	wood	只可用劫	eokbu:held tentative:water johu:癸		engine-held	held
 dv-d33-149	yongsin	fire	足以用火敌寒	eokbu:wood johu:丙	johu	match	
 dv-d33-150	strength	balanced	未尝不中和	weak		source-balanced	expression
 dv-d33-151	yongsin	water	伤官用印	eokbu:water johu:癸	eokbu+johu	match	
@@ -205,7 +205,7 @@ dv-d33-162	strength	strong	身强杀浅	strong		match
 dv-d33-162	yongsin	壬	丙用壬杀	eokbu:water johu:壬	eokbu+johu	match	
 dv-d33-163	strength	balanced	正得中和之气	weak		source-balanced	expression
 dv-d33-164	yongsin	甲	月干甲木为用	eokbu:wood johu:戊	eokbu	match	
-dv-d33-165	yongsin	甲	用神必是甲木	eokbu:held johu:丙		engine-held	held
+dv-d33-165	yongsin	甲	用神必是甲木	eokbu:held tentative:wood johu:丙	tentative	match	
 dv-d33-166	strength	strong	旺可知矣	strong		match	
 dv-d33-167	huisin	wood	以寅木为喜神	eokbu:wood	eokbu	match	
 dv-d33-168	strength	extreme-strong	旺之极矣	strong		match	
@@ -214,7 +214,7 @@ dv-d33-169	yongsin	undecided	本可为用·庚金亦可作用	eokbu:metal johu:�
 dv-d33-170	strength	strong	日元生旺	strong		match	
 dv-d33-170	yongsin	water	足以用官	eokbu:metal johu:壬	johu	match	
 dv-d33-171	strength	strong	身旺	balanced		engine-balanced	held
-dv-d33-171	yongsin	water	足以用杀	eokbu:held johu:甲戊庚		engine-held	held
+dv-d33-171	yongsin	water	足以用杀	eokbu:held tentative:wood johu:甲戊庚		engine-held	held
 dv-d33-172	yongsin	metal	以申金为用	eokbu:water johu:戊		adjacent-role	expression
 dv-d33-173	gyeokguk	hwagi.earth	乃谓真化	jongse		special-kind	engine
 dv-d33-174	gyeokguk	hwagi.earth	合神更真	jongjae+hwagi.earth		match	
@@ -237,16 +237,16 @@ dv-d33-189	gyeokguk	hwagi.earth	化神假而不清			special-missed	engine
 dv-d33-190	gyeokguk	hwagi.earth	虽是假化	hwagi.earth		match	
 dv-d33-191	gyeokguk	hwagi.wood	不得不从合而化	hwagi.wood		match	
 dv-d33-192	gyeokguk	jonga	格成水木从儿	jonga		match	
-dv-d33-192	yongsin	丙	以时干丙火为用	eokbu:held johu:辛		engine-held	held
+dv-d33-192	yongsin	丙	以时干丙火为用	eokbu:held tentative:metal johu:辛		engine-held	held
 dv-d33-193	gyeokguk	jonga	水木从儿	jonga		match	
 dv-d33-194	gyeokguk	jonga	格成火土从儿	jonga		match	
-dv-d33-194	yongsin	辛	丑中辛财为用	eokbu:held johu:壬		engine-held	held
+dv-d33-194	yongsin	辛	丑中辛财为用	eokbu:held tentative:wood johu:壬		engine-held	held
 dv-d33-195	gyeokguk	jonga	格取从儿	jonga		match	
 dv-d33-196	gyeokguk	jonga	格取从儿			special-missed	engine
 dv-d33-197	gyeokguk	jonga	格取从儿	jonga		match	
 dv-d33-198	gyeokguk	jonga	格取从儿	jonga		match	
 dv-d33-199	gyeokguk	jonga	格取从儿	jonga		match	
-dv-d33-200	yongsin	辛	足以用辛金制杀	eokbu:fire johu:甲		control-method	school
+dv-d33-200	yongsin	辛	足以用辛金制杀	eokbu:metal johu:甲	eokbu	match	
 dv-d33-201	strength	strong	日元足以任其财官	balanced		engine-balanced	held
 dv-d33-202	strength	balanced	中和之象	weak		source-balanced	expression
 dv-d33-203	strength	balanced	中和纯粹	balanced		match	
@@ -257,7 +257,7 @@ dv-d33-250	yongsin	丙	以丙火解冻敌寒为用	eokbu:fire johu:丙癸	eokbu+
 dv-d33-250	gisin	壬	以壬水克丙为忌	eokbu:water	eokbu	match	
 dv-d33-205	yongsin	undecided	如用丁火·如用戊土	eokbu:fire johu:丙癸		source-undecided	held
 dv-d33-206	yongsin	癸	以癸水为用	eokbu:metal johu:庚		yongsin-selection	engine
-dv-d33-207	yongsin	庚	反用庚金顺其气势	eokbu:held johu:戊		engine-held	held
+dv-d33-207	yongsin	庚	反用庚金顺其气势	eokbu:held tentative:wood johu:戊		engine-held	held
 dv-d33-208	strength	weak	金衰水旺	weak		match	
 dv-d33-209	gyeokguk	jeonwang.fire	格成炎上	jongwang		special-name	expression
 dv-d33-210	strength	extreme-strong	旺之极矣	strong		match	

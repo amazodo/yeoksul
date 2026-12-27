@@ -11,6 +11,7 @@ import {
   type CalculationResult,
   type ChartAnalysis,
   type EokbuJudgment,
+  type EokbuYongsin,
   type GyeokgukResult,
   type JohuYongsin,
   type JudgmentSources,
@@ -132,13 +133,28 @@ export function strengthSentence(strength: StrengthAnalysis): string {
 /** 종아로 보였지만 재성이 없는 보류의 덧붙임 (「顺局」 必要局中有财 계열, T7.3 RV-012) */
 const JONGA_NO_WEALTH_NOTE = ' 다만 재성이 없어 종아격인지는 분명하지 않습니다.';
 
-/** 억부 한 문장: 용신·희신·기신(경계면 잠정), 또는 보류 이유 */
+/** 잠정 용신을 낼 때 본 강약: 경계면 기운 쪽, 종강·종왕의 식상(rule 없음)은 신강 */
+function tentativeSideText(tentative: EokbuYongsin): string {
+  const weak = tentative.rule?.strength === 'weak';
+  if (tentative.provisional) return weak ? '힘이 조금 약한 사주로' : '힘이 조금 강한 사주로';
+  return weak ? '보통의 신약한 사주로' : '보통의 신강한 사주로';
+}
+
+/** 보류한 사주의 잠정 용신 한 문장: 특수 구조가 아니라고 볼 때의 답임을 먼저 밝힌다 (T9.1) */
+function tentativeSentence(tentative: EokbuYongsin): string {
+  const element = roleElement(tentative, 'yongsin');
+  if (element === undefined) return '';
+  return ` 특수 구조가 아니라 ${tentativeSideText(tentative)} 본다면 ${withSubject(elementLabel(element))} 잠정 용신입니다.`;
+}
+
+/** 억부 한 문장: 용신·희신·기신(경계면 잠정), 또는 보류 이유와 잠정 용신 */
 export function eokbuSentence(eokbu: EokbuJudgment): string {
   if (eokbu.status === 'held') {
     const names = eokbu.special.map(specialStructureLabel);
     const jonga = eokbu.special.some((item) => item.kind === 'jonga');
     const note = jonga && eokbu.groupScores.jaeseong === 0 ? JONGA_NO_WEALTH_NOTE : '';
-    return `${[...new Set(names)].join('·')} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.${note}`;
+    const tentative = eokbu.tentative === null ? '' : tentativeSentence(eokbu.tentative);
+    return `${[...new Set(names)].join('·')} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.${note}${tentative}`;
   }
   if (eokbu.status === 'undecided') return '그래서 억부 용신은 정하지 않습니다.';
   const phrase = (role: YongsinRole) => {
@@ -272,6 +288,12 @@ const ASPECT_LABELS: Readonly<Record<ProfileComparisonAspect, string>> = {
   gyeokguk: '격국',
 };
 
+/** 비교 표의 보류 칸: 잠정 용신이 있으면 함께 적는다 (T9.1) */
+function heldAspectText(tentative: EokbuYongsin | null): string {
+  const element = tentative === null ? undefined : roleElement(tentative, 'yongsin');
+  return element === undefined ? '판단 보류' : `판단 보류 (잠정 ${elementLabel(element)})`;
+}
+
 /** 프로파일 하나의 항목 값 (화면 표시) */
 function aspectText(judgment: ProfileJudgment, aspect: ProfileComparisonAspect): string {
   const { eokbu } = judgment.yongsin;
@@ -279,7 +301,7 @@ function aspectText(judgment: ProfileJudgment, aspect: ProfileComparisonAspect):
     case 'strength':
       return `${STRENGTH_LEVEL_LABELS[judgment.strength.level]} ${percentLabel(judgment.strength.supportRatio)}`;
     case 'eokbu': {
-      if (eokbu.status === 'held') return '판단 보류';
+      if (eokbu.status === 'held') return heldAspectText(eokbu.tentative);
       const element = roleElement(eokbu, 'yongsin');
       return element === undefined ? '정하지 않음' : elementLabel(element);
     }

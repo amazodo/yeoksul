@@ -67,11 +67,13 @@ describe('강약·용신 보고서 (T3.9)', () => {
     expect(rows[1]?.values).toEqual(['화(火)', '수(水)']);
   });
 
-  it('1985-02-03 12:00 (癸 丑월): 중화는 경계로 두고, 화기(戊癸化火)는 판단 보류', () => {
+  it('1985-02-03 12:00 (癸 丑월): 중화는 경계로 두고, 화기(戊癸化火)는 판단 보류와 잠정 용신 (T9.1)', () => {
     const report = reportOf(result(1985, 2, 3, 12));
     const [strength, eokbu] = easySummary(report);
     expect(strength).toContain("'경계'로 둡니다");
-    expect(eokbu).toBe('화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.');
+    expect(eokbu).toBe(
+      '화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다. 특수 구조가 아니라 힘이 조금 약한 사주로 본다면 금(金)이 잠정 용신입니다.',
+    );
     expect(report.judgment.yongsin.relation).toBe('eokbu-held');
   });
 

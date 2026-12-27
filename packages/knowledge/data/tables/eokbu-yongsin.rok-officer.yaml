@@ -1,4 +1,4 @@
-# 억부 용신 규칙 — 일간 강약(T3.3)에 따라 용신의 십신 묶음을 고른다 (T3.4, docs/tasks/T3.4-eokbu-yongsin.md). 신강 순서 변형은 T4.4. rok-officer는 AI 자문 교차 검증(2026-12-25) 합의안: 식상 먼저에 건록·양인 관살 행을 앞에 넣었다. T7.4에서 AI 모의 검수(RV-005)대로 정관(재성 또는 인성, 월간 식상 아님)·편관(월간 밖 식상이 다스림) 두 행으로 나눴다
+# 억부 용신 규칙 — 일간 강약(T3.3)에 따라 용신의 십신 묶음을 고른다 (T3.4, docs/tasks/T3.4-eokbu-yongsin.md). 신강 순서 변형은 T4.4. rok-officer는 AI 자문 교차 검증(2026-12-25) 합의안: 식상 먼저에 건록·양인 관살 행을 앞에 넣었다. T7.4에서 AI 모의 검수(RV-005)대로 정관(재성 또는 인성, 월간 식상 아님)·편관(월간 밖 식상이 다스림) 두 행으로 나눴다. T9.1에서 식신제살 행(weak-official-output)을 인성 행 앞에 넣었다
 kind: table
 id: eokbu-yongsin
 variant: rok-officer
@@ -35,6 +35,18 @@ rows:
     description: '경계이고 월령이 식상인데 재성이 투출하거나 지지 본기에 있으면 재성으로 식상의 힘을 받는다 (잠정)'
     sources:
       - { id: DV-D33, locator: '通神论 「二十二、伤官」 任氏曰 (伤官亦旺，宜用财)' }
+  - id: weak-official-output
+    strength: weak
+    dominant: gwanseong
+    dominantOverall: true
+    unseen: inseong
+    seen: siksang
+    yongsin: siksang
+    description: '신약한데 관살이 비겁·인성보다도 세고, 인성이 일간 뺀 천간과 지지 본기에 없으며 식상이 보이면, 식상으로 관살을 누른다 (식신제살)'
+    sources:
+      - { id: DV-D33, locator: '通神论 「二十七、刚柔」 任氏曰 (原局无劫印邦身，用食神制杀)' }
+      - { id: DV-D33, locator: '通神论 「二十一、官杀」 例8 (妙在无金，时透食神制杀)' }
+      - { id: DV-D33, locator: '六亲论 「十七、反局」 例8 (足以用辛金制杀)' }
   - id: weak-official
     strength: weak
     dominant: gwanseong

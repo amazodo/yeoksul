@@ -61,7 +61,7 @@ Q3-12	dv-d33-226	huisin	fire	earth	wood		eokbu:water	NNN	split
 Q3-12	dv-d33-226	gisin	wood	water	water	water	eokbu:fire	NNN	follows-yongsin
 Q3-13	random-1	strength	extreme-weak	extreme-weak	extreme-weak	weak	weak	YYY	match
 Q3-13	random-1	gyeokguk	jongse	siksin	undecided		jongjae	YYY	split
-Q3-13	random-1	yongsin	metal	wood	undecided		eokbu:held johu:壬	NNY	split
+Q3-13	random-1	yongsin	metal	wood	undecided		eokbu:held tentative:fire johu:壬	NNY	split
 Q3-13	random-1	huisin	earth	fire	undecided		eokbu:held	NNY	split
 Q3-13	random-1	gisin	fire	metal	undecided		eokbu:held	NNY	split
 Q3-14	dv-d33-131	strength	strong	strong	strong	strong	strong	YYY	match
@@ -116,6 +116,6 @@ Q3-23	random-12	huisin	wood	wood	wood	wood	eokbu:wood	YYY	match
 Q3-23	random-12	gisin	earth	earth	earth	earth	eokbu:earth	YYY	match
 Q3-24	random-3	strength	weak	weak	weak	weak	weak	YYY	match
 Q3-24	random-3	gyeokguk	jeonggwan	jeonggwan	jeonggwan	gwanseong	jeonggwan	YYY	match
-Q3-24	random-3	yongsin	water	metal	metal	metal	eokbu:held johu:辛	NYY	match
+Q3-24	random-3	yongsin	water	metal	metal	metal	eokbu:held tentative:water johu:辛	YYY	match
 Q3-24	random-3	huisin	metal	water	water	water	eokbu:held	NNN	held
 Q3-24	random-3	gisin	earth	fire	fire	fire	eokbu:held	NNN	held

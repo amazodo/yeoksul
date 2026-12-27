@@ -109,6 +109,7 @@ settings:
       hwagi: season,
       jeonwang: basic,
       jeonwangYongsin: hold,
+      heldYongsin: hold,
     }
 tableVariants:
   hidden-stems: modern-common

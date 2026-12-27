@@ -261,6 +261,40 @@ describe('지금 기본값 (T7.4 자문 전 기본값)', () => {
     expect(eokbuJudgment(four, strength).status).toBe('held');
   });
 
+  /** 보류한 사주의 잠정 용신 오행과 쓴 규칙 (기본 프로파일) */
+  function tentativeOf(...pillars: [string, string, string, string]) {
+    const four = chart(...pillars);
+    const result = eokbuJudgment(four, analyzeStrength(four));
+    if (result.status !== 'held') throw new Error('보류가 아님');
+    const yongsin = result.tentative?.roles.find((role) => role.role === 'yongsin');
+    return { element: yongsin?.element, rule: result.tentative?.rule?.id ?? null };
+  }
+
+  it('보류한 사주에는 특수 구조가 아니라고 볼 때의 잠정 용신을 함께 담는다 (T9.1)', () => {
+    // 종강인데 식상이 보임 → 식상 (013 用金明矣, 116 用年干壬水)
+    expect(tentativeOf('戊申', '戊午', '戊戌', '戊午')).toEqual({ element: 'metal', rule: null });
+    expect(tentativeOf('壬申', '戊申', '庚辰', '甲申')).toEqual({ element: 'water', rule: null });
+    // 가종·종아 → 억부 규칙 (087 寅中甲木为用), 관살이 가장 세고 인성이 없음 → 식신제살 (076)
+    expect(tentativeOf('己丑', '辛未', '丙寅', '己丑')).toEqual({
+      element: 'wood',
+      rule: 'weak-output',
+    });
+    expect(tentativeOf('戊辰', '戊午', '壬辰', '甲辰')).toEqual({
+      element: 'wood',
+      rule: 'weak-official-output',
+    });
+  });
+
+  it('식상이 없는 전왕과 heldYongsin: hold는 잠정 용신을 내지 않는다 (T9.1)', () => {
+    expect(tentativeOf('癸未', '乙卯', '乙亥', '癸未').element).toBeUndefined();
+    const four = chart('戊申', '戊午', '戊戌', '戊午');
+    const special = { ...DEFAULT_SPECIAL_SETTINGS, heldYongsin: 'hold' } as const;
+    expect(eokbuJudgment(four, analyzeStrength(four), { special })).toMatchObject({
+      status: 'held',
+      tentative: null,
+    });
+  });
+
   it('followChild ratio-month: 월령이 식상이 아니면 종아로 보지 않는다 (T8.3 RV-039 옵션, 기본 끔 — 「顺局」 例7 辰월 종아를 놓친다)', () => {
     const four = chart('庚子', '庚辰', '戊申', '辛酉');
     const strength = analyzeStrength(four);

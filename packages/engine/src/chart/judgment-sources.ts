@@ -8,7 +8,11 @@ import { getJudgmentRows, getJudgmentSources } from '@yeoksul/knowledge/judgment
 import type { GyeokgukResult } from './gyeokguk';
 import type { JohuYongsin } from './johu-yongsin';
 import type { ProfileJudgment } from './profile-comparison';
-import { FOLLOWED_YONGSIN_BASIS, type EokbuJudgment } from './special-structures';
+import {
+  FOLLOWED_YONGSIN_BASIS,
+  TENTATIVE_OUTPUT_BASIS,
+  type EokbuJudgment,
+} from './special-structures';
 import { STRENGTH_SOURCES } from './strength';
 
 /** 근거를 내는 판단 */
@@ -27,12 +31,23 @@ function rowSources(
   return row.sources ?? tableSources;
 }
 
-/** 억부 용신: 쓴 규칙 행, 특수 구조면 그 규칙 행들(전왕 순세 용신은 순세 근거도), 중화 보류면 억부 표 */
+/** 특수 구조에서 낸 용신의 근거: 전왕 순세, 보류한 사주의 잠정 용신(T9.1: 식상 근거나 쓴 규칙 행) */
+function specialYongsinSources(eokbu: Extract<EokbuJudgment, { special: unknown }>) {
+  if (eokbu.status !== 'held') return FOLLOWED_YONGSIN_BASIS.sources;
+  if (eokbu.tentative === null) return [];
+  return eokbu.tentative.rule === null
+    ? TENTATIVE_OUTPUT_BASIS.sources
+    : eokbuSources(eokbu.tentative);
+}
+
+/** 억부 용신: 쓴 규칙 행, 특수 구조면 그 규칙 행들과 거기서 낸 용신의 근거, 중화 보류면 억부 표 */
 function eokbuSources(eokbu: EokbuJudgment): readonly Citation[] {
   if ('special' in eokbu) {
     const table = getJudgmentSources('special-structures');
-    const followed = eokbu.status === 'decided' ? FOLLOWED_YONGSIN_BASIS.sources : [];
-    return [...eokbu.special.flatMap((item) => rowSources(item.rule, table)), ...followed];
+    return [
+      ...eokbu.special.flatMap((item) => rowSources(item.rule, table)),
+      ...specialYongsinSources(eokbu),
+    ];
   }
   const table = getJudgmentSources('eokbu-yongsin', eokbu.ruleOptions.variant);
   return eokbu.rule === null ? table : rowSources(eokbu.rule, table);

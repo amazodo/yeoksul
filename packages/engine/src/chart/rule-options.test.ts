@@ -142,7 +142,7 @@ const MEASURED: Readonly<Record<string, { classical: Counts; panel: Counts }>> =
   },
   // T7.4에서 정관·편관 두 행으로 고침 (RV-005). 고치기 전: Q3 용신 14, 희신 4
   'rok-officer': {
-    classical: { strength: 67, gyeokguk: 39, yongsin: 69, huisin: 2, gisin: 1 },
+    classical: { strength: 67, gyeokguk: 39, yongsin: 71, huisin: 2, gisin: 1 },
     panel: { strength: 19, gyeokguk: 21, yongsin: 15, huisin: 5, gisin: 2 },
   },
   'main-first': {
@@ -385,6 +385,7 @@ const DEFAULT_PATCHES: ReadonlyMap<string, ProfilePatch> = new Map<string, Profi
   ['-falseFollow', special({ falseFollow: false })],
   ['-no-wealth', special({ jeonwang: 'basic' })],
   ['-jeonwang-output', special({ jeonwangYongsin: 'hold' })],
+  ['-tentative', special({ heldYongsin: 'hold' })],
   ['+boundRoots', special({ boundRoots: true })],
   ['+followChild:wealth', special({ followChild: 'wealth' })],
   ['+followChild:ratio-month', special({ followChild: 'ratio-month' })],
@@ -436,27 +437,30 @@ function strengthBorder(
  * (−jeonwang-output이 T7.4 값), 편관 줄 통근을 합에 묶이지 않은 뿌리로 바꾸고, 월겁 단계를 투간 여기 뒤로 옮겼다
  * (뒤 둘은 고전·Q3 수가 같다. 2차 블라인드는 panel-2.test.ts). +noon-earth·+combinations·+ratio-month는
  * 2차 판정자 넷 중 셋이 바꾸자고 했지만 고전 항목이 줄어 옵션으로만 둔다 (docs/tasks/T8.3-yongsin-errors.md)
+ * T9.1에서 식신제살 행과 보류한 사주의 잠정 용신을 넣어 고전 용신이 79 → 89가 됐다. 잠정을 빼면(−tentative, 확정 답만) 80이다
+ * (docs/tasks/T9.1-yongsin-tentative.md). 희신·기신은 잠정 값을 세지 않는다
  */
 const MEASURED_DEFAULT: Readonly<Record<string, { classical: Counts; panel: Counts }>> = {
-  default: counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '-controls-yongsin': counts([67, 41, 79, 3, 1], [20, 21, 15, 8, 3]),
-  '-month': counts([67, 41, 79, 2, 5], [20, 21, 15, 5, 11]),
-  '-main-first': counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '-rok-officer': counts([67, 41, 79, 3, 5], [20, 21, 14, 8, 8]),
-  '-day-root': counts([67, 41, 76, 3, 5], [19, 21, 15, 8, 11]),
-  '-leaning': counts([67, 41, 70, 3, 3], [20, 21, 14, 8, 10]),
-  '-bigeop': counts([67, 41, 75, 3, 4], [20, 21, 15, 8, 11]),
-  '-falseFollow': counts([67, 39, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '-no-wealth': counts([67, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '-jeonwang-output': counts([67, 41, 78, 3, 4], [20, 21, 15, 8, 10]),
-  '+boundRoots': counts([67, 43, 79, 3, 5], [20, 22, 15, 8, 11]),
-  '+followChild:wealth': counts([67, 40, 77, 3, 5], [20, 21, 14, 8, 10]),
-  '+followChild:ratio-month': counts([67, 40, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '+day-year-root': counts([68, 41, 79, 3, 5], [20, 21, 15, 8, 11]),
-  '+bigeop-wealth': counts([67, 41, 81, 3, 5], [20, 21, 15, 9, 11]),
-  '+noon-earth': counts([67, 40, 80, 3, 5], [20, 21, 15, 8, 11]),
-  '+combinations:full': counts([66, 42, 77, 3, 4], [20, 21, 15, 8, 11]),
-  '+combinations:full-half': counts([66, 42, 76, 3, 4], [20, 22, 15, 8, 11]),
+  default: counts([67, 41, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '-controls-yongsin': counts([67, 41, 89, 3, 1], [20, 21, 15, 8, 3]),
+  '-month': counts([67, 41, 89, 2, 5], [20, 21, 15, 5, 11]),
+  '-main-first': counts([67, 41, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '-rok-officer': counts([67, 41, 86, 3, 5], [20, 21, 14, 8, 8]),
+  '-day-root': counts([67, 41, 86, 3, 5], [19, 21, 15, 8, 11]),
+  '-leaning': counts([67, 41, 79, 3, 3], [20, 21, 14, 8, 10]),
+  '-bigeop': counts([67, 41, 85, 3, 4], [20, 21, 15, 8, 11]),
+  '-falseFollow': counts([67, 39, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '-no-wealth': counts([67, 41, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '-jeonwang-output': counts([67, 41, 88, 3, 4], [20, 21, 15, 8, 10]),
+  '-tentative': counts([67, 41, 80, 3, 5], [20, 21, 15, 8, 11]),
+  '+boundRoots': counts([67, 43, 89, 3, 5], [20, 22, 15, 8, 11]),
+  '+followChild:wealth': counts([67, 40, 89, 3, 5], [20, 21, 15, 8, 10]),
+  '+followChild:ratio-month': counts([67, 40, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '+day-year-root': counts([68, 41, 89, 3, 5], [20, 21, 15, 8, 11]),
+  '+bigeop-wealth': counts([67, 41, 91, 3, 5], [20, 21, 15, 9, 11]),
+  '+noon-earth': counts([67, 40, 90, 3, 5], [20, 21, 15, 8, 11]),
+  '+combinations:full': counts([66, 42, 87, 3, 4], [20, 21, 15, 8, 11]),
+  '+combinations:full-half': counts([66, 42, 87, 3, 4], [20, 22, 15, 8, 11]),
 };
 
 /** 항목 순서대로 적은 수 → 항목별 수 */

@@ -32,6 +32,7 @@ export const PRE_REVIEW_SPECIAL: SpecialStructureSettings = {
   falseFollow: false,
   jeonwang: 'basic',
   jeonwangYongsin: 'hold',
+  heldYongsin: 'hold',
 };
 
 /** T7.4 이전 강약 경계 보정 */
@@ -62,6 +63,7 @@ function preReviewSettings(
       falseFollow: false,
       jeonwang: 'basic',
       jeonwangYongsin: 'hold',
+      heldYongsin: 'hold',
     },
   };
 }

@@ -101,7 +101,7 @@ describe('AI 상담 요청 읽기 (T8.8)', () => {
   it.each(['曲直', '炎上', '稼穑', '从革', '润下', '甲己化土', '戊癸化火'])(
     '특수 구조 이름 %s가 든 강약 줄도 받는다',
     (name) => {
-      const text = `일간 甲 목(木)은 신강한 편입니다 (돕는 힘 90%). 전왕 ${name} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다.`;
+      const text = `일간 甲 목(木)은 신강한 편입니다 (돕는 힘 90%). 전왕 ${name} 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다. 특수 구조가 아니라 보통의 신강한 사주로 본다면 화(火)가 잠정 용신입니다.`;
       const body = bodyOf({ context: withFact('engine.yongsin', text) });
       expect(parseChatBody(body, CARDS).ok).toBe(true);
     },

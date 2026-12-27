@@ -10,6 +10,7 @@ import {
   FOLLOW_CHILD_RULES,
   FOLLOW_STRONG_RULES,
   GYEOKGUK_SELECTION_VARIANTS,
+  HELD_YONGSIN_RULES,
   HIDDEN_STEMS_VARIANTS,
   HWAGI_RULES,
   JEONWANG_RULES,
@@ -86,6 +87,7 @@ export const specialStructureSettingsSchema = z.strictObject({
   hwagi: z.enum(HWAGI_RULES),
   jeonwang: z.enum(JEONWANG_RULES),
   jeonwangYongsin: z.enum(JEONWANG_YONGSIN_RULES),
+  heldYongsin: z.enum(HELD_YONGSIN_RULES),
 });
 
 /** 학파 프로파일: 학파에 따라 갈리는 설정의 묶음 (PRD 6.1) */

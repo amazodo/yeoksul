@@ -131,11 +131,17 @@ interface RuleContext {
   readonly borderOutput: BorderOutputRule;
 }
 
+/** 가장 센 묶음이 나머지 모든 묶음보다도 센지 (dominantOverall, 같은 점수면 아니다) */
+function dominatesAll({ dominant, scores }: RuleContext): boolean {
+  return TEN_GOD_GROUPS.every((group) => group === dominant || scores[group] < scores[dominant]);
+}
+
 /** 규칙 행의 조건이 모두 맞는지 */
 function ruleHolds(row: EokbuYongsinRow, ctx: RuleContext): boolean {
   const monthDraining = !HELPING_GROUPS.includes(ctx.monthGroup);
   return (
     (row.dominant === undefined || row.dominant === ctx.dominant) &&
+    (row.dominantOverall === undefined || dominatesAll(ctx)) &&
     (row.monthDraining === undefined || row.monthDraining === monthDraining) &&
     (row.monthGroup === undefined || row.monthGroup === ctx.monthGroup) &&
     (row.present === undefined || ctx.scores[row.present] > 0) &&

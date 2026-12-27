@@ -1,7 +1,7 @@
 /**
  * 강약·용신·격국 판단 하나를 학파 프로파일 판단(T3.3~T3.8)과 맞춘다 (T3.10, data/reference/classical-charts).
  * 어휘는 T3.2 chart-judgments. 강약의 극강·극약은 강·약으로 친다. 격국 십신 묶음(siksang 등)은 그 묶음의 격과 맞으면,
- * 특수격(종격·전왕·화기)은 특수 구조 보류의 이름과 같으면 일치다. 용신은 억부 용신이나 조후 주용신의 오행과 같으면 일치다.
+ * 특수격(종격·전왕·화기)은 특수 구조 보류의 이름과 같으면 일치다. 용신은 억부 용신(보류면 잠정 용신, T9.1)이나 조후 주용신의 오행과 같으면 일치다.
  */
 import {
   FOLLOW_GYEOKGUK,
@@ -24,12 +24,12 @@ import type { EokbuJudgment } from './special-structures';
 export type StructureJudgmentKind =
   'strength' | 'gyeokguk' | (typeof YONGSIN_JUDGMENT_KINDS)[number];
 
-/** 용신을 맞춘 판단: 억부 / 조후 주용신 */
-export type YongsinMatchMethod = 'eokbu' | 'johu';
+/** 용신을 맞춘 판단: 억부 / 보류한 사주의 잠정 용신 / 조후 주용신 */
+export type YongsinMatchMethod = 'eokbu' | 'tentative' | 'johu';
 
 /** 강약·용신·격국 판단의 대조 결과 */
 export interface StructureOutcome extends JudgmentOutcome {
-  /** 원문 용신과 같은 판단 (억부·조후 둘 다 맞을 수 있다, 다른 항목은 빈 배열) */
+  /** 원문 용신과 같은 판단 (억부(또는 잠정)·조후 둘 다 맞을 수 있다, 다른 항목은 빈 배열) */
   readonly methods: readonly YongsinMatchMethod[];
 }
 
@@ -87,6 +87,23 @@ function gyeokgukOutcome(judgment: ProfileJudgment, value: string): StructureOut
   return { holds, actual, methods: [] };
 }
 
+/** 보류한 사주의 잠정 용신 오행 (없으면 undefined, T9.1) */
+function tentativeElementOf(eokbu: EokbuJudgment): FiveElement | undefined {
+  if (eokbu.status !== 'held') return undefined;
+  return eokbu.tentative?.roles.find((item) => item.role === 'yongsin')?.element;
+}
+
+/** 용신 대조에 적는 엔진 값: 억부, 보류면 잠정, 조후 주용신 */
+function yongsinActual({ eokbu, johu }: ProfileJudgment['yongsin']): string {
+  const tentative = tentativeElementOf(eokbu);
+  const stems = johu.primary.map((item) => item.stem).join('');
+  return [
+    `eokbu:${roleValue(eokbu, 'yongsin')}`,
+    ...(tentative === undefined ? [] : [`tentative:${tentative}`]),
+    `johu:${stems}`,
+  ].join(' ');
+}
+
 /** 용신·희신·기신: 원문 보류는 엔진 억부 보류와 같다고 본다. 용신은 조후 주용신도 맞춰 본다 */
 function roleOutcome(
   judgment: ProfileJudgment,
@@ -94,13 +111,15 @@ function roleOutcome(
   value: string,
 ): StructureOutcome {
   const { eokbu, johu } = judgment.yongsin;
-  const actual = `eokbu:${roleValue(eokbu, role)}${role === 'yongsin' ? ` johu:${johu.primary.map((item) => item.stem).join('')}` : ''}`;
+  const actual =
+    role === 'yongsin' ? yongsinActual(judgment.yongsin) : `eokbu:${roleValue(eokbu, role)}`;
   if (value === UNDECIDED_JUDGMENT) {
     return { holds: eokbu.status !== 'decided', actual, methods: [] };
   }
   const element = elementOfJudgment(value);
   const methods: YongsinMatchMethod[] = [];
   if (roleOfElement(eokbu, element) === role) methods.push('eokbu');
+  if (role === 'yongsin' && tentativeElementOf(eokbu) === element) methods.push('tentative');
   if (role === 'yongsin' && johu.primary.some((item) => item.element === element)) {
     methods.push('johu');
   }

@@ -6,13 +6,15 @@ import type { ViewMode } from '@/stores/view-mode-store';
 import { EvidenceList } from './yongsin-evidence';
 import { YongsinExpert } from './yongsin-expert';
 
-/** '경계'(중화에 가까움)·'잠정 용신'(경계인데 기운 쪽으로 냄)·'판단 보류'(특수 구조) 표시 (FR-STR-03, FR-YS-05) */
+/** '경계'(중화에 가까움)·'판단 보류'(특수 구조)·'잠정 용신'(경계에서 기운 쪽, 또는 보류한 사주를 보통으로 볼 때) 표시 (FR-STR-03, FR-YS-05) */
 function StatusTags({ report }: { report: YongsinReport }) {
   const { eokbu } = report.judgment.yongsin;
+  const tentative = eokbu.status === 'held' ? eokbu.tentative !== null : false;
+  const provisional = eokbu.status === 'decided' && eokbu.provisional;
   const tags = [
     ...(report.judgment.strength.level === 'balanced' ? ['경계'] : []),
-    ...(eokbu.status === 'decided' && eokbu.provisional ? ['잠정 용신'] : []),
     ...(eokbu.status === 'held' ? ['판단 보류'] : []),
+    ...(tentative || provisional ? ['잠정 용신'] : []),
   ];
   if (tags.length === 0) return null;
   return (

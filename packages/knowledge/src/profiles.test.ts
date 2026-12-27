@@ -47,6 +47,7 @@ describe('기본 학파 프로파일 (T0.11)', () => {
         hwagi: 'season',
         jeonwang: 'no-wealth',
         jeonwangYongsin: 'output',
+        heldYongsin: 'tentative',
       },
     });
   });

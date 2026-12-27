@@ -203,8 +203,9 @@ export interface BaselineSummary {
   readonly item: StructureJudgmentKind;
   readonly total: number;
   readonly matched: number;
-  /** 용신: 억부·조후 주용신과 각각 맞은 수 */
+  /** 용신: 억부·보류한 사주의 잠정(T9.1)·조후 주용신과 각각 맞은 수 */
   readonly eokbu: number;
+  readonly tentative: number;
   readonly johu: number;
   readonly categories: Readonly<Record<MismatchCategory, number>>;
 }
@@ -223,6 +224,7 @@ export function summarizeBaseline(outcomes: readonly BaselineOutcome[]): Baselin
       total: rows.length,
       matched: count((row) => row.holds),
       eokbu: count((row) => row.methods.includes('eokbu')),
+      tentative: count((row) => row.methods.includes('tentative')),
       johu: count((row) => row.methods.includes('johu')),
       categories,
     };

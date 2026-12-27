@@ -26,6 +26,8 @@ export const eokbuYongsinRowSchema = defineRowSchema({
   strength: z.enum(['strong', 'weak']),
   /** 신약이면 빼는 힘(식상·재성·관성), 신강이면 돕는 힘(비겁·인성) 가운데 가장 센 십신 묶음 */
   dominant: z.enum(TEN_GOD_GROUPS).optional(),
+  /** true면 그 묶음의 점수가 반대편(신약이면 비겁·인성)의 어느 묶음보다도 커야 한다 (T9.1, 杀重身轻) */
+  dominantOverall: z.literal(true).optional(),
   /** 득령 천간(월지 본기 또는 사령)이 식상·재성·관성인지 */
   monthDraining: z.boolean().optional(),
   /** 원국에 있어야 하는 십신 묶음 */

@@ -18,13 +18,15 @@ import { loadClassicalCharts } from './classical-charts.fixture';
  * 기준선 (2026-12-24, 기본 프로파일·시점 모름. 2026-12-25 T4.4: 「合局」 例6·例7 해설 짝을 바로잡아 용신 145건).
  * 2026-12-26 T7.4: 기본값을 바꿔 용신 69 → 78(억부 40 → 45), 희신 2 → 3, 격국 39 → 41, 기신 1 → 4.
  * 2026-12-27 T8.3: 전왕 순세 용신(RV-037)으로 용신 78 → 79(억부 45 → 47), 기신 4 → 5.
+ * 2026-12-27 T9.1: 식신제살 행(억부 47 → 48)과 보류한 사주의 잠정 용신(17)으로 용신 79 → 89.
+ * matched는 억부(또는 잠정)·조후 가운데 하나라도 맞은 수다. 확정한 답(억부·조후)만 세면 80, 조후 없이 억부·잠정만 세면 65다.
  */
 const BASELINE = [
-  { item: 'yongsin', total: 145, matched: 79, eokbu: 47, johu: 48 },
-  { item: 'huisin', total: 8, matched: 3, eokbu: 3, johu: 0 },
-  { item: 'strength', total: 87, matched: 67, eokbu: 0, johu: 0 },
-  { item: 'gyeokguk', total: 63, matched: 41, eokbu: 0, johu: 0 },
-  { item: 'gisin', total: 7, matched: 5, eokbu: 5, johu: 0 },
+  { item: 'yongsin', total: 145, matched: 89, eokbu: 48, tentative: 17, johu: 48 },
+  { item: 'huisin', total: 8, matched: 3, eokbu: 3, tentative: 0, johu: 0 },
+  { item: 'strength', total: 87, matched: 67, eokbu: 0, tentative: 0, johu: 0 },
+  { item: 'gyeokguk', total: 63, matched: 41, eokbu: 0, tentative: 0, johu: 0 },
+  { item: 'gisin', total: 7, matched: 5, eokbu: 5, tentative: 0, johu: 0 },
 ] as const;
 
 /**
@@ -34,6 +36,12 @@ const BASELINE = [
  * 006은 맞고 224는 조후 보조(학파), 032는 원문이 재성을 써 용신 고르기(엔진)로 옮겨 갔다 (docs/tasks/T8.3-yongsin-errors.md)
  */
 const ENGINE_ERROR_LIMIT = 41;
+
+/** 확정한 답(억부·조후)만으로 맞은 용신 수 (T9.1) */
+const CONFIRMED_YONGSIN = 80;
+
+/** 조후 없이 억부와 잠정만으로 맞은 용신 수 (T9.1) */
+const WITHOUT_JOHU_YONGSIN = 65;
 
 /** 골든 파일 열 */
 const GOLDEN_COLUMNS = [
@@ -74,8 +82,17 @@ describe('고전 명조 대조 기준선 (T3.10, classical-charts 판단 310건)
       const actual = summary.find((item) => item.item === row.item);
       expect(actual?.matched, row.item).toBeGreaterThanOrEqual(row.matched);
       expect(actual?.eokbu, row.item).toBeGreaterThanOrEqual(row.eokbu);
+      expect(actual?.tentative, row.item).toBeGreaterThanOrEqual(row.tentative);
       expect(actual?.johu, row.item).toBeGreaterThanOrEqual(row.johu);
     }
+  });
+
+  it('용신을 나눠 센다: 확정한 답(억부·조후)만, 조후 없이 억부·잠정만 (T9.1)', () => {
+    const yongsin = outcomes.filter((outcome) => outcome.item === 'yongsin');
+    const countWithout = (method: 'tentative' | 'johu') =>
+      yongsin.filter((outcome) => outcome.methods.some((item) => item !== method)).length;
+    expect(countWithout('tentative')).toBe(CONFIRMED_YONGSIN);
+    expect(countWithout('johu')).toBe(WITHOUT_JOHU_YONGSIN);
   });
 
   it('어긋난 판단마다 이유와 갈래가 있고, 엔진 오류 갈래는 기준선 이하다', () => {

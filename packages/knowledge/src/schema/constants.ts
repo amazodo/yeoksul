@@ -182,6 +182,12 @@ export const JEONWANG_RULES = ['basic', 'no-wealth'] as const;
  */
 export const JEONWANG_YONGSIN_RULES = ['hold', 'output'] as const;
 
+/**
+ * 특수 구조로 보류한 사주 (T9.1): hold 용신을 내지 않음 / tentative 특수 구조가 아니라고 볼 때의 잠정 용신을 함께 냄.
+ * 어느 쪽이든 판단은 보류이고, 운의 역할에는 쓰지 않는다
+ */
+export const HELD_YONGSIN_RULES = ['hold', 'tentative'] as const;
+
 /** 희신·기신 정의 기본 변형 (T4.3, T7.4 자문 전 기본값: 기신은 용신을 극하는 오행) */
 export const DEFAULT_YONGSIN_ROLES_VARIANT = 'controls-yongsin';
 
@@ -396,6 +402,7 @@ export type FollowStrongRule = (typeof FOLLOW_STRONG_RULES)[number];
 export type HwagiRule = (typeof HWAGI_RULES)[number];
 export type JeonwangRule = (typeof JEONWANG_RULES)[number];
 export type JeonwangYongsinRule = (typeof JEONWANG_YONGSIN_RULES)[number];
+export type HeldYongsinRule = (typeof HELD_YONGSIN_RULES)[number];
 export type DiseaseHuisinRule = (typeof DISEASE_HUISIN_RULES)[number];
 export type ElementRelation = (typeof ELEMENT_RELATIONS)[number];
 export type HiddenStemRole = (typeof HIDDEN_STEM_ROLES)[number];

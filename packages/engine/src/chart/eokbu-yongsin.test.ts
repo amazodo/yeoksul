@@ -148,6 +148,18 @@ describe('규칙 표', () => {
     }
   });
 
+  it('식신제살 (T9.1): 관살이 돕는 묶음보다도 세고 인성이 안 보이며 식상이 보이면 식상으로 누른다', () => {
+    const ruleOf = (...pillars: [string, string, string, string]) => {
+      const four = chart(...pillars);
+      const facts = eokbuChartFactsOf(four);
+      return eokbuYongsin(analyzeStrength(four), undefined, undefined, facts).rule?.id;
+    };
+    // 200 足以用辛金制杀
+    expect(ruleOf('癸卯', '乙卯', '己卯', '辛未')).toBe('weak-official-output');
+    // 2차 패널 B2-16: 비겁이 관살보다 약하지 않으면 원국에 없어도 인성 (판정자 넷 모두 火)
+    expect(ruleOf('戊辰', '甲子', '戊申', '乙卯')).toBe('weak-official');
+  });
+
   it('officer-first 변형은 신강일 때 관살 행이 식상 행보다 앞이고, 나머지 순서는 같다 (T4.4)', () => {
     const idsOf = (variant: (typeof EOKBU_YONGSIN_VARIANTS)[number]) =>
       getJudgmentRows('eokbu-yongsin', variant).map((row) => row.id);
@@ -157,7 +169,10 @@ describe('규칙 표', () => {
     expect([...swapped].sort()).toEqual([...base].sort());
     const rok = idsOf('rok-officer');
     const rokRows = ['strong-rok-officer', 'strong-rok-killing'];
-    expect(rok.filter((id) => !rokRows.includes(id))).toEqual(base);
+    // 식신제살 행(T9.1)도 기본 변형에만 있고, 인성 행 바로 앞이다
+    const killingRow = 'weak-official-output';
+    expect(rok.filter((id) => ![...rokRows, killingRow].includes(id))).toEqual(base);
+    expect(rok.indexOf(killingRow)).toBe(rok.indexOf('weak-official') - 1);
     expect(rok.indexOf('strong-rok-officer')).toBe(rok.indexOf('strong-output') - 2);
     expect(rok.indexOf('strong-rok-killing')).toBe(rok.indexOf('strong-output') - 1);
   });

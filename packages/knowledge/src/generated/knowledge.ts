@@ -3736,7 +3736,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "followStrong": "month",
           "hwagi": "season",
           "jeonwang": "no-wealth",
-          "jeonwangYongsin": "output"
+          "jeonwangYongsin": "output",
+          "heldYongsin": "tentative"
         }
       },
       "tableVariants": {
@@ -3805,7 +3806,7 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "id": "SJ-P11"
         }
       ],
-      "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이다. 세부 규칙(희신·기신 정의, 경계 처리, 건록·양인 관살, 본기 투간 먼저, 가종·전왕 조건)은 사람 검수자를 구하지 못해 AI 모의 검수(T7.3)로 정한 자문 전 기본값이고, v1.1 이후 사람 검수로 다시 본다 (PRD Q3, T7.4)."
+      "note": "용신 기본값(억부 + 조후 병기, 격국은 전문가 모드)은 결정 사항이다. 세부 규칙(희신·기신 정의, 경계 처리, 건록·양인 관살, 본기 투간 먼저, 가종·전왕 조건)은 사람 검수자를 구하지 못해 AI 모의 검수(T7.3)로 정한 자문 전 기본값이고, v1.1 이후 사람 검수로 다시 본다 (PRD Q3, T7.4). 보류한 사주의 잠정 용신과 식신제살 행은 원문과 고전 예제로 정한 자문 전 기본값이다 (T9.1)."
     },
     {
       "kind": "schoolProfile",
@@ -3853,7 +3854,8 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
           "followStrong": "month",
           "hwagi": "season",
           "jeonwang": "no-wealth",
-          "jeonwangYongsin": "output"
+          "jeonwangYongsin": "output",
+          "heldYongsin": "tentative"
         }
       },
       "tableVariants": {

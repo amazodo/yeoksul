@@ -29,6 +29,7 @@ settings:
       hwagi: season,
       jeonwang: no-wealth,
       jeonwangYongsin: output,
+      heldYongsin: tentative,
     }
 tableVariants:
   hidden-stems: yeonhae-japyeong

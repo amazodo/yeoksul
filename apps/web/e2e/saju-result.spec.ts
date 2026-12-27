@@ -390,13 +390,18 @@ test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, �
   });
 });
 
-test('경계·판단 보류: 중화는 경계로, 특수 구조는 억부 용신 대신 이유와 근거 (FR-STR-03, FR-YS-05)', async ({
+test('경계·판단 보류: 중화는 경계로, 특수 구조는 보류 이유와 잠정 용신, 근거 (FR-STR-03, FR-YS-05, T9.1)', async ({
   page,
 }) => {
   await openResult(page, BOUNDARY_HELD);
   expect(await chartPillars(page)).toEqual(['戊午', '癸酉', '丁丑', '甲子']);
   const section = page.getByRole('region', { name: '강약과 용신' });
-  await expect(section.locator('[data-yongsin-status]')).toHaveText(['경계', '판단 보류']);
+  await expect(section.locator('[data-yongsin-status]')).toHaveText([
+    '경계',
+    '판단 보류',
+    '잠정 용신',
+  ]);
+  await expect(section.getByText(/본다면 금\(金\)이 잠정 용신입니다/)).toBeVisible();
   await expect(
     section.getByText(/화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다/),
   ).toBeVisible();
@@ -407,6 +412,10 @@ test('경계·판단 보류: 중화는 경계로, 특수 구조는 억부 용신
   await switchMode(page, '전문가 모드');
   const held = section.getByRole('listitem').filter({ hasText: '판단 보류: 화기 戊癸化火' });
   await expect(held.getByText(/근거: DV-D33 通神论 「七、天干」/)).toBeVisible();
+  const tentative = section
+    .getByRole('listitem')
+    .filter({ hasText: '특수 구조가 아니라고 볼 때의 답' });
+  await expect(tentative.getByText(/운의 역할에는 쓰지 않습니다/)).toBeVisible();
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-yongsin-held-360');
   await section.screenshot({

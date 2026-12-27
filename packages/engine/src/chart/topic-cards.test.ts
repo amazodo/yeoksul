@@ -141,7 +141,7 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
     }).toMatchInlineSnapshot(`
       {
         "health": 42,
-        "relationship": 166,
+        "relationship": 164,
         "wealth": 58,
       }
     `);
@@ -203,7 +203,7 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
         "relationship-spouse-palace-hurting": 14,
         "relationship-spouse-palace-officer": 30,
         "relationship-spouse-palace-rob": 34,
-        "relationship-spouse-palace-unfavorable": 126,
+        "relationship-spouse-palace-unfavorable": 128,
         "relationship-spouse-palace-wealth": 30,
         "wealth-heavy-weak-self": 50,
         "wealth-hidden-strong": 16,
@@ -251,10 +251,10 @@ describe('올해 운 카드 분포 (T5.5): 548건 × 2026·2027년 세운', () =
         "year-career-officer-favorable": 76,
         "year-career-output-caution": 132,
         "year-career-output-favorable": 142,
-        "year-career-seal-caution": 78,
-        "year-career-seal-favorable": 98,
+        "year-career-seal-caution": 82,
+        "year-career-seal-favorable": 94,
         "year-health-crowded": 150,
-        "year-health-fills": 74,
+        "year-health-fills": 70,
         "year-relationship-combination": 76,
         "year-relationship-day-clash": 30,
         "year-relationship-day-clash-neutral": 18,
@@ -276,7 +276,7 @@ describe('관계 주제 배우자 별 (T8.4): 같은 548건을 남명·여명으
     const empty = (sex: Sex) => relationship(sex).filter((ids) => ids.length === 0).length;
     expect({ male: empty('male'), female: empty('female') }).toMatchInlineSnapshot(`
       {
-        "female": 158,
+        "female": 156,
         "male": 130,
       }
     `);
@@ -303,7 +303,7 @@ describe('관계 주제 배우자 별 (T8.4): 같은 548건을 남명·여명으
         "male": {
           "relationship-spouse-star-mixed": 118,
           "relationship-spouse-star-wealth-favorable": 114,
-          "relationship-spouse-star-wealth-unfavorable": 140,
+          "relationship-spouse-star-wealth-unfavorable": 138,
         },
       }
     `);

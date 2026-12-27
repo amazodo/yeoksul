@@ -474,6 +474,30 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         ]
       },
       {
+        "id": "weak-official-output",
+        "strength": "weak",
+        "dominant": "gwanseong",
+        "dominantOverall": true,
+        "seen": "siksang",
+        "unseen": "inseong",
+        "yongsin": "siksang",
+        "description": "신약한데 관살이 비겁·인성보다도 세고, 인성이 일간 뺀 천간과 지지 본기에 없으며 식상이 보이면, 식상으로 관살을 누른다 (식신제살)",
+        "sources": [
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十七、刚柔」 任氏曰 (原局无劫印邦身，用食神制杀)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "通神论 「二十一、官杀」 例8 (妙在无金，时透食神制杀)"
+          },
+          {
+            "id": "DV-D33",
+            "locator": "六亲论 「十七、反局」 例8 (足以用辛金制杀)"
+          }
+        ]
+      },
+      {
         "id": "weak-official",
         "strength": "weak",
         "dominant": "gwanseong",

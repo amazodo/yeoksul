@@ -47,11 +47,16 @@ export interface SpecialStructure {
   readonly rule: SpecialStructureRow;
 }
 
-/** 특수 구조라서 억부 용신을 내지 않은 결과 */
+/** 특수 구조라서 억부 용신을 확정하지 않은 결과 */
 export interface HeldYongsin {
   readonly status: 'held';
   readonly special: readonly SpecialStructure[];
   readonly groupScores: Readonly<Record<TenGodGroup, number>>;
+  /**
+   * 잠정 용신 (T9.1, settings.special.heldYongsin: tentative): 특수 구조가 아니라 보통 사주로 볼 때의 용신.
+   * 특수 구조가 맞으면 운의 좋고 나쁨이 거꾸로 되므로 운의 역할·희신·기신에는 쓰지 않는다. 낼 수 없으면 null
+   */
+  readonly tentative: EokbuYongsin | null;
 }
 
 /**
@@ -72,6 +77,14 @@ export const FOLLOWED_YONGSIN_BASIS: {
     '일행득기(전왕)는 한 오행이 왕해 억누르지 않는다. 식상이 투출하거나 지지 본기에 있으면 그 식상으로 왕한 기운을 흘려보낸다(순세). 식상이 없으면 판단을 보류한다.',
   quote: '独象喜行化地',
   sources: [{ id: 'DV-D33', locator: '通神论 「十、形象」 (独象喜行化地，而化神要昌)' }],
+};
+
+/** 종강·종왕으로 보류한 사주의 잠정 용신이 식상인 근거 (화면의 근거 항목·자료 ID, T9.1) */
+export const TENTATIVE_OUTPUT_BASIS: typeof FOLLOWED_YONGSIN_BASIS = {
+  description:
+    '종강·종왕이 아니라 보통의 신강한 사주로 보면, 월령을 얻어 강하고 누르는 관살이 없으므로 보이는 식상으로 남는 힘을 흘려보낸다. 식상은 투출하거나 지지 본기에 있어야 한다.',
+  quote: '用食神顺其气势，泄其菁英',
+  sources: [{ id: 'DV-D33', locator: '通神论 「二十七、刚柔」 任氏曰 (用食神顺其气势)' }],
 };
 
 /** 억부 용신 또는 판단 보류 (전왕 순세 용신 포함) */
@@ -106,6 +119,7 @@ export const DEFAULT_SPECIAL_SETTINGS: SpecialStructureSettings = {
   hwagi: 'season',
   jeonwang: 'no-wealth',
   jeonwangYongsin: 'output',
+  heldYongsin: 'tentative',
 };
 
 /** 판정 함수가 함께 보는 값 */
@@ -330,6 +344,16 @@ export function specialStructuresOf(
   });
 }
 
+/** 전왕(일행득기)인지 */
+function isJeonwang(item: SpecialStructure): boolean {
+  return item.kind.startsWith('jeonwang.');
+}
+
+/** 강한 쪽 종격(종강·종왕)인지 */
+function isFollowStrong(item: SpecialStructure): boolean {
+  return item.kind === 'jonggang' || item.kind === 'jongwang';
+}
+
 /** 억부 판단 옵션 (프로파일에서 온다. 빠지면 기본 프로파일) */
 export interface EokbuJudgmentOptions {
   readonly roles?: YongsinRoleOptions;
@@ -339,21 +363,8 @@ export interface EokbuJudgmentOptions {
   readonly hiddenStemsVariant?: HiddenStemsVariant;
 }
 
-/**
- * 전왕 순세 용신 (T8.3 RV-037): 찾은 특수 구조가 모두 전왕이고 식상이 투출하거나 지지 본기에 있으면
- * 그 식상을 용신으로 낸다 (「形象」 独象喜行化地). 아니면 null (보류)
- */
-function followedYongsinOf(
-  strength: StrengthAnalysis,
-  special: readonly SpecialStructure[],
-  facts: EokbuChartFacts,
-  options: EokbuJudgmentOptions,
-): FollowedYongsin | null {
-  const settings = options.special ?? DEFAULT_SPECIAL_SETTINGS;
-  const jeonwangOnly = special.every((item) => item.kind.startsWith('jeonwang.'));
-  if (settings.jeonwangYongsin !== 'output' || !jeonwangOnly || !facts.seen.has('siksang')) {
-    return null;
-  }
+/** 억부 규칙 행 대신 식상을 용신으로 낸 결과 (rule은 null): 전왕 순세 용신, 종강·종왕의 잠정 용신 */
+function outputYongsinOf(strength: StrengthAnalysis, options: EokbuJudgmentOptions): EokbuYongsin {
   const roleOptions = options.roles ?? DEFAULT_YONGSIN_ROLE_OPTIONS;
   const groupScores = groupScoresOf(strength);
   const dayElement = stemAttributes(strength.dayMaster).element;
@@ -368,13 +379,52 @@ function followedYongsinOf(
     provisional: false,
     huisinShifted: false,
     groupScores,
-    special,
   };
+}
+
+/**
+ * 전왕 순세 용신 (T8.3 RV-037): 찾은 특수 구조가 모두 전왕이고 식상이 투출하거나 지지 본기에 있으면
+ * 그 식상을 용신으로 낸다 (「形象」 独象喜行化地). 아니면 null (보류)
+ */
+function followedYongsinOf(
+  strength: StrengthAnalysis,
+  special: readonly SpecialStructure[],
+  facts: EokbuChartFacts,
+  options: EokbuJudgmentOptions,
+): FollowedYongsin | null {
+  const settings = options.special ?? DEFAULT_SPECIAL_SETTINGS;
+  const jeonwangOnly = special.every(isJeonwang);
+  if (settings.jeonwangYongsin !== 'output' || !jeonwangOnly || !facts.seen.has('siksang')) {
+    return null;
+  }
+  return { ...outputYongsinOf(strength, options), special };
+}
+
+/**
+ * 보류한 사주의 잠정 용신 (T9.1): 특수 구조가 아니라고 볼 때의 답이다.
+ * 종강·종왕은 식상이 보이면 식상(「刚柔」 用食神顺其气势), 나머지는 억부 규칙 그대로.
+ * 식상이 없는 전왕은 견줄 예제가 없어 내지 않는다
+ */
+function tentativeYongsinOf(
+  strength: StrengthAnalysis,
+  special: readonly SpecialStructure[],
+  facts: EokbuChartFacts,
+  options: EokbuJudgmentOptions,
+): EokbuYongsin | null {
+  const settings = options.special ?? DEFAULT_SPECIAL_SETTINGS;
+  if (settings.heldYongsin !== 'tentative') return null;
+  if (special.some(isFollowStrong) && facts.seen.has('siksang')) {
+    return outputYongsinOf(strength, options);
+  }
+  if (special.some(isJeonwang)) return null;
+  const ordinary = eokbuYongsin(strength, options.roles, options.rules, facts);
+  return ordinary.status === 'decided' ? ordinary : null;
 }
 
 /**
  * 억부 용신을 내되, 특수 구조가 하나라도 있으면 용신 대신 판단 보류와 이유를 낸다 (FR-YS-05).
  * 전왕은 settings.special.jeonwangYongsin이 output이면 식상 순세 용신을 낸다 (T8.3).
+ * 보류하더라도 settings.special.heldYongsin이 tentative면 잠정 용신을 함께 담는다 (T9.1).
  */
 export function eokbuJudgment(
   pillars: FourPillars,
@@ -385,5 +435,7 @@ export function eokbuJudgment(
   const facts = eokbuChartFactsOf(pillars, options.hiddenStemsVariant);
   if (special.length === 0) return eokbuYongsin(strength, options.roles, options.rules, facts);
   const followed = followedYongsinOf(strength, special, facts, options);
-  return followed ?? { status: 'held', special, groupScores: groupScoresOf(strength) };
+  if (followed !== null) return followed;
+  const tentative = tentativeYongsinOf(strength, special, facts, options);
+  return { status: 'held', special, groupScores: groupScoresOf(strength), tentative };
 }

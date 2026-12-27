@@ -329,7 +329,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
         },
         "easyCharacters": {
           "max": 1350,
-          "mean": 866,
+          "mean": 867,
         },
         "health": {
           "empty": 42,
@@ -344,7 +344,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
           "school": 0,
         },
         "relationship": {
-          "empty": 166,
+          "empty": 164,
           "maxSentences": 6,
           "omitted": 0,
           "school": 0,
