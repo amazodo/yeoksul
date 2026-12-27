@@ -1082,7 +1082,7 @@ ROADMAP 7절의 v1.1 두 줄을 TASK로 나눈다. v1.0은 사람 검수와 베�
   - 전체 CSP: `script-src`에 nonce를 넣는 방법과 대가(정적 페이지가 동적이 됨, LCP)를 재 보고 정한다. 넣으면 배포 주소 LCP를 다시 잰다
   - AI 다듬기 켜기: Vercel 환경 변수는 사용자가 넣는다. 배포 주소에서 다듬어진 주제 비율과 실패 까닭 로그(본문 없음), Console 사용량을 본다
 - 완료 조건: 공용 저장소 동작(또는 두지 않은 이유) 기록, CSP 결정과 LCP, AI 다듬기 사용량·비용 기록
-- 결과: ✅ 완료 — 공용 저장소 대신 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청, 사용자가 만듦). 빈 본문 11번 중 11번째를 방화벽이 막음(10번째는 다른 인스턴스로 가 앱 제한이 처음부터 셈). 전체 CSP는 nonce 없이 `default-src 'self'`·`script-src 'self' 'unsafe-inline'`·`connect-src 'self'` 등. nonce는 `/`·`/saju`를 요청마다 그리게 해(`no-store`, 함수 `iad1`) 넣지 않음. 로컬 LCP 차이는 30ms 안. zod `jitless`로 eval 위반 0건. 공개 주소 AI 다듬기 켬(사용자가 환경 변수·Console $10): 배포 주소 10요청 10/10, 주제 50/50, 11.4초 · 14.5초, 약 $0.37. 방화벽 429를 `rate-limited`로 읽기, 바닥글에 'AI에는 풀이 문장만', e2e 공통 fixture가 다듬기 요청을 막아 배포 점검에서 Claude를 부르지 않음. 단위 898개·e2e Chrome 67개 통과 ([기록](tasks/T8.6-ai-operations.md))
+- 결과: ✅ 완료 — 공용 저장소 대신 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청, 사용자가 만듦). 빈 본문 11번 중 11번째를 방화벽이 막음(10번째는 다른 인스턴스로 가 앱 제한이 처음부터 셈). 전체 CSP는 nonce 없이 `default-src 'self'`·`script-src 'self' 'unsafe-inline'`·`connect-src 'self'` 등. nonce는 `/`·`/saju`를 요청마다 그리게 해(`no-store`, 함수 `iad1`) 넣지 않음. 로컬 LCP 차이는 30ms 안. zod `jitless`로 eval 위반 0건. 공개 주소 AI 다듬기 켬(사용자가 환경 변수·Console $10): 배포 주소 10요청 10/10, 주제 50/50, 11.4초 · 14.5초, 약 $0.37. 배포 주소 TTFB 정적 0.07~0.13초 · 함수 0.30~0.60초, LCP `/` 1.92~1.97초 · `/saju` 0.95~1.66초(9번 중 1번 2.63초). 방화벽 429를 `rate-limited`로 읽기, 바닥글에 'AI에는 풀이 문장만', e2e 공통 fixture가 다듬기 요청을 막아 배포 점검에서 Claude를 부르지 않음. 단위 898개·e2e Chrome 67개 통과 ([기록](tasks/T8.6-ai-operations.md))
 
 **T8.7 AI 상담 설계**
 - 작업:
