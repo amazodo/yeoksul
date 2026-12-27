@@ -262,6 +262,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 | `pnpm web:e2e` | 웹 화면 검사 (Playwright: 360·768·1280px 레이아웃, 한자 웹폰트 깨짐) |
 | `pnpm kasi:ping` | 공공데이터포털 API 연결 확인 (인증키는 출력하지 않음) |
 | `pnpm refine:measure` | AI 문장 다듬기 세 모델 비교 측정 (실제 API 호출, 비용 발생, 키는 출력하지 않음) |
+| `pnpm chat:measure` | AI 상담 표본 질문 측정 (실제 API 호출, 비용 발생, 키는 출력하지 않음) |
 
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
 - AI 문장 다듬기(T5.7)의 서버 환경 변수는 `apps/web/.env.local`에 둔다. 없으면 AI는 꺼지고 규칙 원문만 보인다 ([설명](docs/tasks/T5.7-ai-refine.md#1-환경-변수-서버-전용-appsweb.envlocal)).
@@ -270,7 +271,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
   - `YEOKSUL_AI_MODEL`: 선택, 기본 `claude-opus-5-6`
   - `NEXT_PUBLIC_` 접두사는 쓰지 않는다 (브라우저로 가지 않게).
   - 공개 주소(Vercel)는 2026-12-27부터 켰다. 요청 수는 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청)과 Console 월 한도 $10으로 막는다 ([T8.6](docs/tasks/T8.6-ai-operations.md)).
-  - `YEOKSUL_CHAT_ENABLED=true`: AI 상담(T8.8) 켜기. 위 둘도 있어야 켜진다. 결과 화면은 빌드 때 읽으므로 바꾸면 다시 배포한다. 공개 주소는 T8.9 측정 뒤 켠다 ([T8.8](docs/tasks/T8.8-chat.md#1-켜기)).
+  - `YEOKSUL_CHAT_ENABLED=true`: AI 상담(T8.8) 켜기. 위 둘도 있어야 켜진다. 결과 화면은 빌드 때 읽으므로 바꾸면 다시 배포한다. 측정(T8.9)은 끝났고 공개 주소는 아직 껐다. 켜는 차례는 [T8.9](docs/tasks/T8.9-chat-measure.md#공개-주소에서-켜기-사용자)에 있다.
   - e2e는 다듬기·상담 요청을 기본으로 막아 실제 Claude를 부르지 않는다 (`apps/web/e2e/fixtures.ts`). 배포 주소 점검은 상담을 켰을 때만 `E2E_CHAT=true`로 상담 시험을 돈다.
 
 ## 8. 디렉터리 구조
@@ -414,7 +415,7 @@ yeoksul/
 - [x] T8.6 AI 운영 기반 — Vercel 방화벽 요청 수 규칙(IP당 10분 10요청)으로 공용 제한, nonce 없는 전체 CSP(정적 페이지 유지), 공개 주소 AI 다듬기 켬(배포 주소 주제 50/50 통과), e2e는 다듬기 요청을 기본으로 막음 ([기록](docs/tasks/T8.6-ai-operations.md))
 - [x] T8.7 AI 상담 설계 — 맥락(엔진 요약 줄 + 쉬운 모드 주제 문장, 입력값 없음), 답 형식(갈래 넷, 문장마다 근거 ID), 답 검사(맥락에 없는 용어·한자·숫자·간지), 보내기 전 질문 검사(생년월일·의료·법률·투자), 표본 질문 39개 ([ADR-0005](docs/adr/0005-ai-chat.md), [기록](docs/tasks/T8.7-chat-design.md))
 - [x] T8.8 AI 상담 서버·화면 — `/api/chat`(맥락이 결과 화면 글인지 확인, 스트리밍, 답 검사), 결과 화면 'AI 상담' 칸(문장별 근거, 고정·장애 안내, 5질문, 저장 안 함). 공개 주소는 T8.9 측정 뒤까지 끔 ([기록](docs/tasks/T8.8-chat.md))
-- [ ] T8.9 AI 상담 측정
+- [x] T8.9 AI 상담 측정 — 실제 호출 77번($1.42): 고친 뒤 답 문장 근거 98/98, 금지 표현·새 계산 0건, 답 중앙값 3.5초·한 번 약 $0.023. 출력 토큰 상한 2,048 ([기록](docs/tasks/T8.9-chat-measure.md))
 - [ ] T8.10 M8 통합 검증·회고, v1.1.0
 - [ ] **M8 v1.1**
 

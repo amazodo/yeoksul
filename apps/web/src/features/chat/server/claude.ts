@@ -13,8 +13,8 @@ import type { ChatRequest } from '../contract';
 
 import { CHAT_SYSTEM_PROMPT, chatOutputSchema, chatUserMessage, type ChatOutput } from './prompt';
 
-/** 출력 토큰 상한 (생각 + 답). 답은 6문장 · 문장당 300자까지 */
-const MAX_OUTPUT_TOKENS = 8192;
+/** 출력 토큰 상한 (생각 + 답). T8.9 측정 최대 627(답 평균 약 400)의 세 배 남짓. 넘으면 답을 버린다(upstream) */
+export const CHAT_MAX_OUTPUT_TOKENS = 2048;
 /** 다시 시도까지 합친 기한. 넘으면 시간 초과 안내 (함수 최대 실행 시간 60초 안) */
 export const CHAT_TIMEOUT_MS = 40_000;
 /** SDK 다시 시도 횟수: 일시 장애 한 번만 (다듬기와 같다) */
@@ -53,7 +53,7 @@ export async function chatWithClaude(
     const stream = messages.stream(
       {
         model,
-        max_tokens: MAX_OUTPUT_TOKENS,
+        max_tokens: CHAT_MAX_OUTPUT_TOKENS,
         system: CHAT_SYSTEM_PROMPT,
         messages: [{ role: 'user', content: chatUserMessage(request) }],
         output_config: { effort: 'low', format: betaZodOutputFormat(chatOutputSchema) },

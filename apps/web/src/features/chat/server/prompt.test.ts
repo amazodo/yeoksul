@@ -31,6 +31,11 @@ describe('AI 상담 프롬프트 (T8.7, ADR-0005)', () => {
     expect(CHAT_SYSTEM_PROMPT).toContain('다시 계산하거나 새로 판단하지 않습니다');
   });
 
+  it('어미: 다듬기 프롬프트처럼 ~할 거예요를 막고, 설명하는 ~는 거예요도 쓰지 않게 한다 (T8.9 검사 실패 1건)', () => {
+    expect(CHAT_SYSTEM_PROMPT).toContain('~할 거예요');
+    expect(CHAT_SYSTEM_PROMPT).toContain('"~는 거예요"로 끝내지 않고');
+  });
+
   it('사용자 메시지는 맥락(주제 이름)·앞 대화·질문만 싣는다', () => {
     const message: unknown = JSON.parse(chatUserMessage(REQUEST));
     expect(message).toEqual({

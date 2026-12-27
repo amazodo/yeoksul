@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { ChatRequest } from '../contract';
 
-import { chatWithClaude, type ChatMessages } from './claude';
+import { CHAT_MAX_OUTPUT_TOKENS, chatWithClaude, type ChatMessages } from './claude';
 import { CHAT_SYSTEM_PROMPT, chatUserMessage, type ChatOutput } from './prompt';
 
 const REQUEST: ChatRequest = {
@@ -59,6 +59,7 @@ describe('AI 상담 Claude 요청 (T8.8)', () => {
     const { params, options } = seen[0] ?? { params: {}, options: {} };
     expect(params).toMatchObject({
       model: 'claude-opus-5-6',
+      max_tokens: CHAT_MAX_OUTPUT_TOKENS,
       system: CHAT_SYSTEM_PROMPT,
       output_config: { effort: 'low' },
       betas: ['server-side-fallback-2026-07-01'],
