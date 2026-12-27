@@ -14,7 +14,7 @@ export const SERVICE_DESCRIPTION =
   '생년월일시로 사주를 세우고, 판단마다 근거 문헌을 함께 보여주는 사주 분석 서비스';
 
 /** 서비스 버전. 루트·apps/web package.json의 version과 같아야 한다 (site.test.ts가 본다, T7.8) */
-export const SERVICE_VERSION = '1.0.0';
+export const SERVICE_VERSION = '1.1.0';
 
 /**
  * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다.
