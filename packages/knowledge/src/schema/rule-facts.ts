@@ -45,6 +45,7 @@ export type LuckRuleFactName =
   | 'luck.branch.tenGodGroup'
   | 'luck.element.crowded'
   | 'luck.element.fills'
+  | 'luck.element.fillsNeeded'
   | 'luck.year'
   | 'luck.handover'
   | 'luck.clash.day'
@@ -141,6 +142,11 @@ const LUCK_FACTS: Readonly<Record<LuckRuleFactName, RuleFactSpec>> = {
   'luck.element.fills': {
     kind: 'boolean',
     description: '운 천간이나 지지 오행이 원국에 없는 오행인지 (T5.5, 「疾病論」)',
+  },
+  'luck.element.fillsNeeded': {
+    kind: 'boolean',
+    description:
+      '원국에 없는 운 오행이 억부에서 용신·희신인지 (T8.5, 「疾病」 原注 不特全而不缺 · 缺者宜缺: 비어 있던 기운이 들어온다고 늘 좋게 읽지 않는다)',
   },
   'luck.year': {
     kind: 'boolean',
@@ -256,6 +262,7 @@ export const NO_LUCK_FACTS: Pick<RuleFacts, LuckRuleFactName> = {
   'luck.branch.tenGodGroup': 'none',
   'luck.element.crowded': false,
   'luck.element.fills': false,
+  'luck.element.fillsNeeded': false,
   'luck.year': false,
   'luck.handover': false,
   'luck.clash.day': false,

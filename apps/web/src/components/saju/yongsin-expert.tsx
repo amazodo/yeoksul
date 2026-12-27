@@ -15,6 +15,7 @@ import {
 import {
   citationsLabel,
   contributionRows,
+  gyeokgukNote,
   percentLabel,
   profileRows,
   roleElement,
@@ -143,7 +144,8 @@ function GyeokgukDetail({ result, sources }: { result: GyeokgukResult; sources: 
         {GYEOKGUK_STEP_LABELS.get(result.step)} 단계 (
         {result.basis === 'saryeong' ? '사령' : '투간'} 기준).
         {webfontText(
-          result.matchedRules.map((rule) => ` ${rule.description} 「${rule.quote}」`).join(''),
+          result.matchedRules.map((rule) => ` ${rule.description} 「${rule.quote}」`).join('') +
+            gyeokgukNote(result),
         )}{' '}
         근거: {webfontText(sources)}
       </p>

@@ -28,10 +28,10 @@ import { borderStepHolds, factsHold, type EokbuChartFacts } from './eokbu-facts'
 import type { StrengthAnalysis } from './strength';
 
 /** 신약일 때 가장 센 빼는 힘을 고르는 순서 (점수가 같으면 앞) */
-const WEAK_DOMINANT_ORDER: readonly TenGodGroup[] = ['gwanseong', 'siksang', 'jaeseong'];
+export const WEAK_DOMINANT_ORDER: readonly TenGodGroup[] = ['gwanseong', 'siksang', 'jaeseong'];
 
 /** 신강일 때 가장 센 돕는 힘을 고르는 순서 (점수가 같으면 앞) */
-const STRONG_DOMINANT_ORDER: readonly TenGodGroup[] = ['bigeop', 'inseong'];
+export const STRONG_DOMINANT_ORDER: readonly TenGodGroup[] = ['bigeop', 'inseong'];
 
 /** 일간을 돕는 묶음 */
 const HELPING_GROUPS: readonly TenGodGroup[] = ['bigeop', 'inseong'];

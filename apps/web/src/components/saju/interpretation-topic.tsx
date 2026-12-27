@@ -7,6 +7,7 @@ import {
   YEAR_TOPIC_HINT,
   type EvidenceCard,
 } from '@/features/saju/interpretation-view';
+import { paragraphTermsOf } from '@/features/saju/paragraph-terms';
 import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -32,15 +33,36 @@ function EvidenceList({ cards, showIds }: { cards: readonly EvidenceCard[]; show
   );
 }
 
-/** 쉬운 모드: 문단 하나와 접어 둔 '근거 보기' (FR-INT-03) */
+/** 쉬운 모드 문단에 나온 낱말의 풀이 (접어 둠, T8.5 RV-027·054) */
+function ParagraphTerms({ text }: { text: string }) {
+  const terms = paragraphTermsOf(text);
+  if (terms.length === 0) return null;
+  return (
+    <details className="text-xs" data-terms>
+      <summary className="cursor-pointer text-muted-foreground">
+        낱말 풀이 ({terms.length}개)
+      </summary>
+      <dl className="space-y-1 pt-1.5 leading-relaxed">
+        {terms.map((entry) => (
+          <div key={entry.id} data-term={entry.id}>
+            <dt className="inline font-semibold">{entry.term}</dt>{' '}
+            <dd className="inline">{entry.easy}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  );
+}
+
+/** 쉬운 모드: 문단 하나와 접어 둔 '낱말 풀이'·'근거 보기' (FR-INT-03) */
 function EasyTopic({ topic }: { topic: DisplayTopic }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
   const omitted = topic.omittedCardIds.length;
+  const text = topic.sentences.map((sentence) => sentence.text).join(' ');
   return (
     <>
-      <p className="text-sm leading-relaxed">
-        {webfontText(topic.sentences.map((sentence) => sentence.text).join(' '))}
-      </p>
+      <p className="text-sm leading-relaxed">{webfontText(text)}</p>
+      <ParagraphTerms text={text} />
       <details className="text-xs" data-evidence>
         <summary className="cursor-pointer text-muted-foreground">
           근거 보기 (카드 {cards.length}장)

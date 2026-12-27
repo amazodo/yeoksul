@@ -98,15 +98,50 @@ cards:
     sources:
       - { id: DV-D34, locator: '「论喜忌干支有别」(27) 干主天，动而有为' }
   - id: luck-clash-day
-    title: '운의 지지가 일지와 충한다'
+    title: '운의 지지가 일지의 필요한 기운과 충한다'
     school: common
     confidence: low
-    when: { fact: luck.clash.day, op: eq, value: true }
+    when:
+      all:
+        - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [yongsin, huisin] }
     then:
-      statement: '운의 지지가 일간이 앉은 일지와 충한다. 충은 두 글자가 부딪히는 것이라, 『滴天髓』은 충과 싸움은 어느 쪽이 꺾이는지를 본다고 한다. 일지 글자가 희신인지 기신인지에 따라 뜻이 달라진다.'
-      easy: '이 운에는 내 자리를 흔드는 기운이 들어와요. 변화가 생기기 쉬운 때예요.'
+      statement: '운의 지지가 일간이 앉은 일지와 충한다. 충은 두 글자가 부딪히는 것이라, 『滴天髓』은 충과 싸움은 어느 쪽이 꺾이는지를 본다고 하고(衝戰視其孰降), 『子平真詮』 「论行运」은 운의 간지를 팔자의 희기에 맞춰 본다(以运之干，配八字之喜忌). 일지 오행이 억부에서 용신·희신이라 필요한 기운이 흔들리는 쪽으로 읽는다(T8.5, RV-022와 같은 꼴). 억부 역할은 학파 설정에 따라 달라질 수 있다.'
+      easy: '이 운에는 내 자리(일지)의 필요한 기운을 흔드는 기운이 들어와요. 변화가 생기기 쉬운 때예요.'
       caution: true
-      remedy: '흔들리는 일지 글자가 꺼리는 기운이면 오히려 도움이 되기도 해요. 변화의 방향을 차분히 살펴보면 좋아요.'
+      remedy: '큰 결정은 서두르지 말고, 변화의 방향을 차분히 살펴보면 좋아요.'
+      tags: [luck, clash]
+    sources:
+      - { id: DV-D35, locator: '「歲運論」 衝戰視其孰降' }
+      - { id: DV-D34, locator: '「论行运」(25) 以运之干，配八字之喜忌' }
+  - id: luck-clash-day-unneeded
+    title: '운의 지지가 일지의 꺼리는 기운과 충한다'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [gisin, gusin] }
+    then:
+      statement: '운의 지지가 일간이 앉은 일지와 충한다. 충은 두 글자가 부딪히는 것이라, 『滴天髓』은 충과 싸움은 어느 쪽이 꺾이는지를 본다고 하고(衝戰視其孰降), 『子平真詮』 「论行运」은 운의 간지를 팔자의 희기에 맞춰 본다(以运之干，配八字之喜忌). 일지 오행이 억부에서 기신·구신이라 꺼리는 기운이 흔들리는 쪽이므로 경계로 읽지 않는다(T8.5, RV-022와 같은 꼴). 억부 역할은 학파 설정에 따라 달라질 수 있다.'
+      easy: '이 운에는 내 자리(일지)를 흔드는 기운이 들어오지만, 흔들리는 것은 이 사주가 꺼리는 기운이에요. 변화가 있어도 크게 걱정할 일로 읽지 않아요.'
+      tags: [luck, clash]
+    sources:
+      - { id: DV-D35, locator: '「歲運論」 衝戰視其孰降' }
+      - { id: DV-D34, locator: '「论行运」(25) 以运之干，配八字之喜忌' }
+  - id: luck-clash-day-neutral
+    title: '운의 지지가 일지와 충한다 (역할 한신·보류)'
+    school: common
+    confidence: low
+    when:
+      all:
+        - { fact: luck.clash.day, op: eq, value: true }
+        - { fact: chart.dayBranch.role, op: in, value: [hansin, none] }
+    then:
+      statement: '운의 지지가 일간이 앉은 일지와 충한다. 충은 두 글자가 부딪히는 것이라, 『滴天髓』은 충과 싸움은 어느 쪽이 꺾이는지를 본다고 하고(衝戰視其孰降), 『子平真詮』 「论行运」은 운의 간지를 팔자의 희기에 맞춰 본다(以运之干，配八字之喜忌). 일지 오행이 억부에서 한신이거나 억부를 보류해 어느 쪽으로 기울지 정하지 않는다. 억부 역할은 학파 설정에 따라 달라질 수 있다.'
+      easy: '이 운에는 내 자리(일지)를 흔드는 기운이 들어와요. 변화가 생기기 쉬운 때예요.'
+      caution: true
+      remedy: '변화의 방향을 차분히 살펴보면 좋아요.'
       tags: [luck, clash]
     sources:
       - { id: DV-D35, locator: '「歲運論」 衝戰視其孰降' }
@@ -149,18 +184,37 @@ cards:
       - { id: DV-D29, locator: '卷二 「論支元三合」' }
       - { id: DV-D34, locator: '「论行运」(25) 以运之干，配八字之喜忌' }
   - id: luck-versus-clash
-    title: '세운이 대운과 충한다'
+    title: '세운이 대운과 충한다 (일간이 강하지 않음)'
     school: common
     confidence: medium
-    when: { fact: luck.versus.clash, op: eq, value: true }
+    when:
+      all:
+        - { fact: luck.versus.clash, op: eq, value: true }
+        - { fact: chart.dayMaster.strength, op: in, value: [weak, balanced] }
     then:
-      statement: '그해 세운이 지금 대운과 천간이나 지지에서 충한다. 『滴天髓』은 길흉이 운에 달렸고 세에 더욱 달렸다고 하며, 운과 세가 부딪히면 어느 쪽이 꺾이는지를 본다. 꺾이는 쪽이 용신 쪽인지 기신 쪽인지로 그해를 읽는다.'
-      easy: '올해의 기운이 지금 10년 운과 부딪혀요. 변화가 큰 해가 되기 쉬워요.'
+      statement: '그해 세운이 지금 대운과 천간이나 지지에서 충한다. 『滴天髓』은 길흉이 운에 달렸고 세에 더욱 달렸다고 하며(休咎係乎運，尤係乎歲), 『滴天髓阐微』 「岁运」 任铁樵 주는 세운과 대운이 부딪힐 때 일주가 왕상하면 해가 없고 약하면 해를 입는다고 한다(岁运冲克，日主旺相虽凶无碍). 일간이 강하지 않아 경계로 읽는다(T8.5). 일간 강약은 학파 설정에 따라 달라질 수 있다.'
+      easy: '올해의 기운이 지금 10년 운(대운)과 부딪혀요. 내 기운이 강하지 않아 변화에 흔들리기 쉬운 해로 읽어요.'
       caution: true
-      remedy: '부딪혀서 꺾이는 쪽이 꺼리는 기운이면 좋은 쪽으로 읽기도 해요. 어느 쪽이 꺾이는지 함께 살펴보면 좋아요.'
+      remedy: '큰 변화는 한꺼번에 벌이지 말고, 하나씩 차분히 정리해 가면 좋아요.'
       tags: [luck, clash, seun]
     sources:
       - { id: DV-D35, locator: '「歲運論」 休咎係乎運，尤係乎歲 · 衝戰視其孰降' }
+      - { id: DV-D33, locator: '六亲论 「二十八、岁运」 任氏曰 岁运冲克，日主旺相虽凶无碍' }
+  - id: luck-versus-clash-strong
+    title: '세운이 대운과 충한다 (일간이 강함)'
+    school: common
+    confidence: medium
+    when:
+      all:
+        - { fact: luck.versus.clash, op: eq, value: true }
+        - { fact: chart.dayMaster.strength, op: eq, value: strong }
+    then:
+      statement: '그해 세운이 지금 대운과 천간이나 지지에서 충한다. 『滴天髓』은 길흉이 운에 달렸고 세에 더욱 달렸다고 하며(休咎係乎運，尤係乎歲), 『滴天髓阐微』 「岁运」 任铁樵 주는 세운과 대운이 부딪힐 때 일주가 왕상하면 해가 없고 약하면 해를 입는다고 한다(岁运冲克，日主旺相虽凶无碍). 일간이 강해 경계로 읽지 않는다(T8.5). 일간 강약은 학파 설정에 따라 달라질 수 있다.'
+      easy: '올해의 기운이 지금 10년 운(대운)과 부딪혀요. 내 기운이 강해 부딪힘을 견디기 쉬운 해로 읽어요.'
+      tags: [luck, clash, seun]
+    sources:
+      - { id: DV-D35, locator: '「歲運論」 休咎係乎運，尤係乎歲 · 衝戰視其孰降' }
+      - { id: DV-D33, locator: '六亲论 「二十八、岁运」 任氏曰 岁运冲克，日主旺相虽凶无碍' }
   - id: luck-versus-combination
     title: '세운이 대운과 합한다'
     school: common

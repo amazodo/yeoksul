@@ -1,5 +1,7 @@
 import {
   PROFILE_COMPARISON_ASPECTS,
+  STRONG_DOMINANT_ORDER,
+  WEAK_DOMINANT_ORDER,
   chartFacts,
   compareProfiles,
   judgmentSourcesOf,
@@ -9,6 +11,7 @@ import {
   type CalculationResult,
   type ChartAnalysis,
   type EokbuJudgment,
+  type GyeokgukResult,
   type JohuYongsin,
   type JudgmentSources,
   type MonthTiming,
@@ -23,6 +26,7 @@ import {
   type Citation,
   type FiveElement,
   type RuleCard,
+  type TenGodGroup,
   type YongsinRelation,
   type YongsinRole,
 } from '@yeoksul/knowledge';
@@ -153,6 +157,59 @@ export function eokbuSentence(eokbu: EokbuJudgment): string {
     : '억부로 보면';
   const yongsinName = eokbu.provisional ? '잠정 용신' : '용신';
   return `${lead} ${phrase('yongsin')} ${yongsinName}, ${phrase('huisin')} 희신, ${phrase('gisin')} 기신입니다.`;
+}
+
+/** 경계(중화)에서 기운 쪽 규칙을 잠정으로 쓸 때 규칙 설명 앞에 붙인다 (T8.5 RV-056: 중화인데 '신약한데'로 시작해 헷갈림) */
+const PROVISIONAL_RULE_LEADS: Readonly<Record<'weak' | 'strong', string>> = {
+  weak: '경계(중화)지만 약한 쪽으로 조금 기울어 신약 규칙을 잠정으로 씁니다.',
+  strong: '경계(중화)지만 강한 쪽으로 조금 기울어 신강 규칙을 잠정으로 씁니다.',
+};
+
+/** 동점이라 할 때 같은 점수인 후보 수의 아래 끝 */
+const MIN_TIED_GROUPS = 2;
+
+/** 가장 센 묶음 후보가 같은 점수이면 정한 순서대로 골랐다고 밝히는 문장 (T8.5 RV-056 동점) */
+function dominantTieText(
+  level: 'weak' | 'strong',
+  dominant: TenGodGroup,
+  scores: Readonly<Record<TenGodGroup, number>>,
+): string {
+  const order = level === 'weak' ? WEAK_DOMINANT_ORDER : STRONG_DOMINANT_ORDER;
+  const tied = order.filter((group) => scores[group] === scores[dominant]);
+  if (tied.length < MIN_TIED_GROUPS) return '';
+  const label = (groups: readonly TenGodGroup[]) =>
+    groups.map((group) => TEN_GOD_GROUP_LABELS[group]).join('·');
+  const orderText = order.map((group) => TEN_GOD_GROUP_LABELS[group]).join(' → ');
+  return ` ${label(tied)}의 점수가 같아, 이 서비스가 정한 순서(${orderText}, 원문에는 없는 약속)에서 앞선 ${TEN_GOD_GROUP_LABELS[dominant]}을 가장 센 묶음으로 봅니다.`;
+}
+
+/** 규칙 행 설명 끝에 마침표가 없으면 붙인다 (뒤에 문장을 더 이을 때) */
+function withPeriod(text: string): string {
+  return text.endsWith('.') ? text : `${text}.`;
+}
+
+/**
+ * 전문가 모드 '억부 용신 규칙' 설명: 잠정이면 그 까닭, 규칙 행 설명,
+ * 가장 센 묶음으로 고른 행인데 동점이면 고른 순서 (T8.5 RV-056)
+ */
+export function eokbuRuleText(eokbu: EokbuJudgment): string | null {
+  if ('special' in eokbu || eokbu.status !== 'decided' || eokbu.rule === null) return null;
+  const { rule, dominant, groupScores } = eokbu;
+  // 경계 전용 행은 설명이 이미 '경계인데'로 시작해 앞말을 또 붙이지 않는다 (T8.5 재검수: 겹침)
+  const border = rule.description.startsWith('경계');
+  const lead = eokbu.provisional && !border ? `${PROVISIONAL_RULE_LEADS[rule.strength]} ` : '';
+  const byDominant = rule.dominant !== undefined && dominant !== null;
+  const tie = byDominant ? dominantTieText(rule.strength, dominant, groupScores) : '';
+  return `${lead}${withPeriod(rule.description)}${tie}`;
+}
+
+/** 건록격 설명: 녹지가 아닌 비겁 월령도 같은 격으로 묶는다 (T8.5 RV-056, DV-D34 「论建禄月劫」) */
+export const GEOLLOK_WOLGEOP_NOTE =
+  '녹지가 아닌 비겁 월령(월겁)도 건록과 같은 격으로 묶어 건록격(월겁격)이라 부릅니다 (「论建禄月劫」 建禄与月劫，可同一格: 건록과 월겁은 한 격으로 본다). 양간의 양인 자리(甲의 卯 등)는 양인격으로 따로 둡니다 (「论阳刃」 惟五阳有之).';
+
+/** 격국 상세에 덧붙이는 설명 (없으면 '') */
+export function gyeokgukNote(result: GyeokgukResult): string {
+  return result.gyeokguk === 'geollok' ? ` ${GEOLLOK_WOLGEOP_NOTE}` : '';
 }
 
 /** 조후 천간 목록 '丙 화(火)·癸 수(水)' */

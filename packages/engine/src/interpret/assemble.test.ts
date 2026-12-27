@@ -13,6 +13,9 @@ import { matchRuleCards } from '../chart/rule-match';
 import type { FourPillars } from '../types/pillars';
 
 import {
+  CLASSIC_LEAD,
+  CLASSIC_LEAD_AGAIN,
+  EASY_SCHOOL_TEXT,
   assembleInterpretation,
   splitSentences,
   type InterpretationMode,
@@ -176,10 +179,11 @@ describe('학파 차이 문장 (FR-INT-07)', () => {
   const run = (profiles: readonly [ProfileFacts, ...ProfileFacts[]], mode: InterpretationMode) =>
     assembleInterpretation({ cards: CARDS, profiles, mode });
 
-  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 본문의 학파 안내로 갈음한다 (T7.5 RV-028)', () => {
+  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 본문의 보는 법 안내로 갈음한다 (T7.5 RV-028, T8.5 RV-027)', () => {
     const easy = topicOf(run([current, changed], 'easy'), 'career');
     expect(easy.sentences.filter((sentence) => sentence.role === 'school')).toEqual([]);
-    expect(easy.sentences.some((sentence) => sentence.text.includes('학파'))).toBe(true);
+    expect(easy.sentences.some((sentence) => sentence.text.includes('사주를 보는 법'))).toBe(true);
+    expect(easy.sentences.some((sentence) => sentence.text.includes('학파'))).toBe(false);
     const readings = easy.sentences.filter((sentence) => sentence.role === 'reading');
     expect(readings.every((sentence) => sentence.schoolDependent)).toBe(true);
     const expert = topicOf(run([current, changed], 'expert'), 'career').sentences.at(-1);
@@ -200,7 +204,8 @@ describe('학파 차이 문장 (FR-INT-07)', () => {
       .filter((sentence) => sentence?.role === 'school');
     expect(notes.length).toBeGreaterThan(0);
     for (const note of notes) {
-      expect(note?.text).toBe('학파 설정을 바꾸면 이 주제의 풀이가 달라질 수 있어요.');
+      expect(note?.text).toBe(EASY_SCHOOL_TEXT);
+      expect(note?.text).not.toContain('학파');
     }
   });
 
@@ -226,6 +231,13 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
     ),
   );
   const sentences = (run: (typeof runs)[number]) => run.topics.flatMap((topic) => topic.sentences);
+  const CARD_TEXTS = new Set(
+    CARDS.flatMap((card) =>
+      [card.then.easy, card.then.remedy].flatMap((text) =>
+        text === undefined ? [] : splitSentences(text),
+      ),
+    ),
+  );
 
   it('문장 근거 100%: 모든 문장에 카드 ID와 자료 ID가 있고, 없는 카드는 0 (FR-INT-02)', () => {
     expect(runs).toHaveLength(CHARTS.length * listSchoolProfiles().length * 2);
@@ -246,6 +258,23 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       return checkSentence(text, audience).length > 0;
     });
     expect(flagged).toEqual([]);
+  });
+
+  it("쉬운 모드는 한 문단에서 '옛 책은'을 한 번만 쓰고, 뒤의 '옛 풀이로는' 문장도 카드 문장의 꼴이다 (T8.5 RV-028)", () => {
+    const easyTopics = runs.filter((run) => run.mode === 'easy').flatMap((run) => run.topics);
+    const repeated = easyTopics.filter(
+      (topic) => topic.sentences.filter((s) => s.text.startsWith(CLASSIC_LEAD)).length > 1,
+    );
+    expect(repeated.map((topic) => topic.topic)).toEqual([]);
+    const trimmed = easyTopics.flatMap((topic) =>
+      topic.sentences.filter((s) => s.role !== 'school' && !CARD_TEXTS.has(s.text)),
+    );
+    expect(trimmed.length).toBeGreaterThan(0);
+    for (const sentence of trimmed) {
+      expect(sentence.text.startsWith(CLASSIC_LEAD_AGAIN), sentence.text).toBe(true);
+      const original = `${CLASSIC_LEAD}${sentence.text.slice(CLASSIC_LEAD_AGAIN.length)}`;
+      expect(CARD_TEXTS.has(original), sentence.text).toBe(true);
+    }
   });
 
   it('약점 풀이 문장 뒤에는 같은 카드의 보완 문장이 있다 (FR-INT-06)', () => {
@@ -294,12 +323,12 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       {
         "career": {
           "empty": 0,
-          "maxSentences": 4,
+          "maxSentences": 5,
           "omitted": 0,
           "school": 0,
         },
         "easyCharacters": {
-          "max": 1370,
+          "max": 1350,
           "mean": 866,
         },
         "health": {
@@ -327,9 +356,9 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
           "school": 0,
         },
         "year": {
-          "empty": 214,
+          "empty": 282,
           "maxSentences": 8,
-          "omitted": 102,
+          "omitted": 46,
           "school": 0,
         },
       }

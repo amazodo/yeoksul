@@ -211,14 +211,15 @@ describe('지금 규칙 카드 전체', () => {
     expect(failures).toEqual([]);
   });
 
-  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 구조 13 + 성격 4(T5.3) + 재물 5·관계 7·건강 2(T5.4·T7.5·T8.4) + 운 5 + 올해 운 8(T5.5·T7.5)', () => {
+  it('약점 카드(caution)는 모두 보완 문장이 있다 (FR-INT-06): 원국 구조 13 + 성격 4(T5.3) + 재물 5·관계 7·건강 2(T5.4·T7.5·T8.4) + 운 6(T8.5: 일지 충 둘) + 올해 운 8(T5.5·T7.5)', () => {
     expect(cards.filter(isMissingRemedy)).toEqual([]);
     const caution = cards.filter((card) => card.then.caution === true);
-    expect(caution).toHaveLength(44);
+    expect(caution).toHaveLength(45);
     expect(caution.filter((card) => card.id.startsWith('luck-')).map((card) => card.id)).toEqual([
       'luck-role-gisin',
       'luck-role-gusin',
       'luck-clash-day',
+      'luck-clash-day-neutral',
       'luck-clash-month',
       'luck-versus-clash',
     ]);

@@ -175,17 +175,32 @@ export interface YearLuck {
   readonly handover: boolean;
 }
 
-/** 운 천간·지지 오행이 일간에게 무슨 십신 묶음이고, 원국 오행 분포에서 어떤 자리인지 (T5.5) */
-function luckElementFacts(base: RuleFacts, luck: Ganji) {
+/** 필요한 기운(용신·희신)인지 */
+function isNeeded(role: LuckRole): boolean {
+  return role === 'yongsin' || role === 'huisin';
+}
+
+/**
+ * 운 천간·지지 오행이 일간에게 무슨 십신 묶음이고, 원국 오행 분포에서 어떤 자리인지 (T5.5).
+ * 비어 있던 오행이 들어올 때 그 오행이 필요한 기운인지도 본다 (T8.5, 「疾病」 缺者宜缺)
+ */
+function luckElementFacts(base: RuleFacts, interaction: LuckInteraction) {
+  const { luck } = interaction;
   const dayElement = base['chart.dayMaster.element'];
   const stemElement = stemAttributes(luck.stem).element;
   const branchElement = branchAttributes(luck.branch).element;
-  const counts = [stemElement, branchElement].map((element) => base[`chart.elements.${element}`]);
+  const [stemCount = 0, branchCount = 0] = [stemElement, branchElement].map(
+    (element) => base[`chart.elements.${element}`],
+  );
+  const counts = [stemCount, branchCount];
   return {
     'luck.stem.tenGodGroup': tenGodGroupOfElement(dayElement, stemElement),
     'luck.branch.tenGodGroup': tenGodGroupOfElement(dayElement, branchElement),
     'luck.element.crowded': counts.some((count) => count >= CROWDED_ELEMENT_COUNT),
     'luck.element.fills': counts.some((count) => count === 0),
+    'luck.element.fillsNeeded':
+      (stemCount === 0 && isNeeded(interaction.stemRole)) ||
+      (branchCount === 0 && isNeeded(interaction.branchRole)),
   } as const;
 }
 
@@ -228,7 +243,7 @@ export function luckFacts(
     'luck.group': interaction.groups.length > 0,
     'luck.versus.clash': versusHas('clash', 'clash'),
     'luck.versus.combination': versusHas('combination', 'six-combination'),
-    ...luckElementFacts(base, interaction.luck),
+    ...luckElementFacts(base, interaction),
     'luck.year': year !== null,
     'luck.handover': year?.handover ?? false,
   };

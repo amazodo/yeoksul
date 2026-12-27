@@ -146,7 +146,8 @@ describe('세운과 대운 (「歲運論」 運沖歲)', () => {
 describe('운 규칙 카드 (luck-interaction)', () => {
   it('카드마다 출처가 있다', () => {
     const cards = listRuleCards().filter((card) => card.id.startsWith('luck-'));
-    expect(cards).toHaveLength(12);
+    // T8.5: 일지 충은 일지 역할로 셋, 세운·대운 충은 일간 강약으로 둘
+    expect(cards).toHaveLength(15);
     for (const card of cards) expect(card.sources.length).toBeGreaterThan(0);
   });
 
@@ -190,11 +191,11 @@ describe('운 규칙 카드 (luck-interaction)', () => {
     ]);
   });
 
-  it('세운 丙午를 대운 壬子와 함께 보면 세운·대운 충 카드가 더해진다', () => {
+  it('세운 丙午를 대운 壬子와 함께 보면 세운·대운 충 카드가 더해진다 (신강이라 경계 없는 쪽, T8.5)', () => {
     const versus = luckPairRelationOf(ganji('壬子'), ganji('丙午'));
     expect(luckCardIds(STRONG_WOOD, '丙午', versus)).toEqual([
       'luck-role-yongsin',
-      'luck-versus-clash',
+      'luck-versus-clash-strong',
     ]);
     expect(luckCardIds(STRONG_WOOD, '丙午')).toEqual(['luck-role-yongsin']);
   });

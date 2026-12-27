@@ -468,15 +468,21 @@ test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 
   await expect(next.getByRole('list', { name: '세운과 대운의 관계' })).toContainText(
     '대운 丁丑 · 세운 丁未: 충',
   );
-  await expect(next.locator('[data-luck-card="luck-versus-clash"]')).toContainText(/근거: DV-D35/);
-  // 약점 카드는 보완 방향을 함께 보여 준다 (FR-INT-06, T5.2)
-  await expect(
-    next.locator('[data-luck-card="luck-versus-clash"] [data-luck-remedy]'),
-  ).toContainText('보완: 부딪혀서 꺾이는 쪽이');
+  // 이 명조는 신강이라 세운·대운 충을 경계로 읽지 않는 카드이고 보완 문장도 없다 (T8.5, 「岁运」 任氏)
+  const strongClash = next.locator('[data-luck-card="luck-versus-clash-strong"]');
+  await expect(strongClash).toContainText(/근거: DV-D35.*DV-D33/);
+  await expect(strongClash.locator('[data-luck-remedy]')).toHaveCount(0);
   await section.getByText('2026년 월운 보기').click();
   await expect(
     section.getByRole('list', { name: '2026년 월운' }).getByRole('listitem'),
   ).toHaveCount(12);
+  // 약점 카드는 보완 방향을 함께 보여 준다 (FR-INT-06, T5.2): 2030 庚戌은 한신 일지 충
+  await section.getByLabel('보고 싶은 해').selectOption('2030');
+  await expect(
+    section.locator(
+      'article[data-seun-year="2030"] [data-luck-card="luck-clash-day-neutral"] [data-luck-remedy]',
+    ),
+  ).toContainText('보완: 변화의 방향을 차분히 살펴보면 좋아요.');
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-luck-expert-360');
   await section.screenshot({
@@ -597,14 +603,20 @@ test('주제별 풀이 쉬운 모드: 여섯 주제, 근거 보기는 접혀 있
   ]);
   const first = articles.first();
   const evidence = first.getByRole('list', { name: '근거 카드' });
-  await expect(first.locator('details')).not.toHaveAttribute('open');
+  await expect(first.locator('details[data-evidence]')).not.toHaveAttribute('open');
   await expect(evidence).toBeHidden();
+  // 문단에 나온 낱말의 풀이는 접어 두고, 펼치면 용어집 풀이가 보인다 (T8.5 RV-027)
+  const terms = first.locator('details[data-terms]');
+  await expect(terms).not.toHaveAttribute('open');
+  await first.getByText(/^낱말 풀이/).click();
+  await expect(terms.locator('[data-term="ilgan"]')).toBeVisible();
   await first.getByText(/^근거 보기/).click();
   await expect(evidence).toBeVisible();
   await expect(evidence.getByRole('listitem').first()).toContainText('근거: DV-');
-  // 맞는 카드가 없는 주제는 지어내지 않고 안내만 보인다
+  // 맞는 카드가 없는 주제는 지어내지 않고 안내만 보인다 (만드는 쪽 말인 '규칙 카드'는 쓰지 않는다, T8.5 RV-051)
   for (const empty of await section.locator('article[data-empty]').all()) {
-    await expect(empty).toContainText('규칙 카드');
+    await expect(empty).toContainText(/뜻은 아니에요/);
+    await expect(empty).not.toContainText('규칙 카드');
   }
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await section.screenshot({

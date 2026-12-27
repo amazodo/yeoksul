@@ -1,0 +1,91 @@
+# 쉬운 풀이 문단에 나오는 낱말 — 십신 묶음 다섯, 운·원국, 희신 (T8.5 RV-027·054: 풀이 없이 나오는 낱말)
+kind: glossary
+id: reading-words
+title: 풀이 문단 낱말
+entries:
+  - id: bigeop
+    term: 비겁
+    hanja: 比劫
+    easy: '일간(나)과 오행이 같은 비견·겁재를 묶어 부르는 이름입니다. 나와 같은 기운이라 나를 거듭니다.'
+    expert: '비견과 겁재를 합친 십신 묶음이다. 강약에서는 인성과 함께 일간을 돕는 쪽으로 센다.'
+    related: [sipseong, bigyeon, geopjae]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+
+  - id: siksang
+    term: 식상
+    hanja: 食傷
+    easy: '일간(나)이 생해 주는 오행인 식신·상관을 묶어 부르는 이름입니다. 내 기운이 밖으로 나가는 쪽입니다.'
+    expert: '식신과 상관을 합친 십신 묶음이다. 강약에서는 일간의 힘을 빼는 쪽으로 센다.'
+    related: [sipseong, siksin, sanggwan]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+
+  - id: jaeseong
+    term: 재성
+    hanja: 財星
+    easy: '일간(나)이 누르는(극하는) 오행인 편재·정재를 묶어 부르는 이름입니다. 옛 책은 재물의 기운으로 봅니다.'
+    expert: '편재와 정재를 합친 십신 묶음이다. 강약에서는 일간의 힘을 빼는 쪽으로 센다.'
+    related: [sipseong, pyeonjae, jeongjae]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+
+  - id: gwanseong
+    term: 관성(관살)
+    hanja: 官星·官殺
+    easy: '일간(나)을 누르는(극하는) 오행인 정관·편관을 묶어 부르는 이름입니다. 편관을 칠살이라고도 해서 둘을 함께 관살이라고도 합니다. 나를 다잡는 기운입니다.'
+    expert: '정관과 편관(칠살)을 합친 십신 묶음이다. 강약에서는 일간의 힘을 빼는 쪽으로 센다.'
+    related: [sipseong, jeonggwan, pyeongwan]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+
+  - id: inseong
+    term: 인성(인수)
+    hanja: 印星·印綬
+    easy: '일간(나)을 생해 주는 오행인 편인·정인을 묶어 부르는 이름입니다. 나를 돕는 기운이며, 인수라고도 합니다.'
+    expert: '편인과 정인을 합친 십신 묶음이다. 강약에서는 비겁과 함께 일간을 돕는 쪽으로 센다.'
+    related: [sipseong, pyeonin, jeongin]
+    sources:
+      - { id: SJ-P36, locator: 'p.26~27' }
+      - { id: CM-D07, locator: '「십성의 분류」 표' }
+
+  - id: ilji
+    term: 일지
+    hanja: 日支
+    easy: '태어난 날 기둥의 아랫글자(지지)입니다. 나와 가장 가까운 자리라 옛 책은 배우자의 자리로도 봅니다.'
+    expert: '일주의 지지다. 『子平真詮』 「论妻子」는 일지(坐下)에 재·관이 있으면 처가 어질고 귀하다고 하여 배우자 자리로 본다(以妻论之，坐下财官，妻当贤贵).'
+    related: [ilgan, jiji]
+    sources:
+      - { id: DV-D34, locator: '「论妻子」 以妻论之，坐下财官，妻当贤贵' }
+
+  - id: daeun
+    term: 대운
+    hanja: 大運
+    easy: '10년마다 바뀌는 큰 운입니다. 그 10년 동안 들어오는 기운을 내 사주와 맞춰 봅니다.'
+    expert: '월주에서 순행·역행으로 이어 10년 단위로 보는 운이다. 『子平真詮』 「论行运」은 운의 간지를 팔자의 희기에 맞춰 본다(以运之干，配八字之喜忌).'
+    related: [wonguk, yongsin]
+    sources:
+      - { id: DV-D34, locator: '「论行运」(25) 以运之干，配八字之喜忌' }
+      - { id: DV-D35, locator: '「歲運論」 休咎係乎運，尤係乎歲' }
+
+  - id: wonguk
+    term: 원국
+    hanja: 原局
+    easy: '태어난 때로 정해지는 사주 여덟 글자 그 자체입니다. 해마다·10년마다 들어오는 운과 나눠 부를 때 씁니다.'
+    expert: '운을 더하기 전의 사주 팔자다. 운은 원국의 희기에 맞춰 본다(以运之干，配八字之喜忌).'
+    related: [saju, palja, daeun]
+    sources:
+      - { id: DV-D34, locator: '「论行运」(25) 以运之干，配八字之喜忌' }
+
+  - id: huisin
+    term: 희신
+    hanja: 喜神
+    easy: '용신을 돕는 기운입니다. 용신과 함께 이 사주에 필요한 쪽의 기운입니다.'
+    expert: '용신을 생하거나 돕는 오행이다. 『滴天髓阐微』 任氏는 희신을 격을 돕고 용신을 돕는 신이라 한다(喜神者，辅格助用之神也).'
+    related: [yongsin, eokbu]
+    sources:
+      - { id: DV-D33, locator: '六亲论 「十一、闲神」 任氏曰 喜神者，辅格助用之神也' }

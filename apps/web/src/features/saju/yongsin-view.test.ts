@@ -14,7 +14,9 @@ import { describe, expect, it } from 'vitest';
 import {
   contributionRows,
   easySummary,
+  eokbuRuleText,
   eokbuSentence,
+  gyeokgukNote,
   percentLabel,
   profileRows,
   relationLabel,
@@ -78,6 +80,29 @@ describe('강약·용신 보고서 (T3.9)', () => {
     const [strength, eokbu] = easySummary(report);
     expect(strength).toContain("'경계'로 둡니다");
     expect(eokbu).toMatch(/^단정하지는 않지만 조금 기운 쪽을 따라 억부로 보면 .+ 잠정 용신, /);
+  });
+
+  it('전문가 모드 억부 규칙 설명 (T8.5 RV-056): 경계면 잠정인 까닭, 가장 센 묶음이 동점이면 고른 순서', () => {
+    const provisional = eokbuRuleText(reportOf(result(1990, 3, 15, 8, 30)).judgment.yongsin.eokbu);
+    expect(provisional).toMatch(
+      /^경계\(중화\)지만 (약한|강한) 쪽으로 조금 기울어 신(약|강) 규칙을 잠정으로 씁니다\. /u,
+    );
+    expect(eokbuRuleText(reportOf(result(1990, 1, 10, 12)).judgment.yongsin.eokbu)).toBe(
+      '신약한데 식상이 가장 세면 인성으로 식상을 누르고 일간을 생한다. 식상·재성의 점수가 같아, 이 서비스가 정한 순서(관성 → 식상 → 재성, 원문에는 없는 약속)에서 앞선 식상을 가장 센 묶음으로 봅니다.',
+    );
+    // 가장 센 묶음을 보지 않는 행은 동점이어도 순서를 붙이지 않는다
+    expect(eokbuRuleText(reportOf(result(1990, 1, 16, 12)).judgment.yongsin.eokbu)).toBe(
+      '식상이 없으면 관살로 일간을 누른다 (극제).',
+    );
+  });
+
+  it('건록격은 녹지가 아닌 비겁 월령도 같은 격으로 묶는다고 밝힌다 (T8.5 RV-056, 「论建禄月劫」)', () => {
+    const { gyeokguk } = reportOf(result(1990, 1, 13, 12)).judgment;
+    expect(gyeokguk.gyeokguk).toBe('geollok');
+    expect(gyeokgukNote(gyeokguk)).toContain('建禄与月劫，可同一格');
+    const other = reportOf(result(1990, 3, 15, 8, 30)).judgment.gyeokguk;
+    expect(other.gyeokguk).not.toBe('geollok');
+    expect(gyeokgukNote(other)).toBe('');
   });
 
   it('기여 표: 자리·글자·십신 묶음·근거(득령·득지·득세, 뿌리)·점수', () => {

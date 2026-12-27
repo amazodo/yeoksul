@@ -18,6 +18,7 @@
 | 1 블라인드 판정 | [blind-sheet.md](blind-sheet.md), [sources.md](sources.md) | `round1-<ID>.csv` (명조 20개 × 5항목) |
 | 2 엔진 결과 대조·질문 | [rule-sheet-2.md](rule-sheet-2.md), [questions-2.md](questions-2.md) | `round2-<ID>.md` |
 | 3 문장 | [readings-2.md](readings-2.md) | `round3-<ID>.md` |
+| 4 문장 재검수 (T8.5) | [readings-3.md](readings-3.md) | `round4-<ID>.md` |
 
 - 2단계 자료는 1단계 답을 모두 받은 뒤에 만들어 건넸다. 그 전에는 판정자 폴더 밖에 두었다.
 - 명조 목록과 고른 갈래(판정자에게는 보이지 않음): [charts.csv](charts.csv). 고정 시드 20261226으로 만든 무작위 명조 3,000개에서 골랐고, B2-20은 1차 표본 P-6이다.

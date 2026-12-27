@@ -17,7 +17,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         "unseen": "inseong",
         "border": "bigeop",
         "yongsin": "bigeop",
-        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 일간 뺀 천간과 지지 본기에 없으면 비겁으로 일간을 돕는다 (잠정)",
         "sources": [
           {
             "id": "DV-D33",
@@ -226,7 +226,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         "unseen": "inseong",
         "border": "bigeop",
         "yongsin": "bigeop",
-        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 일간 뺀 천간과 지지 본기에 없으면 비겁으로 일간을 돕는다 (잠정)",
         "sources": [
           {
             "id": "DV-D33",
@@ -435,7 +435,7 @@ export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [
         "unseen": "inseong",
         "border": "bigeop",
         "yongsin": "bigeop",
-        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 보이지 않으면 비겁으로 일간을 돕는다 (잠정)",
+        "description": "경계인데 약 쪽이고 월령이 식상이며 인성이 일간 뺀 천간과 지지 본기에 없으면 비겁으로 일간을 돕는다 (잠정)",
         "sources": [
           {
             "id": "DV-D33",

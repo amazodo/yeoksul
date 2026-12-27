@@ -162,7 +162,8 @@ describe('세운 보기 (T4.8)', () => {
       '대운 丁丑 · 세운 丁未: 충',
       '대운 丁丑 · 세운 丁未: 형',
     ]);
-    expect(seun.cards.map((card) => card.id)).toContain('luck-versus-clash');
+    // 이 명조는 신강이라 세운·대운 충을 경계로 읽지 않는 카드 (T8.5, 「岁运」 任氏)
+    expect(seun.cards.map((card) => card.id)).toContain('luck-versus-clash-strong');
     expect(seun.cards.every((card) => card.id.startsWith('luck-'))).toBe(true);
   });
 

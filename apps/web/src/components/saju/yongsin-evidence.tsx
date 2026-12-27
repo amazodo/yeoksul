@@ -1,7 +1,7 @@
 import { FOLLOWED_YONGSIN_BASIS, type EokbuJudgment } from '@yeoksul/engine';
 
 import { specialStructureLabel } from '@/features/saju/yongsin-labels';
-import { citationsLabel, type YongsinReport } from '@/features/saju/yongsin-view';
+import { citationsLabel, eokbuRuleText, type YongsinReport } from '@/features/saju/yongsin-view';
 import { webfontText } from '@/lib/hanja-forms';
 
 /** 근거 한 항목: 제목, 설명, 원문 구절, 자료 ID (웹폰트에 없는 간체자는 정자로) */
@@ -30,7 +30,7 @@ function EvidenceItem({
 
 /** 강약 셈법 한 줄 (T3.3: 득령·득지·득세 점수, 경계 폭 STRENGTH_BALANCED_MARGIN) */
 const STRENGTH_METHOD_TEXT =
-  '득령·득지·득세로 일간을 돕는 힘과 빼는 힘을 점수로 셈합니다. 돕는 몫이 45~55%면 경계로 두고 단정하지 않습니다.';
+  '득령·득지·득세로 일간을 돕는 힘과 빼는 힘을 점수로 셈합니다. 지지 한 글자가 나를 도울 때는 본기와 뿌리(지장간에 든 일간과 같은 오행) 가운데 큰 쪽 하나만 셉니다. 본기가 힘을 빼는 기운이면 그 본기는 빼는 힘으로도 셉니다. 월지는 두 배로 셉니다. 돕는 몫은 돕는 힘 ÷ (돕는 힘 + 빼는 힘)으로 강약 기여 표 밑에 나오며, 45~55%면 경계로 두고 단정하지 않습니다.';
 
 /** 특수 구조의 규칙 행들: 보류 이유, 전왕 순세 용신이면 순세 근거도 (T8.3 RV-037) */
 function SpecialEvidence({ eokbu }: { eokbu: Extract<EokbuJudgment, { special: unknown }> }) {
@@ -61,11 +61,12 @@ function SpecialEvidence({ eokbu }: { eokbu: Extract<EokbuJudgment, { special: u
 function EokbuEvidence({ report }: { report: YongsinReport }) {
   const { eokbu } = report.judgment.yongsin;
   if ('special' in eokbu) return <SpecialEvidence eokbu={eokbu} />;
-  if (eokbu.status === 'undecided' || eokbu.rule === null) return null;
+  const body = eokbuRuleText(eokbu);
+  if (body === null) return null;
   return (
     <EvidenceItem
       title="억부 용신 규칙"
-      body={eokbu.rule.description}
+      body={body}
       sources={citationsLabel(report.sources.eokbu)}
     />
   );

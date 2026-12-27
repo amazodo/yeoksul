@@ -41,6 +41,20 @@ const SEXAGENARY = Array.from({ length: 60 }, (_, index) => ganjiAt(index));
 const GOOD_ROLES = ['yongsin', 'huisin'];
 const BAD_ROLES = ['gisin', 'gusin'];
 
+/** 일지 충 카드: 일지 역할로 나눔 (T8.5, RV-022와 같은 꼴) */
+function dayClashCard(facts: RuleFacts): string {
+  const role = facts['chart.dayBranch.role'];
+  if (GOOD_ROLES.includes(role)) return 'luck-clash-day';
+  return BAD_ROLES.includes(role) ? 'luck-clash-day-unneeded' : 'luck-clash-day-neutral';
+}
+
+/** 세운·대운 충 카드: 일간이 강하면 경계로 읽지 않음 (T8.5, 「岁运」 任氏) */
+function versusClashCard(facts: RuleFacts): string {
+  return facts['chart.dayMaster.strength'] === 'strong'
+    ? 'luck-versus-clash-strong'
+    : 'luck-versus-clash';
+}
+
 /** 운 사실에서 마땅히 맞아야 할 카드 (카드 조건을 사실 쪽에서 다시 적은 것) */
 function expectedCards(facts: RuleFacts): string[] {
   const stem = facts['luck.stem.role'];
@@ -50,11 +64,11 @@ function expectedCards(facts: RuleFacts): string[] {
     (BAD_ROLES.includes(stem) && GOOD_ROLES.includes(branch));
   const flags: [boolean, string][] = [
     [split, 'luck-role-split'],
-    [facts['luck.clash.day'], 'luck-clash-day'],
+    [facts['luck.clash.day'], dayClashCard(facts)],
     [facts['luck.clash.month'], 'luck-clash-month'],
     [facts['luck.combination.dayMaster'], 'luck-combination-day-master'],
     [facts['luck.group'], 'luck-group'],
-    [facts['luck.versus.clash'], 'luck-versus-clash'],
+    [facts['luck.versus.clash'], versusClashCard(facts)],
     [facts['luck.versus.combination'], 'luck-versus-combination'],
   ];
   const roles = [...new Set([stem, branch])]
@@ -88,8 +102,8 @@ describe('운 판단별 근거 (T4.9)', () => {
     }),
   );
 
-  it('운 카드 12장 모두 자료 목록에 있는 자료 ID를 하나 이상 가진다', () => {
-    expect(LUCK_CARDS).toHaveLength(12);
+  it('운 카드 15장 모두 자료 목록에 있는 자료 ID를 하나 이상 가진다', () => {
+    expect(LUCK_CARDS).toHaveLength(15);
     const unknown = LUCK_CARDS.flatMap((card) =>
       card.sources.length === 0
         ? [`${card.id}:없음`]
@@ -123,9 +137,10 @@ describe('운 판단별 근거 (T4.9)', () => {
     }
     expect(contexts.length * SEXAGENARY.length).toBe(32_880);
     expect(mismatches).toEqual([]);
-    // 빈 통과가 아니다: 세운↔대운 둘을 뺀 열 장이 모두 한 번 이상 나온다
+    // 빈 통과가 아니다: 세운↔대운 셋을 뺀 열두 장이 모두 한 번 이상 나온다
     expect(LUCK_CARDS.filter((card) => !seen.has(card.id)).map((card) => card.id)).toEqual([
       'luck-versus-clash',
+      'luck-versus-clash-strong',
       'luck-versus-combination',
     ]);
   });

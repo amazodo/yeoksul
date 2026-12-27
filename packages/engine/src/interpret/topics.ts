@@ -43,6 +43,10 @@ export interface CardMerge {
   readonly reason: string;
 }
 
+/** 배우자 별 카드와 엇갈림 카드를 한 묶음으로 두는 까닭 (T8.5: 쉬운 모드 상한에 엇갈림만 빠져 한쪽 풀이만 남던 일) */
+const SPOUSE_STAR_MIXED_REASON =
+  '배우자 별 풀이와 그 별이 배우자 자리와 엇갈린다는 안내는 함께 읽어야 한다. 문장 상한에 걸리면 둘을 함께 뺀다 (RV-045)';
+
 /** 합치는 카드 쌍 (548건에서 함께 맞는 쌍을 세어 같은 뜻인 것만 골랐다) */
 export const CARD_MERGES: readonly CardMerge[] = [
   {
@@ -57,6 +61,30 @@ export const CARD_MERGES: readonly CardMerge[] = [
     absorb: 'health-element-missing',
     part: 'remedy',
     reason: '두 카드의 보완 문장이 같은 생활 습관(잠·식사·쉼)과 의료 전문가 상담 안내다',
+  },
+  {
+    keep: 'relationship-spouse-star-wealth-favorable',
+    absorb: 'relationship-spouse-star-mixed',
+    part: 'remedy',
+    reason: SPOUSE_STAR_MIXED_REASON,
+  },
+  {
+    keep: 'relationship-spouse-star-wealth-unfavorable',
+    absorb: 'relationship-spouse-star-mixed',
+    part: 'remedy',
+    reason: SPOUSE_STAR_MIXED_REASON,
+  },
+  {
+    keep: 'relationship-spouse-star-officer-favorable',
+    absorb: 'relationship-spouse-star-mixed',
+    part: 'remedy',
+    reason: SPOUSE_STAR_MIXED_REASON,
+  },
+  {
+    keep: 'relationship-spouse-star-officer-unfavorable',
+    absorb: 'relationship-spouse-star-mixed',
+    part: 'remedy',
+    reason: SPOUSE_STAR_MIXED_REASON,
   },
 ];
 

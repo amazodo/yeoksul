@@ -6,11 +6,11 @@ import { FIVE_ELEMENTS } from './schema/constants';
 import type { Condition, ConditionValue, RuleCard } from './schema/rule-card';
 
 /** 조건 말단(사실·값)을 모두 모은다 */
-function leavesOf(condition: Condition): { fact: string; value: ConditionValue }[] {
+function leavesOf(condition: Condition): { fact: string; op: string; value: ConditionValue }[] {
   if ('all' in condition) return condition.all.flatMap(leavesOf);
   if ('any' in condition) return condition.any.flatMap(leavesOf);
   if ('not' in condition) return leavesOf(condition.not);
-  return [{ fact: condition.fact, value: condition.value }];
+  return [{ fact: condition.fact, op: condition.op, value: condition.value }];
 }
 
 /** PRD 7.3 금지 표현 가운데 카드 문장에 들어가면 안 되는 낱말 (생명·관계 단정, 공포 조장, 과장) */
@@ -53,32 +53,42 @@ describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
   const personality = cards.filter((card) => card.then.tags.includes('personality'));
   const career = cards.filter((card) => card.then.tags.includes('career'));
 
-  it('성격 15장(일간 오행 5·「性情論」 4·십신 묶음 6), 적성·직업 8장 (T7.5: 비겁은 강약으로, 건록·양인은 격으로 나눔)', () => {
+  it('성격 15장(일간 오행 5·「性情論」 4·십신 묶음 6), 적성·직업 9장 (T7.5: 비겁은 강약으로, 건록·양인은 격으로 나눔. T8.5 RV-049: 양인은 관살 유무로 나눔)', () => {
     expect(personality).toHaveLength(15);
-    expect(career).toHaveLength(8);
+    expect(career).toHaveLength(9);
     const dayMaster = personality.filter((card) => card.then.tags.includes('day-master'));
     expect(dayMaster.flatMap((card) => leavesOf(card.when).map((leaf) => leaf.value))).toEqual([
       ...FIVE_ELEMENTS,
     ]);
   });
 
-  it('적성 카드는 정격 10개를 한 번씩 덮는다 (어느 사주든 적성 카드 하나)', () => {
+  it('적성 카드는 정격 10개를 덮는다 (어느 사주든 적성 카드 하나. 양인격만 관살 유무로 겹치지 않게 둘)', () => {
     const covered = career.flatMap((card) =>
       leavesOf(card.when)
         .filter((leaf) => leaf.fact === 'chart.gyeokguk')
         .flatMap((leaf) => (Array.isArray(leaf.value) ? leaf.value : [leaf.value])),
     );
-    expect([...covered].sort()).toEqual([...REGULAR_GYEOKGUK].sort());
+    expect([...new Set(covered)].sort()).toEqual([...REGULAR_GYEOKGUK].sort());
+    expect(covered.filter((value) => value === 'yangin')).toHaveLength(2);
+    const officerLeaves = career
+      .filter((card) => card.id.startsWith('career-gyeokguk-yangin'))
+      .map((card) =>
+        leavesOf(card.when).find((leaf) => leaf.fact === 'chart.tenGodGroups.gwanseong'),
+      );
+    expect(officerLeaves.map((leaf) => `${String(leaf?.op)} ${String(leaf?.value)}`)).toEqual([
+      'gte 1',
+      'eq 0',
+    ]);
   });
 
-  it('격국(학파마다 갈리는 판단)에 기대는 카드는 원문 요약과 쉬운 문장에 학파 차이를 밝힌다 (FR-INT-07)', () => {
+  it('격국(학파마다 갈리는 판단)에 기대는 카드는 원문 요약에 학파, 쉬운 문장에 보는 법 차이를 밝힌다 (FR-INT-07, T8.5 RV-027)', () => {
     const schoolDependent = cards.filter((card) =>
       leavesOf(card.when).some((leaf) => leaf.fact === 'chart.gyeokguk'),
     );
     expect(schoolDependent).toHaveLength(career.length);
     for (const card of schoolDependent) {
       expect(card.then.statement, card.id).toContain('학파');
-      expect(card.then.easy, card.id).toContain('학파');
+      expect(card.then.easy, card.id).toContain('사주를 보는 법에 따라');
     }
   });
 
@@ -199,8 +209,8 @@ describe('올해 운 규칙 카드 (T5.5)', () => {
     }
   });
 
-  it('원문을 확인한 자료만 sources에 둔다', () => {
-    const verified = new Set(['DV-D31', 'DV-D34', 'DV-D35']);
+  it('원문을 확인한 자료만 sources에 둔다 (DV-D33 「疾病」 원주는 T8.5에 판본 글자를 확인)', () => {
+    const verified = new Set(['DV-D31', 'DV-D33', 'DV-D34', 'DV-D35']);
     for (const card of cards) {
       for (const source of card.sources) expect(verified.has(source.id), card.id).toBe(true);
     }
