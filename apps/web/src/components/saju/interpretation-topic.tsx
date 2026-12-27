@@ -18,8 +18,14 @@ function sourceNote(topic: DisplayTopic): string {
     : '이 문단은 아래 규칙 카드의 문장을 그대로 이은 글이에요.';
 }
 
-/** 근거 카드 목록: 카드 제목과 옛 책 자료 (전문가 모드는 카드 ID까지) */
-function EvidenceList({ cards, showIds }: { cards: readonly EvidenceCard[]; showIds: boolean }) {
+/** 근거 카드 목록: 카드 제목과 옛 책 자료 (전문가 모드는 카드 ID까지, AI 상담 답도 같이 쓴다) */
+export function EvidenceList({
+  cards,
+  showIds,
+}: {
+  cards: readonly EvidenceCard[];
+  showIds: boolean;
+}) {
   return (
     <ul className="space-y-1 text-xs leading-relaxed" aria-label="근거 카드">
       {cards.map((card) => (

@@ -75,8 +75,8 @@ export type RefineCall =
 /** 실제로 쓰는 SDK 부분 (테스트는 가짜를 끼운다) */
 export type RefineMessages = Pick<Anthropic['beta']['messages'], 'parse'>;
 
-/** 모델에 맞는 거절 대체 설정 */
-function fallbackParamsOf(model: string): Pick<MessageCreateParamsNonStreaming, 'betas'> & {
+/** 모델에 맞는 거절 대체 설정 (AI 상담도 같이 쓴다, T8.8) */
+export function fallbackParamsOf(model: string): Pick<MessageCreateParamsNonStreaming, 'betas'> & {
   fallbacks?: 'default';
 } {
   return FALLBACK_MODEL_PATTERN.test(model) ? { betas: [FALLBACK_BETA], fallbacks: 'default' } : {};

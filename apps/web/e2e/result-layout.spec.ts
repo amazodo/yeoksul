@@ -11,7 +11,7 @@ import {
   type ResultSectionLink,
 } from '../src/features/saju/result-sections';
 
-import { expect, test } from './fixtures';
+import { CHAT_ON, expect, test } from './fixtures';
 import { openResult, switchMode } from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
@@ -89,7 +89,7 @@ for (const mode of ['easy', 'expert'] as const) {
     await openResult(page);
     if (mode === 'expert') await switchMode(page, '전문가 모드');
     const nav = page.getByRole('navigation', { name: '결과 칸 바로가기' });
-    const links = resultSectionLinksOf(resultSectionsOf(mode, { luck: true }));
+    const links = resultSectionLinksOf(resultSectionsOf(mode, { luck: true, chat: CHAT_ON }));
     await expect(nav.getByRole('link')).toHaveText(links.map((link) => link.label));
     expect(await headingOrder(page, links)).toEqual(links.map((link) => link.anchor));
     await visitAll(page, nav, links);

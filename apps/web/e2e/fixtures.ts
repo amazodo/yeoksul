@@ -1,22 +1,31 @@
 /**
- * e2e 공통 test (T8.6): AI 다듬기를 켠 배포 주소(e2e:remote)나 키가 있는 로컬 서버에서도 실제 Claude를 부르지 않게,
- * 브라우저의 다듬기 요청을 기본으로 '꺼짐' 응답으로 막는다.
+ * e2e 공통 test (T8.6): AI를 켠 배포 주소(e2e:remote)나 키가 있는 로컬 서버에서도 실제 Claude를 부르지 않게,
+ * 브라우저의 다듬기·상담 요청(T8.8)을 기본으로 '꺼짐' 응답으로 막는다.
  * 테스트가 page.route로 따로 걸면 그쪽이 먼저다 (Playwright는 페이지 경로를 컨텍스트 경로보다 먼저 본다).
  * request.post처럼 브라우저를 거치지 않는 요청은 막지 않는다 (빈 본문이라 서버가 Claude 전에 거절한다).
  */
 import { test as base } from '@playwright/test';
 
+import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_FAILURE_STATUS, REFINE_PATH } from '../src/features/refine/contract';
 
-/** 기본 다듬기 응답: 꺼짐 (화면은 규칙 원문을 보인다, FR-INT-05) */
-const DISABLED_REFINE = { ok: false, reason: 'disabled' } as const;
+/** 기본 AI 응답: 꺼짐 (다듬기는 규칙 원문, 상담은 쓸 수 없다는 안내, FR-INT-05) */
+const DISABLED = { ok: false, reason: 'disabled' } as const;
 
-export const test = base.extend<{ blockRefine: undefined }>({
-  blockRefine: [
+/**
+ * 결과 화면에 AI 상담 칸이 있는지: 로컬 e2e 서버는 켜고(playwright.config.ts), 배포 주소는 켰을 때만
+ * E2E_CHAT=true로 알린다 (T8.9 전에는 배포 주소에서 꺼 둔다)
+ */
+export const CHAT_ON = process.env.E2E_BASE_URL === undefined || process.env.E2E_CHAT === 'true';
+
+export const test = base.extend<{ blockAi: undefined }>({
+  blockAi: [
     async ({ context }, use) => {
-      await context.route(`**${REFINE_PATH}`, (route) =>
-        route.fulfill({ status: REFINE_FAILURE_STATUS.disabled, json: DISABLED_REFINE }),
-      );
+      for (const path of [REFINE_PATH, CHAT_PATH]) {
+        await context.route(`**${path}`, (route) =>
+          route.fulfill({ status: REFINE_FAILURE_STATUS.disabled, json: DISABLED }),
+        );
+      }
       await use(undefined);
     },
     { auto: true },

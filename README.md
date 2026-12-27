@@ -270,7 +270,8 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
   - `YEOKSUL_AI_MODEL`: 선택, 기본 `claude-opus-5-6`
   - `NEXT_PUBLIC_` 접두사는 쓰지 않는다 (브라우저로 가지 않게).
   - 공개 주소(Vercel)는 2026-12-27부터 켰다. 요청 수는 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청)과 Console 월 한도 $10으로 막는다 ([T8.6](docs/tasks/T8.6-ai-operations.md)).
-  - e2e는 다듬기 요청을 기본으로 막아 실제 Claude를 부르지 않는다 (`apps/web/e2e/fixtures.ts`).
+  - `YEOKSUL_CHAT_ENABLED=true`: AI 상담(T8.8) 켜기. 위 둘도 있어야 켜진다. 결과 화면은 빌드 때 읽으므로 바꾸면 다시 배포한다. 공개 주소는 T8.9 측정 뒤 켠다 ([T8.8](docs/tasks/T8.8-chat.md#1-켜기)).
+  - e2e는 다듬기·상담 요청을 기본으로 막아 실제 Claude를 부르지 않는다 (`apps/web/e2e/fixtures.ts`). 배포 주소 점검은 상담을 켰을 때만 `E2E_CHAT=true`로 상담 시험을 돈다.
 
 ## 8. 디렉터리 구조
 
@@ -412,7 +413,7 @@ yeoksul/
 - [x] T8.5 쉬운 문장 나머지와 같은 꼴의 운 카드 — 쉬운 모드 '사주를 보는 법', 문단 밑 낱말 풀이, '옛 책은'은 문단에 한 번(뒤는 '옛 풀이로는'), 일지 충·세운↔대운 충을 역할·강약으로 나눔, 라운드 4 재검수 반영 ([기록](docs/tasks/T8.5-easy-sentences.md))
 - [x] T8.6 AI 운영 기반 — Vercel 방화벽 요청 수 규칙(IP당 10분 10요청)으로 공용 제한, nonce 없는 전체 CSP(정적 페이지 유지), 공개 주소 AI 다듬기 켬(배포 주소 주제 50/50 통과), e2e는 다듬기 요청을 기본으로 막음 ([기록](docs/tasks/T8.6-ai-operations.md))
 - [x] T8.7 AI 상담 설계 — 맥락(엔진 요약 줄 + 쉬운 모드 주제 문장, 입력값 없음), 답 형식(갈래 넷, 문장마다 근거 ID), 답 검사(맥락에 없는 용어·한자·숫자·간지), 보내기 전 질문 검사(생년월일·의료·법률·투자), 표본 질문 39개 ([ADR-0005](docs/adr/0005-ai-chat.md), [기록](docs/tasks/T8.7-chat-design.md))
-- [ ] T8.8 AI 상담 서버·화면
+- [x] T8.8 AI 상담 서버·화면 — `/api/chat`(맥락이 결과 화면 글인지 확인, 스트리밍, 답 검사), 결과 화면 'AI 상담' 칸(문장별 근거, 고정·장애 안내, 5질문, 저장 안 함). 공개 주소는 T8.9 측정 뒤까지 끔 ([기록](docs/tasks/T8.8-chat.md))
 - [ ] T8.9 AI 상담 측정
 - [ ] T8.10 M8 통합 검증·회고, v1.1.0
 - [ ] **M8 v1.1**

@@ -26,6 +26,7 @@ import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 import { AppliedSettingsLine } from './applied-settings-line';
 import { BoundaryNotice } from './boundary-notice';
 import { CalcSettingsPanel } from './calc-settings-panel';
+import { ChatSection } from './chat-section';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
 import { InterpretationSection } from './interpretation-section';
@@ -106,6 +107,11 @@ interface SectionContext {
   readonly timeline: LuckTimeline;
 }
 
+/** 주제별 풀이가 쓰는 운 시점 */
+function yearsOf({ now, currentYear, year }: LuckTimeline) {
+  return { now, currentYear, year };
+}
+
 /** 결과 칸 하나 */
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
   const { input, result, analysis, mode, elapsedMs, timeline } = context;
@@ -115,11 +121,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ChartSection result={result} analysis={analysis} mode={mode} />;
     case 'elements':
       return <ElementBars pillars={pillars} profileId={result.options.profileId} mode={mode} />;
-    case 'interpretation': {
-      const { now, currentYear, year } = timeline;
-      const props = { input, result, mode, now, currentYear, year };
-      return <InterpretationSection {...props} />;
-    }
+    case 'interpretation':
+      return <InterpretationSection {...{ input, result, mode, ...yearsOf(timeline) }} />;
     case 'yongsin': {
       const southern = isSouthernBirth(input.place);
       return <YongsinSection {...{ result, analysis, mode, southern }} />;
@@ -132,6 +135,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <SinsalReference analysis={analysis} mode={mode} />;
     case 'share':
       return <ShareSection input={input} result={result} analysis={analysis} />;
+    case 'chat':
+      return <ChatSection {...{ input, result, mode, timeline }} />;
     case 'trace':
       return <TracePanel result={result} elapsedMs={elapsedMs} />;
   }
@@ -147,8 +152,9 @@ function ResultBody(props: {
   mode: ViewMode;
   elapsedMs: number;
   settings: ReactNode;
+  chatEnabled: boolean;
 }) {
-  const { input, result, mode } = props;
+  const { input, result, mode, chatEnabled } = props;
   const timeline = useLuckTimeline(input);
   // 순수 계산이라 렌더 중에 해도 된다 (입력·설정이 바뀔 때만 새 결과가 온다).
   // 표 변형(지장간·12운성·파·양인)은 계산에 쓴 학파 프로파일을 따른다 (T2.6)
@@ -156,7 +162,7 @@ function ResultBody(props: {
     result.pillars,
     getSchoolProfile(result.options.profileId).tableVariants,
   );
-  const sections = resultSectionsOf(mode, { luck: timeline.view !== null });
+  const sections = resultSectionsOf(mode, { luck: timeline.view !== null, chat: chatEnabled });
   const context = { ...props, analysis, timeline };
   return (
     <>
@@ -173,9 +179,10 @@ function ResultBody(props: {
 
 /**
  * 사주 결과 화면: 머리글(입력·적용 설정), 결과 본문(바로가기 줄 바로 아래 전문가 모드의 계산 설정),
- * 입력 고치기. 계산이 실패해도 전문가 모드는 계산 설정을 보인다
+ * 입력 고치기. 계산이 실패해도 전문가 모드는 계산 설정을 보인다.
+ * chatEnabled는 서버가 AI 상담을 켰는지다 (T8.8, 페이지가 서버 환경 변수로 정한다)
  */
-export function SajuResult() {
+export function SajuResult({ chatEnabled = false }: { chatEnabled?: boolean }) {
   const entry = useBirthInputStore((state) => state.entry);
   const mode = useViewModeStore((state) => state.mode);
   const calculation = useBirthInputStore((state) => state.calculation);
@@ -191,7 +198,7 @@ export function SajuResult() {
       </header>
       {outcome.ok ? (
         <ResultBody
-          {...{ mode, elapsedMs, settings }}
+          {...{ mode, elapsedMs, settings, chatEnabled }}
           input={entry.input}
           result={outcome.result}
         />

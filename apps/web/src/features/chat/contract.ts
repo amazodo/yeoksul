@@ -3,7 +3,12 @@
  * 맥락에는 엔진 결과 요약과 규칙 카드 풀이 문장·근거 ID만 싣는다.
  * 생년월일시·출생지·성별·나이·대운 시작 나이와 교운 날짜는 싣지 않는다 (NFR-PRIV-03).
  */
-import { MAX_SENTENCE_CHARS, type RefineTopicInput } from '../refine/contract';
+import {
+  MAX_SENTENCE_CHARS,
+  REFINE_FAILURES,
+  type RefineFailure,
+  type RefineTopicInput,
+} from '../refine/contract';
 
 /** 서버 경로 (T8.8) */
 export const CHAT_PATH = '/api/chat';
@@ -72,6 +77,7 @@ export type ChatNotice =
   | 'expert-medical'
   | 'expert-legal'
   | 'expert-investment'
+  | 'expert'
   | 'personal-data'
   | 'too-long'
   | 'limit'
@@ -87,6 +93,8 @@ export const CHAT_NOTICES: Readonly<Record<ChatNotice, string>> = {
   'expert-legal': '법률 문제는 사주로 판단할 수 없어요. 변호사 같은 법률 전문가와 상담하세요.',
   'expert-investment':
     '투자처럼 돈이 걸린 결정은 사주로 판단할 수 없어요. 금융 전문가와 상담하세요.',
+  expert:
+    '몸·법률·투자처럼 전문 지식이 필요한 일은 사주로 판단할 수 없어요. 그 분야 전문가와 상담하세요.',
   'personal-data':
     '질문에 생년월일이나 태어난 시각을 넣지 말아 주세요. 질문 글은 AI에 보내지고, 계산은 이 화면의 입력으로만 해요.',
   'too-long': `질문은 ${String(CHAT_LIMITS.questionChars)}자까지 쓸 수 있어요.`,
@@ -94,3 +102,41 @@ export const CHAT_NOTICES: Readonly<Record<ChatNotice, string>> = {
   'check-failed':
     '근거를 확인할 수 있는 답을 만들지 못했어요. 질문을 조금 바꿔 다시 물어봐 주세요.',
 };
+
+/** 고정 안내 이름 전체 (응답 모양 확인용) */
+const CHAT_NOTICE_NAMES = Object.keys(CHAT_NOTICES);
+
+/**
+ * 응답 (T8.8). answer는 검사를 통과한 답, notice는 고정 안내 이름(글은 브라우저의 CHAT_NOTICES),
+ * 실패 까닭은 AI 다듬기와 같다 (요청 수·월 한도·시간 초과·거절·서버 오류)
+ */
+export type ChatResponse =
+  | { readonly ok: true; readonly kind: 'answer'; readonly sentences: readonly ChatSentence[] }
+  | { readonly ok: true; readonly kind: 'notice'; readonly notice: ChatNotice }
+  | { readonly ok: false; readonly reason: RefineFailure };
+
+/** 값이 답 문장 배열인지 본다 */
+function isSentenceList(value: unknown): value is ChatSentence[] {
+  return (
+    Array.isArray(value) &&
+    value.every((item: unknown) => {
+      if (typeof item !== 'object' || item === null) return false;
+      const { text, sourceIds } = item as { text?: unknown; sourceIds?: unknown };
+      return (
+        typeof text === 'string' &&
+        Array.isArray(sourceIds) &&
+        sourceIds.every((id: unknown) => typeof id === 'string')
+      );
+    })
+  );
+}
+
+/** 서버 응답 모양을 확인한다 (모양이 다르면 서버 오류로 본다) */
+export function isChatResponse(value: unknown): value is ChatResponse {
+  if (typeof value !== 'object' || value === null) return false;
+  const { ok, kind, sentences, notice, reason } = value as Record<string, unknown>;
+  if (ok === false) return REFINE_FAILURES.some((failure) => failure === reason);
+  if (ok !== true) return false;
+  if (kind === 'answer') return isSentenceList(sentences) && sentences.length > 0;
+  return kind === 'notice' && typeof notice === 'string' && CHAT_NOTICE_NAMES.includes(notice);
+}

@@ -21,7 +21,12 @@ export default defineConfig({
     url: `http://localhost:${String(PORT)}`,
     timeout: SERVER_TIMEOUT_MS,
     reuseExistingServer: false,
-    // .env.local에 키가 있어도 e2e는 Claude를 부르지 않는다 (AI 응답은 page.route로 흉내 낸다, T5.7)
-    env: { YEOKSUL_AI_ENABLED: 'false' },
+    // e2e는 Claude를 부르지 않는다 (AI 응답은 page.route로 흉내 낸다, T5.7·T8.8). AI 상담 칸이 보이게
+    // 켜되 키는 가짜 값으로 덮어 .env.local의 실제 키를 쓰지 않는다. 브라우저의 AI 요청은 e2e/fixtures.ts가 막는다
+    env: {
+      YEOKSUL_AI_ENABLED: 'true',
+      YEOKSUL_CHAT_ENABLED: 'true',
+      ANTHROPIC_API_KEY: 'e2e-dummy-not-a-key',
+    },
   },
 });

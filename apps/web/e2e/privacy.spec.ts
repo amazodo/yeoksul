@@ -5,16 +5,18 @@
  * - 남는 곳: localStorage·sessionStorage·쿠키·IndexedDB·Cache Storage·history.state
  * - 공유 이미지: 캔버스에 그린 글, PNG 메타데이터 덩어리
  * - 브라우저 묶음·화면 HTML: 서버 키와 서버 환경 변수 이름 (NFR-PRIV-05)
+ * - AI 상담(T8.8): 질문 요청 본문의 키 목록과 입력값, 대화가 저장소에 남지 않는지
  */
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
 import { type Page, type Request } from '@playwright/test';
 
+import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_PATH } from '../src/features/refine/contract';
 import { SERVICE_VERSION } from '../src/lib/site';
 
-import { expect, test } from './fixtures';
+import { CHAT_ON, expect, test } from './fixtures';
 import {
   fillBirth,
   fillDateTimeSex,
@@ -32,6 +34,19 @@ const OVERSEAS_ENTRY = { year: '1990', month: '6', day: '15', time: '14:30', sex
 const OVERSEAS_ZONE = 'America/Chicago';
 /** AI 다듬기 요청 본문에 있어도 되는 키 (Q8 결정, NFR-PRIV-03) */
 const REFINE_KEYS = ['cardIds', 'sentences', 'text', 'topic', 'topics'];
+/** AI 상담 요청 본문(첫 질문)의 키: 맥락(엔진 요약 줄·주제 문장)·앞 대화·질문뿐 (ADR-0005 2절) */
+const CHAT_KEYS = [
+  'cardIds',
+  'context',
+  'facts',
+  'history',
+  'id',
+  'question',
+  'sentences',
+  'text',
+  'topic',
+  'topics',
+];
 /** PNG 안에 글을 담을 수 있는 덩어리 */
 const PNG_TEXT_CHUNKS = new Set(['tEXt', 'iTXt', 'zTXt', 'eXIf', 'tIME']);
 /** 브라우저로 가면 안 되는 서버 전용 글: 키 접두어, 서버 환경 변수 이름, AI SDK의 머리글 이름 */
@@ -39,6 +54,9 @@ const SERVER_ONLY = [
   /sk-ant-/,
   /ANTHROPIC_API_KEY/,
   /YEOKSUL_AI_(?:ENABLED|MODEL)/,
+  /YEOKSUL_CHAT_ENABLED/,
+  // 로컬 e2e 서버의 가짜 키 값 (playwright.config.ts): 키 값이 화면으로 가지 않는지 실제 값으로 본다
+  /e2e-dummy-not-a-key/,
   /LOG_LEVEL/,
   /anthropic-version/,
 ];
@@ -234,6 +252,42 @@ test('공유 이미지: 넣기를 고르면 그린 글에 입력값이 있다 (�
   const types = pngChunkTypes(png);
   expect([types[0], types.at(-1)]).toEqual(['IHDR', 'IEND']);
   expect(types.filter((type) => PNG_TEXT_CHUNKS.has(type))).toEqual([]);
+});
+
+test('AI 상담: 질문 요청 본문·주소·저장소에 입력값이 없고, 질문·답은 저장하지 않는다 (T8.8, NFR-PRIV-03)', async ({
+  page,
+}) => {
+  test.skip(!CHAT_ON, '이 배포 주소는 AI 상담을 켜지 않았다');
+  const traffic = recordTraffic(page);
+  await stubRefine(page);
+  const bodies: string[] = [];
+  const answer = '원국을 보면 이 화면의 풀이대로 읽어요.';
+  await page.route(`**${CHAT_PATH}`, async (route) => {
+    bodies.push(route.request().postData() ?? '');
+    const sentences = [{ text: answer, sourceIds: ['engine.pillars'] }];
+    await route.fulfill({ json: { ok: true, kind: 'answer', sentences } });
+  });
+  await page.goto('/');
+  await fillBirth(page);
+  await submitAndRefine(page);
+  const question = '올해 운에서 마음 쓸 점은요?';
+  const section = page.locator('section[data-chat]');
+  await section.getByLabel('질문', { exact: true }).fill(question);
+  await section.getByRole('button', { name: '묻기' }).click();
+  await expect(section.locator('[data-chat-entry="answer"]')).toContainText(answer);
+  expect(bodies).toHaveLength(1);
+  const body = bodies[0] ?? '';
+  expect(body).not.toMatch(DOMESTIC_LEAK);
+  expect(body).toContain(question);
+  expect([...jsonKeys(JSON.parse(body))].sort()).toEqual(CHAT_KEYS);
+  const urls = traffic.requests.map((request) => request.url()).concat(traffic.urls);
+  expect(
+    urls.filter((url) => DOMESTIC_LEAK.test(safeDecode(url)) || url.includes('question')),
+  ).toEqual([]);
+  const stored = JSON.stringify(await storedState(page));
+  expect(stored).not.toMatch(DOMESTIC_LEAK);
+  expect(stored).not.toContain(question);
+  expect(stored).not.toContain(answer);
 });
 
 /** 폴더 아래 모든 파일 */
