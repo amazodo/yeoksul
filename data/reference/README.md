@@ -22,6 +22,7 @@ data/reference/
 ├── ai-panel-2-judgments/   meta.yaml + charts.csv + judgments.csv   AI 모의 검수 2차 블라인드 판정 (T8.2)
 ├── daeun-cases/            meta.yaml + cases.csv + conversions.csv  대운 대조 사례 (T4.2)
 ├── iching-text/            meta.yaml + texts.csv         『역경』 괘사와 효사 (T12.5)
+├── ziwei-charts/           meta.yaml + charts.csv        자미두수 명반 120개 (T14.5)
 └── name-hanja/             meta.yaml + characters.csv    인명용 한자의 음·획수·오행 (T11.5)
 ```
 
@@ -149,10 +150,11 @@ data/reference/
 - 표 `zones`: 시간대 이름, 나라 코드, 대표 도시 위도·경도, 설명(영어), ICU 한국어 일반 이름, 1900년 오프셋. 표 `countries`: 나라 코드와 ICU 한국어 이름. 표 `transitions`: 시간대별 전이 순간·전·후 오프셋·서머타임 보정량(초).
 - 한국(KR)은 4.3 표를 쓰므로 뺀다. 서머타임 보정량을 이듬해 겨울로 추정하는 한계와 1970년 이전 합쳐진 시간대는 `discrepancies`에 적었다.
 
-### 4.11 `iching-text`·`name-hanja` — 확장 분야 (T11.5·T12.5)
+### 4.11 `iching-text`·`ziwei-charts`·`name-hanja` — 확장 분야 (T11.5·T12.5·T14.5)
 
-- 내려받은 원본은 `raw/`에 두고, `pnpm reference:extract:{iching,name-hanja}`가 CSV로 옮긴다. 출처와 이용 조건은 각 `meta.yaml`과 [개발 자료](../../resource/05-dev-data.md)에 있다.
+- 내려받은 원본은 `raw/`에 두고, `pnpm reference:extract:{iching,ziwei,name-hanja}`가 CSV로 옮긴다. 출처와 이용 조건은 각 `meta.yaml`과 [개발 자료](../../resource/05-dev-data.md)에 있다.
 - `iching-text`: 효 풀이 표의 길흉의 말이 원문과 같은지 `packages/knowledge/src/iching.test.ts`가 확인한다.
+- `ziwei-charts`: `packages/engine/src/ziwei/charts.test.ts`가 명반을 견준다. 다른 곳의 갈래와 수가 바뀌면 시험이 실패한다.
 - `name-hanja`: `pnpm name-hanja:generate`가 이 표로 `packages/knowledge/src/generated/name-hanja.ts`를 만든다.
 
 ## 5. 원칙

@@ -40,7 +40,7 @@ async function overflowingPalaces(page: Page): Promise<(string | null)[]> {
     );
 }
 
-test('명반과 명궁 풀이가 나오고, 전문가 모드는 한자를 붙인다. 점수 없음, 360px 넘침 없음', async ({
+test('명반과 명궁 풀이가 나오고, 전문가 모드는 한자를 붙인다. 점수와 참고, 360px 넘침 없음', async ({
   page,
 }) => {
   await openZiwei(page);
@@ -55,7 +55,9 @@ test('명반과 명궁 풀이가 나오고, 전문가 모드는 한자를 붙인
   await expect(life.locator('[data-star]')).toHaveText(['자미', '천상']);
   await expect(page.locator('[data-transform]')).toHaveCount(4);
   await openAllDetails(page);
-  expect(await page.locator('main').innerText()).not.toMatch(/\d+\s?점|\d+%/);
+  await expect(page.locator('[data-fortune-score]')).toContainText(/\d+점/);
+  await expect(page.locator('[data-ziwei-area]')).toHaveCount(3);
+  await expect(page.locator('[data-score-basis]')).toContainText('이 서비스가 정한 기준');
   expect(await overflowingPalaces(page)).toEqual([]);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await switchMode(page, '전문가 모드');

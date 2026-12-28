@@ -50,7 +50,7 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     titleId: 'ziwei-title',
     title: ZIWEI_TITLE,
     description:
-      '음력 생일과 태어난 시로 열두 자리에 별을 놓아 나를 보는 자리를 읽어요. 사주와는 다른 옛 방법이에요. 태어난 시각을 알아야 볼 수 있어요.',
+      '음력 생일과 태어난 시로 열두 자리에 별을 놓아 나와 재물, 일, 바깥 활동을 읽어요. 사주와는 다른 옛 방법이에요. 태어난 시각을 알아야 볼 수 있어요.',
     buttonLabel: '자미두수 보기',
     path: ZIWEI_PATH,
     load: loadZiweiScreen,

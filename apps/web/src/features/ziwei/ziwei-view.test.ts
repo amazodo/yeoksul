@@ -1,6 +1,8 @@
 import { calculateSaju, type BirthInput, type ZiweiChart } from '@yeoksul/engine';
+import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
+import { ZIWEI_SUMMARIES, ziweiReferenceOf, ziweiReportOf } from './ziwei-report';
 import {
   bodyReadingOf,
   bureauLabel,
@@ -12,7 +14,6 @@ import {
   ziweiBirthLabel,
   ziweiBirthNotes,
   ziweiChartFrom,
-  ziweiEvidenceOf,
 } from './ziwei-view';
 
 /** 서울 종로에서 태어난 사람의 계산 결과. 시각이 null이면 모름 */
@@ -97,9 +98,28 @@ describe('자미두수 화면의 재료', () => {
     ]);
   });
 
-  it('근거 카드는 모두 『자미두수전서』를 댄다', () => {
-    const cards = ziweiEvidenceOf(SAMPLE.chart, 'expert');
+  it('참고의 근거 카드는 모두 『자미두수전서』를 대고, 셈한 내역이 점수와 맞는다', () => {
+    const report = ziweiReportOf(SAMPLE.chart);
+    const { basis, cards, notes } = ziweiReferenceOf(SAMPLE.chart, report);
     expect(cards).toHaveLength(8);
     for (const card of cards) expect(card.citations).toContain('DV-D59');
+    expect(basis).toContain('이 서비스가 정한 기준');
+    expect(notes.map((note) => note.title)).toContain('넣은 별과 뺀 별');
+    const total = report.parts.reduce((sum, part) => sum + part.points, 60);
+    expect(report.result.score).toBe(total);
+    expect(report.good.length + report.care.length).toBe(report.parts.length);
+  });
+
+  it('화면의 문장에 금지 표현이 없고, 세 자리의 풀이가 늘 나온다', () => {
+    const texts = new Set(Object.values(ZIWEI_SUMMARIES));
+    for (let year = 1960; year < 2020; year += 1) {
+      const { chart } = chartOf(year, (year % 12) + 1, (year % 27) + 1, year % 23);
+      const report = ziweiReportOf(chart);
+      expect(report.areas.map((area) => area.id)).toEqual(['wealth', 'career', 'travel']);
+      for (const { text } of [...report.areas, ...report.good, ...report.care]) texts.add(text);
+      const { basis, notes } = ziweiReferenceOf(chart, report);
+      for (const text of [basis ?? '', ...notes.map((note) => note.text)]) texts.add(text);
+    }
+    for (const text of texts) expect(checkSentence(text), text).toEqual([]);
   });
 });

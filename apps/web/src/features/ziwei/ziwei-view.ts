@@ -27,8 +27,6 @@ import {
 } from '@yeoksul/knowledge';
 import { getZiweiRows, listZiweiCards } from '@yeoksul/knowledge/ziwei';
 
-import { evidenceCardsOf, type EvidenceCard } from '@/features/saju/interpretation-view';
-
 const TABLES: ZiweiTables = {
   palaces: getZiweiRows('ziwei-palaces'),
   stars: getZiweiRows('ziwei-stars'),
@@ -36,7 +34,6 @@ const TABLES: ZiweiTables = {
   nayin: getZiweiRows('nayin'),
 };
 const CARDS = listZiweiCards();
-const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
 
 /** 화면 머리의 안내 */
 export const ZIWEI_CAUTION =
@@ -205,11 +202,6 @@ export function bodyReadingOf(chart: ZiweiChart, mode: InterpretationMode) {
   return { palace: found.palace, point: readZiweiNote(CARDS, 'body', mode) };
 }
 
-/** 별 하나로 정하지 않는다는 안내 */
-export function methodPointOf(mode: InterpretationMode): ZiweiPoint {
-  return readZiweiNote(CARDS, 'method', mode);
-}
-
 /** 명궁이 아닌 열한 자리 */
 export function otherPalacesOf(chart: ZiweiChart): PlacedPalace[] {
   return chart.palaces.filter(({ palace }) => palace.id !== 'ming');
@@ -223,23 +215,6 @@ export function palaceKeywordsOf(palace: PlacedPalace, mode: InterpretationMode)
 /** 주성이 있는 자리인지 */
 export function hasMajorStar(palace: PlacedPalace): boolean {
   return majorStarsOf(palace).length > 0;
-}
-
-/** 화면에 나온 풀이의 근거 카드 */
-export function ziweiEvidenceOf(chart: ZiweiChart, mode: InterpretationMode): EvidenceCard[] {
-  const life = lifeReadingOf(chart, mode);
-  const points = [
-    ...life.majors,
-    ...(life.empty === null ? [] : [life.empty.point]),
-    ...life.helpers,
-    ...transformReadingsOf(chart, mode).map(({ point }) => point),
-    bodyReadingOf(chart, mode).point,
-    methodPointOf(mode),
-  ];
-  return evidenceCardsOf(
-    points.map((point) => point.cardId),
-    CARD_BY_ID,
-  );
 }
 
 /** 명반 그림에서 지지마다의 칸 (4×4의 바깥 열두 칸) */

@@ -1,6 +1,6 @@
 /**
  * 자미두수 명반 (T14.2, FR-ZW-02~03): 명궁과 신궁, 오행국, 열두 궁의 별과 사화를 『자미두수전서』 권2의
- * 규칙대로 놓는다. 표는 '@yeoksul/knowledge/ziwei'에서 받아 넘긴다. 점수와 길흉은 내지 않는다.
+ * 규칙대로 놓는다. 표는 '@yeoksul/knowledge/ziwei'에서 받아 넘긴다. 점수는 score.ts가 낸다.
  */
 import {
   BRANCHES,

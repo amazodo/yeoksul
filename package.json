@@ -23,6 +23,7 @@
     "reference:collect:timezone": "pnpm --filter @yeoksul/knowledge reference:collect:timezone",
     "reference:collect:places": "pnpm --filter @yeoksul/knowledge reference:collect:places",
     "reference:extract:iching": "pnpm --filter @yeoksul/knowledge reference:extract:iching",
+    "reference:extract:ziwei": "pnpm --filter @yeoksul/knowledge reference:extract:ziwei",
     "reference:extract:name-hanja": "pnpm --filter @yeoksul/knowledge reference:extract:name-hanja",
     "solar-terms:generate": "pnpm --filter @yeoksul/knowledge solar-terms:generate",
     "solar-terms:check": "pnpm --filter @yeoksul/knowledge solar-terms:check",

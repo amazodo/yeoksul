@@ -1,15 +1,14 @@
 import type { ZiweiChart, ZiweiPoint } from '@yeoksul/engine';
 
-import { EvidenceList } from '@/components/saju/interpretation-topic';
+import { ScoreBox } from '@/components/fortune/score-box';
+import { ZIWEI_SUMMARIES, type ZiweiFactor, type ZiweiReport } from '@/features/ziwei/ziwei-report';
 import {
   bodyReadingOf,
   hasMajorStar,
   lifeReadingOf,
-  methodPointOf,
   otherPalacesOf,
   palaceKeywordsOf,
   transformReadingsOf,
-  ziweiEvidenceOf,
 } from '@/features/ziwei/ziwei-view';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -107,18 +106,57 @@ export function OtherPalaces({ chart, mode }: ReadingProps) {
   );
 }
 
-/** 읽는 법과 근거 (FR-ZW-06) */
-export function ZiweiEvidence({ chart, mode }: ReadingProps) {
-  const method = methodPointOf(mode);
+/** 힘이 되는 것이나 살필 것의 목록 */
+function FactorList(props: {
+  kind: 'good' | 'care';
+  title: string;
+  factors: readonly ZiweiFactor[];
+}) {
+  const { kind, title, factors } = props;
+  if (factors.length === 0) return null;
   return (
-    <div className="space-y-3 text-sm leading-relaxed">
-      <p data-ziwei-point={method.cardId}>{method.text}</p>
-      <details>
-        <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
-        <div className="pt-2">
-          <EvidenceList cards={ziweiEvidenceOf(chart, mode)} showIds={mode === 'expert'} />
-        </div>
-      </details>
+    <div className="space-y-1" data-ziwei-factors={kind}>
+      <h3 className="font-semibold">{title}</h3>
+      <ul className="list-disc space-y-1 pl-5">
+        {factors.map(({ theme, text }) => (
+          <li key={`${theme}-${text}`}>
+            <span className="font-semibold">{theme}</span> {text}
+          </li>
+        ))}
+      </ul>
     </div>
+  );
+}
+
+/** 점수와 종합 풀이 (FR-ZW-08) */
+export function ZiweiSummary({ report }: { report: ZiweiReport }) {
+  return (
+    <div className="space-y-4 text-sm leading-relaxed">
+      <ScoreBox
+        titleId="ziwei-score-title"
+        title="내 명반의 점수"
+        result={report.result}
+        note={ZIWEI_SUMMARIES[report.result.grade]}
+      />
+      <FactorList kind="good" title="힘이 되는 것" factors={report.good} />
+      <FactorList kind="care" title="살필 것" factors={report.care} />
+    </div>
+  );
+}
+
+/** 재물, 일, 바깥 활동의 흐름 (FR-ZW-08) */
+export function AreaSection({ report }: { report: ZiweiReport }) {
+  return (
+    <section aria-labelledby="ziwei-area-title" className="space-y-3 text-sm leading-relaxed">
+      <h2 id="ziwei-area-title" className="text-base font-semibold">
+        재물, 일, 바깥 활동
+      </h2>
+      {report.areas.map(({ id, title, text }) => (
+        <div key={id} className="space-y-0.5" data-ziwei-area={id}>
+          <h3 className="font-semibold">{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </section>
   );
 }

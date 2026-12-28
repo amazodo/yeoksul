@@ -154,7 +154,7 @@
 
 | ID | 저장소 | 분야 | 확인한 내용 | 쓸 곳 | 라이선스 |
 | --- | --- | --- | --- | --- | --- |
-| DV-D54 | [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) | 기문둔갑·자미두수·사주 | 계산을 Python 코드로 나누고 규칙마다 원전 구절을 댄다. 자미두수는 iztro 2.6.2의 명반 120개와 대조하고, 기문둔갑은 『遁甲演義』의 예와 맞춘다 | 두 분야를 만들 때 계산 대조 | MIT |
+| DV-D54 | [FANzR-arch/Numerologist_skills](https://github.com/FANzR-arch/Numerologist_skills) | 기문둔갑·자미두수·사주 | 계산을 Python 코드로 나누고 규칙마다 원전 구절을 댄다. 자미두수는 iztro 2.6.2의 명반 120개와 대조하고(2026-12-28에 받아 `data/reference/ziwei-charts/`에 둠), 기문둔갑은 『遁甲演義』의 예와 맞춘다 | 두 분야를 만들 때 계산 대조 | MIT |
 | DV-D55 | [jinchenma94/bazi-skill](https://github.com/jinchenma94/bazi-skill) | 사주 | 사주 배반 코드와 고전 아홉 권의 요약. 요약에 권·편 위치와 원문이 없다 | 없음 (이미 더 나은 자료가 있음) | MIT |
 | DV-D56 | [Ming-H/yinyuan-skills](https://github.com/Ming-H/yinyuan-skills) | 궁합·월하노인 | 점수와 등급으로 말하는 궁합. 띠·납음을 넣고 항목별 비중을 정했지만 출처가 하나도 없다. 점괘 100개는 이름·질문·날짜로 고른다 | 없음. 점수·띠·납음을 쓰지 않기로 한 우리 결정(G3, FR-GH-08)과 반대 | **없음** — 글과 코드를 가져올 수 없음 |
 | DV-D57 | [xr843/Master-skill](https://github.com/xr843/Master-skill) | 불교 경전 | 인용문을 경전 DB와 대조해 '찾음·비슷함·일부·못 찾음·확인 불가'로 나누고, 찾은 것만 따옴표로 쓴다 | 고전 인용을 검사하는 방법 | 코드 MIT, 인물 자료 CC BY-NC-SA 4.0, 프롬프트 CC BY 4.0 |

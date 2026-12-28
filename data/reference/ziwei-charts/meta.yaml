@@ -1,0 +1,52 @@
+# 자미두수 명반 대조 (T14.5에서 추출)
+kind: referenceDataset
+id: ziwei-charts
+title: 자미두수 명반 120개
+purpose: '우리 명반(명궁·신궁·오행국·별 스물넷·사화)을 따로 만든 프로그램의 명반과 대조한다 (FR-ZW-03)'
+status: collected
+collection:
+  method: download
+  procedure: '공개 저장소 FANzR-arch/Numerologist_skills의 ziwei-doushu/scripts/tests/fixtures/iztro_cases.json을 내려받아 raw/에 둔다. iztro 2.6.2의 출력에서 우리가 놓는 것만 우리 이름으로 바꾼다. iztro의 地空은 우리의 天空이다.'
+  script: packages/knowledge/scripts/reference/extract-ziwei-charts.ts
+  collectedAt: 2026-12-28
+coverage: '1901~2099년 출생 120개 (23시 출생 없음). 우리 음력 표의 범위(1908~2050년)에 드는 것은 88개'
+license: 'MIT (DV-D54, © 2026 FANzR-arch)'
+tables:
+  - name: charts
+    description: '명반 하나에 한 행'
+    columns:
+      - { name: id, type: text, description: '원본의 차례' }
+      - {
+          name: birth,
+          type: local-datetime,
+          description: '태어난 날짜와 시각 (시각은 그대로 시로 바꾼다)',
+        }
+      - { name: lunar, type: text, description: '음력 날짜. 윤달은 달 앞에 L' }
+      - { name: life, type: text, description: '명궁의 지지' }
+      - { name: body, type: text, description: '신궁의 지지' }
+      - { name: bureau, type: text, description: '오행국 (원본 표기)' }
+      - { name: stars, type: text, description: '별:지지, 우리 별 표의 차례' }
+      - { name: transforms, type: text, description: '사화:별, 화록·화권·화과·화기 차례' }
+sources:
+  - { id: DV-D54, locator: 'ziwei-doushu/scripts/tests/fixtures/iztro_cases.json' }
+discrepancies:
+  - description: '윤달 출생의 명궁과 신궁: iztro는 15일까지 이달, 16일부터 다음 달로 센다. 『자미두수전서』 「安身命例」는 윤달이면 다음 달로 센다.'
+    resolution: '우리는 책을 따른다. 1~15일 출생 15개가 다르다.'
+    sources: [DV-D54, DV-D59]
+  - description: '윤달 출생의 좌보와 우필: iztro는 16일부터 다음 달로 센다. 책에는 말이 없다.'
+    resolution: '우리는 태어난 달로 센다. 16일 뒤에 태어난 7개가 다르다.'
+    sources: [DV-D54, DV-D59]
+  - description: '壬년의 화과: iztro는 左輔, 책은 天府이다.'
+    resolution: '우리는 책을 따른다. 4개가 다르다.'
+    sources: [DV-D54, DV-D59]
+  - description: '2017-08-16의 음력: iztro는 중국 음력으로 윤6월 25일, 한국 음력은 6월 25일이다 (2017년 윤달은 한국 5월, 중국 6월).'
+    resolution: '우리는 한국천문연구원의 음력을 따른다. 1개가 다르다.'
+    sources: [DV-D54, DV-D01]
+files:
+  - {
+      path: charts.csv,
+      table: charts,
+      rows: 120,
+      sha256: ab70d103863837a24dc557cf1c59e75d9f6386e9e99f90dd4118e131c7e5d7f8,
+    }
+note: 원본 iztro_cases.json (sha256 5fa334e3a8ab6ea9a5321f2f1de5e889ec331c707e83764e6c2c709ea8563192). 원본은 raw/에 두고 커밋하지 않는다. 원본에는 별의 밝기와 대한도 있으나 쓰지 않아 옮기지 않았다.

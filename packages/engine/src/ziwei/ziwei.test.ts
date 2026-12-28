@@ -16,6 +16,7 @@ import {
   type ZiweiTables,
 } from './chart';
 import { readZiweiNote, readZiweiStar, readZiweiTransform } from './reading';
+import { scoreZiwei } from './score';
 
 const TABLES: ZiweiTables = {
   palaces: getZiweiRows('ziwei-palaces'),
@@ -167,6 +168,21 @@ describe('별의 자리', () => {
     const stars = ziweiChartOf(birthOf({}), TABLES).palaces.flatMap((item) => item.stars);
     const transformOf = (id: ZiweiStar) => stars.find(({ star }) => star.id === id)?.transform;
     expect([transformOf('yeomjeong'), transformOf('taeyang')]).toEqual(['nok', 'gi']);
+  });
+});
+
+describe('점수', () => {
+  it('갑자년 정월 초하루 자시를 손으로 센 것과 같다', () => {
+    // 명궁 寅: 녹존 +8, 천마 +8. 재백궁 戌: 문창 +4, 우필 +4. 관록궁 午: 태양 화기 -4. 천이궁 申: 없음
+    const { result, parts } = scoreZiwei(ziweiChartOf(birthOf({}), TABLES));
+    expect(result).toEqual({ score: 80, grade: 'good' });
+    expect(parts.map(({ palace, star, points }) => `${palace} ${star} ${String(points)}`)).toEqual([
+      'ming nokjon 8',
+      'ming cheonma 8',
+      'wealth munchang 4',
+      'wealth ubil 4',
+      'career taeyang -4',
+    ]);
   });
 });
 
