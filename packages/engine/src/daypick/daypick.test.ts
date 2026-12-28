@@ -1,17 +1,13 @@
 /**
  * 날 고르기 엔진 (T13.2·T13.3): 원문 목록과의 대조, 엔진의 합·충·형·해 표와의 대조, 절이 드는 날, 손 없는 날, 문장.
  */
-import {
-  BRANCHES,
-  DAY_ACTIVITIES,
-  DAY_GROUPS,
-  type Branch,
-  type DayStar,
-} from '@yeoksul/knowledge';
+import { BRANCHES, DAY_ACTIVITIES, DAY_NOTES, type Branch, type DayStar } from '@yeoksul/knowledge';
 import { getDaypickRows, listDaypickCards } from '@yeoksul/knowledge/daypick';
+import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
 import { nextJeolAfter } from '../calendar/solar-terms';
+import { FORTUNE_GRADES } from '../fortune/score';
 import { branchRelationsOf, halfCombinationOf } from '../ganji/relations';
 import { sexagenaryCycle } from '../ganji/sexagenary';
 import {
@@ -22,12 +18,17 @@ import {
   pickDaysOfMonth,
   type DaypickTables,
 } from './days';
-import { readDayGroup, readDayItem, readSonless } from './reading';
+import { explainDay } from './explain';
+import { readDayItem, readDayNote } from './reading';
+import { scoreDay } from './score';
 
 const TABLES: DaypickTables = {
   officers: getDaypickRows('day-officers'),
   stars: getDaypickRows('day-stars'),
   activities: getDaypickRows('day-activities'),
+  gods: getDaypickRows('day-gods'),
+  words: getDaypickRows('day-words'),
+  wishes: getDaypickRows('day-wishes'),
 };
 const CARDS = listDaypickCards();
 const CYCLE = sexagenaryCycle();
@@ -48,7 +49,25 @@ const BUJANG_LISTS = [
   '壬寅壬辰辛丑辛卯辛巳庚寅庚辰己丑己卯己巳丁丑丁卯丁巳',
   '辛丑辛卯庚子庚寅庚辰己丑己卯丁丑丁卯丙子丙寅丙辰',
 ];
-/** 여러 해: 갈래가 고루 나오는지 볼 범위 */
+/** 2030년 12월 1~18일의 황도·흑도 (DV-D81) */
+const DATEDB_NAMES = [
+  ...['청룡', '명당', '천형', '주작', '금궤', '대덕'],
+  ...[
+    '금궤',
+    '대덕',
+    '백호',
+    '옥당',
+    '천뢰',
+    '현무',
+    '사명',
+    '구진',
+    '청룡',
+    '명당',
+    '천형',
+    '주작',
+  ],
+];
+/** 여러 해: 등급이 고루 나오는지 볼 범위 */
 const SAMPLE_YEARS = [2026, 2027, 2028];
 
 /** 그달에 그 신살이 드는 간지 */
@@ -112,6 +131,16 @@ describe('날의 신살 (T13.1·T13.2)', () => {
   });
 });
 
+describe('황도와 흑도 (T13.5)', () => {
+  it('2030년 12월의 이름이 자료(DV-D81)와 같다. 대설(7일)에 새 달로 넘어간다', () => {
+    const names = Array.from(
+      { length: 18 },
+      (_, index) => calendarDayOf({ year: 2030, month: 12, day: index + 1 }, TABLES).god.korean,
+    );
+    expect(names).toEqual(DATEDB_NAMES);
+  });
+});
+
 describe('달력 (T13.2)', () => {
   it('절이 드는 날은 하루 모두 새 달로 세어 건제 이름이 앞날과 같다', () => {
     let cursor = { epochMilliseconds: Date.UTC(2026, 0, 1) };
@@ -151,18 +180,45 @@ describe('달력 (T13.2)', () => {
 });
 
 describe('할 일에 견주기 (T13.2·T13.3)', () => {
-  it('모든 할 일에서 갈래 넷이 모두 나오고, 갈래가 까닭과 맞는다', () => {
+  it('모든 할 일에서 좋은 날부터 아주 나쁜 날까지 나오고, 좋은 날이 너무 많지 않다', () => {
     for (const activity of DAY_ACTIVITIES) {
-      const days = sampleDays(activity);
-      expect(new Set(days.map((day) => day.group)), activity).toEqual(new Set(DAY_GROUPS));
-      for (const { good, avoid, group } of days) {
-        expect(good.length > 0, group).toBe(group === 'good' || group === 'mixed');
-        expect(avoid.length > 0, group).toBe(group === 'avoid' || group === 'mixed');
+      const grades = sampleDays(activity).map(
+        (day) => scoreDay(day, activity, TABLES).result.grade,
+      );
+      const share = (names: readonly string[]) =>
+        grades.filter((grade) => names.includes(grade)).length / grades.length;
+      expect(new Set(grades), activity).toEqual(new Set(FORTUNE_GRADES));
+      expect(share(['great', 'good']), activity).toBeGreaterThan(0.15);
+      expect(share(['great', 'good']), activity).toBeLessThan(0.55);
+    }
+  });
+
+  it('모든 날의 풀이에 제목과 두 문장 넘는 말이 있고, 금지 표현이 없다', () => {
+    for (const activity of DAY_ACTIVITIES) {
+      const texts = sampleDays(activity).map((day) => {
+        const { score } = scoreDay(day, activity, TABLES).result;
+        return explainDay(day, activity, score, TABLES);
+      });
+      for (const text of new Set(texts.map((item) => item.text))) {
+        expect(text.split('. ').length, text).toBeGreaterThan(1);
+        expect(checkSentence(text), text).toEqual([]);
       }
     }
   });
 
-  it('평일·수일·월파는 다섯 할 일 모두에서 꺼린다', () => {
+  it('손으로 셈한 하루: 2027-01-06 혼인은 천덕합·월덕합·삼합(+30), 흑도(-5), 손 없는 날(+5)이라 90점', () => {
+    const date = { year: 2027, month: 1, day: 6 };
+    const day = pickDay(calendarDayOf(date, TABLES), 'marriage', TABLES);
+    expect([day.good, day.avoid]).toEqual([['cheondeokhap', 'woldeokhap', 'samhap'], []]);
+    const { result, extras } = scoreDay(day, 'marriage', TABLES);
+    expect(extras).toEqual(['dark', 'sonless']);
+    expect(result).toEqual({ score: 90, grade: 'great' });
+    const { headline, text } = explainDay(day, 'marriage', result.score, TABLES);
+    expect(headline).toBe('하늘의 덕과 손잡은 날');
+    expect(text).toMatch(/^좋은 까닭이 세 가지나 겹쳤어요\. .* 게다가 .*손 없는 날/u);
+  });
+
+  it('평일·수일·월파는 모든 할 일에서 꺼린다', () => {
     for (const activity of DAY_ACTIVITIES) {
       const row = TABLES.activities.find((item) => item.id === activity);
       expect(row?.avoid).toEqual(expect.arrayContaining(['pyeong', 'su', 'wolpa']));
@@ -170,22 +226,24 @@ describe('할 일에 견주기 (T13.2·T13.3)', () => {
     }
   });
 
-  it('표에 쓴 모든 까닭과 갈래, 손 없는 날에 카드가 한 장씩 있고 남는 카드가 없다', () => {
+  it('표에 쓴 모든 까닭과 방법의 설명에 카드가 한 장씩 있고 남는 카드가 없다', () => {
     const items = new Set(TABLES.activities.flatMap(({ good, avoid }) => [...good, ...avoid]));
     const used = [
-      ...[...items].map((item) => readDayItem(CARDS, item, 'easy').cardId),
-      ...DAY_GROUPS.map((group) => readDayGroup(CARDS, group, 'expert').cardId),
-      readSonless(CARDS, 'easy').cardId,
+      ...[...items].map((item) => readDayItem(CARDS, item).cardId),
+      ...DAY_NOTES.map((note) => readDayNote(CARDS, note).cardId),
     ];
     expect(new Set(used).size).toBe(used.length);
     expect(used.sort()).toEqual(CARDS.map((card) => card.id).sort());
   });
 
-  it('같은 날도 할 일에 따라 갈래가 다르다', () => {
-    const differing = sampleDays('marriage').filter(
-      (day) =>
-        new Set(DAY_ACTIVITIES.map((activity) => pickDay(day, activity, TABLES).group)).size > 1,
-    );
+  it('같은 날도 할 일에 따라 점수가 다르다', () => {
+    const scoresOf = (date: Parameters<typeof calendarDayOf>[0]) =>
+      DAY_ACTIVITIES.map(
+        (activity) =>
+          scoreDay(pickDay(calendarDayOf(date, TABLES), activity, TABLES), activity, TABLES).result
+            .score,
+      );
+    const differing = sampleDays('marriage').filter((day) => new Set(scoresOf(day.date)).size > 1);
     expect(differing.length).toBeGreaterThan(0);
   });
 });

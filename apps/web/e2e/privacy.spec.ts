@@ -437,7 +437,7 @@ test('날 고르기: 고른 할 일과 달이 요청·주소·저장소에 없�
   const visited = traffic.urls.length;
   await page.getByText('이사', { exact: true }).click();
   await page.getByRole('button', { name: '다음 달' }).click();
-  await expect(page.locator('[data-activity="moving"] [data-sonless]').first()).toBeAttached();
+  await expect(page.locator('[data-activity="moving"] [data-day-picks]')).toBeAttached();
   await expect(page).toHaveURL(/\/days$/);
   expect(traffic.urls.length).toBe(visited);
   expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);

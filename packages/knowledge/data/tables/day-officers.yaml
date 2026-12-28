@@ -2,19 +2,55 @@
 kind: table
 id: day-officers
 title: 건제십이신
-description: '그달의 지지(월건)와 같은 지지의 날이 建이고, 다음 날부터 除·滿·平·定·執·破·危·成·收·開·閉 차례로 돈다. 절이 드는 날은 새 달의 월건으로 세므로 앞날과 같은 이름이 한 번 더 온다(交節則疊兩值日).'
+description: '그달의 지지(월건)와 같은 지지의 날이 建이고, 다음 날부터 除·滿·平·定·執·破·危·成·收·開·閉 차례로 돈다. text는 할 일의 까닭에 들지 않을 때 쓰는 말로, 이름의 뜻을 바탕으로 이 서비스가 썼다. 절이 드는 날은 새 달의 월건으로 세므로 앞날과 같은 이름이 한 번 더 온다(交節則疊兩值日).'
 sources:
   - { id: DV-D66, locator: '卷四 「建除十二神」 正月建寅則寅為建' }
 rows:
-  - { id: geon, korean: 건, hanja: 建 }
-  - { id: je, korean: 제, hanja: 除 }
-  - { id: man, korean: 만, hanja: 滿 }
-  - { id: pyeong, korean: 평, hanja: 平 }
-  - { id: jeong, korean: 정, hanja: 定 }
-  - { id: jip, korean: 집, hanja: 執 }
-  - { id: pa, korean: 파, hanja: 破 }
-  - { id: wi, korean: 위, hanja: 危 }
-  - { id: seong, korean: 성, hanja: 成 }
-  - { id: su, korean: 수, hanja: 收 }
-  - { id: gae, korean: 개, hanja: 開 }
-  - { id: pye, korean: 폐, hanja: 閉 }
+  - id: geon
+    korean: 건
+    hanja: 建
+    text: '기운이 막 일어서는 날이라 힘은 넘치는데 서두르기 쉬워요. 일정을 조금 느슨하게 잡으면 좋아요.'
+  - id: je
+    korean: 제
+    hanja: 除
+    text: '묵은 것을 털어 내는 날이에요. 미뤄 둔 정리를 함께 끝내면 한결 홀가분해요.'
+  - id: man
+    korean: 만
+    hanja: 滿
+    text: '가득 차는 날이라 분위기가 넉넉해요. 욕심만 조금 덜면 딱 좋아요.'
+  - id: pyeong
+    korean: 평
+    hanja: 平
+    text: '판판하게 고르는 날이에요. 큰일보다 소소한 일을 하기에 좋아요.'
+  - id: jeong
+    korean: 정
+    hanja: 定
+    text: '자리가 잡히는 날이에요. 마음을 정하고 약속을 굳히기에 차분해요.'
+  - id: jip
+    korean: 집
+    hanja: 執
+    text: '꽉 붙잡는 날이에요. 새로 벌이기보다 쥐고 있던 일을 야무지게 마무리하는 쪽이 어울려요.'
+  - id: pa
+    korean: 파
+    hanja: 破
+    text: '부딪쳐 깨지는 자리라, 낡은 것을 치우는 일에나 어울려요.'
+  - id: wi
+    korean: 위
+    hanja: 危
+    text: '높은 곳에 선 듯 조심스러운 날이에요. 서두르지 말고 하나씩 확인하며 움직이면 좋아요.'
+  - id: seong
+    korean: 성
+    hanja: 成
+    text: '하던 일이 이루어지는 날이에요. 시작한 일에 매듭을 짓기 좋아요.'
+  - id: su
+    korean: 수
+    hanja: 收
+    text: '거두어들이는 날이에요. 벌이기보다 모으고 정리하는 쪽이 어울려요.'
+  - id: gae
+    korean: 개
+    hanja: 開
+    text: '문이 활짝 열리는 날이에요. 사람을 만나고 소식을 알리기 좋아요.'
+  - id: pye
+    korean: 폐
+    hanja: 閉
+    text: '문을 닫고 안을 다지는 날이에요. 조용히 준비하기에 좋아요.'

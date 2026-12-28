@@ -68,7 +68,7 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     titleId: 'daypick-title',
     title: DAYPICK_TITLE,
     description:
-      '혼인, 이사, 개업, 계약, 먼 길에 옛 달력 책이 좋다고 본 날과 꺼린 날을 까닭과 함께 봐요. 생년월일은 쓰지 않아요.',
+      '혼인, 이사, 개업, 계약, 먼 길, 출산에 어울리는 날을 골라 왜 좋은지 풀어 드려요. 생년월일은 쓰지 않아요.',
     buttonLabel: '날 고르기 보기',
     path: DAYPICK_PATH,
     load: loadDaypickScreen,

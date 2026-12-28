@@ -1,5 +1,5 @@
 /**
- * 날 고르기 카드 조건이 쓰는 사실 (T13.3, FR-DP-03~05). 값은 엔진의 dayFacts가 채운다.
+ * 날 고르기 카드 조건이 쓰는 사실 (T13.3, FR-DP-03~05). 값은 엔진이 채운다.
  */
 import type { RuleFactSpec } from './rule-facts';
 
@@ -64,6 +64,8 @@ export const DAY_STARS = [
   'gwigi',
   'haeil',
   'sail',
+  'ikhu',
+  'sokse',
 ] as const;
 export type DayStar = (typeof DAY_STARS)[number];
 
@@ -72,21 +74,42 @@ export const DAY_ITEMS = [...DAY_STARS, ...DAY_OFFICERS] as const;
 export type DayItem = (typeof DAY_ITEMS)[number];
 
 /** 할 일 */
-export const DAY_ACTIVITIES = ['marriage', 'moving', 'opening', 'contract', 'travel'] as const;
+export const DAY_ACTIVITIES = [
+  'marriage',
+  'moving',
+  'opening',
+  'contract',
+  'travel',
+  'birth',
+] as const;
 export type DayActivity = (typeof DAY_ACTIVITIES)[number];
 
-/** 날의 갈래. good: 좋은 까닭만, plain: 까닭 없음, mixed: 둘 다, avoid: 꺼리는 까닭만 */
-export const DAY_GROUPS = ['good', 'plain', 'mixed', 'avoid'] as const;
-export type DayGroup = (typeof DAY_GROUPS)[number];
+/** 황도와 흑도의 열두 신, 청룡부터 (day-gods 표의 차례, T13.5) */
+export const DAY_GODS = [
+  'cheongnyong',
+  'myeongdang',
+  'cheonhyeong',
+  'jujak',
+  'geumgwe',
+  'daedeok',
+  'baekho',
+  'okdang',
+  'cheonroe',
+  'hyeonmu',
+  'samyeong',
+  'gujin',
+] as const;
+export type DayGod = (typeof DAY_GODS)[number];
 
-/** 날 사실 값 (엔진의 dayFacts가 채운다) */
-export type DaypickFacts = Readonly<
-  Record<'day.item', DayItem> & Record<'day.group', DayGroup> & Record<'day.sonless', boolean>
->;
+/** 참고 칸에 적는 설명 (T13.5) */
+export const DAY_NOTES = ['weigh', 'free', 'gods', 'birth', 'sonless'] as const;
+export type DayNote = (typeof DAY_NOTES)[number];
+
+/** 날 사실 값. 카드를 고를 때 엔진이 하나씩 채운다 */
+export type DaypickFacts = Readonly<Record<'day.item', DayItem> & Record<'day.note', DayNote>>;
 
 /** 날 사실 등록부: 이름 → 값 종류 (knowledge:check가 쓴다) */
 export const DAYPICK_FACTS: Readonly<Record<keyof DaypickFacts, RuleFactSpec>> = {
   'day.item': { kind: 'enum', values: DAY_ITEMS, description: '날의 신살이나 건제 하나' },
-  'day.group': { kind: 'enum', values: DAY_GROUPS, description: '까닭으로 나눈 날의 갈래' },
-  'day.sonless': { kind: 'boolean', description: '음력 끝자리가 9나 0인 날인지' },
+  'day.note': { kind: 'enum', values: DAY_NOTES, description: '날을 고르는 방법의 설명' },
 };

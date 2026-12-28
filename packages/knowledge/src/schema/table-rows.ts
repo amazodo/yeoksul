@@ -26,7 +26,14 @@ import {
   twelveSpiritsRowSchema,
   woldeokRowSchema,
 } from './rows/sinsal';
-import { dayActivityRowSchema, dayOfficerRowSchema, dayStarRowSchema } from './rows/daypick';
+import {
+  dayActivityRowSchema,
+  dayGodRowSchema,
+  dayOfficerRowSchema,
+  dayStarRowSchema,
+  dayWishRowSchema,
+  dayWordRowSchema,
+} from './rows/daypick';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
 import {
   hexagramRowSchema,
@@ -110,6 +117,9 @@ export const TABLE_ROW_SCHEMAS = {
   'day-officers': dayOfficerRowSchema,
   'day-stars': dayStarRowSchema,
   'day-activities': dayActivityRowSchema,
+  'day-gods': dayGodRowSchema,
+  'day-words': dayWordRowSchema,
+  'day-wishes': dayWishRowSchema,
   'ziwei-palaces': ziweiPalaceRowSchema,
   'ziwei-stars': ziweiStarRowSchema,
   'ziwei-year-stems': ziweiYearStemRowSchema,
@@ -162,6 +172,9 @@ export const DAYPICK_TABLE_IDS = [
   'day-officers',
   'day-stars',
   'day-activities',
+  'day-gods',
+  'day-words',
+  'day-wishes',
 ] as const satisfies readonly TableId[];
 
 export type DaypickTableId = (typeof DAYPICK_TABLE_IDS)[number];

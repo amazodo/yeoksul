@@ -9,47 +9,47 @@ export const DAYPICK_CARDS: RuleCardDocument[] = [
     "title": "날 고르기 규칙",
     "cards": [
       {
-        "id": "daypick-group-good",
-        "title": "골라 볼 만한 날",
+        "id": "daypick-note-weigh",
+        "title": "좋은 까닭과 꺼리는 까닭을 함께 재요",
         "school": "common",
         "confidence": "low",
         "when": {
-          "fact": "day.group",
+          "fact": "day.note",
           "op": "eq",
-          "value": "good"
+          "value": "weigh"
         },
         "then": {
-          "statement": "권11의 宜에 든 까닭이 있고 忌에 든 까닭이 없다. 편찬자들은 날의 좋고 나쁨을 한 가지 이름만으로 정하지 말라고 한다(未可以執一而論).",
-          "easy": "좋다고 본 까닭이 있고 꺼리는 까닭은 없는 날이에요. 이 가운데 일정에 맞는 날을 고르면 돼요.",
+          "statement": "권11에 적힌 할 일마다의 宜와 忌를 모두 세어 많은 쪽으로 기울인다. 편찬자들도 날의 좋고 나쁨을 한 가지 이름만으로 정하지 말라고 한다(未可以執一而論). 권10은 덕(德)이 있으면 꺼리는 것이 가벼워진다고 본다. 몇 점씩 세는지는 이 서비스가 정했다.",
+          "easy": "좋다고 본 까닭과 꺼리는 까닭을 함께 놓고 어느 쪽으로 기우는지 봐요.",
           "tags": [
             "daypick",
-            "group"
+            "note"
           ]
         },
         "sources": [
           {
             "id": "DV-D66",
-            "locator": "卷四 考原 凡日吉神多則吉 · 卷十一 「用事」"
+            "locator": "卷四 考原 凡日吉神多則吉凶神多則凶 · 卷十 宜忌 여섯 등급 · 卷十一 「用事」"
           }
         ],
         "references": []
       },
       {
-        "id": "daypick-group-plain",
-        "title": "무난한 날",
+        "id": "daypick-note-free",
+        "title": "까닭이 없는 날은 써도 되는 날이에요",
         "school": "common",
         "confidence": "low",
         "when": {
-          "fact": "day.group",
+          "fact": "day.note",
           "op": "eq",
-          "value": "plain"
+          "value": "free"
         },
         "then": {
-          "statement": "권11의 宜와 忌 어느 쪽에도 들지 않는다. 권11은 꺼리는 것만 빼면 마땅하지 않은 날이 없다고 맺는다(無日不宜也).",
-          "easy": "좋다고 본 까닭도 꺼리는 까닭도 없는 날이에요. 책은 꺼리는 것만 없으면 쓰지 못할 날이 없다고 해요.",
+          "statement": "권11은 꺼리는 것만 빼면 마땅하지 않은 날이 없다고 맺는다(無日不宜也).",
+          "easy": "꺼리는 까닭만 없으면 쓰지 못할 날이 없다고 해요.",
           "tags": [
             "daypick",
-            "group"
+            "note"
           ]
         },
         "sources": [
@@ -61,53 +61,61 @@ export const DAYPICK_CARDS: RuleCardDocument[] = [
         "references": []
       },
       {
-        "id": "daypick-group-mixed",
-        "title": "말이 갈리는 날",
+        "id": "daypick-note-gods",
+        "title": "황도(黃道)와 흑도(黑道)",
         "school": "common",
         "confidence": "low",
         "when": {
-          "fact": "day.group",
+          "fact": "day.note",
           "op": "eq",
-          "value": "mixed"
+          "value": "gods"
         },
         "then": {
-          "statement": "권11의 宜에 든 까닭과 忌에 든 까닭이 함께 있다. 어느 쪽을 먼저 볼지 정한 규칙은 읽은 권에서 찾지 못했다.",
-          "easy": "좋다고 본 까닭과 꺼리는 까닭이 함께 있는 날이에요. 까닭을 보고 직접 골라 보세요.",
+          "statement": "달의 지지와 날의 지지로 열두 신을 돌린다. 청룡·명당·금궤·대덕·옥당·사명이 드는 날이 황도, 나머지 여섯이 흑도다. 요즘 만세력과 택일 서비스가 널리 쓰는 방식을 따랐고, 짧은 풀이는 이름의 뜻으로 이 서비스가 썼다.",
+          "easy": "날마다 별이 하나씩 돌아가며 지킨다고 보고, 밝은 별 여섯과 어두운 별 여섯으로 나눠요.",
           "tags": [
             "daypick",
-            "group"
+            "note"
           ]
         },
         "sources": [
           {
-            "id": "DV-D66",
-            "locator": "卷四 考原 凡日吉神多則吉凶神多則凶"
+            "id": "DV-D81",
+            "locator": "2030년 12월의 날마다의 이름"
+          },
+          {
+            "id": "DV-D80",
+            "locator": "민간의 길일 — 황도일"
           }
         ],
         "references": []
       },
       {
-        "id": "daypick-group-avoid",
-        "title": "꺼리는 날",
+        "id": "daypick-note-birth",
+        "title": "출산은 자식을 바라는 날의 기준을 빌려 썼어요",
         "school": "common",
         "confidence": "low",
         "when": {
-          "fact": "day.group",
+          "fact": "day.note",
           "op": "eq",
-          "value": "avoid"
+          "value": "birth"
         },
         "then": {
-          "statement": "권11의 忌에 든 까닭만 있다.",
-          "easy": "꺼리는 까닭만 있는 날이에요. 이미 정한 날이라면 이것만으로 바꿀 까닭은 되지 않아요.",
+          "statement": "『協紀辨方書』에는 낳는 날을 고르는 규칙이 없다. 자식을 바라는 일(求嗣)의 宜忌를 빌려 썼다. 遊禍는 날짜 규칙을 확인하지 못해 뺐다.",
+          "easy": "옛 책에는 아기를 낳는 날을 고르는 규칙이 없어요. 자식을 바라는 날의 기준을 빌려 썼어요.",
           "tags": [
             "daypick",
-            "group"
+            "note"
           ]
         },
         "sources": [
           {
             "id": "DV-D66",
-            "locator": "卷十一 「用事」"
+            "locator": "卷十一 「用事」 求嗣 · 卷六 益後續世"
+          },
+          {
+            "id": "DV-D80",
+            "locator": "출산 택일"
           }
         ],
         "references": []
@@ -118,16 +126,16 @@ export const DAYPICK_CARDS: RuleCardDocument[] = [
         "school": "common",
         "confidence": "low",
         "when": {
-          "fact": "day.sonless",
+          "fact": "day.note",
           "op": "eq",
-          "value": true
+          "value": "sonless"
         },
         "then": {
           "statement": "음력 9·10·19·20·29·30일이다. 『協紀辨方書』의 태백유방(太白遊方)과 날짜가 같다. 편찬자들은 이치가 없다고 하면서도 오래된 풍속이라 없애지 않았다(遵行已久).",
           "easy": "음력 끝자리가 9나 0인 날이에요. 날마다 방향을 옮겨 다닌다는 손이 없다고 봐서 이삿날로 많이 골라요. 옛 책도 이치는 없지만 오랜 풍속이라고 적었어요.",
           "tags": [
             "daypick",
-            "sonless"
+            "note"
           ]
         },
         "sources": [
@@ -1360,6 +1368,58 @@ export const DAYPICK_CARDS: RuleCardDocument[] = [
           {
             "id": "DV-D66",
             "locator": "卷四 「建除十二神」 · 卷十一 「用事」"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "daypick-ikhu",
+        "title": "익후(益後)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "day.item",
+          "op": "eq",
+          "value": "ikhu"
+        },
+        "then": {
+          "statement": "달마다 정해진 지지의 날이다(정월 子, 이월 午 …). 자식을 바라는 일의 宜에 든다.",
+          "easy": "뒤를 이을 사람을 이롭게 한다는 이름의 날이에요. 달마다 정해진 지지가 와요.",
+          "tags": [
+            "daypick",
+            "item"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D66",
+            "locator": "卷六 「益後續世」 · 卷十一 「用事」 求嗣"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "daypick-sokse",
+        "title": "속세(續世)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "day.item",
+          "op": "eq",
+          "value": "sokse"
+        },
+        "then": {
+          "statement": "달마다 익후의 다음 자리에 오는 지지의 날이다(정월 丑, 이월 未 …). 자식을 바라는 일의 宜에 든다.",
+          "easy": "대를 잇는다는 이름의 날이에요. 익후처럼 달마다 정해진 지지가 와요.",
+          "tags": [
+            "daypick",
+            "item"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D66",
+            "locator": "卷六 「益後續世」 · 卷十一 「用事」 求嗣"
           }
         ],
         "references": []

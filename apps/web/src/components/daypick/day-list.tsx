@@ -1,68 +1,91 @@
-import type { InterpretationMode, PickedDay } from '@yeoksul/engine';
-import type { DayGroup, DayItem } from '@yeoksul/knowledge';
+import type { FortuneScore } from '@yeoksul/engine';
 
 import {
   calendarLabel,
   dateLabel,
-  groupPoint,
-  itemName,
   NO_GOOD_DAY_NOTE,
+  type DayGradeGroup,
+  type DayView,
 } from '@/features/daypick/daypick-view';
+import { GRADE_LABELS, SCORE_CLUE } from '@/features/fortune/fortune-view';
 
-/** 까닭 한 줄: '좋은 까닭 천덕 · 월덕' */
-function Reasons(props: { label: string; items: readonly DayItem[]; mode: InterpretationMode }) {
-  if (props.items.length === 0) return null;
+/** 점수와 등급 한 줄 */
+function DayScoreLabel({ result }: { result: FortuneScore }) {
   return (
-    <p className="text-sm">
-      <span className="text-muted-foreground">{props.label}</span>{' '}
-      {props.items.map((item) => itemName(item, props.mode)).join(' · ')}
-    </p>
+    <span className="font-semibold" data-day-score={result.score}>
+      {result.score}점 {GRADE_LABELS[result.grade]}
+    </span>
   );
 }
 
-/** 하루 */
-function DayItemRow(props: { day: PickedDay; mode: InterpretationMode; showSonless: boolean }) {
-  const { day, mode, showSonless } = props;
+/** 하루: 날짜, 점수, 한마디, 풀이 */
+function DayRow({ view, isPick }: { view: DayView; isPick: boolean }) {
+  const { day, result, headline, text } = view;
   return (
-    <li className="space-y-0.5 py-2.5" data-day={day.date.day}>
-      <p className="flex flex-wrap items-center gap-x-2">
-        <span className="font-semibold">{dateLabel(day)}</span>
-        {showSonless && day.sonless && (
-          <span className="rounded border px-1.5 text-xs" data-sonless>
-            손 없는 날
-          </span>
-        )}
+    <li
+      className={isPick ? 'space-y-1.5 rounded-md border p-4' : 'space-y-1.5 py-3'}
+      data-day={day.date.day}
+    >
+      <p className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <span className="text-base font-semibold">{dateLabel(day)}</span>
+        <DayScoreLabel result={result} />
       </p>
       <p className="text-xs text-muted-foreground">{calendarLabel(day)}</p>
-      <Reasons label="좋은 까닭" items={day.good} mode={mode} />
-      <Reasons label="꺼리는 까닭" items={day.avoid} mode={mode} />
+      <p className="font-semibold">{headline}</p>
+      <p>{text}</p>
     </li>
   );
 }
 
-/** 갈래 하나의 날들. 골라 볼 만한 날만 펼쳐 둔다 */
-export function DayGroupList(props: {
-  group: DayGroup;
-  days: readonly PickedDay[];
-  mode: InterpretationMode;
-  showSonless: boolean;
-}) {
-  const { group, days, mode, showSonless } = props;
-  const point = groupPoint(group, mode);
-  if (days.length === 0 && group !== 'good') return null;
+/** 이달에 권하는 날 (FR-DP-09) */
+export function DayPicks({ picks }: { picks: readonly DayView[] }) {
   return (
-    <details open={group === 'good'} data-day-group={group}>
-      <summary className="cursor-pointer font-semibold">
-        {point.title} {days.length}일
-      </summary>
-      <p className="pt-1.5 text-sm leading-relaxed text-muted-foreground">
-        {days.length === 0 ? NO_GOOD_DAY_NOTE : point.text}
-      </p>
-      <ul className="divide-y">
-        {days.map((day) => (
-          <DayItemRow key={day.date.day} day={day} mode={mode} showSonless={showSonless} />
-        ))}
-      </ul>
-    </details>
+    <section
+      aria-labelledby="day-picks-title"
+      className="space-y-3 text-sm leading-relaxed"
+      data-day-picks
+    >
+      <h2 id="day-picks-title" className="text-base font-semibold">
+        이달에 권하는 날
+      </h2>
+      {picks.length === 0 ? (
+        <p>{NO_GOOD_DAY_NOTE}</p>
+      ) : (
+        <ul className="space-y-3">
+          {picks.map((view) => (
+            <DayRow key={view.day.date.day} view={view} isPick />
+          ))}
+        </ul>
+      )}
+      <p className="text-xs text-muted-foreground">{SCORE_CLUE}</p>
+    </section>
+  );
+}
+
+/** 나머지 날을 등급마다 접어 둔다 */
+export function OtherDays({ groups }: { groups: readonly DayGradeGroup[] }) {
+  if (groups.length === 0) return null;
+  return (
+    <section
+      aria-labelledby="day-others-title"
+      className="space-y-3 text-sm leading-relaxed"
+      data-day-others
+    >
+      <h2 id="day-others-title" className="text-base font-semibold">
+        다른 날
+      </h2>
+      {groups.map(({ grade, days }) => (
+        <details key={grade} className="rounded-md border px-4 py-3" data-day-grade={grade}>
+          <summary className="cursor-pointer font-semibold">
+            {GRADE_LABELS[grade]} {days.length}일
+          </summary>
+          <ul className="divide-y">
+            {days.map((view) => (
+              <DayRow key={view.day.date.day} view={view} isPick={false} />
+            ))}
+          </ul>
+        </details>
+      ))}
+    </section>
   );
 }

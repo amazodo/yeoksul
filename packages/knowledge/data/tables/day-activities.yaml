@@ -2,13 +2,16 @@
 kind: table
 id: day-activities
 title: 할 일별 날의 까닭
-description: 'good은 宜, avoid는 忌에 적힌 것 가운데 표로 확인한 것이다. 天願·天喜·五富·王日은 책 안에서 말이 갈려 뺐다. 大耗는 月破와, 吉期는 除日과 같은 날이라 하나로 적는다.'
+description: 'good은 宜, avoid는 忌에 적힌 것 가운데 표로 확인한 것이다. 天願·天喜·五富·王日은 책 안에서 말이 갈려 뺐다. 大耗는 月破와, 吉期는 除日과 같은 날이라 하나로 적는다. 출산은 날을 고르는 규칙이 책에 없어 자식을 바라는 일(求嗣)의 까닭을 빌려 쓰고, 遊禍는 표로 확인하지 못해 뺐다. careTip·sonless·weekend의 말은 이 서비스가 썼다.'
 sources:
-  - { id: DV-D66, locator: '卷十一 「用事」 嫁娶 · 般移 · 開市 · 立券交易 · 行幸遣使' }
+  - { id: DV-D66, locator: '卷十一 「用事」 嫁娶 · 般移 · 開市 · 立券交易 · 行幸遣使 · 求嗣' }
 rows:
   - id: marriage
     korean: 혼인
     hanja: 嫁娶
+    careTip: '꼭 이날이어야 한다면 예식 시간을 넉넉히 잡고, 양가가 할 일을 미리 나눠 두면 마음이 편해요.'
+    sonless: '마침 손 없는 날이기도 해서 어른들도 반기실 날이에요.'
+    weekend: '주말이라 손님들이 오기에도 편해요.'
     good: [cheondeok, woldeok, cheondeokhap, woldeokhap, cheonsa, samhap, yukhap, bujang]
     avoid:
       [
@@ -36,6 +39,9 @@ rows:
   - id: moving
     korean: 이사
     hanja: 般移
+    careTip: '이날밖에 없다면 전날 밤에 살림 한두 가지를 먼저 들여놓고, 서류와 귀중품은 직접 챙기세요.'
+    sonless: '마침 손 없는 날이라 어느 방향으로 짐을 옮겨도 걸릴 것이 없다고 봐요. 업체가 붐비니 예약은 서두르세요.'
+    weekend: '주말이라 온 식구가 함께 움직이기 좋아요.'
     good:
       [
         cheondeok,
@@ -73,6 +79,8 @@ rows:
   - id: opening
     korean: 개업
     hanja: 開市
+    careTip: '이미 정했다면 이날은 가까운 손님만 모시는 시범 영업으로 하고, 정식 인사는 더 좋은 날로 잡아도 좋아요.'
+    sonless: '마침 손 없는 날이라 간판을 어느 쪽에 걸어도 방해가 없다고 봐요.'
     good: [minil, man, seong, gae]
     avoid:
       [
@@ -98,6 +106,8 @@ rows:
   - id: contract
     korean: 계약
     hanja: 立券交易
+    careTip: '이날 도장을 찍어야 한다면 계약서를 소리 내어 한 번 더 읽고, 금액과 특약을 꼭 다시 확인하세요.'
+    weekend: '주말이라 은행과 관공서가 쉬니, 확인할 서류는 전날 챙겨 두세요.'
     good: [minil, samhap, man, yukhap, ohap]
     avoid:
       [
@@ -123,6 +133,8 @@ rows:
   - id: travel
     korean: 먼 길
     hanja: 出行
+    careTip: '이날 떠나야 한다면 출발을 조금 앞당기고, 예약과 신분증은 전날 확인해 두세요.'
+    weekend: '주말이라 길이 붐빌 수 있으니 일찍 나서면 좋아요.'
     good:
       [
         cheondeok,
@@ -157,4 +169,38 @@ rows:
         omyo,
         wangmang,
         sail,
+      ]
+  - id: birth
+    korean: 출산
+    hanja: 求嗣
+    careTip: '이날로 정해졌다면 날은 걱정하지 말고 마음 편히 맞이하세요. 아기와 산모에게 맞는 날이 가장 좋은 날이에요.'
+    good:
+      [
+        cheondeok,
+        woldeok,
+        cheondeokhap,
+        woldeokhap,
+        ikhu,
+        sokse,
+        cheonsa,
+        woleun,
+        sasang,
+        sideok,
+        gae,
+      ]
+    avoid:
+      [
+        wolpa,
+        geon,
+        pyeong,
+        su,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolhae,
+        wolyeom,
+        daesi,
+        cheolli,
+        sapye,
       ]

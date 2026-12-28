@@ -36,7 +36,7 @@ async function openAllDetails(page: Page) {
   });
 }
 
-test('생년월일 없이 열고, 이번 달은 오늘부터, 다음 달은 모든 날이 까닭과 함께 나온다', async ({
+test('생년월일 없이 열고, 이번 달은 오늘부터, 다음 달은 모든 날이 점수와 풀이와 함께 나온다', async ({
   page,
 }) => {
   await openDaypick(page);
@@ -48,38 +48,41 @@ test('생년월일 없이 열고, 이번 달은 오늘부터, 다음 달은 모�
   await page.getByRole('button', { name: '다음 달' }).click();
   await expect(page.getByRole('heading', { name: '2027년 1월' })).toBeVisible();
   await expect(page.locator('[data-day]')).toHaveCount(DAYS_IN_JANUARY);
+  const picks = page.locator('[data-day-picks] [data-day]');
+  await expect(picks).toHaveCount(3);
+  await expect(picks.first()).toContainText(/\d+점 (대길|길)/);
+  await expect(picks.first()).toContainText('이날의 별은');
   await openAllDetails(page);
-  const main = await page.locator('main').innerText();
-  expect(main).toContain('좋은 까닭');
-  expect(main).toContain('꺼리는 까닭');
-  expect(main).not.toMatch(/\d+\s?점|\d+%|대길|대흉|길일|흉일/);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('할 일을 바꾸면 갈래가 달라지고, 손 없는 날은 이사에만 표시한다', async ({ page }) => {
+test('할 일을 바꾸면 권하는 날이 달라지고, 출산은 의사와 정하라는 안내가 함께 나온다', async ({
+  page,
+}) => {
   await openDaypick(page);
   await page.getByRole('button', { name: '다음 달' }).click();
-  const goodDays = page.locator('[data-day-group="good"] [data-day]');
   const daysOf = () =>
-    goodDays.evaluateAll((items) => items.map((item) => item.getAttribute('data-day')));
-  await expect(page.locator('[data-sonless]')).toHaveCount(0);
+    page
+      .locator('[data-day-picks] [data-day]')
+      .evaluateAll((items) => items.map((item) => item.getAttribute('data-day')));
   const marriage = await daysOf();
   await page.getByText('이사', { exact: true }).click();
   await expect(page.locator('[data-activity="moving"]')).toBeVisible();
   expect(await daysOf()).not.toEqual(marriage);
-  // 2027년 1월의 음력 9·10·19·20·29·30일
-  await expect(page.locator('[data-sonless]')).toHaveCount(6);
+  await expect(page.locator('[data-birth-note]')).toHaveCount(0);
+  await page.getByText('출산', { exact: true }).click();
+  await expect(page.locator('[data-birth-note]')).toContainText('담당 의사와 정하세요');
+  await expect(page.locator('[data-day-grade="terrible"]')).toHaveCount(0);
 });
 
-test('전문가 모드는 한자 이름과 근거를 보이고, 새로 고치면 고른 것이 남지 않는다', async ({
-  page,
-}) => {
+test('까닭의 이름과 책은 참고에만 있고, 새로 고치면 고른 것이 남지 않는다', async ({ page }) => {
   await openDaypick(page);
   await page.getByText('개업', { exact: true }).click();
   await page.getByRole('button', { name: '다음 달' }).click();
   await switchMode(page, '전문가 모드');
   await openAllDetails(page);
-  await expect(page.locator('[data-day-words]')).toContainText('월파(月破)');
+  await expect(page.locator('[data-day-picks]')).not.toContainText(/월파|협기변방서|DV-D/);
+  await expect(page.locator('[data-day-others]')).not.toContainText(/월파|협기변방서|DV-D/);
   await expect(page.locator('[data-evidence-card="daypick-wolpa"]')).toContainText('DV-D66');
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page.reload();

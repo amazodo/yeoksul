@@ -1,16 +1,18 @@
 /**
  * 날 고르기 (T13.2, FR-DP-01~04): 한 달의 날마다 건제와 날의 신살을 찾아, 할 일에 좋다고 본 까닭과
- * 꺼리는 까닭을 모은다. 표는 '@yeoksul/knowledge/daypick'에서 받아 넘긴다. 점수는 내지 않는다.
+ * 꺼리는 까닭을 모은다. 표는 '@yeoksul/knowledge/daypick'에서 받아 넘긴다. 점수는 score.ts, 풀이는 explain.ts.
  */
 import {
   BRANCHES,
   type Branch,
   type DayActivity,
   type DayActivityRow,
-  type DayGroup,
+  type DayGodRow,
   type DayItem,
   type DayOfficerRow,
   type DayStarRow,
+  type DayWishRow,
+  type DayWordRow,
 } from '@yeoksul/knowledge';
 
 import { calendarDateOf, epochDayOf } from '../calendar/gregorian';
@@ -26,6 +28,9 @@ export interface DaypickTables {
   readonly officers: readonly DayOfficerRow[];
   readonly stars: readonly DayStarRow[];
   readonly activities: readonly DayActivityRow[];
+  readonly gods: readonly DayGodRow[];
+  readonly words: readonly DayWordRow[];
+  readonly wishes: readonly DayWishRow[];
 }
 
 /** 하루의 달력 정보: 할 일과 상관없는 것 */
@@ -37,6 +42,8 @@ export interface CalendarDay {
   /** 월건. 절이 드는 날은 하루 모두 새 달로 센다 */
   readonly monthBranch: Branch;
   readonly officer: DayOfficerRow;
+  /** 황도와 흑도의 열두 신 가운데 하나 */
+  readonly god: DayGodRow;
   /** 음력 표의 범위 밖이면 null */
   readonly lunar: LunarDate | null;
   /** 손 없는 날: 음력 끝자리가 9나 0 */
@@ -47,7 +54,6 @@ export interface CalendarDay {
 export interface PickedDay extends CalendarDay {
   readonly good: readonly DayItem[];
   readonly avoid: readonly DayItem[];
-  readonly group: DayGroup;
 }
 
 const HOUR_MS = 3_600_000;
@@ -78,6 +84,16 @@ function officerOf(month: Branch, day: Branch, tables: DaypickTables): DayOffice
   return itemAt(tables.officers, positiveModulo(steps, BRANCHES.length));
 }
 
+/** 청룡이 드는 지지는 子월의 申에서 시작해 달마다 두 칸씩 옮긴다 */
+const FIRST_GOD_BRANCH_INDEX = BRANCHES.indexOf('申');
+const GOD_STEP_PER_MONTH = 2;
+
+/** 월건과 일지로 황도·흑도의 신을 찾는다 */
+function godOf(month: Branch, day: Branch, tables: DaypickTables): DayGodRow {
+  const start = FIRST_GOD_BRANCH_INDEX + BRANCHES.indexOf(month) * GOD_STEP_PER_MONTH;
+  return itemAt(tables.gods, positiveModulo(BRANCHES.indexOf(day) - start, BRANCHES.length));
+}
+
 /** 하루의 달력 정보 */
 export function calendarDayOf(date: CalendarDate, tables: DaypickTables): CalendarDay {
   const ganji = dayPillarOf(date);
@@ -89,6 +105,7 @@ export function calendarDayOf(date: CalendarDate, tables: DaypickTables): Calend
     ganji,
     monthBranch,
     officer: officerOf(monthBranch, ganji.branch, tables),
+    god: godOf(monthBranch, ganji.branch, tables),
     lunar: lunar.ok ? lunar.value : null,
     sonless: lunar.ok && (lunar.value.day - 1) % SON_CYCLE_DAYS >= SON_ACTIVE_DAYS,
   };
@@ -115,10 +132,11 @@ export function hasDayStar(star: DayStarRow, monthBranch: Branch, ganji: Ganji):
   );
 }
 
-/** 까닭이 있고 없음으로 날의 갈래를 나눈다 */
-function groupOf(good: readonly DayItem[], avoid: readonly DayItem[]): DayGroup {
-  if (avoid.length > 0) return good.length > 0 ? 'mixed' : 'avoid';
-  return good.length > 0 ? 'good' : 'plain';
+/** 할 일의 행 */
+export function activityRowOf(id: DayActivity, tables: DaypickTables): DayActivityRow {
+  const activity = tables.activities.find((row) => row.id === id);
+  if (activity === undefined) throw new Error(`할 일 표에 없습니다: ${id}`);
+  return activity;
 }
 
 /** 할 일의 까닭을 찾아 붙인다 */
@@ -127,8 +145,7 @@ export function pickDay(
   activityId: DayActivity,
   tables: DaypickTables,
 ): PickedDay {
-  const activity = tables.activities.find((row) => row.id === activityId);
-  if (activity === undefined) throw new Error(`할 일 표에 없습니다: ${activityId}`);
+  const activity = activityRowOf(activityId, tables);
   const items = new Set<DayItem>([
     day.officer.id,
     ...tables.stars
@@ -137,7 +154,7 @@ export function pickDay(
   ]);
   const good = activity.good.filter((item) => items.has(item));
   const avoid = activity.avoid.filter((item) => items.has(item));
-  return { ...day, good, avoid, group: groupOf(good, avoid) };
+  return { ...day, good, avoid };
 }
 
 /** 양력 한 달의 모든 날 (FR-DP-01) */

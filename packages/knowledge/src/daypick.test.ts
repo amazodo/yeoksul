@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
 
 import { getDaypickRows, listDaypickCards } from './daypick';
-import { checkRuleCardExpressions, EXPRESSION_RULES } from './expression';
+import { checkRuleCardExpressions, checkSentence, EXPRESSION_RULES } from './expression';
 import { listRuleCards } from './rules';
-import { DAY_OFFICERS, DAY_STARS } from './schema/daypick-facts';
+import { DAY_GODS, DAY_ITEMS, DAY_OFFICERS, DAY_STARS } from './schema/daypick-facts';
 
 const CARDS = listDaypickCards();
 /** 원문 인용의 최대 글자 수 */
 const MAX_QUOTE_LENGTH = 15;
 
 describe('날 고르기 카드 (T13.3)', () => {
-  it('52장: 까닭 47, 갈래 4, 손 없는 날 1', () => {
+  it('54장: 까닭 49, 설명 5', () => {
     const count = (tag: string) => CARDS.filter((card) => card.then.tags.includes(tag)).length;
-    expect([count('item'), count('group'), count('sonless'), CARDS.length]).toEqual([47, 4, 1, 52]);
+    expect([count('item'), count('note'), CARDS.length]).toEqual([49, 5, 54]);
   });
 
   it('개인 풀이 카드와 섞이지 않고, 모든 카드에 근거와 쉬운 문장이 있으며 금지 표현이 없다', () => {
@@ -45,5 +45,37 @@ describe('날 고르기 카드 (T13.3)', () => {
         id,
       ).toBe(true);
     }
+  });
+
+  it('할 일의 좋은 까닭마다 풀어 쓴 말이 하나, 꺼리는 까닭마다 조심할 말이 하나 있다 (T13.5)', () => {
+    const activities = getDaypickRows('day-activities');
+    const words = new Map(getDaypickRows('day-words').map((row) => [row.item, row]));
+    expect([...words.keys()].sort()).toEqual([...DAY_ITEMS].sort());
+    expect(getDaypickRows('day-wishes').map(({ activity, item }) => `${activity} ${item}`)).toEqual(
+      activities.flatMap(({ id, good }) => good.map((item) => `${id} ${item}`)),
+    );
+    for (const item of activities.flatMap((row) => row.avoid)) {
+      expect(words.get(item)?.caution, item).toBeDefined();
+    }
+    expect(getDaypickRows('day-gods').map((row) => row.id)).toEqual([...DAY_GODS]);
+  });
+
+  it('풀어 쓴 말에 한자와 금지 표현이 없고, 같은 말이 되풀이되지 않는다 (T13.5)', () => {
+    const texts = [
+      ...getDaypickRows('day-wishes').map((row) => row.text),
+      ...getDaypickRows('day-gods').map((row) => row.text),
+      ...getDaypickRows('day-officers').map((row) => row.text),
+      ...getDaypickRows('day-words').flatMap(({ headline, caution }) => [headline, caution ?? []]),
+      ...getDaypickRows('day-activities').flatMap(({ careTip, sonless, weekend }) => [
+        careTip,
+        sonless ?? [],
+        weekend ?? [],
+      ]),
+    ].flat();
+    for (const text of texts) {
+      expect(text).not.toMatch(/[\u4e00-\u9fff]/u);
+      expect(checkSentence(text), text).toEqual([]);
+    }
+    expect(new Set(texts).size).toBe(texts.length);
   });
 });
