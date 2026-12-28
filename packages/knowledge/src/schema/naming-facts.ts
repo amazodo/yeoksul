@@ -18,6 +18,43 @@ export type NameFlow = (typeof NAME_FLOWS)[number];
 export const NAME_NEEDED_VALUES = [...NEEDED_ELEMENT_GRADES, 'unread'] as const;
 export type NameNeededValue = (typeof NAME_NEEDED_VALUES)[number];
 
+/** 81수에 자료가 적은 갈래. half: 半吉·中吉 / none: 말이 없음 (T11.5) */
+export const NAME_NUMBER_MARKS = ['good', 'half', 'care', 'none'] as const;
+export type NameNumberMark = (typeof NAME_NUMBER_MARKS)[number];
+
+/** 홀소리의 느낌 넷과 끝소리의 느낌 둘 (T11.5) */
+export const NAME_TONES = ['bright', 'dark', 'mixed', 'plain', 'open', 'closed'] as const;
+export type NameTone = (typeof NAME_TONES)[number];
+
+/** 이름에 담을 바람 (T11.7) */
+export const NAME_TRAITS = [
+  'sports',
+  'health',
+  'looks',
+  'fame',
+  'wisdom',
+  'wealth',
+  'harmony',
+  'art',
+] as const;
+export type NameTrait = (typeof NAME_TRAITS)[number];
+
+/** 이름 후보를 쓸 사람 */
+export const NAME_WHO = ['boy', 'girl', 'both'] as const;
+export type NameWho = (typeof NAME_WHO)[number];
+
+/** 참고 칸에 적는 설명 (T11.5) */
+export const NAME_NOTES = [
+  'tone',
+  'numbers',
+  'strokes',
+  'three-elements',
+  'hanja-element',
+  'candidates',
+  'avoided',
+] as const;
+export type NameNote = (typeof NAME_NOTES)[number];
+
 /** 참·거짓인 이름 사실 */
 type NamingBooleanFactName =
   'name.needed.tentative' | 'name.method.differs' | 'name.method.unstated';
@@ -26,6 +63,7 @@ type NamingBooleanFactName =
 export type NamingFacts = Readonly<
   Record<'name.flow', NameFlow> &
     Record<'name.needed', NameNeededValue> &
+    Record<'name.note', NameNote | 'none'> &
     Record<NamingBooleanFactName, boolean>
 >;
 
@@ -36,6 +74,11 @@ export const NAMING_FACTS: Readonly<Record<keyof NamingFacts, RuleFactSpec>> = {
     kind: 'enum',
     values: NAME_NEEDED_VALUES,
     description: '이름의 첫소리가 내 용신을 채우는 등급 (글자 가운데 가장 좋은 등급)',
+  },
+  'name.note': {
+    kind: 'enum',
+    values: [...NAME_NOTES, 'none'],
+    description: '참고 칸에 적는 설명. 이름을 읽을 때는 none',
   },
   'name.needed.tentative': {
     kind: 'boolean',

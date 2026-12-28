@@ -1,13 +1,18 @@
 /**
  * 이름과 사주 견주기 (T11.2)와 카드 고르기 (T11.3): 등급, 보류·경계 사주, 소리 차례, 카드 묶음마다 한 장.
  */
-import { FIVE_ELEMENTS, SOUND_ELEMENT_VARIANTS, type FiveElement } from '@yeoksul/knowledge';
+import {
+  FIVE_ELEMENTS,
+  NAME_NOTES,
+  SOUND_ELEMENT_VARIANTS,
+  type FiveElement,
+} from '@yeoksul/knowledge';
 import { listNamingCards } from '@yeoksul/knowledge/naming';
 import { describe, expect, it } from 'vitest';
 
 import type { EokbuJudgment } from '../chart/special-structures';
 import { compareName, harmoniousElements, soundOrdersFor, type NameOwner } from './compare';
-import { nameFacts, readName } from './reading';
+import { nameFacts, readName, readNameNote } from './reading';
 import { soundRelationOf } from './sounds';
 
 const CARDS = listNamingCards();
@@ -30,7 +35,7 @@ function owner(dayElement: FiveElement, needed: FiveElement | null, provisional 
 function read(name: string, who: NameOwner, variant: 'haerye' | 'modern-naming' = 'haerye') {
   const comparison = compareName(name, who, variant);
   if (comparison === null) throw new Error(`읽지 못한 이름: ${name}`);
-  const points = readName(CARDS, comparison, 'easy');
+  const points = readName(CARDS, comparison);
   return { facts: nameFacts(comparison), ids: points.map((point) => point.cardId), points };
 }
 
@@ -109,7 +114,7 @@ describe('이름 읽기', () => {
 
   it('글자가 하나뿐이면 읽지 않는다', () => {
     const comparison = compareName('김', owner('wood', 'fire'));
-    expect(comparison === null ? null : readName(CARDS, comparison, 'easy')).toEqual([]);
+    expect(comparison === null ? null : readName(CARDS, comparison)).toEqual([]);
   });
 
   it('소리 차례 125가지 × 용신 6가지 × 배속 2가지: 사이 한 장, 필요한 기운 한 장이 꼭 나오고 카드가 모두 쓰인다', () => {
@@ -128,16 +133,14 @@ describe('이름 읽기', () => {
       }
     }
     read('라라', owner('wood', 'fire', true)).ids.forEach((id) => seen.add(id));
+    NAME_NOTES.forEach((note) => seen.add(readNameNote(CARDS, note).cardId));
     expect([...seen].sort()).toEqual(CARDS.map((card) => card.id).sort());
   });
 
-  it('누르는 사이에만 해 볼 방법이 붙고, 전문가 모드는 원문 요약을 보인다', () => {
+  it('누르는 사이에만 해 볼 방법이 붙는다', () => {
     const { points } = read('가마', owner('wood', 'water'));
     expect(points.filter((point) => point.remedy !== null).map((point) => point.cardId)).toEqual([
       'naming-flow-controlling',
     ]);
-    const comparison = compareName('가마', owner('wood', 'water'));
-    const expert = comparison === null ? [] : readName(CARDS, comparison, 'expert');
-    expect(expert[0]?.text).toContain('상극');
   });
 });

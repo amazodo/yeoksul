@@ -33,11 +33,15 @@ function TextField(props: {
   );
 }
 
-/** 이름 입력 폼 상태 */
-function useNameForm() {
+/** 빈 입력 */
+const EMPTY_VALUES: NameFormValues = { surname: '', givenName: '' };
+
+/** 이름 입력 폼 상태. 이름 후보를 고르면 그 이름으로 바뀐다 */
+function useNameForm(entry: NameEntry | null) {
   return useForm<NameFormValues, unknown, NameEntry>({
     resolver: zodResolver(nameFormSchema),
-    defaultValues: { surname: '', givenName: '' },
+    defaultValues: EMPTY_VALUES,
+    ...(entry === null ? {} : { values: entry }),
   });
 }
 
@@ -65,8 +69,9 @@ function NameFields({ form }: { form: ReturnType<typeof useNameForm> }) {
 }
 
 /** 성과 이름 입력 (FR-NM-01). 누를 때만 읽는다: 한글은 조합하는 중에 글자가 바뀐다 */
-export function NameForm({ onSubmit }: { onSubmit: (entry: NameEntry) => void }) {
-  const form = useNameForm();
+export function NameForm(props: { entry: NameEntry | null; onSubmit: (entry: NameEntry) => void }) {
+  const { entry, onSubmit } = props;
+  const form = useNameForm(entry);
   return (
     <form
       noValidate
@@ -77,7 +82,7 @@ export function NameForm({ onSubmit }: { onSubmit: (entry: NameEntry) => void })
     >
       <NameFields form={form} />
       <Button type="submit" className="w-full sm:w-auto">
-        소리 읽기
+        이름 보기
       </Button>
     </form>
   );

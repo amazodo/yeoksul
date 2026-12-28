@@ -202,7 +202,7 @@ v1.0은 사람 검수와 베타 없이 나갔다. 그래서 용신 기본값과 
 | **v1.2** | 로그인·저장, 링크 공유(FR-SHARE-02), 해외 출생 도시 검색, 역술인용 명조 관리 | 먼저 결정 TASK: 입력값을 서버에 저장할지, 저장소와 비용, 개인정보 처리 방침 |
 | **v1.2 후보** | v1.1에서 남은 일 ([T8.10](tasks/T8.10-m8-review.md#회고)): 격국의 쓰임으로 고르는 용신 규칙(견줄 새 예제부터, 잠정 용신·식신제살은 [T9.1](tasks/T9.1-yongsin-tentative.md)에서 끝냄), 상담 근거가 문장과 맞는지 검사, 측정만 한 문장 의견(RV-057~061) | 용신 규칙 설계, 상담 공개 뒤 의견 |
 | **v2** | 궁합 | v1 엔진 재사용. [계획](proposal-gunghap.md) 확정, 근거 정리([T10.1](tasks/T10.1-gunghap-basis.md)), 비교 엔진([T10.2](tasks/T10.2-gunghap-engine.md)), 카드([T10.3](tasks/T10.3-gunghap-cards.md)), 문장 고르기([T10.4](tasks/T10.4-gunghap-reading.md)), 화면([T10.5](tasks/T10.5-gunghap-screen.md)), 공유 이미지([T10.6](tasks/T10.6-gunghap-share.md)), 검수([T10.7](tasks/T10.7-gunghap-review.md)) 끝 |
-| **v2** | 성명학 (음령·삼원·원형이정·자원오행, 작명 추천) | 한글 소리 오행은 만듦 ([계획](proposal-naming.md), [T11.4](tasks/T11.4-naming-screen.md)). 한자는 자료를 받은 뒤: 원획법 획수 테이블, 자원오행 테이블(NM-P11·P12), 인명용 한자 데이터(DV-D10) |
+| **v2** | 성명학 (음령·삼원·원형이정·자원오행, 작명 추천) | 만듦 ([계획](proposal-naming.md), [T11.5](tasks/T11.5-hanja-name.md)~[T11.7](tasks/T11.7-name-candidates.md)) |
 | **v3** | 주역 점 | v2로 당겨 만듦 ([계획](proposal-iching.md), [T12.4](tasks/T12.4-iching-screen.md)). 효사 풀이는 원문을 받은 뒤 |
 | **v2** | 날 고르기(택일) | 만듦 ([계획](proposal-daypick.md), [T13.4](tasks/T13.4-daypick-screen.md)). 시각과 방향은 근거를 더 읽은 뒤 |
 | **v2** | 자미두수 | 만듦 ([계획](proposal-ziwei.md), [T14.4](tasks/T14.4-ziwei-screen.md)). 때의 운은 근거를 찾은 뒤 |

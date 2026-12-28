@@ -1,0 +1,367 @@
+# 이름에 자주 쓰는 글자의 뜻 (T11.5)
+kind: table
+id: name-characters
+title: 이름에 자주 쓰는 글자의 뜻
+description: '한자를 고를 때 곁에 적는 짧은 뜻이다. 뜻은 이 서비스가 간추려 썼고, 쓸 수 있는 글자인지는 인명용 한자 목록으로 확인했다. care는 뜻이 어두워 다른 글자를 권하는 표시다.'
+sources:
+  - { id: DV-D68, locator: '인명용 한자 목록' }
+rows:
+  - { reading: 건, hanja: 健, gloss: '굳셀' }
+  - { reading: 우, hanja: 宇, gloss: '집' }
+  - { reading: 태, hanja: 泰, gloss: '클' }
+  - { reading: 강, hanja: 剛, gloss: '굳셀' }
+  - { reading: 무, hanja: 武, gloss: '굳셀' }
+  - { reading: 진, hanja: 振, gloss: '떨칠' }
+  - { reading: 승, hanja: 勝, gloss: '이길' }
+  - { reading: 도, hanja: 道, gloss: '길' }
+  - { reading: 민, hanja: 敏, gloss: '재빠를' }
+  - { reading: 하, hanja: 河, gloss: '물' }
+  - { reading: 지, hanja: 志, gloss: '뜻' }
+  - { reading: 아, hanja: 雅, gloss: '맑을' }
+  - { reading: 연, hanja: 衍, gloss: '넓을' }
+  - { reading: 린, hanja: 璘, gloss: '옥빛' }
+  - { reading: 희, hanja: 喜, gloss: '기쁠' }
+  - { reading: 희, hanja: 熙, gloss: '빛날' }
+  - { reading: 수, hanja: 壽, gloss: '목숨' }
+  - { reading: 현, hanja: 賢, gloss: '어질' }
+  - { reading: 영, hanja: 永, gloss: '길' }
+  - { reading: 호, hanja: 浩, gloss: '넓을' }
+  - { reading: 송, hanja: 松, gloss: '소나무' }
+  - { reading: 재, hanja: 在, gloss: '있을' }
+  - { reading: 안, hanja: 安, gloss: '편안할' }
+  - { reading: 은, hanja: 恩, gloss: '은혜' }
+  - { reading: 강, hanja: 康, gloss: '편안할' }
+  - { reading: 인, hanja: 仁, gloss: '어질' }
+  - { reading: 서, hanja: 瑞, gloss: '상서로울' }
+  - { reading: 연, hanja: 延, gloss: '늘일' }
+  - { reading: 미, hanja: 美, gloss: '아름다울' }
+  - { reading: 연, hanja: 姸, gloss: '고울' }
+  - { reading: 가, hanja: 佳, gloss: '아름다울' }
+  - { reading: 지, hanja: 智, gloss: '슬기' }
+  - { reading: 준, hanja: 俊, gloss: '뛰어날' }
+  - { reading: 영, hanja: 英, gloss: '꽃부리' }
+  - { reading: 수, hanja: 秀, gloss: '빼어날' }
+  - { reading: 빈, hanja: 彬, gloss: '빛날' }
+  - { reading: 화, hanja: 華, gloss: '빛날' }
+  - { reading: 나, hanja: 娜, gloss: '아름다울' }
+  - { reading: 예, hanja: 禮, gloss: '예도' }
+  - { reading: 단, hanja: 端, gloss: '바를' }
+  - { reading: 채, hanja: 彩, gloss: '빛깔' }
+  - { reading: 현, hanja: 炫, gloss: '밝을' }
+  - { reading: 혁, hanja: 赫, gloss: '빛날' }
+  - { reading: 명, hanja: 明, gloss: '밝을' }
+  - { reading: 영, hanja: 榮, gloss: '영화' }
+  - { reading: 현, hanja: 顯, gloss: '나타날' }
+  - { reading: 창, hanja: 昌, gloss: '창성할' }
+  - { reading: 승, hanja: 昇, gloss: '오를' }
+  - { reading: 세, hanja: 世, gloss: '세상' }
+  - { reading: 주, hanja: 珠, gloss: '구슬' }
+  - { reading: 이, hanja: 利, gloss: '이로울' }
+  - { reading: 휘, hanja: 輝, gloss: '빛날' }
+  - { reading: 성, hanja: 成, gloss: '이룰' }
+  - { reading: 혜, hanja: 慧, gloss: '슬기로울' }
+  - { reading: 예, hanja: 叡, gloss: '밝을' }
+  - { reading: 서, hanja: 書, gloss: '글' }
+  - { reading: 원, hanja: 元, gloss: '으뜸' }
+  - { reading: 윤, hanja: 允, gloss: '진실로' }
+  - { reading: 훈, hanja: 勳, gloss: '공' }
+  - { reading: 윤, hanja: 潤, gloss: '윤택할' }
+  - { reading: 유, hanja: 裕, gloss: '넉넉할' }
+  - { reading: 진, hanja: 珍, gloss: '보배' }
+  - { reading: 찬, hanja: 燦, gloss: '빛날' }
+  - { reading: 재, hanja: 財, gloss: '재물' }
+  - { reading: 원, hanja: 源, gloss: '근원' }
+  - { reading: 보, hanja: 寶, gloss: '보배' }
+  - { reading: 경, hanja: 慶, gloss: '경사' }
+  - { reading: 다, hanja: 多, gloss: '많을' }
+  - { reading: 채, hanja: 采, gloss: '캘' }
+  - { reading: 선, hanja: 善, gloss: '착할' }
+  - { reading: 정, hanja: 正, gloss: '바를' }
+  - { reading: 효, hanja: 孝, gloss: '효도' }
+  - { reading: 덕, hanja: 德, gloss: '큰' }
+  - { reading: 온, hanja: 溫, gloss: '따뜻할' }
+  - { reading: 유, hanja: 柔, gloss: '부드러울' }
+  - { reading: 예, hanja: 藝, gloss: '재주' }
+  - { reading: 지, hanja: 知, gloss: '알' }
+  - { reading: 음, hanja: 音, gloss: '소리' }
+  - { reading: 시, hanja: 詩, gloss: '시' }
+  - { reading: 림, hanja: 林, gloss: '수풀' }
+  - { reading: 율, hanja: 律, gloss: '가락' }
+  - { reading: 성, hanja: 聲, gloss: '소리' }
+  - { reading: 민, hanja: 旻, gloss: '하늘' }
+  - { reading: 민, hanja: 玟, gloss: '옥돌' }
+  - { reading: 민, hanja: 珉, gloss: '옥돌' }
+  - { reading: 준, hanja: 準, gloss: '법도' }
+  - { reading: 준, hanja: 晙, gloss: '밝을' }
+  - { reading: 준, hanja: 浚, gloss: '깊을' }
+  - { reading: 준, hanja: 峻, gloss: '높을' }
+  - { reading: 서, hanja: 序, gloss: '차례' }
+  - { reading: 서, hanja: 徐, gloss: '천천히' }
+  - { reading: 서, hanja: 抒, gloss: '펼' }
+  - { reading: 서, hanja: 舒, gloss: '펼' }
+  - { reading: 연, hanja: 娟, gloss: '예쁠' }
+  - { reading: 연, hanja: 淵, gloss: '못' }
+  - { reading: 연, hanja: 然, gloss: '그럴' }
+  - { reading: 연, hanja: 蓮, gloss: '연꽃' }
+  - { reading: 연, hanja: 妍, gloss: '고울' }
+  - { reading: 지, hanja: 芝, gloss: '지초' }
+  - { reading: 지, hanja: 祉, gloss: '복' }
+  - { reading: 지, hanja: 枝, gloss: '가지' }
+  - { reading: 지, hanja: 池, gloss: '못' }
+  - { reading: 우, hanja: 佑, gloss: '도울' }
+  - { reading: 우, hanja: 祐, gloss: '복' }
+  - { reading: 우, hanja: 雨, gloss: '비' }
+  - { reading: 우, hanja: 友, gloss: '벗' }
+  - { reading: 윤, hanja: 尹, gloss: '다스릴' }
+  - { reading: 원, hanja: 媛, gloss: '미인' }
+  - { reading: 원, hanja: 苑, gloss: '동산' }
+  - { reading: 원, hanja: 願, gloss: '바랄' }
+  - { reading: 원, hanja: 圓, gloss: '둥글' }
+  - { reading: 현, hanja: 鉉, gloss: '솥귀' }
+  - { reading: 현, hanja: 玹, gloss: '옥돌' }
+  - { reading: 현, hanja: 玄, gloss: '검을' }
+  - { reading: 영, hanja: 映, gloss: '비칠' }
+  - { reading: 영, hanja: 泳, gloss: '헤엄칠' }
+  - { reading: 영, hanja: 瑛, gloss: '옥빛' }
+  - { reading: 수, hanja: 洙, gloss: '물가' }
+  - { reading: 수, hanja: 琇, gloss: '옥돌' }
+  - { reading: 수, hanja: 守, gloss: '지킬' }
+  - { reading: 수, hanja: 樹, gloss: '나무' }
+  - { reading: 호, hanja: 昊, gloss: '하늘' }
+  - { reading: 호, hanja: 鎬, gloss: '호경' }
+  - { reading: 호, hanja: 虎, gloss: '범' }
+  - { reading: 호, hanja: 湖, gloss: '호수' }
+  - { reading: 재, hanja: 宰, gloss: '재상' }
+  - { reading: 재, hanja: 才, gloss: '재주' }
+  - { reading: 재, hanja: 栽, gloss: '심을' }
+  - { reading: 태, hanja: 太, gloss: '클' }
+  - { reading: 성, hanja: 聖, gloss: '성인' }
+  - { reading: 성, hanja: 盛, gloss: '성할' }
+  - { reading: 성, hanja: 星, gloss: '별' }
+  - { reading: 성, hanja: 晟, gloss: '밝을' }
+  - { reading: 성, hanja: 誠, gloss: '정성' }
+  - { reading: 성, hanja: 性, gloss: '성품' }
+  - { reading: 진, hanja: 眞, gloss: '참' }
+  - { reading: 진, hanja: 鎭, gloss: '누를' }
+  - { reading: 진, hanja: 晉, gloss: '나아갈' }
+  - { reading: 진, hanja: 辰, gloss: '별' }
+  - { reading: 진, hanja: 進, gloss: '나아갈' }
+  - { reading: 하, hanja: 夏, gloss: '여름' }
+  - { reading: 하, hanja: 霞, gloss: '노을' }
+  - { reading: 하, hanja: 賀, gloss: '하례할' }
+  - { reading: 은, hanja: 銀, gloss: '은' }
+  - { reading: 은, hanja: 殷, gloss: '성할' }
+  - { reading: 은, hanja: 誾, gloss: '향기' }
+  - { reading: 아, hanja: 娥, gloss: '예쁠' }
+  - { reading: 아, hanja: 芽, gloss: '싹' }
+  - { reading: 아, hanja: 兒, gloss: '아이' }
+  - { reading: 유, hanja: 柳, gloss: '버들' }
+  - { reading: 유, hanja: 有, gloss: '있을' }
+  - { reading: 유, hanja: 唯, gloss: '오직' }
+  - { reading: 유, hanja: 瑜, gloss: '옥' }
+  - { reading: 주, hanja: 周, gloss: '두루' }
+  - { reading: 주, hanja: 柱, gloss: '기둥' }
+  - { reading: 주, hanja: 宙, gloss: '집' }
+  - { reading: 주, hanja: 洲, gloss: '물가' }
+  - { reading: 주, hanja: 朱, gloss: '붉을' }
+  - { reading: 승, hanja: 承, gloss: '이을' }
+  - { reading: 승, hanja: 丞, gloss: '도울' }
+  - { reading: 혜, hanja: 惠, gloss: '은혜' }
+  - { reading: 혜, hanja: 蕙, gloss: '난초' }
+  - { reading: 경, hanja: 京, gloss: '서울' }
+  - { reading: 경, hanja: 景, gloss: '볕' }
+  - { reading: 경, hanja: 敬, gloss: '공경할' }
+  - { reading: 경, hanja: 炅, gloss: '빛날' }
+  - { reading: 규, hanja: 奎, gloss: '별' }
+  - { reading: 규, hanja: 圭, gloss: '서옥' }
+  - { reading: 기, hanja: 基, gloss: '터' }
+  - { reading: 기, hanja: 起, gloss: '일어날' }
+  - { reading: 기, hanja: 淇, gloss: '물' }
+  - { reading: 기, hanja: 琪, gloss: '옥' }
+  - { reading: 동, hanja: 東, gloss: '동녘' }
+  - { reading: 동, hanja: 桐, gloss: '오동' }
+  - { reading: 동, hanja: 童, gloss: '아이' }
+  - { reading: 석, hanja: 碩, gloss: '클' }
+  - { reading: 석, hanja: 錫, gloss: '주석' }
+  - { reading: 석, hanja: 石, gloss: '돌' }
+  - { reading: 철, hanja: 哲, gloss: '밝을' }
+  - { reading: 철, hanja: 澈, gloss: '맑을' }
+  - { reading: 상, hanja: 尙, gloss: '높일' }
+  - { reading: 상, hanja: 相, gloss: '서로' }
+  - { reading: 상, hanja: 祥, gloss: '상서로울' }
+  - { reading: 환, hanja: 煥, gloss: '빛날' }
+  - { reading: 환, hanja: 桓, gloss: '굳셀' }
+  - { reading: 용, hanja: 勇, gloss: '날랠' }
+  - { reading: 용, hanja: 龍, gloss: '용' }
+  - { reading: 훈, hanja: 訓, gloss: '가르칠' }
+  - { reading: 훈, hanja: 薰, gloss: '향기' }
+  - { reading: 범, hanja: 範, gloss: '법' }
+  - { reading: 병, hanja: 炳, gloss: '밝을' }
+  - { reading: 병, hanja: 秉, gloss: '잡을' }
+  - { reading: 소, hanja: 素, gloss: '흴' }
+  - { reading: 소, hanja: 昭, gloss: '밝을' }
+  - { reading: 소, hanja: 韶, gloss: '풍류' }
+  - { reading: 정, hanja: 廷, gloss: '조정' }
+  - { reading: 정, hanja: 貞, gloss: '곧을' }
+  - { reading: 정, hanja: 晶, gloss: '맑을' }
+  - { reading: 정, hanja: 靜, gloss: '고요할' }
+  - { reading: 정, hanja: 政, gloss: '다스릴' }
+  - { reading: 정, hanja: 禎, gloss: '상서로울' }
+  - { reading: 정, hanja: 情, gloss: '뜻' }
+  - { reading: 희, hanja: 禧, gloss: '복' }
+  - { reading: 희, hanja: 希, gloss: '바랄' }
+  - { reading: 리, hanja: 利, gloss: '이로울' }
+  - { reading: 리, hanja: 理, gloss: '다스릴' }
+  - { reading: 란, hanja: 蘭, gloss: '난초' }
+  - { reading: 라, hanja: 羅, gloss: '벌일' }
+  - { reading: 림, hanja: 琳, gloss: '옥' }
+  - { reading: 빈, hanja: 斌, gloss: '빛날' }
+  - { reading: 율, hanja: 栗, gloss: '밤나무' }
+  - { reading: 일, hanja: 一, gloss: '한' }
+  - { reading: 일, hanja: 日, gloss: '날' }
+  - { reading: 찬, hanja: 贊, gloss: '도울' }
+  - { reading: 찬, hanja: 讚, gloss: '기릴' }
+  - { reading: 찬, hanja: 璨, gloss: '빛날' }
+  - { reading: 한, hanja: 翰, gloss: '글' }
+  - { reading: 한, hanja: 漢, gloss: '한수' }
+  - { reading: 해, hanja: 海, gloss: '바다' }
+  - { reading: 향, hanja: 香, gloss: '향기' }
+  - { reading: 형, hanja: 亨, gloss: '형통할' }
+  - { reading: 형, hanja: 炯, gloss: '빛날' }
+  - { reading: 홍, hanja: 弘, gloss: '클' }
+  - { reading: 홍, hanja: 洪, gloss: '넓을' }
+  - { reading: 후, hanja: 厚, gloss: '두터울' }
+  - { reading: 휘, hanja: 徽, gloss: '아름다울' }
+  - { reading: 흥, hanja: 興, gloss: '일어날' }
+  - { reading: 김, hanja: 金, gloss: '쇠' }
+  - { reading: 이, hanja: 李, gloss: '오얏나무' }
+  - { reading: 박, hanja: 朴, gloss: '순박할' }
+  - { reading: 최, hanja: 崔, gloss: '높을' }
+  - { reading: 정, hanja: 鄭, gloss: '나라 이름' }
+  - { reading: 강, hanja: 姜, gloss: '성' }
+  - { reading: 조, hanja: 趙, gloss: '나라 이름' }
+  - { reading: 장, hanja: 張, gloss: '베풀' }
+  - { reading: 임, hanja: 林, gloss: '수풀' }
+  - { reading: 임, hanja: 任, gloss: '맡길' }
+  - { reading: 한, hanja: 韓, gloss: '나라 이름' }
+  - { reading: 오, hanja: 吳, gloss: '나라 이름' }
+  - { reading: 신, hanja: 申, gloss: '펼' }
+  - { reading: 신, hanja: 辛, gloss: '매울' }
+  - { reading: 신, hanja: 愼, gloss: '삼갈' }
+  - { reading: 권, hanja: 權, gloss: '권세' }
+  - { reading: 황, hanja: 黃, gloss: '누를' }
+  - { reading: 송, hanja: 宋, gloss: '나라 이름' }
+  - { reading: 류, hanja: 柳, gloss: '버들' }
+  - { reading: 유, hanja: 劉, gloss: '성' }
+  - { reading: 유, hanja: 兪, gloss: '그러할' }
+  - { reading: 전, hanja: 全, gloss: '온전할' }
+  - { reading: 전, hanja: 田, gloss: '밭' }
+  - { reading: 고, hanja: 高, gloss: '높을' }
+  - { reading: 문, hanja: 文, gloss: '글월' }
+  - { reading: 양, hanja: 梁, gloss: '들보' }
+  - { reading: 양, hanja: 楊, gloss: '버들' }
+  - { reading: 손, hanja: 孫, gloss: '손자' }
+  - { reading: 배, hanja: 裵, gloss: '성' }
+  - { reading: 백, hanja: 白, gloss: '흰' }
+  - { reading: 허, hanja: 許, gloss: '허락할' }
+  - { reading: 남, hanja: 南, gloss: '남녘' }
+  - { reading: 심, hanja: 沈, gloss: '성' }
+  - { reading: 노, hanja: 盧, gloss: '성' }
+  - { reading: 노, hanja: 魯, gloss: '나라 이름' }
+  - { reading: 곽, hanja: 郭, gloss: '둘레' }
+  - { reading: 차, hanja: 車, gloss: '수레' }
+  - { reading: 우, hanja: 禹, gloss: '성' }
+  - { reading: 구, hanja: 具, gloss: '갖출' }
+  - { reading: 구, hanja: 丘, gloss: '언덕' }
+  - { reading: 민, hanja: 閔, gloss: '성' }
+  - { reading: 나, hanja: 羅, gloss: '벌일' }
+  - { reading: 엄, hanja: 嚴, gloss: '엄할' }
+  - { reading: 채, hanja: 蔡, gloss: '성' }
+  - { reading: 천, hanja: 千, gloss: '일천' }
+  - { reading: 방, hanja: 方, gloss: '모' }
+  - { reading: 공, hanja: 孔, gloss: '구멍' }
+  - { reading: 함, hanja: 咸, gloss: '다' }
+  - { reading: 변, hanja: 卞, gloss: '성' }
+  - { reading: 염, hanja: 廉, gloss: '청렴할' }
+  - { reading: 여, hanja: 呂, gloss: '성' }
+  - { reading: 추, hanja: 秋, gloss: '가을' }
+  - { reading: 도, hanja: 都, gloss: '도읍' }
+  - { reading: 소, hanja: 蘇, gloss: '깨어날' }
+  - { reading: 선, hanja: 宣, gloss: '베풀' }
+  - { reading: 설, hanja: 薛, gloss: '성' }
+  - { reading: 마, hanja: 馬, gloss: '말' }
+  - { reading: 길, hanja: 吉, gloss: '길할' }
+  - { reading: 위, hanja: 魏, gloss: '나라 이름' }
+  - { reading: 표, hanja: 表, gloss: '겉' }
+  - { reading: 기, hanja: 奇, gloss: '기이할' }
+  - { reading: 반, hanja: 潘, gloss: '성' }
+  - { reading: 왕, hanja: 王, gloss: '임금' }
+  - { reading: 금, hanja: 琴, gloss: '거문고' }
+  - { reading: 옥, hanja: 玉, gloss: '구슬' }
+  - { reading: 육, hanja: 陸, gloss: '뭍' }
+  - { reading: 인, hanja: 印, gloss: '도장' }
+  - { reading: 맹, hanja: 孟, gloss: '맏' }
+  - { reading: 제, hanja: 諸, gloss: '모두' }
+  - { reading: 모, hanja: 牟, gloss: '보리' }
+  - { reading: 탁, hanja: 卓, gloss: '높을' }
+  - { reading: 국, hanja: 鞠, gloss: '성' }
+  - { reading: 어, hanja: 魚, gloss: '물고기' }
+  - { reading: 편, hanja: 片, gloss: '조각' }
+  - { reading: 궁, hanja: 宮, gloss: '집' }
+  - { reading: 독, hanja: 獨, gloss: '홀로' }
+  - { reading: 갈, hanja: 葛, gloss: '칡' }
+  - { reading: 황, hanja: 皇, gloss: '임금' }
+  - { reading: 보, hanja: 甫, gloss: '클' }
+  - { reading: 사, hanja: 司, gloss: '맡을' }
+  - { reading: 공, hanja: 空, gloss: '빌' }
+  - { reading: 선, hanja: 鮮, gloss: '고울' }
+  - { reading: 우, hanja: 于, gloss: '어조사' }
+  - { reading: 사, hanja: 死, gloss: '죽을', care: true }
+  - { reading: 망, hanja: 亡, gloss: '망할', care: true }
+  - { reading: 병, hanja: 病, gloss: '병', care: true }
+  - { reading: 귀, hanja: 鬼, gloss: '귀신', care: true }
+  - { reading: 악, hanja: 惡, gloss: '악할', care: true }
+  - { reading: 오, hanja: 惡, gloss: '악할', care: true }
+  - { reading: 흉, hanja: 凶, gloss: '흉할', care: true }
+  - { reading: 애, hanja: 哀, gloss: '슬플', care: true }
+  - { reading: 비, hanja: 悲, gloss: '슬플', care: true }
+  - { reading: 빈, hanja: 貧, gloss: '가난할', care: true }
+  - { reading: 살, hanja: 殺, gloss: '죽일', care: true }
+  - { reading: 쇄, hanja: 殺, gloss: '죽일', care: true }
+  - { reading: 독, hanja: 毒, gloss: '독', care: true }
+  - { reading: 통, hanja: 痛, gloss: '아플', care: true }
+  - { reading: 죄, hanja: 罪, gloss: '허물', care: true }
+  - { reading: 고, hanja: 苦, gloss: '쓸', care: true }
+  - { reading: 원, hanja: 怨, gloss: '원망할', care: true }
+  - { reading: 패, hanja: 敗, gloss: '패할', care: true }
+  - { reading: 재, hanja: 災, gloss: '재앙', care: true }
+  - { reading: 적, hanja: 賊, gloss: '도둑', care: true }
+  - { reading: 기, hanja: 棄, gloss: '버릴', care: true }
+  - { reading: 시, hanja: 屍, gloss: '주검', care: true }
+  - { reading: 묘, hanja: 墓, gloss: '무덤', care: true }
+  - { reading: 옥, hanja: 獄, gloss: '옥', care: true }
+  - { reading: 증, hanja: 憎, gloss: '미울', care: true }
+  - { reading: 요, hanja: 妖, gloss: '요사할', care: true }
+  - { reading: 음, hanja: 淫, gloss: '음란할', care: true }
+  - { reading: 도, hanja: 盜, gloss: '도둑', care: true }
+  - { reading: 상, hanja: 喪, gloss: '잃을', care: true }
+  - { reading: 한, hanja: 恨, gloss: '한', care: true }
+  - { reading: 수, hanja: 愁, gloss: '근심', care: true }
+  - { reading: 욕, hanja: 辱, gloss: '욕될', care: true }
+  - { reading: 폐, hanja: 弊, gloss: '해질', care: true }
+  - { reading: 쇠, hanja: 衰, gloss: '쇠할', care: true }
+  - { reading: 절, hanja: 絶, gloss: '끊을', care: true }
+  - { reading: 고, hanja: 孤, gloss: '홀로', care: true }
+  - { reading: 수, hanja: 囚, gloss: '가둘', care: true }
+  - { reading: 형, hanja: 刑, gloss: '형벌', care: true }
+  - { reading: 화, hanja: 禍, gloss: '재앙', care: true }
+  - { reading: 상, hanja: 傷, gloss: '다칠', care: true }
+  - { reading: 곡, hanja: 哭, gloss: '울', care: true }
+  - { reading: 누, hanja: 淚, gloss: '눈물', care: true }
+  - { reading: 루, hanja: 淚, gloss: '눈물', care: true }
+  - { reading: 암, hanja: 暗, gloss: '어두울', care: true }
+  - { reading: 부, hanja: 腐, gloss: '썩을', care: true }
+  - { reading: 렬, hanja: 劣, gloss: '못할', care: true }
+  - { reading: 열, hanja: 劣, gloss: '못할', care: true }
+  - { reading: 서, hanja: 西, gloss: '서녘' }
+  - { reading: 문, hanja: 門, gloss: '문' }

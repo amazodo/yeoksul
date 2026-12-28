@@ -1,0 +1,16 @@
+# 이름에 담을 바람 (T11.7)
+kind: table
+id: name-traits
+title: 이름에 담을 바람
+description: '이름 후보를 나누는 갈래다. 이 서비스가 정했다.'
+sources:
+  - { id: DV-D82, locator: '작명법의 갈래' }
+rows:
+  - { id: sports, korean: 운동과 힘, text: '튼튼한 몸과 이기는 힘을 바라는 이름' }
+  - { id: health, korean: 건강과 장수, text: '오래도록 편안하기를 바라는 이름' }
+  - { id: looks, korean: 빼어난 외모, text: '고운 얼굴과 맵시를 바라는 이름' }
+  - { id: fame, korean: 이름을 날림, text: '세상에 널리 알려지기를 바라는 이름' }
+  - { id: wisdom, korean: 배움과 슬기, text: '총명하고 생각이 깊기를 바라는 이름' }
+  - { id: wealth, korean: 넉넉한 살림, text: '여유롭고 베풀 줄 알기를 바라는 이름' }
+  - { id: harmony, korean: 사람 복과 화목, text: '사랑받고 사랑하기를 바라는 이름' }
+  - { id: art, korean: 예술과 재능, text: '솜씨와 감각이 빛나기를 바라는 이름' }

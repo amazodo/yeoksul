@@ -1,0 +1,20 @@
+# 홀소리와 끝소리의 느낌 (T11.5)
+kind: table
+id: name-tones
+title: 홀소리와 끝소리의 느낌
+description: 'bright는 ㅏㅑㅗㅛ 무리(양), dark는 ㅓㅕㅜㅠ 무리(음), plain은 ㅡㅣ 무리다. 밝고 깊은 갈래는 해례본을 따르고, 느낌의 말은 이 서비스가 썼다.'
+sources:
+  - { id: DV-D64, locator: '「制字解」 ㅏㅗ는 陽, ㅓㅜ는 陰' }
+rows:
+  - tone: bright
+    text: '밝은 홀소리만 모여 가볍고 환하게 들려요.'
+  - tone: dark
+    text: '깊은 홀소리만 모여 차분하고 무게 있게 들려요.'
+  - tone: mixed
+    text: '밝은 홀소리와 깊은 홀소리가 섞여 듣기에 고르고 편안해요.'
+  - tone: plain
+    text: '가운데에 놓인 홀소리가 많아 담백하고 반듯하게 들려요.'
+  - tone: open
+    text: '끝소리가 열려 있어 부를 때 여운이 길게 남아요.'
+  - tone: closed
+    text: '끝소리가 받침으로 닫혀 부를 때 야무지게 맺혀요.'

@@ -1,18 +1,25 @@
 import { describe, expect, it } from 'vitest';
 
-import { checkRuleCardExpressions, EXPRESSION_RULES } from './expression';
+import { checkRuleCardExpressions, checkSentence, EXPRESSION_RULES } from './expression';
 import { listGunghapCards } from './gunghap';
-import { listNamingCards } from './naming';
+import { nameHanjaOf } from './name-hanja';
+import { getNamingRows, listNamingCards } from './naming';
 import { listRuleCards } from './rules';
+import { FIVE_ELEMENTS, SOUND_CLASSES } from './schema/constants';
+import { NAME_TONES, NAME_TRAITS } from './schema/naming-facts';
 
 const CARDS = listNamingCards();
 
 describe('이름 풀이 카드 (T11.3)', () => {
-  it('12장: 소리 사이 4, 필요한 기운 6, 보는 방식 2', () => {
+  it('19장: 소리 사이 4, 필요한 기운 6, 보는 방식 2, 설명 7', () => {
     const count = (tag: string) => CARDS.filter((card) => card.then.tags.includes(tag)).length;
-    expect([CARDS.length, count('flow'), count('needed-element'), count('method')]).toEqual([
-      12, 4, 6, 2,
-    ]);
+    expect([
+      CARDS.length,
+      count('flow'),
+      count('needed-element'),
+      count('method'),
+      count('note'),
+    ]).toEqual([19, 4, 6, 2, 7]);
   });
 
   it('개인 풀이·궁합 카드와 섞이지 않는다', () => {
@@ -38,10 +45,99 @@ describe('이름 풀이 카드 (T11.3)', () => {
     }
   });
 
-  it('점수·개명 권유·겁주는 말이 없다 (FR-NM-05·06)', () => {
+  it('개명 권유와 겁주는 말이 없다 (FR-NM-05)', () => {
     const texts = CARDS.flatMap((card) => [card.then.easy ?? '', card.then.remedy ?? '']);
     for (const text of texts) {
-      expect(text).not.toMatch(/점수|\d점|개명|바꾸세요|흉한|불길|나쁜 이름이에요/);
+      expect(text).not.toMatch(/개명|바꾸세요|흉한|불길|나쁜 이름이에요/);
     }
+  });
+});
+
+describe('이름 표 (T11.5~T11.7)', () => {
+  const candidates = getNamingRows('name-candidates');
+  const characters = getNamingRows('name-characters');
+  const glossed = new Set(characters.map(({ reading, hanja }) => `${reading}${hanja}`));
+
+  it('81수, 오행의 짝 열다섯, 소리의 자리와 느낌이 빠짐없이 하나씩 있다', () => {
+    expect(getNamingRows('name-numbers').map((row) => row.number)).toEqual(
+      Array.from({ length: 81 }, (_, index) => index + 1),
+    );
+    const pairs = getNamingRows('name-flows').map(({ pair }) => [...pair].sort().join(' '));
+    expect(new Set(pairs).size).toBe(15);
+    expect(pairs).toHaveLength(15);
+    expect(getNamingRows('name-elements').map((row) => row.element)).toEqual([...FIVE_ELEMENTS]);
+    expect(
+      getNamingRows('name-voices')
+        .map((row) => row.soundClass)
+        .sort(),
+    ).toEqual([...SOUND_CLASSES].sort());
+    expect(getNamingRows('name-tones').map((row) => row.tone)).toEqual([...NAME_TONES]);
+    expect(getNamingRows('name-traits').map((row) => row.id)).toEqual([...NAME_TRAITS]);
+  });
+
+  it('이름 후보는 바람마다 열여섯이고, 한자가 모두 인명용 목록에 있으며 뜻이 적혀 있다', () => {
+    for (const trait of NAME_TRAITS) {
+      expect(
+        candidates.filter((row) => row.trait === trait),
+        trait,
+      ).toHaveLength(16);
+    }
+    for (const { name, hanja } of candidates) {
+      Array.from(name).forEach((reading, index) => {
+        const letter = Array.from(hanja)[index] ?? '';
+        expect(
+          nameHanjaOf(reading).some((item) => item.hanja === letter),
+          `${name} ${letter}`,
+        ).toBe(true);
+        expect(glossed.has(`${reading}${letter}`), `${name} ${letter}`).toBe(true);
+      });
+    }
+    const names = candidates.map((row) => `${row.name}${row.hanja}`);
+    expect(new Set(names).size).toBe(names.length);
+  });
+
+  it('성씨와 뜻을 적은 글자가 모두 인명용 목록에 있고, 후보에 뜻이 어두운 글자가 없다', () => {
+    const rows = [
+      ...characters,
+      ...getNamingRows('name-surnames').flatMap(({ surname, hanja }) =>
+        Array.from(surname, (reading, index) => ({ reading, hanja: hanja.charAt(index) })),
+      ),
+    ];
+    for (const { reading, hanja } of rows) {
+      expect(
+        nameHanjaOf(reading).map((item) => item.hanja),
+        reading,
+      ).toContain(hanja);
+    }
+    const dark = new Set(characters.filter((row) => row.care).map((row) => row.hanja));
+    expect(
+      candidates.flatMap((row) => Array.from(row.hanja)).filter((item) => dark.has(item)),
+    ).toEqual([]);
+  });
+
+  it('원획: 물 수 변은 4획, 풀 초 머리는 6획으로 센다', () => {
+    const strokesOf = (reading: string, hanja: string) =>
+      nameHanjaOf(reading).find((item) => item.hanja === hanja);
+    expect(strokesOf('하', '河')).toEqual({
+      hanja: '河',
+      strokes: 9,
+      element: 'water',
+      common: true,
+    });
+    expect(strokesOf('영', '英')?.strokes).toBe(11);
+    expect(strokesOf('김', '金')).toMatchObject({ strokes: 8, element: 'metal' });
+  });
+
+  it('표의 문장에 금지 표현이 없다', () => {
+    const texts = [
+      ...getNamingRows('name-numbers').map((row) => row.text),
+      ...getNamingRows('name-flows').map((row) => row.text),
+      ...getNamingRows('name-elements').map((row) => row.text),
+      ...getNamingRows('name-voices').map((row) => row.text),
+      ...getNamingRows('name-tones').map((row) => row.text),
+      ...candidates.map((row) => `${row.wish} 바라는 이름이에요.`),
+    ];
+    for (const text of texts) expect(checkSentence(text), text).toEqual([]);
+    expect(new Set(texts).size).toBe(texts.length);
   });
 });

@@ -38,7 +38,7 @@ const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
 /** 궁합 상대의 입력(helpers의 1988-03-12 09:10 부산 해운대)이 새면 보이는 글 */
 const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
 /** 이름 풀이에 넣은 이름(남궁슬기)이 새면 보이는 글 */
-const NAME_LEAK = /남궁|슬기/;
+const NAME_LEAK = /남궁|슬기|南宮|璱|지혜|智慧/;
 /** 자미두수의 음력 생일과 오행국 (대표 사례), 계산 결과에 실은 일주의 날짜 */
 const ZIWEI_LEAK = /4월 21일|토오국|dayDate|"lunar"/;
 
@@ -360,7 +360,12 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await stubRefine(page);
   await openNaming(page, '남궁', '슬기');
   await expect(page.locator('[data-name-sounds]')).toContainText('슬');
+  await page.getByLabel('슬', { exact: true }).selectOption('璱');
   await page.getByText('요즘 작명소', { exact: true }).click();
+  await page.getByText('배움과 슬기', { exact: true }).click();
+  await page.getByText('딸', { exact: true }).click();
+  await page.getByRole('button', { name: /개 더 보기/ }).click();
+  await page.getByRole('button', { name: '남궁지혜 풀이 보기' }).click();
   const leaked = traffic.requests.filter((request) => NAME_LEAK.test(requestText(request)));
   expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
   expect(traffic.urls.filter((url) => NAME_LEAK.test(safeDecode(url)))).toEqual([]);

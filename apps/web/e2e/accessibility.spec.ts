@@ -444,7 +444,13 @@ test('이름 풀이 화면: 대비·구조·320px 넘침 위반 0건 (입력 오
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  await openNaming(page, '남궁', '라온');
+  await openNaming(page, '남궁', '건우');
+  await page.getByLabel('건', { exact: true }).selectOption('健');
+  await page.getByLabel('우', { exact: true }).selectOption('宇');
+  await expect(page.locator('[data-name-number]')).toHaveCount(4);
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
   const easy = await problemsOf(page);
   await switchMode(page, '전문가 모드');
   const expert = await problemsOf(page);

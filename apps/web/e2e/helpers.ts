@@ -133,14 +133,14 @@ export async function openNaming(page: Page, surname: string, givenName: string)
   await page.getByRole('button', { name: '이름 보기' }).click();
   await expect(page.getByRole('heading', { name: '이름 풀이' })).toBeVisible();
   await readName(page, surname, givenName);
-  await expect(page.getByRole('heading', { name: '새 이름에 참고할 첫소리' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '바람을 담은 이름 추천' })).toBeVisible();
 }
 
 /** 성과 이름을 넣고 읽는다 */
 export async function readName(page: Page, surname: string, givenName: string) {
   await page.getByLabel('성', { exact: true }).fill(surname);
   await page.getByLabel('이름', { exact: true }).fill(givenName);
-  await page.getByRole('button', { name: '소리 읽기' }).click();
+  await page.getByRole('button', { name: '이름 보기' }).click();
 }
 
 /** 내 결과 → 자미두수 화면 (T14.4) */

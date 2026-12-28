@@ -1,0 +1,20 @@
+# 첫소리의 느낌 (T11.5)
+kind: table
+id: name-voices
+title: 이름 첫 글자의 소리 느낌
+description: '첫소리가 나는 자리마다의 느낌이다. 자리의 갈래는 해례본을 따르고, 느낌의 말은 이 서비스가 썼다.'
+sources:
+  - { id: DV-D64, locator: '「制字解」 牙舌脣齒喉' }
+rows:
+  - soundClass: molar
+    text: '첫소리가 목 안쪽에서 단단하게 열려 또렷하고 곧은 인상을 줘요.'
+  - soundClass: tongue
+    text: '첫소리가 혀끝에서 톡 터져 활발하고 정겨운 인상을 줘요.'
+  - soundClass: lip
+    text: '첫소리가 입술에서 부드럽게 모여 포근하고 믿음직한 인상을 줘요.'
+  - soundClass: tooth
+    text: '첫소리가 이 사이로 맑게 스쳐 산뜻하고 세련된 인상을 줘요.'
+  - soundClass: throat
+    text: '첫소리가 걸림 없이 열려 편안하고 너그러운 인상을 줘요.'
+  - soundClass: half-tongue
+    text: '첫소리가 혀 위에서 구르듯 이어져 경쾌하고 사랑스러운 인상을 줘요.'

@@ -42,7 +42,7 @@
 | --- | --- | --- | --- | --- |
 | DV-D10 | 대법원 전자가족관계등록시스템 — 인명용 한자 조회 | 이름에 쓸 수 있는 한자 공식 목록 | [efamily.scourt.go.kr](https://efamily.scourt.go.kr/) | 최종 기준 |
 | DV-D11 | 법률신문 — 인명용 한자 확대 기사 | 인명용 한자 8,319자 → 9,389자 확대 | [법률신문](https://www.lawtimes.co.kr/news/198522) | 시행 시점은 원문 확인 |
-| DV-D12 | Unicode UAX #38 (Unihan Database) | 한자별 총획수(`kTotalStrokes`), 부수·획수 정보 | [unicode.org](https://unicode.org/reports/tr38/) | `kRSKangXi` 제거 제안 있음([L2/22-195](https://www.unicode.org/L2/L2022/22195-remove-krskangxi.pdf)) |
+| DV-D12 | Unicode UAX #38 (Unihan Database) | 한자별 총획수(`kTotalStrokes`), 부수·획수 정보 | [unicode.org](https://unicode.org/reports/tr38/) | `kRSKangXi` 제거 제안 있음([L2/22-195](https://www.unicode.org/L2/L2022/22195-remove-krskangxi.pdf)). 2026-12-28에 Unihan.zip(8.3MB, Unicode License)을 받아 부수·획수와 KS X 1001 여부만 `data/reference/name-hanja/`에 씀 |
 
 > Unihan의 획수는 **필획 기준**이라 성명학의 **원획법**(氵→水 4획 등)과 다릅니다. 부수 원획 환산 테이블을 따로 만들어야 하며, NM-P02(강희자전 원획법)와 NM-C02(틀리기 쉬운 획수)를 근거로 검증합니다.
 
@@ -108,6 +108,11 @@
 | DV-D65 | 維基文庫 — 『御纂周易折中』(四庫全書本) 卷20에 실린 朱熹 『易學啓蒙』 「考變占」 — 주역 | 변하는 효가 몇 개인지에 따라 어느 글을 읽을지 정한 일곱 규칙 | [卷20](https://zh.wikisource.org/wiki/%E5%BE%A1%E7%BA%82%E5%91%A8%E6%98%93%E6%8A%98%E4%B8%AD_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B720) | 2026-12-28 확인. 두 효와 네 효가 변할 때의 규칙은 경전에 없어 미루어 정했다고 원문이 밝힌다(經傳無文今以例推之) |
 | DV-D66 | 維基文庫 — 『欽定協紀辨方書』(四庫全書本) 卷3~7·11과 머리의 奏議 — 택일 | 건제십이신(卷4), 날의 신살(卷3~6), 할 일마다 좋은 날과 꺼리는 날(卷11), 태백유방과 본명에 대한 편찬자의 말(奏議) | [목차](https://zh.wikisource.org/wiki/%E6%AC%BD%E5%AE%9A%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)) | 2026-12-28 확인. 卷36은 DV-D53, 다른 판본은 DV-D38. 天願·天喜·五富·王日은 책 안에서 값이 둘이거나 고친 말이 있어 쓰지 않는다. 宜와 忌가 겹칠 때의 순서를 정했다는 卷10은 읽지 않았다 |
 | DV-D67 | 한국민족문화대백과사전 — 「손」 (권오호, 1995) — 택일 | 손이 날마다 머무는 방향, 손 없는 날, 태백살과 같다는 설명 | [encykorea](https://encykorea.aks.ac.kr/Article/E0030463) | 2026-12-28 확인. 방향은 네 방위로 적어 DV-D66의 여덟 방위와 다르다. 9와 0으로 끝나는 날에 방향이 없는 것은 같다 |
+| DV-D68 | rutopio/Korean-Name-Hanja-Charset — 작명 | 대법원 조회 결과로 모은 인명용 한자의 음과 글자 (2024-06 확대 뒤) | [GitHub](https://github.com/rutopio/Korean-Name-Hanja-Charset) | 2026-12-28 받음. MIT. data-gov.csv에서 9,054자 9,904짝을 뽑아 `data/reference/name-hanja/`에 둠. 유니코드 사설 영역을 쓴 약 335자는 빠짐. 뜻풀이(data-naver.csv)는 쓰지 않는다 |
+| DV-D69 | 日本語版ウィキペディア — 「姓名判断」 — 작명 | 81수의 길흉 목록(일반적인 예), 오격, 메이지 끝~쇼와 초에 체계가 잡혔다는 설명 | [ja.wikipedia](https://ja.wikipedia.org/wiki/姓名判断) | 2026-12-28 확인. 근거가 밝혀지지 않은 점이라고 본문에 적혀 있다. 길흉만 견주고 문장은 옮기지 않는다 |
+| DV-D70 | 大紀元 — 「姓名学理论知识」 (2008) — 작명 | 81수의 길흉 (길·반길·흉) | [epochtimes](https://www.epochtimes.com/gb/8/10/22/n2305146.htm) | 2026-12-28 확인. 길흉만 견주고 문장은 옮기지 않는다 |
+| DV-D71 | 다음 카페 — 「작명요결」 — 작명 | 81수의 길흉, 네 격(이름의 합 · 성과 첫 글자 · 성과 끝 글자 · 모두)의 셈법, 원획 | [cafe.daum](https://m.cafe.daum.net/sinbisaju/ZuRA/81) | 2026-12-28 확인. 쓴 사람을 알 수 없는 글이라 셈법과 길흉만 견준다 |
+| DV-D82 | 권익기, 「한글소리 이름짓기의 비판적 고찰」, 한국학 44-1 (2021) — 작명 | 수리작명법·수리오행·자원오행·한글오행 등 요즘 쓰는 작명법의 갈래와 비판 | [accesson](https://accesson.kr/ksq/assets/pdf/41169/journal-44-1-181.pdf) | 2026-12-28 확인 |
 
 ---
 

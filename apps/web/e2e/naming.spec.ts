@@ -1,6 +1,6 @@
 /**
- * 이름 풀이 화면 (T11.4, FR-NM-01~06): 결과 → 이름 입력 → 소리와 풀이, 보는 방식 바꾸기, 이름 없이 첫소리만,
- * 한글이 아닌 입력, 전문가 모드, 360px 넘침 없음. 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
+ * 이름 풀이 화면 (T11.4~T11.7, FR-NM-01~11): 결과 → 이름 입력 → 종합 풀이, 한자 고르기, 보는 방식 바꾸기,
+ * 바람마다의 이름 추천, 한글이 아닌 입력, 참고, 360px 넘침 없음. 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
 
@@ -26,34 +26,59 @@ async function soundElements(page: Page): Promise<(string | null)[]> {
     .evaluateAll((cells) => cells.map((cell) => cell.getAttribute('data-sound')));
 }
 
-/** 나온 풀이 카드 */
-async function pointIds(page: Page): Promise<(string | null)[]> {
-  return page
-    .locator('[data-name-point]')
-    .evaluateAll((items) => items.map((item) => item.getAttribute('data-name-point')));
+/** 접힌 칸을 모두 편다 */
+async function openAllDetails(page: Page) {
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
 }
 
-test('이름을 읽고, 보는 방식을 바꾸면 ㅎ의 오행이 달라진다. 점수 없음, 360px 넘침 없음', async ({
+test('이름을 읽으면 점수와 종합 풀이가 나오고, 보는 방식을 바꾸면 ㅎ의 오행이 달라진다. 360px 넘침 없음', async ({
   page,
 }) => {
   await openNaming(page, '홍', '길동');
   await expect(page).toHaveTitle('이름 풀이 — 코도사');
   await expect(page).toHaveURL(/\/naming$/);
   expect(await soundElements(page)).toEqual(['water', 'wood', 'fire']);
-  expect((await pointIds(page))[0]).toBe('naming-flow-generating');
+  await expect(page.locator('[data-name-report] [data-fortune-score]')).toContainText(/\d+점/);
+  await expect(page.locator('[data-name-block="flow"]')).toContainText('홍·길 — 물과 나무');
   await page.getByText('요즘 작명소', { exact: true }).click();
   expect(await soundElements(page)).toEqual(['earth', 'wood', 'fire']);
-  expect((await pointIds(page))[0]).toBe('naming-flow-mixed');
-  await page.evaluate(() => {
-    for (const details of document.querySelectorAll('details')) details.open = true;
-  });
-  expect(await page.locator('main').innerText()).not.toMatch(/\d+\s?점|\d+%/);
+  await expect(page.locator('[data-name-block="flow"]')).toContainText('홍·길 — 나무와 흙');
+  await openAllDetails(page);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('이름을 비우면 참고할 첫소리만 나오고, 긴 이름도 넘치지 않는다', async ({ page }) => {
+test('한자를 고르면 뜻과 네 시기의 수가 나온다', async ({ page }) => {
+  await openNaming(page, '김', '건우');
+  await expect(page.locator('[data-name-block="numbers"]')).toHaveCount(0);
+  await page.getByLabel('건', { exact: true }).selectOption('健');
+  await page.getByLabel('우', { exact: true }).selectOption('宇');
+  await expect(page.locator('[data-name-block="meaning"]')).toContainText('굳셀 건');
+  await expect(page.locator('[data-name-number]')).toHaveCount(4);
+  await expect(page.locator('[data-name-number="17"]')).toContainText('초년');
+  await openAllDetails(page);
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});
+
+test('바람과 사람을 골라 이름을 추천받고, 고른 이름의 풀이를 본다', async ({ page }) => {
+  await openNaming(page, '김', '');
+  await expect(page.locator('[data-name-report]')).toHaveCount(0);
+  await expect(page.locator('[data-candidate]')).toHaveCount(5);
+  await page.getByText('배움과 슬기', { exact: true }).click();
+  await page.getByText('딸', { exact: true }).click();
+  await expect(page.locator('[data-name-candidates="wisdom"]')).toBeVisible();
+  await page.getByRole('button', { name: /개 더 보기/ }).click();
+  await page.getByRole('button', { name: '김지혜 풀이 보기' }).click();
+  await expect(page.locator('[data-name-top]')).toBeFocused();
+  await expect(page.getByLabel('이름', { exact: true })).toHaveValue('지혜');
+  await expect(page.locator('[data-name-block="meaning"]')).toContainText('이름 그대로 슬기롭기를');
+});
+
+test('이름을 비우면 추천과 어울리는 첫소리만 나오고, 긴 이름도 넘치지 않는다', async ({ page }) => {
   await openNaming(page, '김', '');
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
+  await page.locator('[data-sound-suggestions] summary').click();
   await expect(page.locator('[data-suggested]').first()).toBeVisible();
   await readName(page, '남궁', '가나다라');
   expect(await soundElements(page)).toHaveLength(6);
@@ -71,14 +96,12 @@ test('한글이 아니면 까닭을 알리고, 고치면 읽는다', async ({ pa
   expect(await soundElements(page)).toEqual(['wood', 'earth', 'metal']);
 });
 
-test('전문가 모드는 원문 요약과 카드 ID를 보이고, 돌아가면 내 사주가 그대로 있다', async ({
-  page,
-}) => {
+test('근거와 카드 ID는 참고에만 있고, 돌아가면 내 사주가 그대로 있다', async ({ page }) => {
   await openNaming(page, '이', '도윤');
-  await expect(page.locator('[data-evidence-card]').first()).toBeHidden();
   await switchMode(page, '전문가 모드');
-  await expect(page.locator('[data-evidence-card]').first()).toBeVisible();
-  await expect(page.locator('[data-name-point]').first()).toContainText('상');
+  await expect(page.locator('[data-name-report]')).not.toContainText(/DV-D|상극|해례본/);
+  await page.locator('[data-reference] summary').click();
+  await expect(page.locator('[data-evidence-card]').first()).toContainText('naming-');
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
 });

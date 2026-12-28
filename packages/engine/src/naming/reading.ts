@@ -1,24 +1,26 @@
 /**
- * 이름 읽기 (T11.3, FR-NM-03~06): 견준 결과에 맞는 카드를 고른다. 점수와 81수리 길흉은 내지 않는다.
+ * 이름의 근거 카드 (T11.3, FR-NM-03~06): 견준 결과에 맞는 카드를 고른다. 화면의 풀이는 표의 말로 하고 카드는 참고 칸에 쓴다 (T11.5).
  * 카드는 '@yeoksul/knowledge/naming'에서 받아 넘긴다 (엔진은 카드 문장을 싣지 않는다).
  */
 import {
   NEEDED_ELEMENT_GRADES,
   SOUND_ELEMENT_VARIANTS,
   type NameFlow,
+  type NameNote,
   type NameNeededValue,
   type NamingFacts,
   type RuleCard,
 } from '@yeoksul/knowledge';
 
 import { conditionHolds } from '../chart/rule-match';
-import { readingText, type InterpretationMode } from '../interpret/assemble';
+import { readingText } from '../interpret/assemble';
 import type { NameComparison } from './compare';
 import { elementOfInitial, type NameSound, type SoundRelation } from './sounds';
 
 /** 이름 풀이 한 점 */
 export interface NamePoint {
   readonly cardId: string;
+  readonly title: string;
   readonly text: string;
   /** 해 볼 방법 (맞춰 볼 점에만 있다) */
   readonly remedy: string | null;
@@ -48,6 +50,7 @@ export function nameFacts(comparison: NameComparison): NamingFacts {
   return {
     'name.flow': flowOf(relations),
     'name.needed': needed,
+    'name.note': 'none',
     'name.needed.tentative': comparison.provisional && needed !== 'none',
     'name.method.differs': sounds.some(differsByMethod),
     'name.method.unstated':
@@ -55,19 +58,26 @@ export function nameFacts(comparison: NameComparison): NamingFacts {
   };
 }
 
-/** 이름 풀이. 글자가 하나뿐이면 이웃한 소리가 없어 읽지 않는다 */
-export function readName(
-  cards: readonly RuleCard[],
-  comparison: NameComparison,
-  mode: InterpretationMode,
-): NamePoint[] {
+/** 카드 한 장 → 풀이 한 점 */
+function pointOf(card: RuleCard): NamePoint {
+  return {
+    cardId: card.id,
+    title: card.title,
+    text: readingText(card, 'easy'),
+    remedy: card.then.remedy ?? null,
+  };
+}
+
+/** 이름에 맞는 카드. 글자가 하나뿐이면 이웃한 소리가 없어 읽지 않는다 */
+export function readName(cards: readonly RuleCard[], comparison: NameComparison): NamePoint[] {
   if (comparison.relations.length === 0) return [];
   const facts = nameFacts(comparison);
-  return cards
-    .filter((card) => conditionHolds(card.when, facts))
-    .map((card) => ({
-      cardId: card.id,
-      text: readingText(card, mode),
-      remedy: card.then.remedy ?? null,
-    }));
+  return cards.filter((card) => conditionHolds(card.when, facts)).map(pointOf);
+}
+
+/** 참고 칸에 적는 설명 한 장 (T11.5) */
+export function readNameNote(cards: readonly RuleCard[], note: NameNote): NamePoint {
+  const card = cards.find((item) => item.id === `naming-note-${note}`);
+  if (card === undefined) throw new Error(`이름 설명 카드가 없습니다: ${note}`);
+  return pointOf(card);
 }

@@ -22,6 +22,7 @@
     "reference:collect:solar-terms": "pnpm --filter @yeoksul/knowledge reference:collect:solar-terms",
     "reference:collect:timezone": "pnpm --filter @yeoksul/knowledge reference:collect:timezone",
     "reference:collect:places": "pnpm --filter @yeoksul/knowledge reference:collect:places",
+    "reference:extract:name-hanja": "pnpm --filter @yeoksul/knowledge reference:extract:name-hanja",
     "solar-terms:generate": "pnpm --filter @yeoksul/knowledge solar-terms:generate",
     "solar-terms:check": "pnpm --filter @yeoksul/knowledge solar-terms:check",
     "lunar:generate": "pnpm --filter @yeoksul/knowledge lunar:generate",
@@ -30,6 +31,8 @@
     "timezone:check": "pnpm --filter @yeoksul/knowledge timezone:check",
     "places:generate": "pnpm --filter @yeoksul/knowledge places:generate",
     "places:check": "pnpm --filter @yeoksul/knowledge places:check",
+    "name-hanja:generate": "pnpm --filter @yeoksul/knowledge name-hanja:generate",
+    "name-hanja:check": "pnpm --filter @yeoksul/knowledge name-hanja:check",
     "web:dev": "pnpm --filter @yeoksul/web dev",
     "web:build": "pnpm --filter @yeoksul/web build",
     "web:e2e": "pnpm --filter @yeoksul/web e2e",
@@ -39,7 +42,7 @@
     "refine:measure": "pnpm --filter @yeoksul/knowledge exec tsx --env-file-if-exists=../../apps/web/.env.local ../../apps/web/scripts/refine-measure.ts",
     "chat:measure": "pnpm --filter @yeoksul/knowledge exec tsx --tsconfig ../../apps/web/tsconfig.json --env-file-if-exists=../../apps/web/.env.local ../../apps/web/scripts/chat-measure.ts",
     "kasi:ping": "node --disable-warning=ExperimentalWarning --env-file-if-exists=.env.local scripts/kasi-ping.ts",
-    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm reference:check && pnpm solar-terms:check && pnpm lunar:check && pnpm timezone:check && pnpm places:check && pnpm format:check"
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm knowledge:check && pnpm reference:check && pnpm solar-terms:check && pnpm lunar:check && pnpm timezone:check && pnpm places:check && pnpm name-hanja:check && pnpm format:check"
   },
   "packageManager": "pnpm@12.29.0+sha512.deae9ae2928a517c74b622f46829a861265c024d8a26f0900d551a894f026951b8c3a8bfa09cccda152d354adae29fdea33667f67ad6b19c079450a5239a2871",
   "devDependencies": {

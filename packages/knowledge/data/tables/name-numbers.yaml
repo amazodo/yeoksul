@@ -1,0 +1,334 @@
+# 81수리 — 획수를 더한 수마다의 갈래 (T11.5)
+kind: table
+id: name-numbers
+title: 81수의 갈래와 짧은 풀이
+description: 'marks는 자료 셋(DV-D69 · DV-D70 · DV-D71)이 그 수를 어떻게 적었는지다. good은 吉, half는 半吉·中吉, care는 凶, none은 말이 없음. 갈래는 엔진이 셋의 평균으로 정한다. title과 text는 자료의 문장을 옮기지 않고 이 서비스가 새로 썼다.'
+sources:
+  - { id: DV-D69, locator: '五格 — 吉數·凶數' }
+  - { id: DV-D70, locator: '八十一數' }
+  - { id: DV-D71, locator: '81수리' }
+rows:
+  - number: 1
+    marks: [good, good, good]
+    title: '새싹이 트는 수'
+    text: '무엇이든 처음 여는 힘이 좋아요. 앞장서는 자리가 어울려요.'
+  - number: 2
+    marks: [care, care, care]
+    title: '갈림길의 수'
+    text: '마음이 둘로 나뉘기 쉬워요. 하나를 고르고 천천히 가면 힘이 붙어요.'
+  - number: 3
+    marks: [good, good, good]
+    title: '뜻이 피는 수'
+    text: '재주와 밝은 기운이 함께 있어요. 사람을 이끄는 매력이 있어요.'
+  - number: 4
+    marks: [care, care, care]
+    title: '기초를 다지는 수'
+    text: '바탕을 다시 살피라는 수예요. 작은 약속부터 지키면 단단해져요.'
+  - number: 5
+    marks: [good, good, good]
+    title: '고르게 갖춘 수'
+    text: '어느 한쪽으로 기울지 않고 두루 원만해요.'
+  - number: 6
+    marks: [good, good, good]
+    title: '이어받는 수'
+    text: '물려받은 덕과 곁의 도움이 든든해요.'
+  - number: 7
+    marks: [good, half, good]
+    title: '굳센 수'
+    text: '스스로 밀고 나가는 힘이 좋아요. 부드러운 말이 더해지면 더 빛나요.'
+  - number: 8
+    marks: [good, half, good]
+    title: '갈고닦는 수'
+    text: '꾸준함으로 이루는 수예요. 늦더라도 단단하게 쌓아요.'
+  - number: 9
+    marks: [care, care, care]
+    title: '재주를 감춘 수'
+    text: '솜씨는 좋은데 때를 놓치기 쉬워요. 끝맺는 습관이 열쇠예요.'
+  - number: 10
+    marks: [care, care, care]
+    title: '비워 두는 수'
+    text: '한 바퀴를 돌고 쉬어 가는 자리예요. 욕심을 덜고 다시 채워 보세요.'
+  - number: 11
+    marks: [good, good, good]
+    title: '다시 살아나는 수'
+    text: '봄을 맞은 나무처럼 차근차근 뻗어 가요.'
+  - number: 12
+    marks: [care, care, care]
+    title: '힘을 아끼는 수'
+    text: '벌인 일에 견줘 힘이 모자라기 쉬워요. 일을 줄이면 숨통이 트여요.'
+  - number: 13
+    marks: [good, good, good]
+    title: '슬기로운 수'
+    text: '머리가 빠르고 말솜씨가 좋아요. 배우고 가르치는 일에 어울려요.'
+  - number: 14
+    marks: [care, care, care]
+    title: '홀로 걷는 수'
+    text: '외로움을 타기 쉬운 수예요. 곁의 사람에게 먼저 말을 걸어 보세요.'
+  - number: 15
+    marks: [good, good, good]
+    title: '덕이 모이는 수'
+    text: '너그러워서 사람이 따라요. 윗사람과도 잘 지내요.'
+  - number: 16
+    marks: [good, good, good]
+    title: '우두머리의 수'
+    text: '사람을 모으고 이끄는 힘이 있어요.'
+  - number: 17
+    marks: [good, good, good]
+    title: '뚫고 나가는 수'
+    text: '뜻을 세우면 끝까지 가요. 고집만 조금 누르면 좋아요.'
+  - number: 18
+    marks: [good, good, good]
+    title: '뜻을 이루는 수'
+    text: '계획을 세우고 밀어붙이는 힘이 좋아요.'
+  - number: 19
+    marks: [care, half, care]
+    title: '구름에 가린 달의 수'
+    text: '재주는 뛰어난데 빛을 보기까지 시간이 걸려요. 서두르지 마세요.'
+  - number: 20
+    marks: [care, half, care]
+    title: '빈 그릇의 수'
+    text: '허전함을 느끼기 쉬운 수예요. 작은 것부터 채우는 재미를 찾아보세요.'
+  - number: 21
+    marks: [good, good, good]
+    title: '높이 뜬 달의 수'
+    text: '스스로 서서 앞에 나서는 힘이 커요.'
+  - number: 22
+    marks: [care, half, care]
+    title: '서리를 견디는 풀의 수'
+    text: '하던 일이 중간에 멈추기 쉬워요. 쉬는 때를 미리 정해 두세요.'
+  - number: 23
+    marks: [good, good, good]
+    title: '떠오르는 해의 수'
+    text: '맨손으로 시작해도 크게 일어서는 기운이 있어요.'
+  - number: 24
+    marks: [good, good, good]
+    title: '차곡차곡 쌓는 수'
+    text: '작은 것을 모아 넉넉하게 만드는 재주가 있어요.'
+  - number: 25
+    marks: [good, good, good]
+    title: '영리한 수'
+    text: '재주와 판단이 빨라요. 말을 둥글게 하면 사람도 얻어요.'
+  - number: 26
+    marks: [care, half, half]
+    title: '파도를 넘는 수'
+    text: '굴곡이 있지만 그만큼 큰일을 해내는 힘도 있어요.'
+  - number: 27
+    marks: [care, half, half]
+    title: '밀고 당기는 수'
+    text: '뜻이 높아 부딪치는 일이 있어요. 한발 물러서면 길이 보여요.'
+  - number: 28
+    marks: [care, care, care]
+    title: '물결을 타는 수'
+    text: '바뀌는 일이 잦아요. 마음 둘 자리를 하나 정해 두면 좋아요.'
+  - number: 29
+    marks: [good, half, half]
+    title: '슬기가 깊은 수'
+    text: '머리가 좋고 바라는 것도 커요. 만족할 줄 알면 더 좋아요.'
+  - number: 30
+    marks: [none, half, half]
+    title: '뜨고 지는 수'
+    text: '좋은 때와 쉬는 때가 번갈아 와요. 잘될 때 조금 남겨 두세요.'
+  - number: 31
+    marks: [good, good, good]
+    title: '꽃이 피는 수'
+    text: '슬기와 용기와 어짊을 고루 갖춰 두루 믿음을 얻어요.'
+  - number: 32
+    marks: [good, good, good]
+    title: '귀한 만남의 수'
+    text: '좋은 사람을 만나 일이 풀리는 기운이에요.'
+  - number: 33
+    marks: [good, good, good]
+    title: '하늘로 오르는 수'
+    text: '기세가 크고 당당해요. 겸손하면 오래가요.'
+  - number: 34
+    marks: [care, care, care]
+    title: '비바람을 지나는 수'
+    text: '고비가 있는 수예요. 혼자 안고 있지 말고 나눠 보세요.'
+  - number: 35
+    marks: [good, good, good]
+    title: '온화한 수'
+    text: '글과 예술, 가르치는 일에 어울리는 부드러운 힘이에요.'
+  - number: 36
+    marks: [care, half, care]
+    title: '앞장서다 지치는 수'
+    text: '남의 일에 먼저 나서느라 스스로 지치기 쉬워요. 내 몫도 챙기세요.'
+  - number: 37
+    marks: [good, good, good]
+    title: '믿음직한 수'
+    text: '맡은 일을 끝까지 해내서 사람들이 기대요.'
+  - number: 38
+    marks: [good, half, good]
+    title: '솜씨가 빛나는 수'
+    text: '글과 그림, 기술처럼 한 가지를 깊이 파는 일에 좋아요.'
+  - number: 39
+    marks: [good, half, good]
+    title: '구름이 걷히는 수'
+    text: '어려움을 지나 이름이 알려지는 기운이에요.'
+  - number: 40
+    marks: [none, half, care]
+    title: '물러설 줄 아는 수'
+    text: '재주는 좋은데 모험을 즐겨요. 지키는 쪽이 편해요.'
+  - number: 41
+    marks: [good, good, good]
+    title: '큰 그릇의 수'
+    text: '덕과 실력을 함께 갖춰 여러 사람의 본보기가 돼요.'
+  - number: 42
+    marks: [none, care, care]
+    title: '여러 갈래의 수'
+    text: '할 줄 아는 것이 많아 흩어지기 쉬워요. 하나에 모아 보세요.'
+  - number: 43
+    marks: [care, half, care]
+    title: '꽃비가 내리는 수'
+    text: '겉은 화려한데 속이 허전하기 쉬워요. 씀씀이를 살펴보세요.'
+  - number: 44
+    marks: [care, care, care]
+    title: '안개 낀 길의 수'
+    text: '앞이 흐려 보일 때가 있어요. 계획을 작게 나누면 걸을 만해요.'
+  - number: 45
+    marks: [good, good, good]
+    title: '순풍을 탄 수'
+    text: '큰 뜻을 품고 순하게 나아가는 힘이에요.'
+  - number: 46
+    marks: [care, half, care]
+    title: '짐을 실은 배의 수'
+    text: '마음의 짐이 무겁기 쉬워요. 덜어 낼 것을 먼저 찾아보세요.'
+  - number: 47
+    marks: [good, good, good]
+    title: '열매 맺는 수'
+    text: '함께하는 사람 덕에 애쓴 일이 열매를 맺어요.'
+  - number: 48
+    marks: [good, good, good]
+    title: '길을 일러 주는 수'
+    text: '생각이 깊어 남에게 길을 알려 주는 자리에 어울려요.'
+  - number: 49
+    marks: [care, care, half]
+    title: '바뀌는 때의 수'
+    text: '좋고 나쁨이 자주 바뀌어요. 잘될 때 서두르지 않으면 좋아요.'
+  - number: 50
+    marks: [care, half, care]
+    title: '반씩 섞인 수'
+    text: '한 번 이루고 나서 느슨해지기 쉬워요. 처음 마음을 적어 두세요.'
+  - number: 51
+    marks: [care, half, half]
+    title: '오르내리는 수'
+    text: '일찍 피었다가 쉬어 가는 모양이에요. 기본을 챙기면 다시 올라요.'
+  - number: 52
+    marks: [good, good, good]
+    title: '앞을 내다보는 수'
+    text: '눈이 밝아 기회를 먼저 알아봐요.'
+  - number: 53
+    marks: [none, half, care]
+    title: '속을 살피는 수'
+    text: '겉은 번듯한데 속으로 애쓰는 수예요. 힘들면 말해도 괜찮아요.'
+  - number: 54
+    marks: [care, care, care]
+    title: '천천히 가는 수'
+    text: '뜻대로 되지 않아 답답할 때가 있어요. 길게 보면 편해요.'
+  - number: 55
+    marks: [none, care, care]
+    title: '겉과 속이 다른 수'
+    text: '겉보기보다 속이 바빠요. 일을 줄이고 마음을 돌보세요.'
+  - number: 56
+    marks: [care, care, care]
+    title: '한 걸음 모자란 수'
+    text: '마지막 힘이 달리기 쉬워요. 끝내는 날을 먼저 정해 보세요.'
+  - number: 57
+    marks: [good, good, good]
+    title: '눈 속의 푸른 솔 수'
+    text: '어려운 때를 견디고 더 푸르러지는 힘이에요.'
+  - number: 58
+    marks: [good, half, half]
+    title: '늦게 피는 수'
+    text: '앞은 더디지만 뒤로 갈수록 좋아지는 모양이에요.'
+  - number: 59
+    marks: [care, care, care]
+    title: '망설이는 수'
+    text: '마음먹기까지 오래 걸려요. 작은 결정부터 빨리 해 보세요.'
+  - number: 60
+    marks: [care, care, care]
+    title: '방향을 찾는 수'
+    text: '방향을 자주 바꾸기 쉬워요. 한 가지만 끝까지 해 보세요.'
+  - number: 61
+    marks: [good, good, good]
+    title: '이름과 실속의 수'
+    text: '이름도 얻고 실속도 챙기는 힘이에요. 겸손이 지켜 줘요.'
+  - number: 62
+    marks: [care, care, care]
+    title: '기대가 앞서는 수'
+    text: '바라는 것과 되는 것이 어긋나기 쉬워요. 목표를 작게 잡아 보세요.'
+  - number: 63
+    marks: [good, good, good]
+    title: '순하게 풀리는 수'
+    text: '큰 막힘 없이 하는 일이 잘 자라는 모양이에요.'
+  - number: 64
+    marks: [care, care, care]
+    title: '쉬어 가는 수'
+    text: '애쓴 만큼 남지 않는다고 느끼기 쉬워요. 쉬는 시간을 꼭 넣으세요.'
+  - number: 65
+    marks: [good, good, good]
+    title: '해가 한가운데 뜬 수'
+    text: '집안도 일도 고르게 밝은 모양이에요.'
+  - number: 66
+    marks: [care, care, care]
+    title: '발이 묶이는 수'
+    text: '나아가지도 물러서지도 못할 때가 있어요. 도와 달라고 말해 보세요.'
+  - number: 67
+    marks: [good, good, good]
+    title: '하늘이 돕는 수'
+    text: '스스로 애쓰는 데다 돕는 사람도 있어 순하게 나아가요.'
+  - number: 68
+    marks: [good, good, good]
+    title: '집안을 일으키는 수'
+    text: '부지런하고 생각이 깊어 믿음을 얻어요.'
+  - number: 69
+    marks: [care, care, care]
+    title: '마음이 바쁜 수'
+    text: '걱정이 앞서기 쉬워요. 할 일을 적어 두면 가벼워져요.'
+  - number: 70
+    marks: [care, care, care]
+    title: '고요한 수'
+    text: '기운이 가라앉기 쉬워요. 햇볕을 쬐고 사람을 만나 보세요.'
+  - number: 71
+    marks: [none, half, half]
+    title: '때를 기다리는 수'
+    text: '힘은 있는데 망설여요. 용기를 한 번 내면 달라져요.'
+  - number: 72
+    marks: [care, care, care]
+    title: '반쯤 찬 달의 수'
+    text: '앞은 환하고 뒤는 흐린 모양이에요. 좋을 때 뒤를 준비하세요.'
+  - number: 73
+    marks: [none, half, half]
+    title: '잔잔한 수'
+    text: '크게 튀지 않아도 뒤로 갈수록 편안해요.'
+  - number: 74
+    marks: [care, care, care]
+    title: '헤매는 수'
+    text: '어디로 갈지 정하기 어려울 때가 있어요. 잘하는 것 하나를 붙드세요.'
+  - number: 75
+    marks: [none, half, half]
+    title: '지키는 수'
+    text: '벌이기보다 지킬 때 좋은 수예요.'
+  - number: 76
+    marks: [care, care, care]
+    title: '흩어진 수'
+    text: '모은 것이 흩어지기 쉬워요. 식구와 자주 이야기하세요.'
+  - number: 77
+    marks: [none, half, half]
+    title: '앞뒤가 다른 수'
+    text: '도움을 받는 때와 홀로 서는 때가 갈려요. 받은 만큼 나누면 좋아요.'
+  - number: 78
+    marks: [none, half, half]
+    title: '노을 지는 수'
+    text: '앞이 화려한 만큼 뒤를 차분히 챙기면 좋아요.'
+  - number: 79
+    marks: [care, care, care]
+    title: '숨 고르는 수'
+    text: '힘은 있는데 쓸 곳을 못 찾기 쉬워요. 가까운 일부터 해 보세요.'
+  - number: 80
+    marks: [care, care, care]
+    title: '물러나 쉬는 수'
+    text: '한 발 물러나 쉬면 마음이 편해지는 수예요.'
+  - number: 81
+    marks: [good, good, good]
+    title: '다시 처음으로 오는 수'
+    text: '한 바퀴를 돌아 새로 시작하는 넉넉한 힘이에요.'

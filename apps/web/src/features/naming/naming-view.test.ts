@@ -1,11 +1,21 @@
 /**
- * 이름 풀이 화면의 재료 (T11.4): 입력 검사, 견주기, 참고할 첫소리.
+ * 이름 풀이 화면의 재료 (T11.4): 입력 검사, 한자, 종합 풀이, 이름 후보, 어울리는 첫소리.
  */
 import { calculateSaju, type CalculationResult, type NameOwner } from '@yeoksul/engine';
 import { FIVE_ELEMENTS, SOUND_ELEMENT_VARIANTS } from '@yeoksul/knowledge';
+import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
-import { nameComparisonOf, nameOwnerOf, namePointsOf, suggestionOf } from './naming-view';
+import { candidatesOf } from './name-candidates';
+import {
+  chosenHanjaOf,
+  hanjaLabel,
+  hanjaOptionsOf,
+  initialChoiceOf,
+  nameSubjectOf,
+} from './name-letters';
+import { HANJA_HINT, NAME_SUMMARIES, nameReportOf, namingReferenceOf } from './name-report';
+import { nameOwnerOf, NAMING_CAUTION, suggestionOf } from './naming-view';
 import { nameFormSchema } from './schema';
 
 /** 1990-05-15 14:30 서울 종로 (대표 사례) */
@@ -49,16 +59,87 @@ describe('이름 입력', () => {
   });
 });
 
-describe('이름 견주기', () => {
-  it('대표 사례: 이름을 비우면 견주지 않고, 넣으면 소리 사이와 필요한 기운이 나온다', () => {
+describe('한자', () => {
+  it('성은 흔한 한자를 처음에 고르고, 이름은 비워 둔다. 다 골라야 획수로 본다', () => {
+    const entry = { surname: '남궁', givenName: '건우' };
+    expect(initialChoiceOf(entry)).toEqual(['南', '宮', '', '']);
+    expect(chosenHanjaOf(entry, initialChoiceOf(entry))).toBeNull();
+    expect(nameSubjectOf(entry, initialChoiceOf(entry)).letters).toBeNull();
+    const chosen = nameSubjectOf(entry, initialChoiceOf(entry, '健宇')).letters;
+    expect(chosen?.surname.map((letter) => letter.strokes)).toEqual([9, 10]);
+    expect(chosen?.given.map((letter) => letter.strokes)).toEqual([11, 6]);
+  });
+
+  it('뜻을 적어 둔 글자가 앞에 오고, 뜻이 어두운 글자는 뒤로 가며 표시가 붙는다', () => {
+    const { common, others } = hanjaOptionsOf('사');
+    const dark = others.find((item) => item.hanja === '死');
+    expect(common.some((item) => item.hanja === '死')).toBe(false);
+    expect(dark && hanjaLabel(dark)).toBe('死 죽을 사 (6획) · 뜻이 어두워요');
+    expect(hanjaOptionsOf('건').common[0]?.meaning).not.toBeNull();
+  });
+});
+
+describe('종합 풀이', () => {
+  const entry = { surname: '김', givenName: '건우' };
+
+  it('이름을 비우면 풀이가 없고, 한자를 고르면 뜻과 네 시기가 더해진다', () => {
     const owner = nameOwnerOf(sampleResult());
-    expect(owner.dayElement).toBe('metal');
-    expect(nameComparisonOf({ surname: '김', givenName: '' }, owner, 'haerye')).toBeNull();
-    const comparison = nameComparisonOf({ surname: '김', givenName: '도윤' }, owner, 'haerye');
-    const ids = comparison === null ? [] : namePointsOf(comparison, 'easy').map((p) => p.cardId);
-    // 김(목) 도(화) 윤(수): 돕고 누른다
-    expect(ids[0]).toBe('naming-flow-mixed');
-    expect(ids.filter((id) => id.startsWith('naming-needed'))).not.toEqual([]);
+    const empty = { surname: '김', givenName: '' };
+    expect(nameReportOf(empty, initialChoiceOf(empty), owner, 'haerye')).toBeNull();
+    const plain = nameReportOf(entry, initialChoiceOf(entry), owner, 'haerye');
+    expect([plain?.meaning, plain?.periods, plain?.balance]).toEqual([null, [], null]);
+    const full = nameReportOf(entry, initialChoiceOf(entry, '健宇'), owner, 'haerye');
+    expect(full?.title).toBe('김건우 (金健宇)');
+    expect(full?.meaning).toMatch(/^健\(굳셀 건\), 宇\(집 우\) 글자로 이룬 이름이에요\. 튼튼한/);
+    expect(full?.periods.map((item) => item.number)).toEqual([17, 19, 14, 25]);
+    expect(full?.flows.map((item) => item.letters)).toEqual(['김·건', '건·우']);
+  });
+
+  it('참고에 셈한 내역과 방법의 설명이 있고, 용신을 정하지 않아도 풀이가 나온다', () => {
+    const report = nameReportOf(entry, initialChoiceOf(entry, '健宇'), UNDECIDED, 'haerye');
+    const { basis, parts, cards } = namingReferenceOf(report);
+    expect(basis).toContain('이 서비스가 정한 기준');
+    expect(parts).toHaveLength(5);
+    expect(cards.map((card) => card.id)).toContain('naming-note-numbers');
+    expect(namingReferenceOf(null).basis).toBeNull();
+  });
+
+  it('화면의 문장에 금지 표현이 없다', () => {
+    const owner = nameOwnerOf(sampleResult());
+    for (const [givenName, hanja] of [
+      ['건우', '健宇'],
+      ['서연', '瑞姸'],
+      ['사라', '死羅'],
+      ['솔', ''],
+    ] as const) {
+      const target = { surname: '박', givenName };
+      const report = nameReportOf(target, initialChoiceOf(target, hanja), owner, 'modern-naming');
+      if (report === null) throw new Error(givenName);
+      const { basis, notes } = namingReferenceOf(report);
+      const texts = [
+        ...[NAMING_CAUTION, HANJA_HINT, ...Object.values(NAME_SUMMARIES)],
+        ...[report.impression, report.need, report.meaning ?? '', report.balance ?? ''],
+        ...[basis ?? '', report.flowTip ?? '', ...notes.map((note) => note.text)],
+      ];
+      for (const text of texts) expect(checkSentence(text), text).toEqual([]);
+    }
+  });
+});
+
+describe('이름 후보', () => {
+  it('바람과 사람을 골라 점수가 높은 차례로 보이고, 성에 따라 차례가 달라진다', () => {
+    const owner = nameOwnerOf(sampleResult());
+    const listOf = (surname: string, hanja: string, who: 'boy' | 'girl' | 'both') =>
+      candidatesOf({ surname, surnameHanja: [hanja], trait: 'wisdom', who }, owner, 'haerye');
+    const kim = listOf('김', '金', 'both');
+    expect(kim).toHaveLength(16);
+    const scores = kim.map((item) => item.result.score);
+    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+    expect(kim.map((item) => item.name)).not.toEqual(
+      listOf('박', '朴', 'both').map((item) => item.name),
+    );
+    expect(listOf('김', '金', 'boy').map((item) => item.name)).not.toContain('지혜');
+    expect(listOf('김', '金', 'girl').map((item) => item.name)).toContain('지혜');
   });
 });
 

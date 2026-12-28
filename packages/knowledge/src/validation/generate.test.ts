@@ -31,6 +31,7 @@ describe('renderKnowledgeModules', () => {
       'iching-tables.ts',
       'daypick-tables.ts',
       'ziwei-tables.ts',
+      'naming-tables.ts',
     ]);
     expect(tableSets['judgments.ts']).toContain(
       'export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];',

@@ -1,8 +1,8 @@
 # 이름 풀이 카드 (T11.3, FR-NM-03~06)
-# 한글 이름의 첫소리 오행만 본다. 조건은 이름 사실(name.*, src/schema/naming-facts.ts)만 쓴다.
+# 조건은 이름 사실(name.*, src/schema/naming-facts.ts)만 쓴다.
 # 근거: 배속은 『훈민정음 해례본』(DV-D64)과 논문 초록(NM-P05~07), 상생·상극은 『五行大義』(CM-D06).
 #       소리에 상생·상극과 용신을 쓰는 것은 요즘 방식이라 원문 요약에 그렇게 적는다. 단행본(NM-B)은 읽지 않아 references에 둔다.
-# 점수, 81수리 길흉, 개명을 권하는 말은 쓰지 않는다 (작명 계획서 N3~N5).
+# 개명을 권하는 말은 쓰지 않는다 (작명 계획서 N5). 화면의 풀이는 name-* 표의 말로 하고 이 카드는 참고 칸에 쓴다 (T11.5).
 # 생성 파일은 generated/naming-cards.ts로 따로 나와 '@yeoksul/knowledge/naming'으로만 불러온다.
 kind: ruleCards
 id: naming
@@ -53,7 +53,7 @@ cards:
       statement: '이웃한 첫소리의 오행이 상극이고 상생은 없다. 이름의 이웃한 소리에 상생·상극을 보는 것은 요즘 성명학의 방식이고, 이렇게 하라는 옛 글은 찾지 못했다.'
       easy: '이웃한 글자의 첫소리가 서로 누르는 사이예요. 작명소에서는 덜 좋게 보는 모양이지만, 이름의 좋고 나쁨이 이것으로 정해지지는 않아요.'
       caution: true
-      remedy: '이미 쓰는 이름이라면 바꿀 까닭은 되지 않아요. 새로 짓는 이름이라면 아래의 어울리는 첫소리를 참고해 보세요.'
+      remedy: '이미 쓰는 이름이라면 바꿀 까닭은 되지 않아요. 새로 짓는 이름이라면 아래의 추천과 어울리는 첫소리를 살펴보세요.'
       tags: [naming, flow]
     sources:
       - { id: CM-D06, locator: '卷二 「論相生」·「論相剋」' }
@@ -152,3 +152,89 @@ cards:
       tags: [naming, method]
     sources:
       - { id: DV-D64, locator: '「制字解」 舌銳而動，火也 (반혀소리는 오행이 없음)' }
+  - id: naming-note-tone
+    title: '홀소리와 첫소리의 느낌'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: tone }
+    then:
+      statement: 'ㅏ·ㅗ 무리는 양, ㅓ·ㅜ 무리는 음으로 본다. 첫소리는 나는 자리로 나눈다. 양과 음이 섞인 이름을 고르게 보는 것은 요즘 작명의 방식이고, 느낌의 말은 이 서비스가 썼다.'
+      easy: '홀소리의 밝고 깊음, 첫소리가 나는 자리로 이름의 첫인상을 읽어요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D64, locator: '「制字解」 ㅏㅗ는 陽, ㅓㅜ는 陰' }
+  - id: naming-note-numbers
+    title: '81수리와 네 시기의 수'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: numbers }
+    then:
+      statement: '이름 두 글자의 합(원격)·성과 첫 글자의 합(형격)·성과 끝 글자의 합(이격)·모두의 합(정격)을 초년·청년·중년·말년의 수로 본다. 수마다의 길흉은 자료 셋이 달라 셋의 평균으로 갈랐다. 이 방법은 1920년대 후반 일본에서 나왔고, 송나라 채침의 81수와 견주면 27개의 길흉이 반대다. 짧은 풀이는 이 서비스가 새로 썼다.'
+      easy: '획수를 더한 수로 인생의 네 시기를 읽는 방법이에요. 요즘 작명소가 가장 널리 쓰지만 자료마다 길흉이 달라, 셋을 견줘 많은 쪽을 따랐어요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D69, locator: '五格 — 吉數·凶數' }
+      - { id: DV-D70, locator: '八十一數' }
+      - { id: DV-D71, locator: '81수리와 네 격' }
+      - { id: NM-P01, locator: '초록: 81수리의 유래' }
+      - { id: NM-P03, locator: '초록: 채침 81수와의 비교' }
+  - id: naming-note-strokes
+    title: '획수는 원획으로 세요'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: strokes }
+    then:
+      statement: '부수를 강희자전의 본디 꼴로 되돌려 센다(氵는 水 4획, 艹는 艸 6획). 획수가 홀수면 양, 짝수면 음이고, 이름 안에 양과 음이 섞이면 좋게 본다.'
+      easy: '쓰는 획수가 아니라 옛 자전의 본디 획수로 세요. 홀수와 짝수가 섞이면 균형이 맞다고 봐요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D12, locator: 'Unihan kRSUnicode' }
+      - { id: DV-D71, locator: '원획과 획수 음양' }
+  - id: naming-note-three-elements
+    title: '삼원오행'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: three-elements }
+    then:
+      statement: '성의 획수에 1을 더한 수(천), 성과 첫 글자의 합(인), 이름 두 글자의 합(지)의 끝수를 오행으로 바꿔(1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수) 서로 돕는지 본다. 일본의 오격 성명학에서 온 방법이다.'
+      easy: '획수의 끝수를 오행으로 바꿔 위아래가 서로 돕는지 봐요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D69, locator: '三才' }
+      - { id: DV-D70, locator: '三才五格' }
+  - id: naming-note-hanja-element
+    title: '한자의 오행은 부수로 봐요'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: hanja-element }
+    then:
+      statement: '나무·풀·대·벼 부수는 목, 불·해는 화, 흙·산·밭은 토, 쇠·옥·칼은 금, 물·비·얼음·물고기는 수로 본다. 그 밖의 부수는 책마다 말이 달라 오행을 붙이지 않는다.'
+      easy: '글자의 부수가 나무, 불, 흙, 쇠, 물과 바로 이어질 때만 오행을 붙였어요.'
+      tags: [naming, note]
+    sources:
+      - { id: NM-P14, locator: '초록: 자원오행' }
+      - { id: DV-D12, locator: 'Unihan kRSUnicode' }
+  - id: naming-note-candidates
+    title: '이름 후보는 글자의 뜻으로 지었어요'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: candidates }
+    then:
+      statement: '이름과 바람의 말은 이 서비스가 지었다. 이름이 재능이나 건강, 외모를 만들어 준다는 근거는 없다. 한자는 모두 인명용 한자 목록에 있다.'
+      easy: '뜻이 좋은 글자를 골라 새로 지은 이름이에요. 이름이 그 특성을 만들어 준다는 근거는 없으니, 바람을 담는다고 봐 주세요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D68, locator: '인명용 한자 목록' }
+      - { id: DV-D82, locator: '작명법의 갈래' }
+  - id: naming-note-avoided
+    title: '쓰지 말라는 글자 목록은 따르지 않았어요'
+    school: common
+    confidence: low
+    when: { fact: name.note, op: eq, value: avoided }
+    then:
+      statement: '불용문자는 목록마다 글자가 다르고 근거를 적지 않는다. 뜻이 어두운 글자에만 표시를 붙였다. 같은 항렬의 돌림자가 있으면 집안의 규칙이 먼저다.'
+      easy: '흔히 말하는 불용문자는 목록마다 달라서 따르지 않고, 뜻이 어두운 글자만 알려 드려요. 돌림자가 있으면 그것이 먼저예요.'
+      tags: [naming, note]
+    sources:
+      - { id: DV-D82, locator: '작명법의 비판' }
+      - { id: DV-D71, locator: '불용문자' }

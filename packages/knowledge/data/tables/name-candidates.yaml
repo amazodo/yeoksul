@@ -1,0 +1,160 @@
+# 이름 후보 (T11.7)
+kind: table
+id: name-candidates
+title: 바라는 특성마다의 이름 후보
+description: '이름과 바람의 말은 이 서비스가 지었다. 글자의 뜻으로 고른 것이고, 이름이 특성을 만들어 준다는 근거는 없다. 한자는 모두 인명용 한자 목록에 있다. who는 boy(아들) · girl(딸) · both(모두).'
+sources:
+  - { id: DV-D68, locator: '인명용 한자 목록' }
+rows:
+  - {
+      trait: sports,
+      name: 건우,
+      hanja: 健宇,
+      who: boy,
+      wish: '튼튼한 몸으로 넓은 세상을 뛰어다니기를',
+    }
+  - { trait: sports, name: 태강, hanja: 泰剛, who: boy, wish: '크고 단단한 힘을 바르게 쓰기를' }
+  - { trait: sports, name: 무진, hanja: 武振, who: boy, wish: '씩씩한 기운을 널리 떨치기를' }
+  - {
+      trait: sports,
+      name: 승우,
+      hanja: 勝宇,
+      who: boy,
+      wish: '어디에 서든 이기는 마음을 잃지 않기를',
+    }
+  - { trait: sports, name: 도건, hanja: 道健, who: boy, wish: '바른길을 지치지 않고 달리기를' }
+  - { trait: sports, name: 태건, hanja: 泰健, who: boy, wish: '크게 자라고 늘 기운차기를' }
+  - { trait: sports, name: 강민, hanja: 剛敏, who: boy, wish: '단단하면서도 날쌔기를' }
+  - {
+      trait: sports,
+      name: 승민,
+      hanja: 勝敏,
+      who: both,
+      wish: '재빠른 판단으로 이기는 길을 찾기를',
+    }
+  - { trait: sports, name: 하진, hanja: 河振, who: both, wish: '큰 강처럼 힘차게 뻗어 나가기를' }
+  - { trait: sports, name: 지승, hanja: 志勝, who: both, wish: '뜻을 세우면 끝내 해내기를' }
+  - { trait: sports, name: 민승, hanja: 敏勝, who: both, wish: '날쌘 몸과 빠른 눈을 갖기를' }
+  - { trait: sports, name: 승아, hanja: 勝雅, who: girl, wish: '이기고도 맑은 마음을 지키기를' }
+  - { trait: sports, name: 승연, hanja: 勝衍, who: girl, wish: '이긴 기쁨을 널리 나누기를' }
+  - { trait: sports, name: 태린, hanja: 泰璘, who: girl, wish: '큰 무대에서 옥처럼 빛나기를' }
+  - { trait: sports, name: 민아, hanja: 敏雅, who: girl, wish: '가볍고 재빠른 몸짓이 아름답기를' }
+  - { trait: sports, name: 승희, hanja: 勝喜, who: girl, wish: '뛰고 이기는 일을 즐기기를' }
+  - { trait: health, name: 영수, hanja: 永壽, who: boy, wish: '오래도록 편안하게 살기를' }
+  - { trait: health, name: 건호, hanja: 健浩, who: boy, wish: '몸도 마음도 넓고 튼튼하기를' }
+  - { trait: health, name: 영재, hanja: 永在, who: boy, wish: '식구 곁에 오래 함께하기를' }
+  - { trait: health, name: 강수, hanja: 康壽, who: boy, wish: '편안한 하루가 길게 이어지기를' }
+  - { trait: health, name: 강인, hanja: 康仁, who: boy, wish: '편안하고 어진 사람으로 자라기를' }
+  - { trait: health, name: 수현, hanja: 壽賢, who: both, wish: '어진 마음으로 오래 사랑받기를' }
+  - { trait: health, name: 송현, hanja: 松賢, who: both, wish: '소나무처럼 늘 푸르기를' }
+  - { trait: health, name: 태영, hanja: 泰永, who: both, wish: '큰 탈 없이 길게 뻗어 가기를' }
+  - { trait: health, name: 건희, hanja: 健熙, who: both, wish: '건강하고 환하게 웃기를' }
+  - { trait: health, name: 수안, hanja: 壽安, who: both, wish: '편안한 날이 오래가기를' }
+  - { trait: health, name: 지안, hanja: 志安, who: both, wish: '뜻을 이루고 마음도 편안하기를' }
+  - { trait: health, name: 하영, hanja: 河永, who: both, wish: '강물처럼 끊임없이 흐르기를' }
+  - { trait: health, name: 수연, hanja: 壽衍, who: girl, wish: '긴 세월 넉넉하게 살기를' }
+  - { trait: health, name: 영은, hanja: 永恩, who: girl, wish: '은혜로운 날이 길기를' }
+  - { trait: health, name: 영서, hanja: 永瑞, who: girl, wish: '좋은 일이 오래 이어지기를' }
+  - { trait: health, name: 송아, hanja: 松雅, who: girl, wish: '솔숲처럼 맑고 푸르기를' }
+  - { trait: looks, name: 준수, hanja: 俊秀, who: boy, wish: '이목구비도 마음씨도 빼어나기를' }
+  - { trait: looks, name: 준영, hanja: 俊英, who: boy, wish: '꽃처럼 빼어난 사람이기를' }
+  - { trait: looks, name: 서준, hanja: 瑞俊, who: boy, wish: '반듯한 얼굴에 좋은 기운이 어리기를' }
+  - { trait: looks, name: 하준, hanja: 河俊, who: boy, wish: '시원한 눈매와 넓은 마음을 갖기를' }
+  - { trait: looks, name: 민준, hanja: 敏俊, who: boy, wish: '날렵하고 훤칠하기를' }
+  - { trait: looks, name: 수빈, hanja: 秀彬, who: both, wish: '빼어난 모습이 은은하게 빛나기를' }
+  - { trait: looks, name: 현빈, hanja: 炫彬, who: both, wish: '어디서나 눈에 띄게 환하기를' }
+  - { trait: looks, name: 가연, hanja: 佳姸, who: girl, wish: '아름답고 고운 얼굴로 웃기를' }
+  - { trait: looks, name: 서연, hanja: 瑞姸, who: girl, wish: '고운 얼굴에 복이 깃들기를' }
+  - { trait: looks, name: 지연, hanja: 智姸, who: girl, wish: '슬기로움이 얼굴에 곱게 비치기를' }
+  - { trait: looks, name: 화영, hanja: 華英, who: girl, wish: '활짝 핀 꽃처럼 화사하기를' }
+  - { trait: looks, name: 미나, hanja: 美娜, who: girl, wish: '몸가짐까지 아름답기를' }
+  - { trait: looks, name: 나연, hanja: 娜姸, who: girl, wish: '맵시 있고 고운 사람이기를' }
+  - { trait: looks, name: 단아, hanja: 端雅, who: girl, wish: '단정하고 맑은 멋을 지니기를' }
+  - { trait: looks, name: 채연, hanja: 彩姸, who: girl, wish: '저마다의 빛깔로 곱기를' }
+  - { trait: looks, name: 가희, hanja: 佳喜, who: girl, wish: '아름다운 웃음이 끊이지 않기를' }
+  - { trait: fame, name: 준혁, hanja: 俊赫, who: boy, wish: '뛰어난 재주로 환히 빛나기를' }
+  - { trait: fame, name: 명준, hanja: 明俊, who: boy, wish: '밝은 이름이 멀리 알려지기를' }
+  - { trait: fame, name: 창현, hanja: 昌顯, who: boy, wish: '하는 일이 번창해 이름이 드러나기를' }
+  - { trait: fame, name: 혁진, hanja: 赫振, who: boy, wish: '빛나는 이름을 널리 떨치기를' }
+  - { trait: fame, name: 도현, hanja: 道顯, who: boy, wish: '바른길로 이름을 알리기를' }
+  - { trait: fame, name: 성휘, hanja: 成輝, who: boy, wish: '이룬 일이 환하게 빛나기를' }
+  - { trait: fame, name: 창민, hanja: 昌敏, who: boy, wish: '재빠르게 앞서 나가 번창하기를' }
+  - { trait: fame, name: 영현, hanja: 榮顯, who: both, wish: '영예로운 이름을 얻기를' }
+  - { trait: fame, name: 승현, hanja: 昇顯, who: both, wish: '높이 올라 세상에 드러나기를' }
+  - { trait: fame, name: 세현, hanja: 世顯, who: both, wish: '세상이 알아주는 사람이기를' }
+  - { trait: fame, name: 세영, hanja: 世榮, who: both, wish: '세상에 나가 영예를 얻기를' }
+  - { trait: fame, name: 현아, hanja: 顯雅, who: girl, wish: '맑은 재주가 널리 알려지기를' }
+  - { trait: fame, name: 세아, hanja: 世雅, who: girl, wish: '세상을 맑게 하는 이름이기를' }
+  - { trait: fame, name: 휘영, hanja: 輝榮, who: girl, wish: '빛나는 자리에 서기를' }
+  - { trait: fame, name: 세린, hanja: 世璘, who: girl, wish: '온 세상에 옥빛으로 비치기를' }
+  - { trait: fame, name: 영주, hanja: 榮珠, who: girl, wish: '귀한 구슬처럼 빛을 받기를' }
+  - { trait: wisdom, name: 현우, hanja: 賢宇, who: boy, wish: '어진 마음과 넓은 생각을 갖기를' }
+  - { trait: wisdom, name: 도윤, hanja: 道允, who: boy, wish: '바른 도리를 깨닫기를' }
+  - { trait: wisdom, name: 현준, hanja: 賢俊, who: boy, wish: '어질고 총명하기를' }
+  - { trait: wisdom, name: 지훈, hanja: 智勳, who: boy, wish: '슬기로 큰일을 해내기를' }
+  - { trait: wisdom, name: 준현, hanja: 俊賢, who: boy, wish: '재주가 뛰어나고도 어질기를' }
+  - { trait: wisdom, name: 지우, hanja: 智宇, who: both, wish: '온 세상을 담을 만큼 슬기롭기를' }
+  - { trait: wisdom, name: 현서, hanja: 賢書, who: both, wish: '책을 벗 삼아 어질게 자라기를' }
+  - { trait: wisdom, name: 지원, hanja: 智元, who: both, wish: '배우는 일에서 으뜸이 되기를' }
+  - { trait: wisdom, name: 민서, hanja: 敏書, who: both, wish: '글을 빨리 깨치고 즐기기를' }
+  - { trait: wisdom, name: 지현, hanja: 智賢, who: both, wish: '슬기롭고 어진 사람이기를' }
+  - { trait: wisdom, name: 지혜, hanja: 智慧, who: girl, wish: '이름 그대로 슬기롭기를' }
+  - { trait: wisdom, name: 예지, hanja: 叡智, who: girl, wish: '앞을 내다보는 밝은 눈을 갖기를' }
+  - { trait: wisdom, name: 지윤, hanja: 智允, who: girl, wish: '참된 슬기를 갖추기를' }
+  - { trait: wisdom, name: 서현, hanja: 書賢, who: girl, wish: '글 속에서 어진 길을 찾기를' }
+  - { trait: wisdom, name: 은지, hanja: 恩智, who: girl, wish: '슬기를 이웃과 나누기를' }
+  - { trait: wisdom, name: 혜원, hanja: 慧元, who: girl, wish: '으뜸가는 슬기를 지니기를' }
+  - { trait: wealth, name: 재윤, hanja: 在潤, who: boy, wish: '언제나 넉넉함이 함께하기를' }
+  - { trait: wealth, name: 유찬, hanja: 裕燦, who: boy, wish: '넉넉하고 환하게 빛나기를' }
+  - { trait: wealth, name: 태윤, hanja: 泰潤, who: boy, wish: '크게 윤택하고 베풀 줄 알기를' }
+  - { trait: wealth, name: 성윤, hanja: 成潤, who: boy, wish: '스스로 이루어 넉넉해지기를' }
+  - { trait: wealth, name: 유준, hanja: 裕俊, who: boy, wish: '여유 있고 뛰어난 사람이기를' }
+  - { trait: wealth, name: 윤호, hanja: 潤浩, who: boy, wish: '넓은 곳간처럼 넉넉하기를' }
+  - { trait: wealth, name: 유진, hanja: 裕珍, who: both, wish: '보배로운 것을 넉넉히 갖기를' }
+  - { trait: wealth, name: 윤서, hanja: 潤瑞, who: both, wish: '좋은 일로 살림이 윤택하기를' }
+  - { trait: wealth, name: 재원, hanja: 財源, who: both, wish: '마르지 않는 샘을 갖기를' }
+  - { trait: wealth, name: 유빈, hanja: 裕彬, who: both, wish: '속도 겉도 넉넉하게 빛나기를' }
+  - { trait: wealth, name: 유하, hanja: 裕河, who: both, wish: '큰 강처럼 넉넉하기를' }
+  - { trait: wealth, name: 유나, hanja: 裕娜, who: girl, wish: '여유롭고 아름답기를' }
+  - { trait: wealth, name: 윤아, hanja: 潤雅, who: girl, wish: '넉넉하면서도 맑기를' }
+  - { trait: wealth, name: 보경, hanja: 寶慶, who: girl, wish: '보배롭고 경사스러운 날이 많기를' }
+  - { trait: wealth, name: 다윤, hanja: 多潤, who: girl, wish: '두루 넉넉하게 나누기를' }
+  - { trait: wealth, name: 채윤, hanja: 采潤, who: girl, wish: '애쓴 만큼 풍성하게 거두기를' }
+  - { trait: harmony, name: 인우, hanja: 仁宇, who: boy, wish: '어진 마음으로 모두를 품기를' }
+  - { trait: harmony, name: 은호, hanja: 恩浩, who: boy, wish: '큰 은혜를 알고 베풀기를' }
+  - { trait: harmony, name: 인호, hanja: 仁浩, who: boy, wish: '너그럽고 어진 사람이기를' }
+  - { trait: harmony, name: 선호, hanja: 善浩, who: boy, wish: '착한 마음이 넓게 퍼지기를' }
+  - { trait: harmony, name: 덕현, hanja: 德賢, who: boy, wish: '덕으로 사람을 모으기를' }
+  - { trait: harmony, name: 선우, hanja: 善宇, who: both, wish: '착한 마음이 집안에 가득하기를' }
+  - { trait: harmony, name: 은우, hanja: 恩宇, who: both, wish: '은혜로운 사람들 속에 살기를' }
+  - { trait: harmony, name: 인서, hanja: 仁瑞, who: both, wish: '어진 마음에 좋은 일이 따르기를' }
+  - { trait: harmony, name: 정인, hanja: 正仁, who: both, wish: '바르고 어질게 사랑받기를' }
+  - { trait: harmony, name: 효민, hanja: 孝敏, who: both, wish: '부모와 이웃을 살뜰히 챙기기를' }
+  - { trait: harmony, name: 온유, hanja: 溫柔, who: both, wish: '따뜻하고 부드러운 사람이기를' }
+  - { trait: harmony, name: 은서, hanja: 恩瑞, who: girl, wish: '고마운 인연이 이어지기를' }
+  - { trait: harmony, name: 선아, hanja: 善雅, who: girl, wish: '착하고 맑은 벗이 많기를' }
+  - { trait: harmony, name: 다은, hanja: 多恩, who: girl, wish: '은혜를 많이 주고받기를' }
+  - { trait: harmony, name: 효린, hanja: 孝璘, who: girl, wish: '고운 마음씨가 옥처럼 빛나기를' }
+  - {
+      trait: harmony,
+      name: 은채,
+      hanja: 恩彩,
+      who: girl,
+      wish: '받은 사랑을 여러 빛깔로 돌려주기를',
+    }
+  - { trait: art, name: 예준, hanja: 藝俊, who: boy, wish: '뛰어난 예술가의 손을 갖기를' }
+  - { trait: art, name: 시우, hanja: 詩宇, who: boy, wish: '시처럼 넓고 깊은 마음을 갖기를' }
+  - { trait: art, name: 예찬, hanja: 藝燦, who: boy, wish: '재주가 찬란하게 빛나기를' }
+  - { trait: art, name: 태율, hanja: 泰律, who: boy, wish: '큰 가락으로 사람을 울리기를' }
+  - { trait: art, name: 예성, hanja: 藝聲, who: boy, wish: '아름다운 소리로 마음을 전하기를' }
+  - { trait: art, name: 지음, hanja: 知音, who: both, wish: '소리를 알아듣는 벗을 만나기를' }
+  - { trait: art, name: 시현, hanja: 詩賢, who: both, wish: '시를 아는 어진 사람이기를' }
+  - { trait: art, name: 시윤, hanja: 詩潤, who: both, wish: '글과 노래로 삶이 윤택하기를' }
+  - { trait: art, name: 서진, hanja: 書珍, who: both, wish: '보배로운 글을 남기기를' }
+  - { trait: art, name: 시온, hanja: 詩溫, who: both, wish: '따뜻한 글로 사람을 안아 주기를' }
+  - { trait: art, name: 하율, hanja: 河律, who: both, wish: '흐르는 강 같은 가락을 지니기를' }
+  - { trait: art, name: 서율, hanja: 書律, who: both, wish: '글과 음악을 함께 즐기기를' }
+  - { trait: art, name: 예린, hanja: 藝璘, who: girl, wish: '재주가 옥빛으로 빛나기를' }
+  - { trait: art, name: 예나, hanja: 藝娜, who: girl, wish: '아름다운 솜씨를 갖기를' }
+  - { trait: art, name: 채원, hanja: 彩元, who: girl, wish: '빛깔을 다루는 데 으뜸이기를' }
+  - { trait: art, name: 시아, hanja: 詩雅, who: girl, wish: '시처럼 맑은 말을 하기를' }

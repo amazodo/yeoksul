@@ -1,0 +1,96 @@
+# 성씨에 흔히 쓰는 한자 (T11.5)
+kind: table
+id: name-surnames
+title: 성씨에 흔히 쓰는 한자
+description: '같은 소리의 성이 여럿이면 가장 흔한 글자를 처음에 골라 둔다. 화면에서 바꿀 수 있다.'
+sources:
+  - { id: DV-D68, locator: '인명용 한자 목록' }
+rows:
+  - { surname: 김, hanja: 金 }
+  - { surname: 이, hanja: 李 }
+  - { surname: 박, hanja: 朴 }
+  - { surname: 최, hanja: 崔 }
+  - { surname: 정, hanja: 鄭 }
+  - { surname: 강, hanja: 姜 }
+  - { surname: 조, hanja: 趙 }
+  - { surname: 윤, hanja: 尹 }
+  - { surname: 장, hanja: 張 }
+  - { surname: 임, hanja: 林 }
+  - { surname: 한, hanja: 韓 }
+  - { surname: 오, hanja: 吳 }
+  - { surname: 서, hanja: 徐 }
+  - { surname: 신, hanja: 申 }
+  - { surname: 권, hanja: 權 }
+  - { surname: 황, hanja: 黃 }
+  - { surname: 안, hanja: 安 }
+  - { surname: 송, hanja: 宋 }
+  - { surname: 류, hanja: 柳 }
+  - { surname: 유, hanja: 劉 }
+  - { surname: 전, hanja: 全 }
+  - { surname: 홍, hanja: 洪 }
+  - { surname: 고, hanja: 高 }
+  - { surname: 문, hanja: 文 }
+  - { surname: 양, hanja: 梁 }
+  - { surname: 손, hanja: 孫 }
+  - { surname: 배, hanja: 裵 }
+  - { surname: 백, hanja: 白 }
+  - { surname: 허, hanja: 許 }
+  - { surname: 남, hanja: 南 }
+  - { surname: 심, hanja: 沈 }
+  - { surname: 노, hanja: 盧 }
+  - { surname: 하, hanja: 河 }
+  - { surname: 곽, hanja: 郭 }
+  - { surname: 성, hanja: 成 }
+  - { surname: 차, hanja: 車 }
+  - { surname: 주, hanja: 朱 }
+  - { surname: 우, hanja: 禹 }
+  - { surname: 구, hanja: 具 }
+  - { surname: 민, hanja: 閔 }
+  - { surname: 나, hanja: 羅 }
+  - { surname: 지, hanja: 池 }
+  - { surname: 엄, hanja: 嚴 }
+  - { surname: 채, hanja: 蔡 }
+  - { surname: 원, hanja: 元 }
+  - { surname: 천, hanja: 千 }
+  - { surname: 방, hanja: 方 }
+  - { surname: 공, hanja: 孔 }
+  - { surname: 현, hanja: 玄 }
+  - { surname: 함, hanja: 咸 }
+  - { surname: 변, hanja: 卞 }
+  - { surname: 염, hanja: 廉 }
+  - { surname: 여, hanja: 呂 }
+  - { surname: 추, hanja: 秋 }
+  - { surname: 도, hanja: 都 }
+  - { surname: 소, hanja: 蘇 }
+  - { surname: 석, hanja: 石 }
+  - { surname: 선, hanja: 宣 }
+  - { surname: 설, hanja: 薛 }
+  - { surname: 마, hanja: 馬 }
+  - { surname: 길, hanja: 吉 }
+  - { surname: 연, hanja: 延 }
+  - { surname: 위, hanja: 魏 }
+  - { surname: 표, hanja: 表 }
+  - { surname: 명, hanja: 明 }
+  - { surname: 기, hanja: 奇 }
+  - { surname: 반, hanja: 潘 }
+  - { surname: 왕, hanja: 王 }
+  - { surname: 금, hanja: 琴 }
+  - { surname: 옥, hanja: 玉 }
+  - { surname: 육, hanja: 陸 }
+  - { surname: 인, hanja: 印 }
+  - { surname: 맹, hanja: 孟 }
+  - { surname: 제, hanja: 諸 }
+  - { surname: 모, hanja: 牟 }
+  - { surname: 탁, hanja: 卓 }
+  - { surname: 국, hanja: 鞠 }
+  - { surname: 어, hanja: 魚 }
+  - { surname: 은, hanja: 殷 }
+  - { surname: 편, hanja: 片 }
+  - { surname: 용, hanja: 龍 }
+  - { surname: 남궁, hanja: 南宮 }
+  - { surname: 독고, hanja: 獨孤 }
+  - { surname: 제갈, hanja: 諸葛 }
+  - { surname: 황보, hanja: 皇甫 }
+  - { surname: 사공, hanja: 司空 }
+  - { surname: 선우, hanja: 鮮于 }
+  - { surname: 서문, hanja: 西門 }

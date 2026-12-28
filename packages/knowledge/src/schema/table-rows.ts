@@ -29,7 +29,18 @@ import {
 import { dayActivityRowSchema, dayOfficerRowSchema, dayStarRowSchema } from './rows/daypick';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
 import { hexagramRowSchema, trigramRowSchema } from './rows/iching';
-import { initialSoundElementRowSchema } from './rows/naming';
+import {
+  initialSoundElementRowSchema,
+  nameNumberRowSchema,
+  nameFlowRowSchema,
+  nameElementRowSchema,
+  nameVoiceRowSchema,
+  nameToneRowSchema,
+  nameCharacterRowSchema,
+  nameSurnameRowSchema,
+  nameTraitRowSchema,
+  nameCandidateRowSchema,
+} from './rows/naming';
 import { specialStructureRowSchema } from './rows/special-structures';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
@@ -96,6 +107,15 @@ export const TABLE_ROW_SCHEMAS = {
   'ziwei-stars': ziweiStarRowSchema,
   'ziwei-year-stems': ziweiYearStemRowSchema,
   nayin: nayinRowSchema,
+  'name-numbers': nameNumberRowSchema,
+  'name-flows': nameFlowRowSchema,
+  'name-elements': nameElementRowSchema,
+  'name-voices': nameVoiceRowSchema,
+  'name-tones': nameToneRowSchema,
+  'name-characters': nameCharacterRowSchema,
+  'name-surnames': nameSurnameRowSchema,
+  'name-traits': nameTraitRowSchema,
+  'name-candidates': nameCandidateRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -144,6 +164,21 @@ export const ZIWEI_TABLE_IDS = [
 
 export type ZiweiTableId = (typeof ZIWEI_TABLE_IDS)[number];
 
+/** 이름 풀이 표 (T11.5~T11.7). 이름 화면에서만 쓰므로 '@yeoksul/knowledge/naming'의 getNamingRows로 읽는다 */
+export const NAMING_TABLE_IDS = [
+  'name-numbers',
+  'name-flows',
+  'name-elements',
+  'name-voices',
+  'name-tones',
+  'name-characters',
+  'name-surnames',
+  'name-traits',
+  'name-candidates',
+] as const satisfies readonly TableId[];
+
+export type NamingTableId = (typeof NAMING_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -154,10 +189,11 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'iching-tables.ts', constant: 'ICHING_TABLES', ids: ICHING_TABLE_IDS },
   { file: 'daypick-tables.ts', constant: 'DAYPICK_TABLES', ids: DAYPICK_TABLE_IDS },
   { file: 'ziwei-tables.ts', constant: 'ZIWEI_TABLES', ids: ZIWEI_TABLE_IDS },
+  { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
 export type CoreTableId = Exclude<
   TableId,
-  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId
+  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId | NamingTableId
 >;

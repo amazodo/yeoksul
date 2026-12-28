@@ -9,6 +9,7 @@ import { ICHING_TABLES } from './generated/iching-tables';
 import { KNOWLEDGE_JUDGMENTS } from './generated/judgments';
 import { KNOWLEDGE_CORE } from './generated/knowledge';
 import { NAMING_CARDS } from './generated/naming-cards';
+import { NAMING_TABLES } from './generated/naming-tables';
 import { RULE_CARDS } from './generated/rule-cards';
 import { ZIWEI_CARDS } from './generated/ziwei-cards';
 import { ZIWEI_TABLES } from './generated/ziwei-tables';
@@ -38,5 +39,6 @@ export const KNOWLEDGE: KnowledgeBundle = {
     ...ICHING_TABLES,
     ...DAYPICK_TABLES,
     ...ZIWEI_TABLES,
+    ...NAMING_TABLES,
   ],
 };

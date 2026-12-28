@@ -1,0 +1,54 @@
+# 소리 오행의 짝 (T11.5)
+kind: table
+id: name-flows
+title: 이웃한 소리 두 개의 울림
+description: '오행 두 개의 짝마다 한 행이고 차례는 상관없다. 상생·상극은 표준 규칙을 따르고, 울림의 말은 이 서비스가 썼다.'
+sources:
+  - { id: CM-D06, locator: '卷二 「論相生」·「論相剋」' }
+  - { id: NM-P07, locator: '초록: 현행 작명 오행' }
+rows:
+  - pair: [wood, wood]
+    title: '나란히 선 나무'
+    text: '나무가 나란히 선 모양이에요. 곧게 뻗는 힘이 또렷해요.'
+  - pair: [fire, fire]
+    title: '모인 불빛'
+    text: '불빛이 모인 모양이에요. 밝고 뜨거운 기운이 또렷해요.'
+  - pair: [earth, earth]
+    title: '쌓인 흙'
+    text: '흙이 쌓여 언덕이 된 모양이에요. 묵직하고 한결같아요.'
+  - pair: [metal, metal]
+    title: '맑게 울리는 쇠'
+    text: '쇠가 함께 울리는 모양이에요. 단단하고 맑은 소리가 나요.'
+  - pair: [water, water]
+    title: '모여 흐르는 물'
+    text: '물이 모여 흐르는 모양이에요. 유연하고 깊어요.'
+  - pair: [wood, fire]
+    title: '나무와 불'
+    text: '나무가 불을 키우는 사이예요. 생각이 금세 표현으로 이어지는, 밝고 활기찬 울림이에요.'
+  - pair: [fire, earth]
+    title: '불과 흙'
+    text: '불이 흙을 데우는 사이예요. 따뜻하고 믿음직한 울림이에요.'
+  - pair: [earth, metal]
+    title: '흙과 쇠'
+    text: '흙이 쇠를 품는 사이예요. 차분하게 힘이 모이는 울림이에요.'
+  - pair: [metal, water]
+    title: '쇠와 물'
+    text: '쇠에 맑은 물이 맺히는 사이예요. 또렷하면서도 촉촉한 울림이에요.'
+  - pair: [water, wood]
+    title: '물과 나무'
+    text: '물이 나무를 기르는 사이예요. 부드럽게 자라나는 울림이에요.'
+  - pair: [wood, earth]
+    title: '나무와 흙'
+    text: '나무가 흙을 파고드는 사이예요. 뻗으려는 힘과 지키려는 힘이 맞서서 고집스럽게 들릴 수 있어요.'
+  - pair: [fire, metal]
+    title: '불과 쇠'
+    text: '불이 쇠를 달구는 사이예요. 다듬어지느라 긴장이 도는 울림이에요.'
+  - pair: [earth, water]
+    title: '흙과 물'
+    text: '흙이 물길을 막는 사이예요. 하고 싶은 말을 한 번 삼키는 울림이에요.'
+  - pair: [metal, wood]
+    title: '쇠와 나무'
+    text: '쇠가 나무를 다듬는 사이예요. 맺고 끊음이 분명해서 조금 날카롭게 들릴 수 있어요.'
+  - pair: [water, fire]
+    title: '물과 불'
+    text: '물과 불이 마주한 사이예요. 뜨거움과 차분함이 번갈아 나오는, 개성이 강한 울림이에요.'

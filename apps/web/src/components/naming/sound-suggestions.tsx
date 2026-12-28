@@ -41,23 +41,20 @@ function SoundOrders({ suggestion }: { suggestion: SoundSuggestion }) {
   );
 }
 
-/** 어울리는 첫소리 (FR-NM-05). 완성된 이름은 내지 않는다 */
+/** 직접 지을 때 어울리는 첫소리 (FR-NM-05, 접어 둠) */
 export function SoundSuggestions({ suggestion }: { suggestion: SoundSuggestion }) {
   return (
-    <section aria-labelledby="name-suggestion-title" className="space-y-3 text-sm leading-relaxed">
-      <h2 id="name-suggestion-title" className="text-base font-semibold">
-        새 이름에 참고할 첫소리
-      </h2>
-      <p>{leadOf(suggestion)}</p>
-      <ul className="space-y-2">
-        {suggestion.elements.map((item) => (
-          <ElementSoundList key={item.element} item={item} />
-        ))}
-      </ul>
-      <SoundOrders suggestion={suggestion} />
-      <p className="text-xs text-muted-foreground">
-        글자 예는 소리만 보고 고른 것이라 뜻은 담겨 있지 않아요. 된소리와 ㅋ은 이름에 드물어 뺐어요.
-      </p>
-    </section>
+    <details className="rounded-md border p-4 text-sm leading-relaxed" data-sound-suggestions>
+      <summary className="cursor-pointer font-semibold">직접 지을 때 어울리는 첫소리</summary>
+      <div className="space-y-3 pt-3">
+        <p>{leadOf(suggestion)}</p>
+        <ul className="space-y-2">
+          {suggestion.elements.map((item) => (
+            <ElementSoundList key={item.element} item={item} />
+          ))}
+        </ul>
+        <SoundOrders suggestion={suggestion} />
+      </div>
+    </details>
   );
 }

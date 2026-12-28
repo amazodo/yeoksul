@@ -41,7 +41,7 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     titleId: 'naming-title',
     title: NAMING_TITLE,
     description:
-      '한글 이름의 첫소리에서 오행을 읽고, 내 사주에 필요한 기운과 견줘요. 새 이름을 지을 때 참고할 첫소리도 보여 드려요.',
+      '이름의 소리와 한자의 뜻, 획수를 함께 풀어 내 사주와 견줘요. 건강, 배움, 재물처럼 바람을 고르면 어울리는 이름도 추천해 드려요.',
     buttonLabel: '이름 보기',
     path: NAMING_PATH,
     load: loadNamingScreen,
