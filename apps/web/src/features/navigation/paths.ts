@@ -14,11 +14,16 @@ export const RESULT_TITLE = '사주 원국';
 export const GUNGHAP_PATH = '/gunghap';
 /** 궁합 화면 이름 */
 export const GUNGHAP_TITLE = '궁합';
+/** 이름 풀이 화면 주소 (T11.4). 이름은 주소에 넣지 않는다 (FR-NM-07) */
+export const NAMING_PATH = '/naming';
+/** 이름 풀이 화면 이름 */
+export const NAMING_TITLE = '이름 풀이';
 
 /** 첫 화면이 아닌 화면의 이름 */
 const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
   [RESULT_PATH, RESULT_TITLE],
   [GUNGHAP_PATH, GUNGHAP_TITLE],
+  [NAMING_PATH, NAMING_TITLE],
 ]);
 
 /** 주소에 맞는 문서 제목 (layout.tsx의 metadata와 같은 꼴) */

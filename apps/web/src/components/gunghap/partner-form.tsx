@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FormProvider, useForm } from 'react-hook-form';
 
+import { ScreenHeading } from '@/components/layout/screen-heading';
 import { DateFields } from '@/components/birth-form/date-fields';
 import { PlaceField } from '@/components/birth-form/place-field';
 import { SexField } from '@/components/birth-form/sex-field';
@@ -13,8 +14,6 @@ import {
 } from '@/features/birth-form/form-values';
 import { birthFormSchema, type BirthFormResult } from '@/features/birth-form/schema';
 import { usePartnerStore } from '@/stores/partner-store';
-
-import { ScreenHeading } from './screen-heading';
 
 /** 상대의 성별을 고르지 않았을 때 (궁합은 대운을 보지 않는다) */
 const SEX_REQUIRED = '상대의 성별을 고르세요. 배우자를 나타내는 기운을 읽을 때 씁니다.';

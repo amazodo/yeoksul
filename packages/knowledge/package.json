@@ -11,6 +11,7 @@
     "./glossary": "./src/glossary.ts",
     "./gunghap": "./src/gunghap.ts",
     "./judgments": "./src/judgments.ts",
+    "./naming": "./src/naming.ts",
     "./rules": "./src/rules.ts",
     "./schema": "./src/schema/index.ts",
     "./validation": "./src/validation/index.ts"

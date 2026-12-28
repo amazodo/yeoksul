@@ -5,8 +5,10 @@ import {
   SAMPLE_ENTRY,
   fillBirth,
   openGunghap,
+  openNaming,
   openPartnerForm,
   openResult,
+  readName,
   switchMode,
   waitForHydration,
 } from './helpers';
@@ -360,28 +362,45 @@ test('글자 200%·320px 화면에서 가로 넘침 없음 (WCAG 1.4.4·1.4.10)'
   });
 });
 
+/** 접힌 칸을 모두 펼친 지금 화면의 위반 */
+async function problemsOf(page: Page) {
+  await openAllDetails(page);
+  return {
+    contrast: await contrastViolations(page),
+    structure: await structureProblems(page),
+    overflows: await overflows(page),
+  };
+}
+
+/** 위반이 없는 화면 */
+const CLEAN = { contrast: [], structure: [], overflows: false };
+
+test('이름 풀이 화면: 대비·구조·320px 넘침 위반 0건 (입력 오류, 결과 두 모드, T11.4)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openNaming(page, '남궁', '라온');
+  const easy = await problemsOf(page);
+  await switchMode(page, '전문가 모드');
+  const expert = await problemsOf(page);
+  await readName(page, '', 'A');
+  await expect(page.getByText('성을 한글 한두 글자로 넣어 주세요.')).toBeVisible();
+  const invalid = await problemsOf(page);
+  expect({ easy, expert, invalid }).toEqual({ easy: CLEAN, expert: CLEAN, invalid: CLEAN });
+});
+
 test('궁합 화면: 대비·구조·320px 넘침 위반 0건 (상대 입력, 결과 두 모드, T10.5)', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
-  /** 지금 화면의 위반 */
-  const problems = async () => {
-    await openAllDetails(page);
-    return {
-      contrast: await contrastViolations(page),
-      structure: await structureProblems(page),
-      overflows: await overflows(page),
-    };
-  };
   await openResult(page);
   await openPartnerForm(page);
   await page.getByRole('button', { name: '두 사주 견주기' }).click();
   await expect(page.getByText('빨간 글이 있는 칸을 확인해 주세요')).toBeVisible();
-  const form = await problems();
+  const form = await problemsOf(page);
   await openGunghap(page);
-  const easy = await problems();
+  const easy = await problemsOf(page);
   await switchMode(page, '전문가 모드');
-  const expert = await problems();
-  const clean = { contrast: [], structure: [], overflows: false };
-  expect({ form, easy, expert }).toEqual({ form: clean, easy: clean, expert: clean });
+  const expert = await problemsOf(page);
+  expect({ form, easy, expert }).toEqual({ form: CLEAN, easy: CLEAN, expert: CLEAN });
 });

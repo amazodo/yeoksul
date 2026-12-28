@@ -16,9 +16,9 @@ entries:
 }
 
 describe('renderKnowledgeModules', () => {
-  it('빈 묶음도 타입이 붙은 모듈 여섯 개(표·프로파일, 판단 표, 용어집, 규칙 카드, 궁합 카드, 표현 정책)로 만든다', () => {
+  it('빈 묶음도 타입이 붙은 모듈(표·프로파일, 판단 표, 용어집, 규칙 카드, 분야별 카드, 표현 정책)로 만든다', () => {
     const modules = renderKnowledgeModules(buildBundle([]));
-    const { core, judgments, glossaries, ruleCards, gunghapCards, expressionPolicies } = modules;
+    const { core, judgments, glossaries, ruleCards, cardSets, expressionPolicies } = modules;
     expect(core).toContain('// 자동 생성 파일');
     expect(core).toContain("import type { KnowledgeCore } from '../schema';");
     expect(core).toContain('export const KNOWLEDGE_CORE: KnowledgeCore = {');
@@ -31,7 +31,10 @@ describe('renderKnowledgeModules', () => {
     expect(glossaries).toContain('export const GLOSSARIES: GlossaryDocument[] = [];');
     expect(ruleCards).toContain("import type { RuleCardDocument } from '../schema';");
     expect(ruleCards).toContain('export const RULE_CARDS: RuleCardDocument[] = [];');
-    expect(gunghapCards).toContain('export const GUNGHAP_CARDS: RuleCardDocument[] = [];');
+    expect(Object.keys(cardSets)).toEqual(['gunghap-cards.ts', 'naming-cards.ts']);
+    expect(cardSets['gunghap-cards.ts']).toContain(
+      'export const GUNGHAP_CARDS: RuleCardDocument[] = [];',
+    );
     expect(expressionPolicies).toContain(
       'export const EXPRESSION_POLICIES: ExpressionPolicyDocument[] = [];',
     );

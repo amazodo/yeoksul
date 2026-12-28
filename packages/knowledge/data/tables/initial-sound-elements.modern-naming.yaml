@@ -1,0 +1,29 @@
+# 첫소리 오행 — 요즘 작명소 배속 (T11.1)
+kind: table
+id: initial-sound-elements
+variant: modern-naming
+title: 첫소리 오행 (요즘 작명소)
+description: '요즘 작명에서 널리 쓰는 배속. 해례본과 견주면 목구멍소리와 입술소리의 물과 흙이 서로 뒤바뀐다. 이 배속을 옹호하는 논문은 찾지 못했다.'
+sources:
+  - { id: NM-P07, locator: '초록: 현행 작명 오행과 해례본 오행은 水와 土가 뒤바뀜' }
+references: [NM-P05, NM-B02]
+rows:
+  - { initial: ㄱ, soundClass: molar, element: wood }
+  - { initial: ㄲ, soundClass: molar, element: wood }
+  - { initial: ㅋ, soundClass: molar, element: wood }
+  - { initial: ㄴ, soundClass: tongue, element: fire }
+  - { initial: ㄷ, soundClass: tongue, element: fire }
+  - { initial: ㄸ, soundClass: tongue, element: fire }
+  - { initial: ㅌ, soundClass: tongue, element: fire }
+  - { initial: ㄹ, soundClass: half-tongue, element: fire, note: '혀소리와 같이 본다' }
+  - { initial: ㅁ, soundClass: lip, element: water }
+  - { initial: ㅂ, soundClass: lip, element: water }
+  - { initial: ㅃ, soundClass: lip, element: water }
+  - { initial: ㅍ, soundClass: lip, element: water }
+  - { initial: ㅅ, soundClass: tooth, element: metal }
+  - { initial: ㅆ, soundClass: tooth, element: metal }
+  - { initial: ㅈ, soundClass: tooth, element: metal }
+  - { initial: ㅉ, soundClass: tooth, element: metal }
+  - { initial: ㅊ, soundClass: tooth, element: metal }
+  - { initial: ㅇ, soundClass: throat, element: earth }
+  - { initial: ㅎ, soundClass: throat, element: earth }

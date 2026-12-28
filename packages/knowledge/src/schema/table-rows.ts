@@ -27,6 +27,7 @@ import {
   woldeokRowSchema,
 } from './rows/sinsal';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
+import { initialSoundElementRowSchema } from './rows/naming';
 import { specialStructureRowSchema } from './rows/special-structures';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
@@ -77,6 +78,7 @@ export const TABLE_ROW_SCHEMAS = {
   'gyeokguk-selection': gyeokgukSelectionRowSchema,
   'gyeokguk-outcomes': gyeokgukOutcomeRowSchema,
   'special-structures': specialStructureRowSchema,
+  'initial-sound-elements': initialSoundElementRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;

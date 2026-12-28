@@ -28,7 +28,7 @@ import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChatSection } from './chat-section';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
-import { GunghapEntry } from './gunghap-entry';
+import { LinkedEntry } from './linked-entry';
 import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { BackToForm, NoInput } from './no-input';
@@ -91,6 +91,12 @@ function yearsOf({ now, currentYear, year }: LuckTimeline) {
   return { now, currentYear, year };
 }
 
+/** 강약·용신 칸 (남반구 출생이면 계절 안내가 붙는다) */
+function yongsinNode({ input, result, analysis, mode }: SectionContext): ReactNode {
+  const southern = isSouthernBirth(input.place);
+  return <YongsinSection {...{ result, analysis, mode, southern }} />;
+}
+
 /** 결과 칸 하나 */
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
   const { input, result, analysis, mode, elapsedMs, timeline } = context;
@@ -102,10 +108,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ElementBars pillars={pillars} profileId={result.options.profileId} mode={mode} />;
     case 'interpretation':
       return <InterpretationSection {...{ input, result, mode, ...yearsOf(timeline) }} />;
-    case 'yongsin': {
-      const southern = isSouthernBirth(input.place);
-      return <YongsinSection {...{ result, analysis, mode, southern }} />;
-    }
+    case 'yongsin':
+      return yongsinNode(context);
     case 'luck':
       return <LuckSection {...{ input, result, analysis, mode, timeline }} />;
     case 'reading':
@@ -113,7 +117,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
     case 'sinsal':
       return <SinsalReference analysis={analysis} mode={mode} />;
     case 'gunghap':
-      return <GunghapEntry />;
+    case 'naming':
+      return <LinkedEntry id={id} />;
     case 'share':
       return <ShareSection input={input} result={result} analysis={analysis} />;
     case 'chat':

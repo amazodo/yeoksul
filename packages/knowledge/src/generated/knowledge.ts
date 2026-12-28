@@ -1398,6 +1398,244 @@ export const KNOWLEDGE_CORE: KnowledgeCore = {
     },
     {
       "kind": "table",
+      "id": "initial-sound-elements",
+      "variant": "haerye",
+      "title": "첫소리 오행 (훈민정음 해례본)",
+      "description": "해례본 「制字解」는 목구멍소리를 물(喉邃而潤，水也), 어금닛소리를 나무(牙錯而長，木也), 혓소리를 불(舌銳而動，火也), 잇소리를 쇠(齒剛而斷，金也), 입술소리를 흙(脣方而合)으로 적는다. 지금의 ㅇ 첫소리는 소리가 없으므로 목구멍소리로 본다.",
+      "rows": [
+        {
+          "initial": "ㄱ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㄲ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㅋ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㄴ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄷ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄸ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㅌ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄹ",
+          "soundClass": "half-tongue",
+          "element": "fire",
+          "note": "해례본은 반혀소리의 오행을 적지 않았다. 혀소리를 따른다"
+        },
+        {
+          "initial": "ㅁ",
+          "soundClass": "lip",
+          "element": "earth"
+        },
+        {
+          "initial": "ㅂ",
+          "soundClass": "lip",
+          "element": "earth"
+        },
+        {
+          "initial": "ㅃ",
+          "soundClass": "lip",
+          "element": "earth"
+        },
+        {
+          "initial": "ㅍ",
+          "soundClass": "lip",
+          "element": "earth"
+        },
+        {
+          "initial": "ㅅ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅆ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅈ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅉ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅊ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅇ",
+          "soundClass": "throat",
+          "element": "water"
+        },
+        {
+          "initial": "ㅎ",
+          "soundClass": "throat",
+          "element": "water"
+        }
+      ],
+      "sources": [
+        {
+          "id": "DV-D64",
+          "locator": "「制字解」 喉邃而潤，水也 · 牙錯而長，木也 · 舌銳而動，火也 · 齒剛而斷，金也 · 脣方而合"
+        }
+      ],
+      "references": [
+        {
+          "id": "NM-B01"
+        },
+        {
+          "id": "NM-P06"
+        }
+      ]
+    },
+    {
+      "kind": "table",
+      "id": "initial-sound-elements",
+      "variant": "modern-naming",
+      "title": "첫소리 오행 (요즘 작명소)",
+      "description": "요즘 작명에서 널리 쓰는 배속. 해례본과 견주면 목구멍소리와 입술소리의 물과 흙이 서로 뒤바뀐다. 이 배속을 옹호하는 논문은 찾지 못했다.",
+      "rows": [
+        {
+          "initial": "ㄱ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㄲ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㅋ",
+          "soundClass": "molar",
+          "element": "wood"
+        },
+        {
+          "initial": "ㄴ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄷ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄸ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㅌ",
+          "soundClass": "tongue",
+          "element": "fire"
+        },
+        {
+          "initial": "ㄹ",
+          "soundClass": "half-tongue",
+          "element": "fire",
+          "note": "혀소리와 같이 본다"
+        },
+        {
+          "initial": "ㅁ",
+          "soundClass": "lip",
+          "element": "water"
+        },
+        {
+          "initial": "ㅂ",
+          "soundClass": "lip",
+          "element": "water"
+        },
+        {
+          "initial": "ㅃ",
+          "soundClass": "lip",
+          "element": "water"
+        },
+        {
+          "initial": "ㅍ",
+          "soundClass": "lip",
+          "element": "water"
+        },
+        {
+          "initial": "ㅅ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅆ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅈ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅉ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅊ",
+          "soundClass": "tooth",
+          "element": "metal"
+        },
+        {
+          "initial": "ㅇ",
+          "soundClass": "throat",
+          "element": "earth"
+        },
+        {
+          "initial": "ㅎ",
+          "soundClass": "throat",
+          "element": "earth"
+        }
+      ],
+      "sources": [
+        {
+          "id": "NM-P07",
+          "locator": "초록: 현행 작명 오행과 해례본 오행은 水와 土가 뒤바뀜"
+        }
+      ],
+      "references": [
+        {
+          "id": "NM-P05"
+        },
+        {
+          "id": "NM-B02"
+        }
+      ]
+    },
+    {
+      "kind": "table",
       "id": "sinsal-baekho",
       "variant": "default",
       "title": "백호",

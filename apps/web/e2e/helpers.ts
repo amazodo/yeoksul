@@ -127,6 +127,22 @@ export async function openGunghap(
   await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
 }
 
+/** 내 결과 → 이름 풀이 화면으로 가서 이름을 읽는다 (T11.4) */
+export async function openNaming(page: Page, surname: string, givenName: string) {
+  await openResult(page);
+  await page.getByRole('button', { name: '이름 보기' }).click();
+  await expect(page.getByRole('heading', { name: '이름 풀이' })).toBeVisible();
+  await readName(page, surname, givenName);
+  await expect(page.getByRole('heading', { name: '새 이름에 참고할 첫소리' })).toBeVisible();
+}
+
+/** 성과 이름을 넣고 읽는다 */
+export async function readName(page: Page, surname: string, givenName: string) {
+  await page.getByLabel('성', { exact: true }).fill(surname);
+  await page.getByLabel('이름', { exact: true }).fill(givenName);
+  await page.getByRole('button', { name: '소리 읽기' }).click();
+}
+
 /** 화면 모드를 바꾼다 (머리글의 모드 전환, FR-MODE-01) */
 export async function switchMode(page: Page, name: '쉬운 모드' | '전문가 모드') {
   await page.getByRole('button', { name }).click();

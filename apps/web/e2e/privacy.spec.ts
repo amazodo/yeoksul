@@ -22,6 +22,7 @@ import {
   fillDateTimeSex,
   jsonKeys,
   openGunghap,
+  openNaming,
   openResult,
   switchMode,
   waitForHydration,
@@ -31,6 +32,8 @@ import {
 const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
 /** 궁합 상대의 입력(helpers의 1988-03-12 09:10 부산 해운대)이 새면 보이는 글 */
 const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
+/** 이름 풀이에 넣은 이름(남궁슬기)이 새면 보이는 글 */
+const NAME_LEAK = /남궁|슬기/;
 /** 해외 입력: 1990-06-15 14:30 (경도는 화면에서 읽어 새는 글에 더한다) */
 const OVERSEAS_ENTRY = { year: '1990', month: '6', day: '15', time: '14:30', sex: '여' } as const;
 /** 해외 입력의 시간대: 미국 시카고 */
@@ -338,6 +341,27 @@ test('궁합: 이미지 저장까지 두 사람의 입력값이 요청·주소·
   await openResult(page);
   await page.getByRole('button', { name: '궁합 보기' }).click();
   await expect(page.getByLabel('태어난 해')).toHaveValue('');
+});
+
+test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 오면 지워진다 (T11.4, FR-NM-07)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await stubRefine(page);
+  await openNaming(page, '남궁', '슬기');
+  await expect(page.locator('[data-name-sounds]')).toContainText('슬');
+  await page.getByText('요즘 작명소', { exact: true }).click();
+  const leaked = traffic.requests.filter((request) => NAME_LEAK.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.urls.filter((url) => NAME_LEAK.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).not.toMatch(NAME_LEAK);
+  await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
+  await page.getByRole('button', { name: '이름 보기' }).click();
+  await expect(page.getByLabel('성', { exact: true })).toHaveValue('');
+  await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
 });
 
 test('궁합 이미지: 고른 사람의 입력값만 그린다 (검사가 실제로 잡는지 확인), PNG에 글 덩어리 없음 (T10.6)', async ({

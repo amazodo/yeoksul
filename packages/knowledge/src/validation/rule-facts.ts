@@ -1,5 +1,5 @@
 import type { Condition, ConditionOperator, ConditionValue } from '../schema/rule-card';
-import { GUNGHAP_DOCUMENT_ID, GUNGHAP_FACTS } from '../schema/gunghap-facts';
+import { separateCardSetOf } from '../schema/card-sets';
 import { RULE_FACTS, type RuleFactSpec } from '../schema/rule-facts';
 import { joinPath, type ValidationIssue } from './issues';
 import type { ParsedDocument } from './parse';
@@ -13,11 +13,12 @@ interface FactRegistry {
   readonly specs: Readonly<Record<string, RuleFactSpec>>;
 }
 
-/** 궁합 문서는 두 사람 사실만, 나머지는 원국·운 사실만 쓴다 (T10.3) */
+/** 궁합·이름처럼 따로 나오는 문서는 제 사실만, 나머지는 원국·운 사실만 쓴다 (T10.3, T11.3) */
 function registryOf(documentId: string): FactRegistry {
-  return documentId === GUNGHAP_DOCUMENT_ID
-    ? { name: 'schema/gunghap-facts.ts의 GUNGHAP_FACTS', specs: GUNGHAP_FACTS }
-    : { name: 'schema/rule-facts.ts의 RULE_FACTS', specs: RULE_FACTS };
+  const set = separateCardSetOf(documentId);
+  return set === undefined
+    ? { name: 'schema/rule-facts.ts의 RULE_FACTS', specs: RULE_FACTS }
+    : { name: set.factsName, specs: set.facts };
 }
 
 /** 값 종류마다 쓸 수 있는 연산자 */

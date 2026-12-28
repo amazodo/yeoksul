@@ -127,7 +127,7 @@ test('결과 화면 코드를 못 받으면 입력을 그대로 두고 알리고
   await expectResultKept(page);
 });
 
-test('결과를 보는 도중 새 배포: 궁합 화면도 미리 받아 두어 그대로 열린다 (T10.5)', async ({
+test('결과를 보는 도중 새 배포: 궁합·이름 화면도 미리 받아 두어 그대로 열린다 (T10.5, T11.4)', async ({
   page,
 }) => {
   await openHomeReady(page);
@@ -140,6 +140,9 @@ test('결과를 보는 도중 새 배포: 궁합 화면도 미리 받아 두어 
   await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
   await page.goBack();
   await expectResultKept(page);
+  await page.getByRole('button', { name: '이름 보기' }).click();
+  await expect(page.getByRole('heading', { name: '이름 풀이' })).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
 });
 
 test('궁합 화면 코드를 못 받으면 결과를 그대로 두고 알리고, 다시 누르면 열린다 (T10.5)', async ({

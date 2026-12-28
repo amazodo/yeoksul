@@ -3,8 +3,18 @@
 import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 
 import { NoInput } from '@/components/saju/no-input';
-import { documentTitleOf, GUNGHAP_PATH, RESULT_PATH } from '@/features/navigation/paths';
-import { loadGunghapScreen, loadResultScreen, useScreenPath } from '@/features/navigation/screens';
+import {
+  documentTitleOf,
+  GUNGHAP_PATH,
+  NAMING_PATH,
+  RESULT_PATH,
+} from '@/features/navigation/paths';
+import {
+  loadGunghapScreen,
+  loadNamingScreen,
+  loadResultScreen,
+  useScreenPath,
+} from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 
 /** 결과 화면 (입력 폼이 코드를 미리 받아 둔다) */
@@ -12,6 +22,15 @@ const SajuResult = lazy(async () => ({ default: (await loadResultScreen()).SajuR
 
 /** 궁합 화면 (T10.5) */
 const GunghapScreen = lazy(async () => ({ default: (await loadGunghapScreen()).GunghapScreen }));
+
+/** 이름 풀이 화면 (T11.4) */
+const NamingScreen = lazy(async () => ({ default: (await loadNamingScreen()).NamingScreen }));
+
+/** 결과 화면에서 이어지는 화면: 주소 → 화면 */
+const LINKED_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
+  [GUNGHAP_PATH, <GunghapScreen key={GUNGHAP_PATH} />],
+  [NAMING_PATH, <NamingScreen key={NAMING_PATH} />],
+]);
 
 /** 입력이 있어야 보이는 화면: 없으면(새로 고침·바로 열기) 화면 코드를 받지 않고 안내만 보인다 */
 function EntryScreen({ children }: { children: ReactNode }) {
@@ -33,18 +52,12 @@ function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNod
       </EntryScreen>
     );
   }
-  if (path === GUNGHAP_PATH) {
-    return (
-      <EntryScreen key={path}>
-        <GunghapScreen />
-      </EntryScreen>
-    );
-  }
-  return home;
+  const linked = LINKED_SCREENS.get(path);
+  return linked === undefined ? home : <EntryScreen key={path}>{linked}</EntryScreen>;
 }
 
 /**
- * 주소에 맞는 화면. 세 페이지(/·/saju·/gunghap)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
+ * 주소에 맞는 화면. 페이지(/·/saju·/gunghap·/naming)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
  * 오간다. 화면이 바뀌면 문서 제목을 바꾸고 화면 읽기 프로그램에 알린다.
  */
 export function AppScreens({

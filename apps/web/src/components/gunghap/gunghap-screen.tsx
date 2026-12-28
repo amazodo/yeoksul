@@ -1,16 +1,16 @@
 'use client';
 
 import type { BirthInput, CalculationResult, CalculationOutcome } from '@yeoksul/engine';
-import Link from 'next/link';
 import { useState } from 'react';
 
+import { BackToResult } from '@/components/layout/back-to-result';
+import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
 import { BackToForm, NoInput } from '@/components/saju/no-input';
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { comparisonOf, GUNGHAP_CAUTION } from '@/features/gunghap/gunghap-view';
-import { GUNGHAP_TITLE, RESULT_PATH } from '@/features/navigation/paths';
-import { openResultOnClick } from '@/features/navigation/screens';
+import { GUNGHAP_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { usePartnerStore } from '@/stores/partner-store';
 import { useViewModeStore } from '@/stores/view-mode-store';
@@ -19,24 +19,12 @@ import { ComparedLetters, GunghapReadingSections } from './gunghap-reading';
 import { GunghapShare } from './gunghap-share';
 import { NeededElements, PartyCharts } from './party-charts';
 import { PartnerForm } from './partner-form';
-import { ScreenHeading } from './screen-heading';
 import { SpousePlaces } from './spouse-places';
 
 /** 계산을 마친 한 사람 */
 interface Person {
   readonly input: BirthInput;
   readonly result: CalculationResult;
-}
-
-/** 내 사주 결과 화면으로 돌아가는 단추 */
-function BackToResult() {
-  return (
-    <Button asChild variant="outline" className="w-full sm:w-auto">
-      <Link href={RESULT_PATH} prefetch={false} onClick={openResultOnClick}>
-        내 사주로 돌아가기
-      </Link>
-    </Button>
-  );
 }
 
 /** 무엇을 견줬는지 (접어 둠) */

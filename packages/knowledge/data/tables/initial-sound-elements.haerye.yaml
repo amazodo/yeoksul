@@ -1,0 +1,37 @@
+# 첫소리 오행 — 『훈민정음 해례본』 배속 (기본 변형, T11.1)
+kind: table
+id: initial-sound-elements
+variant: haerye
+title: 첫소리 오행 (훈민정음 해례본)
+description: '해례본 「制字解」는 목구멍소리를 물(喉邃而潤，水也), 어금닛소리를 나무(牙錯而長，木也), 혓소리를 불(舌銳而動，火也), 잇소리를 쇠(齒剛而斷，金也), 입술소리를 흙(脣方而合)으로 적는다. 지금의 ㅇ 첫소리는 소리가 없으므로 목구멍소리로 본다.'
+sources:
+  - {
+      id: DV-D64,
+      locator: '「制字解」 喉邃而潤，水也 · 牙錯而長，木也 · 舌銳而動，火也 · 齒剛而斷，金也 · 脣方而合',
+    }
+references: [NM-B01, NM-P06]
+rows:
+  - { initial: ㄱ, soundClass: molar, element: wood }
+  - { initial: ㄲ, soundClass: molar, element: wood }
+  - { initial: ㅋ, soundClass: molar, element: wood }
+  - { initial: ㄴ, soundClass: tongue, element: fire }
+  - { initial: ㄷ, soundClass: tongue, element: fire }
+  - { initial: ㄸ, soundClass: tongue, element: fire }
+  - { initial: ㅌ, soundClass: tongue, element: fire }
+  - {
+      initial: ㄹ,
+      soundClass: half-tongue,
+      element: fire,
+      note: '해례본은 반혀소리의 오행을 적지 않았다. 혀소리를 따른다',
+    }
+  - { initial: ㅁ, soundClass: lip, element: earth }
+  - { initial: ㅂ, soundClass: lip, element: earth }
+  - { initial: ㅃ, soundClass: lip, element: earth }
+  - { initial: ㅍ, soundClass: lip, element: earth }
+  - { initial: ㅅ, soundClass: tooth, element: metal }
+  - { initial: ㅆ, soundClass: tooth, element: metal }
+  - { initial: ㅈ, soundClass: tooth, element: metal }
+  - { initial: ㅉ, soundClass: tooth, element: metal }
+  - { initial: ㅊ, soundClass: tooth, element: metal }
+  - { initial: ㅇ, soundClass: throat, element: water }
+  - { initial: ㅎ, soundClass: throat, element: water }

@@ -370,10 +370,48 @@ export const YANGIN_VARIANTS = ['yang-stems', 'all-stems'] as const;
 /** 양인 기본 변형 */
 export const DEFAULT_YANGIN_VARIANT = 'yang-stems';
 
+/** 한글 첫소리 19개 (유니코드 한글 음절의 순서) */
+export const INITIAL_SOUNDS = [
+  'ㄱ',
+  'ㄲ',
+  'ㄴ',
+  'ㄷ',
+  'ㄸ',
+  'ㄹ',
+  'ㅁ',
+  'ㅂ',
+  'ㅃ',
+  'ㅅ',
+  'ㅆ',
+  'ㅇ',
+  'ㅈ',
+  'ㅉ',
+  'ㅊ',
+  'ㅋ',
+  'ㅌ',
+  'ㅍ',
+  'ㅎ',
+] as const;
+
+/** 첫소리의 갈래: 어금니·혀·입술·이·목구멍·반혀 — 출처: DV-D64 「制字解」 */
+export const SOUND_CLASSES = ['molar', 'tongue', 'lip', 'tooth', 'throat', 'half-tongue'] as const;
+
+/**
+ * 첫소리 오행 배속 (initial-sound-elements 표, T11.1): haerye 『훈민정음 해례본』 / modern-naming 요즘 작명소.
+ * ㅇㅎ(수↔토)과 ㅁㅂㅍ(토↔수)이 서로 반대다
+ */
+export const SOUND_ELEMENT_VARIANTS = ['haerye', 'modern-naming'] as const;
+
+/** 첫소리 오행 기본 배속 (작명 계획서 N2, 사용자 확인 전) */
+export const DEFAULT_SOUND_ELEMENT_VARIANT = 'haerye';
+
 /** 기본 학파 프로파일 ID (data/profiles/default.yaml, T0.11) */
 export const DEFAULT_SCHOOL_PROFILE_ID = 'default';
 
 export type Stem = (typeof STEMS)[number];
+export type InitialSound = (typeof INITIAL_SOUNDS)[number];
+export type SoundClass = (typeof SOUND_CLASSES)[number];
+export type SoundElementVariant = (typeof SOUND_ELEMENT_VARIANTS)[number];
 export type GyeokgukSelectionStep = (typeof GYEOKGUK_SELECTION_STEPS)[number];
 export type GyeokgukOutcomeKind = (typeof GYEOKGUK_OUTCOME_KINDS)[number];
 export type SpecialStructureRule = (typeof SPECIAL_STRUCTURE_RULES)[number];

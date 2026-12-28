@@ -8,7 +8,6 @@ import {
   comparableYongsinOf,
   compareGunghap,
   FILLING_ELEMENT_COUNT,
-  profileJudgmentOf,
   readGunghap,
   type CalculationResult,
   type EokbuJudgment,
@@ -24,6 +23,7 @@ import {
 import { getSchoolProfile, type NeededElementGrade } from '@yeoksul/knowledge';
 import { listGunghapCards } from '@yeoksul/knowledge/gunghap';
 
+import { eokbuOf } from '@/features/saju/eokbu';
 import { evidenceCardsOf, type EvidenceCard } from '@/features/saju/interpretation-view';
 import { CHART_COLUMN_ORDER, elementLabel, pillarListLabel } from '@/features/saju/labels';
 import { withSubject } from '@/features/saju/particles';
@@ -55,11 +55,6 @@ const COUNTERPARTS: Readonly<Record<GunghapParty, GunghapParty>> = {
 
 /** 두 사람의 계산 결과 */
 export type GunghapResults = Readonly<Record<GunghapParty, CalculationResult>>;
-
-/** 이 사주의 억부 판단 (계산에 쓴 학파 프로파일) */
-function eokbuOf({ pillars, options, monthTiming }: CalculationResult): EokbuJudgment {
-  return profileJudgmentOf(pillars, getSchoolProfile(options.profileId), monthTiming).yongsin.eokbu;
-}
 
 /** 비교하는 한 사람 */
 function personOf(result: CalculationResult): GunghapPerson {

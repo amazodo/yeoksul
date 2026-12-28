@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import {
   extractSourceIds,
   renderKnowledgeModules,
+  type KnowledgeModules,
   validateKnowledge,
   type SourceFile,
   type ValidationIssue,
@@ -41,6 +42,21 @@ function checkGeneratedFresh([path, rendered]: GeneratedFile): ValidationIssue[]
   return [{ file: toDisplayPath(path), path: '', code: 'STALE_GENERATED', message }];
 }
 
+/** 생성 파일 목록 (경로와 내용) */
+function generatedFilesOf(modules: KnowledgeModules): GeneratedFile[] {
+  return [
+    [join(GENERATED_DIR, 'knowledge.ts'), modules.core],
+    [join(GENERATED_DIR, 'judgments.ts'), modules.judgments],
+    [join(GENERATED_DIR, 'glossaries.ts'), modules.glossaries],
+    [join(GENERATED_DIR, 'rule-cards.ts'), modules.ruleCards],
+    ...Object.entries(modules.cardSets).map(([file, source]): GeneratedFile => [
+      join(GENERATED_DIR, file),
+      source,
+    ]),
+    [join(GENERATED_DIR, 'expression-policy.ts'), modules.expressionPolicies],
+  ];
+}
+
 /** 명령 진입점 */
 function main(): void {
   const shouldWrite = process.argv.includes(WRITE_FLAG);
@@ -51,14 +67,7 @@ function main(): void {
     requireExpressionPolicy: true,
   });
   const modules = renderKnowledgeModules(bundle);
-  const generated: GeneratedFile[] = [
-    [join(GENERATED_DIR, 'knowledge.ts'), modules.core],
-    [join(GENERATED_DIR, 'judgments.ts'), modules.judgments],
-    [join(GENERATED_DIR, 'glossaries.ts'), modules.glossaries],
-    [join(GENERATED_DIR, 'rule-cards.ts'), modules.ruleCards],
-    [join(GENERATED_DIR, 'gunghap-cards.ts'), modules.gunghapCards],
-    [join(GENERATED_DIR, 'expression-policy.ts'), modules.expressionPolicies],
-  ];
+  const generated = generatedFilesOf(modules);
   if (issues.length === 0 && shouldWrite) {
     for (const [path, source] of generated) {
       writeFileSync(path, source, 'utf8');

@@ -1,5 +1,5 @@
+import { SEPARATE_CARD_SETS, separateCardSetOf } from '../schema/card-sets';
 import type { KnowledgeBundle } from '../schema/document';
-import { GUNGHAP_DOCUMENT_ID } from '../schema/gunghap-facts';
 import type { RuleCardDocument } from '../schema/rule-card';
 import { JUDGMENT_TABLE_IDS } from '../schema/table-rows';
 
@@ -14,7 +14,7 @@ const NOTICE_LINES = [
 /** 판단 표 ID (generated/judgments.ts로 나눈다) */
 const JUDGMENT_TABLES: ReadonlySet<string> = new Set(JUDGMENT_TABLE_IDS);
 
-/** 생성 모듈 여섯 개의 소스 */
+/** 생성 모듈의 소스 */
 export interface KnowledgeModules {
   /** 표·학파 프로파일 (계산에 쓰는 데이터, generated/knowledge.ts). 판단 표는 뺀다 */
   readonly core: string;
@@ -24,8 +24,8 @@ export interface KnowledgeModules {
   readonly glossaries: string;
   /** 규칙 카드 (해석 문장과 조건, generated/rule-cards.ts, T2.8) */
   readonly ruleCards: string;
-  /** 궁합 카드 (두 사람용 문장과 조건, generated/gunghap-cards.ts, T10.3) */
-  readonly gunghapCards: string;
+  /** 분야마다 따로 나오는 카드: 생성 파일 이름 → 소스 (generated/gunghap-cards.ts 등, T10.3, T11.3) */
+  readonly cardSets: Readonly<Record<string, string>>;
   /** 표현 정책 (해석 문장 검사 사전, generated/expression-policy.ts, T5.2) */
   readonly expressionPolicies: string;
 }
@@ -36,23 +36,23 @@ function renderModule(typeName: string, declaration: string, value: unknown): st
   return `${header}\n\nexport const ${declaration} = ${JSON.stringify(value, null, JSON_INDENT)};\n`;
 }
 
-/** 카드 문서를 개인 풀이와 궁합으로 나눠 모듈 소스 두 개로 만든다 */
+/** 카드 문서를 개인 풀이와 분야별 묶음으로 나눠 모듈 소스로 만든다 */
 function renderCardModules(documents: readonly RuleCardDocument[]) {
-  const isGunghap = (document: RuleCardDocument) => document.id === GUNGHAP_DOCUMENT_ID;
-  const render = (name: string, value: readonly RuleCardDocument[]) =>
-    renderModule('RuleCardDocument', `${name}: RuleCardDocument[]`, value);
+  const render = (name: string, keep: (document: RuleCardDocument) => boolean) =>
+    renderModule('RuleCardDocument', `${name}: RuleCardDocument[]`, documents.filter(keep));
+  const cardSets = SEPARATE_CARD_SETS.map(({ documentId, file, constant }) => [
+    file,
+    render(constant, (document) => document.id === documentId),
+  ]);
   return {
-    ruleCards: render(
-      'RULE_CARDS',
-      documents.filter((document) => !isGunghap(document)),
-    ),
-    gunghapCards: render('GUNGHAP_CARDS', documents.filter(isGunghap)),
+    ruleCards: render('RULE_CARDS', (document) => separateCardSetOf(document.id) === undefined),
+    cardSets: Object.fromEntries(cardSets) as Readonly<Record<string, string>>,
   };
 }
 
 /**
- * 지식 묶음을 TypeScript 모듈 소스 여섯 개로 만든다 (같은 입력이면 같은 출력).
- * 용어집(T2.7), 규칙 카드(T2.8), 궁합 카드(T10.3), 판단 표(T3.9), 표현 정책(T5.2)을 따로 두어
+ * 지식 묶음을 TypeScript 모듈 소스로 만든다 (같은 입력이면 같은 출력).
+ * 용어집(T2.7), 규칙 카드(T2.8), 분야별 카드(T10.3, T11.3), 판단 표(T3.9), 표현 정책(T5.2)을 따로 두어
  * 입력 화면이 설명·해석 문장과 판단 표·검사 사전까지 받지 않게 한다
  */
 export function renderKnowledgeModules(bundle: KnowledgeBundle): KnowledgeModules {
