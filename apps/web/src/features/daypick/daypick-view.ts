@@ -62,7 +62,8 @@ export const ACTIVITY_CHOICES = TABLES.activities.map((row) => ({
 export const MAX_MONTHS_AHEAD = 24;
 
 const MONTHS_PER_YEAR = 12;
-const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'] as const;
+/** 요일의 이름 (일요일부터) */
+export const WEEKDAYS = ['일', '월', '화', '수', '목', '금', '토'] as const;
 
 /** 화면 머리의 안내 */
 export const DAYPICK_CAUTION =

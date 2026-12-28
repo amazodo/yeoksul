@@ -78,3 +78,24 @@ test('결과 화면에서 가면 태어난 해가 채워져 있고, 바로 열�
   await expect(page.locator('[data-house-person]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '첫 화면으로' })).toBeVisible();
 });
+
+test('방위판: 고른 자리가 그 방위에 놓이고, 태어난 해를 고르면 맞는 네 방향에 표시가 붙는다 (T16.4)', async ({
+  page,
+}) => {
+  await openHouse(page);
+  const cell = (direction: string) => page.locator(`[data-plate-direction="${direction}"]`);
+  await expect(page.locator('[data-plate-direction]')).toHaveCount(8);
+  await page.getByLabel('거실의 큰 창이 보는 쪽').selectOption('남쪽');
+  await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
+  await page.getByLabel('부엌이 있는 쪽').selectOption('북쪽');
+  await expect(cell('south')).toHaveText('남쪽거실 창');
+  await expect(cell('north')).toHaveText('북쪽현관부엌');
+  await page.getByLabel('현관문이 있는 쪽').selectOption('동쪽');
+  await expect(cell('north')).toHaveText('북쪽부엌');
+  await expect(cell('east')).toHaveText('동쪽현관');
+  await page.getByLabel('태어난 해').selectOption('1984년');
+  await page.getByText('남', { exact: true }).click();
+  await expect(page.locator('[data-plate-direction]').getByText('나와 맞아요')).toHaveCount(4);
+  await expect(cell('northwest')).toContainText('나와 맞아요');
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});

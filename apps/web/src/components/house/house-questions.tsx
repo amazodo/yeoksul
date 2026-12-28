@@ -3,6 +3,7 @@
 import { SEXES } from '@yeoksul/engine';
 import { HOUSE_AREAS, HOUSE_DIRECTIONS, type HouseArea } from '@yeoksul/knowledge';
 
+import { PAGE_TITLE_CLASS, ScreenSection } from '@/components/layout/screen-section';
 import { NativeSelect } from '@/components/birth-form/native-select';
 import { SettingChoices } from '@/components/saju/settings-choices';
 import { Label } from '@/components/ui/label';
@@ -64,7 +65,7 @@ function PlaceSelect(props: QuestionProps & (typeof PLACE_QUESTIONS)[number]) {
 export function PlaceQuestions(props: QuestionProps) {
   return (
     <section aria-labelledby="house-places-title" className="space-y-3">
-      <h2 id="house-places-title" className="font-semibold">
+      <h2 id="house-places-title" className={PAGE_TITLE_CLASS}>
         집의 방향
       </h2>
       <p className="text-sm leading-relaxed text-muted-foreground">{MEASURE_NOTE}</p>
@@ -110,8 +111,8 @@ function YearSelect({ person, thisYear, onChange }: PersonProps & { thisYear: nu
 export function PersonQuestion(props: PersonProps & { thisYear: number }) {
   const { person, onChange } = props;
   return (
-    <section aria-labelledby="house-person-title" className="space-y-3">
-      <h2 id="house-person-title" className="font-semibold">
+    <section aria-labelledby="house-person-title" className="space-y-3 border-t pt-5">
+      <h2 id="house-person-title" className={PAGE_TITLE_CLASS}>
         함께 볼 사람
       </h2>
       <YearSelect {...props} />
@@ -138,10 +139,10 @@ function AreaQuestions({ area, form, onChange }: QuestionProps & { area: HouseAr
   const questions = AREA_QUESTIONS[area];
   const count = questions.filter(({ id }) => (form.answers[id] ?? NONE) !== NONE).length;
   return (
-    <details className="rounded-md border p-3" data-house-area={area}>
-      <summary className="cursor-pointer font-semibold">
+    <details className="border-b py-4" data-house-area={area}>
+      <summary className="cursor-pointer text-lg font-semibold">
         {AREA_LABELS[area]}{' '}
-        <span className="text-xs font-normal text-muted-foreground">
+        <span className="text-sm font-normal text-muted-foreground">
           {questions.length}가지 가운데 {count}가지 답함
         </span>
       </summary>
@@ -168,13 +169,17 @@ function AreaQuestions({ area, form, onChange }: QuestionProps & { area: HouseAr
 /** 공간마다의 물음 (FR-HS-01) */
 export function AreaQuestionList(props: QuestionProps) {
   return (
-    <section aria-labelledby="house-areas-title" className="space-y-3">
-      <h2 id="house-areas-title" className="font-semibold">
-        공간마다 살펴보기
-      </h2>
-      {HOUSE_AREAS.map((area) => (
-        <AreaQuestions key={area} area={area} {...props} />
-      ))}
-    </section>
+    <ScreenSection
+      titleId="house-areas-title"
+      title="공간마다 살펴보기"
+      note="아는 것만 펴서 골라 주세요. 고를수록 풀이가 자세해져요."
+      wide
+    >
+      <div className="grid items-start gap-x-12 border-t md:grid-cols-2">
+        {HOUSE_AREAS.map((area) => (
+          <AreaQuestions key={area} area={area} {...props} />
+        ))}
+      </div>
+    </ScreenSection>
   );
 }

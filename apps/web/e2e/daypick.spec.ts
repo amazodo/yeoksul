@@ -97,3 +97,26 @@ test('내 사주를 본 뒤에도 열리고, 돌아가면 내 사주가 그대�
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
 });
+
+test('달력: 지난 날은 못 누르고, 권하는 날과 오늘이 표시되며, 누르면 접힌 날의 풀이도 펴서 보여 준다 (T16.4)', async ({
+  page,
+}) => {
+  await openDaypick(page);
+  const calendar = page.locator('[data-month-calendar]');
+  await expect(calendar.getByRole('button')).toHaveCount(DAYS_LEFT);
+  await expect(calendar.getByText('오늘', { exact: true })).toHaveCount(1);
+  const pickCount = await page.locator('[data-day-picks] [data-day]').count();
+  await expect(calendar.locator('[data-calendar-pick]')).toHaveCount(pickCount);
+  await page.getByRole('button', { name: '다음 달' }).click();
+  await expect(calendar.getByRole('button')).toHaveCount(DAYS_IN_JANUARY);
+  await expect(calendar.getByText('오늘', { exact: true })).toHaveCount(0);
+
+  const other = page.locator('[data-day-others] [data-day]').first();
+  await expect(other).toBeHidden();
+  const day = (await other.getAttribute('data-day')) ?? '';
+  await calendar.getByRole('button', { name: new RegExp(`^1월 ${day}일,`) }).click();
+  await expect(other).toBeVisible();
+  await expect(other).toBeFocused();
+  await expect(other).toBeInViewport();
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});
