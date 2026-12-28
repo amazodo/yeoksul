@@ -26,8 +26,8 @@ import type { LinkedSectionId } from '@/features/saju/result-sections';
 
 import { ScreenEntry, type ScreenEntryProps } from './screen-entry';
 
-/** 다른 화면으로 가는 칸 */
-const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
+/** 다른 화면으로 가는 칸 (첫 화면 메뉴도 이름·주소·단추 글을 여기서 읽는다) */
+export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
   gunghap: {
     titleId: 'gunghap-title',
     title: GUNGHAP_TITLE,

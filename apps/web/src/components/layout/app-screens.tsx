@@ -76,8 +76,18 @@ function EntryScreen({ children }: { children: ReactNode }) {
   return <LoadingScreen>{children}</LoadingScreen>;
 }
 
+/** 첫 화면인지 (다른 화면의 주소가 아니면 첫 화면이다) */
+function isHomePath(path: string): boolean {
+  return path !== RESULT_PATH && !OPEN_SCREENS.has(path) && !LINKED_SCREENS.has(path);
+}
+
+/** 첫 화면이 아닌 화면의 너비와 여백 */
+function ScreenFrame({ children }: { children: ReactNode }) {
+  return <div className="mx-auto w-full max-w-3xl px-4 py-6">{children}</div>;
+}
+
 /** 주소에 맞는 화면 하나 */
-function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNode {
+function screenOf(path: string, chatEnabled: boolean): ReactNode {
   if (path === RESULT_PATH) {
     return (
       <EntryScreen key={path}>
@@ -87,8 +97,7 @@ function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNod
   }
   const open = OPEN_SCREENS.get(path);
   if (open !== undefined) return <LoadingScreen key={path}>{open}</LoadingScreen>;
-  const linked = LINKED_SCREENS.get(path);
-  return linked === undefined ? home : <EntryScreen key={path}>{linked}</EntryScreen>;
+  return <EntryScreen key={path}>{LINKED_SCREENS.get(path)}</EntryScreen>;
 }
 
 /**
@@ -114,7 +123,7 @@ export function AppScreens({
       <p className="sr-only" aria-live="polite">
         {title}
       </p>
-      {screenOf(path, home, chatEnabled)}
+      {isHomePath(path) ? home : <ScreenFrame>{screenOf(path, chatEnabled)}</ScreenFrame>}
     </>
   );
 }

@@ -133,6 +133,13 @@
 | DV-D90 | 「십성 및 궁위론을 활용한 부모 자녀 갈등 시기 고찰」, 역사와 융합 20 (2024) — 명리 | 부모와 자녀 사주의 상관관계를 궁위와 십성으로 봄. 작명은 다루지 않음 | [교보 스콜라](https://scholar.kyobobook.co.kr/article/detail/4010069549202) | 초록만 확인 (2026-12-28) |
 | DV-D91 | 网易号 通史先生 — 「宝宝起名最大的误区」 (2026-08) — 작명 | 모자란 오행을 무조건 채우지 말고 사주에 필요한 기운을 먼저 보자는 글 | [163](https://www.163.com/dy/article/L3G03LQL0556NPVU.html) | 2026-12-28 확인. 작명 서비스 추천이 붙은 글 |
 | DV-D92 | 오마이베이비 — AI 사주 작명 — 작명 | 출산 전이면 예정일로 미리 후보를 보고, 그 사주는 참고로만 씀 | [ohmybaby](https://www.ohmybaby.kr/ai-naming) | 2026-12-28 확인 |
+| DV-D93 | Google Fonts — 함렛(Hahmlet) 700, 노토 세리프 KR 700 — 첫 화면 제목 | 화면 제목에 쓰는 글자만 담은 woff2 둘(11.8KB, 4.9KB). `apps/web/src/assets/fonts/` | [Hahmlet](https://github.com/hyper-type/hahmlet), [Noto Serif KR](https://github.com/google/fonts/tree/main/ofl/notoserifkr) | 2026-12-28 받음. 둘 다 SIL OFL 1.1, 허락 글을 함께 둠 |
+| DV-D94 | anthropics/skills — frontend-design — 디자인 지침 | 주제의 실제 물건에서 모양을 가져오고, 눈에 띄는 것은 하나만 | [GitHub](https://github.com/anthropics/skills) | 2026-12-28 글만 읽음(9KB), 저장소 자체 허락 조건. 저장소에 넣지 않음 |
+| DV-D95 | Nutlope/hallmark — 디자인 지침 | 흔한 AI 디자인의 버릇, 색·글꼴 토큰, 글자 끊김과 대비의 하한 | [GitHub](https://github.com/Nutlope/hallmark) | 2026-12-28 글만 읽음(44KB), MIT. 저장소에 넣지 않음 |
+| DV-D96 | pbakaus/impeccable — 디자인 지침 | 과감함을 한곳에 모으기, 글자 크기의 단계, 마감 점검표 | [GitHub](https://github.com/pbakaus/impeccable) | 2026-12-28 글만 읽음(23KB), Apache-2.0. 저장소에 넣지 않음 |
+| DV-D97 | Leonxlnx/taste-skill — 디자인 지침 | 첫 화면은 3초 안에 무엇을 하는지 알리기, 꾸밈 줄이기 | [GitHub](https://github.com/Leonxlnx/taste-skill) | 2026-12-28 글만 읽음(19KB), MIT. 저장소에 넣지 않음 |
+| DV-D98 | emilkowalski/skills — 움직임 지침 | 움직임은 까닭이 있을 때만, 움직이는 속성과 길이, 움직임 줄이기 설정 | [GitHub](https://github.com/emilkowalski/skills) | 2026-12-28 글만 읽음(14KB), MIT. 저장소에 넣지 않음 |
+| DV-D99 | vercel-labs/agent-skills — web-design-guidelines — 화면 점검표 | 초점 표시, 입력 칸, 움직임, 글자 넘침의 점검 항목 | [GitHub](https://github.com/vercel-labs/agent-skills) | 2026-12-28 글만 읽음(8KB), 허락 조건이 적혀 있지 않음. 저장소에 넣지 않음 |
 
 ---
 

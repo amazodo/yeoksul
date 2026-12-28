@@ -12,14 +12,19 @@ import {
  */
 export function SiteFooter() {
   return (
-    <footer className="border-t bg-muted/60">
-      <div className="mx-auto w-full max-w-3xl space-y-2 px-4 py-5 text-xs leading-relaxed text-muted-foreground">
-        <p>{DISCLAIMER_TEXT}</p>
-        <p>{PRIVACY_TEXT}</p>
-        <p>{SUPPORTED_BROWSERS_TEXT}</p>
+    <footer className="bg-band text-xs leading-relaxed break-keep text-band-muted">
+      <div className="mx-auto grid w-full max-w-6xl gap-x-10 gap-y-4 px-4 py-8 md:grid-cols-[10rem_minmax(0,2fr)_minmax(0,3fr)] md:px-8 md:py-10">
         <p>
-          {SERVICE_NAME} v{SERVICE_VERSION}
+          <span className="block font-display text-lg font-bold text-band-foreground">
+            {SERVICE_NAME}{' '}
+          </span>
+          v{SERVICE_VERSION}
         </p>
+        <p>{DISCLAIMER_TEXT}</p>
+        <div className="space-y-4">
+          <p>{PRIVACY_TEXT}</p>
+          <p>{SUPPORTED_BROWSERS_TEXT}</p>
+        </div>
       </div>
     </footer>
   );

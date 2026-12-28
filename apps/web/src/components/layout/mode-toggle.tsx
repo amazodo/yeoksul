@@ -14,15 +14,15 @@ export function ModeToggle() {
   const mode = useViewModeStore((state) => state.mode);
   const setMode = useViewModeStore((state) => state.setMode);
   return (
-    <div role="group" aria-label="화면 모드" className="flex rounded-lg bg-muted p-0.5">
+    <div role="group" aria-label="화면 모드" className="flex rounded-lg bg-band-raised p-0.5">
       {(Object.keys(MODE_LABELS) as ViewMode[]).map((value) => (
         <Button
           key={value}
           type="button"
           size="sm"
-          variant={mode === value ? 'default' : 'ghost'}
+          variant="ghost"
           aria-pressed={mode === value}
-          className="h-8 px-2.5 text-xs sm:px-3 sm:text-sm"
+          className="h-8 px-2.5 text-xs text-band-muted hover:bg-transparent hover:text-band-foreground aria-pressed:bg-band-foreground aria-pressed:text-band focus-visible:ring-gold sm:px-3 sm:text-sm"
           onClick={() => {
             setMode(value);
           }}
