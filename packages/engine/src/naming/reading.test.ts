@@ -28,7 +28,8 @@ function owner(dayElement: FiveElement, needed: FiveElement | null, provisional 
         provisional,
         roles: [{ role: 'yongsin', element: needed }],
       }) as unknown as EokbuJudgment;
-  return { dayElement, eokbu } satisfies NameOwner;
+  const counts = { wood: 2, fire: 2, earth: 2, metal: 1, water: 1 };
+  return { dayElement, counts, eokbu } satisfies NameOwner;
 }
 
 /** 이름을 읽는다 */

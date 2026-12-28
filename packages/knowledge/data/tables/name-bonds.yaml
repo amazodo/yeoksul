@@ -1,0 +1,39 @@
+# 부모의 기운과 아이 또는 이름 (T11.10)
+kind: table
+id: name-bonds
+title: 부모의 기운과 아이 또는 이름의 사이
+description: '부모의 일간 오행과 아이의 일간 오행(또는 이름 첫 글자의 오행)의 생극이다. 부모의 사주를 함께 보는 작명소는 있으나 셈법을 밝힌 곳은 찾지 못했다. 견주는 방법과 말은 이 서비스가 정했다.'
+sources:
+  - { id: DV-D87, locator: '신생아 작명 안내' }
+  - { id: DV-D88, locator: '신생아 작명 접수 항목' }
+rows:
+  - target: child
+    bond: feeds
+    text: '부모가 아이를 낳아 기르는 흐름이라, 곁에서 밀어 주는 만큼 아이가 쑥쑥 자라요.'
+  - target: child
+    bond: fed
+    text: '아이가 부모에게 힘을 주는 흐름이에요. 아이의 웃음이 집안을 환하게 해 줘요. 아이도 쉴 수 있게 응원을 돌려주면 좋아요.'
+  - target: child
+    bond: same
+    text: '서로 닮은 기운이라 말하지 않아도 통하는 것이 많아요. 고집도 닮을 수 있으니 한 번씩 져 주는 여유가 도움이 돼요.'
+  - target: child
+    bond: guides
+    text: '부모가 아이에게 울타리와 기준이 되어 주는 사이예요. 먼저 들어 주고 이끌면 든든한 길잡이가 돼요.'
+  - target: child
+    bond: tempers
+    text: '아이가 부모의 생각을 넓혀 주는 사이예요. 뜻이 달라도 까닭을 물어보면 서로 배우는 것이 많아요.'
+  - target: name
+    bond: feeds
+    text: '부모의 기운이 이름을 키워 주는 모양이라, 부를 때마다 응원이 담겨요.'
+  - target: name
+    bond: fed
+    text: '이름이 부모의 기운을 북돋는 모양이라, 부르는 사람도 힘이 나요.'
+  - target: name
+    bond: same
+    text: '부모와 이름의 기운이 닮아 한 식구라는 느낌이 또렷해요.'
+  - target: name
+    bond: guides
+    text: '부모의 기운이 이름을 다잡아 주는 모양이에요. 부드러운 목소리로 부르면 더 잘 어울려요.'
+  - target: name
+    bond: tempers
+    text: '이름과 부모의 기운이 서로 다른 빛깔이라, 만나면 심심할 틈이 없는 사이예요.'

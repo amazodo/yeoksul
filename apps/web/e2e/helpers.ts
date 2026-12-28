@@ -42,6 +42,20 @@ export async function fillDateTimeSex(
   page: Page,
   entry: Omit<BirthEntry, 'placeQuery' | 'placeLabel'>,
 ) {
+  await fillDateAndTime(page, entry);
+  await chooseSex(page, entry.sex);
+}
+
+/** 성별을 고른다 */
+async function chooseSex(page: Page, sex: BirthEntry['sex']) {
+  await page.getByRole('radiogroup', { name: '성별' }).getByText(sex).click();
+}
+
+/** 양력 날짜와 시각을 채운다 */
+async function fillDateAndTime(
+  page: Page,
+  entry: Pick<BirthEntry, 'year' | 'month' | 'day' | 'time' | 'approximate'>,
+) {
   await page.getByLabel('태어난 해').fill(entry.year);
   await page.getByLabel('태어난 달').fill(entry.month);
   await page.getByLabel('태어난 날').fill(entry.day);
@@ -53,7 +67,6 @@ export async function fillDateTimeSex(
     await page.getByLabel('태어난 분').fill(minute);
     if (entry.approximate === true) await page.getByLabel('대략(±10분)').check();
   }
-  await page.getByRole('radiogroup', { name: '성별' }).getByText(entry.sex).click();
 }
 
 /** 원국표의 기둥을 시·일·월·연 순서로 읽는다 (모르는 칸은 '?'). 전문가 덧붙임 줄은 건너뛴다 */
@@ -149,6 +162,21 @@ export async function readName(page: Page, surname: string, givenName: string) {
   await page.getByLabel('성', { exact: true }).fill(surname);
   await page.getByLabel('이름', { exact: true }).fill(givenName);
   await page.getByRole('button', { name: '이름 보기' }).click();
+}
+
+/** 이름 풀이 화면에서 이름 주인이나 부모의 사주를 넣는다. 부모는 성별을 묻지 않는다 (T11.9·T11.10) */
+export async function addNamingPerson(
+  page: Page,
+  label: '이름 주인' | '아버지' | '어머니',
+  entry: BirthEntry,
+) {
+  await page.getByRole('button', { name: `${label}: 사주 넣기` }).click();
+  await expect(page.getByRole('heading', { name: `${label}의 사주 넣기` })).toBeFocused();
+  await fillDateAndTime(page, entry);
+  if (label === '이름 주인') await chooseSex(page, entry.sex);
+  await choosePlace(page, entry.placeQuery, entry.placeLabel);
+  await page.getByRole('button', { name: '이 사주로 함께 보기' }).click();
+  await expect(page.getByRole('button', { name: `${label}: 사주 바꾸기` })).toBeFocused();
 }
 
 /** 내 결과 → 자미두수 화면 (T14.4) */

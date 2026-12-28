@@ -42,6 +42,7 @@ function CandidateItem({ surname, candidate, onPick }: PickProps & { candidate: 
     <li className="space-y-1 py-3" data-candidate={candidate.name}>
       <CandidateTitle surname={surname} candidate={candidate} />
       <p>{candidate.wish}</p>
+      {candidate.carries !== null && <p data-carries>{candidate.carries}</p>}
       <p className="text-xs text-muted-foreground">{candidate.meaning}</p>
       <Button
         type="button"
@@ -124,13 +125,13 @@ function CandidateFilters(props: {
 export function NameCandidates(
   props: PickProps & {
     filter: CandidateFilter;
-    /** 견줄 사주가 있는지 */
-    hasOwner: boolean;
+    /** 어떤 차례로 보이는지 */
+    orderText: string;
     candidates: readonly CandidateView[];
     onFilter: (filter: CandidateFilter) => void;
   },
 ) {
-  const { filter, onFilter, hasOwner, ...list } = props;
+  const { filter, onFilter, orderText, ...list } = props;
   const lead = TRAIT_CHOICES.find((item) => item.value === filter.trait)?.text ?? '';
   return (
     <section
@@ -143,7 +144,7 @@ export function NameCandidates(
       </h2>
       <CandidateFilters filter={filter} onFilter={onFilter} />
       <p>
-        {lead}이에요. {hasOwner ? '성과 내 사주에' : '성과'} 잘 맞는 차례로 보여 드려요.
+        {lead}이에요. {orderText}
       </p>
       <CandidateList key={`${filter.trait}-${filter.who}`} {...list} />
     </section>

@@ -1,12 +1,16 @@
 import type { NameComparison, NameSound } from '@yeoksul/engine';
-import { Fragment, type ReactNode } from 'react';
+import { Fragment } from 'react';
 
 import { ScoreBox } from '@/components/fortune/score-box';
 import { ELEMENT_CELL_CLASS } from '@/components/saju/element-style';
 import { HANJA_HINT, NAME_SUMMARIES, type NameReport } from '@/features/naming/name-report';
 import { RELATION_WORDS } from '@/features/naming/naming-view';
+import type { PeopleReport } from '@/features/naming/people-report';
 import { elementLabel } from '@/features/saju/labels';
 import { cn } from '@/lib/utils';
+
+import { PeopleReading } from './people-reading';
+import { ReportBlock } from './report-block';
 
 /** 글자 하나의 첫소리와 오행 */
 function SoundCell({ sound }: { sound: NameSound }) {
@@ -49,19 +53,6 @@ function NameSounds({ comparison }: { comparison: NameComparison }) {
           );
         })}
       </p>
-    </section>
-  );
-}
-
-/** 제목이 붙은 풀이 한 칸 */
-function ReportBlock(props: { id: string; title: string; children: ReactNode }) {
-  const titleId = `name-${props.id}-title`;
-  return (
-    <section aria-labelledby={titleId} className="space-y-2" data-name-block={props.id}>
-      <h2 id={titleId} className="text-base font-semibold">
-        {props.title}
-      </h2>
-      {props.children}
     </section>
   );
 }
@@ -111,18 +102,8 @@ function PeriodBlock({ report }: { report: NameReport }) {
   );
 }
 
-/** 내게 필요한 기운과 이름. 사주 없이 열었으면 보이지 않는다 */
-function NeedBlock({ need }: { need: string | null }) {
-  if (need === null) return null;
-  return (
-    <ReportBlock id="need" title="나와 이름">
-      <p>{need}</p>
-    </ReportBlock>
-  );
-}
-
-/** 이름의 종합 풀이 (FR-NM-08~10) */
-export function NameReportView({ report }: { report: NameReport }) {
+/** 이름의 종합 풀이 (FR-NM-08~10). 사주와 부모님을 넣었으면 그 몫을 먼저 보인다 (FR-NM-13·14) */
+export function NameReportView({ report, people }: { report: NameReport; people: PeopleReport }) {
   const { result } = report.evaluation;
   return (
     <div className="space-y-5 text-sm leading-relaxed" data-name-report>
@@ -132,6 +113,7 @@ export function NameReportView({ report }: { report: NameReport }) {
         result={result}
         note={NAME_SUMMARIES[result.grade]}
       />
+      <PeopleReading report={people} hasName />
       <NameSounds comparison={report.evaluation.comparison} />
       <ReportBlock id="impression" title="첫인상">
         <p>{report.impression}</p>
@@ -144,7 +126,6 @@ export function NameReportView({ report }: { report: NameReport }) {
         </ReportBlock>
       )}
       <FlowBlock report={report} />
-      <NeedBlock need={report.need} />
       {report.periods.length > 0 && <PeriodBlock report={report} />}
     </div>
   );

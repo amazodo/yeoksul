@@ -1,7 +1,13 @@
 /**
  * 이름 풀이 화면의 재료 (T11.4): 입력 검사, 한자, 종합 풀이, 이름 후보, 어울리는 첫소리.
  */
-import { calculateSaju, type CalculationResult, type NameOwner } from '@yeoksul/engine';
+import {
+  calculateSaju,
+  NO_PEOPLE,
+  type CalculationResult,
+  type NameOwner,
+  type NamePeople,
+} from '@yeoksul/engine';
 import { FIVE_ELEMENTS, SOUND_ELEMENT_VARIANTS } from '@yeoksul/knowledge';
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
@@ -33,16 +39,24 @@ function sampleResult(): CalculationResult {
 /** 용신을 정하지 않은 사주 */
 const UNDECIDED = {
   dayElement: 'wood',
+  counts: { wood: 2, fire: 2, earth: 2, metal: 1, water: 1 },
   eokbu: { status: 'undecided' },
 } as unknown as NameOwner;
+
+/** 이름 주인의 사주만 넣었을 때 */
+function peopleWith(owner: NameOwner): NamePeople {
+  return { owner, parents: [] };
+}
 
 describe('이름 입력', () => {
   it('한글 성 한두 글자와 이름 네 글자까지, 이름은 비워도 된다', () => {
     const parse = (surname: string, givenName: string) =>
-      nameFormSchema.safeParse({ surname, givenName });
+      nameFormSchema.safeParse({ surname, givenName, fatherName: '', motherName: '' });
     expect(parse(' 남궁 ', '민수'.normalize('NFD')).data).toEqual({
       surname: '남궁',
       givenName: '민수',
+      fatherName: '',
+      motherName: '',
     });
     expect(parse('김', '').success).toBe(true);
     for (const [surname, givenName] of [
@@ -83,7 +97,7 @@ describe('종합 풀이', () => {
   const entry = { surname: '김', givenName: '건우' };
 
   it('이름을 비우면 풀이가 없고, 한자를 고르면 뜻과 네 시기가 더해진다', () => {
-    const owner = nameOwnerOf(sampleResult());
+    const owner = peopleWith(nameOwnerOf(sampleResult()));
     const empty = { surname: '김', givenName: '' };
     expect(nameReportOf(empty, initialChoiceOf(empty), owner, 'haerye')).toBeNull();
     const plain = nameReportOf(entry, initialChoiceOf(entry), owner, 'haerye');
@@ -96,16 +110,21 @@ describe('종합 풀이', () => {
   });
 
   it('참고에 셈한 내역과 방법의 설명이 있고, 용신을 정하지 않아도 풀이가 나온다', () => {
-    const report = nameReportOf(entry, initialChoiceOf(entry, '健宇'), UNDECIDED, 'haerye');
-    const { basis, parts, cards } = namingReferenceOf(report);
+    const report = nameReportOf(
+      entry,
+      initialChoiceOf(entry, '健宇'),
+      peopleWith(UNDECIDED),
+      'haerye',
+    );
+    const { basis, parts, cards } = namingReferenceOf(report, peopleWith(UNDECIDED));
     expect(basis).toContain('이 서비스가 정한 기준');
-    expect(parts).toHaveLength(5);
+    expect(parts).toHaveLength(6);
     expect(cards.map((card) => card.id)).toContain('naming-note-numbers');
-    expect(namingReferenceOf(null).basis).toBeNull();
+    expect(namingReferenceOf(null, NO_PEOPLE).basis).toBeNull();
   });
 
   it('화면의 문장에 금지 표현이 없다', () => {
-    const owner = nameOwnerOf(sampleResult());
+    const owner = peopleWith(nameOwnerOf(sampleResult()));
     for (const [givenName, hanja] of [
       ['건우', '健宇'],
       ['서연', '瑞姸'],
@@ -115,10 +134,10 @@ describe('종합 풀이', () => {
       const target = { surname: '박', givenName };
       const report = nameReportOf(target, initialChoiceOf(target, hanja), owner, 'modern-naming');
       if (report === null) throw new Error(givenName);
-      const { basis, notes } = namingReferenceOf(report);
+      const { basis, notes } = namingReferenceOf(report, owner);
       const texts = [
         ...[NAMING_CAUTION, NO_SAJU_NOTE, HANJA_HINT, ...Object.values(NAME_SUMMARIES)],
-        ...[report.impression, report.need ?? '', report.meaning ?? '', report.balance ?? ''],
+        ...[report.impression, report.meaning ?? '', report.balance ?? ''],
         ...[basis ?? '', report.flowTip ?? '', ...notes.map((note) => note.text)],
       ];
       for (const text of texts) expect(checkSentence(text), text).toEqual([]);
@@ -127,14 +146,18 @@ describe('종합 풀이', () => {
 });
 
 describe('이름 후보', () => {
-  it('바람과 사람을 골라 점수가 높은 차례로 보이고, 성에 따라 차례가 달라진다', () => {
-    const owner = nameOwnerOf(sampleResult());
+  it('필요한 기운을 담은 이름이 먼저, 그 안에서는 점수가 높은 차례로 보이고, 성에 따라 달라진다', () => {
+    const owner = peopleWith(nameOwnerOf(sampleResult()));
     const listOf = (surname: string, hanja: string, who: 'boy' | 'girl' | 'both') =>
       candidatesOf({ surname, surnameHanja: [hanja], trait: 'wisdom', who }, owner, 'haerye');
     const kim = listOf('김', '金', 'both');
-    expect(kim).toHaveLength(16);
-    const scores = kim.map((item) => item.result.score);
-    expect(scores).toEqual([...scores].sort((a, b) => b - a));
+    expect(kim).toHaveLength(26);
+    // 앞에 오는 이름(기운을 담고 70점부터)에 100을 더하면 전체가 높은 차례다
+    const ranks = kim.map(({ carries, result: { score } }) =>
+      carries !== null && score >= 70 ? score + 100 : score,
+    );
+    expect(ranks[0]).toBeGreaterThan(100);
+    expect(ranks).toEqual([...ranks].sort((a, b) => b - a));
     expect(kim.map((item) => item.name)).not.toEqual(
       listOf('박', '朴', 'both').map((item) => item.name),
     );
@@ -179,18 +202,21 @@ describe('사주 없이 (T11.8, FR-NM-12)', () => {
   const choice = initialChoiceOf(entry, '健宇');
 
   it('종합 풀이에 나와 견준 말이 없고, 참고에도 사주를 봤다는 카드가 없다', () => {
-    const report = nameReportOf(entry, choice, null, 'haerye');
-    expect(report?.need).toBeNull();
+    const report = nameReportOf(entry, choice, NO_PEOPLE, 'haerye');
+    expect(report?.evaluation.need).toBeNull();
     expect(report?.periods).toHaveLength(4);
-    const cards = namingReferenceOf(report).cards.map((card) => card.id);
+    const cards = namingReferenceOf(report, NO_PEOPLE).cards.map((card) => card.id);
     expect(cards.filter((id) => id.startsWith('naming-needed'))).toEqual([]);
-    const undecided = namingReferenceOf(nameReportOf(entry, choice, UNDECIDED, 'haerye'));
+    const undecided = namingReferenceOf(
+      nameReportOf(entry, choice, peopleWith(UNDECIDED), 'haerye'),
+      peopleWith(UNDECIDED),
+    );
     expect(undecided.cards.map((card) => card.id)).toContain('naming-needed-unread');
   });
 
   it('이름 후보와 어울리는 첫소리도 나온다', () => {
     const props = { surname: '김', surnameHanja: ['金'], trait: 'wisdom', who: 'both' } as const;
-    expect(candidatesOf(props, null, 'haerye').length).toBeGreaterThan(0);
+    expect(candidatesOf(props, NO_PEOPLE, 'haerye').length).toBeGreaterThan(0);
     const suggestion = suggestionOf(entry, null, 'haerye');
     expect(suggestion).toMatchObject({ hasOwner: false, needed: null, orders: [] });
   });

@@ -6,7 +6,7 @@ function leadOf({ hasOwner, needed, provisional }: SoundSuggestion): string {
   if (needed === null) {
     return '필요한 기운을 하나로 정하지 않은 사주라, 성의 소리와 부딪치지 않는 첫소리를 보여 드려요.';
   }
-  const lead = `내게 필요한 기운은 ${needed}예요. 그 기운을 가진 첫소리는 다음과 같아요.`;
+  const lead = `이 사주에는 ${needed}의 기운이 필요해요. 그 기운을 가진 첫소리는 다음과 같아요.`;
   return provisional ? `${lead} 힘이 한쪽으로 뚜렷하게 기울지 않은 사주라 가볍게 봐 주세요.` : lead;
 }
 

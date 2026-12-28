@@ -43,8 +43,28 @@ export type NameTrait = (typeof NAME_TRAITS)[number];
 export const NAME_WHO = ['boy', 'girl', 'both'] as const;
 export type NameWho = (typeof NAME_WHO)[number];
 
+/** 타고난 성향의 갈래: 드러내는 쪽(목·화) / 듬직한 쪽(토) / 속 깊은 쪽(금·수) (T11.9) */
+export const NAME_MOODS = ['outward', 'steady', 'inward'] as const;
+export type NameMood = (typeof NAME_MOODS)[number];
+
+/** 이름 전체의 홀소리 느낌 (T11.9) */
+export const NAME_VOWEL_TONES = ['bright', 'dark', 'mixed', 'plain'] as const;
+
+/**
+ * 부모의 기운과 아이(또는 이름)의 기운 (T11.10). feeds: 부모가 낳음 / fed: 부모를 낳음 / same: 같음 /
+ * guides: 부모가 누름 / tempers: 부모를 누름
+ */
+export const NAME_BONDS = ['feeds', 'fed', 'same', 'guides', 'tempers'] as const;
+export type NameBond = (typeof NAME_BONDS)[number];
+
+/** 부모의 기운을 견주는 상대 (T11.10) */
+export const NAME_BOND_TARGETS = ['child', 'name'] as const;
+export type NameBondTarget = (typeof NAME_BOND_TARGETS)[number];
+
 /** 참고 칸에 적는 설명 (T11.5) */
 export const NAME_NOTES = [
+  'saju',
+  'family',
   'tone',
   'numbers',
   'strokes',

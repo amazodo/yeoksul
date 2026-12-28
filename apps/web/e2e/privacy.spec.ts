@@ -18,6 +18,7 @@ import { SERVICE_VERSION } from '../src/lib/site';
 
 import { CHAT_ON, expect, test } from './fixtures';
 import {
+  addNamingPerson,
   enterThrows,
   fillBirth,
   fillDateTimeSex,
@@ -27,8 +28,11 @@ import {
   openIching,
   openHouse,
   openNaming,
+  openNamingFromHome,
   openZiwei,
   openResult,
+  PARTNER_ENTRY,
+  readName,
   switchMode,
   waitForHydration,
 } from './helpers';
@@ -378,6 +382,28 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await page.reload();
   await expect(page.locator('[data-no-saju]')).toBeVisible();
   await expect(page.getByLabel('성', { exact: true })).toHaveValue('');
+});
+
+test('이름 풀이: 부모님의 사주와 이름이 요청·주소·저장소에 없고, 새로 고치면 지워진다 (T11.10, FR-NM-14)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await openNamingFromHome(page);
+  await page.getByLabel('아버지 이름').fill('슬기');
+  await addNamingPerson(page, '아버지', PARTNER_ENTRY);
+  await readName(page, '남궁', '건우');
+  await expect(page.locator('[data-name-parent="father"]')).toBeVisible();
+  for (const leak of [NAME_LEAK, PARTNER_LEAK]) {
+    const leaked = traffic.requests.filter((request) => leak.test(requestText(request)));
+    expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+    expect(traffic.urls.filter((url) => leak.test(safeDecode(url)))).toEqual([]);
+    expect(JSON.stringify(await storedState(page))).not.toMatch(leak);
+  }
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  await page.reload();
+  await expect(page.locator('[data-no-saju]')).toBeVisible();
+  await expect(page.locator('[data-person-summary]')).toHaveCount(0);
+  await expect(page.getByLabel('아버지 이름')).toHaveValue('');
 });
 
 test('집 살펴보기: 고른 답이 요청·주소·저장소에 없고, 나갔다 오면 지워진다 (T15.3, FR-HS-05)', async ({

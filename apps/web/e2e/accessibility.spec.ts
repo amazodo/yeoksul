@@ -2,7 +2,9 @@ import { type Locator, type Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
 import {
+  PARTNER_ENTRY,
   SAMPLE_ENTRY,
+  addNamingPerson,
   fillBirth,
   enterThrows,
   openDaypick,
@@ -10,6 +12,7 @@ import {
   openHouse,
   openIching,
   openNaming,
+  openNamingFromHome,
   openZiwei,
   openPartnerForm,
   openResult,
@@ -289,7 +292,10 @@ test('키보드로 결과 칸 바로가기와 접힌 칸을 연다', async ({ pa
 async function structureProblems(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const problems: string[] = [];
-    const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')];
+    // 숨긴 칸(이름 풀이에서 사주를 넣는 동안의 이름 칸)의 제목은 화면 읽기에도 없다
+    const headings = [...document.querySelectorAll('h1, h2, h3, h4, h5, h6')].filter(
+      (heading) => heading.closest('[hidden]') === null,
+    );
     if (headings.filter((heading) => heading.tagName === 'H1').length !== 1)
       problems.push('h1이 하나가 아님');
     headings.reduce((previous, heading) => {
@@ -467,6 +473,24 @@ test('이름 풀이 화면: 대비·구조·320px 넘침 위반 0건 (입력 오
   await expect(page.getByText('성을 한글 한두 글자로 넣어 주세요.')).toBeVisible();
   const invalid = await problemsOf(page);
   expect({ easy, expert, invalid }).toEqual({ easy: CLEAN, expert: CLEAN, invalid: CLEAN });
+});
+
+test('이름 풀이의 사람 넣기: 대비·구조·320px 넘침 위반 0건 (입력 오류, 부모와 함께 본 결과, T11.10)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openNamingFromHome(page);
+  await page.getByRole('button', { name: '어머니: 사주 넣기' }).click();
+  await page.getByRole('button', { name: '이 사주로 함께 보기' }).click();
+  await expect(page.getByText('빨간 글이 있는 칸을 확인해 주세요')).toBeVisible();
+  const form = await problemsOf(page);
+  await page.getByRole('button', { name: '넣지 않고 돌아가기' }).click();
+  await addNamingPerson(page, '이름 주인', SAMPLE_ENTRY);
+  await addNamingPerson(page, '아버지', PARTNER_ENTRY);
+  await readName(page, '남궁', '건우');
+  await expect(page.locator('[data-name-block="family"]')).toBeVisible();
+  const result = await problemsOf(page);
+  expect({ form, result }).toEqual({ form: CLEAN, result: CLEAN });
 });
 
 test('궁합 화면: 대비·구조·320px 넘침 위반 0건 (상대 입력, 결과 두 모드, T10.5)', async ({

@@ -1,0 +1,44 @@
+# 성향과 이름의 울림 (T11.9)
+kind: table
+id: name-echoes
+title: 타고난 성향과 이름의 울림
+description: '홀소리의 밝고 깊음은 『훈민정음 해례본』의 음양을 따른다. 성향과 어울리는 말은 이 서비스가 썼다.'
+sources:
+  - { id: DV-D64, locator: '「制字解」 ㅏㅗ는 陽, ㅓㅜ는 陰' }
+rows:
+  - mood: outward
+    tone: bright
+    text: '활달한 성향에 밝은 울림이 더해져 어디서나 먼저 눈에 띄는 이름이에요.'
+  - mood: outward
+    tone: dark
+    text: '활달한 성향을 깊은 울림이 차분하게 잡아 주어 듬직한 인상을 줘요.'
+  - mood: outward
+    tone: mixed
+    text: '활달한 성향에 밝음과 깊음이 고루 섞인 울림이라 힘차면서도 넘치지 않아요.'
+  - mood: outward
+    tone: plain
+    text: '활달한 성향을 담백한 울림이 받쳐 주어 부르는 사람도 편안해요.'
+  - mood: steady
+    tone: bright
+    text: '듬직한 성향에 밝은 울림이 활기를 더해 줘요.'
+  - mood: steady
+    tone: dark
+    text: '듬직한 성향과 깊은 울림이 닮아서 믿음직한 느낌이 한층 또렷해요.'
+  - mood: steady
+    tone: mixed
+    text: '듬직한 성향에 밝음과 깊음이 고루 섞여 편안하면서도 심심하지 않은 이름이에요.'
+  - mood: steady
+    tone: plain
+    text: '듬직한 성향에 담백한 울림이 어울려 꾸밈없고 편안하게 들려요.'
+  - mood: inward
+    tone: bright
+    text: '차분하고 속 깊은 성향에 밝은 울림이 햇살처럼 들어와 다가가기 쉬운 인상을 줘요.'
+  - mood: inward
+    tone: dark
+    text: '차분하고 속 깊은 성향과 깊은 울림이 닮아서 말수가 적어도 무게가 느껴지는 이름이에요.'
+  - mood: inward
+    tone: mixed
+    text: '차분하고 속 깊은 성향에 밝음과 깊음이 고루 섞여 생각과 표현이 균형 있게 보여요.'
+  - mood: inward
+    tone: plain
+    text: '차분하고 속 깊은 성향에 담백한 울림이 어울려 맑고 단정하게 들려요.'

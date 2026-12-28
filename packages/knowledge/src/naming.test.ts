@@ -6,12 +6,19 @@ import { nameHanjaOf } from './name-hanja';
 import { getNamingRows, listNamingCards } from './naming';
 import { listRuleCards } from './rules';
 import { FIVE_ELEMENTS, SOUND_CLASSES } from './schema/constants';
-import { NAME_TONES, NAME_TRAITS } from './schema/naming-facts';
+import {
+  NAME_BOND_TARGETS,
+  NAME_BONDS,
+  NAME_MOODS,
+  NAME_TONES,
+  NAME_TRAITS,
+  NAME_VOWEL_TONES,
+} from './schema/naming-facts';
 
 const CARDS = listNamingCards();
 
 describe('이름 풀이 카드 (T11.3)', () => {
-  it('19장: 소리 사이 4, 필요한 기운 6, 보는 방식 2, 설명 7', () => {
+  it('21장: 소리 사이 4, 필요한 기운 6, 보는 방식 2, 설명 9', () => {
     const count = (tag: string) => CARDS.filter((card) => card.then.tags.includes(tag)).length;
     expect([
       CARDS.length,
@@ -19,7 +26,7 @@ describe('이름 풀이 카드 (T11.3)', () => {
       count('needed-element'),
       count('method'),
       count('note'),
-    ]).toEqual([19, 4, 6, 2, 7]);
+    ]).toEqual([21, 4, 6, 2, 9]);
   });
 
   it('개인 풀이·궁합 카드와 섞이지 않는다', () => {
@@ -75,12 +82,12 @@ describe('이름 표 (T11.5~T11.7)', () => {
     expect(getNamingRows('name-traits').map((row) => row.id)).toEqual([...NAME_TRAITS]);
   });
 
-  it('이름 후보는 바람마다 열여섯이고, 한자가 모두 인명용 목록에 있으며 뜻이 적혀 있다', () => {
+  it('이름 후보는 바람마다 스물여섯이고, 한자가 모두 인명용 목록에 있으며 뜻이 적혀 있다', () => {
     for (const trait of NAME_TRAITS) {
       expect(
         candidates.filter((row) => row.trait === trait),
         trait,
-      ).toHaveLength(16);
+      ).toHaveLength(26);
     }
     for (const { name, hanja } of candidates) {
       Array.from(name).forEach((reading, index) => {
@@ -115,6 +122,38 @@ describe('이름 표 (T11.5~T11.7)', () => {
     ).toEqual([]);
   });
 
+  it('성향, 울림, 부모와의 사이가 빠짐없이 하나씩 있고, 오행의 글자 예가 그 오행이다 (T11.9)', () => {
+    expect(getNamingRows('name-natures').map((row) => row.element)).toEqual([...FIVE_ELEMENTS]);
+    expect(getNamingRows('name-echoes').map((row) => `${row.mood} ${row.tone}`)).toEqual(
+      NAME_MOODS.flatMap((mood) => NAME_VOWEL_TONES.map((tone) => `${mood} ${tone}`)),
+    );
+    expect(getNamingRows('name-bonds').map((row) => `${row.target} ${row.bond}`)).toEqual(
+      NAME_BOND_TARGETS.flatMap((target) => NAME_BONDS.map((bond) => `${target} ${bond}`)),
+    );
+    for (const { element, letters } of getNamingRows('name-elements')) {
+      for (const [reading, hanja] of letters) {
+        const found = nameHanjaOf(reading).find((item) => item.hanja === hanja);
+        expect(found?.element, `${reading} ${hanja}`).toBe(element);
+      }
+    }
+  });
+
+  it('바람마다 다섯 기운의 한자가 든 후보가 셋씩은 있다 (T11.9)', () => {
+    const elementsOf = (name: string, hanja: string) =>
+      Array.from(
+        name,
+        (reading, index) =>
+          nameHanjaOf(reading).find((item) => item.hanja === hanja.charAt(index))?.element,
+      );
+    for (const trait of NAME_TRAITS) {
+      const rows = candidates.filter((row) => row.trait === trait);
+      for (const element of FIVE_ELEMENTS) {
+        const found = rows.filter((row) => elementsOf(row.name, row.hanja).includes(element));
+        expect(found.length, `${trait} ${element}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+
   it('원획: 물 수 변은 4획, 풀 초 머리는 6획으로 센다', () => {
     const strokesOf = (reading: string, hanja: string) =>
       nameHanjaOf(reading).find((item) => item.hanja === hanja);
@@ -136,6 +175,9 @@ describe('이름 표 (T11.5~T11.7)', () => {
       ...getNamingRows('name-voices').map((row) => row.text),
       ...getNamingRows('name-tones').map((row) => row.text),
       ...candidates.map((row) => `${row.wish} 바라는 이름이에요.`),
+      ...getNamingRows('name-natures').flatMap((row) => [row.nature, row.many, row.missing]),
+      ...getNamingRows('name-echoes').map((row) => row.text),
+      ...getNamingRows('name-bonds').map((row) => row.text),
     ];
     for (const text of texts) expect(checkSentence(text), text).toEqual([]);
     expect(new Set(texts).size).toBe(texts.length);

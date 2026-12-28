@@ -1,5 +1,6 @@
 /**
- * 이름의 종합 풀이 (T11.5·T11.6, FR-NM-08~10): 첫인상, 소리의 흐름, 필요한 기운, 뜻, 네 시기의 수를 화면의 말로 쓴다.
+ * 이름의 종합 풀이 (T11.5·T11.6, FR-NM-08~10): 첫인상, 소리의 흐름, 뜻, 네 시기의 수를 화면의 말로 쓴다.
+ * 사주와 부모님을 함께 본 풀이는 people-report.ts에 있다 (T11.9).
  * 본문에는 풀이만 내고 방법과 근거, 셈법은 참고로 모은다. 이름은 브라우저에서만 쓴다 (FR-NM-07).
  */
 import {
@@ -12,22 +13,16 @@ import {
   type FortuneGrade,
   type NameEvaluation,
   type NameNumberKind,
-  type NameOwner,
+  type NamePeople,
   type NamePeriod,
   type NameScorePart,
   type NameSound,
   type NamePoint,
 } from '@yeoksul/engine';
-import type {
-  NameNote,
-  NameTone,
-  NeededElementGrade,
-  SoundElementVariant,
-} from '@yeoksul/knowledge';
+import type { NameNote, NameTone, SoundElementVariant } from '@yeoksul/knowledge';
 import { getNamingRows, listNamingCards } from '@yeoksul/knowledge/naming';
 
 import { referenceCardsOf, type ReferenceContent } from '@/features/fortune/reference-view';
-import { elementLabel } from '@/features/saju/labels';
 import { webfontText } from '@/lib/hanja-forms';
 
 import { chosenHanjaOf, nameSubjectOf, type HanjaChoice, type HanjaOption } from './name-letters';
@@ -69,16 +64,6 @@ const KIND_LABELS: Readonly<Record<NameNumberKind, string>> = {
   mixed: '반반인 수',
   care: '살필 수',
 };
-const NEED_SENTENCES: Readonly<Record<NeededElementGrade, string>> = {
-  fills: '이름의 첫소리에 바로 그 기운이 들어 있어요. 부를 때마다 채워 주는, 잘 맞는 짝이에요.',
-  supports:
-    '이름의 첫소리에 그 기운을 길러 주는 소리가 있어요. 뒤에서 든든히 받쳐 주는 이름이에요.',
-  assists: '똑같은 기운은 아니지만, 같은 편에서 거드는 소리가 들어 있어요.',
-  none: '이름에는 그 기운이 뚜렷하지 않아요. 나쁜 이름이라는 뜻은 아니에요. 새로 짓는 중이라면 한자나 첫소리로 채워 볼 수 있어요.',
-};
-const NEED_FROM_HANJA = '소리에는 약하지만 한자가 그 기운을 채워 줘요.';
-const NO_NEED_TEXT =
-  '어느 한 기운을 꼭 채워야 하는 사주가 아니에요. 소리가 잘 어울리는지만 보면 돼요.';
 
 /** 이웃한 두 글자의 울림 */
 export interface FlowView {
@@ -105,8 +90,6 @@ export interface NameReport {
   readonly flows: readonly FlowView[];
   /** 소리가 부딪칠 때 해 볼 방법 */
   readonly flowTip: string | null;
-  /** 사주 없이 열었으면 null */
-  readonly need: string | null;
   /** 한자를 모두 골랐을 때만 있다 */
   readonly meaning: string | null;
   readonly periods: readonly PeriodView[];
@@ -131,15 +114,6 @@ function flowsOf(sounds: readonly NameSound[]): FlowView[] {
     if (before === undefined || row === undefined) return [];
     return [{ letters: `${before.syllable}·${sound.syllable}`, title: row.title, text: row.text }];
   });
-}
-
-/** 필요한 기운과 이름 */
-function needTextOf({ comparison, need, isNeedFromHanja }: NameEvaluation): string {
-  const { needed } = comparison;
-  if (needed === null || need === null) return NO_NEED_TEXT;
-  const lead = `내 사주에는 ${elementLabel(needed)}의 기운이 더해지면 좋아요.`;
-  const power = ELEMENT_ROWS.get(needed)?.text ?? '';
-  return `${lead} ${power} ${isNeedFromHanja ? NEED_FROM_HANJA : NEED_SENTENCES[need]}`;
 }
 
 /** 한자가 지닌 기운의 말 ('河에 깊이 흐르는 물') */
@@ -213,10 +187,10 @@ function hanjaViewOf(entry: NameEntry, choice: HanjaChoice) {
 export function nameReportOf(
   entry: NameEntry,
   choice: HanjaChoice,
-  owner: NameOwner | null,
+  people: NamePeople,
   method: SoundElementVariant,
 ): NameReport | null {
-  const evaluation = evaluateName(nameSubjectOf(entry, choice), owner, NUMBER_ROWS, method);
+  const evaluation = evaluateName(nameSubjectOf(entry, choice), people, NUMBER_ROWS, method);
   if (evaluation === null) return null;
   const { sounds } = evaluation.comparison;
   const points = readName(CARDS, evaluation.comparison);
@@ -226,7 +200,6 @@ export function nameReportOf(
     impression: impressionOf(entry.givenName, sounds[entry.surname.length]),
     flows: flowsOf(sounds),
     flowTip: points.find((point) => point.remedy !== null)?.remedy ?? null,
-    need: owner === null ? null : needTextOf(evaluation),
     periods: periodViewsOf(evaluation),
     balance: balanceOf(evaluation),
   };
@@ -235,13 +208,15 @@ export function nameReportOf(
 const PART_LABELS: Readonly<Record<NameScorePart, string>> = {
   sound: '소리의 흐름',
   need: '필요한 기운',
+  balance: '기운의 균형',
+  family: '부모님과의 어울림',
   tone: '홀소리의 어울림',
   numbers: '네 시기의 수',
   parity: '획수의 홀짝',
   three: '삼원오행',
 };
 const SCORE_BASIS =
-  '작명법에는 정해진 점수가 없어요. 여러 작명법이 함께 보는 것을 모았고, 무게와 셈법은 이 서비스가 정한 기준이에요. 한자나 사주를 넣지 않으면 그 몫은 빼고 셈해요.';
+  '작명법에는 정해진 점수가 없어요. 여러 작명법이 함께 보는 것을 모았고, 무게와 셈법은 이 서비스가 정한 기준이에요. 한자나 사주, 부모님을 넣지 않으면 그 몫은 빼고 셈해요.';
 /** 필요한 기운을 견주지 않았다는 카드 */
 const UNREAD_CARD_ID = 'naming-needed-unread';
 /** 한자를 골랐을 때만 붙이는 설명 */
@@ -258,24 +233,30 @@ function scorePartsOf({ parts }: NameEvaluation): string[] {
   });
 }
 
-/** 이름의 근거 카드. 사주 없이 열었으면 '필요한 기운을 정하지 않은 사주'라는 카드를 뺀다 */
-function reportCardsOf({ evaluation, need }: NameReport): NamePoint[] {
+/** 이름의 근거 카드. 이름 주인의 사주가 없으면 '필요한 기운을 정하지 않은 사주'라는 카드를 뺀다 */
+function reportCardsOf({ evaluation }: NameReport, { owner }: NamePeople): NamePoint[] {
   const points = readName(CARDS, evaluation.comparison);
-  return need === null ? points.filter(({ cardId }) => cardId !== UNREAD_CARD_ID) : points;
+  return owner === null ? points.filter(({ cardId }) => cardId !== UNREAD_CARD_ID) : points;
 }
 
-/** 맨 아래 참고 칸. 이름을 비웠으면 설명만 있다 */
-export function namingReferenceOf(report: NameReport | null): ReferenceContent {
-  const evaluation = report?.evaluation ?? null;
-  const notes: readonly NameNote[] = [
+/** 넣은 것에 맞춘 방법의 설명 */
+function notesOf(evaluation: NameEvaluation | null, people: NamePeople): NameNote[] {
+  return [
+    ...(people.owner === null ? [] : (['saju'] as const)),
+    ...(people.parents.length === 0 ? [] : (['family'] as const)),
     'tone',
     ...(evaluation !== null && evaluation.periods.length > 0 ? HANJA_NOTES : []),
     'candidates',
     'avoided',
   ];
+}
+
+/** 맨 아래 참고 칸. 이름을 비웠으면 설명만 있다 */
+export function namingReferenceOf(report: NameReport | null, people: NamePeople): ReferenceContent {
+  const evaluation = report?.evaluation ?? null;
   const points = [
-    ...(report === null ? [] : reportCardsOf(report)),
-    ...notes.map((note) => readNameNote(CARDS, note)),
+    ...(report === null ? [] : reportCardsOf(report, people)),
+    ...notesOf(evaluation, people).map((note) => readNameNote(CARDS, note)),
   ];
   return {
     basis: evaluation === null ? null : SCORE_BASIS,

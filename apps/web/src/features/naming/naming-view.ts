@@ -4,6 +4,7 @@
  */
 import {
   compareName,
+  elementDistribution,
   harmoniousElements,
   initialsOfElement,
   nameSoundsOf,
@@ -25,9 +26,9 @@ import type { NameEntry } from './schema';
 export const NAMING_CAUTION =
   '이름의 소리와 뜻, 획수를 함께 풀어 드려요. 재미와 참고로 봐 주세요. 부르는 사람의 마음이 가장 큰 뜻이에요.';
 
-/** 사주 없이 열었을 때의 안내 (FR-NM-12) */
+/** 사주를 하나도 넣지 않았을 때의 안내 (FR-NM-12) */
 export const NO_SAJU_NOTE =
-  '사주를 넣지 않아도 볼 수 있어요. 첫 화면에서 이름 주인의 사주를 먼저 보면, 그 사람에게 필요한 기운까지 함께 견줘 드려요.';
+  '이름만 넣어도 볼 수 있어요. 이름 주인이나 부모님의 사주를 더하면 이름과 함께 묶어서 풀어 드려요.';
 
 /** 고를 수 있는 보는 방식 (FR-NM-02) */
 export const SOUND_METHODS: readonly { value: SoundElementVariant; label: string }[] = [
@@ -59,10 +60,17 @@ const LETTER_EXAMPLES: Readonly<Partial<Record<InitialSound, string>>> = {
   ㅎ: '하 한 현 희',
 };
 
-/** 이름을 견줄 내 사주 */
+/** 이름과 견줄 사주: 나를 나타내는 기운, 오행마다의 글자 수, 필요한 기운 */
 export function nameOwnerOf(result: CalculationResult): NameOwner {
-  const dayElement = stemAttributes(result.pillars.day.stem).element;
-  return { dayElement, eokbu: eokbuOf(result) };
+  const { pillars } = result;
+  const counts = Object.fromEntries(
+    elementDistribution(pillars).map(({ element, surface }) => [element, surface]),
+  ) as Record<FiveElement, number>;
+  return {
+    dayElement: stemAttributes(pillars.day.stem).element,
+    counts,
+    eokbu: eokbuOf(result),
+  };
 }
 
 /** 어느 오행의 첫소리와 글자 예 */
@@ -109,7 +117,7 @@ function ordersOf(surname: NameSound, needed: FiveElement, method: SoundElementV
   );
 }
 
-/** 성과 내 사주에 어울리는 첫소리 (FR-NM-05) */
+/** 성과 이름 주인의 사주에 어울리는 첫소리 (FR-NM-05) */
 export function suggestionOf(
   { surname }: NameEntry,
   owner: NameOwner | null,

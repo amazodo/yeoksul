@@ -127,6 +127,12 @@
 | DV-D84 | 집품 — 풍수지리 인테리어 뜯어보기 — 풍수 | 현관·거실·침실·주방·욕실에서 널리 하는 말 | [zippoom](https://zippoom.com/블로그/풍수지리-인테리어-뜯어보기/349) | 2026-12-28 확인 |
 | DV-D85 | 천인호, 「양택풍수의 택지론과 현대적 의미」, 한국민족문화 77 (2020) — 풍수 | 『양택십서』·『영조택경』·『산림경제』의 길과 물, 충살, 앞이 트인 양택 사신사 | [부산대](https://pncc.pusan.ac.kr/bbs/pncc/11985/705619/download.do) | 2026-12-28 확인 |
 | DV-D86 | Homebuilding — Feng Shui bedroom layout — 풍수 | 침실의 거울과 침대 자리 | [homebuilding](https://homebuilding.co.uk/advice/feng-shui-bedroom-layout) | 2026-12-28 확인 |
+| DV-D87 | 미래작명연구소 — 신생아 작명 안내 — 작명 | 아이의 사주에 부모의 사주를 더해 이름을 설계한다고 밝힘. 셈법은 적지 않음 | [작명](https://m.mire2000.co.kr/naming/) · [소개](https://m.mire2000.co.kr/introduce/) | 2026-12-28 확인. 업체 홍보 글 |
+| DV-D88 | 정원작명소 — 신생아작명 — 작명 | 출생정보와 부모정보를 받고, 가족 가운데 같은 글자를 쓰는 사람과 항렬자를 함께 검토 | [kangname](https://kangname.com/theme/2025skin/page/naming_intro_1.php) | 2026-12-28 확인. 업체 홍보 글 |
+| DV-D89 | 육아크루 크루레터 — 아기 이름 짓기, 이름 돌림자 (2026-09) — 작명 | 부모와 같은 이름은 출생신고가 수리되지 않음, 조상의 이름에 쓴 글자는 되풀이하지 않는 원칙 | [이름](https://www.yugacrew.com/crewletter/baby-name) · [돌림자](https://www.yugacrew.com/crewletter/dollimja-hangryeolja) | 2026-12-28 확인 |
+| DV-D90 | 「십성 및 궁위론을 활용한 부모 자녀 갈등 시기 고찰」, 역사와 융합 20 (2024) — 명리 | 부모와 자녀 사주의 상관관계를 궁위와 십성으로 봄. 작명은 다루지 않음 | [교보 스콜라](https://scholar.kyobobook.co.kr/article/detail/4010069549202) | 초록만 확인 (2026-12-28) |
+| DV-D91 | 网易号 通史先生 — 「宝宝起名最大的误区」 (2026-08) — 작명 | 모자란 오행을 무조건 채우지 말고 사주에 필요한 기운을 먼저 보자는 글 | [163](https://www.163.com/dy/article/L3G03LQL0556NPVU.html) | 2026-12-28 확인. 작명 서비스 추천이 붙은 글 |
+| DV-D92 | 오마이베이비 — AI 사주 작명 — 작명 | 출산 전이면 예정일로 미리 후보를 보고, 그 사주는 참고로만 씀 | [ohmybaby](https://www.ohmybaby.kr/ai-naming) | 2026-12-28 확인 |
 
 ---
 

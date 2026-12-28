@@ -6,6 +6,7 @@ import { nameHanjaOf } from '@yeoksul/knowledge/name-hanja';
 import { describe, expect, it } from 'vitest';
 
 import { evaluateName, nameScoreOf, NAME_WEIGHTS, type NameLetter } from './evaluate';
+import { NO_PEOPLE, type NamePeople } from './people';
 import { nameEndingToneOf, nameVowelToneOf } from './letters';
 import {
   elementOfNumber,
@@ -17,10 +18,12 @@ import {
 } from './numbers';
 
 const NUMBERS = getNamingRows('name-numbers');
-const OWNER = {
-  dayElement: 'wood',
-  eokbu: { status: 'none' },
-} as unknown as Parameters<typeof evaluateName>[1];
+const COUNTS = { wood: 2, fire: 2, earth: 2, metal: 1, water: 1 };
+/** 용신을 정하지 않은 사주만 넣었을 때 */
+const OWNER: NamePeople = {
+  owner: { dayElement: 'wood', counts: COUNTS, eokbu: { status: 'undecided' } as never },
+  parents: [],
+};
 
 /** 고른 한자의 획수와 오행 */
 function lettersOf(readings: string, hanja: string): NameLetter[] {
@@ -89,9 +92,9 @@ describe('획수', () => {
 describe('점수', () => {
   it('무게의 합은 100이고, 다 채우면 100점이다. 없는 갈래는 빼고 다시 나눈다', () => {
     expect(Object.values(NAME_WEIGHTS).reduce((sum, value) => sum + value, 0)).toBe(100);
-    const full = { sound: 1, need: 1, tone: 1, numbers: 1, parity: 1, three: 1 };
+    const full = Object.fromEntries(Object.keys(NAME_WEIGHTS).map((key) => [key, 1]));
     expect(nameScoreOf(full)).toEqual({ score: 100, grade: 'great' });
-    expect(nameScoreOf({ sound: 1, tone: 0 }).score).toBe(71);
+    expect(nameScoreOf({ sound: 1, tone: 0 }).score).toBe(80);
   });
 
   it('한자를 고르기 전에는 소리만, 고르면 획수까지 본다', () => {
@@ -106,12 +109,27 @@ describe('점수', () => {
   });
 });
 
+describe('필요한 기운 (T11.9)', () => {
+  it('성의 소리는 세지 않는다: 김(목)은 나무의 기운이 필요해도 채운 것이 아니다', () => {
+    const roles = [{ role: 'yongsin', element: 'wood' }];
+    const eokbu = { status: 'decided', provisional: false, roles } as never;
+    const people: NamePeople = {
+      owner: { dayElement: 'fire', counts: COUNTS, eokbu },
+      parents: [],
+    };
+    const needOf = (given: string) =>
+      evaluateName({ surname: '김', given, letters: null }, people, NUMBERS)?.need;
+    expect(needOf('건우')).toBe('fills');
+    expect(needOf('서진')).toBe('none');
+  });
+});
+
 describe('사주 없이 (T11.8)', () => {
   const letters = { surname: lettersOf('김', '金'), given: lettersOf('건우', '健宇') };
 
-  it('필요한 기운만 빼고 소리와 획수로 셈하고, 기운을 정하지 않은 사주와 점수가 같다', () => {
+  it('사주와 부모의 몫을 빼고 소리와 획수로만 셈한다', () => {
     const subject = { surname: '김', given: '건우', letters };
-    const evaluation = evaluateName(subject, null, NUMBERS);
+    const evaluation = evaluateName(subject, NO_PEOPLE, NUMBERS);
     expect(evaluation?.need).toBeNull();
     expect(evaluation?.comparison).toMatchObject({ needed: null, provisional: false, grades: [] });
     expect(Object.keys(evaluation?.parts ?? {}).sort()).toEqual([
@@ -121,6 +139,7 @@ describe('사주 없이 (T11.8)', () => {
       'three',
       'tone',
     ]);
-    expect(evaluation?.result).toEqual(evaluateName(subject, OWNER, NUMBERS)?.result);
+    expect([evaluation?.balance, evaluation?.family]).toEqual([null, null]);
+    expect(evaluateName(subject, OWNER, NUMBERS)?.parts).toHaveProperty('balance');
   });
 });

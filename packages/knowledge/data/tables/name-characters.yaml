@@ -365,3 +365,26 @@ rows:
   - { reading: 열, hanja: 劣, gloss: '못할', care: true }
   - { reading: 서, hanja: 西, gloss: '서녘' }
   - { reading: 문, hanja: 門, gloss: '문' }
+  - { reading: 욱, hanja: 煜, gloss: '빛날' }
+  - { reading: 경, hanja: 暻, gloss: '볕' }
+  - { reading: 은, hanja: 垠, gloss: '끝' }
+  - { reading: 준, hanja: 埈, gloss: '높을' }
+  - { reading: 성, hanja: 城, gloss: '성' }
+  - { reading: 균, hanja: 均, gloss: '고를' }
+  - { reading: 곤, hanja: 坤, gloss: '땅' }
+  - { reading: 배, hanja: 培, gloss: '북돋울' }
+  - { reading: 숭, hanja: 崇, gloss: '높을' }
+  - { reading: 봉, hanja: 峰, gloss: '봉우리' }
+  - { reading: 계, hanja: 桂, gloss: '계수나무' }
+  - { reading: 하, hanja: 荷, gloss: '연꽃' }
+  - { reading: 람, hanja: 藍, gloss: '쪽빛' }
+  - { reading: 무, hanja: 茂, gloss: '우거질' }
+  - { reading: 식, hanja: 植, gloss: '심을' }
+  - { reading: 운, hanja: 芸, gloss: '향풀' }
+  - { reading: 민, hanja: 旼, gloss: '하늘' }
+  - { reading: 효, hanja: 曉, gloss: '새벽' }
+  - { reading: 욱, hanja: 昱, gloss: '햇빛 밝을' }
+  - { reading: 서, hanja: 曙, gloss: '새벽' }
+  - { reading: 시, hanja: 時, gloss: '때' }
+  - { reading: 담, hanja: 潭, gloss: '못' }
+  - { reading: 요, hanja: 堯, gloss: '높을' }

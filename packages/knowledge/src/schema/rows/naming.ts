@@ -1,7 +1,16 @@
 import { z } from 'zod';
 
 import { FIVE_ELEMENTS, INITIAL_SOUNDS, SOUND_CLASSES } from '../constants';
-import { NAME_NUMBER_MARKS, NAME_TONES, NAME_TRAITS, NAME_WHO } from '../naming-facts';
+import {
+  NAME_BOND_TARGETS,
+  NAME_BONDS,
+  NAME_MOODS,
+  NAME_NUMBER_MARKS,
+  NAME_TONES,
+  NAME_TRAITS,
+  NAME_VOWEL_TONES,
+  NAME_WHO,
+} from '../naming-facts';
 import { defineRowSchema } from '../table';
 
 /** 첫소리 오행 (initial-sound-elements, T11.1): 된소리는 해례본의 병서처럼 같은 갈래에 둔다 */
@@ -40,7 +49,34 @@ export const nameFlowRowSchema = defineRowSchema({
 /** 오행마다 이름에 보태는 힘 (name-elements, T11.5) */
 export const nameElementRowSchema = defineRowSchema({
   element: z.enum(FIVE_ELEMENTS),
+  /** 우리말 이름 ('나무') */
+  plain: z.string().min(1),
   image: z.string().min(1),
+  text: z.string().min(1),
+  /** 이 기운의 글자 예 */
+  letters: z.array(z.tuple([syllable, hanjaText])).min(1),
+});
+
+/** 타고난 기운마다의 성향과 많고 적을 때의 말 (name-natures, T11.9) */
+export const nameNatureRowSchema = defineRowSchema({
+  element: z.enum(FIVE_ELEMENTS),
+  mood: z.enum(NAME_MOODS),
+  nature: z.string().min(1),
+  many: z.string().min(1),
+  missing: z.string().min(1),
+});
+
+/** 성향과 이름의 울림 (name-echoes, T11.9) */
+export const nameEchoRowSchema = defineRowSchema({
+  mood: z.enum(NAME_MOODS),
+  tone: z.enum(NAME_VOWEL_TONES),
+  text: z.string().min(1),
+});
+
+/** 부모의 기운과 아이 또는 이름 (name-bonds, T11.10) */
+export const nameBondRowSchema = defineRowSchema({
+  target: z.enum(NAME_BOND_TARGETS),
+  bond: z.enum(NAME_BONDS),
   text: z.string().min(1),
 });
 
@@ -91,6 +127,9 @@ export const nameCandidateRowSchema = defineRowSchema({
 export type NameNumberRow = z.output<typeof nameNumberRowSchema>;
 export type NameFlowRow = z.output<typeof nameFlowRowSchema>;
 export type NameElementRow = z.output<typeof nameElementRowSchema>;
+export type NameNatureRow = z.output<typeof nameNatureRowSchema>;
+export type NameEchoRow = z.output<typeof nameEchoRowSchema>;
+export type NameBondRow = z.output<typeof nameBondRowSchema>;
 export type NameVoiceRow = z.output<typeof nameVoiceRowSchema>;
 export type NameToneRow = z.output<typeof nameToneRowSchema>;
 export type NameCharacterRow = z.output<typeof nameCharacterRowSchema>;

@@ -5,6 +5,76 @@ import type { TableDocument } from '../schema';
 export const NAMING_TABLES: TableDocument[] = [
   {
     "kind": "table",
+    "id": "name-bonds",
+    "variant": "default",
+    "title": "부모의 기운과 아이 또는 이름의 사이",
+    "description": "부모의 일간 오행과 아이의 일간 오행(또는 이름 첫 글자의 오행)의 생극이다. 부모의 사주를 함께 보는 작명소는 있으나 셈법을 밝힌 곳은 찾지 못했다. 견주는 방법과 말은 이 서비스가 정했다.",
+    "rows": [
+      {
+        "target": "child",
+        "bond": "feeds",
+        "text": "부모가 아이를 낳아 기르는 흐름이라, 곁에서 밀어 주는 만큼 아이가 쑥쑥 자라요."
+      },
+      {
+        "target": "child",
+        "bond": "fed",
+        "text": "아이가 부모에게 힘을 주는 흐름이에요. 아이의 웃음이 집안을 환하게 해 줘요. 아이도 쉴 수 있게 응원을 돌려주면 좋아요."
+      },
+      {
+        "target": "child",
+        "bond": "same",
+        "text": "서로 닮은 기운이라 말하지 않아도 통하는 것이 많아요. 고집도 닮을 수 있으니 한 번씩 져 주는 여유가 도움이 돼요."
+      },
+      {
+        "target": "child",
+        "bond": "guides",
+        "text": "부모가 아이에게 울타리와 기준이 되어 주는 사이예요. 먼저 들어 주고 이끌면 든든한 길잡이가 돼요."
+      },
+      {
+        "target": "child",
+        "bond": "tempers",
+        "text": "아이가 부모의 생각을 넓혀 주는 사이예요. 뜻이 달라도 까닭을 물어보면 서로 배우는 것이 많아요."
+      },
+      {
+        "target": "name",
+        "bond": "feeds",
+        "text": "부모의 기운이 이름을 키워 주는 모양이라, 부를 때마다 응원이 담겨요."
+      },
+      {
+        "target": "name",
+        "bond": "fed",
+        "text": "이름이 부모의 기운을 북돋는 모양이라, 부르는 사람도 힘이 나요."
+      },
+      {
+        "target": "name",
+        "bond": "same",
+        "text": "부모와 이름의 기운이 닮아 한 식구라는 느낌이 또렷해요."
+      },
+      {
+        "target": "name",
+        "bond": "guides",
+        "text": "부모의 기운이 이름을 다잡아 주는 모양이에요. 부드러운 목소리로 부르면 더 잘 어울려요."
+      },
+      {
+        "target": "name",
+        "bond": "tempers",
+        "text": "이름과 부모의 기운이 서로 다른 빛깔이라, 만나면 심심할 틈이 없는 사이예요."
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D87",
+        "locator": "신생아 작명 안내"
+      },
+      {
+        "id": "DV-D88",
+        "locator": "신생아 작명 접수 항목"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
     "id": "name-candidates",
     "variant": "default",
     "title": "바라는 특성마다의 이름 후보",
@@ -488,10 +558,10 @@ export const NAMING_TABLES: TableDocument[] = [
       },
       {
         "trait": "wisdom",
-        "name": "준현",
-        "hanja": "俊賢",
-        "who": "boy",
-        "wish": "재주가 뛰어나고도 어질기를"
+        "name": "윤서",
+        "hanja": "潤書",
+        "who": "both",
+        "wish": "좋은 글이 마음을 촉촉이 적시기를"
       },
       {
         "trait": "wisdom",
@@ -510,9 +580,9 @@ export const NAMING_TABLES: TableDocument[] = [
       {
         "trait": "wisdom",
         "name": "지원",
-        "hanja": "智元",
+        "hanja": "智源",
         "who": "both",
-        "wish": "배우는 일에서 으뜸이 되기를"
+        "wish": "슬기가 샘처럼 솟아나기를"
       },
       {
         "trait": "wisdom",
@@ -544,10 +614,10 @@ export const NAMING_TABLES: TableDocument[] = [
       },
       {
         "trait": "wisdom",
-        "name": "지윤",
-        "hanja": "智允",
-        "who": "girl",
-        "wish": "참된 슬기를 갖추기를"
+        "name": "지수",
+        "hanja": "智琇",
+        "who": "both",
+        "wish": "슬기가 옥돌처럼 빛나기를"
       },
       {
         "trait": "wisdom",
@@ -905,6 +975,566 @@ export const NAMING_TABLES: TableDocument[] = [
         "hanja": "詩雅",
         "who": "girl",
         "wish": "시처럼 맑은 말을 하기를"
+      },
+      {
+        "trait": "sports",
+        "name": "동건",
+        "hanja": "東健",
+        "who": "boy",
+        "wish": "해가 뜨는 쪽으로 힘차게 나아가기를"
+      },
+      {
+        "trait": "sports",
+        "name": "태림",
+        "hanja": "泰林",
+        "who": "both",
+        "wish": "큰 숲처럼 튼튼하게 서기를"
+      },
+      {
+        "trait": "sports",
+        "name": "수빈",
+        "hanja": "樹彬",
+        "who": "girl",
+        "wish": "나무처럼 곧고 튼튼하게 자라기를"
+      },
+      {
+        "trait": "sports",
+        "name": "승준",
+        "hanja": "勝峻",
+        "who": "boy",
+        "wish": "높은 산도 이겨 내고 오르기를"
+      },
+      {
+        "trait": "sports",
+        "name": "승재",
+        "hanja": "勝在",
+        "who": "both",
+        "wish": "이기는 마음이 늘 함께하기를"
+      },
+      {
+        "trait": "sports",
+        "name": "민재",
+        "hanja": "敏在",
+        "who": "both",
+        "wish": "재빠른 몸과 마음을 지니기를"
+      },
+      {
+        "trait": "sports",
+        "name": "규리",
+        "hanja": "圭利",
+        "who": "girl",
+        "wish": "반듯하고 날래게 뛰기를"
+      },
+      {
+        "trait": "sports",
+        "name": "승현",
+        "hanja": "勝炫",
+        "who": "both",
+        "wish": "이기는 순간마다 환히 빛나기를"
+      },
+      {
+        "trait": "sports",
+        "name": "승욱",
+        "hanja": "勝煜",
+        "who": "boy",
+        "wish": "불꽃처럼 뜨겁게 뛰기를"
+      },
+      {
+        "trait": "sports",
+        "name": "민경",
+        "hanja": "敏暻",
+        "who": "girl",
+        "wish": "날렵하고 볕처럼 밝기를"
+      },
+      {
+        "trait": "health",
+        "name": "재안",
+        "hanja": "在安",
+        "who": "both",
+        "wish": "어디에 있어도 편안하기를"
+      },
+      {
+        "trait": "health",
+        "name": "준기",
+        "hanja": "峻基",
+        "who": "boy",
+        "wish": "산처럼 든든한 몸을 갖기를"
+      },
+      {
+        "trait": "health",
+        "name": "은재",
+        "hanja": "恩在",
+        "who": "both",
+        "wish": "고마운 일이 늘 곁에 있기를"
+      },
+      {
+        "trait": "health",
+        "name": "재인",
+        "hanja": "在仁",
+        "who": "both",
+        "wish": "어진 마음으로 오래 함께하기를"
+      },
+      {
+        "trait": "health",
+        "name": "기연",
+        "hanja": "基衍",
+        "who": "girl",
+        "wish": "든든한 바탕 위에 오래 뻗어 가기를"
+      },
+      {
+        "trait": "health",
+        "name": "수린",
+        "hanja": "壽璘",
+        "who": "both",
+        "wish": "오래도록 맑게 빛나기를"
+      },
+      {
+        "trait": "health",
+        "name": "서희",
+        "hanja": "瑞熙",
+        "who": "girl",
+        "wish": "좋은 일 속에서 환하게 지내기를"
+      },
+      {
+        "trait": "health",
+        "name": "태희",
+        "hanja": "泰熙",
+        "who": "girl",
+        "wish": "크게 웃고 크게 자라기를"
+      },
+      {
+        "trait": "health",
+        "name": "현수",
+        "hanja": "炫壽",
+        "who": "both",
+        "wish": "밝은 얼굴로 오래 살기를"
+      },
+      {
+        "trait": "health",
+        "name": "수림",
+        "hanja": "壽林",
+        "who": "girl",
+        "wish": "숲처럼 오래 푸르기를"
+      },
+      {
+        "trait": "looks",
+        "name": "준규",
+        "hanja": "俊圭",
+        "who": "boy",
+        "wish": "반듯하고 빼어나기를"
+      },
+      {
+        "trait": "looks",
+        "name": "가은",
+        "hanja": "佳垠",
+        "who": "girl",
+        "wish": "고운 빛이 끝이 없기를"
+      },
+      {
+        "trait": "looks",
+        "name": "연재",
+        "hanja": "姸在",
+        "who": "both",
+        "wish": "고운 모습이 늘 그대로이기를"
+      },
+      {
+        "trait": "looks",
+        "name": "준현",
+        "hanja": "俊炫",
+        "who": "boy",
+        "wish": "빼어난 모습이 환히 빛나기를"
+      },
+      {
+        "trait": "looks",
+        "name": "환희",
+        "hanja": "煥喜",
+        "who": "girl",
+        "wish": "환한 웃음이 떠나지 않기를"
+      },
+      {
+        "trait": "looks",
+        "name": "하린",
+        "hanja": "河璘",
+        "who": "girl",
+        "wish": "강물에 비친 옥빛처럼 곱기를"
+      },
+      {
+        "trait": "looks",
+        "name": "린아",
+        "hanja": "璘雅",
+        "who": "girl",
+        "wish": "옥빛처럼 맑고 곱기를"
+      },
+      {
+        "trait": "looks",
+        "name": "준재",
+        "hanja": "俊在",
+        "who": "boy",
+        "wish": "빼어난 모습이 오래 남기를"
+      },
+      {
+        "trait": "looks",
+        "name": "준하",
+        "hanja": "俊河",
+        "who": "boy",
+        "wish": "빼어나고 강물처럼 시원하기를"
+      },
+      {
+        "trait": "looks",
+        "name": "지수",
+        "hanja": "芝秀",
+        "who": "girl",
+        "wish": "풀꽃처럼 맑고 빼어나기를"
+      },
+      {
+        "trait": "fame",
+        "name": "기현",
+        "hanja": "基顯",
+        "who": "boy",
+        "wish": "탄탄한 바탕 위에 이름이 드러나기를"
+      },
+      {
+        "trait": "fame",
+        "name": "서현",
+        "hanja": "瑞顯",
+        "who": "both",
+        "wish": "좋은 일로 이름이 드러나기를"
+      },
+      {
+        "trait": "fame",
+        "name": "성재",
+        "hanja": "聲在",
+        "who": "boy",
+        "wish": "좋은 소문이 늘 함께하기를"
+      },
+      {
+        "trait": "fame",
+        "name": "세준",
+        "hanja": "世峻",
+        "who": "boy",
+        "wish": "세상에 높이 서기를"
+      },
+      {
+        "trait": "fame",
+        "name": "규현",
+        "hanja": "圭顯",
+        "who": "both",
+        "wish": "반듯한 이름으로 알려지기를"
+      },
+      {
+        "trait": "fame",
+        "name": "태현",
+        "hanja": "泰顯",
+        "who": "both",
+        "wish": "크게 이름을 떨치기를"
+      },
+      {
+        "trait": "fame",
+        "name": "도연",
+        "hanja": "道淵",
+        "who": "girl",
+        "wish": "깊은 실력이 절로 알려지기를"
+      },
+      {
+        "trait": "fame",
+        "name": "현주",
+        "hanja": "顯洲",
+        "who": "girl",
+        "wish": "먼 곳까지 이름이 닿기를"
+      },
+      {
+        "trait": "fame",
+        "name": "동현",
+        "hanja": "東顯",
+        "who": "boy",
+        "wish": "아침 해처럼 떠올라 알려지기를"
+      },
+      {
+        "trait": "fame",
+        "name": "세림",
+        "hanja": "世林",
+        "who": "girl",
+        "wish": "세상에 우뚝 선 숲이 되기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "예림",
+        "hanja": "叡林",
+        "who": "girl",
+        "wish": "생각이 숲처럼 깊고 푸르기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "훈서",
+        "hanja": "薰書",
+        "who": "both",
+        "wish": "글 향기가 은은히 퍼지기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "혜수",
+        "hanja": "慧樹",
+        "who": "girl",
+        "wish": "슬기가 나무처럼 자라기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "서윤",
+        "hanja": "瑞允",
+        "who": "both",
+        "wish": "밝은 생각으로 좋은 일을 부르기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "재서",
+        "hanja": "在書",
+        "who": "both",
+        "wish": "책이 늘 좋은 벗이기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "규서",
+        "hanja": "圭書",
+        "who": "both",
+        "wish": "반듯한 글과 생각을 지니기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "지은",
+        "hanja": "智垠",
+        "who": "girl",
+        "wish": "슬기가 끝없이 넓어지기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "준서",
+        "hanja": "峻書",
+        "who": "boy",
+        "wish": "높은 배움에 이르기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "연서",
+        "hanja": "淵書",
+        "who": "both",
+        "wish": "깊은 책을 즐겨 읽기를"
+      },
+      {
+        "trait": "wisdom",
+        "name": "지민",
+        "hanja": "智珉",
+        "who": "both",
+        "wish": "옥돌처럼 단단한 슬기를 지니기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "재영",
+        "hanja": "財榮",
+        "who": "both",
+        "wish": "살림이 활짝 피어나기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "유림",
+        "hanja": "裕林",
+        "who": "girl",
+        "wish": "넉넉한 숲처럼 베풀기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "주원",
+        "hanja": "柱源",
+        "who": "boy",
+        "wish": "살림의 기둥이자 샘이 되기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "재희",
+        "hanja": "財熙",
+        "who": "girl",
+        "wish": "넉넉하고 환하게 살기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "유현",
+        "hanja": "裕炫",
+        "who": "both",
+        "wish": "여유롭고 빛나게 살기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "윤재",
+        "hanja": "潤在",
+        "who": "boy",
+        "wish": "윤택한 날이 늘 이어지기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "기윤",
+        "hanja": "基潤",
+        "who": "both",
+        "wish": "든든한 바탕에 살림이 윤택하기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "서유",
+        "hanja": "瑞裕",
+        "who": "both",
+        "wish": "좋은 일과 넉넉함이 함께하기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "보은",
+        "hanja": "寶銀",
+        "who": "girl",
+        "wish": "귀한 것을 알아보고 아끼기를"
+      },
+      {
+        "trait": "wealth",
+        "name": "규원",
+        "hanja": "圭源",
+        "who": "both",
+        "wish": "반듯한 살림에 샘이 마르지 않기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "다현",
+        "hanja": "多炫",
+        "who": "both",
+        "wish": "많은 사람 속에서 환하게 웃기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "정훈",
+        "hanja": "情薰",
+        "who": "boy",
+        "wish": "정이 향기처럼 퍼지기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "인영",
+        "hanja": "仁英",
+        "who": "girl",
+        "wish": "어진 마음이 꽃처럼 피기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "우림",
+        "hanja": "友林",
+        "who": "both",
+        "wish": "좋은 벗이 숲처럼 많기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "우재",
+        "hanja": "友在",
+        "who": "boy",
+        "wish": "좋은 벗이 늘 곁에 있기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "은규",
+        "hanja": "恩圭",
+        "who": "both",
+        "wish": "고마움을 알고 반듯하기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "선재",
+        "hanja": "善在",
+        "who": "both",
+        "wish": "착한 마음이 늘 함께하기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "정은",
+        "hanja": "情垠",
+        "who": "girl",
+        "wish": "따뜻한 정이 끝없기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "정호",
+        "hanja": "正昊",
+        "who": "boy",
+        "wish": "하늘처럼 너르고 바르기를"
+      },
+      {
+        "trait": "harmony",
+        "name": "선경",
+        "hanja": "善暻",
+        "who": "girl",
+        "wish": "착하고 볕처럼 따뜻하기를"
+      },
+      {
+        "trait": "art",
+        "name": "기율",
+        "hanja": "基律",
+        "who": "boy",
+        "wish": "탄탄한 바탕 위에 가락을 얹기를"
+      },
+      {
+        "trait": "art",
+        "name": "시재",
+        "hanja": "詩在",
+        "who": "both",
+        "wish": "시가 늘 마음에 머물기를"
+      },
+      {
+        "trait": "art",
+        "name": "예은",
+        "hanja": "藝垠",
+        "who": "girl",
+        "wish": "솜씨가 끝없이 자라기를"
+      },
+      {
+        "trait": "art",
+        "name": "시은",
+        "hanja": "詩垠",
+        "who": "girl",
+        "wish": "고운 말이 끝없이 이어지기를"
+      },
+      {
+        "trait": "art",
+        "name": "시환",
+        "hanja": "詩煥",
+        "who": "boy",
+        "wish": "빛나는 말을 지어내기를"
+      },
+      {
+        "trait": "art",
+        "name": "율희",
+        "hanja": "律熙",
+        "who": "girl",
+        "wish": "가락이 환하게 울리기를"
+      },
+      {
+        "trait": "art",
+        "name": "아림",
+        "hanja": "雅林",
+        "who": "girl",
+        "wish": "맑은 감각이 숲처럼 깊어지기를"
+      },
+      {
+        "trait": "art",
+        "name": "예리",
+        "hanja": "藝理",
+        "who": "girl",
+        "wish": "솜씨의 이치를 깊이 깨닫기를"
+      },
+      {
+        "trait": "art",
+        "name": "재율",
+        "hanja": "在律",
+        "who": "both",
+        "wish": "가락이 늘 몸에 배어 있기를"
+      },
+      {
+        "trait": "art",
+        "name": "현율",
+        "hanja": "炫律",
+        "who": "boy",
+        "wish": "가락으로 환히 빛나기를"
       }
     ],
     "sources": [
@@ -2763,12 +3393,203 @@ export const NAMING_TABLES: TableDocument[] = [
         "reading": "문",
         "hanja": "門",
         "gloss": "문"
+      },
+      {
+        "reading": "욱",
+        "hanja": "煜",
+        "gloss": "빛날"
+      },
+      {
+        "reading": "경",
+        "hanja": "暻",
+        "gloss": "볕"
+      },
+      {
+        "reading": "은",
+        "hanja": "垠",
+        "gloss": "끝"
+      },
+      {
+        "reading": "준",
+        "hanja": "埈",
+        "gloss": "높을"
+      },
+      {
+        "reading": "성",
+        "hanja": "城",
+        "gloss": "성"
+      },
+      {
+        "reading": "균",
+        "hanja": "均",
+        "gloss": "고를"
+      },
+      {
+        "reading": "곤",
+        "hanja": "坤",
+        "gloss": "땅"
+      },
+      {
+        "reading": "배",
+        "hanja": "培",
+        "gloss": "북돋울"
+      },
+      {
+        "reading": "숭",
+        "hanja": "崇",
+        "gloss": "높을"
+      },
+      {
+        "reading": "봉",
+        "hanja": "峰",
+        "gloss": "봉우리"
+      },
+      {
+        "reading": "계",
+        "hanja": "桂",
+        "gloss": "계수나무"
+      },
+      {
+        "reading": "하",
+        "hanja": "荷",
+        "gloss": "연꽃"
+      },
+      {
+        "reading": "람",
+        "hanja": "藍",
+        "gloss": "쪽빛"
+      },
+      {
+        "reading": "무",
+        "hanja": "茂",
+        "gloss": "우거질"
+      },
+      {
+        "reading": "식",
+        "hanja": "植",
+        "gloss": "심을"
+      },
+      {
+        "reading": "운",
+        "hanja": "芸",
+        "gloss": "향풀"
+      },
+      {
+        "reading": "민",
+        "hanja": "旼",
+        "gloss": "하늘"
+      },
+      {
+        "reading": "효",
+        "hanja": "曉",
+        "gloss": "새벽"
+      },
+      {
+        "reading": "욱",
+        "hanja": "昱",
+        "gloss": "햇빛 밝을"
+      },
+      {
+        "reading": "서",
+        "hanja": "曙",
+        "gloss": "새벽"
+      },
+      {
+        "reading": "시",
+        "hanja": "時",
+        "gloss": "때"
+      },
+      {
+        "reading": "담",
+        "hanja": "潭",
+        "gloss": "못"
+      },
+      {
+        "reading": "요",
+        "hanja": "堯",
+        "gloss": "높을"
       }
     ],
     "sources": [
       {
         "id": "DV-D68",
         "locator": "인명용 한자 목록"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
+    "id": "name-echoes",
+    "variant": "default",
+    "title": "타고난 성향과 이름의 울림",
+    "description": "홀소리의 밝고 깊음은 『훈민정음 해례본』의 음양을 따른다. 성향과 어울리는 말은 이 서비스가 썼다.",
+    "rows": [
+      {
+        "mood": "outward",
+        "tone": "bright",
+        "text": "활달한 성향에 밝은 울림이 더해져 어디서나 먼저 눈에 띄는 이름이에요."
+      },
+      {
+        "mood": "outward",
+        "tone": "dark",
+        "text": "활달한 성향을 깊은 울림이 차분하게 잡아 주어 듬직한 인상을 줘요."
+      },
+      {
+        "mood": "outward",
+        "tone": "mixed",
+        "text": "활달한 성향에 밝음과 깊음이 고루 섞인 울림이라 힘차면서도 넘치지 않아요."
+      },
+      {
+        "mood": "outward",
+        "tone": "plain",
+        "text": "활달한 성향을 담백한 울림이 받쳐 주어 부르는 사람도 편안해요."
+      },
+      {
+        "mood": "steady",
+        "tone": "bright",
+        "text": "듬직한 성향에 밝은 울림이 활기를 더해 줘요."
+      },
+      {
+        "mood": "steady",
+        "tone": "dark",
+        "text": "듬직한 성향과 깊은 울림이 닮아서 믿음직한 느낌이 한층 또렷해요."
+      },
+      {
+        "mood": "steady",
+        "tone": "mixed",
+        "text": "듬직한 성향에 밝음과 깊음이 고루 섞여 편안하면서도 심심하지 않은 이름이에요."
+      },
+      {
+        "mood": "steady",
+        "tone": "plain",
+        "text": "듬직한 성향에 담백한 울림이 어울려 꾸밈없고 편안하게 들려요."
+      },
+      {
+        "mood": "inward",
+        "tone": "bright",
+        "text": "차분하고 속 깊은 성향에 밝은 울림이 햇살처럼 들어와 다가가기 쉬운 인상을 줘요."
+      },
+      {
+        "mood": "inward",
+        "tone": "dark",
+        "text": "차분하고 속 깊은 성향과 깊은 울림이 닮아서 말수가 적어도 무게가 느껴지는 이름이에요."
+      },
+      {
+        "mood": "inward",
+        "tone": "mixed",
+        "text": "차분하고 속 깊은 성향에 밝음과 깊음이 고루 섞여 생각과 표현이 균형 있게 보여요."
+      },
+      {
+        "mood": "inward",
+        "tone": "plain",
+        "text": "차분하고 속 깊은 성향에 담백한 울림이 어울려 맑고 단정하게 들려요."
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D64",
+        "locator": "「制字解」 ㅏㅗ는 陽, ㅓㅜ는 陰"
       }
     ],
     "references": []
@@ -2782,28 +3603,123 @@ export const NAMING_TABLES: TableDocument[] = [
     "rows": [
       {
         "element": "wood",
+        "plain": "나무",
         "image": "곧게 자라는 나무",
-        "text": "나무의 기운은 자라고 뻗는 힘이에요. 시작하는 용기와 배우려는 마음을 북돋아요."
+        "text": "나무의 기운은 자라고 뻗는 힘이에요. 시작하는 용기와 배우려는 마음을 북돋아요.",
+        "letters": [
+          [
+            "림",
+            "林"
+          ],
+          [
+            "수",
+            "樹"
+          ],
+          [
+            "영",
+            "榮"
+          ],
+          [
+            "동",
+            "東"
+          ]
+        ]
       },
       {
         "element": "fire",
+        "plain": "불",
         "image": "어둠을 밝히는 불",
-        "text": "불의 기운은 밝히고 드러내는 힘이에요. 표현과 자신감을 북돋아요."
+        "text": "불의 기운은 밝히고 드러내는 힘이에요. 표현과 자신감을 북돋아요.",
+        "letters": [
+          [
+            "현",
+            "炫"
+          ],
+          [
+            "희",
+            "熙"
+          ],
+          [
+            "승",
+            "昇"
+          ],
+          [
+            "지",
+            "智"
+          ]
+        ]
       },
       {
         "element": "earth",
+        "plain": "흙",
         "image": "모두를 받아 주는 흙",
-        "text": "흙의 기운은 받아 주고 지키는 힘이에요. 꾸준함과 믿음을 북돋아요."
+        "text": "흙의 기운은 받아 주고 지키는 힘이에요. 꾸준함과 믿음을 북돋아요.",
+        "letters": [
+          [
+            "재",
+            "在"
+          ],
+          [
+            "준",
+            "峻"
+          ],
+          [
+            "규",
+            "圭"
+          ],
+          [
+            "기",
+            "基"
+          ]
+        ]
       },
       {
         "element": "metal",
+        "plain": "쇠",
         "image": "잘 다듬은 쇠",
-        "text": "쇠의 기운은 다듬고 맺는 힘이에요. 결단과 끝맺음을 북돋아요."
+        "text": "쇠의 기운은 다듬고 맺는 힘이에요. 결단과 끝맺음을 북돋아요.",
+        "letters": [
+          [
+            "서",
+            "瑞"
+          ],
+          [
+            "진",
+            "珍"
+          ],
+          [
+            "은",
+            "銀"
+          ],
+          [
+            "리",
+            "理"
+          ]
+        ]
       },
       {
         "element": "water",
+        "plain": "물",
         "image": "깊이 흐르는 물",
-        "text": "물의 기운은 흐르고 스며드는 힘이에요. 슬기와 유연함을 북돋아요."
+        "text": "물의 기운은 흐르고 스며드는 힘이에요. 슬기와 유연함을 북돋아요.",
+        "letters": [
+          [
+            "하",
+            "河"
+          ],
+          [
+            "윤",
+            "潤"
+          ],
+          [
+            "연",
+            "淵"
+          ],
+          [
+            "태",
+            "泰"
+          ]
+        ]
       }
     ],
     "sources": [
@@ -2954,6 +3870,61 @@ export const NAMING_TABLES: TableDocument[] = [
       {
         "id": "NM-P07",
         "locator": "초록: 현행 작명 오행"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
+    "id": "name-natures",
+    "variant": "default",
+    "title": "타고난 기운마다의 성향과 많고 적을 때의 말",
+    "description": "성향은 일간 오행의 성품을 옛 책에서 가져와 쉬운 말로 풀었다. 많을 때와 없을 때의 말은 오행의 성질을 바탕으로 이 서비스가 썼다.",
+    "rows": [
+      {
+        "element": "wood",
+        "mood": "outward",
+        "nature": "곧게 자라는 나무를 닮아 새로운 일을 시작할 때 힘이 나고, 여린 것을 보살필 줄 아는 성향이에요.",
+        "many": "나무의 기운이 넉넉해서 하고 싶은 일이 많고 앞으로 나아가는 힘이 좋아요. 한 가지를 끝까지 매듭짓는 연습을 더하면 더 빛나요.",
+        "missing": "나무의 기운은 보이지 않아서 처음 발을 떼는 순간에 조금 망설일 수 있어요. 곁에서 등을 살짝 밀어 주면 금세 뻗어 가요."
+      },
+      {
+        "element": "fire",
+        "mood": "outward",
+        "nature": "환하게 타는 불을 닮아 마음을 솔직하게 드러내고, 함께 있는 사람까지 밝게 만드는 성향이에요.",
+        "many": "불의 기운이 넉넉해서 표현이 풍부하고 금세 몰두해요. 잠깐 숨을 고르는 여유를 곁들이면 힘이 오래가요.",
+        "missing": "불의 기운은 보이지 않아서 속마음을 겉으로 꺼내는 데 시간이 걸릴 수 있어요. 작은 칭찬이 큰 불씨가 돼요."
+      },
+      {
+        "element": "earth",
+        "mood": "steady",
+        "nature": "넓은 땅을 닮아 믿음직하고, 여러 사람을 편안하게 품어 주는 성향이에요.",
+        "many": "흙의 기운이 넉넉해서 꾸준하고 듬직해요. 가끔은 낯선 길로도 가 보면 시야가 넓어져요.",
+        "missing": "흙의 기운은 보이지 않아서 한자리에 뿌리내리기까지 시간이 걸릴 수 있어요. 하루의 차례를 정해 두면 마음이 편안해져요."
+      },
+      {
+        "element": "metal",
+        "mood": "inward",
+        "nature": "잘 다듬은 쇠를 닮아 옳고 그름을 또렷이 가리고, 맺고 끊음이 분명한 성향이에요.",
+        "many": "쇠의 기운이 넉넉해서 야무지고 판단이 빨라요. 부드러운 말 한마디를 보태면 곁에 사람이 더 모여요.",
+        "missing": "쇠의 기운은 보이지 않아서 거절하거나 마무리하는 일을 미룰 수 있어요. 작은 일부터 끝맺는 버릇이 힘이 돼요."
+      },
+      {
+        "element": "water",
+        "mood": "inward",
+        "nature": "깊이 흐르는 물을 닮아 생각이 깊고, 어떤 자리에도 유연하게 어우러지는 성향이에요.",
+        "many": "물의 기운이 넉넉해서 생각이 깊고 눈치가 빨라요. 떠오른 생각을 하나씩 해 보면 고민이 가벼워져요.",
+        "missing": "물의 기운은 보이지 않아서 잠시 멈춰 쉬는 일을 잊기 쉬워요. 조용히 혼자 있는 시간이 힘을 채워 줘요."
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D29",
+        "locator": "卷一 「論五行」: 木者其性仁 · 火者其性禮 · 惟土主信 · 金者其性義 · 水者其性智"
+      },
+      {
+        "id": "CM-D06",
+        "locator": "卷一 五行의 성질"
       }
     ],
     "references": []

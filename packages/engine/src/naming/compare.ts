@@ -22,6 +22,8 @@ import {
 /** 이름을 견줄 내 사주 */
 export interface NameOwner {
   readonly dayElement: FiveElement;
+  /** 여덟 글자(시각을 모르면 여섯)의 오행마다의 글자 수 */
+  readonly counts: Readonly<Record<FiveElement, number>>;
   readonly eokbu: EokbuJudgment;
 }
 
@@ -35,7 +37,7 @@ export interface NameComparison {
   readonly needed: FiveElement | null;
   /** 경계(중화) 사주의 잠정 용신인지 */
   readonly provisional: boolean;
-  /** 글자마다 내 용신을 채우는 등급. 견주지 않으면 빈 배열 */
+  /** 이름 글자마다 용신을 채우는 등급. 성은 고를 수 없어 이름이 있으면 뺀다. 견주지 않으면 빈 배열 */
   readonly grades: readonly NeededElementGrade[];
 }
 
@@ -54,11 +56,15 @@ function neededPartOf(
   };
 }
 
-/** 이름과 내 사주를 견준다. 사주가 없으면(null) 소리만 본다. 한글이 아닌 글자가 있으면 null */
+/**
+ * 이름과 내 사주를 견준다. 사주가 없으면(null) 소리만 본다. 한글이 아닌 글자가 있으면 null.
+ * surnameLength를 주면 필요한 기운은 성 다음의 글자에서만 찾는다
+ */
 export function compareName(
   name: string,
   owner: NameOwner | null,
   variant: SoundElementVariant = DEFAULT_SOUND_ELEMENT_VARIANT,
+  surnameLength = 0,
 ): NameComparison | null {
   const sounds = nameSoundsOf(name, variant);
   if (sounds === null) return null;
@@ -66,7 +72,7 @@ export function compareName(
     variant,
     sounds,
     relations: soundRelationsOf(sounds),
-    ...neededPartOf(owner, sounds),
+    ...neededPartOf(owner, sounds.slice(surnameLength)),
   };
 }
 

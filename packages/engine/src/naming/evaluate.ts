@@ -1,5 +1,5 @@
 /**
- * 이름의 종합 (T11.6, FR-NM-10): 소리·필요한 기운·홀소리·81수·획수 음양·삼원오행을 한 점수로 모은다.
+ * 이름의 종합 (T11.6·T11.9, FR-NM-10·13): 소리·사주·부모·홀소리·81수·획수 음양·삼원오행을 한 점수로 모은다.
  * 무엇을 보는지는 널리 쓰는 작명법을 모았고, 무게와 셈법은 이 서비스가 정한 기준이다 (화면의 참고 칸에 적는다).
  */
 import type {
@@ -12,6 +12,14 @@ import type {
 import { fortuneScoreOf, MAX_SCORE, type FortuneScore } from '../fortune/score';
 import { neededElementGradeOf } from '../gunghap/needed-element';
 import { compareName, type NameComparison, type NameOwner } from './compare';
+import {
+  nameBalanceOf,
+  nameFamilyOf,
+  type NameBalance,
+  type NameFamily,
+  type NamePeople,
+  type NameTraits,
+} from './people';
 import { nameVowelToneOf } from './letters';
 import {
   hasMixedParity,
@@ -24,12 +32,14 @@ import { soundRelationOf, type SoundRelation } from './sounds';
 
 /** 점수에 넣는 갈래와 무게. 다 있으면 100이고, 없는 갈래는 빼고 다시 나눈다 */
 export const NAME_WEIGHTS = {
-  sound: 25,
+  sound: 20,
   need: 25,
-  tone: 10,
-  numbers: 25,
+  balance: 10,
+  family: 10,
+  tone: 5,
+  numbers: 20,
   parity: 5,
-  three: 10,
+  three: 5,
 } as const;
 export type NameScorePart = keyof typeof NAME_WEIGHTS;
 
@@ -76,6 +86,10 @@ export interface NameEvaluation {
   readonly need: NeededElementGrade | null;
   /** 그 기운을 한자가 채웠는지 */
   readonly isNeedFromHanja: boolean;
+  /** 사주에 고르게 보태는지. 사주가 없으면 null */
+  readonly balance: NameBalance | null;
+  /** 부모와의 어울림. 부모를 넣지 않았으면 null */
+  readonly family: NameFamily | null;
   readonly parts: NameScoreParts;
   readonly result: FortuneScore;
 }
@@ -135,32 +149,52 @@ export function nameScoreOf(parts: NameScoreParts): FortuneScore {
   return fortuneScoreOf((earned / total) * MAX_SCORE);
 }
 
-/** 이름의 종합. 사주가 없으면(owner가 null) 필요한 기운을 빼고 셈한다. 한글이 아닌 글자가 있거나 이름이 비었으면 null */
+/** 고른 한자의 획수로 본 네 시기의 수 */
+function periodsOf(
+  letters: NameSubject['letters'],
+  rows: readonly NameNumberRow[],
+): readonly PeriodNumber[] {
+  if (letters === null) return [];
+  const strokesOf = (items: readonly NameLetter[]) => items.map((letter) => letter.strokes);
+  return periodNumbersOf(
+    { surname: strokesOf(letters.surname), given: strokesOf(letters.given) },
+    rows,
+  );
+}
+
+/** 사람들과 견줘 얻은 것 */
+function peopleParts(people: NamePeople, traits: NameTraits) {
+  const { owner } = people;
+  return {
+    balance: owner === null ? null : nameBalanceOf(owner, traits),
+    family: nameFamilyOf(people, traits),
+  };
+}
+
+/** 이름의 종합. 넣지 않은 사람은 빼고 셈한다. 한글이 아닌 글자가 있거나 이름이 비었으면 null */
 export function evaluateName(
   subject: NameSubject,
-  owner: NameOwner | null,
+  people: NamePeople,
   rows: readonly NameNumberRow[],
   variant?: SoundElementVariant,
 ): NameEvaluation | null {
-  const comparison = compareName(`${subject.surname}${subject.given}`, owner, variant);
-  if (comparison === null || subject.given === '') return null;
-  const { letters } = subject;
-  const periods =
-    letters === null
-      ? []
-      : periodNumbersOf(
-          {
-            surname: letters.surname.map((letter) => letter.strokes),
-            given: letters.given.map((letter) => letter.strokes),
-          },
-          rows,
-        );
-  const { need, isNeedFromHanja } = needOf(comparison, subject, owner);
+  const { surname, given, letters } = subject;
+  const comparison = compareName(`${surname}${given}`, people.owner, variant, surname.length);
+  if (comparison === null || given === '') return null;
+  const periods = periodsOf(letters, rows);
+  const { need, isNeedFromHanja } = needOf(comparison, subject, people.owner);
+  const { balance, family } = peopleParts(people, {
+    sounds: comparison.sounds.slice(surname.length),
+    hanja: letters?.given.map((letter) => letter.element) ?? [],
+  });
   const parts: NameScoreParts = {
     sound: relationRate(comparison.sounds.map((sound) => sound.element)),
     ...(need === null ? {} : { need: NEED_RATES[need] }),
-    tone: nameVowelToneOf(subject.given) === 'mixed' ? BALANCED_RATE : LEANING_RATE,
+    ...(balance === null ? {} : { balance: balance.rate }),
+    ...(typeof family?.rate === 'number' ? { family: family.rate } : {}),
+    tone: nameVowelToneOf(given) === 'mixed' ? BALANCED_RATE : LEANING_RATE,
     ...strokeParts(subject, periods),
   };
-  return { comparison, periods, need, isNeedFromHanja, parts, result: nameScoreOf(parts) };
+  const result = nameScoreOf(parts);
+  return { comparison, periods, need, isNeedFromHanja, balance, family, parts, result };
 }
