@@ -6,6 +6,7 @@
  */
 import type { RuleCard } from '@yeoksul/knowledge';
 
+import { FEATURES } from '../../../lib/feature-flags';
 import { REFINE_FAILURE_STATUS, type RefineFailure } from '../../refine/contract';
 import { refineConfigOf, type RefineConfig, type RefineLogger } from '../../refine/server/handler';
 import { clientKeyOf, type RateLimiter } from '../../refine/server/rate-limit';
@@ -25,10 +26,17 @@ import { parseChatBody } from './request';
 /** 상담 켜기 환경 변수 (AI 다듬기 켜기 YEOKSUL_AI_ENABLED와 키도 있어야 켜진다) */
 export const CHAT_ENV_ENABLED = 'YEOKSUL_CHAT_ENABLED';
 
-/** 환경 변수에서 설정을 읽는다. 모델은 다듬기와 같다 (T8.1 P3) */
-export function chatConfigOf(env: Readonly<Record<string, string | undefined>>): RefineConfig {
+/**
+ * 환경 변수에서 설정을 읽는다. 모델은 다듬기와 같다 (T8.1 P3).
+ * 상담을 숨겨 둔 동안(FEATURES.chat)에는 환경 변수가 켜져 있어도 꺼진 것으로 본다 (T17.4)
+ */
+export function chatConfigOf(
+  env: Readonly<Record<string, string | undefined>>,
+  visible = FEATURES.chat,
+): RefineConfig {
   const refine = refineConfigOf(env);
-  return { enabled: refine.enabled && env[CHAT_ENV_ENABLED] === 'true', model: refine.model };
+  const enabled = visible && refine.enabled && env[CHAT_ENV_ENABLED] === 'true';
+  return { enabled, model: refine.model };
 }
 
 /** 처리에 끼우는 의존성 */

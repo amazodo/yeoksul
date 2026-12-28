@@ -2,6 +2,7 @@
  * AI 상담 서버 경로 (T8.8, ADR-0005, FR-CHAT-01~05). 처리 내용은 features/chat/server/handler.ts.
  * 키는 서버 환경 변수 ANTHROPIC_API_KEY에만 있고 브라우저로 가지 않는다 (NFR-PRIV-05).
  * YEOKSUL_AI_ENABLED와 YEOKSUL_CHAT_ENABLED가 둘 다 'true'여야 켜진다.
+ * 지금은 lib/feature-flags.ts에서 숨겨 두어 늘 '꺼짐'으로 답한다 (T17.4).
  */
 import Anthropic from '@anthropic-ai/sdk';
 import { listRuleCards } from '@yeoksul/knowledge/rules';

@@ -116,7 +116,7 @@
 | 기능 | 설명 | 버전 |
 | --- | --- | --- |
 | 사주 분석 | 만세력 변환 → 원국 분석 → 용신 도출 → 대운·세운 → 종합 해석 | **v1** |
-| AI 상담 | 자연어 질문에 지식 베이스 근거를 인용하여 답변 | v1 후반 |
+| AI 상담 | 자연어 질문에 지식 베이스 근거를 인용하여 답변. 2026-12-29부터 숨김 ([T17.4](docs/tasks/T17.4-hide-chat.md)) | v1 후반 |
 | 궁합 | 두 사람의 사주(및 이름) 관계 분석 | v2 |
 | 이름 분석 | 성명학 5대 이론별 분석 + 사주와의 조화도 종합 평가 | v2 |
 | 작명·개명 추천 | 사주 용신 기반으로 인명용 한자 조합 추천 및 근거 제시 | v2 |
@@ -274,7 +274,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
   - `YEOKSUL_AI_MODEL`: 선택, 기본 `claude-opus-5-6`
   - `NEXT_PUBLIC_` 접두사는 쓰지 않는다 (브라우저로 가지 않게).
   - 공개 주소(Vercel)는 2026-12-27부터 켰다. 요청 수는 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청)과 Console 월 한도 $10으로 막는다 ([T8.6](docs/tasks/T8.6-ai-operations.md)).
-  - `YEOKSUL_CHAT_ENABLED=true`: AI 상담(T8.8) 켜기. 위 둘도 있어야 켜진다. 결과 화면은 빌드 때 읽으므로 바꾸면 다시 배포한다. 공개 주소는 2026-12-27에 켰다. 켜는 차례는 [T8.9](docs/tasks/T8.9-chat-measure.md#공개-주소에서-켜기-사용자)에 있다.
+  - `YEOKSUL_CHAT_ENABLED=true`: AI 상담(T8.8) 켜기. 위 둘도 있어야 켜진다. **지금은 코드에서 숨겨 두어 이 값이 있어도 꺼져 있다** ([T17.4](docs/tasks/T17.4-hide-chat.md)). 결과 화면은 빌드 때 읽으므로 바꾸면 다시 배포한다. 공개 주소는 2026-12-27에 켰다. 켜는 차례는 [T8.9](docs/tasks/T8.9-chat-measure.md#공개-주소에서-켜기-사용자)에 있다.
   - e2e는 다듬기·상담 요청을 기본으로 막아 실제 Claude를 부르지 않는다 (`apps/web/e2e/fixtures.ts`). 배포 주소 점검은 상담을 켰을 때만 `E2E_CHAT=true`로 상담 시험을 돈다.
 
 ## 8. 디렉터리 구조
@@ -454,6 +454,7 @@ yeoksul/
 - [x] T17.1 칸마다 보는 법, 근거 숨김 — 강약과 용신을 쉬운 말 네 줄로 ([기록](docs/tasks/T17.1-section-guides.md))
 - [x] T17.2 오늘의 운과 이번 달의 운 — 들어온 간지를 내 사주와 견준 풀이와 해 볼 일 ([기록](docs/tasks/T17.2-today-month-luck.md))
 - [x] T17.3 풀이 내려받기 — 위와 아래의 단추, 각자의 AI에 올리는 글 파일 ([기록](docs/tasks/T17.3-save-text.md))
+- [x] T17.4 AI 상담 숨김 — 코드는 남기고 스위치 하나로 되살림 ([기록](docs/tasks/T17.4-hide-chat.md))
 
 ### 확정된 결정 사항
 

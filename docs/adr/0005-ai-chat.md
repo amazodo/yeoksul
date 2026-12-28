@@ -1,6 +1,6 @@
 # ADR-0005 AI 상담 설계 (맥락·답 형식·근거 인용·검사·개인정보)
 
-- 상태: 채택
+- 상태: 채택. 2026-12-29부터 화면에서 숨김, 코드는 유지 ([T17.4](../tasks/T17.4-hide-chat.md))
 - 날짜: 2026-12-27
 - 관련: [T8.7](../tasks/T8.7-chat-design.md), [T8.8 서버·화면](../tasks/T8.8-chat.md), [T8.1 P3](../tasks/T8.1-v1.1-decisions.md)(Opus 5.6, 한 대화 5질문, 이 사주에 대한 질문만, 상담 공개 때 월 $20), [T5.7 AI 다듬기](../tasks/T5.7-ai-refine.md), [T8.6 운영 기반](../tasks/T8.6-ai-operations.md), PRD FR-CHAT-01~05·NFR-PRIV-03~05
 - 코드: `apps/web/src/features/chat/` (`contract.ts`, `question.ts`, `context.ts`, `sample-questions.ts`, `server/check.ts`, `server/prompt.ts`, T8.8의 `server/request.ts`·`claude.ts`·`handler.ts`, `conversation.ts`·`use-chat.ts`·`client.ts`), 화면 `components/saju/chat-section.tsx`

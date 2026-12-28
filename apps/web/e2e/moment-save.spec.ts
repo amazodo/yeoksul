@@ -1,11 +1,14 @@
 /**
- * 오늘의 운과 이번 달의 운(T17.2), 풀이 내려받기(T17.3).
+ * 오늘의 운과 이번 달의 운(T17.2), 풀이 내려받기(T17.3), 숨겨 둔 AI 상담(T17.4).
  * 파일의 묶음과 차례는 단위 시험(saju-text.test.ts)이 보고, 여기서는 화면의 글과 파일이 같은지,
  * 입력값이 파일·복사한 글에 없는지, 서버에 아무것도 보내지 않는지를 본다.
  */
 import { readFile } from 'node:fs/promises';
 
 import type { Download, Page } from '@playwright/test';
+
+import { CHAT_PATH } from '../src/features/chat/contract';
+import { FEATURES } from '../src/lib/feature-flags';
 
 import { expect, test } from './fixtures';
 import { openResult, switchMode } from './helpers';
@@ -110,4 +113,17 @@ test('글 복사하기: 클립보드에 같은 글을 넣는다. 막히면 내�
   });
   await copy.click();
   await expect(section.locator('[data-save-done="blocked"]')).toBeVisible();
+});
+
+test('숨겨 둔 AI 상담: 결과 화면에 칸과 바로가기가 없고, 서버도 꺼짐으로 답한다 (T17.4)', async ({
+  page,
+  request,
+}) => {
+  test.skip(FEATURES.chat, 'AI 상담을 다시 보이게 했다 (chat.spec.ts가 본다)');
+  await openResult(page);
+  await expect(page.locator('[data-chat]')).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'AI 상담' })).toHaveCount(0);
+  await expect(page.locator('body')).not.toContainText('상담을');
+  const response = await request.post(CHAT_PATH, { data: {} });
+  expect(await response.json()).toEqual({ ok: false, reason: 'disabled' });
 });

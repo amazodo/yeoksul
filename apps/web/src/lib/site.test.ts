@@ -6,7 +6,14 @@ import { readFileSync } from 'node:fs';
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
-import { DISCLAIMER_TEXT, PRIVACY_TEXT, SERVICE_VERSION, SUPPORTED_BROWSERS_TEXT } from './site';
+import { FEATURES } from './feature-flags';
+import {
+  DISCLAIMER_TEXT,
+  PRIVACY_TEXT,
+  privacyTextOf,
+  SERVICE_VERSION,
+  SUPPORTED_BROWSERS_TEXT,
+} from './site';
 
 /** package.json의 version 읽기 */
 function packageVersion(relativePath: string): unknown {
@@ -21,7 +28,12 @@ describe('서비스 안내 (T7.8)', () => {
   });
 
   it('바닥글 안내는 표현 검사를 통과한다 (경고 포함)', () => {
-    const sentences = [DISCLAIMER_TEXT, PRIVACY_TEXT, SUPPORTED_BROWSERS_TEXT];
+    const sentences = [
+      DISCLAIMER_TEXT,
+      privacyTextOf(true),
+      privacyTextOf(false),
+      SUPPORTED_BROWSERS_TEXT,
+    ];
     expect(sentences.flatMap((sentence) => checkSentence(sentence, 'user'))).toEqual([]);
   });
 
@@ -30,9 +42,14 @@ describe('서비스 안내 (T7.8)', () => {
     expect(PRIVACY_TEXT).toContain('이용 통계도 모으지 않습니다');
     // AI 다듬기에는 풀이 문장만 보낸다 (NFR-PRIV-03, T8.6)
     expect(PRIVACY_TEXT).toContain('풀이 문장만 AI');
-    // AI 상담은 여덟 글자 같은 계산 결과도 보낸다 (ADR-0005 맥락)
-    expect(PRIVACY_TEXT).toContain('사주 여덟 글자 같은 계산 결과를 보냅니다');
     // AI 제공사의 보관 기간 (Anthropic 안내, 2026-12-27 확인)
     expect(PRIVACY_TEXT).toContain('최대 30일 보관한 뒤 지웁니다');
+  });
+
+  it('AI 상담이 보내는 것은 상담을 보일 때만 적는다 (ADR-0005, T17.4)', () => {
+    const sends = '사주 여덟 글자 같은 계산 결과를 보냅니다';
+    expect(privacyTextOf(true)).toContain(sends);
+    expect(privacyTextOf(false)).not.toContain('상담');
+    expect(PRIVACY_TEXT.includes(sends)).toBe(FEATURES.chat);
   });
 });

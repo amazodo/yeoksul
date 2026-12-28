@@ -3,6 +3,8 @@
  * 머리글·문서 제목·메타 정보가 이 값을 함께 쓴다.
  */
 
+import { FEATURES } from './feature-flags';
+
 /** 화면에 보이는 서비스 이름 */
 export const SERVICE_NAME = '코도사';
 
@@ -18,11 +20,24 @@ export const SERVICE_VERSION = '1.1.0';
 
 /**
  * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다.
- * AI 다듬기에는 풀이 문장만, AI 상담에는 질문·대화·풀이 문장·계산 결과를 보낸다 (둘 다 공개 주소에 켬).
+ * AI 다듬기에는 풀이 문장만, AI 상담에는 질문·대화·풀이 문장·계산 결과를 보낸다.
+ * 상담은 숨겨 두어 그 문장도 보이지 않는다 (T17.4, lib/feature-flags.ts).
  * 보관 기간은 Anthropic 안내를 따른다: https://privacy.claude.com/en/articles/7996866 (2026-12-27 확인)
  */
-export const PRIVACY_TEXT =
-  '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다. 풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다. AI 상담에서는 질문과 대화, 풀이 문장, 사주 여덟 글자 같은 계산 결과를 보냅니다. Anthropic은 받은 글과 답을 최대 30일 보관한 뒤 지웁니다(안전 검사에 걸리거나 법에 따라 필요하면 더 오래 보관합니다). 이용 통계도 모으지 않습니다.';
+export function privacyTextOf(chatVisible: boolean): string {
+  return [
+    '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다.',
+    '풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다.',
+    ...(chatVisible
+      ? ['AI 상담에서는 질문과 대화, 풀이 문장, 사주 여덟 글자 같은 계산 결과를 보냅니다.']
+      : []),
+    'Anthropic은 받은 글과 답을 최대 30일 보관한 뒤 지웁니다(안전 검사에 걸리거나 법에 따라 필요하면 더 오래 보관합니다).',
+    '이용 통계도 모으지 않습니다.',
+  ].join(' ');
+}
+
+/** 바닥글의 개인정보 안내 */
+export const PRIVACY_TEXT = privacyTextOf(FEATURES.chat);
 
 /** 지원 브라우저 (NFR-WEB-07) */
 export const SUPPORTED_BROWSERS_TEXT =

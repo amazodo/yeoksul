@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { CHAT_LIMITS, CHAT_PATH, type ChatRequest } from '../contract';
 
 import type { ChatCall } from './claude';
+import { FEATURES } from '../../../lib/feature-flags';
 import { chatConfigOf, handleChat, type ChatDeps } from './handler';
 import type { ChatOutput } from './prompt';
 import { createRateLimiter } from '../../refine/server/rate-limit';
@@ -133,10 +134,16 @@ describe('AI 상담 서버 처리 (T8.8)', () => {
 
   it('켜기: 다듬기 켜기·키·상담 켜기가 모두 있어야 한다', () => {
     const on = { YEOKSUL_AI_ENABLED: 'true', ANTHROPIC_API_KEY: 'k', YEOKSUL_CHAT_ENABLED: 'true' };
-    expect(chatConfigOf(on).enabled).toBe(true);
-    expect(chatConfigOf({ ...on, YEOKSUL_CHAT_ENABLED: undefined }).enabled).toBe(false);
-    expect(chatConfigOf({ ...on, YEOKSUL_AI_ENABLED: 'false' }).enabled).toBe(false);
-    expect(chatConfigOf({ ...on, ANTHROPIC_API_KEY: '' }).enabled).toBe(false);
-    expect(chatConfigOf(on).model).toBe('claude-opus-5-6');
+    expect(chatConfigOf(on, true).enabled).toBe(true);
+    expect(chatConfigOf({ ...on, YEOKSUL_CHAT_ENABLED: undefined }, true).enabled).toBe(false);
+    expect(chatConfigOf({ ...on, YEOKSUL_AI_ENABLED: 'false' }, true).enabled).toBe(false);
+    expect(chatConfigOf({ ...on, ANTHROPIC_API_KEY: '' }, true).enabled).toBe(false);
+    expect(chatConfigOf(on, true).model).toBe('claude-opus-5-6');
+  });
+
+  it('숨겨 둔 동안에는 환경 변수가 모두 켜져 있어도 꺼진 것으로 답한다 (T17.4)', () => {
+    const on = { YEOKSUL_AI_ENABLED: 'true', ANTHROPIC_API_KEY: 'k', YEOKSUL_CHAT_ENABLED: 'true' };
+    expect(chatConfigOf(on, false).enabled).toBe(false);
+    expect(chatConfigOf(on).enabled).toBe(FEATURES.chat);
   });
 });

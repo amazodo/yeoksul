@@ -17,7 +17,10 @@ import { CHAT_FAILURE_TEXT } from '../src/features/chat/conversation';
 import { CHAT_ON, expect, test } from './fixtures';
 import { openResult, switchMode } from './helpers';
 
-test.skip(!CHAT_ON, '이 배포 주소는 AI 상담을 켜지 않았다 (E2E_CHAT=true로 켠다)');
+test.skip(
+  !CHAT_ON,
+  'AI 상담을 숨겨 두었거나(feature-flags.ts), 이 배포 주소가 켜지 않았다 (E2E_CHAT=true)',
+);
 
 /** 360px 폭 (모바일 기준, NFR-WEB-02) */
 const MOBILE = { width: 360, height: 800 };

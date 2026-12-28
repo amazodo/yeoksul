@@ -8,15 +8,17 @@ import { test as base } from '@playwright/test';
 
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_FAILURE_STATUS, REFINE_PATH } from '../src/features/refine/contract';
+import { FEATURES } from '../src/lib/feature-flags';
 
 /** 기본 AI 응답: 꺼짐 (다듬기는 규칙 원문, 상담은 쓸 수 없다는 안내, FR-INT-05) */
 const DISABLED = { ok: false, reason: 'disabled' } as const;
 
 /**
- * 결과 화면에 AI 상담 칸이 있는지: 로컬 e2e 서버는 켜고(playwright.config.ts), 배포 주소는 켰을 때만
- * E2E_CHAT=true로 알린다 (T8.9 전에는 배포 주소에서 꺼 둔다)
+ * 결과 화면에 AI 상담 칸이 있는지: 화면에서 숨겨 두면(FEATURES.chat, T17.4) 어디서나 없다. 보일 때는
+ * 로컬 e2e 서버는 켜고(playwright.config.ts), 배포 주소는 켰을 때만 E2E_CHAT=true로 알린다
  */
-export const CHAT_ON = process.env.E2E_BASE_URL === undefined || process.env.E2E_CHAT === 'true';
+export const CHAT_ON =
+  FEATURES.chat && (process.env.E2E_BASE_URL === undefined || process.env.E2E_CHAT === 'true');
 
 export const test = base.extend<{ blockAi: undefined }>({
   blockAi: [

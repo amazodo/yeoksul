@@ -14,6 +14,7 @@ import { type Locator, type Page, type Request } from '@playwright/test';
 
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_PATH } from '../src/features/refine/contract';
+import { FEATURES } from '../src/lib/feature-flags';
 import { SERVICE_VERSION } from '../src/lib/site';
 
 import { CHAT_ON, expect, test } from './fixtures';
@@ -289,7 +290,7 @@ test('공유 이미지: 넣기를 고르면 그린 글에 입력값이 있다 (�
 test('AI 상담: 질문 요청 본문·주소·저장소에 입력값이 없고, 질문·답은 저장하지 않는다 (T8.8, NFR-PRIV-03)', async ({
   page,
 }) => {
-  test.skip(!CHAT_ON, '이 배포 주소는 AI 상담을 켜지 않았다');
+  test.skip(!CHAT_ON, 'AI 상담을 숨겨 두었거나 이 배포 주소가 켜지 않았다');
   const traffic = recordTraffic(page);
   await stubRefine(page);
   const bodies: string[] = [];
@@ -628,7 +629,9 @@ test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 
   await expect(footer).toContainText('서버로 보내거나 저장하지 않습니다');
   await expect(footer).toContainText('이용 통계도 모으지 않습니다');
   await expect(footer).toContainText('풀이 문장만 AI(Anthropic Claude)에 보냅니다');
-  await expect(footer).toContainText('사주 여덟 글자 같은 계산 결과를 보냅니다');
+  // AI 상담이 보내는 것은 상담을 보일 때만 적는다 (T17.4)
+  const chatText = '사주 여덟 글자 같은 계산 결과를 보냅니다';
+  await expect(footer.getByText(chatText)).toHaveCount(FEATURES.chat ? 1 : 0);
   await expect(footer).toContainText('최대 30일 보관한 뒤 지웁니다');
   await expect(footer).toContainText('삼성 인터넷');
   await expect(footer).toContainText(`코도사 v${SERVICE_VERSION}`);
