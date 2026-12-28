@@ -14,6 +14,40 @@ export const LINE_COUNT = 6;
 export const LINE_POSITIONS = ['first', 'second', 'third', 'fourth', 'fifth', 'top'] as const;
 export type LinePosition = (typeof LINE_POSITIONS)[number];
 
+/** 글이 놓인 자리: 괘사, 아래에서 위로 여섯 효사, 건괘와 곤괘에만 있는 用九·用六 */
+export const ICHING_PLACES = ['whole', ...LINE_POSITIONS, 'all'] as const;
+export type IchingPlace = (typeof ICHING_PLACES)[number];
+
+/** 괘사와 효사에 나오는 길흉의 말 (iching-signs 표의 차례) */
+export const ICHING_SIGN_WORDS = [
+  '元吉',
+  '大吉',
+  '吉',
+  '無不利',
+  '元亨',
+  '亨',
+  '利',
+  '無咎',
+  '悔亡',
+  '無悔',
+  '勿恤',
+  '無眚',
+  '悔',
+  '吝',
+  '厲',
+  '災',
+  '眚',
+  '不利',
+  '終亂',
+  '凶',
+  '無攸利',
+] as const;
+export type IchingSignWord = (typeof ICHING_SIGN_WORDS)[number];
+
+/** 길흉의 말의 갈래. great 아주 좋음, good 좋음, smooth 통하고 이로움, clear 허물 없음, care 조심, bad 어그러짐 */
+export const ICHING_SIGN_KINDS = ['great', 'good', 'smooth', 'clear', 'care', 'bad'] as const;
+export type IchingSignKind = (typeof ICHING_SIGN_KINDS)[number];
+
 /** 주역 사실 값 (엔진의 ichingFacts가 채운다) */
 export type IchingFacts = Readonly<
   Record<'iching.hexagram' | 'iching.changes', number> &

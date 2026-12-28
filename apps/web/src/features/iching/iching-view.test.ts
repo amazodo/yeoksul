@@ -10,8 +10,9 @@ import {
   changedLinesOf,
   hexagramTitle,
   ICHING_CAUTION,
-  ichingEvidenceOf,
   ichingReadingOf,
+  ichingReferenceOf,
+  ichingScoreOf,
   lineLabel,
   REPEAT_NOTE,
 } from './iching-view';
@@ -47,8 +48,8 @@ describe('얻은 괘', () => {
       true,
       true,
     ]);
-    const reading = ichingReadingOf(cast, 'easy');
-    expect(ichingEvidenceOf(reading).map((card) => card.id)).toEqual([
+    const reading = ichingReadingOf(cast);
+    expect(ichingReferenceOf(cast, reading).cards.map((card) => card.id)).toEqual([
       'iching-read-few',
       'iching-hexagram-01',
       'iching-line-first',
@@ -56,7 +57,25 @@ describe('얻은 괘', () => {
     ]);
   });
 
+  it('읽을 글과 셈한 내역을 화면의 말로 적는다', () => {
+    const { result, texts, parts } = ichingScoreOf(castOf([1, 3, 1, 1, 1, 1]));
+    expect([result.score, result.grade]).toEqual([70, 'good']);
+    expect(texts).toHaveLength(1);
+    expect(texts[0]?.label).toBe('처음 나온 괘 · 아래에서 둘째 줄의 글');
+    expect(parts[0]).toBe(
+      '처음 나온 괘 · 아래에서 둘째 줄의 글 「見龍在田，利見大人」: 이(利) 이로움 → 70점',
+    );
+    // 길흉의 말이 없는 글은 우리가 정했다고 밝힌다
+    const plain = ichingScoreOf(castOf([3, 1, 1, 1, 1, 1]));
+    expect(plain.parts[0]).toContain('이 서비스가 정했어요');
+  });
+
   it('화면 안내 문장에 금지 표현이 없다', () => {
-    for (const text of [ICHING_CAUTION, REPEAT_NOTE]) expect(checkSentence(text)).toEqual([]);
+    const cast = castOf([3, 0, 1, 1, 1, 1]);
+    const { basis, parts, notes } = ichingReferenceOf(cast, ichingReadingOf(cast));
+    const texts = [ICHING_CAUTION, REPEAT_NOTE, basis ?? '', ...parts];
+    for (const text of [...texts, ...notes.map((note) => note.text)]) {
+      expect(checkSentence(text), text).toEqual([]);
+    }
   });
 });

@@ -32,6 +32,7 @@
     "reference:collect:timezone": "tsx scripts/reference/collect-timezone.ts",
     "reference:collect:timezone-world": "tsx scripts/reference/collect-timezone-world.ts",
     "reference:collect:places": "tsx scripts/reference/collect-kr-places.ts",
+    "reference:extract:iching": "tsx scripts/reference/extract-iching-text.ts",
     "reference:extract:name-hanja": "tsx scripts/reference/extract-name-hanja.ts",
     "solar-terms:generate": "tsx scripts/generate-solar-term-table.ts --write",
     "solar-terms:check": "tsx scripts/generate-solar-term-table.ts",

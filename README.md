@@ -432,7 +432,7 @@ yeoksul/
 - [x] T11.1~T11.4 이름 풀이 — 한글 이름의 첫소리 오행을 읽고 필요한 기운과 견줌 ([계획](docs/proposal-naming.md), [기록](docs/tasks/T11.4-naming-screen.md))
 - [x] T11.5~T11.7 이름 종합 풀이 — 한자의 뜻과 81수리, 점수, 바람마다의 이름 추천 ([한자](docs/tasks/T11.5-hanja-name.md), [점수](docs/tasks/T11.6-name-score.md), [추천](docs/tasks/T11.7-name-candidates.md))
 - [x] T12.1~T12.4 주역 점 — 동전 셋을 여섯 번 던져 얻은 괘를 『주역』의 글로 읽음. 생년월일을 쓰지 않음 ([계획](docs/proposal-iching.md), [기록](docs/tasks/T12.4-iching-screen.md))
-- [ ] T12.5 효사 풀이 — 보류. 원문 파일을 내려받을 허락이 필요함
+- [x] T12.5 효사 풀이와 점수 — 384효의 풀이, 글에 나온 길흉의 말로 셈한 점수 ([기록](docs/tasks/T12.5-iching-lines.md))
 - [x] T13.1~T13.4 날 고르기 — 혼인·이사·개업·계약·먼 길에 옛 택일 책이 좋다고 본 날과 꺼린 날을 까닭과 함께 보여 줌 ([계획](docs/proposal-daypick.md), [기록](docs/tasks/T13.4-daypick-screen.md))
 - [ ] T13.5 날 고르기 나머지 — 보류. 겹칠 때의 순서, 시각과 방향의 근거를 더 읽어야 함
 - [x] T14.1~T14.4 자미두수 — 음력 생일과 태어난 시로 열두 자리에 별을 놓고 나를 보는 자리를 풀이함 ([계획](docs/proposal-ziwei.md), [기록](docs/tasks/T14.4-ziwei-screen.md))

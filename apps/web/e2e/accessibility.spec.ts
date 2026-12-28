@@ -434,6 +434,9 @@ test('주역 점 화면: 대비·구조·320px 넘침 위반 0건 (던지기 전
   await openIching(page);
   const before = await problemsOf(page);
   await enterThrows(page, [3, 0, 1, 2, 1, 2]);
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
   const easy = await problemsOf(page);
   await switchMode(page, '전문가 모드');
   const expert = await problemsOf(page);

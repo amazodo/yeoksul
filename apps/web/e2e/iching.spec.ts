@@ -63,7 +63,8 @@ test('직접 던진 동전: 첫 번째가 맨 아래 줄이고, 변한 수에 �
   await page.evaluate(() => {
     for (const details of document.querySelectorAll('details')) details.open = true;
   });
-  expect(await page.locator('main').innerText()).not.toMatch(/\d+\s?점(?!\s?보기)|\d+%|대길|대흉/);
+  await expect(page.locator('[data-fortune-score]')).toContainText(/\d+점/);
+  await expect(page.locator('[data-score-basis]')).toContainText('이 서비스가 정한 기준');
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
@@ -71,7 +72,11 @@ test('전문가 모드는 원문과 카드 ID를 보이고, 새로 고치면 결
   await openIching(page);
   await enterThrows(page, [0, 0, 0, 0, 0, 0]);
   await switchMode(page, '전문가 모드');
-  await expect(page.locator('[data-iching-point="iching-hexagram-02"]')).toContainText(
+  await page.locator('[data-reference] summary').click();
+  await expect(page.locator('[data-iching-point="iching-hexagram-02"]')).not.toContainText(
+    '利牝馬之貞',
+  );
+  await expect(page.locator('[data-evidence-card="iching-hexagram-02"]')).toContainText(
     '利牝馬之貞',
   );
   await expect(page.locator('[data-evidence-card="iching-read-all-heaven-earth"]')).toBeVisible();

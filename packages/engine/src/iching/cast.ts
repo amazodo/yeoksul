@@ -77,8 +77,12 @@ export function hexagramOf(yangs: readonly boolean[], tables: IchingTables): Hex
   return found;
 }
 
+/** 여섯 효가 모두 변해도 처음 괘의 글(用九·用六)로 읽는 마지막 괘 (건 1, 곤 2) */
+export const LAST_ALL_TEXT_HEXAGRAM = 2;
+
 /** 변하는 효의 수 → 중심으로 읽을 괘 */
-function focusOf(changes: number): IchingFocus {
+function focusOf(changes: number, original: number): IchingFocus {
+  if (changes === LINE_COUNT && original <= LAST_ALL_TEXT_HEXAGRAM) return 'original';
   if (changes <= MAX_ORIGINAL_CHANGES) return 'original';
   return changes === BOTH_CHANGES ? 'both' : 'changed';
 }
@@ -100,7 +104,7 @@ export function castHexagram(heads: readonly number[], tables: IchingTables): Ca
     original,
     changed: changes === 0 ? null : changed,
     changes,
-    focus: focusOf(changes),
+    focus: focusOf(changes, original.number),
   };
 }
 

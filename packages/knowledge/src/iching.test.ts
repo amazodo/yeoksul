@@ -1,8 +1,11 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
-import { checkRuleCardExpressions, EXPRESSION_RULES } from './expression';
+import { checkRuleCardExpressions, checkSentence, EXPRESSION_RULES } from './expression';
 import { getIchingRows, listIchingCards } from './iching';
 import { listRuleCards } from './rules';
+import { ICHING_PLACES, ICHING_SIGN_WORDS, LINE_POSITIONS } from './schema/iching-facts';
 
 const CARDS = listIchingCards();
 /** 괘 풀이 카드 */
@@ -48,5 +51,59 @@ describe('주역 점 카드 (T12.3)', () => {
         /\d+점|대길|대흉|흉한|불길/,
       );
     }
+  });
+});
+
+/** 원문에서 뽑은 글 (data/reference/iching-text) */
+const SOURCE_URL = new URL('../../../data/reference/iching-text/texts.csv', import.meta.url);
+
+describe('괘사와 효사 (T12.5)', () => {
+  const texts = getIchingRows('iching-texts');
+  const source = new Map<string, { text: string; signs: string }>(
+    readFileSync(SOURCE_URL, 'utf8')
+      .trim()
+      .split('\n')
+      .slice(1)
+      .map((line) => {
+        const [hexagram = '', place = '', text = '', signs = ''] = line.split(',');
+        return [`${hexagram} ${place}`, { text, signs }] as const;
+      }),
+  );
+
+  it('괘마다 괘사와 여섯 효사, 건괘와 곤괘에는 用九·用六이 더 있다', () => {
+    const places = (hexagram: number) =>
+      texts.filter((row) => row.hexagram === hexagram).map((row) => row.place);
+    for (const { number } of getIchingRows('hexagrams')) {
+      expect(places(number)).toEqual(
+        number <= 2 ? [...ICHING_PLACES] : ['whole', ...LINE_POSITIONS],
+      );
+    }
+    expect(texts).toHaveLength(source.size);
+  });
+
+  it('인용은 원문의 한 대목이고 15자까지이며, 길흉의 말은 원문에서 뽑은 것과 같다', () => {
+    for (const { hexagram, place, quote, signs, tone } of texts) {
+      const key = `${String(hexagram)} ${place}`;
+      expect(source.get(key)?.text, key).toContain(quote);
+      expect(quote.length, key).toBeLessThanOrEqual(MAX_QUOTE_LENGTH);
+      expect(source.get(key)?.signs, key).toBe(signs.join(' '));
+      // 길흉의 말이 없는 글에만 우리가 갈래를 붙인다
+      expect(tone === undefined, key).toBe(signs.length > 0);
+    }
+  });
+
+  it('효마다 되풀이되지 않는 쉬운 문장이 있고, 한자와 금지 표현이 없다', () => {
+    const lines = texts.filter((row) => row.place !== 'whole');
+    const sentences = lines.map((row) => row.easy ?? '');
+    expect(new Set(sentences).size).toBe(lines.length);
+    for (const sentence of sentences) {
+      expect(sentence).toMatch(/[가-힣]\.$/);
+      expect(sentence).not.toMatch(/[\u4e00-\u9fff]|\d+점|대흉|흉한|불길/);
+      expect(checkSentence(sentence), sentence).toEqual([]);
+    }
+  });
+
+  it('길흉의 말 스물하나에 이름과 뜻이 있다', () => {
+    expect(getIchingRows('iching-signs').map((row) => row.word)).toEqual([...ICHING_SIGN_WORDS]);
   });
 });

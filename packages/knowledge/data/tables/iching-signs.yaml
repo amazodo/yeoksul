@@ -1,0 +1,29 @@
+# 길흉의 말 — 괘사와 효사에 나오는 말과 갈래 (T12.5)
+kind: table
+id: iching-signs
+title: 길흉의 말
+description: '「繫辭上」은 吉凶을 얻고 잃음의 꼴, 悔吝을 작은 흠, 無咎를 허물을 잘 고침이라고 한다. 여섯 갈래로 나눈 것과 亨·利를 좋은 쪽에 둔 것은 이 서비스가 정한 것이다.'
+sources:
+  - { id: DV-D39, locator: '「繫辭上」 吉凶者 · 悔吝者 · 無咎者' }
+rows:
+  - { word: 元吉, korean: 원길, meaning: '아주 좋음', kind: great }
+  - { word: 大吉, korean: 대길, meaning: '크게 좋음', kind: great }
+  - { word: 吉, korean: 길, meaning: '좋음', kind: good }
+  - { word: 無不利, korean: 무불리, meaning: '이롭지 않은 것이 없음', kind: good }
+  - { word: 元亨, korean: 원형, meaning: '크게 통함', kind: good }
+  - { word: 亨, korean: 형, meaning: '통함', kind: smooth }
+  - { word: 利, korean: 이, meaning: '이로움', kind: smooth }
+  - { word: 無咎, korean: 무구, meaning: '허물 없음', kind: clear }
+  - { word: 悔亡, korean: 회망, meaning: '뉘우침이 사라짐', kind: clear }
+  - { word: 無悔, korean: 무회, meaning: '뉘우칠 일 없음', kind: clear }
+  - { word: 勿恤, korean: 물휼, meaning: '걱정하지 않아도 됨', kind: clear }
+  - { word: 無眚, korean: 무생, meaning: '탈 없음', kind: clear }
+  - { word: 悔, korean: 회, meaning: '뉘우침', kind: care }
+  - { word: 吝, korean: 인, meaning: '아쉬움', kind: care }
+  - { word: 厲, korean: 려, meaning: '아슬아슬함', kind: care }
+  - { word: 災, korean: 재, meaning: '어려움', kind: care }
+  - { word: 眚, korean: 생, meaning: '탈', kind: care }
+  - { word: 不利, korean: 불리, meaning: '이롭지 않음', kind: care }
+  - { word: 終亂, korean: 종란, meaning: '끝이 어수선함', kind: care }
+  - { word: 凶, korean: 흉, meaning: '어그러짐', kind: bad }
+  - { word: 無攸利, korean: 무유리, meaning: '이로울 것이 없음', kind: bad }

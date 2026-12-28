@@ -1,12 +1,15 @@
 import type { Cast, IchingFocus, IchingPoint, IchingReading } from '@yeoksul/engine';
 import type { HexagramRow } from '@yeoksul/knowledge';
 
-import { EvidenceList } from '@/components/saju/interpretation-topic';
+import { ReferenceSection } from '@/components/fortune/reference-section';
+import { ScoreBox } from '@/components/fortune/score-box';
 import {
   changedLinesOf,
   hexagramTitle,
-  ichingEvidenceOf,
   ichingReadingOf,
+  ichingReferenceOf,
+  ichingScoreOf,
+  type ReadingTextView,
 } from '@/features/iching/iching-view';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -73,6 +76,28 @@ function HexagramSection(props: {
   );
 }
 
+/** 이번에 읽을 글의 풀이 (FR-IC-07). 원문과 길흉의 말은 참고에 적는다 */
+function ReadingTexts({ texts }: { texts: readonly ReadingTextView[] }) {
+  return (
+    <section aria-labelledby="iching-texts-title" className="space-y-3 text-sm leading-relaxed">
+      <h2 id="iching-texts-title" className="text-base font-semibold">
+        이번에 읽을 글
+      </h2>
+      <ul className="space-y-3">
+        {texts.map(({ id, label, isMain, easy }) => (
+          <li key={id} className="space-y-1" data-reading-text={id}>
+            <p className="text-xs font-semibold">
+              {label}
+              {isMain && ' (주로 읽어요)'}
+            </p>
+            <p>{easy ?? '풀이는 그 괘의 칸에 있어요.'}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 /** 읽는 법과 변하는 자리 */
 function ChangesSection(props: { method: readonly IchingPoint[]; lines: readonly IchingPoint[] }) {
   return (
@@ -108,21 +133,25 @@ function CastHexagram(props: {
   );
 }
 
-/** 얻은 괘와 풀이 (FR-IC-03~05) */
-export function IchingResult({ cast, mode }: { cast: Cast; mode: ViewMode }) {
-  const reading = ichingReadingOf(cast, mode);
-  const isExpert = mode === 'expert';
+/** 얻은 괘와 점수, 풀이 (FR-IC-03~08) */
+export function IchingResult({ cast }: { cast: Cast }) {
+  const reading = ichingReadingOf(cast);
+  const { result, texts } = ichingScoreOf(cast);
   return (
     <div className="space-y-6" data-iching-result>
+      <ScoreBox titleId="iching-score-title" title="이번 점의 점수" result={result} />
       <CastHexagram which="original" cast={cast} reading={reading} />
       <ChangesSection method={reading.method} lines={reading.lines} />
+      <ReadingTexts texts={texts} />
       <CastHexagram which="changed" cast={cast} reading={reading} />
-      <details key={mode} className="text-xs" data-evidence open={isExpert}>
-        <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
-        <div className="pt-1.5">
-          <EvidenceList cards={ichingEvidenceOf(reading)} showIds={isExpert} />
-        </div>
-      </details>
     </div>
+  );
+}
+
+/** 맨 아래 참고 칸 */
+export function IchingReference({ cast, mode }: { cast: Cast | null; mode: ViewMode }) {
+  const reading = cast === null ? null : ichingReadingOf(cast);
+  return (
+    <ReferenceSection content={ichingReferenceOf(cast, reading)} showIds={mode === 'expert'} />
   );
 }

@@ -128,7 +128,7 @@ describe('읽기', () => {
     Array.from({ length: LINE_COUNT }, (_item, index) => Math.floor(code / 4 ** index) % 4),
   );
 
-  it('변효 수마다 읽는 괘: 0~2 처음 괘, 3 둘 다, 4~6 바뀐 괘 (「考變占」)', () => {
+  it('변효 수마다 읽는 괘: 0~2 처음 괘, 3 둘 다, 4~6 바뀐 괘, 건·곤의 6은 처음 괘 (「考變占」)', () => {
     const focus = [0, 1, 2, 3, 4, 5, 6].map((count) => {
       const heads = Array.from({ length: LINE_COUNT }, (_, index) => (index < count ? 3 : 1));
       return castHexagram(heads, TABLES).focus;
@@ -140,8 +140,10 @@ describe('읽기', () => {
       'both',
       'changed',
       'changed',
-      'changed',
+      'original',
     ]);
+    const other = castHexagram([3, 0, 3, 0, 3, 0], TABLES);
+    expect([other.changes, other.focus]).toEqual([LINE_COUNT, 'changed']);
   });
 
   it('4,096가지 모두 읽는 법 한 장, 본괘 한 장, 변효 수만큼 자리 카드, 지괘는 변했을 때만. 카드가 모두 쓰인다', () => {
@@ -149,7 +151,7 @@ describe('읽기', () => {
     const pairs = new Set<string>();
     for (const heads of ALL_THROWS) {
       const cast = castHexagram(heads, TABLES);
-      const reading = readIching(CARDS, cast, 'easy');
+      const reading = readIching(CARDS, cast);
       const counts = [
         reading.method.length,
         reading.original.length,
@@ -173,7 +175,7 @@ describe('읽기', () => {
         Array.from({ length: LINE_COUNT }, () => heads),
         TABLES,
       );
-      return readIching(CARDS, cast, 'easy').method[0]?.cardId;
+      return readIching(CARDS, cast).method[0]?.cardId;
     };
     expect([method(3), method(0)]).toEqual([
       'iching-read-all-heaven-earth',

@@ -28,7 +28,12 @@ import {
 } from './rows/sinsal';
 import { dayActivityRowSchema, dayOfficerRowSchema, dayStarRowSchema } from './rows/daypick';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
-import { hexagramRowSchema, trigramRowSchema } from './rows/iching';
+import {
+  hexagramRowSchema,
+  ichingSignRowSchema,
+  ichingTextRowSchema,
+  trigramRowSchema,
+} from './rows/iching';
 import {
   initialSoundElementRowSchema,
   nameNumberRowSchema,
@@ -100,6 +105,8 @@ export const TABLE_ROW_SCHEMAS = {
   'initial-sound-elements': initialSoundElementRowSchema,
   trigrams: trigramRowSchema,
   hexagrams: hexagramRowSchema,
+  'iching-signs': ichingSignRowSchema,
+  'iching-texts': ichingTextRowSchema,
   'day-officers': dayOfficerRowSchema,
   'day-stars': dayStarRowSchema,
   'day-activities': dayActivityRowSchema,
@@ -140,8 +147,13 @@ export const JUDGMENT_TABLE_IDS = [
 
 export type JudgmentTableId = (typeof JUDGMENT_TABLE_IDS)[number];
 
-/** 주역 표 (T12.1). 주역 점 화면에서만 쓰므로 '@yeoksul/knowledge/iching'의 getIchingRows로 읽는다 */
-export const ICHING_TABLE_IDS = ['trigrams', 'hexagrams'] as const satisfies readonly TableId[];
+/** 주역 표 (T12.1·T12.5). 주역 점 화면에서만 쓰므로 '@yeoksul/knowledge/iching'의 getIchingRows로 읽는다 */
+export const ICHING_TABLE_IDS = [
+  'trigrams',
+  'hexagrams',
+  'iching-signs',
+  'iching-texts',
+] as const satisfies readonly TableId[];
 
 export type IchingTableId = (typeof ICHING_TABLE_IDS)[number];
 

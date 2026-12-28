@@ -1,11 +1,11 @@
 /**
- * 주역 점 읽기 (T12.3, FR-IC-03~05): 얻은 괘에 맞는 카드를 고른다. 길흉 점수는 내지 않는다.
+ * 주역 점 읽기 (T12.3, FR-IC-03~05): 얻은 괘에 맞는 카드를 고른다. 읽을 효사와 점수는 texts.ts에 있다.
  * 카드는 '@yeoksul/knowledge/iching'에서 받아 넘긴다 (엔진은 카드 문장을 싣지 않는다).
  */
 import { LINE_POSITIONS, type IchingFacts, type RuleCard } from '@yeoksul/knowledge';
 
 import { conditionHolds } from '../chart/rule-match';
-import { readingText, type InterpretationMode } from '../interpret/assemble';
+import { readingText } from '../interpret/assemble';
 import type { Cast, IchingFocus } from './cast';
 
 /** 풀이 한 점 */
@@ -47,12 +47,8 @@ export function ichingFacts(cast: Cast, hexagram: number): IchingFacts {
   } as IchingFacts;
 }
 
-/** 얻은 괘의 풀이 */
-export function readIching(
-  cards: readonly RuleCard[],
-  cast: Cast,
-  mode: InterpretationMode,
-): IchingReading {
+/** 얻은 괘의 풀이. 근거 문장은 화면의 참고 칸에서 카드로 보인다 */
+export function readIching(cards: readonly RuleCard[], cast: Cast): IchingReading {
   const pick = (tag: IchingTag, hexagram: number): IchingPoint[] => {
     const facts = ichingFacts(cast, hexagram);
     return cards
@@ -60,7 +56,7 @@ export function readIching(
       .map((card) => ({
         cardId: card.id,
         title: card.title,
-        text: readingText(card, mode),
+        text: readingText(card, 'easy'),
         remedy: card.then.remedy ?? null,
       }));
   };
