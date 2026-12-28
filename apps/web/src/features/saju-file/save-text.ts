@@ -23,12 +23,45 @@ export function saveTextFile(name: string, text: string): void {
   }, URL_KEEP_MS);
 }
 
-/** 글을 복사한다. 브라우저가 막으면 false */
+/**
+ * 앱 안의 브라우저 표시: 카카오톡, 안드로이드 웹뷰(wv), 네이버, 인스타그램, 페이스북, 라인.
+ * 이런 곳은 기기 안에서 만든 파일(blob 주소)을 저장하지 못한다. 카카오톡은 받기를 시작한다고 한 뒤
+ * '지원하지 않는 파일 형식'이라고 한다 (2026-12-29 사용자 제보, devtalk.kakao.com/t/topic/146696)
+ */
+const IN_APP_BROWSER = /KAKAOTALK|; wv\)|NAVER\(inapp|Instagram|FBA[NV]|\bLine\//i;
+
+/** 파일을 저장할 수 있는 브라우저인지. 앱 안의 브라우저면 false */
+export function canSaveFile(userAgent: string = navigator.userAgent): boolean {
+  return !IN_APP_BROWSER.test(userAgent);
+}
+
+/** 옛 방식의 복사. 앱 안의 브라우저는 새 방식(clipboard)을 막기도 한다 */
+function copyByCommand(text: string): boolean {
+  const focused = document.activeElement;
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.readOnly = true;
+  area.className = 'fixed top-0 left-0 opacity-0';
+  document.body.append(area);
+  area.select();
+  try {
+    // 대신할 것이 없는 곳을 위한 마지막 방법이라 옛 기능을 쓴다
+    // eslint-disable-next-line @typescript-eslint/no-deprecated
+    return document.execCommand('copy');
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+    if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+  }
+}
+
+/** 글을 복사한다. 새 방식이 막히면 옛 방식으로 한 번 더 하고, 둘 다 막히면 false */
 export async function copyText(text: string): Promise<boolean> {
   try {
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    return false;
+    return copyByCommand(text);
   }
 }

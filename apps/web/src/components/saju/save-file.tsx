@@ -6,76 +6,98 @@ import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import type { SajuTextSource } from '@/features/saju-file/saju-text-parts';
 import { sajuFileNameOf, sajuTextOf } from '@/features/saju-file/saju-text';
-import { copyText, saveTextFile } from '@/features/saju-file/save-text';
+import { canSaveFile, copyText, saveTextFile } from '@/features/saju-file/save-text';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
 
 import { SectionGuide } from './section-guide';
 
 /** 단추를 누른 뒤의 안내 */
 const DONE_TEXTS = {
-  saved:
-    "파일을 저장했어요. 카카오톡 같은 앱 안에서 열어 저장되지 않으면, 맨 아래의 '글 복사하기'를 쓰세요.",
+  saved: "내려받기를 시작했어요. 파일이 보이지 않으면 맨 아래의 '글 복사하기'를 쓰세요.",
   copied: '글을 복사했어요. 쓰는 AI의 대화창에 붙여 넣으세요.',
-  blocked: '브라우저가 복사를 막았어요. 내려받기를 써 주세요.',
+  blocked: '복사가 막혀 있어 글을 아래에 펼쳤어요. 글 상자를 눌러 모두 선택한 뒤 복사하세요.',
 } as const;
 type Done = keyof typeof DONE_TEXTS;
 
-/** 누른 뒤의 안내 (화면 낭독기도 읽는다) */
-function DoneNote({ done }: { done: Done | null }) {
+/** 펼친 글 상자의 줄 수 */
+const TEXT_ROWS = 8;
+
+/** 내려받기와 복사하기, 누른 뒤의 상태 */
+function useSave(source: SajuTextSource) {
+  const [done, setDone] = useState<Done | null>(null);
+  const save = () => {
+    saveTextFile(sajuFileNameOf(source), sajuTextOf(source));
+    setDone('saved');
+  };
+  const copy = async () => {
+    setDone((await copyText(sajuTextOf(source))) ? 'copied' : 'blocked');
+  };
+  return { done, save, copy };
+}
+
+/** 누른 뒤의 안내 (화면 낭독기도 읽는다). 복사가 막히면 글을 펼쳐 직접 복사하게 한다 */
+function DoneNote({ done, source }: { done: Done | null; source: SajuTextSource }) {
   return (
-    <p role="status" className="text-sm empty:hidden" data-save-done={done ?? undefined}>
-      {done === null ? '' : DONE_TEXTS[done]}
-    </p>
+    <>
+      <p role="status" className="text-sm empty:hidden" data-save-done={done ?? undefined}>
+        {done === null ? '' : DONE_TEXTS[done]}
+      </p>
+      {done === 'blocked' && (
+        <textarea
+          readOnly
+          aria-label="풀이 글"
+          rows={TEXT_ROWS}
+          value={sajuTextOf(source)}
+          onClick={(event) => {
+            event.currentTarget.select();
+          }}
+          className="w-full rounded-md border bg-background p-3 text-base text-foreground"
+        />
+      )}
+    </>
   );
 }
 
-/** 지금 화면의 풀이를 파일로 저장한다 */
-function save(source: SajuTextSource): Done {
-  saveTextFile(sajuFileNameOf(source), sajuTextOf(source));
-  return 'saved';
-}
-
-/** 화면 머리의 내려받기 단추 (T17.3) */
+/** 화면 머리의 단추 (T17.3). 파일을 저장하지 못하는 앱 안에서는 글을 복사한다 */
 export function SaveAtTop({ source }: { source: SajuTextSource }) {
-  const [done, setDone] = useState<Done | null>(null);
+  const { done, save, copy } = useSave(source);
+  const savable = canSaveFile();
   return (
     <div className="space-y-2 pt-1" data-save="top">
       <Button
         type="button"
         className="border border-gold bg-transparent text-band-foreground hover:bg-band-raised"
-        onClick={() => {
-          setDone(save(source));
-        }}
+        onClick={savable ? save : () => void copy()}
       >
-        풀이 내려받기
+        {savable ? '풀이 내려받기' : '풀이 글 복사하기'}
       </Button>
-      <DoneNote done={done} />
+      <DoneNote done={done} source={source} />
     </div>
   );
 }
 
-/** 파일로 내려받기와 글 복사하기 단추, 누른 뒤의 안내 */
+/** 파일로 내려받기와 글 복사하기 단추. 앱 안에서는 복사하기만 둔다 */
 function SaveActions({ source }: { source: SajuTextSource }) {
-  const [done, setDone] = useState<Done | null>(null);
-  const copy = async () => {
-    setDone((await copyText(sajuTextOf(source))) ? 'copied' : 'blocked');
-  };
+  const { done, save, copy } = useSave(source);
+  const savable = canSaveFile();
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        <Button
-          type="button"
-          onClick={() => {
-            setDone(save(source));
-          }}
-        >
-          파일로 내려받기
-        </Button>
-        <Button type="button" variant="outline" onClick={() => void copy()}>
+        {savable && (
+          <Button type="button" onClick={save}>
+            파일로 내려받기
+          </Button>
+        )}
+        <Button type="button" variant={savable ? 'outline' : 'default'} onClick={() => void copy()}>
           글 복사하기
         </Button>
       </div>
-      <DoneNote done={done} />
+      <DoneNote done={done} source={source} />
+      {!savable && (
+        <p className="text-sm text-muted-foreground" data-in-app>
+          파일로 받으려면 크롬이나 사파리에서 열어 주세요. 생년월일시는 다시 넣어야 해요.
+        </p>
+      )}
     </>
   );
 }

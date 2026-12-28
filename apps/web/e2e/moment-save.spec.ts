@@ -75,7 +75,7 @@ test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면�
   page.on('request', (request) => requests.push(request.url()));
   const top = await downloadBy(page, 'top', '풀이 내려받기');
   expect(top.suggestedFilename()).toBe('kodosa-saju-20261229.txt');
-  await expect(page.locator('[data-save="top"] [role="status"]')).toContainText('저장했어요');
+  await expect(page.locator('[data-save="top"] [role="status"]')).toContainText('시작했어요');
   const bottom = await downloadBy(page, 'bottom', '파일로 내려받기');
   const text = await textOf(top);
   expect(await textOf(bottom)).toBe(text);
@@ -88,31 +88,88 @@ test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면�
   expect(requests.filter((url) => !url.startsWith('blob:'))).toEqual([]);
 });
 
-test('글 복사하기: 클립보드에 같은 글을 넣는다. 막히면 내려받으라고 알린다', async ({ page }) => {
-  await page.addInitScript(() => {
-    const state = window as unknown as { copied: string | null; blocked: boolean };
-    state.copied = null;
-    state.blocked = false;
+/** 화면이 옆으로 넘친 만큼 */
+function pageOverflow(page: Page): Promise<number> {
+  return page.evaluate(
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+  );
+}
+
+/** 복사를 흉내 낸다: 새 방식(modern)과 옛 방식(legacy)을 따로 막을 수 있다 */
+async function mockCopy(page: Page, allowed: { modern: boolean; legacy: boolean }) {
+  await page.addInitScript((initial) => {
+    const state = Object.assign(window, { copied: '', allowed: initial });
     const writeText = (text: string) => {
-      if (state.blocked) return Promise.reject(new Error('막힘'));
+      if (!state.allowed.modern) return Promise.reject(new Error('막힘'));
       state.copied = text;
       return Promise.resolve();
     };
     Object.defineProperty(navigator, 'clipboard', { value: { writeText } });
-  });
+    const execCommand = () => {
+      if (!state.allowed.legacy) return false;
+      const area = document.activeElement as HTMLTextAreaElement;
+      state.copied = area.value.slice(area.selectionStart, area.selectionEnd);
+      return true;
+    };
+    Object.defineProperty(document, 'execCommand', { value: execCommand });
+  }, allowed);
+}
+
+/** 흉내 낸 복사로 들어간 글 */
+function copiedOf(page: Page): Promise<string> {
+  return page.evaluate(() => (window as unknown as { copied: string }).copied);
+}
+
+test('글 복사하기: 클립보드에 같은 글을 넣는다. 둘 다 막히면 글을 펼쳐 직접 복사하게 한다', async ({
+  page,
+}) => {
+  await mockCopy(page, { modern: true, legacy: false });
   await openResult(page);
   const section = page.locator('[data-save="bottom"]');
   const copy = section.getByRole('button', { name: '글 복사하기' });
   await copy.click();
   await expect(section.locator('[data-save-done="copied"]')).toBeVisible();
-  const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+  const copied = await copiedOf(page);
   expect(copied).toContain('[AI에게 주는 부탁]');
   expect(copied).not.toMatch(INPUT_VALUES);
   await page.evaluate(() => {
-    (window as unknown as { blocked: boolean }).blocked = true;
+    (window as unknown as { allowed: { modern: boolean } }).allowed.modern = false;
   });
   await copy.click();
   await expect(section.locator('[data-save-done="blocked"]')).toBeVisible();
+  const opened = section.getByRole('textbox', { name: '풀이 글' });
+  await expect(opened).toHaveValue(copied);
+  await opened.click();
+  const selected = await opened.evaluate((area: HTMLTextAreaElement) => area.selectionEnd);
+  expect(selected).toBe(copied.length);
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});
+
+test.describe('카카오톡 안에서 연 화면', () => {
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (Linux; Android 15; SM-S921N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.0 (INAPP)',
+  });
+
+  test('되지 않는 내려받기 대신 위아래 모두 글 복사하기를 두고, 새 방식이 막히면 옛 방식으로 복사한다', async ({
+    page,
+  }) => {
+    await mockCopy(page, { modern: false, legacy: true });
+    await openResult(page);
+    await expect(page.getByRole('button', { name: /내려받기/ })).toHaveCount(0);
+    const top = page.locator('[data-save="top"]');
+    await top.getByRole('button', { name: '풀이 글 복사하기' }).click();
+    await expect(top.locator('[data-save-done="copied"]')).toBeVisible();
+    const copied = await copiedOf(page);
+    expect(copied).toContain('[AI에게 주는 부탁]');
+    expect(copied).not.toMatch(INPUT_VALUES);
+    const bottom = page.locator('[data-save="bottom"]');
+    await expect(bottom.locator('[data-in-app]')).toContainText('크롬이나 사파리에서');
+    await bottom.getByRole('button', { name: '글 복사하기' }).click();
+    await expect(bottom.locator('[data-save-done="copied"]')).toBeVisible();
+    expect(await copiedOf(page)).toBe(copied);
+    expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  });
 });
 
 test('숨겨 둔 AI 상담: 결과 화면에 칸과 바로가기가 없고, 서버도 꺼짐으로 답한다 (T17.4)', async ({
