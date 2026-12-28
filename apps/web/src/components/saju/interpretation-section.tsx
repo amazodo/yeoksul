@@ -3,6 +3,7 @@
 import type { BirthInput, CalculationResult, UtcInstant } from '@yeoksul/engine';
 import { useMemo } from 'react';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { withPickedYear } from '@/features/refine/display';
 import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
 import { interpretationOf } from '@/features/saju/interpretation-view';
@@ -19,18 +20,6 @@ const INTRO: Readonly<Record<ViewMode, string>> = {
   easy: "규칙 카드로 풀이한 문장이에요. '옛 책'은 『자평진전』·『적천수』 같은 명리 고전이고, '필요한 기운'은 용신·희신, '꺼리는 기운'은 기신·구신이에요('강약과 용신' 칸). 문단마다 '근거 보기'에서 근거 카드와 옛 책 자료를 볼 수 있어요.",
   expert: '규칙 카드 원문 요약입니다. 문장마다 근거 카드 ID와 자료 ID를 붙였습니다.',
 };
-
-/** 칸 제목과 모드별 머리말 */
-function SectionHead({ mode }: { mode: ViewMode }) {
-  return (
-    <div className="space-y-1">
-      <h2 id="interpretation-title" className="font-semibold">
-        주제별 풀이
-      </h2>
-      <p className="text-xs text-muted-foreground">{INTRO[mode]}</p>
-    </div>
-  );
-}
 
 /** 주제별 풀이 칸의 입력: 계산 결과와 결과 화면이 함께 쓰는 운 시점 (T6.2) */
 interface SectionProps {
@@ -77,16 +66,22 @@ export function InterpretationSection(props: SectionProps) {
   const { topics: shown, state } = useShownTopics(props);
   if (shown.length === 0) return null;
   return (
-    <section aria-labelledby="interpretation-title" className="space-y-3" data-refine={state}>
-      <SectionHead mode={mode} />
-      {shown.map((topic) => (
-        <InterpretationTopic
-          key={`${topic.topic}-${String(topic.year)}`}
-          topic={topic}
-          mode={mode}
-          currentYear={currentYear}
-        />
-      ))}
-    </section>
+    <ScreenSection
+      titleId="interpretation-title"
+      title="주제별 풀이"
+      note={INTRO[mode]}
+      data-refine={state}
+    >
+      <div className="space-y-7 md:space-y-9">
+        {shown.map((topic) => (
+          <InterpretationTopic
+            key={`${topic.topic}-${String(topic.year)}`}
+            topic={topic}
+            mode={mode}
+            currentYear={currentYear}
+          />
+        ))}
+      </div>
+    </ScreenSection>
   );
 }

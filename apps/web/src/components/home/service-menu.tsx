@@ -1,4 +1,5 @@
 import { MENU_HEADING } from '@/lib/display-text';
+import { cn } from '@/lib/utils';
 
 import { ServiceCell, type ServiceCellProps } from './service-cell';
 import { HexagramPlate, HousePlate, PairPlate, PalacePlate, SoundPlate } from './service-plates';
@@ -52,6 +53,23 @@ const CELLS: readonly ServiceCellProps[] = [
   },
 ];
 
+/** 겹줄로 두른 메뉴 한 판. 결과 화면은 내 사주를 쓰는 두 칸을 앞에 둔다 (T16.2) */
+export function ServiceGrid(props: { className?: string; linkedFirst?: boolean }) {
+  const { className, linkedFirst = false } = props;
+  const cells = linkedFirst
+    ? [...CELLS.filter((cell) => cell.linked), ...CELLS.filter((cell) => cell.linked !== true)]
+    : CELLS;
+  return (
+    <div className={cn('border-[3px] border-primary p-1', className)}>
+      <ul className="grid grid-cols-[minmax(0,1fr)] gap-px border border-primary bg-primary/30 lg:grid-cols-[repeat(6,minmax(0,1fr))]">
+        {cells.map((cell) => (
+          <ServiceCell key={cell.id} {...cell} anchored={linkedFirst} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /**
  * 첫 화면 메뉴 (T16.1): 옛 책의 네 둘레 겹줄(사주쌍변)로 두른 한 장에 모든 화면을 싣는다.
  */
@@ -64,13 +82,7 @@ export function ServiceMenu() {
       <h2 id="menu-title" className="font-display text-2xl font-bold text-primary md:text-4xl">
         {MENU_HEADING}
       </h2>
-      <div className="mt-4 border-[3px] border-primary p-1 md:mt-6">
-        <ul className="grid grid-cols-[minmax(0,1fr)] gap-px border border-primary bg-primary/30 lg:grid-cols-[repeat(6,minmax(0,1fr))]">
-          {CELLS.map((cell) => (
-            <ServiceCell key={cell.id} {...cell} />
-          ))}
-        </ul>
-      </div>
+      <ServiceGrid className="mt-4 md:mt-6" />
     </section>
   );
 }

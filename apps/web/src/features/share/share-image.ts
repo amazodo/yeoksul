@@ -76,7 +76,12 @@ export function browserTheme(): ShareTheme {
     cell: elementColors(''),
     bar: elementColors('-strong'),
   };
-  const fonts = { sans: getComputedStyle(document.body).fontFamily, hanja: cssVar('--font-hanja') };
+  const hanja = cssVar('--font-hanja');
+  const fonts = {
+    sans: getComputedStyle(document.body).fontFamily,
+    hanja,
+    ganji: `${cssVar('--font-noto-serif-display')}, ${hanja}`,
+  };
   return { palette, fonts };
 }
 
@@ -115,16 +120,16 @@ function wait(ms: number): Promise<void> {
 }
 
 /**
- * 한자 웹폰트의 필요한 조각만 받는다 (unicode-range 조각, NFR-WEB-03).
- * 기본 한자 글꼴(Noto Serif KR)로 간지만 받는다. 글 전체나 목록 전체(--font-hanja)를 넘기면
- * 화면에서 쓰지 않은 한글·TC·오행 한자 조각을 받는다 (22건 → 13건 → 3건, T6.3 측정).
- * 화면의 원국표가 같은 간지를 이미 보여서 보통은 받을 것이 없다. 받지 못하거나 오래 걸려도
+ * 글자 칸의 간지를 그릴 글꼴을 기다린다 (NFR-WEB-03).
+ * 간지 22자가 다 든 제목 한자 파일 하나만 받는다 (T16.2). 글 전체나 목록 전체(--font-hanja)를 넘기면
+ * 화면에서 쓰지 않은 한글·TC·오행 한자 조각을 받는다 (T6.3 측정).
+ * 화면의 원국표가 같은 파일을 이미 써서 보통은 받을 것이 없다. 받지 못하거나 오래 걸려도
  * 이미지는 만든다 (휴대폰 망이 끊기거나 느릴 때, 이미 받은 글꼴과 기기 글꼴로 그린다)
  */
 async function loadFonts(hanja: string): Promise<void> {
-  const family = firstFamily(cssVar('--font-noto-serif-kr'));
+  const family = firstFamily(cssVar('--font-noto-serif-display'));
   const loading = (async () => {
-    if (hanja !== '' && family !== '') await document.fonts.load(`400 120px ${family}`, hanja);
+    if (hanja !== '' && family !== '') await document.fonts.load(`700 120px ${family}`, hanja);
     await document.fonts.ready;
   })().catch(() => undefined);
   await Promise.race([loading, wait(FONT_WAIT_MS)]);

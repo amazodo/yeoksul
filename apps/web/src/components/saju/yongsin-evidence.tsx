@@ -22,7 +22,7 @@ function EvidenceItem({
   sources: string;
 }) {
   return (
-    <li className="space-y-1 rounded-lg border bg-card p-3">
+    <li className="space-y-1 py-3">
       <p className="text-sm font-semibold">{webfontText(title)}</p>
       <p className="text-sm leading-relaxed">{webfontText(body)}</p>
       {quote !== undefined && (
@@ -114,7 +114,7 @@ export function EvidenceList({ report }: { report: YongsinReport }) {
   const { johu } = report.judgment.yongsin;
   const card = report.relationCard;
   return (
-    <ul className="space-y-2 pt-2" aria-label="강약·용신 근거">
+    <ul className="mt-2 divide-y border-y" aria-label="강약·용신 근거">
       <EvidenceItem
         title="강약 셈법"
         body={STRENGTH_METHOD_TEXT}

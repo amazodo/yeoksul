@@ -4,6 +4,7 @@ import { analyzeChart, type BirthInput, type CalculationResult } from '@yeoksul/
 import { getSchoolProfile } from '@yeoksul/knowledge';
 import { useEffect, useRef, useState, type SyntheticEvent } from 'react';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import { chatContextOf } from '@/features/chat/context';
 import {
@@ -30,13 +31,10 @@ import { EvidenceList } from './interpretation-topic';
 /** 질문 칸 id */
 const QUESTION_ID = 'chat-question';
 
-/** 칸 제목과 안내: 무엇으로 답하는지, 무엇을 보내는지 (NFR-PRIV-03), 면책 */
+/** 안내: 무엇으로 답하는지, 무엇을 보내는지 (NFR-PRIV-03), 면책 */
 function ChatHead() {
   return (
-    <div className="space-y-1">
-      <h2 id="chat-title" className="font-semibold">
-        AI 상담
-      </h2>
+    <div className="space-y-1.5">
       <p className="text-xs leading-relaxed text-muted-foreground">
         위 풀이에 대해 물어보면 AI가 이 화면의 풀이와 근거로만 답해요. 사주를 새로 계산하지 않고, 답
         문장마다 근거를 붙여요. 재미로 참고하고, 몸·법률·돈이 걸린 일은 전문가와 상담하세요.
@@ -289,10 +287,12 @@ export function ChatSection({ input, result, mode, timeline }: ChatSectionProps)
     return chatContextOf(year === null ? source : { ...source, year });
   });
   return (
-    <section aria-labelledby="chat-title" className="space-y-3" data-chat>
-      <ChatHead />
-      <ChatLog chat={chat} mode={mode} />
-      <ChatForm chat={chat} />
-    </section>
+    <ScreenSection titleId="chat-title" title="AI 상담" data-chat>
+      <div className="space-y-4">
+        <ChatHead />
+        <ChatLog chat={chat} mode={mode} />
+        <ChatForm chat={chat} />
+      </div>
+    </ScreenSection>
   );
 }

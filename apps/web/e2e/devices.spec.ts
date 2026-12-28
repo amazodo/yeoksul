@@ -53,19 +53,25 @@ async function smallestInputFontPx(page: Page): Promise<number> {
   );
 }
 
-/** 원국표 한자가 Noto Serif 웹폰트로 그려지는지: 글꼴을 받아 두고 상태를 본다 */
+/** 원국표 한자가 제목 한자 웹폰트(노토 세리프 700, T16.2)로 그려지는지: 글꼴을 받아 두고 상태를 본다 */
 async function hanjaFontLoaded(page: Page): Promise<boolean> {
   return page.evaluate(async () => {
-    const glyph = document.querySelector('table td span.font-hanja');
+    const glyph = document.querySelector('table td span.font-display');
     if (glyph === null) return false;
-    const family = getComputedStyle(glyph).fontFamily;
-    const text = glyph.textContent;
-    await document.fonts.load(`30px ${family}`, text);
-    await document.fonts.ready;
-    const loaded = [...document.fonts].some(
-      (face) => face.family.includes('Noto Serif KR') && face.status === 'loaded',
+    const { fontFamily, fontWeight } = getComputedStyle(glyph);
+    const variable = getComputedStyle(document.documentElement).getPropertyValue(
+      '--font-noto-serif-display',
     );
-    return loaded && document.fonts.check(`30px ${family}`, text);
+    const plain = (name: string) => name.replaceAll(/['"]/g, '').trim();
+    const hanjaFamily = plain(variable.split(',')[0] ?? '');
+    const isListed = hanjaFamily !== '' && plain(fontFamily).includes(hanjaFamily);
+    await document.fonts.ready;
+    // 받기를 시키지 않고, 화면이 스스로 받은 것만 센다
+    const isLoaded = [...document.fonts].some(
+      (face) => plain(face.family) === hanjaFamily && face.status === 'loaded',
+    );
+    const font = `${fontWeight} 30px "${hanjaFamily}"`;
+    return isListed && isLoaded && document.fonts.check(font, glyph.textContent);
   });
 }
 

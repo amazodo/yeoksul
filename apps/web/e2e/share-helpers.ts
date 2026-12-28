@@ -42,7 +42,13 @@ export async function sharedData(page: Page): Promise<unknown> {
   return page.evaluate(() => (window as unknown as { shared?: unknown }).shared);
 }
 
-/** 이미지를 만들고, 그동안 나간 요청(글꼴 파일 말고)과 글꼴 요청 수를 돌려준다 */
+/**
+ * 화면을 옮긴 뒤 브라우저가 스스로 받는 탭 아이콘. 이미지 만들기와 때가 겹칠 수 있어 뺀다 (T16.2).
+ * 주소 뒤에는 파일 내용으로 만든 값만 붙는다
+ */
+const TAB_ICON = /\/icon\.svg\?[0-9a-f]{16}$/;
+
+/** 이미지를 만들고, 그동안 나간 요청(글꼴 파일과 탭 아이콘 말고)과 글꼴 요청 수를 돌려준다 */
 export async function makeImage(section: Locator) {
   const page = section.page();
   const requests: Request[] = [];
@@ -55,7 +61,10 @@ export async function makeImage(section: Locator) {
     /\/_next\/static\/media\/.+\.woff2$/.test(request.url()),
   );
   const others = requests.filter(
-    (request) => !fonts.includes(request) && !request.url().startsWith('blob:'),
+    (request) =>
+      !fonts.includes(request) &&
+      !request.url().startsWith('blob:') &&
+      !TAB_ICON.test(request.url()),
   );
   return {
     others: others.map((request) => `${request.method()} ${request.url()}`),

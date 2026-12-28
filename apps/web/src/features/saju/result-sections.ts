@@ -3,7 +3,8 @@
  * 쉬운 모드는 읽기 쉬운 풀이(주제별 풀이)를 원국표·오행 바로 다음에 두고, 용어 뜻(원국 풀이)은 뒤로 보낸다.
  * 전문가 모드는 근거가 쌓이는 차례(원국 → 강약·용신 → 원국 풀이 → 주제별 풀이 → 운)를 그대로 둔다.
  * 결과 이미지(T6.3)는 두 모드 모두 풀이 칸들 뒤, 전문가 모드의 계산 과정 앞이다.
- * 궁합(T10.5)과 이름 풀이(T11.4), 자미두수(T14.4), 주역 점(T12.4), 날 고르기(T13.4), 집 살펴보기(T15.3)는 내 풀이를 다 읽은 뒤, 결과 이미지 앞이다. 그 화면으로 가는 단추만 있다.
+ * 원국표와 오행은 맨 위의 펼친 책 두 쪽에 놓인다 (T16.2).
+ * 다른 화면으로 가는 여섯 칸은 내 풀이를 다 읽은 뒤, 결과 이미지 앞의 이어 보기 한 판에 모은다 (T16.2). 내 사주를 쓰는 궁합과 자미두수가 앞이다.
  * AI 상담(T8.8)은 결과 이미지 바로 뒤다: 풀이를 다 읽은 뒤 묻는 칸이라 결과 화면 아래에 둔다.
  */
 import type { ViewMode } from '@/stores/view-mode-store';
@@ -28,12 +29,17 @@ export type ResultSectionId =
   | 'trace';
 
 /** 다른 화면으로 이어지는 칸 */
-const LINKED_SECTION_IDS = ['gunghap', 'naming', 'ziwei', 'iching', 'daypick', 'house'] as const;
+const LINKED_SECTION_IDS = ['gunghap', 'ziwei', 'naming', 'iching', 'daypick', 'house'] as const;
 export type LinkedSectionId = (typeof LINKED_SECTION_IDS)[number];
 
-/** 다른 화면으로 가는 칸인지 */
-export function isLinkedSection(id: ResultSectionId): id is LinkedSectionId {
-  return LINKED_SECTION_IDS.some((linked) => linked === id);
+/** 이어 보기 판의 첫 칸인지 (여기서 여섯 칸을 한꺼번에 그린다) */
+export function isFirstLinked(id: ResultSectionId): boolean {
+  return id === LINKED_SECTION_IDS[0];
+}
+
+/** 맨 위의 두 쪽에 놓이는 칸인지 */
+export function isSpreadSection(id: ResultSectionId): boolean {
+  return id === 'chart' || id === 'elements';
 }
 
 /** 바로가기 한 칸: 이름과 칸 제목의 id */
@@ -54,8 +60,8 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'reading',
     'sinsal',
     'gunghap',
-    'naming',
     'ziwei',
+    'naming',
     'iching',
     'daypick',
     'house',
@@ -71,8 +77,8 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'luck',
     'sinsal',
     'gunghap',
-    'naming',
     'ziwei',
+    'naming',
     'iching',
     'daypick',
     'house',

@@ -3,6 +3,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { ReactNode } from 'react';
 import { FormProvider, useForm } from 'react-hook-form';
 
+import { ScreenBody } from '@/components/layout/screen-band';
 import { Button } from '@/components/ui/button';
 import {
   EMPTY_BIRTH_FORM_VALUES,
@@ -29,8 +30,12 @@ export interface OtherBirthFormProps {
   readonly onSubmit: (entry: BirthFormResult) => void;
   /** 넣기를 그만두는 단추 (없으면 보이지 않는다) */
   readonly cancel?: { readonly label: string; readonly onCancel: () => void } | undefined;
-  /** 머리말 */
+  /** 화면 머리 */
+  readonly band: ReactNode;
+  /** 폼 옆의 안내 */
   readonly children: ReactNode;
+  /** 폼 아래의 다른 단추 */
+  readonly footer?: ReactNode;
 }
 
 /** 처음 값: 고치러 왔으면 앞서 넣은 값, 성별을 정해 두었으면 그 성별 */
@@ -70,12 +75,25 @@ function OtherBirthFields({ sexRule }: { sexRule: SexRule }) {
   );
 }
 
+/** 화면 머리 아래에 안내와 폼을 놓는다. 넓은 화면은 안내를 왼쪽에 둔다 (T16.5) */
+function OtherFormFrame(props: { band: ReactNode; note: ReactNode; children: ReactNode }) {
+  return (
+    <>
+      {props.band}
+      <ScreenBody className="gap-12 space-y-4 md:grid md:grid-cols-[minmax(0,1fr)_26rem] md:space-y-0">
+        <div className="self-start">{props.note}</div>
+        <div className="space-y-4">{props.children}</div>
+      </ScreenBody>
+    </>
+  );
+}
+
 /**
  * 내가 아닌 사람의 사주 입력 (궁합의 상대 T10.5, 이름 풀이의 사람들 T11.9). 시각을 몰라도 된다.
  * 칸의 id가 정해져 있어 한 화면에 폼은 하나만 둔다.
  */
 export function OtherBirthForm(props: OtherBirthFormProps) {
-  const { label, submitLabel, sexRule, entry, onSubmit, cancel, children } = props;
+  const { label, submitLabel, sexRule, entry, onSubmit, cancel } = props;
   const form = useForm<BirthFormValues, unknown, BirthFormResult>({
     resolver: zodResolver(birthFormSchema),
     defaultValues: defaultValuesOf(entry, sexRule),
@@ -83,8 +101,7 @@ export function OtherBirthForm(props: OtherBirthFormProps) {
   const { isSubmitted, errors } = form.formState;
   const submit = form.handleSubmit(onSubmit);
   return (
-    <div className="space-y-4">
-      {children}
+    <OtherFormFrame band={props.band} note={props.children}>
       <FormProvider {...form}>
         <form
           noValidate
@@ -100,6 +117,7 @@ export function OtherBirthForm(props: OtherBirthFormProps) {
         </form>
       </FormProvider>
       {cancel !== undefined && <CancelButton {...cancel} />}
-    </div>
+      {props.footer}
+    </OtherFormFrame>
   );
 }

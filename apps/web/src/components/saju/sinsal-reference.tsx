@@ -1,5 +1,7 @@
 import type { ChartAnalysis } from '@yeoksul/engine';
 
+import { SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
+import { cn } from '@/lib/utils';
 import { extendedSinsalUses, SINGLE_SOURCE_NOTICE, sinsalUses } from '@/features/saju/reading';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -36,7 +38,7 @@ function ExtendedSinsal({ analysis }: { analysis: ChartAnalysis }) {
 function SinsalBody({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMode }) {
   const uses = sinsalUses(analysis);
   return (
-    <div className="space-y-2 pt-2">
+    <div className="space-y-4 pt-4">
       <p className="text-xs leading-relaxed text-muted-foreground">
         신살은 핵심 해석과 분리된 참고 정보입니다. 기본 프로파일은 일간·일지 기준이고 연간·연지
         기준을 함께 보여 줍니다.
@@ -54,10 +56,10 @@ function SinsalBody({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMod
 /** 참고 정보: 신살 1군, 전문가 모드는 2군까지 (FR-CHART-08). 쉬운 모드는 접어 둔다 */
 export function SinsalReference({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMode }) {
   return (
-    <section aria-labelledby="sinsal-title" className="rounded-lg border border-dashed p-3">
+    <section aria-labelledby="sinsal-title" className="border-t border-primary/30 pt-5 md:pt-8">
       <details open={mode === 'expert'}>
         <summary className="cursor-pointer">
-          <h2 id="sinsal-title" className="inline font-semibold">
+          <h2 id="sinsal-title" className={cn(SECTION_TITLE_CLASS, 'inline')}>
             참고 정보: 신살{' '}
             {analysis.sinsal.length > 0 ? `${String(analysis.sinsal.length)}건` : ''}
           </h2>

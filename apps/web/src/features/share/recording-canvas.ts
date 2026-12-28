@@ -58,7 +58,7 @@ export const TEST_THEME: ShareTheme = {
     cell: { wood: 'c1', fire: 'c2', earth: 'c3', metal: 'c4', water: 'c5' },
     bar: { wood: 'b1', fire: 'b2', earth: 'b3', metal: 'b4', water: 'b5' },
   },
-  fonts: { sans: 'sans-test', hanja: 'hanja-test' },
+  fonts: { sans: 'sans-test', hanja: 'hanja-test', ganji: 'ganji-test' },
 };
 
 /** 글줄의 오른쪽 끝 (정렬 기준에 따라) */

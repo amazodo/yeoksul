@@ -1,5 +1,6 @@
 import type { CalculationResult, ChartAnalysis } from '@yeoksul/engine';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { easySummary, yongsinReportOf, type YongsinReport } from '@/features/saju/yongsin-view';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -84,17 +85,16 @@ export function YongsinSection({
 }) {
   const report = yongsinReportOf(result, analysis);
   return (
-    <section aria-labelledby="yongsin-title" className="space-y-3">
-      <h2 id="yongsin-title" className="font-semibold">
-        강약과 용신
-      </h2>
-      <StatusTags report={report} />
-      <p className="text-sm leading-relaxed" data-yongsin-summary>
-        {easySummary(report).join(' ')}
-      </p>
-      {southern && <SouthernNote />}
-      <YongsinDetail report={report} mode={mode} />
-      <AdvisoryNote />
-    </section>
+    <ScreenSection titleId="yongsin-title" title="강약과 용신" wide={mode === 'expert'}>
+      <div className="space-y-3">
+        <StatusTags report={report} />
+        <p className="max-w-2xl text-pretty" data-yongsin-summary>
+          {easySummary(report).join(' ')}
+        </p>
+        {southern && <SouthernNote />}
+        <YongsinDetail report={report} mode={mode} />
+        <AdvisoryNote />
+      </div>
+    </ScreenSection>
   );
 }

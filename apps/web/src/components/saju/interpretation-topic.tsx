@@ -44,7 +44,7 @@ export function ParagraphTerms({ text }: { text: string }) {
   const terms = paragraphTermsOf(text);
   if (terms.length === 0) return null;
   return (
-    <details className="text-xs" data-terms>
+    <details className="text-xs open:basis-full" data-terms>
       <summary className="cursor-pointer text-muted-foreground">
         낱말 풀이 ({terms.length}개)
       </summary>
@@ -67,23 +67,25 @@ function EasyTopic({ topic }: { topic: DisplayTopic }) {
   const text = topic.sentences.map((sentence) => sentence.text).join(' ');
   return (
     <>
-      <p className="text-sm leading-relaxed">{webfontText(text)}</p>
-      <ParagraphTerms text={text} />
-      <details className="text-xs" data-evidence>
-        <summary className="cursor-pointer text-muted-foreground">
-          근거 보기 (카드 {cards.length}장)
-        </summary>
-        <div className="space-y-1.5 pt-1.5">
-          <p className="text-muted-foreground">{sourceNote(topic)}</p>
-          <EvidenceList cards={cards} showIds={false} />
-          {omitted > 0 && (
-            <p className="text-muted-foreground" data-omitted>
-              문장 수를 줄이느라 카드 {omitted}장의 풀이는 뺐어요. 전문가 모드에서 모두 볼 수
-              있어요.
-            </p>
-          )}
-        </div>
-      </details>
+      <p className="text-pretty">{webfontText(text)}</p>
+      <div className="flex flex-wrap gap-x-4 gap-y-1">
+        <ParagraphTerms text={text} />
+        <details className="text-xs open:basis-full" data-evidence>
+          <summary className="cursor-pointer text-muted-foreground">
+            근거 보기 (카드 {cards.length}장)
+          </summary>
+          <div className="space-y-1.5 pt-1.5">
+            <p className="text-muted-foreground">{sourceNote(topic)}</p>
+            <EvidenceList cards={cards} showIds={false} />
+            {omitted > 0 && (
+              <p className="text-muted-foreground" data-omitted>
+                문장 수를 줄이느라 카드 {omitted}장의 풀이는 뺐어요. 전문가 모드에서 모두 볼 수
+                있어요.
+              </p>
+            )}
+          </div>
+        </details>
+      </div>
     </>
   );
 }
@@ -93,7 +95,7 @@ function ExpertTopic({ topic, label }: { topic: DisplayTopic; label: string }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
   return (
     <>
-      <ol className="space-y-1.5 text-sm leading-relaxed" aria-label={`${label} 문장과 근거`}>
+      <ol className="space-y-2" aria-label={`${label} 문장과 근거`}>
         {topic.sentences.map((sentence) => (
           <li key={sentence.text} data-sentence>
             {webfontText(sentence.text)}
@@ -133,11 +135,7 @@ function YearHint() {
 
 /** 맞는 카드가 없는 주제의 안내 (운 문단은 그해 들어오는 기운을 먼저 적는다, T7.5) */
 function EmptyTopicNote({ topic, label }: { topic: DisplayTopic; label: string }) {
-  return (
-    <p className="text-sm text-muted-foreground">
-      {emptyTopicNote(topic.topic, label, topic.year)}
-    </p>
-  );
+  return <p className="text-muted-foreground">{emptyTopicNote(topic.topic, label, topic.year)}</p>;
 }
 
 /**
@@ -158,13 +156,13 @@ export function InterpretationTopic(props: {
   return (
     <article
       aria-labelledby={headingId}
-      className="space-y-1.5"
+      className="space-y-2"
       data-topic={topic.topic}
       data-year={topic.year ?? undefined}
       data-source={topic.source}
       data-empty={empty ? '' : undefined}
     >
-      <h3 id={headingId} className="text-sm font-semibold">
+      <h3 id={headingId} className="text-lg font-semibold">
         {named?.heading ?? topicHeadingOf(topic, currentYear)}
       </h3>
       {empty && <EmptyTopicNote topic={topic} label={topicLabelOf(topic, currentYear)} />}

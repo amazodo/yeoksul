@@ -4,7 +4,13 @@ import type { ReactNode } from 'react';
 import { SiteFooter } from '@/components/layout/site-footer';
 import { SiteHeader } from '@/components/layout/site-header';
 import { ViewModeHydrator } from '@/components/layout/view-mode-hydrator';
-import { hahmletDisplay, notoSerifDisplay, notoSerifKr, notoSerifTc } from '@/lib/fonts';
+import {
+  hahmletDisplay,
+  hahmletSections,
+  notoSerifDisplay,
+  notoSerifKr,
+  notoSerifTc,
+} from '@/lib/fonts';
 import { SERVICE_DESCRIPTION, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
 
 import './globals.css';
@@ -33,7 +39,7 @@ export const viewport: Viewport = {
 };
 
 /** 화면에서 쓰는 글꼴 변수 */
-const FONT_VARIABLES = [notoSerifKr, notoSerifTc, hahmletDisplay, notoSerifDisplay]
+const FONT_VARIABLES = [notoSerifKr, notoSerifTc, hahmletDisplay, hahmletSections, notoSerifDisplay]
   .map((font) => font.variable)
   .join(' ');
 

@@ -1,5 +1,6 @@
 import type { CalculationResult } from '@yeoksul/engine';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { traceRows, type TraceRow } from '@/features/saju/trace-rows';
 
 /** 계산 시간 표시 자릿수 */
@@ -8,7 +9,7 @@ const DURATION_DIGITS = 1;
 /** 단계 한 줄: 이름, 값, 근거 자료 ID */
 function TraceItem({ row, index }: { row: TraceRow; index: number }) {
   return (
-    <li className="grid gap-0.5 px-3 py-2 sm:grid-cols-[8rem_1fr] sm:gap-3">
+    <li className="grid gap-0.5 py-2.5 sm:grid-cols-[8rem_1fr] sm:gap-3">
       <span className="text-sm font-medium">
         {index + 1}. {row.title}
       </span>
@@ -31,20 +32,17 @@ export function TracePanel({
   elapsedMs: number;
 }) {
   return (
-    <section aria-labelledby="trace-title" className="space-y-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
-        <h2 id="trace-title" className="font-semibold">
-          계산 과정
-        </h2>
-        <span className="text-xs text-muted-foreground">
-          이 브라우저에서 {elapsedMs.toFixed(DURATION_DIGITS)}ms에 계산
-        </span>
-      </div>
-      <ol className="divide-y rounded-lg border bg-card">
+    <ScreenSection
+      titleId="trace-title"
+      title="계산 과정"
+      note={`이 브라우저에서 ${elapsedMs.toFixed(DURATION_DIGITS)}ms에 계산`}
+      wide
+    >
+      <ol className="divide-y border-y">
         {traceRows(result.trace).map((row, index) => (
           <TraceItem key={row.step} row={row} index={index} />
         ))}
       </ol>
-    </section>
+    </ScreenSection>
   );
 }

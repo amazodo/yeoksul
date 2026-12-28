@@ -15,14 +15,14 @@ import { ELEMENT_CELL_CLASS } from './element-style';
 /** 시각을 몰라 비운 시주 칸 (FR-CAL-12) */
 function UnknownCell() {
   return (
-    <td className="rounded-lg border border-dashed bg-muted py-2 text-muted-foreground">
-      <span className="block font-hanja text-3xl leading-tight">?</span>
+    <td className="border border-dashed border-primary/40 bg-muted py-2.5 text-muted-foreground md:py-4">
+      <span className="block text-4xl leading-tight md:text-5xl">?</span>
       <span className="block text-xs">모름</span>
     </td>
   );
 }
 
-/** 원국표 글자 칸: 한자, 독음, 음양·오행 (NFR-WEB-06: 색과 글자를 함께) */
+/** 원국표 글자 칸: 한자, 독음, 음양·오행 (NFR-WEB-06: 색과 글자를 함께). 나를 나타내는 일간은 붉은 테두리 */
 function GlyphCell({
   glyph,
   isDayMaster = false,
@@ -34,13 +34,15 @@ function GlyphCell({
   return (
     <td
       className={cn(
-        'rounded-lg border py-2',
+        'border border-primary/25 py-2.5 md:py-4',
         ELEMENT_CELL_CLASS[glyph.element],
-        isDayMaster && 'border-2 border-foreground',
+        isDayMaster && 'relative outline-3 -outline-offset-2 outline-seal',
       )}
     >
-      <span className="block font-hanja text-3xl leading-tight">{glyph.char}</span>
-      <span className="block text-xs">{glyph.korean}</span>
+      <span className="block font-display text-4xl leading-tight font-bold md:text-5xl">
+        {glyph.char}
+      </span>
+      <span className="block text-xs md:text-sm">{glyph.korean}</span>
       <span className="block text-[11px] leading-tight whitespace-nowrap">
         {YIN_YANG_LABELS[glyph.yinYang]} · {elementLabel(glyph.element)}
       </span>
@@ -86,7 +88,7 @@ function DetailRow({ row, columns }: { row: ChartDetailRow; columns: readonly Ch
         return (
           <td
             key={column.position}
-            className={cn('text-xs leading-tight', row.hanja && 'font-hanja text-sm')}
+            className={cn('py-1 text-xs leading-tight', row.hanja && 'font-hanja text-sm')}
           >
             {value ?? <span className="text-muted-foreground">모름</span>}
           </td>
@@ -108,7 +110,7 @@ function ChartHead({ columns, wide }: { columns: readonly ChartColumn[]; wide: b
           <th
             key={column.position}
             scope="col"
-            className="text-xs font-medium text-muted-foreground"
+            className="pb-1.5 text-xs font-medium text-muted-foreground md:text-sm"
           >
             {column.label}
           </th>
@@ -133,7 +135,7 @@ export function PillarChart(props: {
   const columns = chartColumns(pillars);
   const expert = mode === 'expert';
   return (
-    <table className="w-full table-fixed border-separate border-spacing-1 text-center">
+    <table className="w-full table-fixed border-collapse text-center">
       <caption className="sr-only">{title}: 시주·일주·월주·연주의 천간과 지지</caption>
       <ChartHead columns={columns} wide={expert} />
       <tbody>

@@ -66,7 +66,7 @@ describe('궁합 이미지 그리기', () => {
   it('두 사람의 일간·일지를 나, 상대 순서로 한자 웹폰트로 그린다', () => {
     const { canvas, all } = draw(cardOf());
     expect(all).toContain('궁합');
-    const hanja = canvas.texts.filter((item) => item.font.includes('px hanja-test'));
+    const hanja = canvas.texts.filter((item) => item.font.includes('px ganji-test'));
     expect(hanja.map((item) => item.text).join('')).toBe('庚辰丙寅');
     expect(canvas.shapes.filter((shape) => shape === 'round-rect')).toHaveLength(4);
   });

@@ -28,7 +28,7 @@ export function ShareSection(props: {
       alt={`결과 이미지 미리보기: 원국표, 오행 분포, 요약${includeBirth ? ', 생년월일시·출생지' : ''}`}
       includeBirth={String(includeBirth)}
     >
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         원국표·오행 분포·요약을 이미지로 만들어요. 이미지는 이 기기에서만 만들고 서버로 보내지
         않아요. 생년월일시·성별·출생지는 고를 때만 넣어요.
       </p>

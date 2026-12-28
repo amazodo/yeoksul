@@ -3,6 +3,7 @@
 import { getSchoolProfile, listSchoolProfiles } from '@yeoksul/knowledge';
 import type { ReactNode } from 'react';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import { JASI_RULE_LABELS, TRUE_SOLAR_TIME_LABELS } from '@/features/saju/labels';
 import {
@@ -139,14 +140,17 @@ function SpouseStarRow() {
  */
 export function CalcSettingsPanel() {
   return (
-    <section aria-labelledby="calc-settings-title" className="space-y-3 rounded-lg border p-3">
-      <h2 id="calc-settings-title" className="font-semibold">
-        계산 설정
-      </h2>
-      <ProfileRow />
-      <TimeRuleRows />
-      <SpouseStarRow />
-      <ResetRow />
-    </section>
+    <ScreenSection
+      titleId="calc-settings-title"
+      title="계산 설정"
+      className="border-t-0 pt-0 md:pt-0"
+    >
+      <div className="space-y-5">
+        <ProfileRow />
+        <TimeRuleRows />
+        <SpouseStarRow />
+        <ResetRow />
+      </div>
+    </ScreenSection>
   );
 }

@@ -4,6 +4,7 @@ import type { FourPillars } from '@yeoksul/engine';
 import { getSchoolProfile, type HiddenStemElementMethod } from '@yeoksul/knowledge';
 import { useState } from 'react';
 
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import {
   ELEMENT_VIEWS,
@@ -31,11 +32,11 @@ function widthOf(value: number, total: number): string {
 function ElementBarRow({ bar, total }: { bar: ElementBar; total: number }) {
   return (
     <li
-      className="grid grid-cols-[4rem_1fr_3.5rem] items-center gap-2 text-sm"
+      className="grid grid-cols-[4rem_1fr_3.5rem] items-center gap-2 text-sm md:text-base"
       aria-label={bar.description}
     >
       <span>{bar.label}</span>
-      <span className="flex h-3 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+      <span className="flex h-3.5 bg-muted md:h-5" aria-hidden="true">
         <span
           className={cn('block h-full', ELEMENT_BAR_CLASS[bar.element])}
           style={{ width: widthOf(bar.main, total) }}
@@ -95,7 +96,7 @@ function ElementHeader({
   return (
     <figcaption className="space-y-1">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="element-title" className="font-semibold">
+        <h2 id="element-title" className={PAGE_TITLE_CLASS}>
           오행 분포
         </h2>
         <ViewToggle view={view} onChange={onChange} />
@@ -135,9 +136,9 @@ export function ElementBars({
   const variant = profile.tableVariants['hidden-stems'];
   const model = elementView(pillars, { view, method, variant });
   return (
-    <figure className="space-y-2" data-element-view={view}>
+    <figure className="space-y-3 md:space-y-6" data-element-view={view}>
       <ElementHeader view={view} onChange={setView} caption={model.caption} />
-      <ul className="space-y-1.5">
+      <ul className="space-y-2 md:space-y-4">
         {model.bars.map((bar) => (
           <ElementBarRow key={bar.element} bar={bar} total={model.total} />
         ))}

@@ -25,6 +25,8 @@ import {
 } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 
+import { ScreenBody } from './screen-band';
+
 /** 결과 화면 (입력 폼이 코드를 미리 받아 둔다) */
 const SajuResult = lazy(async () => ({ default: (await loadResultScreen()).SajuResult }));
 
@@ -63,7 +65,13 @@ const LINKED_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
 /** 화면 코드를 받는 동안의 안내 */
 function LoadingScreen({ children }: { children: ReactNode }) {
   return (
-    <Suspense fallback={<p className="text-sm text-muted-foreground">결과를 불러오는 중…</p>}>
+    <Suspense
+      fallback={
+        <ScreenBody>
+          <p className="text-muted-foreground">결과를 불러오는 중…</p>
+        </ScreenBody>
+      }
+    >
       {children}
     </Suspense>
   );
@@ -79,11 +87,6 @@ function EntryScreen({ children }: { children: ReactNode }) {
 /** 첫 화면인지 (다른 화면의 주소가 아니면 첫 화면이다) */
 function isHomePath(path: string): boolean {
   return path !== RESULT_PATH && !OPEN_SCREENS.has(path) && !LINKED_SCREENS.has(path);
-}
-
-/** 첫 화면이 아닌 화면의 너비와 여백 */
-function ScreenFrame({ children }: { children: ReactNode }) {
-  return <div className="mx-auto w-full max-w-3xl px-4 py-6">{children}</div>;
 }
 
 /** 주소에 맞는 화면 하나 */
@@ -123,7 +126,7 @@ export function AppScreens({
       <p className="sr-only" aria-live="polite">
         {title}
       </p>
-      {isHomePath(path) ? home : <ScreenFrame>{screenOf(path, chatEnabled)}</ScreenFrame>}
+      {isHomePath(path) ? home : screenOf(path, chatEnabled)}
     </>
   );
 }

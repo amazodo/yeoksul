@@ -1,9 +1,11 @@
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import type {
   ReferenceCard,
   ReferenceContent,
   ReferenceNote,
 } from '@/features/fortune/reference-view';
 import { GRADE_SCALE_NOTE } from '@/features/fortune/fortune-view';
+import { cn } from '@/lib/utils';
 
 /** 점수의 단서와 셈한 내역 */
 function ScoreBasis({ basis, parts }: { basis: string; parts: readonly string[] }) {
@@ -50,11 +52,14 @@ function CardList({ cards, showIds }: { cards: readonly ReferenceCard[]; showIds
 export function ReferenceSection(props: { content: ReferenceContent; showIds: boolean }) {
   const { basis, parts, notes, cards } = props.content;
   return (
-    <details className="border-t pt-4 text-xs leading-relaxed" data-reference>
-      <summary className="cursor-pointer text-sm font-semibold">
-        <h2 className="inline">참고 (근거와 셈법)</h2>
+    <details
+      className="border-t border-primary/30 pt-5 text-xs leading-relaxed md:text-sm"
+      data-reference
+    >
+      <summary className="cursor-pointer">
+        <h2 className={cn(PAGE_TITLE_CLASS, 'inline')}>참고 (근거와 셈법)</h2>
       </summary>
-      <div className="space-y-4 pt-3">
+      <div className="max-w-3xl space-y-4 pt-4">
         {basis !== null && <ScoreBasis basis={basis} parts={parts} />}
         {notes.map((note) => (
           <NoteItem key={note.title} note={note} />

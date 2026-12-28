@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import {
   canShareFile,
@@ -189,20 +190,19 @@ export function ShareImagePanel(props: ShareImagePanelProps) {
   const { titleId, file, alt, includeBirth } = props;
   const { image, state, failure, make } = useShareImage(props.contentKey, props.source, file);
   return (
-    <section
-      aria-labelledby={titleId}
-      className="space-y-3"
+    <ScreenSection
+      titleId={titleId}
+      title={props.title}
       data-share={state}
       data-share-error={state === 'error' ? failure : undefined}
     >
-      <h2 id={titleId} className="font-semibold">
-        {props.title}
-      </h2>
-      {props.children}
-      <MakeButton state={state} failure={failure} onMake={() => void make()} />
-      {image !== null && (
-        <ImagePreview image={image} title={file.title} alt={alt} includeBirth={includeBirth} />
-      )}
-    </section>
+      <div className="space-y-3">
+        {props.children}
+        <MakeButton state={state} failure={failure} onMake={() => void make()} />
+        {image !== null && (
+          <ImagePreview image={image} title={file.title} alt={alt} includeBirth={includeBirth} />
+        )}
+      </div>
+    </ScreenSection>
   );
 }

@@ -1,3 +1,5 @@
+import { cn } from '@/lib/utils';
+
 /** 고를 수 있는 값 하나 */
 export interface SettingChoice<T extends string> {
   readonly value: T;
@@ -13,15 +15,17 @@ function ChoiceOption<T extends string>({
   name,
   choice,
   checked,
+  fill,
   onSelect,
 }: {
   name: string;
   choice: SettingChoice<T>;
   checked: boolean;
+  fill: boolean;
   onSelect: (value: T) => void;
 }) {
   return (
-    <label className={CHOICE_CLASS}>
+    <label className={cn(CHOICE_CLASS, fill && 'flex-1 px-1.5 text-center whitespace-nowrap')}>
       <input
         type="radio"
         name={name}
@@ -46,6 +50,8 @@ interface SettingChoicesProps<T extends string> {
   readonly choices: readonly SettingChoice<T>[];
   readonly value: T;
   readonly onChange: (value: T) => void;
+  /** 놓인 자리의 너비를 고르게 나눠 채운다. 단추가 많아 좁은 화면에서 줄이 바뀔 때 쓴다 */
+  readonly fill?: boolean;
 }
 
 /** 스토어 값으로 제어하는 단추 모양 라디오 묶음 (계산 설정, T2.6) */
@@ -55,12 +61,16 @@ export function SettingChoices<T extends string>({
   choices,
   value,
   onChange,
+  fill = false,
 }: SettingChoicesProps<T>) {
   return (
     <div
       role="radiogroup"
       aria-label={label}
-      className="inline-flex flex-wrap rounded-md border bg-secondary p-0.5"
+      className={cn(
+        'flex-wrap rounded-md border bg-secondary p-0.5',
+        fill ? 'flex' : 'inline-flex',
+      )}
     >
       {choices.map((choice) => (
         <ChoiceOption
@@ -68,6 +78,7 @@ export function SettingChoices<T extends string>({
           name={name}
           choice={choice}
           checked={choice.value === value}
+          fill={fill}
           onSelect={onChange}
         />
       ))}

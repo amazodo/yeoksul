@@ -96,9 +96,26 @@
     var(--font-noto-serif-kr), var(--font-noto-serif-tc);
   --font-hanja: var(--font-noto-serif-kr), var(--font-noto-serif-tc), serif;
   /* 제목 (T16.1): 한글은 함렛, 한자는 노토 세리프. 파일에 든 글자만 쓴다 (lib/display-text.ts) */
-  --font-display: var(--font-hahmlet), var(--font-noto-serif-display), var(--font-sans);
+  --font-display:
+    var(--font-hahmlet), var(--font-hahmlet-sections), var(--font-noto-serif-display),
+    var(--font-sans);
   /* 윤도가 오늘의 일진에 멈출 때의 움직임 */
   --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  /* 주역 점 (T16.3): 동전이 돌아 눕고, 이어서 괘의 줄 하나가 그어진다 */
+  --animate-coin: coin-settle 420ms var(--ease-settle) both;
+  --animate-line: line-draw 320ms 260ms var(--ease-settle) both;
+
+  @keyframes coin-settle {
+    from {
+      transform: translateY(-0.75rem) rotateX(540deg);
+    }
+  }
+
+  @keyframes line-draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
 }
 
 @layer base {

@@ -2,8 +2,7 @@
 
 import type { ReactNode } from 'react';
 
-import { LINKED_ENTRIES } from '@/components/saju/linked-entry';
-import { OpenFailedNote } from '@/components/saju/screen-entry';
+import { LINKED_ENTRIES, OpenFailedNote } from '@/components/saju/linked-entry';
 import { Button } from '@/components/ui/button';
 import { useOpenScreen } from '@/features/navigation/use-open-screen';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
@@ -63,11 +62,13 @@ export interface ServiceCellProps {
   /** 넓은 칸: 휴대폰에서 그림을 글 아래에 둔다 */
   readonly wide?: boolean;
   readonly className?: string;
+  /** 제목에 결과 화면의 칸 id를 붙일지 (칸 바로가기가 찾아간다) */
+  readonly anchored?: boolean;
 }
 
 /** 메뉴 한 칸: 이름, 한두 문장, 단추, 그림 */
 export function ServiceCell(props: ServiceCellProps) {
-  const { id, description, plate, linked = false, wide = false, className } = props;
+  const { id, description, plate, linked = false, wide = false, className, anchored } = props;
   return (
     <li
       className={cn(
@@ -77,7 +78,10 @@ export function ServiceCell(props: ServiceCellProps) {
       )}
     >
       <div className="flex min-w-0 flex-1 flex-col items-start gap-2 self-stretch">
-        <h3 className="font-display text-xl font-bold text-primary md:text-2xl">
+        <h3
+          id={anchored === true ? LINKED_ENTRIES[id].titleId : undefined}
+          className="font-display text-xl font-bold text-primary md:text-2xl"
+        >
           {LINKED_ENTRIES[id].title}
         </h3>
         <p className="text-sm leading-relaxed text-pretty text-muted-foreground">{description}</p>

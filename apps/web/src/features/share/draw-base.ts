@@ -42,6 +42,8 @@ export interface SharePalette {
 export interface ShareFonts {
   readonly sans: string;
   readonly hanja: string;
+  /** 글자 칸에 크게 그리는 간지: 화면의 원국표와 같은 제목 한자 (T16.2) */
+  readonly ganji: string;
 }
 
 /** 색과 글꼴 */
@@ -74,7 +76,7 @@ export const TEXT = {
   title: { size: 60, line: 84, weight: 700 },
   birth: { size: 30, line: 44, weight: 400 },
   label: { size: 30, line: 48, weight: 400 },
-  hanja: { size: 120, line: 120, weight: 400 },
+  hanja: { size: 120, line: 120, weight: 700 },
   korean: { size: 32, line: 40, weight: 400 },
   detail: { size: 26, line: 34, weight: 400 },
   section: { size: 40, line: 60, weight: 700 },
@@ -235,7 +237,7 @@ export function drawCell(
     return;
   }
   ctx.fillStyle = palette.foreground;
-  line(ctx, glyph.char, center, box.y + CELL_LINES.hanja, TEXT.hanja, fonts.hanja);
+  line(ctx, glyph.char, center, box.y + CELL_LINES.hanja, TEXT.hanja, fonts.ganji);
   line(ctx, glyph.korean, center, box.y + CELL_LINES.korean, TEXT.korean, fonts.sans);
   ctx.fillStyle = palette.muted;
   line(

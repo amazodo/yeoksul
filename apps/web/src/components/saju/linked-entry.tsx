@@ -24,15 +24,22 @@ import {
 } from '@/features/navigation/screens';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
 
-import { ScreenEntry, type ScreenEntryProps } from './screen-entry';
+/** 다른 화면으로 가는 칸의 이름과 주소 */
+interface LinkedEntry {
+  /** 결과 화면에서 쓰는 칸 제목의 id (칸 바로가기가 쓴다) */
+  readonly titleId: string;
+  /** 칸 제목이자 화면 이름 */
+  readonly title: string;
+  readonly buttonLabel: string;
+  readonly path: string;
+  readonly load: () => Promise<unknown>;
+}
 
-/** 다른 화면으로 가는 칸 (첫 화면 메뉴도 이름·주소·단추 글을 여기서 읽는다) */
-export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
+/** 다른 화면으로 가는 칸. 첫 화면 메뉴, 결과 화면의 이어 보기, 머리글 메뉴가 함께 읽는다 */
+export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, LinkedEntry>> = {
   gunghap: {
     titleId: 'gunghap-title',
     title: GUNGHAP_TITLE,
-    description:
-      '부부나 연인의 사주를 내 사주와 나란히 놓고 잘 맞는 점과 맞춰 갈 점을 봐요. 점수는 매기지 않아요. 상대가 태어난 시각을 몰라도 볼 수 있어요.',
     buttonLabel: '궁합 보기',
     path: GUNGHAP_PATH,
     load: loadGunghapScreen,
@@ -40,8 +47,6 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>>
   naming: {
     titleId: 'naming-title',
     title: NAMING_TITLE,
-    description:
-      '이름의 소리와 한자의 뜻, 획수를 풀고, 이름 주인의 사주나 부모님의 사주와 이름까지 묶어서 봐요. 새 이름을 짓는다면 건강, 배움, 재물처럼 바람을 골라 추천받을 수 있어요. 이름만 넣어도 돼요.',
     buttonLabel: '작명·이름 보기',
     path: NAMING_PATH,
     load: loadNamingScreen,
@@ -49,8 +54,6 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>>
   ziwei: {
     titleId: 'ziwei-title',
     title: ZIWEI_TITLE,
-    description:
-      '음력 생일과 태어난 시로 열두 자리에 별을 놓아 나와 재물, 일, 바깥 활동을 읽어요. 사주와는 다른 옛 방법이에요. 태어난 시각을 알아야 볼 수 있어요.',
     buttonLabel: '자미두수 보기',
     path: ZIWEI_PATH,
     load: loadZiweiScreen,
@@ -58,8 +61,6 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>>
   iching: {
     titleId: 'iching-title',
     title: ICHING_TITLE,
-    description:
-      '물음을 하나 정하고 동전 셋을 여섯 번 던져 『주역』의 64괘 가운데 하나를 얻어요. 생년월일은 쓰지 않아요.',
     buttonLabel: '주역 점 보기',
     path: ICHING_PATH,
     load: loadIchingScreen,
@@ -67,8 +68,6 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>>
   daypick: {
     titleId: 'daypick-title',
     title: DAYPICK_TITLE,
-    description:
-      '혼인, 이사, 개업, 계약, 먼 길, 출산에 어울리는 날을 골라 왜 좋은지 풀어 드려요. 생년월일은 쓰지 않아요.',
     buttonLabel: '날 고르기 보기',
     path: DAYPICK_PATH,
     load: loadDaypickScreen,
@@ -76,15 +75,18 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>>
   house: {
     titleId: 'house-title',
     title: HOUSE_TITLE,
-    description:
-      '집과 현관, 안방의 방향부터 빛과 바람까지 풍수의 눈으로 살펴보고 먼저 손볼 곳을 알려 드려요. 태어난 해를 넣으면 나에게 맞는 방향도 봐요.',
     buttonLabel: '집 살펴보기 시작',
     path: HOUSE_PATH,
     load: loadHouseScreen,
   },
 };
 
-/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4)·자미두수(T14.4)·집 살펴보기(T15.3) 화면으로 가는 칸 */
-export function LinkedEntry({ id }: { id: LinkedSectionId }) {
-  return <ScreenEntry {...LINKED_ENTRIES[id]} />;
+/** 화면 코드를 못 받았을 때의 까닭과 할 일 */
+export function OpenFailedNote({ title }: { title: string }) {
+  return (
+    <p role="alert" className="text-sm text-destructive">
+      {title} 화면을 불러오지 못했어요. 입력은 그대로 있으니 연결을 확인하고 다시 눌러 주세요. 계속
+      안 되면 새로 고친 뒤 다시 입력해 주세요.
+    </p>
+  );
 }

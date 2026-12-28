@@ -77,7 +77,9 @@ async function visitAll(page: Page, nav: Locator, links: readonly ResultSectionL
 /** 화면에 있는 칸 제목(h2) id 차례 가운데 바로가기에 있는 것 */
 async function headingOrder(page: Page, links: readonly ResultSectionLink[]): Promise<string[]> {
   const anchors = new Set(links.map((link) => link.anchor));
-  const ids = await page.locator('main h2[id]').evaluateAll((nodes) => nodes.map((n) => n.id));
+  const ids = await page
+    .locator('main :is(h2, h3)[id]')
+    .evaluateAll((nodes) => nodes.map((n) => n.id));
   return ids.filter((id) => anchors.has(id));
 }
 

@@ -46,7 +46,7 @@ describe('결과 이미지 그리기', () => {
     const { canvas, all } = draw(SAMPLE, false);
     expect(all).toContain('코도사');
     expect(all).toContain('사주 원국');
-    const hanja = canvas.texts.filter((item) => item.font.includes('px hanja-test'));
+    const hanja = canvas.texts.filter((item) => item.font.includes('px ganji-test'));
     expect(hanja.map((item) => item.text).join('')).toBe('癸未庚辰辛巳庚午');
   });
 
