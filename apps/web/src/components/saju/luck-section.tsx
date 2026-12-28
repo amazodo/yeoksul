@@ -24,6 +24,7 @@ import {
   type LuckContext,
   type LuckReading,
 } from '@/features/saju/luck-view';
+import type { MomentReading } from '@/features/saju/moment-luck';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import { formatLocal, localClockOf } from '@/features/saju/time-format';
 import type { LuckTimeline, SeunYearRange } from '@/features/saju/use-luck-timeline';
@@ -34,7 +35,14 @@ import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 import { EvidenceOnly } from './evidence-only';
+import { momentHeadingId } from './moment-topic';
 import { SectionGuide } from './section-guide';
+
+/** 이번 달과 오늘 칸의 이름 */
+const MOMENT_NAMES: Readonly<Record<MomentReading['span'], string>> = {
+  day: '오늘',
+  month: '이번 달',
+};
 
 /** 소제목 */
 function SubTitle({ id, children }: { id: string; children: string }) {
@@ -321,6 +329,43 @@ function SeunPart(props: {
   );
 }
 
+/** 이번 달이나 오늘 한 칸: 간지와 한마디, 풀이로 가는 줄 */
+function MomentCard({ reading }: { reading: MomentReading }) {
+  return (
+    <li className="space-y-1 bg-card p-4 md:p-5" data-moment-card={reading.span}>
+      <p className="flex items-baseline justify-between gap-2 text-lg font-semibold">
+        {MOMENT_NAMES[reading.span]}{' '}
+        <span className="font-display text-3xl leading-none font-bold text-primary">
+          {ganjiText(reading.ganji)}
+        </span>
+      </p>
+      <p className="text-sm text-muted-foreground">{reading.period}</p>
+      <p>{reading.headline}</p>
+      <a
+        href={`#${momentHeadingId(reading.span)}`}
+        className="inline-block text-sm underline underline-offset-2"
+      >
+        {MOMENT_NAMES[reading.span]} 풀이 보기
+      </a>
+    </li>
+  );
+}
+
+/** 월운과 일진: 지금 지나는 달과 오늘 (T17.2). 자세한 풀이는 주제별 풀이에 있다 */
+function MomentPart({ moments }: { moments: readonly MomentReading[] }) {
+  return (
+    <div aria-labelledby="moment-title" role="group" className="space-y-3">
+      <SubTitle id="moment-title">이번 달과 오늘 (월운과 일진)</SubTitle>
+      <SectionGuide>{SECTION_GUIDES.moment}</SectionGuide>
+      <ul className="grid gap-px border border-primary/50 bg-primary/30 md:grid-cols-2">
+        {[...moments].reverse().map((reading) => (
+          <MomentCard key={reading.span} reading={reading} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /** 칸의 안내. 용신을 정하지 못한 사주는 무엇을 볼지 덧붙인다 */
 function LuckGuide({ held }: { held: boolean }) {
   return (
@@ -332,7 +377,7 @@ function LuckGuide({ held }: { held: boolean }) {
 }
 
 /**
- * 운의 흐름 (T4.8): 대운표와 지금 대운, 세운 연도 고르기(기본 올해·내년).
+ * 운의 흐름 (T4.8, T17.2): 대운표와 지금 대운, 세운 연도 고르기(기본 올해·내년), 이번 달과 오늘.
  * 쉬운 모드는 쉬운 문장, 전문가 모드는 계산 방식·관계 줄·월운 열두 달까지.
  * 대운·고른 해는 결과 화면의 운 시점(useLuckTimeline)을 받는다 (T6.2).
  */
@@ -341,8 +386,9 @@ export function LuckSection(props: {
   context: LuckContext;
   mode: ViewMode;
   timeline: LuckTimeline;
+  moments: readonly MomentReading[];
 }) {
-  const { input, context, mode, timeline } = props;
+  const { input, context, mode, timeline, moments } = props;
   const { view, range, year } = timeline;
   if (view === null || range === null || year === null) return null;
   return (
@@ -359,6 +405,7 @@ export function LuckSection(props: {
           selected={year}
           onSelect={timeline.selectYear}
         />
+        <MomentPart moments={moments} />
       </div>
     </ScreenSection>
   );

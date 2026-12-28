@@ -33,6 +33,7 @@ describe('renderKnowledgeModules', () => {
       'ziwei-tables.ts',
       'house-tables.ts',
       'naming-tables.ts',
+      'luck-tables.ts',
     ]);
     expect(tableSets['judgments.ts']).toContain(
       'export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];',

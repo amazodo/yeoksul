@@ -43,6 +43,14 @@ import {
 } from './rows/iching';
 import { houseDirectionRowSchema, houseStarRowSchema } from './rows/house';
 import {
+  luckAreaRowSchema,
+  luckGodRowSchema,
+  luckMeetingRowSchema,
+  luckSplitRowSchema,
+  luckStageRowSchema,
+  luckToneRowSchema,
+} from './rows/luck';
+import {
   initialSoundElementRowSchema,
   nameNumberRowSchema,
   nameFlowRowSchema,
@@ -142,6 +150,12 @@ export const TABLE_ROW_SCHEMAS = {
   'name-surnames': nameSurnameRowSchema,
   'name-traits': nameTraitRowSchema,
   'name-candidates': nameCandidateRowSchema,
+  'luck-gods': luckGodRowSchema,
+  'luck-tones': luckToneRowSchema,
+  'luck-splits': luckSplitRowSchema,
+  'luck-stages': luckStageRowSchema,
+  'luck-meetings': luckMeetingRowSchema,
+  'luck-areas': luckAreaRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -224,6 +238,18 @@ export const NAMING_TABLE_IDS = [
 
 export type NamingTableId = (typeof NAMING_TABLE_IDS)[number];
 
+/** 오늘의 운·이번 달의 운 표 (T17.2). 결과 화면에서만 쓰므로 '@yeoksul/knowledge/luck'의 getLuckRows로 읽는다 */
+export const LUCK_TABLE_IDS = [
+  'luck-gods',
+  'luck-tones',
+  'luck-splits',
+  'luck-stages',
+  'luck-meetings',
+  'luck-areas',
+] as const satisfies readonly TableId[];
+
+export type LuckTableId = (typeof LUCK_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -236,10 +262,17 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'ziwei-tables.ts', constant: 'ZIWEI_TABLES', ids: ZIWEI_TABLE_IDS },
   { file: 'house-tables.ts', constant: 'HOUSE_TABLES', ids: HOUSE_TABLE_IDS },
   { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
+  { file: 'luck-tables.ts', constant: 'LUCK_TABLES', ids: LUCK_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
 export type CoreTableId = Exclude<
   TableId,
-  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId | HouseTableId | NamingTableId
+  | JudgmentTableId
+  | IchingTableId
+  | DaypickTableId
+  | ZiweiTableId
+  | HouseTableId
+  | NamingTableId
+  | LuckTableId
 >;

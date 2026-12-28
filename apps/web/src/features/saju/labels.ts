@@ -1,4 +1,4 @@
-import type { BoundaryKind, PillarPosition } from '@yeoksul/engine';
+import type { BoundaryKind, Ganji, PillarPosition } from '@yeoksul/engine';
 import {
   getTableRows,
   type FiveElement,
@@ -61,6 +61,17 @@ const SOLAR_TERM_LABELS = new Map(
 /** 절기 이름 (예: 입하(立夏)). 표에 없으면 ID 그대로 */
 export function solarTermLabel(id: string): string {
   return SOLAR_TERM_LABELS.get(id) ?? id;
+}
+
+/** 천간과 지지의 한글 이름 */
+const GANJI_NAMES: ReadonlyMap<string, string> = new Map([
+  ...getTableRows('heavenly-stems').map((row) => [row.stem, row.korean] as const),
+  ...getTableRows('earthly-branches').map((row) => [row.branch, row.korean] as const),
+]);
+
+/** 간지의 한글 이름 (예: 경진) */
+export function ganjiKorean({ stem, branch }: Ganji): string {
+  return `${GANJI_NAMES.get(stem) ?? ''}${GANJI_NAMES.get(branch) ?? ''}`;
 }
 
 /** 기둥 목록 → '연주·월주' */

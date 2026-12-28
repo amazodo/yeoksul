@@ -24,6 +24,7 @@ import { RESULT_TITLE } from '@/features/navigation/paths';
 import type { RefinedTopics } from '@/features/refine/use-refined-topics';
 import { describeInput } from '@/features/saju/input-summary';
 import { luckContextOf, type LuckContext } from '@/features/saju/luck-view';
+import { momentReadingsOf, type MomentReading } from '@/features/saju/moment-luck';
 import {
   isFirstLinked,
   isSpreadSection,
@@ -125,6 +126,8 @@ interface SectionContext {
   readonly timeline: LuckTimeline;
   /** 운을 원국에 맞춰 볼 바탕 */
   readonly luck: LuckContext;
+  /** 오늘과 이번 달의 풀이 */
+  readonly moments: readonly MomentReading[];
   /** 주제별 풀이 */
   readonly shown: RefinedTopics;
 }
@@ -150,16 +153,18 @@ function ChartSpread({ result, analysis, mode }: SectionContext) {
 
 /** 결과 칸 하나 */
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
-  const { input, result, analysis, mode, elapsedMs, timeline, luck, shown } = context;
+  const { input, result, analysis, mode, elapsedMs, timeline, luck, moments, shown } = context;
   const { pillars } = result;
   if (isFirstLinked(id)) return <LinkedMenu />;
   switch (id) {
     case 'interpretation':
-      return <InterpretationSection {...{ shown, mode }} currentYear={timeline.currentYear} />;
+      return (
+        <InterpretationSection {...{ shown, moments, mode }} currentYear={timeline.currentYear} />
+      );
     case 'yongsin':
       return yongsinNode(context);
     case 'luck':
-      return <LuckSection {...{ input, mode, timeline }} context={luck} />;
+      return <LuckSection {...{ input, mode, timeline, moments }} context={luck} />;
     case 'reading':
       return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
     case 'sinsal':
@@ -209,14 +214,15 @@ interface ResultBodyProps {
   readonly chatEnabled: boolean;
 }
 
-/** 칸들이 함께 쓰는 값: 원국 분석, 운 시점, 주제별 풀이 */
+/** 칸들이 함께 쓰는 값: 원국 분석, 운 시점, 오늘과 이번 달, 주제별 풀이 */
 function useSectionContext(props: ResultBodyProps): SectionContext {
   const { input, result, mode, elapsedMs } = props;
   const timeline = useLuckTimeline(input);
   const shown = useShownTopics({ input, result, mode, timeline });
   const analysis = analysisOf(result);
   const luck = luckContextOf(result, analysis);
-  return { input, result, mode, elapsedMs, analysis, timeline, shown, luck };
+  const moments = momentReadingsOf(luck, timeline.now);
+  return { input, result, mode, elapsedMs, analysis, timeline, shown, luck, moments };
 }
 
 /**

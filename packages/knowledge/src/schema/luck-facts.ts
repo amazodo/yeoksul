@@ -1,0 +1,27 @@
+/**
+ * 오늘의 운과 이번 달의 운이 쓰는 이름 (T17.2). 값은 엔진(luck/moment.ts)이 정한다.
+ */
+
+/** 하루인지 한 달인지 */
+export const LUCK_SPANS = ['day', 'month'] as const;
+export type LuckSpan = (typeof LUCK_SPANS)[number];
+
+/** 나에게 힘이 되는지: 필요한 기운 / 꺼리는 기운 / 어느 쪽도 아니거나 비김 */
+export const LUCK_TONES = ['good', 'caution', 'even'] as const;
+export type LuckTone = (typeof LUCK_TONES)[number];
+
+/** 앞(천간)과 뒤(지지)의 기운이 갈릴 때 가벼운 쪽 */
+export const LUCK_SPLITS = ['front', 'back'] as const;
+export type LuckSplit = (typeof LUCK_SPLITS)[number];
+
+/** 운의 지지가 원국의 지지와 만나는 모습: 합 / 충 / 형·파·해 */
+export const LUCK_MEETINGS = ['join', 'clash', 'friction'] as const;
+export type LuckMeetingKind = (typeof LUCK_MEETINGS)[number];
+
+/** 만나는 자리 (원국의 네 기둥) */
+export const LUCK_PLACES = ['year', 'month', 'day', 'hour'] as const;
+export type LuckPlace = (typeof LUCK_PLACES)[number];
+
+/** 한 달을 나눠 보는 자리: 일 / 돈 / 사람 */
+export const LUCK_AREAS = ['work', 'money', 'people'] as const;
+export type LuckArea = (typeof LUCK_AREAS)[number];

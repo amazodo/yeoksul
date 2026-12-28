@@ -13,6 +13,9 @@ import {
   type BirthEntry,
 } from './helpers';
 
+/** 근거 표기: '근거 보기', '근거: SJ-P36 …', 카드 ID, 자료 ID, 책 이름 (T17.1에서 숨겼다) */
+const EVIDENCE = /근거|카드 [a-z]+-|[A-Z]{2}-[A-Z]\d+|[『「]/;
+
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
 const MOBILE = { width: 360, height: 740 } as const;
 /** 결과 표시 시간 한도 (NFR-WEB-05) */
@@ -129,17 +132,15 @@ test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준�
   await expect(page.getByText(/시각을 몰라 시주는 판단하지 않고/)).toBeVisible();
 
   await switchMode(page, '전문가 모드');
-  await expect(notice.getByText(/경계와 -327\.00분 · 자료 DV-D02/)).toBeVisible();
+  await expect(notice.getByText('경계와 -327.00분')).toBeVisible();
+  await expect(notice).not.toContainText(EVIDENCE);
   const stemTenGods = page.locator('[data-detail="stem-ten-god"] td');
   await expect(stemTenGods).toHaveText(['모름', '일간', '정관', '정재']);
   expect(await chartPillars(page)).toEqual(['??', '戊戌', '乙丑', '癸卯']);
   await screenshot(page, 'saju-boundary-expert-360');
 });
 
-/** 출처 표기 'SJ-P36 p.26~27' 꼴이 들어간 근거 줄 */
-const SOURCE_LINE = /^근거: [A-Z]{2}-[A-Z]\d+/;
-
-test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거는 접힘, 신살은 접힘 (T1.15)', async ({
+test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거 표기 없음, 신살은 접힘 (T1.15, T17.1)', async ({
   page,
 }) => {
   await openResult(page);
@@ -148,9 +149,7 @@ test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거는 접�
   await expect(reading.getByText(/비겁 2 · 식상 1 · 재성 0 · 관성 2 · 인성 2/)).toBeVisible();
   const pyeongwan = reading.getByRole('listitem').filter({ hasText: '월지 巳(정기 丙)' });
   await expect(pyeongwan.getByText('편관(칠살)', { exact: true })).toBeVisible();
-  await expect(reading.getByText(SOURCE_LINE).first()).toBeHidden();
-  await pyeongwan.getByText('근거 보기').click();
-  await expect(pyeongwan.getByText(SOURCE_LINE)).toBeVisible();
+  await expect(reading).not.toContainText(EVIDENCE);
   await expect(page.locator('[data-detail]')).toHaveCount(0);
   await expect(reading.getByRole('heading', { name: '12운성 (일간 기준)' })).toHaveCount(0);
   const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
@@ -159,7 +158,7 @@ test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거는 접�
   await screenshot(page, 'saju-reading-easy-360');
 });
 
-test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 근거 펼침, 공망·신살 (T1.15)', async ({
+test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 공망·신살, 근거 표기 없음 (T1.15, T17.1)', async ({
   page,
 }) => {
   await openResult(page);
@@ -177,8 +176,7 @@ test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 근거 �
     '목욕',
   ]);
   const reading = page.getByRole('region', { name: '원국 풀이' });
-  await expect(reading.getByText('근거 보기')).toHaveCount(0);
-  await expect(reading.getByText(SOURCE_LINE).first()).toBeVisible();
+  await expect(reading).not.toContainText(EVIDENCE);
   await expect(reading.getByRole('heading', { name: '12운성 (일간 기준)' })).toBeVisible();
   await expect(reading.getByText('일주 기준 공망 申酉: 원국에 없음')).toBeVisible();
   const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
@@ -189,7 +187,7 @@ test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 근거 �
   await screenshot(page, 'saju-reading-expert-360');
 });
 
-test('신살 2군: 전문가 모드에서만 전체 신살, 근거 한 곳 표시 (T2.3)', async ({ page }) => {
+test('신살 2군: 전문가 모드에서만 전체 신살 (T2.3)', async ({ page }) => {
   await openResult(page);
   const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
   await expect(sinsal.locator('[data-sinsal-group="2"]')).toHaveCount(0);
@@ -201,7 +199,7 @@ test('신살 2군: 전문가 모드에서만 전체 신살, 근거 한 곳 표�
   await group2.click();
   await expect(sinsal.getByText('월간 (월지 기준)')).toBeVisible();
   await expect(sinsal.getByText('연간·일간 (월지 기준)')).toBeVisible();
-  await expect(sinsal.getByText('근거 한 곳', { exact: true })).toHaveCount(2);
+  await expect(sinsal).not.toContainText(EVIDENCE);
   const overflow = await horizontalOverflow(page);
   expect(overflow.page).toBeLessThanOrEqual(0);
   await sinsal.screenshot({
@@ -210,7 +208,7 @@ test('신살 2군: 전문가 모드에서만 전체 신살, 근거 한 곳 표�
   });
 });
 
-test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 근거 (T2.4)', async ({ page }) => {
+test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 (T2.4)', async ({ page }) => {
   await openResult(page);
   const figure = page.locator('figure[data-element-view]');
   const toggle = figure.getByRole('group', { name: '오행 분포 보기' });
@@ -225,9 +223,8 @@ test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 �
   await expect(
     figure.getByRole('listitem', { name: '목(木) 천간·지지 0글자, 지장간 여기·중기 2개' }),
   ).toBeVisible();
-  await expect(figure.getByText(/DV-D31/)).toHaveCount(0);
   await switchMode(page, '전문가 모드');
-  await expect(figure.getByText(/DV-D31, SJ-P18/)).toBeVisible();
+  await expect(figure).not.toContainText(EVIDENCE);
   const overflow = await horizontalOverflow(page);
   expect(overflow.page).toBeLessThanOrEqual(0);
   await figure.screenshot({
@@ -274,7 +271,9 @@ test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하�
     '계산 기준: 사령파 (연해자평 계열) · 자시 정자시 · 진태양시 경도 보정',
   );
   await expect.poll(() => chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
-  await expect(panel.getByText(/월률분야지도/)).toBeVisible();
+  // 학파의 설명은 보이고, 책 이름이 든 문장은 숨긴다 (T17.1)
+  await expect(panel.getByText(/그달 어느 지장간의 기간인지/)).toBeVisible();
+  await expect(panel).not.toContainText(/[『「]|월률분야지도|자문 전/u);
   const overflow = await horizontalOverflow(page);
   expect(overflow.page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-settings-expert-360');
@@ -298,20 +297,20 @@ test('관계 풀이의 배우자 별: 기본 켬이면 여명 관성 카드가 �
   await openResult(page, { ...SAMPLE_ENTRY, year: '1986', month: '7', day: '4', time: '18:00' });
   await switchMode(page, '전문가 모드');
   const section = page.getByRole('region', { name: '주제별 풀이' });
-  const starCard = section.getByText(/카드 relationship-spouse-star-officer-favorable/).first();
-  await expect(starCard).toBeVisible();
+  // 근거를 숨겨 카드 ID가 안 보이므로(T17.1) 관계 주제의 글로 견준다
+  const reading = section.locator('article[data-topic="relationship"] > p').first();
+  await expect(reading).toContainText('배우자를 나타내는 기운');
+  const withStar = await reading.innerText();
   const panel = page.getByRole('region', { name: '계산 설정' });
   await panel.getByRole('radiogroup', { name: '관계 풀이의 배우자 별' }).getByText('끔').click();
-  await expect(section.getByText(/카드 relationship-spouse-star/)).toHaveCount(0);
-  await expect(
-    section.getByText(/카드 relationship-spouse-palace-unfavorable/).first(),
-  ).toBeVisible();
+  await expect(reading).not.toContainText('배우자를 나타내는 기운');
+  await expect(reading).toContainText('배우자 자리(일지)');
   await expect(page.locator('[data-settings-differ]')).toHaveAttribute(
     'data-settings-differ',
     'true',
   );
   await panel.getByRole('button', { name: '기본값으로' }).click();
-  await expect(starCard).toBeVisible();
+  await expect(reading).toHaveText(withStar);
 });
 
 /** 1985-02-03 12:00 서울 종로구: 중화(경계)이고 戊癸 화기라 억부 용신을 보류하는 명조 */
@@ -334,18 +333,21 @@ async function widestTableRight(page: Page) {
   );
 }
 
-test('강약·용신 쉬운 모드: 요약 한 단락, 근거는 접힘, 표·격국은 숨김 (T3.9)', async ({ page }) => {
+test('강약·용신 쉬운 모드: 내 힘과 도움이 되는·조심할·계절의 기운, 용어·근거·표는 없음 (T17.1)', async ({
+  page,
+}) => {
   await openResult(page);
   const section = page.getByRole('region', { name: '강약과 용신' });
-  await expect(
-    section.getByText(
-      /^일간 庚 금\(金\)은 신강한 편입니다 \(돕는 힘 61%\)\. 억부로 보면 화\(火\)가 용신/,
-    ),
-  ).toBeVisible();
-  const evidence = section.getByRole('list', { name: '강약·용신 근거' });
-  await expect(evidence).toBeHidden();
-  await section.getByText('근거 보기').click();
-  await expect(evidence.getByText(/근거: .*DV-D34/).first()).toBeVisible();
+  await expect(section.locator('[data-guide]')).toContainText('내 힘이 센지 약한지');
+  await expect(section.locator('[data-yongsin-row]')).toHaveText([
+    /^내 힘강한 편/,
+    /^도움이 되는 기운화\(火\), 목\(木\)/,
+    /^조심할 기운수\(水\), 금\(金\)/,
+    /^계절에 맞는 기운수\(水\)/,
+  ]);
+  await expect(section).toContainText('해 볼 일');
+  await expect(section).not.toContainText(/신강|억부|조후|희신|기신|돕는 힘/);
+  await expect(section).not.toContainText(EVIDENCE);
   await expect(section.getByRole('table')).toHaveCount(0);
   await expect(section.getByRole('heading', { name: /격국/ })).toHaveCount(0);
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
@@ -369,7 +371,7 @@ test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, �
     '득세',
     '1',
   ]);
-  await expect(section.getByRole('heading', { name: '격국 (『子平真诠』 계열)' })).toBeVisible();
+  await expect(section.getByRole('heading', { name: '격국', exact: true })).toBeVisible();
   await expect(section.getByText(/^건록격\(월겁격\) · /)).toBeVisible();
   const profiles = section.getByRole('table', { name: '학파 프로파일 비교' });
   await expect(profiles.getByRole('columnheader')).toHaveText([
@@ -378,13 +380,10 @@ test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, �
     '사령파 (연해자평 계열)',
   ]);
   await expect(profiles.locator('tr[data-differs="true"] td').first()).toHaveText('억부 용신 ≠');
-  await expect(section.getByText('근거 보기')).toHaveCount(0);
-  // 판단마다 근거 (T3.11): 강약 셈법, 용신 역할, 격국 취격 단계 자료
-  const evidence = section.getByRole('list', { name: '강약·용신 근거' });
-  await expect(evidence.getByText('강약 셈법')).toBeVisible();
-  await expect(evidence.getByText(/DV-D33 .*十七、衰旺/)).toBeVisible();
-  await expect(section.getByText(/^근거: DV-D33/).first()).toBeVisible();
-  await expect(section.getByText(/근거: DV-D34 /)).toBeVisible();
+  await expect(section.locator('[data-yongsin-summary]')).toContainText(
+    /^일간 庚 금\(金\)은 신강한 편입니다 \(돕는 힘 61%\)\. 억부로 보면 화\(火\)가 용신/,
+  );
+  await expect(section).not.toContainText(EVIDENCE);
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   expect(await widestTableRight(page)).toBeLessThanOrEqual(MOBILE.width);
   await screenshot(page, 'saju-yongsin-expert-360');
@@ -394,12 +393,19 @@ test('강약·용신 전문가 모드: 득령·득지·득세 기여, 격국, �
   });
 });
 
-test('경계·판단 보류: 중화는 경계로, 특수 구조는 보류 이유와 잠정 용신, 근거 (FR-STR-03, FR-YS-05, T9.1)', async ({
+test('경계·판단 보류: 쉬운 모드는 정하기 어렵다고만, 전문가 모드는 경계·보류 이유·잠정 용신 (FR-STR-03, FR-YS-05, T9.1)', async ({
   page,
 }) => {
   await openResult(page, BOUNDARY_HELD);
   expect(await chartPillars(page)).toEqual(['戊午', '癸酉', '丁丑', '甲子']);
   const section = page.getByRole('region', { name: '강약과 용신' });
+  await expect(section.locator('[data-yongsin-row="good"]')).toContainText('금(金) (참고)');
+  await expect(section.locator('[data-yongsin-row="care"]')).toHaveCount(0);
+  await expect(section.locator('[data-yongsin-status]')).toHaveCount(0);
+  // 운의 흐름: 억부를 보류했으니 운의 역할도 보류라고 한 번 알린다 (T4.9)
+  const luck = page.getByRole('region', { name: '운의 흐름' });
+  await expect(luck.locator('[data-luck-role-held]')).toBeVisible();
+  await switchMode(page, '전문가 모드');
   await expect(section.locator('[data-yongsin-status]')).toHaveText([
     '경계',
     '판단 보류',
@@ -409,17 +415,7 @@ test('경계·판단 보류: 중화는 경계로, 특수 구조는 보류 이유
   await expect(
     section.getByText(/화기 戊癸化火 같은 특수 구조로 보여, 억부 용신은 판단을 보류합니다/),
   ).toBeVisible();
-  // 운의 흐름: 억부를 보류했으니 운의 역할도 보류라고 한 번 알린다 (T4.9)
-  const luck = page.getByRole('region', { name: '운의 흐름' });
-  await expect(luck.locator('[data-luck-role-held]')).toContainText('억부 용신을 보류해');
   await expect(luck.getByText(/역할 보류/).first()).toBeVisible();
-  await switchMode(page, '전문가 모드');
-  const held = section.getByRole('listitem').filter({ hasText: '판단 보류: 화기 戊癸化火' });
-  await expect(held.getByText(/근거: DV-D33 通神论 「七、天干」/)).toBeVisible();
-  const tentative = section
-    .getByRole('listitem')
-    .filter({ hasText: '특수 구조가 아니라고 볼 때의 답' });
-  await expect(tentative.getByText(/운의 역할에는 쓰지 않습니다/)).toBeVisible();
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-yongsin-held-360');
   await section.screenshot({
@@ -431,17 +427,19 @@ test('경계·판단 보류: 중화는 경계로, 특수 구조는 보류 이유
 /** 운 화면은 '지금'에 따라 지금 대운·올해 세운이 바뀌므로 시계를 고정한다 */
 const LUCK_NOW = new Date('2026-12-25T12:00:00+09:00');
 
-test('운의 흐름 쉬운 모드: 대운 요약, 10칸 대운표, 지금 대운, 올해·내년 세운, 연도 고르기 (T4.8)', async ({
+test('운의 흐름 쉬운 모드: 칸마다 보는 법, 10칸 대운표, 지금 대운, 올해·내년 세운, 연도 고르기 (T4.8, T17.1)', async ({
   page,
 }) => {
   await page.clock.setFixedTime(LUCK_NOW);
   await openResult(page);
   const section = page.getByRole('region', { name: '운의 흐름' });
-  await expect(
-    section.getByText(
-      /^대운은 만 3세\(1993년 7월\)부터 10년마다 바뀝니다\(역행\)\. 지금은 丁丑 대운/,
-    ),
-  ).toBeVisible();
+  await expect(section.locator('[data-guide]')).toHaveText([
+    /^시간이 지나며 나에게 들어오는 기운/,
+    /^10년마다 바뀌는 큰 흐름/,
+    /^해마다 바뀌는 운/,
+    /^지금 지나고 있는 달과 오늘/,
+  ]);
+  await expect(section.locator('[data-daeun-summary]')).toHaveCount(0);
   const grid = section.getByRole('list', { name: '대운표' });
   await expect(grid.getByRole('listitem')).toHaveCount(10);
   await expect(grid.locator('[aria-current="true"]')).toContainText('丁丑');
@@ -464,13 +462,16 @@ test('운의 흐름 쉬운 모드: 대운 요약, 10칸 대운표, 지금 대운
   });
 });
 
-test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 줄, 세운↔대운, 카드 근거, 월운 12개, 360px 넘침 없음 (T4.8)', async ({
+test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 줄, 세운↔대운, 월운 12개, 360px 넘침 없음 (T4.8)', async ({
   page,
 }) => {
   await page.clock.setFixedTime(LUCK_NOW);
   await openResult(page);
   await switchMode(page, '전문가 모드');
   const section = page.getByRole('region', { name: '운의 흐름' });
+  await expect(section.locator('[data-daeun-summary]')).toContainText(
+    /^대운은 만 3세\(1993년 7월\)부터 10년마다 바뀝니다\(역행\)\. 지금은 丁丑 대운/,
+  );
   const method = section.getByRole('list', { name: '대운 계산 방식' });
   await expect(method.getByRole('listitem')).toHaveCount(6);
   await expect(method.getByText(/^순역: 연간 庚\(양\) · 여자 → 역행/)).toBeVisible();
@@ -483,20 +484,20 @@ test('운의 흐름 전문가 모드: 대운 계산 방식, 원국과의 관계 
     '대운 丁丑 · 세운 丁未: 충',
   );
   // 이 명조는 신강이라 세운·대운 충을 경계로 읽지 않는 카드이고 보완 문장도 없다 (T8.5, 「岁运」 任氏)
-  const strongClash = next.locator('[data-luck-card="luck-versus-clash-strong"]');
-  await expect(strongClash).toContainText(/근거: DV-D35.*DV-D33/);
-  await expect(strongClash.locator('[data-luck-remedy]')).toHaveCount(0);
+  await expect(next.locator('[data-luck-lines]')).toContainText(
+    '내 기운이 강해 부딪힘을 견디기 쉬운',
+  );
+  await expect(next).not.toContainText('조심할 부분');
+  await expect(section).not.toContainText(EVIDENCE);
   await section.getByText('2026년 월운 보기').click();
   await expect(
     section.getByRole('list', { name: '2026년 월운' }).getByRole('listitem'),
   ).toHaveCount(12);
   // 약점 카드는 보완 방향을 함께 보여 준다 (FR-INT-06, T5.2): 2030 庚戌은 한신 일지 충
   await section.getByLabel('보고 싶은 해').selectOption('2030');
-  await expect(
-    section.locator(
-      'article[data-seun-year="2030"] [data-luck-card="luck-clash-day-neutral"] [data-luck-remedy]',
-    ),
-  ).toContainText('보완: 변화의 방향을 차분히 살펴보면 좋아요.');
+  await expect(section.locator('article[data-seun-year="2030"] [data-luck-lines]')).toContainText(
+    '변화의 방향을 차분히 살펴보면 좋아요.',
+  );
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-luck-expert-360');
   await section.screenshot({
@@ -567,7 +568,7 @@ test('AI 다듬기: 통과한 주제만 다듬은 글, 나머지와 장애 때�
   await page.route(`**${REFINE_PATH}`, fulfillFirstTopic);
   await openResult(page);
   const section = page.getByRole('region', { name: '주제별 풀이' });
-  const first = section.locator('article').first();
+  const first = section.locator('article[data-topic]').first();
   await expect(first).toHaveAttribute('data-source', 'ai');
   await expect(first).toContainText(REFINED_TEXT);
   const rest = section.locator('article[data-source="rule"]');
@@ -599,15 +600,16 @@ async function refineDisabled(page: Page) {
   );
 }
 
-test('주제별 풀이 쉬운 모드: 여섯 주제, 근거 보기는 접혀 있고 열면 근거 카드·자료, 360px 넘침 없음 (FR-INT-03, T5.8)', async ({
+test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제, 낱말 풀이는 접혀 있고 근거 표기는 없음, 360px 넘침 없음 (T5.8, T17.1)', async ({
   page,
 }) => {
   await refineDisabled(page);
   await openResult(page);
   const section = page.getByRole('region', { name: '주제별 풀이' });
   const articles = section.getByRole('article');
-  await expect(articles).toHaveCount(6);
   await expect(articles.getByRole('heading')).toHaveText([
+    '오늘의 운',
+    '이번 달의 운',
     '성격',
     '적성·직업',
     '재물',
@@ -615,18 +617,13 @@ test('주제별 풀이 쉬운 모드: 여섯 주제, 근거 보기는 접혀 있
     '건강 관리',
     /^올해 운 \(\d{4}년\)$/,
   ]);
-  const first = articles.first();
-  const evidence = first.getByRole('list', { name: '근거 카드' });
-  await expect(first.locator('details[data-evidence]')).not.toHaveAttribute('open');
-  await expect(evidence).toBeHidden();
+  const first = section.locator('article[data-topic]').first();
   // 문단에 나온 낱말의 풀이는 접어 두고, 펼치면 용어집 풀이가 보인다 (T8.5 RV-027)
   const terms = first.locator('details[data-terms]');
   await expect(terms).not.toHaveAttribute('open');
   await first.getByText(/^낱말 풀이/).click();
   await expect(terms.locator('[data-term="ilgan"]')).toBeVisible();
-  await first.getByText(/^근거 보기/).click();
-  await expect(evidence).toBeVisible();
-  await expect(evidence.getByRole('listitem').first()).toContainText('근거: DV-');
+  await expect(section).not.toContainText(EVIDENCE);
   // 맞는 카드가 없는 주제는 지어내지 않고 안내만 보인다 (만드는 쪽 말인 '규칙 카드'는 쓰지 않는다, T8.5 RV-051)
   for (const empty of await section.locator('article[data-empty]').all()) {
     await expect(empty).toContainText(/뜻은 아니에요/);
@@ -639,22 +636,18 @@ test('주제별 풀이 쉬운 모드: 여섯 주제, 근거 보기는 접혀 있
   });
 });
 
-test('주제별 풀이 전문가 모드: 문장마다 카드 ID·자료 ID를 펼쳐 보이고, 면책 문구가 두 모드 모두 하단에 있다 (FR-INT-02·03, PRD 7.4)', async ({
+test('주제별 풀이 전문가 모드: 쉬운 모드와 같은 풀이이고 근거 표기는 없으며, 면책 문구가 두 모드 모두 하단에 있다 (PRD 7.4, T17.1)', async ({
   page,
 }) => {
   await refineDisabled(page);
   await openResult(page);
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
-  await switchMode(page, '전문가 모드');
   const section = page.getByRole('region', { name: '주제별 풀이' });
-  await expect(section.locator('details')).toHaveCount(0);
-  const sentences = section.locator('[data-sentence]');
-  expect(await sentences.count()).toBeGreaterThan(6);
-  for (const sentence of await sentences.all()) {
-    await expect(sentence).toContainText(/카드 [a-z0-9-]+.* · 자료 DV-/);
-  }
-  await expect(section.getByRole('list', { name: '근거 카드' }).first()).toBeVisible();
+  const easyTexts = await section.locator('article > p').allInnerTexts();
+  await switchMode(page, '전문가 모드');
+  await expect(section.locator('article > p')).toHaveText(easyTexts);
+  await expect(section).not.toContainText(EVIDENCE);
   await expect(footer).toContainText('전문가와 상담하세요');
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await section.screenshot({

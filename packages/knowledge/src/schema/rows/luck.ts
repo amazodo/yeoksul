@@ -1,0 +1,56 @@
+import { z } from 'zod';
+
+import { TEN_GOD_GROUPS, TEN_GODS, TWELVE_STAGES } from '../constants';
+import {
+  LUCK_AREAS,
+  LUCK_MEETINGS,
+  LUCK_PLACES,
+  LUCK_SPANS,
+  LUCK_SPLITS,
+  LUCK_TONES,
+} from '../luck-facts';
+import { defineRowSchema } from '../table';
+
+/** 날과 달에 드는 십신의 모습 (luck-gods, T17.2) */
+export const luckGodRowSchema = defineRowSchema({
+  god: z.enum(TEN_GODS),
+  span: z.enum(LUCK_SPANS),
+  headline: z.string().min(1),
+  text: z.string().min(1),
+});
+
+/** 그 기운이 나에게 주는 느낌과 해 볼 일 (luck-tones, T17.2) */
+export const luckToneRowSchema = defineRowSchema({
+  group: z.enum(TEN_GOD_GROUPS),
+  tone: z.enum(LUCK_TONES),
+  span: z.enum(LUCK_SPANS),
+  text: z.string().min(1),
+  tip: z.string().min(1),
+});
+
+/** 앞과 뒤의 기운이 갈릴 때의 말 (luck-splits, T17.2) */
+export const luckSplitRowSchema = defineRowSchema({
+  split: z.enum(LUCK_SPLITS),
+  span: z.enum(LUCK_SPANS),
+  text: z.string().min(1),
+});
+
+/** 내 힘이 놓이는 자리 (luck-stages, T17.2) */
+export const luckStageRowSchema = defineRowSchema({
+  stage: z.enum(TWELVE_STAGES),
+  text: z.string().min(1),
+});
+
+/** 원국의 자리와 만나는 모습 (luck-meetings, T17.2) */
+export const luckMeetingRowSchema = defineRowSchema({
+  meeting: z.enum(LUCK_MEETINGS),
+  place: z.enum(LUCK_PLACES),
+  text: z.string().min(1),
+});
+
+/** 한 달의 일·돈·사람 (luck-areas, T17.2) */
+export const luckAreaRowSchema = defineRowSchema({
+  group: z.enum(TEN_GOD_GROUPS),
+  area: z.enum(LUCK_AREAS),
+  text: z.string().min(1),
+});

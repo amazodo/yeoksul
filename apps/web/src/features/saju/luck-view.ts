@@ -34,6 +34,7 @@ import {
   type BranchDestructionsVariant,
   type RuleCard,
   type RuleFacts,
+  type TwelveStagesVariant,
 } from '@yeoksul/knowledge';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 
@@ -52,6 +53,7 @@ export interface LuckContext {
   readonly eokbu: EokbuJudgment;
   readonly facts: RuleFacts;
   readonly destructionVariant: BranchDestructionsVariant;
+  readonly stageVariant: TwelveStagesVariant;
 }
 
 /** 대운 보기 */
@@ -94,6 +96,7 @@ export function luckContextOf(result: CalculationResult, analysis: ChartAnalysis
       judgment.gyeokguk,
     ),
     destructionVariant: profile.tableVariants['branch-destructions'],
+    stageVariant: profile.tableVariants['twelve-stages'],
   };
 }
 

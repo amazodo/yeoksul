@@ -13,6 +13,7 @@
     "./gunghap": "./src/gunghap.ts",
     "./iching": "./src/iching.ts",
     "./judgments": "./src/judgments.ts",
+    "./luck": "./src/luck.ts",
     "./name-hanja": "./src/name-hanja.ts",
     "./naming": "./src/naming.ts",
     "./rules": "./src/rules.ts",

@@ -1,11 +1,10 @@
 /**
  * M5 통합 검증 (T5.9): 입력 → 계산 → 규칙 카드 → 조립 → AI 대체 → 화면을 실제 화면에서 확인한다.
- * 기준 (ROADMAP M5): 해석 문장 근거 100%, 금지 표현 0건, AI 장애 시 규칙 원문 표시,
- * AI 요청에 생년월일시 원본 미포함.
+ * 기준 (ROADMAP M5): 금지 표현 0건, AI 장애 시 규칙 원문 표시, AI 요청에 생년월일시 원본 미포함.
+ * 해석 문장 근거 100%는 화면에서 근거를 숨긴 뒤(T17.1) 단위 시험이 본다 (interpretation-view.test.ts).
  */
 import { type Page, type Route } from '@playwright/test';
 import { checkSentence, type ExpressionAudience } from '@yeoksul/knowledge/expression';
-import { listRuleCards } from '@yeoksul/knowledge/rules';
 
 import {
   REFINE_FAILURES,
@@ -58,10 +57,8 @@ const ALLOWED_BODY_KEYS = ['cardIds', 'sentences', 'text', 'topic', 'topics'];
 
 /** 주제 수: 성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 올해 운 */
 const TOPIC_COUNT = 6;
-
-const CARDS = listRuleCards();
-const CARD_IDS = new Set(CARDS.map((card) => card.id));
-const SOURCE_IDS = new Set(CARDS.flatMap((card) => card.sources.map((source) => source.id)));
+/** 그 앞에 오는 것: 오늘의 운, 이번 달의 운 (T17.2) */
+const MOMENT_COUNT = 2;
 
 /** 문장으로 나눈다 (조립기 splitSentences와 같은 기준) */
 function sentencesOf(text: string): string[] {
@@ -101,35 +98,19 @@ function failWith(reason: RefineFailure) {
     route.fulfill({ status: REFINE_FAILURE_STATUS[reason], json: { ok: false, reason } });
 }
 
-/** 전문가 모드 문장마다 [문장, 카드 ID들, 자료 ID들] */
-async function expertSentences(page: Page) {
-  return interpretation(page)
-    .locator('li[data-sentence]')
-    .evaluateAll((items) =>
-      items.map((item) => {
-        const meta = item.querySelector('span.block')?.textContent ?? '';
-        const [cards = '', sources = ''] = meta.replace(/^카드 /u, '').split(' · 자료 ');
-        return {
-          text: item.childNodes[0]?.textContent ?? '',
-          cardIds: cards.split(', ').filter((id) => id !== ''),
-          sourceIds: sources.split(', ').filter((id) => id !== ''),
-        };
-      }),
-    );
-}
-
 for (const review of REVIEW_CASES) {
-  test(`M5 화면 검사 (${review.name}): 근거 100%, 금지 표현 0건, AI 요청에 입력값 없음`, async ({
+  test(`M5 화면 검사 (${review.name}): 금지 표현 0건, 근거 표기 없음, AI 요청에 입력값 없음`, async ({
     page,
   }) => {
     const bodies = await captureRefine(page, failWith('disabled'));
     await openResult(page, review.entry);
     const section = interpretation(page);
     await expect(section).toHaveAttribute('data-refine', 'disabled');
-    await expect(section.locator('article')).toHaveCount(TOPIC_COUNT);
+    await expect(section.locator('article[data-topic]')).toHaveCount(TOPIC_COUNT);
+    await expect(section.locator('article[data-moment]')).toHaveCount(MOMENT_COUNT);
 
-    // 쉬운 모드: 문단·안내·근거 보기 글 모두 사용자 문장 기준으로 검사
-    const easyTexts = await section.locator('p').allTextContents();
+    // 쉬운 모드: 문단·안내·오늘과 이번 달의 운 모두 사용자 문장 기준으로 검사
+    const easyTexts = await section.locator('p, [data-moment] dd').allTextContents();
     expect(flaggedSentences(easyTexts, 'user')).toEqual([]);
 
     // AI 요청: 한 번, 입력값 없이 주제·문장·카드 ID만
@@ -138,29 +119,17 @@ for (const review of REVIEW_CASES) {
     expect(body).not.toMatch(review.leak);
     expect([...jsonKeys(JSON.parse(body))].sort()).toEqual(ALLOWED_BODY_KEYS);
 
-    // 전문가 모드: 모든 문장에 있는 카드 ID와 자료 ID, 전문가 문장 기준 표현 검사
+    // 전문가 모드: 근거를 숨긴 동안은 같은 쉬운 풀이를 쓴다 (AI로 다듬지 않은 규칙 원문, T17.1)
     await switchMode(page, '전문가 모드');
     await expect(section).toHaveAttribute('data-refine', 'off');
-    const sentences = await expertSentences(page);
-    expect(sentences.length).toBeGreaterThan(0);
-    const unbacked = sentences.filter(
-      (sentence) =>
-        sentence.cardIds.length === 0 ||
-        sentence.sourceIds.length === 0 ||
-        !sentence.cardIds.every((id) => CARD_IDS.has(id)) ||
-        !sentence.sourceIds.every((id) => SOURCE_IDS.has(id)),
-    );
-    expect(unbacked).toEqual([]);
-    const expertNotes = await section.locator('article > p').allTextContents();
-    const expertTexts = sentences.map((sentence) => sentence.text);
-    expect(flaggedSentences(expertTexts, 'expert')).toEqual([]);
-    expect(flaggedSentences(expertNotes, 'user')).toEqual([]);
+    const expertTexts = await section.locator('p, [data-moment] dd').allTextContents();
+    expect(expertTexts).toEqual(easyTexts);
+    await expect(section).not.toContainText(/근거|카드 [a-z]+-|[A-Z]{2}-[A-Z]\d+|[『「]/u);
     expect(bodies).toHaveLength(1);
     const easyCount = easyTexts.flatMap(sentencesOf).length;
-    const cardCount = new Set(sentences.flatMap((sentence) => sentence.cardIds)).size;
     test.info().annotations.push({
       type: '검사한 문장',
-      description: `쉬운 ${String(easyCount)} · 전문가 ${String(sentences.length)} · 카드 ${String(cardCount)}`,
+      description: `쉬운 ${String(easyCount)}`,
     });
   });
 }

@@ -1,0 +1,68 @@
+import { describe, expect, it } from 'vitest';
+
+import { checkSentence } from './expression';
+import {
+  LUCK_AREAS,
+  LUCK_MEETINGS,
+  LUCK_PLACES,
+  LUCK_SPANS,
+  LUCK_SPLITS,
+  LUCK_TONES,
+  TEN_GOD_GROUPS,
+  TEN_GODS,
+  TWELVE_STAGES,
+} from './index';
+import { getLuckRows } from './luck';
+
+/** 두 이름의 모든 짝 ('첫째 둘째') */
+function pairsOf(first: readonly string[], second: readonly string[]): string[] {
+  return first.flatMap((a) => second.map((b) => `${a} ${b}`)).sort();
+}
+
+describe('오늘의 운과 이번 달의 운 표 (T17.2)', () => {
+  it('십신·느낌·갈림·자리·만남·한 달의 자리마다 말이 빠짐없이 하나씩 있다', () => {
+    expect(
+      getLuckRows('luck-gods')
+        .map((row) => `${row.god} ${row.span}`)
+        .sort(),
+    ).toEqual(pairsOf(TEN_GODS, LUCK_SPANS));
+    expect(
+      getLuckRows('luck-tones')
+        .map((row) => `${row.group} ${row.tone} ${row.span}`)
+        .sort(),
+    ).toEqual(pairsOf(pairsOf(TEN_GOD_GROUPS, LUCK_TONES), LUCK_SPANS));
+    expect(
+      getLuckRows('luck-splits')
+        .map((row) => `${row.split} ${row.span}`)
+        .sort(),
+    ).toEqual(pairsOf(LUCK_SPLITS, LUCK_SPANS));
+    expect(getLuckRows('luck-stages').map((row) => row.stage)).toEqual([...TWELVE_STAGES]);
+    expect(
+      getLuckRows('luck-meetings')
+        .map((row) => `${row.meeting} ${row.place}`)
+        .sort(),
+    ).toEqual(pairsOf(LUCK_MEETINGS, LUCK_PLACES));
+    expect(
+      getLuckRows('luck-areas')
+        .map((row) => `${row.group} ${row.area}`)
+        .sort(),
+    ).toEqual(pairsOf(TEN_GOD_GROUPS, LUCK_AREAS));
+  });
+
+  it('말에 한자·사주 용어·금지 표현이 없고, 같은 말이 되풀이되지 않는다', () => {
+    const texts = [
+      ...getLuckRows('luck-gods').flatMap((row) => [row.headline, row.text]),
+      ...getLuckRows('luck-tones').flatMap((row) => [row.text, row.tip]),
+      ...getLuckRows('luck-splits').map((row) => row.text),
+      ...getLuckRows('luck-stages').map((row) => row.text),
+      ...getLuckRows('luck-meetings').map((row) => row.text),
+      ...getLuckRows('luck-areas').map((row) => row.text),
+    ];
+    for (const text of texts) {
+      expect(text).not.toMatch(/[\u4e00-\u9fff]/u);
+      expect(text).not.toMatch(/용신|희신|기신|일간|일지|월지|십신|비겁|식상|재성|관성|인성/u);
+      expect(checkSentence(text), text).toEqual([]);
+    }
+    expect(new Set(texts).size).toBe(texts.length);
+  });
+});

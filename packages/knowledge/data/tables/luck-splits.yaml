@@ -1,0 +1,20 @@
+# 앞과 뒤의 기운이 다를 때 (T17.2)
+kind: table
+id: luck-splits
+title: 천간과 지지가 갈리는 날과 달
+description: '천간은 필요한 기운인데 지지는 꺼리는 기운이면 front(앞이 가볍다), 반대면 back(뒤가 가볍다)이다. 천간을 앞, 지지를 뒤로 나눠 보는 법을 하루와 한 달에 옮긴 것과 말은 이 서비스가 정했다.'
+sources:
+  - { id: DV-D31, locator: '卷一 「看流年大运法」' }
+rows:
+  - split: front
+    span: day
+    text: '시작은 가볍고 뒤로 갈수록 힘이 드는 하루예요. 중요한 일을 오전에 두면 균형이 맞아요.'
+  - split: back
+    span: day
+    text: '시작은 더디지만 뒤로 갈수록 편안해지는 하루예요. 오전에 풀리지 않은 일은 오후에 다시 보면 나아요.'
+  - split: front
+    span: month
+    text: '앞쪽 보름은 가볍고 뒤쪽 보름은 힘이 더 들어요. 중요한 약속과 시작은 앞쪽에 두면 좋아요.'
+  - split: back
+    span: month
+    text: '앞쪽 보름은 더디고 뒤쪽 보름으로 갈수록 풀려요. 초반에는 준비를 하고 후반에 움직이면 좋아요.'

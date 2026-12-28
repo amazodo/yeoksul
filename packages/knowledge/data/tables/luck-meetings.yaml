@@ -1,0 +1,69 @@
+# 내 사주의 어느 자리와 만나는지 (T17.2)
+kind: table
+id: luck-meetings
+title: 날과 달의 지지가 원국의 자리와 만나는 모습
+description: 'join은 육합·반합·삼합·방합, clash는 충, friction은 형·파·해다. 연주는 집안 어른과 먼 관계, 월주는 일터와 부모 형제, 일주는 나와 배우자, 시주는 자녀와 앞날로 보는 자리(궁위)의 뜻을 따르고, 풀어 쓴 말은 이 서비스가 썼다.'
+sources:
+  - { id: SJ-P35, locator: '초록: 궁위론과 십성론의 육친 배속' }
+  - { id: CM-D06, locator: '卷二 「論合」·「論衝破」·「論害」·「論刑」' }
+rows:
+  - {
+      meeting: join,
+      place: year,
+      text: '집안 어른이나 오래 알던 사람과 이어지는 기운이 있어요. 반가운 소식이나 옛 인연이 힘이 될 수 있어요.',
+    }
+  - {
+      meeting: join,
+      place: month,
+      text: '함께 일하는 사람과 손발이 맞는 기운이 있어요. 의논하거나 부탁할 일이 있다면 이때가 편해요.',
+    }
+  - {
+      meeting: join,
+      place: day,
+      text: '나와 가까운 사람의 자리가 부드럽게 이어져요. 마음을 전하거나 함께 시간을 보내기에 좋아요.',
+    }
+  - {
+      meeting: join,
+      place: hour,
+      text: '앞으로의 계획이나 아랫사람과의 일이 매끄럽게 이어져요. 다음 일을 그려 보기에 좋아요.',
+    }
+  - {
+      meeting: clash,
+      place: year,
+      text: '집안일이나 멀리서 오는 소식으로 일정이 바뀌기 쉬워요. 계획에 여유를 조금 남겨 두면 좋아요.',
+    }
+  - {
+      meeting: clash,
+      place: month,
+      text: '일하는 자리에 움직임이 있어요. 일정이 갑자기 바뀌거나 의견이 갈리더라도 하나씩 확인하면 정리돼요.',
+    }
+  - {
+      meeting: clash,
+      place: day,
+      text: '내 자리를 흔드는 기운이라 마음이 바빠지고, 가까운 사람에게 말이 날카로워지기 쉬워요. 일정에 여유를 두고 천천히 움직이세요.',
+    }
+  - {
+      meeting: clash,
+      place: hour,
+      text: '세워 둔 계획이 바뀌기 쉬워요. 다른 방법을 하나 더 준비해 두면 마음이 놓여요.',
+    }
+  - {
+      meeting: friction,
+      place: year,
+      text: '집안이나 오래된 관계에서 사소하게 신경 쓸 일이 생기기 쉬워요. 가볍게 넘기면 오래가지 않는 편이에요.',
+    }
+  - {
+      meeting: friction,
+      place: month,
+      text: '일터에서 작은 어긋남이 생기기 쉬워요. 말로 전한 것은 글로도 한 번 남겨 두세요.',
+    }
+  - {
+      meeting: friction,
+      place: day,
+      text: '가까운 사이일수록 서운함이 쌓이기 쉬워요. 짐작하지 말고 물어보는 편이 편안해요.',
+    }
+  - {
+      meeting: friction,
+      place: hour,
+      text: '마무리에서 손이 한 번 더 가기 쉬워요. 끝내기 전에 다시 살펴보세요.',
+    }
