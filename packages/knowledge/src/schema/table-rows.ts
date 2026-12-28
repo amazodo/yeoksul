@@ -27,6 +27,7 @@ import {
   woldeokRowSchema,
 } from './rows/sinsal';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
+import { hexagramRowSchema, trigramRowSchema } from './rows/iching';
 import { initialSoundElementRowSchema } from './rows/naming';
 import { specialStructureRowSchema } from './rows/special-structures';
 import { tenGodRowSchema } from './rows/ten-gods';
@@ -79,6 +80,8 @@ export const TABLE_ROW_SCHEMAS = {
   'gyeokguk-outcomes': gyeokgukOutcomeRowSchema,
   'special-structures': specialStructureRowSchema,
   'initial-sound-elements': initialSoundElementRowSchema,
+  trigrams: trigramRowSchema,
+  hexagrams: hexagramRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -103,5 +106,20 @@ export const JUDGMENT_TABLE_IDS = [
 
 export type JudgmentTableId = (typeof JUDGMENT_TABLE_IDS)[number];
 
-/** 기본 진입점(getTableRows)에서 읽는 표: 판단 표를 뺀 나머지 */
-export type CoreTableId = Exclude<TableId, JudgmentTableId>;
+/** 주역 표 (T12.1). 주역 점 화면에서만 쓰므로 '@yeoksul/knowledge/iching'의 getIchingRows로 읽는다 */
+export const ICHING_TABLE_IDS = ['trigrams', 'hexagrams'] as const satisfies readonly TableId[];
+
+export type IchingTableId = (typeof ICHING_TABLE_IDS)[number];
+
+/** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
+export const SEPARATE_TABLE_SETS: readonly {
+  readonly file: string;
+  readonly constant: string;
+  readonly ids: readonly TableId[];
+}[] = [
+  { file: 'judgments.ts', constant: 'KNOWLEDGE_JUDGMENTS', ids: JUDGMENT_TABLE_IDS },
+  { file: 'iching-tables.ts', constant: 'ICHING_TABLES', ids: ICHING_TABLE_IDS },
+];
+
+/** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
+export type CoreTableId = Exclude<TableId, JudgmentTableId | IchingTableId>;

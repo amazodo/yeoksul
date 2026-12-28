@@ -75,7 +75,7 @@
 | DV-D36 | archive.org — 『刻京台增補淵海子平大全』 6권 | 明 萬曆 28년(1600) 喬山堂 간본 스캔 (李欽 增補로 표기) | [archive.org](https://archive.org/details/20260506_20260506_1149) | OCR 텍스트가 거의 깨져 이미지로만 볼 수 있다. DV-D14(위키문헌, 미완성)에 없는 대목(起運 등)을 확인할 후보 |
 | DV-D37 | archive.org — 『三命通會』 卷一~十二 스캔 | 권별 24건. 같은 권이 두 벌씩 있어 다른 스캔으로 보인다. 날짜 메타 없음 | [검색](https://archive.org/search?query=title%3A%28%E4%B8%89%E5%91%BD%E9%80%9A%E6%9C%83%29) | DV-D29(위키문헌 四庫全書本) 판본 대조용 |
 | DV-D38 | archive.org — 『欽定協紀辨方書』 36권 | 淸 乾隆 6년(1741) 允祿 등이 엮은 황실 택일서 | [1741년 판본](https://archive.org/details/20260504_20260504_0517) · [권별 검색](https://archive.org/search?query=title%3A%28%E5%8D%94%E7%B4%80%E8%BE%A8%E6%96%B9%E6%9B%B8%29) | OCR 텍스트 있음(품질 미확인). 내용 미확인. 신살 정의 대조 후보. 위키문헌에는 사고전서본이 있다 (DV-D53) |
-| DV-D39 | Project Gutenberg #25501 — 『易經』 | 원문 평문 텍스트(111kB), 미국 퍼블릭 도메인 | [gutenberg](https://www.gutenberg.org/ebooks/25501) | DV-D13(ctext) 대조용. 십익 포함 여부 미확인 |
+| DV-D39 | Project Gutenberg #25501 — 『易經』 | 원문 평문 텍스트(111kB), 미국 퍼블릭 도메인. 64괘의 괘사와 대상전을 2026-12-28에 한 구절씩 확인함 (T12.1) | [gutenberg](https://www.gutenberg.org/ebooks/25501) | DV-D13(ctext) 대조용. 십익도 들어 있음. 통행본과 글자가 다른 곳이 있음(蒙괘 初噬告, 賁괘 小利有所往, 巽괘 利攸往) |
 | DV-D40 | archive.org — 『周易本義』 (朱熹) | 검색 70건 (本義·拾遺·通釋 등 여러 계열) | [검색](https://archive.org/search?query=title%3A%28%E5%91%A8%E6%98%93%E6%9C%AC%E7%BE%A9%29) | 판본 미정리 |
 | DV-D41 | archive.org — Legge, *The Yi King* (Sacred Books of the East 16, 1882) | 영역본 490쪽 (Motilal Banarsidass 재간 스캔) | [archive.org](https://archive.org/details/mlbd.sacredbooksofeas0000fmax.vol.16) | DV-D13에도 Legge 영역이 병기됨 |
 | DV-D42 | 『增刪卜易』 (野鶴老人) — 육효 | 1698년 판본 6권 스캔(OCR 있음), 위키문헌 텍스트(卷之一부터, 排版不佳 표시) | [archive.org](https://archive.org/details/20260507_20260507_0127) · [zh.wikisource](https://zh.wikisource.org/wiki/%E5%A2%9E%E5%88%AA%E5%8D%9C%E6%98%93) | v1 범위 밖 |
@@ -105,6 +105,7 @@
 | DV-D62 | 維基文庫 — 『滴天髓闡微』 (任鐵樵) | DV-D33과 같은 책의 다른 입력본. 원주와 任氏 주가 나뉘어 있다 | [zh.wikisource](https://zh.wikisource.org/wiki/%E6%BB%B4%E5%A4%A9%E9%AB%93%E9%97%A1%E5%BE%AE) | 2026-12-28 확인. **용신 테스트셋의 명조 250개가 이 판본에도 모두 있다** (네 기둥만 대조, 판단 문장은 대조하지 않음) |
 | DV-D63 | 維基文庫 — 『宅經』·『葬書』·『地理辨正』 — 풍수 | 『宅經』은 집, 『葬書』는 묏자리, 『地理辨正』은 『靑囊序』 등에 蔣大鴻이 주를 단 책 | [宅經](https://zh.wikisource.org/wiki/%E5%AE%85%E7%B6%93) · [葬書 內篇](https://zh.wikisource.org/wiki/%E8%91%AC%E6%9B%B8/%E5%85%A7%E7%AF%87) · [地理辨正](https://zh.wikisource.org/wiki/%E5%9C%B0%E7%90%86%E8%BE%A8%E6%AD%A3) | 2026-12-28 확인. 『宅經』은 상·하권 가운데 상권, 『葬書』는 내편만 열어 봄. 번역서는 OT-B10·B11(금낭경). v1 범위 밖 |
 | DV-D64 | 위키문헌 — 『훈민정음』 해례본 (1446) | 「制字解」에 첫소리 다섯 갈래의 오행·계절·음이 적혀 있다. 조선어학회 영인본을 옮긴 글 | [ko.wikisource](https://ko.wikisource.org/wiki/%ED%9B%88%EB%AF%BC%EC%A0%95%EC%9D%8C) · [zh.wikisource](https://zh.wikisource.org/wiki/%E8%A8%93%E6%B0%91%E6%AD%A3%E9%9F%B3) | 2026-12-28 두 입력본 대조. 입술소리 대목은 ko "脣方而合", zh "脣方爲合"으로 한 글자가 다르고 오행은 같다. 반혀소리(ㄹ)의 오행은 적혀 있지 않다 |
+| DV-D65 | 維基文庫 — 『御纂周易折中』(四庫全書本) 卷20에 실린 朱熹 『易學啓蒙』 「考變占」 — 주역 | 변하는 효가 몇 개인지에 따라 어느 글을 읽을지 정한 일곱 규칙 | [卷20](https://zh.wikisource.org/wiki/%E5%BE%A1%E7%BA%82%E5%91%A8%E6%98%93%E6%8A%98%E4%B8%AD_(%E5%9B%9B%E5%BA%AB%E5%85%A8%E6%9B%B8%E6%9C%AC)/%E5%8D%B720) | 2026-12-28 확인. 두 효와 네 효가 변할 때의 규칙은 경전에 없어 미루어 정했다고 원문이 밝힌다(經傳無文今以例推之) |
 
 ---
 

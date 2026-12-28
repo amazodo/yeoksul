@@ -143,6 +143,23 @@ export async function readName(page: Page, surname: string, givenName: string) {
   await page.getByRole('button', { name: '소리 읽기' }).click();
 }
 
+/** 첫 화면에서 주역 점 화면으로 간다 (T12.4) */
+export async function openIching(page: Page) {
+  await page.goto('/');
+  await waitForHydration(page);
+  await page.getByRole('button', { name: '주역 점 보기' }).click();
+  await expect(page.getByRole('heading', { name: '주역 점', level: 1 })).toBeVisible();
+}
+
+/** 직접 던진 동전 여섯 번의 앞면 수를 넣는다 (첫 번째가 맨 아래 효) */
+export async function enterThrows(page: Page, heads: readonly number[]) {
+  await page.getByText('내 동전으로 던지기', { exact: true }).click();
+  for (const [index, count] of heads.entries()) {
+    const group = page.getByRole('radiogroup', { name: `${String(index + 1)}번째 앞면` });
+    await group.getByText(`${String(count)}개`, { exact: true }).click();
+  }
+}
+
 /** 화면 모드를 바꾼다 (머리글의 모드 전환, FR-MODE-01) */
 export async function switchMode(page: Page, name: '쉬운 모드' | '전문가 모드') {
   await page.getByRole('button', { name }).click();

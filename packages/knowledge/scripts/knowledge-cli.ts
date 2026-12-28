@@ -46,13 +46,11 @@ function checkGeneratedFresh([path, rendered]: GeneratedFile): ValidationIssue[]
 function generatedFilesOf(modules: KnowledgeModules): GeneratedFile[] {
   return [
     [join(GENERATED_DIR, 'knowledge.ts'), modules.core],
-    [join(GENERATED_DIR, 'judgments.ts'), modules.judgments],
     [join(GENERATED_DIR, 'glossaries.ts'), modules.glossaries],
     [join(GENERATED_DIR, 'rule-cards.ts'), modules.ruleCards],
-    ...Object.entries(modules.cardSets).map(([file, source]): GeneratedFile => [
-      join(GENERATED_DIR, file),
-      source,
-    ]),
+    ...Object.entries({ ...modules.tableSets, ...modules.cardSets }).map(
+      ([file, source]): GeneratedFile => [join(GENERATED_DIR, file), source],
+    ),
     [join(GENERATED_DIR, 'expression-policy.ts'), modules.expressionPolicies],
   ];
 }

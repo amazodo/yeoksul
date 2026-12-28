@@ -1,15 +1,23 @@
+'use client';
+
 import {
   GUNGHAP_PATH,
   GUNGHAP_TITLE,
+  ICHING_PATH,
+  ICHING_TITLE,
   NAMING_PATH,
   NAMING_TITLE,
 } from '@/features/navigation/paths';
-import { loadGunghapScreen, loadNamingScreen } from '@/features/navigation/screens';
+import {
+  loadGunghapScreen,
+  loadIchingScreen,
+  loadNamingScreen,
+} from '@/features/navigation/screens';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
 
 import { ScreenEntry, type ScreenEntryProps } from './screen-entry';
 
-/** 결과 화면에서 이어지는 화면의 칸 */
+/** 다른 화면으로 가는 칸 */
 const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
   gunghap: {
     titleId: 'gunghap-title',
@@ -29,9 +37,18 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     path: NAMING_PATH,
     load: loadNamingScreen,
   },
+  iching: {
+    titleId: 'iching-title',
+    title: ICHING_TITLE,
+    description:
+      '물음을 하나 정하고 동전 셋을 여섯 번 던져 『주역』의 64괘 가운데 하나를 얻어요. 생년월일은 쓰지 않아요.',
+    buttonLabel: '주역 점 보기',
+    path: ICHING_PATH,
+    load: loadIchingScreen,
+  },
 };
 
-/** 궁합(T10.5)·이름 풀이(T11.4) 화면으로 가는 칸 */
+/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4) 화면으로 가는 칸 */
 export function LinkedEntry({ id }: { id: LinkedSectionId }) {
   return <ScreenEntry {...LINKED_ENTRIES[id]} />;
 }

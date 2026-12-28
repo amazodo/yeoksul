@@ -4,7 +4,9 @@ import { expect, test } from './fixtures';
 import {
   SAMPLE_ENTRY,
   fillBirth,
+  enterThrows,
   openGunghap,
+  openIching,
   openNaming,
   openPartnerForm,
   openResult,
@@ -374,6 +376,19 @@ async function problemsOf(page: Page) {
 
 /** 위반이 없는 화면 */
 const CLEAN = { contrast: [], structure: [], overflows: false };
+
+test('주역 점 화면: 대비·구조·320px 넘침 위반 0건 (던지기 전, 직접 넣기, 결과 두 모드, T12.4)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openIching(page);
+  const before = await problemsOf(page);
+  await enterThrows(page, [3, 0, 1, 2, 1, 2]);
+  const easy = await problemsOf(page);
+  await switchMode(page, '전문가 모드');
+  const expert = await problemsOf(page);
+  expect({ before, easy, expert }).toEqual({ before: CLEAN, easy: CLEAN, expert: CLEAN });
+});
 
 test('이름 풀이 화면: 대비·구조·320px 넘침 위반 0건 (입력 오류, 결과 두 모드, T11.4)', async ({
   page,

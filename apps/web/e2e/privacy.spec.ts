@@ -18,10 +18,12 @@ import { SERVICE_VERSION } from '../src/lib/site';
 
 import { CHAT_ON, expect, test } from './fixtures';
 import {
+  enterThrows,
   fillBirth,
   fillDateTimeSex,
   jsonKeys,
   openGunghap,
+  openIching,
   openNaming,
   openResult,
   switchMode,
@@ -34,6 +36,8 @@ const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
 const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
 /** 이름 풀이에 넣은 이름(남궁슬기)이 새면 보이는 글 */
 const NAME_LEAK = /남궁|슬기/;
+/** 주역 점에서 나온 괘(수화기제 → 수풍정)가 새면 보이는 글 */
+const HEXAGRAM_LEAK = /기제|既濟|수풍정|水風井|iching-hexagram/;
 /** 해외 입력: 1990-06-15 14:30 (경도는 화면에서 읽어 새는 글에 더한다) */
 const OVERSEAS_ENTRY = { year: '1990', month: '6', day: '15', time: '14:30', sex: '여' } as const;
 /** 해외 입력의 시간대: 미국 시카고 */
@@ -362,6 +366,24 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
+});
+
+test('주역 점: 나온 괘가 요청·주소·저장소에 없고, 나갔다 오면 지워진다 (T12.4, FR-IC-06)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await openIching(page);
+  await enterThrows(page, [3, 0, 1, 2, 1, 2]);
+  await expect(page.locator('[data-hexagram-title]')).toHaveText([/^수화기제/, /^수풍정/]);
+  const leaked = traffic.requests.filter((request) => HEXAGRAM_LEAK.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);
+  expect(traffic.urls.filter((url) => HEXAGRAM_LEAK.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).not.toMatch(HEXAGRAM_LEAK);
+  await page.getByRole('link', { name: '첫 화면으로' }).click();
+  await page.getByRole('button', { name: '주역 점 보기' }).click();
+  await expect(page.locator('[data-throws]')).toHaveAttribute('data-throws', '0');
 });
 
 test('궁합 이미지: 고른 사람의 입력값만 그린다 (검사가 실제로 잡는지 확인), PNG에 글 덩어리 없음 (T10.6)', async ({

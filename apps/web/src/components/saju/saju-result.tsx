@@ -118,6 +118,7 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <SinsalReference analysis={analysis} mode={mode} />;
     case 'gunghap':
     case 'naming':
+    case 'iching':
       return <LinkedEntry id={id} />;
     case 'share':
       return <ShareSection input={input} result={result} analysis={analysis} />;

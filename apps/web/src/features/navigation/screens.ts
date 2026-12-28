@@ -1,5 +1,5 @@
 /**
- * 화면 전환: 첫 화면(/)·결과 화면(/saju)·궁합(/gunghap)·이름 풀이(/naming)를 페이지를 새로 열지 않고 바꾼다.
+ * 화면 전환: 첫 화면(/)·결과 화면(/saju)·궁합(/gunghap)·이름 풀이(/naming)·주역 점(/iching)을 페이지를 새로 열지 않고 바꾼다.
  * Next 라우터로 옮기면 그사이 새 배포가 올라왔을 때 페이지 전체를 새로 열어, 메모리에만 있는 입력이
  * 사라진다 (NFR-PRIV-02로 저장하지 않는다). 그래서 주소만 바꾸고 화면은 AppScreens가 고른다.
  */
@@ -22,6 +22,11 @@ export function loadNamingScreen() {
   return import('@/components/naming/naming-screen');
 }
 
+/** 주역 점 화면 코드(64괘 표와 카드 포함)를 받는다 (T12.4) */
+export function loadIchingScreen() {
+  return import('@/components/iching/iching-screen');
+}
+
 /**
  * 결과 화면에서 이어지는 화면들의 코드를 차례로 받아 둔다. 결과를 보는 사이 새 배포가 올라오면
  * 옛 코드를 못 받기 때문이다 (T10.5)
@@ -29,6 +34,7 @@ export function loadNamingScreen() {
 export async function loadLinkedScreens() {
   await loadGunghapScreen();
   await loadNamingScreen();
+  await loadIchingScreen();
 }
 
 /** openScreen이 주소를 바꿨다고 알리는 이벤트 */

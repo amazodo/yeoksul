@@ -1,12 +1,20 @@
 import { describe, expect, it } from 'vitest';
 
-import { documentTitleOf, GUNGHAP_PATH, HOME_PATH, NAMING_PATH, RESULT_PATH } from './paths';
+import {
+  documentTitleOf,
+  GUNGHAP_PATH,
+  HOME_PATH,
+  ICHING_PATH,
+  NAMING_PATH,
+  RESULT_PATH,
+} from './paths';
 
 describe('화면 이름', () => {
   it('문서 제목은 layout·결과 페이지 metadata와 같은 꼴이다', () => {
     expect(documentTitleOf(RESULT_PATH)).toBe('사주 원국 — 코도사');
     expect(documentTitleOf(GUNGHAP_PATH)).toBe('궁합 — 코도사');
     expect(documentTitleOf(NAMING_PATH)).toBe('이름 풀이 — 코도사');
+    expect(documentTitleOf(ICHING_PATH)).toBe('주역 점 — 코도사');
     expect(documentTitleOf(HOME_PATH)).toBe('코도사 — 근거를 보여주는 사주 분석');
   });
 });

@@ -18,12 +18,17 @@ export const GUNGHAP_TITLE = '궁합';
 export const NAMING_PATH = '/naming';
 /** 이름 풀이 화면 이름 */
 export const NAMING_TITLE = '이름 풀이';
+/** 주역 점 화면 주소 (T12.4) */
+export const ICHING_PATH = '/iching';
+/** 주역 점 화면 이름 */
+export const ICHING_TITLE = '주역 점';
 
 /** 첫 화면이 아닌 화면의 이름 */
 const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
   [RESULT_PATH, RESULT_TITLE],
   [GUNGHAP_PATH, GUNGHAP_TITLE],
   [NAMING_PATH, NAMING_TITLE],
+  [ICHING_PATH, ICHING_TITLE],
 ]);
 
 /** 주소에 맞는 문서 제목 (layout.tsx의 metadata와 같은 꼴) */

@@ -11,6 +11,7 @@
  * - chart: 원국 분석 — 십신·지장간·12운성·합충·공망·신살 1군 (T1.15)
  * - luck: 대운 — 순역·절입까지 거리·대운수·교운 순간·대운표, 시각 모름 하루 범위 (T4.5) · 세운·월운 — 입춘·12절 기준 간지와 기간 (T4.6)
  * - gunghap: 궁합 — 두 사주의 필요한 기운·일지·일간·오행 비교 (T10.2), 맞은 카드를 묶어 문장으로 (T10.4)
+ * - iching: 주역 점 — 동전으로 얻은 괘, 변하는 효, 읽을 괘 (T12.2)
  * - naming: 이름의 소리 오행 — 첫소리 배속 두 가지, 이웃한 소리의 관계 (T11.2)
  * - saju: 사주 계산 진입점 calculateSaju — 옵션 풀기, 지원 범위 확인, 계산 과정(trace) 기록 (T1.10)
  */
@@ -20,6 +21,7 @@ export * from './calendar';
 export * from './chart';
 export * from './ganji';
 export * from './gunghap';
+export * from './iching';
 export * from './interpret';
 export * from './pillars';
 export * from './place';

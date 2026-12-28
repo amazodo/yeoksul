@@ -405,10 +405,14 @@ export const SOUND_ELEMENT_VARIANTS = ['haerye', 'modern-naming'] as const;
 /** 첫소리 오행 기본 배속 (작명 계획서 N2, 사용자 확인 전) */
 export const DEFAULT_SOUND_ELEMENT_VARIANT = 'haerye';
 
+/** 팔괘 (선천 차례: 건 태 리 진 손 감 간 곤) — 이름과 줄은 trigrams 테이블 */
+export const TRIGRAMS = ['qian', 'dui', 'li', 'zhen', 'xun', 'kan', 'gen', 'kun'] as const;
+
 /** 기본 학파 프로파일 ID (data/profiles/default.yaml, T0.11) */
 export const DEFAULT_SCHOOL_PROFILE_ID = 'default';
 
 export type Stem = (typeof STEMS)[number];
+export type Trigram = (typeof TRIGRAMS)[number];
 export type InitialSound = (typeof INITIAL_SOUNDS)[number];
 export type SoundClass = (typeof SOUND_CLASSES)[number];
 export type SoundElementVariant = (typeof SOUND_ELEMENT_VARIANTS)[number];

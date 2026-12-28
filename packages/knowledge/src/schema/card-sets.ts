@@ -3,6 +3,7 @@
  * 새 분야의 카드는 여기에 한 줄을 더하고, '@yeoksul/knowledge/<분야>' 진입점을 만든다.
  */
 import { GUNGHAP_DOCUMENT_ID, GUNGHAP_FACTS } from './gunghap-facts';
+import { ICHING_DOCUMENT_ID, ICHING_FACTS } from './iching-facts';
 import { NAMING_DOCUMENT_ID, NAMING_FACTS } from './naming-facts';
 import type { RuleFactSpec } from './rule-facts';
 
@@ -31,6 +32,13 @@ export const SEPARATE_CARD_SETS: readonly SeparateCardSet[] = [
     constant: 'NAMING_CARDS',
     factsName: 'schema/naming-facts.ts의 NAMING_FACTS',
     facts: NAMING_FACTS,
+  },
+  {
+    documentId: ICHING_DOCUMENT_ID,
+    file: 'iching-cards.ts',
+    constant: 'ICHING_CARDS',
+    factsName: 'schema/iching-facts.ts의 ICHING_FACTS',
+    facts: ICHING_FACTS,
   },
 ];
 

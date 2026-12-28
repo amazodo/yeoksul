@@ -1,4 +1,5 @@
 import { BirthForm } from '@/components/birth-form/birth-form';
+import { LinkedEntry } from '@/components/saju/linked-entry';
 import { GanjiPreview } from './ganji-preview';
 import { ModeHint } from './mode-hint';
 
@@ -23,6 +24,7 @@ export function HomeContent() {
         </p>
         <ModeHint />
       </section>
+      <LinkedEntry id="iching" />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">간지 22자</h2>
         <GanjiPreview />
