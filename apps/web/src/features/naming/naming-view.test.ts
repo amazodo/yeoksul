@@ -15,7 +15,7 @@ import {
   nameSubjectOf,
 } from './name-letters';
 import { HANJA_HINT, NAME_SUMMARIES, nameReportOf, namingReferenceOf } from './name-report';
-import { nameOwnerOf, NAMING_CAUTION, suggestionOf } from './naming-view';
+import { nameOwnerOf, NAMING_CAUTION, NO_SAJU_NOTE, suggestionOf } from './naming-view';
 import { nameFormSchema } from './schema';
 
 /** 1990-05-15 14:30 서울 종로 (대표 사례) */
@@ -117,8 +117,8 @@ describe('종합 풀이', () => {
       if (report === null) throw new Error(givenName);
       const { basis, notes } = namingReferenceOf(report);
       const texts = [
-        ...[NAMING_CAUTION, HANJA_HINT, ...Object.values(NAME_SUMMARIES)],
-        ...[report.impression, report.need, report.meaning ?? '', report.balance ?? ''],
+        ...[NAMING_CAUTION, NO_SAJU_NOTE, HANJA_HINT, ...Object.values(NAME_SUMMARIES)],
+        ...[report.impression, report.need ?? '', report.meaning ?? '', report.balance ?? ''],
         ...[basis ?? '', report.flowTip ?? '', ...notes.map((note) => note.text)],
       ];
       for (const text of texts) expect(checkSentence(text), text).toEqual([]);
@@ -171,5 +171,27 @@ describe('참고할 첫소리', () => {
         for (const order of suggestion?.orders ?? []) expect(order).toMatch(/[ㄱ-ㅎ] → .*[ㄱ-ㅎ]/);
       }
     }
+  });
+});
+
+describe('사주 없이 (T11.8, FR-NM-12)', () => {
+  const entry = { surname: '김', givenName: '건우' };
+  const choice = initialChoiceOf(entry, '健宇');
+
+  it('종합 풀이에 나와 견준 말이 없고, 참고에도 사주를 봤다는 카드가 없다', () => {
+    const report = nameReportOf(entry, choice, null, 'haerye');
+    expect(report?.need).toBeNull();
+    expect(report?.periods).toHaveLength(4);
+    const cards = namingReferenceOf(report).cards.map((card) => card.id);
+    expect(cards.filter((id) => id.startsWith('naming-needed'))).toEqual([]);
+    const undecided = namingReferenceOf(nameReportOf(entry, choice, UNDECIDED, 'haerye'));
+    expect(undecided.cards.map((card) => card.id)).toContain('naming-needed-unread');
+  });
+
+  it('이름 후보와 어울리는 첫소리도 나온다', () => {
+    const props = { surname: '김', surnameHanja: ['金'], trait: 'wisdom', who: 'both' } as const;
+    expect(candidatesOf(props, null, 'haerye').length).toBeGreaterThan(0);
+    const suggestion = suggestionOf(entry, null, 'haerye');
+    expect(suggestion).toMatchObject({ hasOwner: false, needed: null, orders: [] });
   });
 });

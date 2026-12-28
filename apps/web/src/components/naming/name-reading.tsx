@@ -111,6 +111,16 @@ function PeriodBlock({ report }: { report: NameReport }) {
   );
 }
 
+/** 내게 필요한 기운과 이름. 사주 없이 열었으면 보이지 않는다 */
+function NeedBlock({ need }: { need: string | null }) {
+  if (need === null) return null;
+  return (
+    <ReportBlock id="need" title="나와 이름">
+      <p>{need}</p>
+    </ReportBlock>
+  );
+}
+
 /** 이름의 종합 풀이 (FR-NM-08~10) */
 export function NameReportView({ report }: { report: NameReport }) {
   const { result } = report.evaluation;
@@ -134,9 +144,7 @@ export function NameReportView({ report }: { report: NameReport }) {
         </ReportBlock>
       )}
       <FlowBlock report={report} />
-      <ReportBlock id="need" title="나와 이름">
-        <p>{report.need}</p>
-      </ReportBlock>
+      <NeedBlock need={report.need} />
       {report.periods.length > 0 && <PeriodBlock report={report} />}
     </div>
   );

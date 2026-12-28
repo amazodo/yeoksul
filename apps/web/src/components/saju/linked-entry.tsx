@@ -41,8 +41,8 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     titleId: 'naming-title',
     title: NAMING_TITLE,
     description:
-      '이름의 소리와 한자의 뜻, 획수를 함께 풀어 내 사주와 견줘요. 건강, 배움, 재물처럼 바람을 고르면 어울리는 이름도 추천해 드려요.',
-    buttonLabel: '이름 보기',
+      '이름의 소리와 한자의 뜻, 획수를 함께 풀어요. 새 이름을 짓는다면 건강, 배움, 재물처럼 바람을 골라 어울리는 이름을 추천받을 수 있어요. 사주를 먼저 보면 필요한 기운까지 견줘요.',
+    buttonLabel: '작명·이름 보기',
     path: NAMING_PATH,
     load: loadNamingScreen,
   },

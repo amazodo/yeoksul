@@ -1,11 +1,11 @@
 /**
- * 이름 풀이 화면 (T11.4~T11.7, FR-NM-01~11): 결과 → 이름 입력 → 종합 풀이, 한자 고르기, 보는 방식 바꾸기,
+ * 이름 풀이 화면 (T11.4~T11.8, FR-NM-01~12): 첫 화면이나 결과 → 이름 입력 → 종합 풀이, 한자 고르기, 보는 방식 바꾸기,
  * 바람마다의 이름 추천, 한글이 아닌 입력, 참고, 360px 넘침 없음. 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
-import { openNaming, readName, switchMode } from './helpers';
+import { openNaming, openNamingFromHome, readName, switchMode } from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
 const MOBILE = { width: 360, height: 740 } as const;
@@ -37,7 +37,7 @@ test('이름을 읽으면 점수와 종합 풀이가 나오고, 보는 방식을
   page,
 }) => {
   await openNaming(page, '홍', '길동');
-  await expect(page).toHaveTitle('이름 풀이 — 코도사');
+  await expect(page).toHaveTitle('작명·이름 풀이 — 코도사');
   await expect(page).toHaveURL(/\/naming$/);
   expect(await soundElements(page)).toEqual(['water', 'wood', 'fire']);
   await expect(page.locator('[data-name-report] [data-fortune-score]')).toContainText(/\d+점/);
@@ -104,4 +104,27 @@ test('근거와 카드 ID는 참고에만 있고, 돌아가면 내 사주가 그
   await expect(page.locator('[data-evidence-card]').first()).toContainText('naming-');
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+});
+
+test('첫 화면에서 사주 없이 열어 이름을 추천받고 풀이를 본다. 바로 열어도 같은 화면이다', async ({
+  page,
+}) => {
+  await openNamingFromHome(page);
+  await expect(page.locator('[data-no-saju]')).toBeVisible();
+  await readName(page, '김', '');
+  await expect(page.locator('[data-candidate]')).toHaveCount(5);
+  await expect(page.locator('[data-name-result]')).not.toContainText('내 사주');
+  await page
+    .getByRole('button', { name: /풀이 보기$/ })
+    .first()
+    .click();
+  await expect(page.locator('[data-name-report] [data-fortune-score]')).toContainText(/\d+점/);
+  await expect(page.locator('[data-name-number]')).toHaveCount(4);
+  await expect(page.locator('[data-name-block="need"]')).toHaveCount(0);
+  await openAllDetails(page);
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  await page.getByRole('link', { name: '첫 화면으로' }).click();
+  await expect(page.getByRole('button', { name: '사주 보기' })).toBeVisible();
+  await page.goto('/naming');
+  await expect(page.locator('[data-no-saju]')).toBeVisible();
 });

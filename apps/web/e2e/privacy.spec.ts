@@ -376,7 +376,8 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await expect(page.getByLabel('성', { exact: true })).toHaveValue('');
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
   await page.reload();
-  await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
+  await expect(page.locator('[data-no-saju]')).toBeVisible();
+  await expect(page.getByLabel('성', { exact: true })).toHaveValue('');
 });
 
 test('집 살펴보기: 고른 답이 요청·주소·저장소에 없고, 나갔다 오면 지워진다 (T15.3, FR-HS-05)', async ({

@@ -92,7 +92,7 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, Omit<ResultSectionLink, 'i
   reading: { label: '원국 풀이', anchor: 'reading-title' },
   sinsal: { label: '신살', anchor: 'sinsal-title' },
   gunghap: { label: '궁합', anchor: 'gunghap-title' },
-  naming: { label: '이름', anchor: 'naming-title' },
+  naming: { label: '작명·이름', anchor: 'naming-title' },
   ziwei: { label: '자미두수', anchor: 'ziwei-title' },
   iching: { label: '주역 점', anchor: 'iching-title' },
   daypick: { label: '날 고르기', anchor: 'daypick-title' },

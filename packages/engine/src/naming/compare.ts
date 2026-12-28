@@ -39,25 +39,34 @@ export interface NameComparison {
   readonly grades: readonly NeededElementGrade[];
 }
 
-/** 이름과 내 사주를 견준다. 한글이 아닌 글자가 있으면 null */
+/** 필요한 기운과 글자마다의 등급. 사주가 없으면 견주지 않는다 */
+function neededPartOf(
+  owner: NameOwner | null,
+  sounds: readonly NameSound[],
+): Pick<NameComparison, 'needed' | 'provisional' | 'grades'> {
+  const needed = owner === null ? null : comparableYongsinOf(owner.eokbu);
+  if (owner === null || needed === null) return { needed: null, provisional: false, grades: [] };
+  const { dayElement, eokbu } = owner;
+  return {
+    needed,
+    provisional: eokbu.status === 'decided' && eokbu.provisional,
+    grades: sounds.map((sound) => neededElementGradeOf(dayElement, needed, sound.element)),
+  };
+}
+
+/** 이름과 내 사주를 견준다. 사주가 없으면(null) 소리만 본다. 한글이 아닌 글자가 있으면 null */
 export function compareName(
   name: string,
-  { dayElement, eokbu }: NameOwner,
+  owner: NameOwner | null,
   variant: SoundElementVariant = DEFAULT_SOUND_ELEMENT_VARIANT,
 ): NameComparison | null {
   const sounds = nameSoundsOf(name, variant);
   if (sounds === null) return null;
-  const needed = comparableYongsinOf(eokbu);
   return {
     variant,
     sounds,
     relations: soundRelationsOf(sounds),
-    needed,
-    provisional: needed !== null && eokbu.status === 'decided' && eokbu.provisional,
-    grades:
-      needed === null
-        ? []
-        : sounds.map((sound) => neededElementGradeOf(dayElement, needed, sound.element)),
+    ...neededPartOf(owner, sounds),
   };
 }
 

@@ -136,6 +136,14 @@ export async function openNaming(page: Page, surname: string, givenName: string)
   await expect(page.getByRole('heading', { name: '바람을 담은 이름 추천' })).toBeVisible();
 }
 
+/** 첫 화면에서 사주 없이 작명·이름 풀이 화면으로 간다 (T11.8) */
+export async function openNamingFromHome(page: Page) {
+  await page.goto('/');
+  await waitForHydration(page);
+  await page.getByRole('button', { name: '작명·이름 보기' }).click();
+  await expect(page.getByRole('heading', { name: '작명·이름 풀이', level: 1 })).toBeVisible();
+}
+
 /** 성과 이름을 넣고 읽는다 */
 export async function readName(page: Page, surname: string, givenName: string) {
   await page.getByLabel('성', { exact: true }).fill(surname);

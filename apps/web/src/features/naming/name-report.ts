@@ -16,6 +16,7 @@ import {
   type NamePeriod,
   type NameScorePart,
   type NameSound,
+  type NamePoint,
 } from '@yeoksul/engine';
 import type {
   NameNote,
@@ -104,7 +105,8 @@ export interface NameReport {
   readonly flows: readonly FlowView[];
   /** 소리가 부딪칠 때 해 볼 방법 */
   readonly flowTip: string | null;
-  readonly need: string;
+  /** 사주 없이 열었으면 null */
+  readonly need: string | null;
   /** 한자를 모두 골랐을 때만 있다 */
   readonly meaning: string | null;
   readonly periods: readonly PeriodView[];
@@ -211,7 +213,7 @@ function hanjaViewOf(entry: NameEntry, choice: HanjaChoice) {
 export function nameReportOf(
   entry: NameEntry,
   choice: HanjaChoice,
-  owner: NameOwner,
+  owner: NameOwner | null,
   method: SoundElementVariant,
 ): NameReport | null {
   const evaluation = evaluateName(nameSubjectOf(entry, choice), owner, NUMBER_ROWS, method);
@@ -224,7 +226,7 @@ export function nameReportOf(
     impression: impressionOf(entry.givenName, sounds[entry.surname.length]),
     flows: flowsOf(sounds),
     flowTip: points.find((point) => point.remedy !== null)?.remedy ?? null,
-    need: needTextOf(evaluation),
+    need: owner === null ? null : needTextOf(evaluation),
     periods: periodViewsOf(evaluation),
     balance: balanceOf(evaluation),
   };
@@ -239,7 +241,9 @@ const PART_LABELS: Readonly<Record<NameScorePart, string>> = {
   three: '삼원오행',
 };
 const SCORE_BASIS =
-  '작명법에는 정해진 점수가 없어요. 여러 작명법이 함께 보는 것을 모았고, 무게와 셈법은 이 서비스가 정한 기준이에요. 한자를 고르지 않으면 소리만으로 셈해요.';
+  '작명법에는 정해진 점수가 없어요. 여러 작명법이 함께 보는 것을 모았고, 무게와 셈법은 이 서비스가 정한 기준이에요. 한자나 사주를 넣지 않으면 그 몫은 빼고 셈해요.';
+/** 필요한 기운을 견주지 않았다는 카드 */
+const UNREAD_CARD_ID = 'naming-needed-unread';
 /** 한자를 골랐을 때만 붙이는 설명 */
 const HANJA_NOTES: readonly NameNote[] = ['numbers', 'strokes', 'three-elements', 'hanja-element'];
 
@@ -254,6 +258,12 @@ function scorePartsOf({ parts }: NameEvaluation): string[] {
   });
 }
 
+/** 이름의 근거 카드. 사주 없이 열었으면 '필요한 기운을 정하지 않은 사주'라는 카드를 뺀다 */
+function reportCardsOf({ evaluation, need }: NameReport): NamePoint[] {
+  const points = readName(CARDS, evaluation.comparison);
+  return need === null ? points.filter(({ cardId }) => cardId !== UNREAD_CARD_ID) : points;
+}
+
 /** 맨 아래 참고 칸. 이름을 비웠으면 설명만 있다 */
 export function namingReferenceOf(report: NameReport | null): ReferenceContent {
   const evaluation = report?.evaluation ?? null;
@@ -264,7 +274,7 @@ export function namingReferenceOf(report: NameReport | null): ReferenceContent {
     'avoided',
   ];
   const points = [
-    ...(evaluation === null ? [] : readName(CARDS, evaluation.comparison)),
+    ...(report === null ? [] : reportCardsOf(report)),
     ...notes.map((note) => readNameNote(CARDS, note)),
   ];
   return {

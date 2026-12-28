@@ -99,9 +99,9 @@ function relationRate(elements: readonly FiveElement[]): number {
 }
 
 /** 필요한 기운: 소리와 한자(부수) 가운데 나은 쪽 */
-function needOf(comparison: NameComparison, subject: NameSubject, owner: NameOwner) {
+function needOf(comparison: NameComparison, subject: NameSubject, owner: NameOwner | null) {
   const { needed, grades } = comparison;
-  if (needed === null) return { need: null, isNeedFromHanja: false };
+  if (owner === null || needed === null) return { need: null, isNeedFromHanja: false };
   const bySound = bestGrade(grades);
   const byHanja = bestGrade(
     (subject.letters?.given ?? []).flatMap(({ element }) =>
@@ -135,10 +135,10 @@ export function nameScoreOf(parts: NameScoreParts): FortuneScore {
   return fortuneScoreOf((earned / total) * MAX_SCORE);
 }
 
-/** 이름의 종합. 한글이 아닌 글자가 있거나 이름이 비었으면 null */
+/** 이름의 종합. 사주가 없으면(owner가 null) 필요한 기운을 빼고 셈한다. 한글이 아닌 글자가 있거나 이름이 비었으면 null */
 export function evaluateName(
   subject: NameSubject,
-  owner: NameOwner,
+  owner: NameOwner | null,
   rows: readonly NameNumberRow[],
   variant?: SoundElementVariant,
 ): NameEvaluation | null {

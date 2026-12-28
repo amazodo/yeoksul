@@ -105,3 +105,22 @@ describe('점수', () => {
     expect(evaluateName({ surname: '김', given: '', letters: null }, OWNER, NUMBERS)).toBeNull();
   });
 });
+
+describe('사주 없이 (T11.8)', () => {
+  const letters = { surname: lettersOf('김', '金'), given: lettersOf('건우', '健宇') };
+
+  it('필요한 기운만 빼고 소리와 획수로 셈하고, 기운을 정하지 않은 사주와 점수가 같다', () => {
+    const subject = { surname: '김', given: '건우', letters };
+    const evaluation = evaluateName(subject, null, NUMBERS);
+    expect(evaluation?.need).toBeNull();
+    expect(evaluation?.comparison).toMatchObject({ needed: null, provisional: false, grades: [] });
+    expect(Object.keys(evaluation?.parts ?? {}).sort()).toEqual([
+      'numbers',
+      'parity',
+      'sound',
+      'three',
+      'tone',
+    ]);
+    expect(evaluation?.result).toEqual(evaluateName(subject, OWNER, NUMBERS)?.result);
+  });
+});

@@ -3,6 +3,18 @@ import { LinkedEntry } from '@/components/saju/linked-entry';
 import { GanjiPreview } from './ganji-preview';
 import { ModeHint } from './mode-hint';
 
+/** 사주를 넣지 않아도 볼 수 있는 것: 작명·이름 풀이, 주역 점, 날 고르기, 집 살펴보기 */
+function OpenEntries() {
+  return (
+    <>
+      <LinkedEntry id="naming" />
+      <LinkedEntry id="iching" />
+      <LinkedEntry id="daypick" />
+      <LinkedEntry id="house" />
+    </>
+  );
+}
+
 /** 첫 화면 내용: 한 줄 소개와 사주 입력 폼 (360px 한 화면, FR-IN-07), 아래에 모드 안내와 간지 미리 보기 */
 export function HomeContent() {
   return (
@@ -24,9 +36,7 @@ export function HomeContent() {
         </p>
         <ModeHint />
       </section>
-      <LinkedEntry id="iching" />
-      <LinkedEntry id="daypick" />
-      <LinkedEntry id="house" />
+      <OpenEntries />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">간지 22자</h2>
         <GanjiPreview />

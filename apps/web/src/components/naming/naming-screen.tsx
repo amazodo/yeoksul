@@ -8,7 +8,7 @@ import { ReferenceSection } from '@/components/fortune/reference-section';
 import { BackToResult } from '@/components/layout/back-to-result';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
-import { BackToForm, NoInput } from '@/components/saju/no-input';
+import { BackToForm } from '@/components/saju/no-input';
 import { SettingChoices } from '@/components/saju/settings-choices';
 import { candidatesOf, type CandidateView } from '@/features/naming/name-candidates';
 import { initialChoiceOf, type HanjaChoice } from '@/features/naming/name-letters';
@@ -16,6 +16,7 @@ import { nameReportOf, namingReferenceOf } from '@/features/naming/name-report';
 import {
   nameOwnerOf,
   NAMING_CAUTION,
+  NO_SAJU_NOTE,
   SOUND_METHODS,
   suggestionOf,
 } from '@/features/naming/naming-view';
@@ -39,7 +40,7 @@ interface NamingState {
 /** 이름 후보 칸: 성만 있어도 나온다 */
 function CandidateArea(props: {
   state: NamingState;
-  owner: NameOwner;
+  owner: NameOwner | null;
   method: SoundElementVariant;
   onPick: (candidate: CandidateView) => void;
 }) {
@@ -51,6 +52,7 @@ function CandidateArea(props: {
     <NameCandidates
       surname={surname}
       filter={filter}
+      hasOwner={owner !== null}
       candidates={candidatesOf({ surname, surnameHanja, ...filter }, owner, method)}
       onFilter={setFilter}
       onPick={onPick}
@@ -69,17 +71,16 @@ function pickedState({ entry, choice }: NamingState, { name, hanja }: CandidateV
 
 interface NameResultProps {
   state: NamingState;
-  result: CalculationResult;
+  owner: NameOwner | null;
   method: SoundElementVariant;
   onChange: (state: NamingState) => void;
 }
 
 /** 읽은 이름의 결과: 한자, 종합 풀이, 이름 후보, 어울리는 첫소리, 참고 */
-function NameResult({ state, result, method, onChange }: NameResultProps) {
+function NameResult({ state, owner, method, onChange }: NameResultProps) {
   const mode = useViewModeStore((store) => store.mode);
   const topRef = useRef<HTMLDivElement>(null);
   const { entry, choice } = state;
-  const owner = nameOwnerOf(result);
   const report = nameReportOf(entry, choice, owner, method);
   const suggestion = suggestionOf(entry, owner, method);
   const pick = (candidate: CandidateView) => {
@@ -104,7 +105,7 @@ function NameResult({ state, result, method, onChange }: NameResultProps) {
 }
 
 /** 화면 머리 */
-function NamingHeader({ result }: { result: CalculationResult }) {
+function NamingHeader({ result }: { result: CalculationResult | null }) {
   const mode = useViewModeStore((state) => state.mode);
   return (
     <header className="space-y-2">
@@ -113,13 +114,38 @@ function NamingHeader({ result }: { result: CalculationResult }) {
       <p className="text-xs text-muted-foreground">
         이름은 이 기기에서만 읽어요. 서버로 보내거나 저장하지 않고, 화면을 나가면 지워져요.
       </p>
-      <AppliedSettingsLine options={result.options} mode={mode} />
+      {result === null ? (
+        <p className="text-xs text-muted-foreground" data-no-saju>
+          {NO_SAJU_NOTE}
+        </p>
+      ) : (
+        <AppliedSettingsLine options={result.options} mode={mode} />
+      )}
     </header>
   );
 }
 
-/** 이름 입력과 결과 */
-function NamingBody({ result }: { result: CalculationResult }) {
+/** 소리의 오행을 보는 방식 고르기 (FR-NM-02) */
+function MethodPicker(props: {
+  value: SoundElementVariant;
+  onChange: (value: SoundElementVariant) => void;
+}) {
+  return (
+    <div className="space-y-1.5">
+      <p className="text-xs font-semibold">소리의 오행을 보는 방식</p>
+      <SettingChoices
+        name="naming-method"
+        label="소리의 오행을 보는 방식"
+        choices={SOUND_METHODS}
+        value={props.value}
+        onChange={props.onChange}
+      />
+    </div>
+  );
+}
+
+/** 이름 입력과 결과. 사주가 없으면(null) 소리와 한자, 획수만 본다 */
+function NamingBody({ result }: { result: CalculationResult | null }) {
   const [method, setMethod] = useState<SoundElementVariant>(DEFAULT_SOUND_ELEMENT_VARIANT);
   const [state, setState] = useState<NamingState | null>(null);
   return (
@@ -131,35 +157,30 @@ function NamingBody({ result }: { result: CalculationResult }) {
           setState({ entry, choice: initialChoiceOf(entry) });
         }}
       />
-      <div className="space-y-1.5">
-        <p className="text-xs font-semibold">소리의 오행을 보는 방식</p>
-        <SettingChoices
-          name="naming-method"
-          label="소리의 오행을 보는 방식"
-          choices={SOUND_METHODS}
-          value={method}
-          onChange={setMethod}
-        />
-      </div>
+      <MethodPicker value={method} onChange={setMethod} />
       {state !== null && (
-        <NameResult state={state} result={result} method={method} onChange={setState} />
+        <NameResult
+          state={state}
+          owner={result === null ? null : nameOwnerOf(result)}
+          method={method}
+          onChange={setState}
+        />
       )}
     </>
   );
 }
 
 /**
- * 이름 풀이 화면 (T11.4·T11.5~T11.7, FR-NM-01~11). 내 사주는 결과 화면에서 계산해 둔 것을 쓴다.
- * 내 입력이 없으면(새로 고침·바로 열기) 첫 화면으로 안내한다
+ * 작명·이름 풀이 화면 (T11.4~T11.8, FR-NM-01~12). 내 사주는 결과 화면에서 계산해 둔 것을 쓴다.
+ * 첫 화면에서 바로 왔거나 새로 고쳐 사주가 없으면 이름만 본다
  */
 export function NamingScreen() {
   const { entry, calculation } = useBirthInputStore();
-  if (entry === null || calculation === null) return <NoInput />;
-  const { outcome } = calculation;
+  const outcome = entry === null ? null : (calculation?.outcome ?? null);
   return (
     <div className="space-y-6">
-      {outcome.ok ? (
-        <NamingBody result={outcome.result} />
+      {outcome === null || outcome.ok ? (
+        <NamingBody result={outcome?.result ?? null} />
       ) : (
         <>
           <ScreenHeading>{NAMING_TITLE}</ScreenHeading>
@@ -167,7 +188,7 @@ export function NamingScreen() {
           <BackToForm label="내 입력 고치기" />
         </>
       )}
-      <BackToResult />
+      {outcome === null ? <BackToForm label="첫 화면으로" /> : <BackToResult />}
     </div>
   );
 }

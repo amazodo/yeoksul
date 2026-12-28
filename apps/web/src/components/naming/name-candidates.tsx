@@ -124,11 +124,13 @@ function CandidateFilters(props: {
 export function NameCandidates(
   props: PickProps & {
     filter: CandidateFilter;
+    /** 견줄 사주가 있는지 */
+    hasOwner: boolean;
     candidates: readonly CandidateView[];
     onFilter: (filter: CandidateFilter) => void;
   },
 ) {
-  const { filter, onFilter, ...list } = props;
+  const { filter, onFilter, hasOwner, ...list } = props;
   const lead = TRAIT_CHOICES.find((item) => item.value === filter.trait)?.text ?? '';
   return (
     <section
@@ -140,7 +142,9 @@ export function NameCandidates(
         바람을 담은 이름 추천
       </h2>
       <CandidateFilters filter={filter} onFilter={onFilter} />
-      <p>{lead}이에요. 성과 내 사주에 잘 맞는 차례로 보여 드려요.</p>
+      <p>
+        {lead}이에요. {hasOwner ? '성과 내 사주에' : '성과'} 잘 맞는 차례로 보여 드려요.
+      </p>
       <CandidateList key={`${filter.trait}-${filter.who}`} {...list} />
     </section>
   );

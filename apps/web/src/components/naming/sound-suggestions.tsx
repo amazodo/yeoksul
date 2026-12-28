@@ -1,7 +1,8 @@
 import type { ElementSounds, SoundSuggestion } from '@/features/naming/naming-view';
 
 /** 필요한 기운을 어떻게 골랐는지 한 줄 */
-function leadOf({ needed, provisional }: SoundSuggestion): string {
+function leadOf({ hasOwner, needed, provisional }: SoundSuggestion): string {
+  if (!hasOwner) return '성의 소리와 부딪치지 않는 첫소리를 보여 드려요.';
   if (needed === null) {
     return '필요한 기운을 하나로 정하지 않은 사주라, 성의 소리와 부딪치지 않는 첫소리를 보여 드려요.';
   }

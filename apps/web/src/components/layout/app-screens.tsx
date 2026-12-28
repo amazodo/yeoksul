@@ -51,12 +51,12 @@ const OPEN_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
   [ICHING_PATH, <IchingScreen key={ICHING_PATH} />],
   [DAYPICK_PATH, <DaypickScreen key={DAYPICK_PATH} />],
   [HOUSE_PATH, <HouseScreen key={HOUSE_PATH} />],
+  [NAMING_PATH, <NamingScreen key={NAMING_PATH} />],
 ]);
 
 /** 내 사주가 있어야 보이는 화면: 주소 → 화면 */
 const LINKED_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
   [GUNGHAP_PATH, <GunghapScreen key={GUNGHAP_PATH} />],
-  [NAMING_PATH, <NamingScreen key={NAMING_PATH} />],
   [ZIWEI_PATH, <ZiweiScreen key={ZIWEI_PATH} />],
 ]);
 

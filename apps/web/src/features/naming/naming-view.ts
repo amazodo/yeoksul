@@ -25,6 +25,10 @@ import type { NameEntry } from './schema';
 export const NAMING_CAUTION =
   '이름의 소리와 뜻, 획수를 함께 풀어 드려요. 재미와 참고로 봐 주세요. 부르는 사람의 마음이 가장 큰 뜻이에요.';
 
+/** 사주 없이 열었을 때의 안내 (FR-NM-12) */
+export const NO_SAJU_NOTE =
+  '사주를 넣지 않아도 볼 수 있어요. 첫 화면에서 이름 주인의 사주를 먼저 보면, 그 사람에게 필요한 기운까지 함께 견줘 드려요.';
+
 /** 고를 수 있는 보는 방식 (FR-NM-02) */
 export const SOUND_METHODS: readonly { value: SoundElementVariant; label: string }[] = [
   { value: 'haerye', label: '훈민정음 해례본' },
@@ -79,6 +83,8 @@ function elementSoundsOf(element: FiveElement, method: SoundElementVariant): Ele
 
 /** 어울리는 첫소리 */
 export interface SoundSuggestion {
+  /** 견줄 사주가 있는지 */
+  readonly hasOwner: boolean;
   /** 필요한 기운 이름. 정하지 않은 사주면 null */
   readonly needed: string | null;
   /** 경계(중화) 사주라 가볍게 볼 것인지 */
@@ -106,7 +112,7 @@ function ordersOf(surname: NameSound, needed: FiveElement, method: SoundElementV
 /** 성과 내 사주에 어울리는 첫소리 (FR-NM-05) */
 export function suggestionOf(
   { surname }: NameEntry,
-  owner: NameOwner,
+  owner: NameOwner | null,
   method: SoundElementVariant,
 ): SoundSuggestion | null {
   const last = nameSoundsOf(surname, method)?.at(-1);
@@ -115,6 +121,7 @@ export function suggestionOf(
   const { needed, provisional } = comparison;
   const elements = needed === null ? harmoniousElements(last.element) : [needed];
   return {
+    hasOwner: owner !== null,
     needed: needed === null ? null : elementLabel(needed),
     provisional,
     surname: `${last.syllable}(${last.initial}) ${elementLabel(last.element)}`,

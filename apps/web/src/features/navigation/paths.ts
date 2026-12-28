@@ -17,7 +17,7 @@ export const GUNGHAP_TITLE = '궁합';
 /** 이름 풀이 화면 주소 (T11.4). 이름은 주소에 넣지 않는다 (FR-NM-07) */
 export const NAMING_PATH = '/naming';
 /** 이름 풀이 화면 이름 */
-export const NAMING_TITLE = '이름 풀이';
+export const NAMING_TITLE = '작명·이름 풀이';
 /** 주역 점 화면 주소 (T12.4) */
 export const ICHING_PATH = '/iching';
 /** 주역 점 화면 이름 */

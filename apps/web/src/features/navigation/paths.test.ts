@@ -16,7 +16,7 @@ describe('화면 이름', () => {
   it('문서 제목은 layout·결과 페이지 metadata와 같은 꼴이다', () => {
     expect(documentTitleOf(RESULT_PATH)).toBe('사주 원국 — 코도사');
     expect(documentTitleOf(GUNGHAP_PATH)).toBe('궁합 — 코도사');
-    expect(documentTitleOf(NAMING_PATH)).toBe('이름 풀이 — 코도사');
+    expect(documentTitleOf(NAMING_PATH)).toBe('작명·이름 풀이 — 코도사');
     expect(documentTitleOf(ICHING_PATH)).toBe('주역 점 — 코도사');
     expect(documentTitleOf(DAYPICK_PATH)).toBe('날 고르기 — 코도사');
     expect(documentTitleOf(ZIWEI_PATH)).toBe('자미두수 — 코도사');

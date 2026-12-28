@@ -46,7 +46,7 @@ function suits(row: NameCandidateRow, who: NameWho): boolean {
 /** 성과 내 사주에 맞춘 이름 후보, 점수가 높은 차례 */
 export function candidatesOf(
   props: { surname: string; surnameHanja: readonly string[]; trait: NameTrait; who: NameWho },
-  owner: NameOwner,
+  owner: NameOwner | null,
   method: SoundElementVariant,
 ): CandidateView[] {
   const { surname, surnameHanja, trait, who } = props;
