@@ -9,12 +9,15 @@ import {
   ICHING_TITLE,
   NAMING_PATH,
   NAMING_TITLE,
+  ZIWEI_PATH,
+  ZIWEI_TITLE,
 } from '@/features/navigation/paths';
 import {
   loadDaypickScreen,
   loadGunghapScreen,
   loadIchingScreen,
   loadNamingScreen,
+  loadZiweiScreen,
 } from '@/features/navigation/screens';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
 
@@ -40,6 +43,15 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     path: NAMING_PATH,
     load: loadNamingScreen,
   },
+  ziwei: {
+    titleId: 'ziwei-title',
+    title: ZIWEI_TITLE,
+    description:
+      '음력 생일과 태어난 시로 열두 자리에 별을 놓아 나를 보는 자리를 읽어요. 사주와는 다른 옛 방법이에요. 태어난 시각을 알아야 볼 수 있어요.',
+    buttonLabel: '자미두수 보기',
+    path: ZIWEI_PATH,
+    load: loadZiweiScreen,
+  },
   iching: {
     titleId: 'iching-title',
     title: ICHING_TITLE,
@@ -60,7 +72,7 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
   },
 };
 
-/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4) 화면으로 가는 칸 */
+/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4)·자미두수(T14.4) 화면으로 가는 칸 */
 export function LinkedEntry({ id }: { id: LinkedSectionId }) {
   return <ScreenEntry {...LINKED_ENTRIES[id]} />;
 }

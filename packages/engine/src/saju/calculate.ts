@@ -115,6 +115,7 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
   const context = { input, options: resolved, solarDate: solar.value, local, resolution };
   const result = {
     pillars,
+    dayDate: computation.dayDate,
     hourKnown,
     timeApproximate: input.time.known && input.time.approximate === true,
     boundaries,

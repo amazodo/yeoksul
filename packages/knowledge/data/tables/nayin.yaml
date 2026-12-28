@@ -1,0 +1,38 @@
+# 납음오행 — 육십갑자를 둘씩 묶은 서른 가지 (T14.1)
+kind: table
+id: nayin
+title: 납음오행
+description: '甲子부터 두 간지씩 같은 납음을 쓴다. 자미두수의 오행국을 정할 때만 쓴다. 원문 입력본의 甲戊乙亥는 甲戌乙亥를, 桑拓木은 桑柘木을 잘못 적은 것으로 보고 고쳤다.'
+sources:
+  - { id: DV-D59, locator: '卷二 「六十花甲子納音歌」' }
+rows:
+  - { pair: [甲子, 乙丑], hanja: 海中金, element: metal }
+  - { pair: [丙寅, 丁卯], hanja: 爐中火, element: fire }
+  - { pair: [戊辰, 己巳], hanja: 大林木, element: wood }
+  - { pair: [庚午, 辛未], hanja: 路旁土, element: earth }
+  - { pair: [壬申, 癸酉], hanja: 劍鋒金, element: metal }
+  - { pair: [甲戌, 乙亥], hanja: 山頭火, element: fire }
+  - { pair: [丙子, 丁丑], hanja: 澗下水, element: water }
+  - { pair: [戊寅, 己卯], hanja: 城頭土, element: earth }
+  - { pair: [庚辰, 辛巳], hanja: 白蠟金, element: metal }
+  - { pair: [壬午, 癸未], hanja: 楊柳木, element: wood }
+  - { pair: [甲申, 乙酉], hanja: 泉中水, element: water }
+  - { pair: [丙戌, 丁亥], hanja: 屋上土, element: earth }
+  - { pair: [戊子, 己丑], hanja: 霹靂火, element: fire }
+  - { pair: [庚寅, 辛卯], hanja: 松柏木, element: wood }
+  - { pair: [壬辰, 癸巳], hanja: 長流水, element: water }
+  - { pair: [甲午, 乙未], hanja: 沙中金, element: metal }
+  - { pair: [丙申, 丁酉], hanja: 山下火, element: fire }
+  - { pair: [戊戌, 己亥], hanja: 平地木, element: wood }
+  - { pair: [庚子, 辛丑], hanja: 壁上土, element: earth }
+  - { pair: [壬寅, 癸卯], hanja: 金箔金, element: metal }
+  - { pair: [甲辰, 乙巳], hanja: 覆燈火, element: fire }
+  - { pair: [丙午, 丁未], hanja: 天河水, element: water }
+  - { pair: [戊申, 己酉], hanja: 大驛土, element: earth }
+  - { pair: [庚戌, 辛亥], hanja: 釵釧金, element: metal }
+  - { pair: [壬子, 癸丑], hanja: 桑柘木, element: wood }
+  - { pair: [甲寅, 乙卯], hanja: 大溪水, element: water }
+  - { pair: [丙辰, 丁巳], hanja: 沙中土, element: earth }
+  - { pair: [戊午, 己未], hanja: 天上火, element: fire }
+  - { pair: [庚申, 辛酉], hanja: 石榴木, element: wood }
+  - { pair: [壬戌, 癸亥], hanja: 大海水, element: water }

@@ -7,6 +7,7 @@ import { GUNGHAP_DOCUMENT_ID, GUNGHAP_FACTS } from './gunghap-facts';
 import { ICHING_DOCUMENT_ID, ICHING_FACTS } from './iching-facts';
 import { NAMING_DOCUMENT_ID, NAMING_FACTS } from './naming-facts';
 import type { RuleFactSpec } from './rule-facts';
+import { ZIWEI_DOCUMENT_ID, ZIWEI_FACTS } from './ziwei-facts';
 
 /** 따로 나오는 카드 묶음 하나 */
 export interface SeparateCardSet {
@@ -47,6 +48,13 @@ export const SEPARATE_CARD_SETS: readonly SeparateCardSet[] = [
     constant: 'DAYPICK_CARDS',
     factsName: 'schema/daypick-facts.ts의 DAYPICK_FACTS',
     facts: DAYPICK_FACTS,
+  },
+  {
+    documentId: ZIWEI_DOCUMENT_ID,
+    file: 'ziwei-cards.ts',
+    constant: 'ZIWEI_CARDS',
+    factsName: 'schema/ziwei-facts.ts의 ZIWEI_FACTS',
+    facts: ZIWEI_FACTS,
   },
 ];
 

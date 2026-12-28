@@ -1,0 +1,233 @@
+# 자미두수 별 — 놓는 규칙과 핵심 말 (T14.1)
+kind: table
+id: ziwei-stars
+title: 자미두수의 별
+description: 'base에서 offset만큼 옮긴 지지에 놓는다. base가 hour(생시)나 month(생월)이면 start 지지를 子시나 정월로 삼아 offset 방향으로 센다. 천괴·천월은 丙丁생의 글자가 다른 책과 달라, 화성·영성은 시각 규칙을 찾지 못해 넣지 않는다.'
+sources:
+  - {
+      id: DV-D59,
+      locator: '卷二 「安南北斗諸星訣」 · 「安祿存星訣」 · 「安文昌文曲星訣」 · 「安左輔右弼星訣」 · 「安天空地劫訣」',
+    }
+rows:
+  - {
+      id: jami,
+      korean: 자미,
+      hanja: 紫微,
+      kind: major,
+      base: jami,
+      offset: 0,
+      keyword: 가운데에서 이끎,
+    }
+  - {
+      id: cheongi,
+      korean: 천기,
+      hanja: 天機,
+      kind: major,
+      base: jami,
+      offset: -1,
+      keyword: 빠른 생각과 변통,
+    }
+  - {
+      id: taeyang,
+      korean: 태양,
+      hanja: 太陽,
+      kind: major,
+      base: jami,
+      offset: -3,
+      keyword: 앞에서 비춤,
+    }
+  - {
+      id: mugok,
+      korean: 무곡,
+      hanja: 武曲,
+      kind: major,
+      base: jami,
+      offset: -4,
+      keyword: 굳센 결단과 재물,
+    }
+  - {
+      id: cheondong,
+      korean: 천동,
+      hanja: 天同,
+      kind: major,
+      base: jami,
+      offset: -5,
+      keyword: 온화함과 편안함,
+    }
+  - {
+      id: yeomjeong,
+      korean: 염정,
+      hanja: 廉貞,
+      kind: major,
+      base: jami,
+      offset: -8,
+      keyword: 거침없는 기세,
+    }
+  - {
+      id: cheonbu,
+      korean: 천부,
+      hanja: 天府,
+      kind: major,
+      base: cheonbu,
+      offset: 0,
+      keyword: 넉넉함과 살림,
+    }
+  - {
+      id: taeeum,
+      korean: 태음,
+      hanja: 太陰,
+      kind: major,
+      base: cheonbu,
+      offset: 1,
+      keyword: 고움과 살뜰함,
+    }
+  - {
+      id: tamrang,
+      korean: 탐랑,
+      hanja: 貪狼,
+      kind: major,
+      base: cheonbu,
+      offset: 2,
+      keyword: 많은 관심과 욕심,
+    }
+  - {
+      id: geomun,
+      korean: 거문,
+      hanja: 巨門,
+      kind: major,
+      base: cheonbu,
+      offset: 3,
+      keyword: 말과 따지는 힘,
+    }
+  - {
+      id: cheonsang,
+      korean: 천상,
+      hanja: 天相,
+      kind: major,
+      base: cheonbu,
+      offset: 4,
+      keyword: 정직함과 도움,
+    }
+  - {
+      id: cheonryang,
+      korean: 천량,
+      hanja: 天梁,
+      kind: major,
+      base: cheonbu,
+      offset: 5,
+      keyword: 곧음과 감싸 줌,
+    }
+  - {
+      id: chilsal,
+      korean: 칠살,
+      hanja: 七殺,
+      kind: major,
+      base: cheonbu,
+      offset: 6,
+      keyword: 앞장서는 기운,
+    }
+  - {
+      id: pagun,
+      korean: 파군,
+      hanja: 破軍,
+      kind: major,
+      base: cheonbu,
+      offset: 10,
+      keyword: 세게 밀고 나감,
+    }
+  - {
+      id: munchang,
+      korean: 문창,
+      hanja: 文昌,
+      kind: minor,
+      base: hour,
+      start: 戌,
+      offset: -1,
+      keyword: 배움,
+    }
+  - {
+      id: mungok,
+      korean: 문곡,
+      hanja: 文曲,
+      kind: minor,
+      base: hour,
+      start: 辰,
+      offset: 1,
+      keyword: 글재주,
+    }
+  - {
+      id: jwabo,
+      korean: 좌보,
+      hanja: 左輔,
+      kind: minor,
+      base: month,
+      start: 辰,
+      offset: 1,
+      keyword: 너그러운 도움,
+    }
+  - {
+      id: ubil,
+      korean: 우필,
+      hanja: 右弼,
+      kind: minor,
+      base: month,
+      start: 戌,
+      offset: -1,
+      keyword: 글을 아끼는 도움,
+    }
+  - {
+      id: nokjon,
+      korean: 녹존,
+      hanja: 祿存,
+      kind: minor,
+      base: nokjon,
+      offset: 0,
+      keyword: 재물과 보살핌,
+    }
+  - {
+      id: gyeongyang,
+      korean: 경양,
+      hanja: 擎羊,
+      kind: minor,
+      base: nokjon,
+      offset: 1,
+      keyword: 굳세고 거침,
+    }
+  - {
+      id: tara,
+      korean: 타라,
+      hanja: 陀羅,
+      kind: minor,
+      base: nokjon,
+      offset: -1,
+      keyword: 속으로 앓음,
+    }
+  - {
+      id: cheonma,
+      korean: 천마,
+      hanja: 天馬,
+      kind: minor,
+      base: yeokma,
+      offset: 0,
+      keyword: 옮겨 다님,
+    }
+  - {
+      id: jigeop,
+      korean: 지겁,
+      hanja: 地劫,
+      kind: minor,
+      base: hour,
+      start: 亥,
+      offset: 1,
+      keyword: 새어 나감,
+    }
+  - {
+      id: cheongong,
+      korean: 천공,
+      hanja: 天空,
+      kind: minor,
+      base: hour,
+      start: 亥,
+      offset: -1,
+      keyword: 비어 있음,
+    }

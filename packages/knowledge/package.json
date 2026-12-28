@@ -16,7 +16,8 @@
     "./naming": "./src/naming.ts",
     "./rules": "./src/rules.ts",
     "./schema": "./src/schema/index.ts",
-    "./validation": "./src/validation/index.ts"
+    "./validation": "./src/validation/index.ts",
+    "./ziwei": "./src/ziwei.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

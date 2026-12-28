@@ -1,0 +1,18 @@
+# 태어난 해의 천간 — 녹존의 자리와 사화 (T14.1)
+kind: table
+id: ziwei-year-stems
+title: 자미두수 연간
+description: '사화는 화록·화권·화과·화기 차례다. 원문은 甲만 이름을 붙여 적고 나머지는 노래의 차례를 따른다. 戊·庚·壬은 책마다 다르며 여기서는 이 책을 따른다.'
+sources:
+  - { id: DV-D59, locator: '卷二 「安祿存星訣」 · 「安祿權科忌四星變化訣」' }
+rows:
+  - { stem: 甲, nokjon: 寅, transforms: [yeomjeong, pagun, mugok, taeyang] }
+  - { stem: 乙, nokjon: 卯, transforms: [cheongi, cheonryang, jami, taeeum] }
+  - { stem: 丙, nokjon: 巳, transforms: [cheondong, cheongi, munchang, yeomjeong] }
+  - { stem: 丁, nokjon: 午, transforms: [taeeum, cheondong, cheongi, geomun] }
+  - { stem: 戊, nokjon: 巳, transforms: [tamrang, taeeum, ubil, cheongi] }
+  - { stem: 己, nokjon: 午, transforms: [mugok, tamrang, cheonryang, mungok] }
+  - { stem: 庚, nokjon: 申, transforms: [taeyang, mugok, taeeum, cheondong] }
+  - { stem: 辛, nokjon: 酉, transforms: [geomun, taeyang, mungok, munchang] }
+  - { stem: 壬, nokjon: 亥, transforms: [cheonryang, jami, cheonbu, mugok] }
+  - { stem: 癸, nokjon: 子, transforms: [pagun, geomun, taeeum, tamrang] }

@@ -3,7 +3,7 @@
  * 쉬운 모드는 읽기 쉬운 풀이(주제별 풀이)를 원국표·오행 바로 다음에 두고, 용어 뜻(원국 풀이)은 뒤로 보낸다.
  * 전문가 모드는 근거가 쌓이는 차례(원국 → 강약·용신 → 원국 풀이 → 주제별 풀이 → 운)를 그대로 둔다.
  * 결과 이미지(T6.3)는 두 모드 모두 풀이 칸들 뒤, 전문가 모드의 계산 과정 앞이다.
- * 궁합(T10.5)과 이름 풀이(T11.4), 주역 점(T12.4), 날 고르기(T13.4)는 내 풀이를 다 읽은 뒤, 결과 이미지 앞이다. 그 화면으로 가는 단추만 있다.
+ * 궁합(T10.5)과 이름 풀이(T11.4), 자미두수(T14.4), 주역 점(T12.4), 날 고르기(T13.4)는 내 풀이를 다 읽은 뒤, 결과 이미지 앞이다. 그 화면으로 가는 단추만 있다.
  * AI 상담(T8.8)은 결과 이미지 바로 뒤다: 풀이를 다 읽은 뒤 묻는 칸이라 결과 화면 아래에 둔다.
  */
 import type { ViewMode } from '@/stores/view-mode-store';
@@ -19,6 +19,7 @@ export type ResultSectionId =
   | 'sinsal'
   | 'gunghap'
   | 'naming'
+  | 'ziwei'
   | 'iching'
   | 'daypick'
   | 'share'
@@ -26,7 +27,7 @@ export type ResultSectionId =
   | 'trace';
 
 /** 다른 화면으로 이어지는 칸 */
-const LINKED_SECTION_IDS = ['gunghap', 'naming', 'iching', 'daypick'] as const;
+const LINKED_SECTION_IDS = ['gunghap', 'naming', 'ziwei', 'iching', 'daypick'] as const;
 export type LinkedSectionId = (typeof LINKED_SECTION_IDS)[number];
 
 /** 다른 화면으로 가는 칸인지 */
@@ -53,6 +54,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'sinsal',
     'gunghap',
     'naming',
+    'ziwei',
     'iching',
     'daypick',
     'share',
@@ -68,6 +70,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'sinsal',
     'gunghap',
     'naming',
+    'ziwei',
     'iching',
     'daypick',
     'share',
@@ -87,6 +90,7 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, Omit<ResultSectionLink, 'i
   sinsal: { label: '신살', anchor: 'sinsal-title' },
   gunghap: { label: '궁합', anchor: 'gunghap-title' },
   naming: { label: '이름', anchor: 'naming-title' },
+  ziwei: { label: '자미두수', anchor: 'ziwei-title' },
   iching: { label: '주역 점', anchor: 'iching-title' },
   daypick: { label: '날 고르기', anchor: 'daypick-title' },
   share: { label: '이미지 공유', anchor: 'share-title' },

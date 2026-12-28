@@ -1,0 +1,105 @@
+import { calculateSaju, type BirthInput, type ZiweiChart } from '@yeoksul/engine';
+import { describe, expect, it } from 'vitest';
+
+import {
+  bodyReadingOf,
+  bureauLabel,
+  hasMajorStar,
+  lifeReadingOf,
+  otherPalacesOf,
+  palaceKeywordsOf,
+  transformReadingsOf,
+  ziweiBirthLabel,
+  ziweiBirthNotes,
+  ziweiChartFrom,
+  ziweiEvidenceOf,
+} from './ziwei-view';
+
+/** 서울 종로에서 태어난 사람의 계산 결과. 시각이 null이면 모름 */
+function resultOf(year: number, month: number, day: number, hour: number | null, minute = 30) {
+  const input: BirthInput = {
+    date: { calendar: 'solar', year, month, day },
+    time: hour === null ? { known: false } : { known: true, hour, minute },
+    place: { region: 'KR', name: '서울특별시 종로구', longitude: 126.981642 },
+    sex: 'female',
+  };
+  const outcome = calculateSaju(input);
+  if (!outcome.ok) throw new Error(outcome.error.code);
+  return outcome.result;
+}
+
+/** 명반과 알릴 것 */
+function chartOf(...args: Parameters<typeof resultOf>): { chart: ZiweiChart; notes: string[] } {
+  const result = resultOf(...args);
+  const chart = ziweiChartFrom(result);
+  if (chart === null) throw new Error('명반이 없습니다');
+  return { chart, notes: ziweiBirthNotes(result, chart) };
+}
+
+/** 1990-05-15 14:30. 손으로 놓으면 명궁 戌(자미·천상), 신궁 子(복덕궁), 丙戌이라 토오국 */
+const SAMPLE = chartOf(1990, 5, 15, 14);
+
+describe('자미두수 화면의 재료', () => {
+  it('시각을 모르면 명반이 없다', () => {
+    expect(ziweiChartFrom(resultOf(1990, 5, 15, null))).toBeNull();
+  });
+
+  it('대표 사례가 손으로 놓은 명반과 같다', () => {
+    expect(ziweiBirthLabel(SAMPLE.chart)).toBe('경오년 음력 4월 21일 미시');
+    expect(bureauLabel(SAMPLE.chart.bureau, 'easy')).toBe('토오국');
+    expect(bureauLabel(SAMPLE.chart.bureau, 'expert')).toBe('토오국 (屋上土)');
+    const life = lifeReadingOf(SAMPLE.chart, 'easy');
+    expect(life.majors.map((point) => point.cardId)).toEqual([
+      'ziwei-star-jami',
+      'ziwei-star-cheonsang',
+    ]);
+    expect(life.empty).toBeNull();
+    expect(bodyReadingOf(SAMPLE.chart, 'easy').palace.korean).toBe('복덕궁');
+    expect(transformReadingsOf(SAMPLE.chart, 'easy').map((item) => item.place)).toEqual([
+      '태양 · 자녀궁(자녀)',
+      '무곡 · 재백궁(재물)',
+      '태음 · 자녀궁(자녀)',
+      '천동 · 질액궁(몸)',
+    ]);
+    expect(SAMPLE.notes).toEqual([]);
+  });
+
+  it('해가 다르거나 윤달이거나 시간 경계에 가까우면 알린다', () => {
+    expect(chartOf(1985, 2, 10, 12).notes.join()).toContain('음력 설');
+    expect(chartOf(1990, 6, 30, 14).notes.join()).toContain('윤달');
+    expect(chartOf(1990, 5, 15, 13, 34).notes.join()).toContain('시간 경계');
+  });
+
+  it('명궁에 주성이 없으면 안내하고, 맞은편에는 늘 주성이 있다', () => {
+    let emptyCount = 0;
+    for (let day = 1; day <= 28; day += 1) {
+      for (let hour = 1; hour < 23; hour += 2) {
+        const { chart } = chartOf(1990, 5, day, hour, 59);
+        const { majors, empty } = lifeReadingOf(chart, 'easy');
+        expect(majors.length > 0).toBe(empty === null);
+        if (empty === null) continue;
+        emptyCount += 1;
+        expect(empty.opposite).not.toBe('');
+      }
+    }
+    expect(emptyCount).toBeGreaterThan(0);
+  });
+
+  it('나머지 열한 자리에 핵심 말이 붙고, 전문가 모드는 한자를 붙인다', () => {
+    const others = otherPalacesOf(SAMPLE.chart);
+    expect(others).toHaveLength(11);
+    const travel = others.find((item) => item.palace.id === 'travel');
+    if (travel === undefined) throw new Error('천이궁이 없습니다');
+    expect(hasMajorStar(travel)).toBe(true);
+    expect(palaceKeywordsOf(travel, 'expert')).toEqual([
+      '파군(破軍) — 세게 밀고 나감',
+      '천공(天空) — 비어 있음',
+    ]);
+  });
+
+  it('근거 카드는 모두 『자미두수전서』를 댄다', () => {
+    const cards = ziweiEvidenceOf(SAMPLE.chart, 'expert');
+    expect(cards).toHaveLength(8);
+    for (const card of cards) expect(card.citations).toContain('DV-D59');
+  });
+});

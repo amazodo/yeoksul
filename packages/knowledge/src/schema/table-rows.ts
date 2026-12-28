@@ -34,6 +34,12 @@ import { specialStructureRowSchema } from './rows/special-structures';
 import { tenGodRowSchema } from './rows/ten-gods';
 import { twelveStageNameRowSchema, twelveStageStartRowSchema } from './rows/twelve-stages';
 import { eokbuYongsinRowSchema, johuYongsinRowSchema, yongsinRoleRowSchema } from './rows/yongsin';
+import {
+  nayinRowSchema,
+  ziweiPalaceRowSchema,
+  ziweiStarRowSchema,
+  ziweiYearStemRowSchema,
+} from './rows/ziwei';
 
 /**
  * 테이블 ID → 행 스키마 등록부.
@@ -86,6 +92,10 @@ export const TABLE_ROW_SCHEMAS = {
   'day-officers': dayOfficerRowSchema,
   'day-stars': dayStarRowSchema,
   'day-activities': dayActivityRowSchema,
+  'ziwei-palaces': ziweiPalaceRowSchema,
+  'ziwei-stars': ziweiStarRowSchema,
+  'ziwei-year-stems': ziweiYearStemRowSchema,
+  nayin: nayinRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -124,6 +134,16 @@ export const DAYPICK_TABLE_IDS = [
 
 export type DaypickTableId = (typeof DAYPICK_TABLE_IDS)[number];
 
+/** 자미두수 표 (T14.1). 자미두수 화면에서만 쓰므로 '@yeoksul/knowledge/ziwei'의 getZiweiRows로 읽는다 */
+export const ZIWEI_TABLE_IDS = [
+  'ziwei-palaces',
+  'ziwei-stars',
+  'ziwei-year-stems',
+  'nayin',
+] as const satisfies readonly TableId[];
+
+export type ZiweiTableId = (typeof ZIWEI_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -133,7 +153,11 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'judgments.ts', constant: 'KNOWLEDGE_JUDGMENTS', ids: JUDGMENT_TABLE_IDS },
   { file: 'iching-tables.ts', constant: 'ICHING_TABLES', ids: ICHING_TABLE_IDS },
   { file: 'daypick-tables.ts', constant: 'DAYPICK_TABLES', ids: DAYPICK_TABLE_IDS },
+  { file: 'ziwei-tables.ts', constant: 'ZIWEI_TABLES', ids: ZIWEI_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
-export type CoreTableId = Exclude<TableId, JudgmentTableId | IchingTableId | DaypickTableId>;
+export type CoreTableId = Exclude<
+  TableId,
+  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId
+>;

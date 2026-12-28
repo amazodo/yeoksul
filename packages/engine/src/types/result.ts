@@ -1,6 +1,6 @@
 import type { MonthHalf } from '@yeoksul/knowledge';
 
-import type { LocalDateTime, UtcInstant } from './calendar';
+import type { CalendarDate, LocalDateTime, UtcInstant } from './calendar';
 import type { EngineError } from './errors';
 import type { BirthInput } from './input';
 import type { CalculationOptions, ResolvedCalculationOptions } from './options';
@@ -91,6 +91,8 @@ export interface MonthTiming {
 /** 사주 계산 결과 */
 export interface CalculationResult {
   readonly pillars: FourPillars;
+  /** 일주의 날짜 (양력). 밤 11시대 출생이면 자시 규칙에 따라 태어난 날의 다음 날일 수 있다 (T14.2) */
+  readonly dayDate: CalendarDate;
   /** 출생 시각을 알면 true. 모르면 시주는 null (FR-CAL-12) */
   readonly hourKnown: boolean;
   /** 출생 시각을 대략(±10분)으로 입력했으면 true. 경계 판정 폭을 10분으로 넓혔다 (T2.5) */

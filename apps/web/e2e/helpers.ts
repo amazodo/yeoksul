@@ -143,6 +143,13 @@ export async function readName(page: Page, surname: string, givenName: string) {
   await page.getByRole('button', { name: '소리 읽기' }).click();
 }
 
+/** 내 결과 → 자미두수 화면 (T14.4) */
+export async function openZiwei(page: Page) {
+  await openResult(page);
+  await page.getByRole('button', { name: '자미두수 보기' }).click();
+  await expect(page.getByRole('heading', { name: '자미두수', level: 1 })).toBeVisible();
+}
+
 /** 첫 화면에서 주역 점 화면으로 간다 (T12.4) */
 export async function openIching(page: Page) {
   await page.goto('/');

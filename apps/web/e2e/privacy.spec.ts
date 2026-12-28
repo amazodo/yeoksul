@@ -26,6 +26,7 @@ import {
   openGunghap,
   openIching,
   openNaming,
+  openZiwei,
   openResult,
   switchMode,
   waitForHydration,
@@ -37,6 +38,9 @@ const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
 const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
 /** 이름 풀이에 넣은 이름(남궁슬기)이 새면 보이는 글 */
 const NAME_LEAK = /남궁|슬기/;
+/** 자미두수의 음력 생일과 오행국 (대표 사례), 계산 결과에 실은 일주의 날짜 */
+const ZIWEI_LEAK = /4월 21일|토오국|dayDate|"lunar"/;
+
 /** 주역 점에서 나온 괘(수화기제 → 수풍정)가 새면 보이는 글 */
 const HEXAGRAM_LEAK = /기제|既濟|수풍정|水風井|iching-hexagram/;
 /** 해외 입력: 1990-06-15 14:30 (경도는 화면에서 읽어 새는 글에 더한다) */
@@ -365,6 +369,20 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await page.getByRole('button', { name: '이름 보기' }).click();
   await expect(page.getByLabel('성', { exact: true })).toHaveValue('');
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
+});
+
+test('자미두수: 음력 생일과 명반이 요청·주소·저장소에 없다 (T14.4, FR-ZW-01)', async ({ page }) => {
+  await stubRefine(page);
+  const traffic = recordTraffic(page);
+  await openZiwei(page);
+  await expect(page.locator('[data-ziwei-birth]')).toContainText('4월 21일');
+  const leaked = traffic.requests.filter((request) => ZIWEI_LEAK.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.urls.filter((url) => ZIWEI_LEAK.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).not.toMatch(ZIWEI_LEAK);
   await page.reload();
   await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
 });

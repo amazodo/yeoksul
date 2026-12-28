@@ -30,6 +30,7 @@ describe('renderKnowledgeModules', () => {
       'judgments.ts',
       'iching-tables.ts',
       'daypick-tables.ts',
+      'ziwei-tables.ts',
     ]);
     expect(tableSets['judgments.ts']).toContain(
       'export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];',
@@ -43,6 +44,7 @@ describe('renderKnowledgeModules', () => {
       'naming-cards.ts',
       'iching-cards.ts',
       'daypick-cards.ts',
+      'ziwei-cards.ts',
     ]);
     expect(cardSets['gunghap-cards.ts']).toContain(
       'export const GUNGHAP_CARDS: RuleCardDocument[] = [];',
