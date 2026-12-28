@@ -5,6 +5,7 @@ import type {
   ReferenceNote,
 } from '@/features/fortune/reference-view';
 import { GRADE_SCALE_NOTE } from '@/features/fortune/fortune-view';
+import { FEATURES } from '@/lib/feature-flags';
 import { cn } from '@/lib/utils';
 
 /** 점수의 단서와 셈한 내역 */
@@ -48,9 +49,10 @@ function CardList({ cards, showIds }: { cards: readonly ReferenceCard[]; showIds
   );
 }
 
-/** 맨 아래 '참고' 칸: 근거·출처·셈법을 여기에만 적는다 (접어 둠, T15.5) */
+/** 맨 아래 '참고' 칸: 근거·출처·셈법을 여기에만 적는다 (접어 둠, T15.5). 지금은 통째로 숨겨 둔다 (T17.1) */
 export function ReferenceSection(props: { content: ReferenceContent; showIds: boolean }) {
   const { basis, parts, notes, cards } = props.content;
+  if (!FEATURES.evidence) return null;
   return (
     <details
       className="border-t border-primary/30 pt-5 text-xs leading-relaxed md:text-sm"

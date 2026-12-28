@@ -1,5 +1,5 @@
 /**
- * 집 살펴보기 화면 (T15.3·T15.5, FR-HS-01~09): 방향과 공간의 물음 → 종합 풀이, 나에게 맞는 방향, 참고, 360px 넘침 없음.
+ * 집 살펴보기 화면 (T15.3·T15.5, FR-HS-01~09): 방향과 공간의 물음 → 종합 풀이, 나에게 맞는 방향, 360px 넘침 없음.
  * 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
@@ -53,7 +53,7 @@ test('방향과 공간을 고르면 점수, 든든한 점, 먼저 할 일, 방�
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('태어난 해를 고르면 나에게 맞는 네 방향이 나오고, 근거는 참고에만 있다', async ({ page }) => {
+test('태어난 해를 고르면 나에게 맞는 네 방향이 나오고, 원문은 보이지 않는다', async ({ page }) => {
   await openHouse(page);
   await page.getByLabel('태어난 해').selectOption('1984년');
   await page.getByText('남', { exact: true }).click();
@@ -63,9 +63,10 @@ test('태어난 해를 고르면 나에게 맞는 네 방향이 나오고, 근�
   await page.locator('[data-house-area="shape"] summary').click();
   await page.getByText('넓어서 남아요', { exact: true }).click();
   await switchMode(page, '전문가 모드');
-  await page.locator('[data-reference] summary').click();
-  await expect(page.locator('[data-house-point="house-size-empty"]')).not.toContainText('宅大人少');
-  await expect(page.locator('[data-evidence-card="house-size-empty"]')).toContainText('宅大人少');
+  await expect(page.locator('[data-house-point="house-size-empty"]')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText('宅大人少');
+  // 참고를 숨겨도 이 주의 말은 화면에 남는다 (T17.1)
+  await expect(page.getByText('집을 사거나 옮기는 결정은 이것으로 하지 마세요')).toBeVisible();
 });
 
 test('결과 화면에서 가면 태어난 해가 채워져 있고, 바로 열어도 보인다', async ({ page }) => {

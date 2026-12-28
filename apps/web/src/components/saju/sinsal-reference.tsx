@@ -3,8 +3,11 @@ import type { ChartAnalysis } from '@yeoksul/engine';
 import { SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
 import { cn } from '@/lib/utils';
 import { extendedSinsalUses, SINGLE_SOURCE_NOTICE, sinsalUses } from '@/features/saju/reading';
+import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import type { ViewMode } from '@/stores/view-mode-store';
 
+import { EvidenceOnly } from './evidence-only';
+import { SectionGuide } from './section-guide';
 import { TermGroup, TermNote } from './term-note';
 
 /** 전문가 모드 '전체 신살': 신살 2군 (Q6, T2.3). 길어서 접어 두고 건수를 보여 준다 */
@@ -18,8 +21,11 @@ function ExtendedSinsal({ analysis }: { analysis: ChartAnalysis }) {
         </h3>
       </summary>
       <p className="pt-2 text-xs leading-relaxed text-muted-foreground">
-        전체 신살(2군)은 문헌마다 표와 쓰임이 갈려 전문가 모드에서만 보여 줍니다. &lsquo;
-        {SINGLE_SOURCE_NOTICE}&rsquo;은 산출표를 자료 한 곳에서만 확인했다는 뜻입니다.
+        전체 신살(2군)은 책마다 표와 쓰임이 갈려 전문가 모드에서만 보여 줍니다.
+        <EvidenceOnly>
+          {' '}
+          &lsquo;{SINGLE_SOURCE_NOTICE}&rsquo;은 산출표를 자료 한 곳에서만 확인했다는 뜻입니다.
+        </EvidenceOnly>
       </p>
       {uses.length === 0 ? (
         <p className="text-sm text-muted-foreground">원국에 신살 2군이 없습니다.</p>
@@ -39,10 +45,7 @@ function SinsalBody({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMod
   const uses = sinsalUses(analysis);
   return (
     <div className="space-y-4 pt-4">
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        신살은 핵심 해석과 분리된 참고 정보입니다. 기본 프로파일은 일간·일지 기준이고 연간·연지
-        기준을 함께 보여 줍니다.
-      </p>
+      <SectionGuide>{SECTION_GUIDES.sinsal}</SectionGuide>
       {uses.length === 0 ? (
         <p className="text-sm text-muted-foreground">원국에 신살 1군 8종이 없습니다.</p>
       ) : (

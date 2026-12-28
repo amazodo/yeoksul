@@ -94,7 +94,7 @@ export function emptyTopicNote(
     const energy = year === null ? '' : `${yearEnergyText(year)} `;
     return `${energy}${label}에는 이 사주에 맞춰 따로 짚어 드릴 풀이가 없어요. 좋거나 나쁜 해라는 뜻은 아니에요. '운의 흐름' 칸에서 그해 기운이 내 사주와 어떻게 만나는지 볼 수 있어요.`;
   }
-  return `이 사주에는 ${label} 주제에서 두드러지게 짚을 짜임이 없어 따로 풀지 않았어요. 좋거나 나쁘다는 뜻은 아니에요. 근거가 없는 풀이는 지어내지 않아요.`;
+  return `이 사주에는 ${label} 주제에서 두드러지게 짚을 짜임이 없어 따로 풀지 않았어요. 좋거나 나쁘다는 뜻은 아니에요.`;
 }
 
 /**
@@ -120,6 +120,12 @@ export function yearLuckRequestsOf(
   ];
 }
 
+/** 풀이 없이 '보는 법에 따라 달라질 수 있다'만 남은 주제는 비운다: 무엇이 달라지는지 알 수 없다 (T10.5, T17.1) */
+function withoutLoneSchoolNote(topic: TopicInterpretation): TopicInterpretation {
+  const onlySchool = topic.sentences.every((sentence) => sentence.role === 'school');
+  return onlySchool ? { ...topic, sentences: [] } : topic;
+}
+
 /** 지금 프로파일의 문단. 다른 프로파일과 견줘 학파 차이를 밝힌다. sex가 null이면 배우자 별을 읽지 않는다 */
 function topicsOf(
   result: CalculationResult,
@@ -131,25 +137,21 @@ function topicsOf(
   const factsOf = (profile: typeof current) =>
     profileFactsOf(result.pillars, profile, years, result.monthTiming, sex);
   const others = listSchoolProfiles().filter((profile) => profile.id !== current.id);
-  return assembleInterpretation({
+  const topics = assembleInterpretation({
     cards: CARDS,
     profiles: [factsOf(current), ...others.map(factsOf)],
     mode,
   });
+  return mode === 'easy' ? topics.map(withoutLoneSchoolNote) : topics;
 }
 
-/**
- * 관계 문단 하나: 궁합 화면이 각자의 배우자 자리를 읽을 때 쓴다 (T10.5, FR-GH-05).
- * 쉬운 모드에서 풀이 없이 '보는 법에 따라 달라질 수 있다'만 남으면 비운다: 무엇이 달라지는지 알 수 없다
- */
+/** 관계 문단 하나: 궁합 화면이 각자의 배우자 자리를 읽을 때 쓴다 (T10.5, FR-GH-05) */
 export function relationshipTopicOf(
   result: CalculationResult,
   mode: InterpretationMode,
   sex: Sex | null,
 ): TopicInterpretation | undefined {
-  const topic = topicsOf(result, [], mode, sex).find((item) => item.topic === 'relationship');
-  const onlySchool = topic?.sentences.every((sentence) => sentence.role === 'school') === true;
-  return topic !== undefined && onlySchool && mode === 'easy' ? { ...topic, sentences: [] } : topic;
+  return topicsOf(result, [], mode, sex).find((item) => item.topic === 'relationship');
 }
 
 /**

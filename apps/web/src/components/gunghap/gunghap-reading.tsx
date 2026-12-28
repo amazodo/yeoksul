@@ -2,6 +2,7 @@ import type { GunghapComparison, GunghapPoint, GunghapSection } from '@yeoksul/e
 
 import { Remedy } from '@/components/fortune/remedy';
 import { ScreenSection } from '@/components/layout/screen-section';
+import { EvidenceOnly } from '@/components/saju/evidence-only';
 import { EvidenceList, ParagraphTerms } from '@/components/saju/interpretation-topic';
 import {
   comparedRowsOf,
@@ -11,6 +12,7 @@ import {
   pointTextOf,
   type GunghapResults,
 } from '@/features/gunghap/gunghap-view';
+import { readingModeOf } from '@/lib/feature-flags';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 궁합 풀이 한 점: 오행 이름, 풀이, 해 볼 방법. 전문가 모드는 카드·자료 ID (FR-GH-07) */
@@ -25,9 +27,11 @@ function PointItem({ point, mode }: { point: GunghapPoint; mode: ViewMode }) {
       <p>{pointTextOf(point, 'reading')}</p>
       {remedy !== '' && <Remedy text={remedy} label="해 볼 방법" />}
       {mode === 'expert' && (
-        <p className="text-xs break-words text-muted-foreground">
-          카드 {point.cardIds.join(', ')} · 자료 {point.sourceIds.join(', ')}
-        </p>
+        <EvidenceOnly>
+          <p className="text-xs break-words text-muted-foreground">
+            카드 {point.cardIds.join(', ')} · 자료 {point.sourceIds.join(', ')}
+          </p>
+        </EvidenceOnly>
       )}
     </li>
   );
@@ -67,7 +71,9 @@ function ReadingSection({ section, mode }: { section: GunghapSection; mode: View
       </ul>
       <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
         {mode === 'easy' && <ParagraphTerms text={text} />}
-        <SectionEvidence section={section} mode={mode} />
+        <EvidenceOnly>
+          <SectionEvidence section={section} mode={mode} />
+        </EvidenceOnly>
       </div>
     </ScreenSection>
   );
@@ -75,7 +81,9 @@ function ReadingSection({ section, mode }: { section: GunghapSection; mode: View
 
 /** 궁합 풀이. 쉬운 모드에서 엇갈려 읽히는 카드를 뺐으면 그것을 알린다 */
 export function GunghapReadingSections(props: { comparison: GunghapComparison; mode: ViewMode }) {
-  const { comparison, mode } = props;
+  const { comparison } = props;
+  // 근거를 숨긴 동안은 전문가 모드도 쉬운 풀이를 쓴다. 전문가 문장에는 책 이름이 들어 있다 (T17.1)
+  const mode = readingModeOf(props.mode);
   const { sections, omittedCardIds } = gunghapReadingOf(comparison, mode);
   return (
     <>
@@ -84,7 +92,8 @@ export function GunghapReadingSections(props: { comparison: GunghapComparison; m
       ))}
       {omittedCardIds.length > 0 && (
         <p className="text-xs text-muted-foreground" data-omitted>
-          서로 엇갈려 읽히는 풀이는 하나만 남겼어요. 전문가 모드에서 모두 볼 수 있어요.
+          서로 엇갈려 읽히는 풀이는 하나만 남겼어요.
+          <EvidenceOnly> 전문가 모드에서 모두 볼 수 있어요.</EvidenceOnly>
         </p>
       )}
     </>

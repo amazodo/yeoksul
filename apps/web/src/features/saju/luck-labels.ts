@@ -19,6 +19,8 @@ import {
 } from '@yeoksul/engine';
 import type { LuckRole } from '@yeoksul/knowledge';
 
+import { FEATURES } from '@/lib/feature-flags';
+
 import { elementLabel, YIN_YANG_LABELS } from './labels';
 import { BRANCH_RELATION_TERMS, branchRelationDetail, elementSuffix, slotLabel } from './reading';
 import { formatLocal, localClockOf } from './time-format';
@@ -60,16 +62,18 @@ export function roleLabel(role: LuckRole): string {
   return role === 'none' ? '역할 보류' : YONGSIN_ROLE_LABELS[role];
 }
 
-/** 억부 용신을 보류한 사주의 운 안내 (T4.9: 고전·판정지 명조 548 판단 중 206이 보류) */
-export const LUCK_ROLE_HELD_NOTE =
-  "위 '강약과 용신'에서 억부 용신을 보류해, 운이 용신 쪽인지 기신 쪽인지는 정하지 않았습니다. 아래에는 원국과의 합·충만 나옵니다.";
-
 /** 운 천간·지지의 오행과 역할 한 줄 */
 export function roleLine(interaction: LuckInteraction): string {
   const { luck, stemRole, branchRole } = interaction;
   const stem = `천간 ${luck.stem} ${elementLabel(stemAttributes(luck.stem).element)} ${roleLabel(stemRole)}`;
   const branch = `지지 ${luck.branch} ${elementLabel(branchAttributes(luck.branch).element)} ${roleLabel(branchRole)}`;
   return `${stem} · ${branch}`;
+}
+
+/** 쉬운 모드: 운으로 들어오는 기운 (같은 오행이면 한 번만) */
+export function energyLine({ luck }: LuckInteraction): string {
+  const elements = [stemAttributes(luck.stem).element, branchAttributes(luck.branch).element];
+  return `들어오는 기운: ${[...new Set(elements)].map(elementLabel).join(', ')}`;
 }
 
 /** 운과 원국의 합·충·형·파·해와 운이 갖추는 삼합·방합 (원진은 신살 영역처럼 뺀다) */
@@ -123,6 +127,9 @@ function distanceLabel(minutes: number): string {
   return `${String(days)}일 ${String(hours)}시간 ${String(rounded % MINUTES_PER_HOUR)}분`;
 }
 
+/** 대운 나이의 환산 비율. 책 이름은 근거를 보일 때만 붙인다 (T17.1) */
+const DAEUN_RATIO = FEATURES.evidence ? '3일 = 1년 (『三命通會』 「論大運」)' : '3일 = 1년';
+
 /** 전문가 모드의 대운 계산 방식 (FR-LUCK-02) */
 export function daeunMethodLines(daeun: Daeun, sex: Sex): string[] {
   const { start } = daeun;
@@ -133,7 +140,7 @@ export function daeunMethodLines(daeun: Daeun, sex: Sex): string[] {
     `순역: 연간 ${daeun.yearPillar.stem}(${yinYang}) · ${SEX_LABELS[sex]} → ${DAEUN_DIRECTION_LABELS[start.direction]} (양남음녀는 순행, 음남양녀는 역행)`,
     `기준 절: ${start.jeol.term.korean} ${formatLocal(localClockOf(start.jeol.instant))} (순행은 다음 절, 역행은 지난 절)`,
     `출생부터 절입까지: ${distanceLabel(start.distanceMinutes)}`,
-    `환산: 3일 = 1년 (『三命通會』 「論大運」) → ${String(years)}년 ${String(months)}개월 ${String(days)}일 ${String(Math.floor(hours))}시간`,
+    `환산: ${DAEUN_RATIO} → ${String(years)}년 ${String(months)}개월 ${String(days)}일 ${String(Math.floor(hours))}시간`,
     `대운수: 만 ${String(start.startAge)}세 (반올림, 버림이면 만 ${String(floorAge)}세)`,
     `첫 교운: ${formatLocal(localClockOf(start.handover))}. 대운 간지는 월주 ${ganjiText(daeun.monthPillar)}에서 ${start.direction === 'forward' ? '하나씩 앞으로' : '하나씩 뒤로'} 간다`,
   ];

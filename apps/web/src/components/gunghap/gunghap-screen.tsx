@@ -7,6 +7,7 @@ import { BackToResult } from '@/components/layout/back-to-result';
 import { ScreenBand, ScreenBody } from '@/components/layout/screen-band';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
+import { EvidenceOnly } from '@/components/saju/evidence-only';
 import { BackToForm, NoInput } from '@/components/saju/no-input';
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
@@ -28,7 +29,7 @@ interface Person {
   readonly result: CalculationResult;
 }
 
-/** 무엇을 견줬는지 (접어 둠) */
+/** 무엇을 견줬는지 (접어 둠). 셈법이라 근거와 함께 숨겨 둔다 (T17.1) */
 function MethodNote() {
   return (
     <details className="text-sm leading-relaxed">
@@ -66,7 +67,9 @@ function GunghapResult(props: { mine: Person; partner: Person; actions: ReactNod
         <GunghapReadingSections comparison={comparison} mode={mode} />
         {mode === 'expert' && <ComparedLetters results={results} comparison={comparison} />}
         <SpousePlaces inputs={inputs} results={results} mode={mode} />
-        <MethodNote />
+        <EvidenceOnly>
+          <MethodNote />
+        </EvidenceOnly>
         <GunghapShare inputs={inputs} results={results} />
         {actions}
       </ScreenBody>

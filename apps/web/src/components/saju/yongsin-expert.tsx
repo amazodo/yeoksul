@@ -1,5 +1,6 @@
 import type { GyeokgukResult, JohuYongsin, StrengthAnalysis } from '@yeoksul/engine';
 import { YONGSIN_ROLES } from '@yeoksul/knowledge';
+import type { ReactNode } from 'react';
 
 import { elementLabel } from '@/features/saju/labels';
 import {
@@ -21,12 +22,14 @@ import {
   roleElement,
   type YongsinReport,
 } from '@/features/saju/yongsin-view';
+import { FEATURES } from '@/lib/feature-flags';
 import { webfontText } from '@/lib/hanja-forms';
 
+import { EvidenceOnly } from './evidence-only';
 import { EvidenceList } from './yongsin-evidence';
 
 /** 소제목 */
-function SubTitle({ children }: { children: string }) {
+function SubTitle({ children }: { children: ReactNode }) {
   return <h3 className="text-sm font-semibold">{children}</h3>;
 }
 
@@ -49,7 +52,7 @@ function HeadRow({ cells }: { cells: readonly string[] }) {
 function ContributionTable({ strength }: { strength: StrengthAnalysis }) {
   return (
     <table aria-label="강약 기여" className="w-full text-left text-xs">
-      <HeadRow cells={['자리', '글자', '근거', '점수']} />
+      <HeadRow cells={['자리', '글자', '힘을 보탠 까닭', '점수']} />
       <tbody>
         {contributionRows(strength).map((row, index) => (
           <tr key={`${row.where}-${String(index)}`} className="border-t">
@@ -101,9 +104,11 @@ function RoleList({ report }: { report: YongsinReport }) {
           );
         })}
       </ul>
-      <p className="text-xs text-muted-foreground">
-        근거: {webfontText(citationsLabel(report.sources.roles))}
-      </p>
+      <EvidenceOnly>
+        <p className="text-xs text-muted-foreground">
+          근거: {webfontText(citationsLabel(report.sources.roles))}
+        </p>
+      </EvidenceOnly>
     </div>
   );
 }
@@ -119,7 +124,9 @@ function JohuDetail({ johu }: { johu: JohuYongsin }) {
       .join(', ') || '없음';
   return (
     <div className="space-y-1 text-sm">
-      <SubTitle>조후 용신 (『窮通寶鑑』)</SubTitle>
+      <SubTitle>
+        조후 용신<EvidenceOnly> (『窮通寶鑑』)</EvidenceOnly>
+      </SubTitle>
       <p>주: {line('primary')}</p>
       <p>보조: {line('auxiliary')}</p>
       {johu.half !== null && (
@@ -131,11 +138,18 @@ function JohuDetail({ johu }: { johu: JohuYongsin }) {
   );
 }
 
+/** 격국의 성패를 정한 규칙 한 줄. 원문 인용은 숨겨 둔다 (T17.1) */
+function ruleText({ description, quote }: GyeokgukResult['matchedRules'][number]): string {
+  return FEATURES.evidence ? ` ${description} 「${quote}」` : ` ${description}`;
+}
+
 /** 격국: 이름·취격 단계·기준·성패 (FR-YS-03, 전문가 모드만) */
 function GyeokgukDetail({ result, sources }: { result: GyeokgukResult; sources: string }) {
   return (
     <div className="space-y-1 text-sm">
-      <SubTitle>격국 (『子平真诠』 계열)</SubTitle>
+      <SubTitle>
+        격국<EvidenceOnly> (『子平真诠』 계열)</EvidenceOnly>
+      </SubTitle>
       <p>
         {GYEOKGUK_LABELS[result.gyeokguk]} · {GYEOKGUK_OUTCOME_LABELS[result.outcome]}
       </p>
@@ -143,11 +157,10 @@ function GyeokgukDetail({ result, sources }: { result: GyeokgukResult; sources: 
         취격: 월지의 <span className="font-hanja">{result.stem}</span>,{' '}
         {GYEOKGUK_STEP_LABELS.get(result.step)} 단계 (
         {result.basis === 'saryeong' ? '사령' : '투간'} 기준).
-        {webfontText(
-          result.matchedRules.map((rule) => ` ${rule.description} 「${rule.quote}」`).join('') +
-            gyeokgukNote(result),
-        )}{' '}
-        근거: {webfontText(sources)}
+        {webfontText(result.matchedRules.map(ruleText).join(''))}
+        <EvidenceOnly>
+          {webfontText(gyeokgukNote(result))} 근거: {webfontText(sources)}
+        </EvidenceOnly>
       </p>
     </div>
   );
@@ -202,7 +215,9 @@ export function YongsinExpert({ report }: { report: YongsinReport }) {
       <StrengthDetail strength={judgment.strength} />
       <RoleList report={report} />
       <JohuDetail johu={judgment.yongsin.johu} />
-      <EvidenceList report={report} />
+      <EvidenceOnly>
+        <EvidenceList report={report} />
+      </EvidenceOnly>
       <GyeokgukDetail
         result={judgment.gyeokguk}
         sources={citationsLabel(report.sources.gyeokguk)}

@@ -1,6 +1,6 @@
 /**
  * 이름 풀이 화면 (T11.4~T11.10, FR-NM-01~14): 첫 화면이나 결과 → 이름 입력 → 종합 풀이, 한자 고르기, 보는 방식 바꾸기,
- * 바람마다의 이름 추천, 한글이 아닌 입력, 참고, 360px 넘침 없음. 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
+ * 바람마다의 이름 추천, 한글이 아닌 입력, 360px 넘침 없음. 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
 
@@ -104,12 +104,11 @@ test('한글이 아니면 까닭을 알리고, 고치면 읽는다', async ({ pa
   expect(await soundElements(page)).toEqual(['wood', 'earth', 'metal']);
 });
 
-test('근거와 카드 ID는 참고에만 있고, 돌아가면 내 사주가 그대로 있다', async ({ page }) => {
+test('근거와 카드 ID는 보이지 않고, 돌아가면 내 사주가 그대로 있다', async ({ page }) => {
   await openNaming(page, '이', '도윤');
   await switchMode(page, '전문가 모드');
   await expect(page.locator('[data-name-report]')).not.toContainText(/DV-D|상극|해례본/);
-  await page.locator('[data-reference] summary').click();
-  await expect(page.locator('[data-evidence-card]').first()).toContainText('naming-');
+  await expect(page.locator('main')).not.toContainText('naming-');
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
 });
@@ -179,7 +178,6 @@ test('아기 사주 없이 부모님의 사주와 이름만 넣어도 담으면 
   await expect(page.locator('[data-name-parent="mother"]')).toBeVisible();
   await expect(page.locator('[data-name-block="saju"]')).toHaveCount(0);
   await openAllDetails(page);
-  await expect(page.locator('[data-reference]')).toContainText('부모님과의 어울림');
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 

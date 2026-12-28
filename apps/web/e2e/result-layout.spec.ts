@@ -134,7 +134,7 @@ test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바
     animations: 'disabled',
   });
   // 세운에서 운 문단으로, 운 문단에서 세운으로 바로 간다
-  await page.getByRole('link', { name: '그해 풀이 보기' }).click();
+  await page.getByRole('link', { name: '고른 해의 풀이 보기' }).click();
   await expect(topic.getByRole('heading')).toBeInViewport();
   await topic.getByRole('link', { name: '해 바꾸기' }).click();
   await expect(select).toBeInViewport();
@@ -149,14 +149,12 @@ test('전문가 모드도 고른 해의 운 문단을 보이고, 해마다 문�
   await openResult(page);
   await switchMode(page, '전문가 모드');
   const topic = page.locator('article[data-topic="year"]');
-  const sentences = topic.locator('li[data-sentence]');
+  const sentences = topic.locator('> p').first();
   await expectYearTopic(topic, '올해 운 (2026년)', '2026', 'rule');
-  const current = await sentences.allInnerTexts();
+  const current = await sentences.innerText();
   await page.getByLabel('보고 싶은 해').selectOption(OTHER_YEAR);
   await expectYearTopic(topic, `${OTHER_YEAR}년 운`, OTHER_YEAR, 'rule');
-  const other = await sentences.allInnerTexts();
-  expect(other.length).toBeGreaterThan(0);
-  expect(other).not.toEqual(current);
+  await expect(sentences).not.toHaveText(current);
   // 모드를 바꿔도 고른 해는 그대로
   await switchMode(page, '쉬운 모드');
   await expectYearTopic(topic, `${OTHER_YEAR}년 운`, OTHER_YEAR, 'rule');
@@ -165,7 +163,7 @@ test('전문가 모드도 고른 해의 운 문단을 보이고, 해마다 문�
 test('서비스 이름: 머리글·문서 제목·메타 정보에 코도사 (Q9)', async ({ page }) => {
   await refineDisabled(page);
   await page.goto('/');
-  await expect(page).toHaveTitle('코도사 — 근거를 보여주는 사주 분석');
+  await expect(page).toHaveTitle('코도사 — 쉬운 말로 풀어 주는 사주');
   await expect(page.getByRole('banner').getByRole('link', { name: '코도사' })).toBeVisible();
   await expect(page.locator('meta[property="og:site_name"]')).toHaveAttribute('content', '코도사');
   await expect(page.locator('meta[name="application-name"]')).toHaveAttribute('content', '코도사');

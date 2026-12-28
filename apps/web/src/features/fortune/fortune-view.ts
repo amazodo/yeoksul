@@ -4,6 +4,8 @@
  */
 import type { FortuneGrade } from '@yeoksul/engine';
 
+import { FEATURES } from '@/lib/feature-flags';
+
 /** 등급의 이름 */
 export const GRADE_LABELS: Readonly<Record<FortuneGrade, string>> = {
   great: '대길',
@@ -27,5 +29,7 @@ export const GRADE_NOTES: Readonly<Record<FortuneGrade, string>> = {
 export const GRADE_SCALE_NOTE =
   '90점부터 대길, 70점부터 길, 50점부터 보통, 30점부터 흉, 그 아래는 대흉으로 불러요.';
 
-/** 점수 바로 아래의 단서 */
-export const SCORE_CLUE = '※ 점수는 이 서비스가 정한 기준이에요. 셈법은 맨 아래 참고에 있어요.';
+/** 점수 바로 아래의 단서. 셈법을 적은 참고는 근거를 보일 때만 있다 (T17.1) */
+export const SCORE_CLUE = FEATURES.evidence
+  ? '※ 점수는 이 서비스가 정한 기준이에요. 셈법은 맨 아래 참고에 있어요.'
+  : '※ 점수는 이 서비스가 정한 기준이에요.';

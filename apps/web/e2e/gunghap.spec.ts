@@ -79,7 +79,7 @@ test('쉬운 모드: 두 원국표 → 필요한 기운 → 풀이 → 각자의
   await page.screenshot({ path: 'test-results/gunghap-easy.png', fullPage: true });
 });
 
-test('전문가 모드: 비교한 글자·카드 ID·자료 ID가 보이고 360px 넘침 없음 (FR-GH-03·07)', async ({
+test('전문가 모드: 비교한 글자가 보이고 카드 ID와 근거는 없으며 360px 넘침 없음 (FR-GH-03, T17.1)', async ({
   page,
 }) => {
   // 상대 일지 亥: 나 辰과 원진 (이름만 보인다)
@@ -92,10 +92,11 @@ test('전문가 모드: 비교한 글자·카드 ID·자료 ID가 보이고 360p
   await expect(letters).toContainText('원진 (이름만 보이고 풀이하지 않아요)');
   await expect(letters).toContainText('나 庚 · 상대 乙: 천간합 → 금(金)');
   const fit = page.getByRole('region', { name: '잘 맞는 점' });
-  await expect(fit.locator('[data-evidence-card="gunghap-day-stem-combination"]')).toBeVisible();
-  for (const point of await page.locator('[data-gunghap-point]').all()) {
-    await expect(point).toContainText(/카드 gunghap-\S+.* · 자료 [A-Z]{2}-[A-Z]\d+/u);
-  }
+  await expect(fit.locator('[data-gunghap-point]').first()).toBeVisible();
+  await expect(page.locator('[data-evidence-card]')).toHaveCount(0);
+  await expect(page.locator('main')).not.toContainText(
+    /근거|카드 gunghap-|[A-Z]{2}-[A-Z]\d+|[『「]|전문가 모드에서 모두/u,
+  );
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: 'test-results/gunghap-expert.png', fullPage: true });
 });
@@ -110,7 +111,10 @@ test('시각을 모르는 같은 성별의 상대: 빠진 것을 알리고, 배�
   await switchMode(page, '전문가 모드');
   const spouse = page.getByRole('region', { name: '각자의 배우자 자리' });
   await expect(spouse).toContainText('여기서는 배우자 자리만 읽었어요');
-  await expect(spouse.locator('[data-evidence-card*="spouse-star"]')).toHaveCount(0);
+  await expect(spouse.locator('article')).toHaveCount(2);
+  await expect(spouse.locator('article').filter({ hasText: '배우자를 나타내는 기운' })).toHaveCount(
+    0,
+  );
   await page.screenshot({ path: 'test-results/gunghap-hour-unknown.png', fullPage: true });
 });
 

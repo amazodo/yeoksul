@@ -16,18 +16,18 @@ import {
 import { SERVICE_NAME } from './site';
 
 /** 첫 화면 제목 두 줄 */
-export const HOME_HEADLINE = ['근거를 보여주는', '사주 분석'] as const;
+export const HOME_HEADLINE = ['쉬운 말로', '풀어 주는 사주'] as const;
 /** 첫 화면 메뉴 제목 */
 export const MENU_HEADING = '무엇을 볼까요';
-/** 첫 화면 근거 보기 제목 */
-export const EVIDENCE_HEADING = '판단마다 근거가 따라와요';
+/** 첫 화면 풀이 예시 제목 */
+export const SAMPLE_HEADING = '이렇게 풀어 드려요';
 
 /** 함렛으로 그리는 글 */
 export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
   SERVICE_NAME,
   ...HOME_HEADLINE,
   MENU_HEADING,
-  EVIDENCE_HEADING,
+  SAMPLE_HEADING,
   NAMING_TITLE,
   ICHING_TITLE,
   DAYPICK_TITLE,
@@ -46,7 +46,7 @@ export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
 export const SECTION_DISPLAY_TEXTS: readonly string[] = [
   RESULT_TITLE,
   '원국표 오행 분포 주제별 풀이 강약과 용신 운의 흐름 원국 풀이 참고 정보: 신살 건 이어서 보기',
-  '결과 이미지 AI 상담 계산 과정 설정 경계 근처 출생 — 사주가 달라질 수 있습니다',
+  '결과 이미지 AI 상담 계산 과정 설정 경계 근처 출생 — 사주가 달라질 수 있습니다 풀이 내려받기',
   '한자 (있으면) 타고난 사주 사주와 이름 부모님과 이름 부모님의 사주 이름에 담으면 좋은 기운',
   '첫인상 이름의 뜻 소리와 오행 소리의 흐름 이름으로 본 네 시기 바람을 담은 이름 추천',
   '사주와 부모님도 함께 보기 (선택) 이름의 점수 직접 지을 때 어울리는 첫소리 이름 주인의 사주 넣기 아버지 어머니',

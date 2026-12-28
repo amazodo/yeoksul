@@ -94,11 +94,12 @@ test('머리글 메뉴: 넓은 화면에서 화면을 오가도 사주가 남고
   await expect(nav).toBeHidden();
 });
 
-test('근거 보기: 예시 사주의 여덟 글자와 풀이, 책 이름과 원문이 보인다', async ({ page }) => {
+test('예시 풀이: 예시 사주의 여덟 글자와 쉬운 문장이 보이고, 책 이름과 원문은 없다 (T17.1)', async ({
+  page,
+}) => {
   await page.goto('/');
-  const evidence = page.getByRole('region', { name: '판단마다 근거가 따라와요' });
-  await expect(evidence.getByRole('table')).toContainText('庚');
-  await expect(evidence).toContainText('나를 나타내는 태어난 날의 글자(일간)가 금(金)이에요.');
-  await expect(evidence).toContainText('『삼명통회』');
-  await expect(evidence).toContainText('金者其性義');
+  const sample = page.getByRole('region', { name: '이렇게 풀어 드려요' });
+  await expect(sample.getByRole('table')).toContainText('庚');
+  await expect(sample).toContainText('나를 나타내는 태어난 날의 글자(일간)가 금(金)이에요.');
+  await expect(sample).not.toContainText(/근거|『삼명통회』|金者其性義/);
 });

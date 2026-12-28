@@ -16,10 +16,13 @@ import {
   type ElementBar,
   type ElementView,
 } from '@/features/saju/element-view';
+import { SECTION_GUIDES } from '@/features/saju/section-guides';
+import { FEATURES } from '@/lib/feature-flags';
 import { cn } from '@/lib/utils';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 import { ELEMENT_BAR_CLASS } from './element-style';
+import { SectionGuide } from './section-guide';
 
 const PERCENT = 100;
 
@@ -101,15 +104,16 @@ function ElementHeader({
         </h2>
         <ViewToggle view={view} onChange={onChange} />
       </div>
+      <SectionGuide>{SECTION_GUIDES.elements}</SectionGuide>
       <span className="block text-xs text-muted-foreground">{caption}</span>
     </figcaption>
   );
 }
 
-/** 지장간 포함 보기의 설명. 전문가 모드는 본기 위주의 근거와 자료 ID를 붙인다 */
+/** 지장간 포함 보기의 설명. 본기 위주의 근거와 자료 ID는 숨겨 둔다 (T17.1) */
 function HiddenNote({ method, mode }: { method: HiddenStemElementMethod; mode: ViewMode }) {
   const basis =
-    mode === 'expert' && method === 'main-first'
+    FEATURES.evidence && mode === 'expert' && method === 'main-first'
       ? ` ${MAIN_FIRST_BASIS} · ${MAIN_FIRST_SOURCE_IDS.join(', ')}`
       : '';
   return (

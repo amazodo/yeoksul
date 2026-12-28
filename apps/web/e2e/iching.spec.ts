@@ -64,22 +64,20 @@ test('직접 던진 동전: 첫 번째가 맨 아래 줄이고, 변한 수에 �
     for (const details of document.querySelectorAll('details')) details.open = true;
   });
   await expect(page.locator('[data-fortune-score]')).toContainText(/\d+점/);
-  await expect(page.locator('[data-score-basis]')).toContainText('이 서비스가 정한 기준');
+  await expect(page.locator('[data-score-clue]')).toHaveText(
+    '※ 점수는 이 서비스가 정한 기준이에요.',
+  );
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('전문가 모드는 원문과 카드 ID를 보이고, 새로 고치면 결과가 남지 않는다', async ({ page }) => {
+test('전문가 모드도 원문과 카드 ID를 보이지 않고, 새로 고치면 결과가 남지 않는다', async ({
+  page,
+}) => {
   await openIching(page);
   await enterThrows(page, [0, 0, 0, 0, 0, 0]);
   await switchMode(page, '전문가 모드');
-  await page.locator('[data-reference] summary').click();
-  await expect(page.locator('[data-iching-point="iching-hexagram-02"]')).not.toContainText(
-    '利牝馬之貞',
-  );
-  await expect(page.locator('[data-evidence-card="iching-hexagram-02"]')).toContainText(
-    '利牝馬之貞',
-  );
-  await expect(page.locator('[data-evidence-card="iching-read-all-heaven-earth"]')).toBeVisible();
+  await expect(page.locator('[data-iching-point="iching-hexagram-02"]')).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(/利牝馬之貞|iching-/);
   await page.reload();
   await expect(page.getByRole('heading', { name: '주역 점', level: 1 })).toBeVisible();
   await expect(hexagramTitles(page)).toHaveCount(0);

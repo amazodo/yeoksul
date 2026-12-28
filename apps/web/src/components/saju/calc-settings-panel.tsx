@@ -5,7 +5,9 @@ import type { ReactNode } from 'react';
 
 import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
+import { withoutSourceTalk } from '@/features/saju/glossary';
 import { JASI_RULE_LABELS, TRUE_SOLAR_TIME_LABELS } from '@/features/saju/labels';
+import { FEATURES } from '@/lib/feature-flags';
 import {
   isDefaultCalcSettings,
   JASI_RULE_CHOICES,
@@ -67,6 +69,7 @@ function ResetRow() {
 function ProfileRow() {
   const profileId = useCalcSettingsStore((state) => state.profileId);
   const setProfile = useCalcSettingsStore((state) => state.setProfile);
+  const { description = '' } = getSchoolProfile(profileId);
   return (
     <SettingRow title="학파 프로파일">
       <SettingChoices
@@ -77,7 +80,7 @@ function ProfileRow() {
         onChange={setProfile}
       />
       <p className="text-xs leading-relaxed text-muted-foreground">
-        {getSchoolProfile(profileId).description}
+        {FEATURES.evidence ? description : withoutSourceTalk(description)}
       </p>
     </SettingRow>
   );

@@ -1,12 +1,6 @@
 'use client';
 
-import {
-  wolunOf,
-  type BirthInput,
-  type CalculationResult,
-  type ChartAnalysis,
-  type DaeunPillar,
-} from '@yeoksul/engine';
+import { wolunOf, type BirthInput, type DaeunPillar } from '@yeoksul/engine';
 import type { RuleCard } from '@yeoksul/knowledge';
 
 import { ScreenSection } from '@/components/layout/screen-section';
@@ -15,8 +9,8 @@ import {
   daeunAgeLabel,
   daeunMethodLines,
   daeunSummary,
+  energyLine,
   ganjiText,
-  LUCK_ROLE_HELD_NOTE,
   luckRelationLines,
   roleLine,
   versusLines,
@@ -24,19 +18,23 @@ import {
 import {
   daeunReadingOf,
   easyLines,
-  luckContextOf,
   seunViewOf,
   shownSeunYears,
   type DaeunView,
   type LuckContext,
   type LuckReading,
 } from '@/features/saju/luck-view';
+import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import { formatLocal, localClockOf } from '@/features/saju/time-format';
 import type { LuckTimeline, SeunYearRange } from '@/features/saju/use-luck-timeline';
 import { citationsLabel } from '@/features/saju/yongsin-view';
+import { readingModeOf } from '@/lib/feature-flags';
 import { cn } from '@/lib/utils';
 import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
+
+import { EvidenceOnly } from './evidence-only';
+import { SectionGuide } from './section-guide';
 
 /** 소제목 */
 function SubTitle({ id, children }: { id: string; children: string }) {
@@ -59,11 +57,11 @@ function LineList({ lines, label }: { lines: readonly string[]; label: string })
   );
 }
 
-/** 카드 문장: 쉬운 모드는 쉬운 문장·보완 문장, 전문가 모드는 원문 요약·보완 문장·근거 */
+/** 카드 문장: 쉬운 문장과 보완 문장. 근거를 보일 때만 전문가 모드가 원문 요약과 출처를 쓴다 (T17.1) */
 function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode }) {
-  if (mode === 'easy') {
+  if (readingModeOf(mode) === 'easy') {
     return (
-      <ul className="space-y-0.5">
+      <ul className="space-y-0.5" data-luck-lines>
         {easyLines(cards).map((line) => (
           <li key={line}>{line}</li>
         ))}
@@ -80,21 +78,25 @@ function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode
               보완: {webfontText(card.then.remedy)}
             </span>
           )}
-          <span className="block text-muted-foreground">
-            근거: {webfontText(citationsLabel(card.sources))}
-          </span>
+          <EvidenceOnly>
+            <span className="block text-muted-foreground">
+              근거: {webfontText(citationsLabel(card.sources))}
+            </span>
+          </EvidenceOnly>
         </li>
       ))}
     </ul>
   );
 }
 
-/** 운 하나의 읽기: 역할 줄, 전문가는 관계 줄(세운은 대운과의 관계까지), 카드 */
+/** 운 하나의 읽기: 들어오는 기운(전문가는 역할 줄과 관계 줄까지), 카드 문장 */
 function ReadingBlock(props: { reading: LuckReading; mode: ViewMode; versus?: readonly string[] }) {
   const { reading, mode, versus = [] } = props;
   return (
     <div className="space-y-1">
-      <p className="text-xs text-muted-foreground">{roleLine(reading.interaction)}</p>
+      <p className="text-sm text-muted-foreground">
+        {mode === 'expert' ? roleLine(reading.interaction) : energyLine(reading.interaction)}
+      </p>
       {mode === 'expert' && (
         <>
           <LineList lines={luckRelationLines(reading.interaction)} label="운과 원국의 관계" />
@@ -173,7 +175,7 @@ function DaeunAlternatives({ view, mode }: { view: DaeunView; mode: ViewMode }) 
   );
 }
 
-/** 대운: 요약, 대운표, 지금 대운 읽기, 전문가 계산 방식 */
+/** 대운: 안내, 대운표, 지금 대운 읽기, 전문가는 요약과 계산 방식까지 */
 function DaeunPart(props: {
   view: DaeunView;
   context: LuckContext;
@@ -184,9 +186,12 @@ function DaeunPart(props: {
   return (
     <div aria-labelledby="daeun-title" role="group" className="space-y-3">
       <SubTitle id="daeun-title">대운 (10년마다 바뀌는 운)</SubTitle>
-      <p className="max-w-2xl" data-daeun-summary>
-        {daeunSummary(view)}
-      </p>
+      <SectionGuide>{SECTION_GUIDES.daeun}</SectionGuide>
+      {mode === 'expert' && (
+        <p className="max-w-2xl" data-daeun-summary>
+          {daeunSummary(view)}
+        </p>
+      )}
       <DaeunAlternatives view={view} mode={mode} />
       <DaeunGrid view={view} mode={mode} />
       {view.current !== null && (
@@ -279,15 +284,12 @@ function SeunYearSelect(props: {
   );
 }
 
-/** 고른 해가 주제별 풀이의 운 문단에도 반영된다는 안내 (T6.2) */
-function SeunLinkHint() {
+/** 고른 해의 주제별 풀이로 가는 줄. 고른 해는 그 풀이에도 반영된다 (T6.2) */
+function SeunLink() {
   return (
-    <p className="text-xs text-muted-foreground">
-      고른 해는 &apos;주제별 풀이&apos;의 운 문단에도 반영돼요.{' '}
-      <a href="#interpretation-year" className="underline underline-offset-2">
-        그해 풀이 보기
-      </a>
-    </p>
+    <a href="#interpretation-year" className="text-sm underline underline-offset-2">
+      고른 해의 풀이 보기
+    </a>
   );
 }
 
@@ -304,8 +306,11 @@ function SeunPart(props: {
   return (
     <div aria-labelledby="seun-title" role="group" className="space-y-3">
       <SubTitle id="seun-title">세운 (해마다의 운)</SubTitle>
-      <SeunYearSelect range={range} selected={selected} onSelect={onSelect} />
-      <SeunLinkHint />
+      <SectionGuide>{SECTION_GUIDES.seun}</SectionGuide>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+        <SeunYearSelect range={range} selected={selected} onSelect={onSelect} />
+        <SeunLink />
+      </div>
       <div className="grid gap-px border border-primary/50 bg-primary/30 md:grid-cols-2">
         {shownSeunYears(selected, range).map((year) => (
           <SeunCard key={year} view={view} context={context} year={year} mode={mode} />
@@ -316,30 +321,38 @@ function SeunPart(props: {
   );
 }
 
+/** 칸의 안내. 용신을 정하지 못한 사주는 무엇을 볼지 덧붙인다 */
+function LuckGuide({ held }: { held: boolean }) {
+  return (
+    <SectionGuide>
+      {SECTION_GUIDES.luck}
+      {held && <span data-luck-role-held> {SECTION_GUIDES.luckHeld}</span>}
+    </SectionGuide>
+  );
+}
+
 /**
  * 운의 흐름 (T4.8): 대운표와 지금 대운, 세운 연도 고르기(기본 올해·내년).
- * 쉬운 모드는 요약과 쉬운 문장, 전문가 모드는 계산 방식·관계 줄·카드 근거·월운.
+ * 쉬운 모드는 쉬운 문장, 전문가 모드는 계산 방식·관계 줄·월운 열두 달까지.
  * 대운·고른 해는 결과 화면의 운 시점(useLuckTimeline)을 받는다 (T6.2).
  */
 export function LuckSection(props: {
   input: BirthInput;
-  result: CalculationResult;
-  analysis: ChartAnalysis;
+  context: LuckContext;
   mode: ViewMode;
   timeline: LuckTimeline;
 }) {
-  const { input, result, analysis, mode, timeline } = props;
+  const { input, context, mode, timeline } = props;
   const { view, range, year } = timeline;
   if (view === null || range === null || year === null) return null;
-  const context = luckContextOf(result, analysis);
   return (
-    <ScreenSection titleId="luck-title" title="운의 흐름" wide>
+    <ScreenSection
+      titleId="luck-title"
+      title="운의 흐름"
+      note={<LuckGuide held={context.eokbu.status !== 'decided'} />}
+      wide
+    >
       <div className="space-y-8">
-        {context.eokbu.status !== 'decided' && (
-          <p className="border border-dashed p-3 text-sm" data-luck-role-held>
-            {LUCK_ROLE_HELD_NOTE}
-          </p>
-        )}
         <DaeunPart view={view} context={context} mode={mode} sex={input.sex} />
         <SeunPart
           {...{ view, context, mode, range }}

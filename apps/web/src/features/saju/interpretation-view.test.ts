@@ -4,6 +4,7 @@
  */
 import { calculateSaju, NATAL_TOPICS, TOPIC_TITLES, type BirthInput } from '@yeoksul/engine';
 import { checkSentence } from '@yeoksul/knowledge/expression';
+import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -88,6 +89,37 @@ describe('주제별 풀이 재료', () => {
         ],
       }
     `);
+  });
+
+  it('화면에서 근거를 숨겨도 모든 문장은 자료가 있는 카드에서 나온다 (M5 근거 100%, T17.1)', () => {
+    const sourced = new Set(
+      listRuleCards()
+        .filter((card) => card.sources.length > 0)
+        .map((card) => card.id),
+    );
+    const inputs = Array.from({ length: 120 }, (_, index): BirthInput => {
+      const date = {
+        calendar: 'solar' as const,
+        year: 1950 + (index % 60),
+        month: 1 + (index % 12),
+      };
+      return { ...SAMPLE, date: { ...date, day: 1 + (index % 28) } };
+    });
+    const sentences = inputs.flatMap((input) =>
+      interpretationOf(input, resultOf(input), NOW, 'expert').flatMap((topic) => topic.sentences),
+    );
+    expect(sentences.length).toBeGreaterThan(1_000);
+    const unbacked = sentences.filter(
+      ({ cardIds }) => cardIds.length === 0 || !cardIds.every((id) => sourced.has(id)),
+    );
+    expect(unbacked).toEqual([]);
+  });
+
+  it('쉬운 모드는 보는 법에 따라 다르다는 안내만 남은 주제를 비운다 (T17.1)', () => {
+    const topics = interpretationOf(SAMPLE, resultOf(SAMPLE), NOW, 'easy');
+    expect(topics.find((topic) => topic.topic === 'relationship')?.sentences).toEqual([]);
+    const expert = interpretationOf(SAMPLE, resultOf(SAMPLE), NOW, 'expert');
+    expect(expert.find((topic) => topic.topic === 'relationship')?.sentences).toHaveLength(1);
   });
 
   it('원국 다섯 주제 다음에 올해 운(지금 사주 연도)이 온다', () => {

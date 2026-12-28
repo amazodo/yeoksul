@@ -10,6 +10,8 @@ import { boundaryText, type BoundaryContext } from '@/features/saju/boundary-mes
 import { BOUNDARY_LABELS, CHART_COLUMN_ORDER, PILLAR_LABELS } from '@/features/saju/labels';
 import type { ViewMode } from '@/stores/view-mode-store';
 
+import { EvidenceOnly } from './evidence-only';
+
 /** 소수 둘째 자리 (전문가 모드의 경계와의 차이) */
 const MINUTE_DIGITS = 2;
 
@@ -70,7 +72,9 @@ function NoticeItem({
       {mode === 'expert' && (
         <span className="block text-xs text-muted-foreground">
           경계와 {notice.minutesFromBoundary.toFixed(MINUTE_DIGITS)}분
-          {notice.sources.length > 0 && ` · 자료 ${notice.sources.join(', ')}`}
+          {notice.sources.length > 0 && (
+            <EvidenceOnly> · 자료 {notice.sources.join(', ')}</EvidenceOnly>
+          )}
         </span>
       )}
     </li>

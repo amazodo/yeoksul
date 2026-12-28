@@ -1,0 +1,72 @@
+/** 강약과 용신을 쉬운 말로 (T17.1): 정한 사주, 정하지 않은 사주, 남반구 */
+import { analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
+import { checkSentence } from '@yeoksul/knowledge/expression';
+import { describe, expect, it } from 'vitest';
+
+import { plainYongsinOf, type PlainYongsin } from './yongsin-plain';
+import { yongsinReportOf, type YongsinReport } from './yongsin-view';
+
+/** 서울에서 태어난 양력 입력 */
+function inputOf(year: number, month: number, day: number, hour: number): BirthInput {
+  return {
+    date: { calendar: 'solar', year, month, day },
+    time: { known: true, hour, minute: 30 },
+    sex: 'female',
+    place: { region: 'KR', name: '서울특별시 종로구', longitude: 126.981642 },
+  };
+}
+
+/** 입력의 강약·용신 보고서 */
+function reportOf(input: BirthInput): YongsinReport {
+  const outcome = calculateSaju(input);
+  if (!outcome.ok) throw new Error('계산 실패');
+  return yongsinReportOf(outcome.result, analyzeChart(outcome.result.pillars));
+}
+
+/** 줄 하나 */
+function rowOf(plain: PlainYongsin, id: string) {
+  return plain.rows.find((row) => row.id === id);
+}
+
+/** 1980년대의 여러 날: 정한 사주와 정하지 않은 사주가 섞인다 */
+const REPORTS = Array.from({ length: 240 }, (_, index) =>
+  reportOf(inputOf(1980 + (index % 10), 1 + (index % 12), 1 + (index % 28), index % 24)),
+);
+
+describe('강약과 용신의 쉬운 말', () => {
+  it('신강 표본: 내 힘은 강한 편, 화·목이 도움이 되고 수·금은 조심할 기운이다', () => {
+    const plain = plainYongsinOf(reportOf(inputOf(1990, 5, 15, 14)), false);
+    expect(rowOf(plain, 'strength')?.value).toBe('강한 편');
+    expect(rowOf(plain, 'good')?.value).toBe('화(火), 목(木)');
+    expect(rowOf(plain, 'care')?.value).toBe('수(水), 금(金)');
+    expect(plain.tip).toContain('햇볕');
+  });
+
+  it('정하지 않은 사주에는 조심할 기운과 해 볼 일을 적지 않는다', () => {
+    const held = REPORTS.filter((item) => item.judgment.yongsin.eokbu.status === 'held');
+    expect(held.length).toBeGreaterThan(0);
+    for (const report of held) {
+      const plain = plainYongsinOf(report, false);
+      expect(plain.rows.map((row) => row.id)).toEqual(['strength', 'good', 'season']);
+      expect(plain.tip).toBeNull();
+      expect(rowOf(plain, 'good')?.value).toMatch(/\(참고\)$|^하나로 정하기 어려움$/);
+    }
+  });
+
+  it('모든 말이 표현 검사를 통과하고 사주 용어가 없다', () => {
+    const texts = REPORTS.flatMap((report) => {
+      const { rows, tip } = plainYongsinOf(report, false);
+      return [...rows.map((row) => `${row.label}: ${row.value}. ${row.text}`), tip ?? ''];
+    });
+    for (const text of new Set(texts)) {
+      expect(checkSentence(text, 'user'), text).toEqual([]);
+      expect(text).not.toMatch(/용신|희신|기신|구신|신강|신약|억부|조후/);
+    }
+  });
+
+  it('남반구 출생에는 계절을 어떻게 봤는지 적는다 (RV-015)', () => {
+    const report = reportOf(inputOf(1990, 5, 15, 14));
+    expect(rowOf(plainYongsinOf(report, true), 'season')?.text).toContain('남반구');
+    expect(rowOf(plainYongsinOf(report, false), 'season')?.text).not.toContain('남반구');
+  });
+});

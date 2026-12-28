@@ -75,15 +75,13 @@ test('할 일을 바꾸면 권하는 날이 달라지고, 출산은 의사와 �
   await expect(page.locator('[data-day-grade="terrible"]')).toHaveCount(0);
 });
 
-test('까닭의 이름과 책은 참고에만 있고, 새로 고치면 고른 것이 남지 않는다', async ({ page }) => {
+test('까닭의 이름과 책은 보이지 않고, 새로 고치면 고른 것이 남지 않는다', async ({ page }) => {
   await openDaypick(page);
   await page.getByText('개업', { exact: true }).click();
   await page.getByRole('button', { name: '다음 달' }).click();
   await switchMode(page, '전문가 모드');
   await openAllDetails(page);
-  await expect(page.locator('[data-day-picks]')).not.toContainText(/월파|협기변방서|DV-D/);
-  await expect(page.locator('[data-day-others]')).not.toContainText(/월파|협기변방서|DV-D/);
-  await expect(page.locator('[data-evidence-card="daypick-wolpa"]')).toContainText('DV-D66');
+  await expect(page.locator('main')).not.toContainText(/월파|협기변방서|DV-D/);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page.reload();
   await expect(page.locator('[data-activity="marriage"]')).toBeVisible();

@@ -7,11 +7,17 @@ import {
   type BirthInput,
   type Ganji,
 } from '@yeoksul/engine';
-import { EXTENDED_SINSAL_IDS, TEN_GODS, TWELVE_STAGES } from '@yeoksul/knowledge';
+import {
+  EXTENDED_SINSAL_IDS,
+  listSchoolProfiles,
+  TEN_GODS,
+  TWELVE_STAGES,
+} from '@yeoksul/knowledge';
+import { GLOSSARIES } from '@yeoksul/knowledge/glossary';
 import { describe, expect, it } from 'vitest';
 
 import { branchDetailRows, stemDetailRows, type ChartDetailRow } from './chart-details';
-import { glossaryEntry } from './glossary';
+import { glossaryEntry, withoutSourceTalk } from './glossary';
 import { withSubject, withTopic } from './particles';
 import {
   extendedSinsalUses,
@@ -209,5 +215,34 @@ describe('반합 줄 (T2.2)', () => {
     );
     expect(relationUses(analysis).map((use) => use.glossaryId)).toContain('banhap');
     expect(glossaryEntry('banhap').term).toBe('반합');
+  });
+});
+
+describe('근거를 숨길 때의 전문가 설명 (T17.1)', () => {
+  it('괄호로 단 출처와 원문은 떼고, 책 이야기인 문장은 뺀다', () => {
+    expect(
+      withoutSourceTalk(
+        '寅월 丁으로 찾는다("正月生者見丁"). 고법은 연지를, 신법은 일지를 기준으로 본다(SJ-P07). 표는 DV-D17 한 곳에 근거한다. 『삼명통회』는 다르게 적는다. 산출표 근거가 한 곳뿐이다.',
+      ),
+    ).toBe('寅월 丁으로 찾는다. 고법은 연지를, 신법은 일지를 기준으로 본다.');
+  });
+
+  it('용어집의 전문가 설명에 책 이름과 자료 ID가 남지 않는다', () => {
+    const entries = GLOSSARIES.flatMap((document) => document.entries);
+    const texts = entries.map((entry) => withoutSourceTalk(entry.expert));
+    expect(texts.length).toBeGreaterThan(100);
+    expect(texts.filter((text) => /[A-Z]{2}-[A-Z]\d+|[『「]|\(\)|\s{2}/u.test(text))).toEqual([]);
+    // 책 이야기뿐이라 통째로 빠지는 설명은 하나다 (쉬운 설명은 늘 보인다)
+    expect(entries.filter((_, index) => texts[index] === '').map((entry) => entry.id)).toEqual([
+      'eumchak-yangcha',
+    ]);
+  });
+
+  it('학파 프로파일의 설명에 책 이름과 작업 번호, 검수 형편이 남지 않는다', () => {
+    const texts = listSchoolProfiles().map((profile) =>
+      withoutSourceTalk(profile.description ?? ''),
+    );
+    expect(texts.every((text) => text.length > 0)).toBe(true);
+    expect(texts.filter((text) => /[『「]|T\d+\.\d|검수|자문/u.test(text))).toEqual([]);
   });
 });

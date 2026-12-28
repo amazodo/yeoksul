@@ -1,15 +1,22 @@
 import type { GlossaryEntry } from '@yeoksul/knowledge';
 
-import { citationLabel, glossaryEntry } from '@/features/saju/glossary';
+import { citationLabel, glossaryEntry, withoutSourceTalk } from '@/features/saju/glossary';
 import type { TermUse } from '@/features/saju/reading';
+import { FEATURES } from '@/lib/feature-flags';
 import type { ViewMode } from '@/stores/view-mode-store';
 
-/** 전문가 설명과 출처 (PRD 7.1: 모든 풀이 문장에 자료 ID) */
+import { EvidenceOnly } from './evidence-only';
+
+/** 전문가 설명. 출처(자료 ID)는 숨겨 둔다 (T17.1) */
 function ExpertNote({ entry }: { entry: GlossaryEntry }) {
+  const text = FEATURES.evidence ? entry.expert : withoutSourceTalk(entry.expert);
+  if (text === '') return null;
   return (
     <div className="space-y-1 pt-1 text-xs leading-relaxed text-muted-foreground">
-      <p>{entry.expert}</p>
-      <p>근거: {entry.sources.map(citationLabel).join(' · ')}</p>
+      <p>{text}</p>
+      <EvidenceOnly>
+        <p>근거: {entry.sources.map(citationLabel).join(' · ')}</p>
+      </EvidenceOnly>
     </div>
   );
 }
@@ -24,15 +31,17 @@ function TermHead({ entry, use }: { entry: GlossaryEntry; use: TermUse }) {
       )}
       <span className="text-xs text-muted-foreground sm:basis-full">{use.where.join(', ')}</span>
       {use.notice !== undefined && (
-        <span className="rounded border border-dashed px-1 text-xs text-muted-foreground">
-          {use.notice}
-        </span>
+        <EvidenceOnly>
+          <span className="rounded border border-dashed px-1 text-xs text-muted-foreground">
+            {use.notice}
+          </span>
+        </EvidenceOnly>
       )}
     </p>
   );
 }
 
-/** 용어 하나의 풀이: 이름, 원국에서의 자리, 쉬운 설명, 근거 (쉬운 모드는 접고 전문가 모드는 펼친다) */
+/** 용어 하나의 풀이: 이름, 원국에서의 자리, 쉬운 설명. 전문가 모드는 전문가 설명까지 */
 export function TermNote({ use, mode }: { use: TermUse; mode: ViewMode }) {
   const entry = glossaryEntry(use.glossaryId);
   return (
@@ -43,10 +52,12 @@ export function TermNote({ use, mode }: { use: TermUse; mode: ViewMode }) {
         {mode === 'expert' ? (
           <ExpertNote entry={entry} />
         ) : (
-          <details className="text-xs">
-            <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
-            <ExpertNote entry={entry} />
-          </details>
+          <EvidenceOnly>
+            <details className="text-xs">
+              <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
+              <ExpertNote entry={entry} />
+            </details>
+          </EvidenceOnly>
         )}
       </div>
     </li>

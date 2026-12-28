@@ -21,7 +21,9 @@ import { PAGE_TITLE_CLASS, SECTION_TITLE_CLASS } from '@/components/layout/scree
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
+import type { RefinedTopics } from '@/features/refine/use-refined-topics';
 import { describeInput } from '@/features/saju/input-summary';
+import { luckContextOf, type LuckContext } from '@/features/saju/luck-view';
 import {
   isFirstLinked,
   isSpreadSection,
@@ -29,7 +31,9 @@ import {
   resultSectionsOf,
   type ResultSectionId,
 } from '@/features/saju/result-sections';
+import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import { useLuckTimeline, type LuckTimeline } from '@/features/saju/use-luck-timeline';
+import { useShownTopics } from '@/features/saju/use-shown-topics';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 
@@ -44,12 +48,28 @@ import { LuckSection } from './luck-section';
 import { BackToForm, NoInput } from './no-input';
 import { PillarChart } from './pillar-chart';
 import { ResultNav } from './result-nav';
+import { SectionGuide } from './section-guide';
 import { ShareSection } from './share-section';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
 
-/** 원국표 영역: 원국표, 일간 표시 설명, 시각 모름 안내 (FR-CAL-12) */
+/** 원국표 아래의 안내: 전문가 모드의 기준, 시각을 모르거나 대략일 때 (FR-CAL-12) */
+function chartNotes({ hourKnown, timeApproximate }: CalculationResult, mode: ViewMode): string[] {
+  return [
+    ...(mode === 'expert' ? ['지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'] : []),
+    ...(hourKnown
+      ? []
+      : ['시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 그날 정오 기준입니다.']),
+    ...(timeApproximate
+      ? [
+          '시각을 대략(±10분)으로 넣어, 시진·자시·절입 경계에서 10분 안이면 다른 사주도 함께 보여 줍니다.',
+        ]
+      : []),
+  ];
+}
+
+/** 원국표 영역: 무엇을 보는 표인지, 원국표, 시각 모름 안내 */
 function ChartSection({
   result,
   analysis,
@@ -59,20 +79,17 @@ function ChartSection({
   analysis: ChartAnalysis;
   mode: ViewMode;
 }) {
+  const notes = chartNotes(result, mode);
   return (
     <section aria-labelledby="chart-title" className="space-y-3">
       <h2 id="chart-title" className={PAGE_TITLE_CLASS}>
         원국표
       </h2>
+      <SectionGuide>{SECTION_GUIDES.chart}</SectionGuide>
       <PillarChart pillars={result.pillars} analysis={analysis} mode={mode} />
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        붉은 테두리는 일간(나를 나타내는 글자)입니다.
-        {mode === 'expert' && ' 지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'}
-        {!result.hourKnown &&
-          ' 시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 그날 정오 기준입니다.'}
-        {result.timeApproximate &&
-          ' 시각을 대략(±10분)으로 넣어, 시진·자시·절입 경계에서 10분 안이면 다른 사주도 함께 보여 줍니다.'}
-      </p>
+      {notes.length > 0 && (
+        <p className="text-xs leading-relaxed text-muted-foreground">{notes.join(' ')}</p>
+      )}
     </section>
   );
 }
@@ -81,7 +98,7 @@ function ChartSection({
 function EasyModeHint() {
   return (
     <p className="text-sm text-muted-foreground">
-      전문가 모드로 바꾸면 계산 과정(표준시·진태양시·절입 시각)과 근거 자료 ID를 볼 수 있습니다.
+      위쪽의 전문가 모드로 바꾸면 지장간과 12운성, 강약을 셈한 표, 계산 과정까지 볼 수 있어요.
     </p>
   );
 }
@@ -106,11 +123,10 @@ interface SectionContext {
   readonly mode: ViewMode;
   readonly elapsedMs: number;
   readonly timeline: LuckTimeline;
-}
-
-/** 주제별 풀이가 쓰는 운 시점 */
-function yearsOf({ now, currentYear, year }: LuckTimeline) {
-  return { now, currentYear, year };
+  /** 운을 원국에 맞춰 볼 바탕 */
+  readonly luck: LuckContext;
+  /** 주제별 풀이 */
+  readonly shown: RefinedTopics;
 }
 
 /** 강약·용신 칸 (남반구 출생이면 계절 안내가 붙는다) */
@@ -134,16 +150,16 @@ function ChartSpread({ result, analysis, mode }: SectionContext) {
 
 /** 결과 칸 하나 */
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
-  const { input, result, analysis, mode, elapsedMs, timeline } = context;
+  const { input, result, analysis, mode, elapsedMs, timeline, luck, shown } = context;
   const { pillars } = result;
   if (isFirstLinked(id)) return <LinkedMenu />;
   switch (id) {
     case 'interpretation':
-      return <InterpretationSection {...{ input, result, mode, ...yearsOf(timeline) }} />;
+      return <InterpretationSection {...{ shown, mode }} currentYear={timeline.currentYear} />;
     case 'yongsin':
       return yongsinNode(context);
     case 'luck':
-      return <LuckSection {...{ input, result, analysis, mode, timeline }} />;
+      return <LuckSection {...{ input, mode, timeline }} context={luck} />;
     case 'reading':
       return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
     case 'sinsal':
@@ -167,34 +183,64 @@ function analysisOf(result: CalculationResult) {
   return analyzeChart(result.pillars, getSchoolProfile(result.options.profileId).tableVariants);
 }
 
-/**
- * 계산이 성공했을 때의 본문: 칸 바로가기, 전문가 모드의 계산 설정, 경계 안내, 모드별 차례의 칸들 (T6.2).
- * 쉬운 모드는 원국표·오행 다음에 주제별 풀이, 전문가 모드는 근거 차례 (result-sections.ts)
- */
-function ResultBody(props: {
+/** 화면 머리: 제목, 입력한 내용, 적용 설정 */
+function ResultBand(props: {
   input: BirthInput;
-  result: CalculationResult;
+  /** 계산이 실패했으면 null */
+  result: CalculationResult | null;
   mode: ViewMode;
-  elapsedMs: number;
-  settings: ReactNode;
-  chatEnabled: boolean;
 }) {
-  const { input, result, mode, chatEnabled } = props;
+  const { input, result, mode } = props;
+  return (
+    <ScreenBand title={<h1 className={SCREEN_TITLE_CLASS}>{RESULT_TITLE}</h1>}>
+      <p className="text-base text-band-foreground">{describeInput(input)}</p>
+      {result !== null && <AppliedSettingsLine options={result.options} mode={mode} />}
+    </ScreenBand>
+  );
+}
+
+/** 결과 화면이 받는 값 */
+interface ResultBodyProps {
+  readonly input: BirthInput;
+  readonly result: CalculationResult;
+  readonly mode: ViewMode;
+  readonly elapsedMs: number;
+  readonly settings: ReactNode;
+  readonly chatEnabled: boolean;
+}
+
+/** 칸들이 함께 쓰는 값: 원국 분석, 운 시점, 주제별 풀이 */
+function useSectionContext(props: ResultBodyProps): SectionContext {
+  const { input, result, mode, elapsedMs } = props;
   const timeline = useLuckTimeline(input);
+  const shown = useShownTopics({ input, result, mode, timeline });
   const analysis = analysisOf(result);
-  const sections = resultSectionsOf(mode, { luck: timeline.view !== null, chat: chatEnabled });
-  const bodySections = sections.filter((id) => !isSpreadSection(id));
-  const context = { ...props, analysis, timeline };
+  const luck = luckContextOf(result, analysis);
+  return { input, result, mode, elapsedMs, analysis, timeline, shown, luck };
+}
+
+/**
+ * 계산이 성공했을 때의 본문: 화면 머리, 칸 바로가기, 전문가 모드의 계산 설정, 경계 안내, 모드별 차례의 칸들 (T6.2).
+ * 쉬운 모드는 원국표·오행 다음에 주제별 풀이, 전문가 모드는 강약·용신부터 (result-sections.ts)
+ */
+function ResultBody(props: ResultBodyProps) {
+  const { input, result, mode, chatEnabled } = props;
+  const context = useSectionContext(props);
+  const available = { luck: context.timeline.view !== null, chat: chatEnabled };
+  const sections = resultSectionsOf(mode, available);
   return (
     <>
+      <ResultBand input={input} result={result} mode={mode} />
       <ResultNav links={resultSectionLinksOf(sections)} />
       <ChartSpread {...context} />
       <ScreenBody>
         {props.settings}
         <BoundaryNotice result={result} mode={mode} />
-        {bodySections.map((id) => (
-          <Fragment key={id}>{sectionNode(id, context)}</Fragment>
-        ))}
+        {sections
+          .filter((id) => !isSpreadSection(id))
+          .map((id) => (
+            <Fragment key={id}>{sectionNode(id, context)}</Fragment>
+          ))}
         {mode === 'easy' && <EasyModeHint />}
         <BackToForm label="입력 고치기" />
       </ScreenBody>
@@ -216,10 +262,6 @@ export function SajuResult({ chatEnabled = false }: { chatEnabled?: boolean }) {
   const settings = mode === 'expert' ? <CalcSettingsPanel /> : null;
   return (
     <div data-calc-ms={elapsedMs.toFixed(1)}>
-      <ScreenBand title={<h1 className={SCREEN_TITLE_CLASS}>{RESULT_TITLE}</h1>}>
-        <p className="text-base text-band-foreground">{describeInput(entry.input)}</p>
-        {outcome.ok && <AppliedSettingsLine options={outcome.result.options} mode={mode} />}
-      </ScreenBand>
       {outcome.ok ? (
         <ResultBody
           {...{ mode, elapsedMs, settings, chatEnabled }}
@@ -227,11 +269,14 @@ export function SajuResult({ chatEnabled = false }: { chatEnabled?: boolean }) {
           result={outcome.result}
         />
       ) : (
-        <ScreenBody>
-          {settings}
-          <p className="text-destructive">{birthDateErrorMessage(outcome.error)}</p>
-          <BackToForm label="입력 고치기" />
-        </ScreenBody>
+        <>
+          <ResultBand input={entry.input} result={null} mode={mode} />
+          <ScreenBody>
+            {settings}
+            <p className="text-destructive">{birthDateErrorMessage(outcome.error)}</p>
+            <BackToForm label="입력 고치기" />
+          </ScreenBody>
+        </>
       )}
     </div>
   );

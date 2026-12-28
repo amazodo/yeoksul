@@ -8,8 +8,11 @@ import {
   type EvidenceCard,
 } from '@/features/saju/interpretation-view';
 import { paragraphTermsOf } from '@/features/saju/paragraph-terms';
+import { readingModeOf } from '@/lib/feature-flags';
 import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
+
+import { EvidenceOnly } from './evidence-only';
 
 /** 문단 글의 출처 안내 (FR-INT-04: AI는 규칙 문장만 다듬는다) */
 function sourceNote(topic: DisplayTopic): string {
@@ -60,63 +63,82 @@ export function ParagraphTerms({ text }: { text: string }) {
   );
 }
 
-/** 쉬운 모드: 문단 하나와 접어 둔 '낱말 풀이'·'근거 보기' (FR-INT-03) */
-function EasyTopic({ topic }: { topic: DisplayTopic }) {
+/** 쉬운 모드 문단의 접어 둔 근거: 카드 제목과 옛 책 자료, 줄인 카드 수 */
+function EasyEvidence({ topic }: { topic: DisplayTopic }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
   const omitted = topic.omittedCardIds.length;
+  return (
+    <details className="text-xs open:basis-full" data-evidence>
+      <summary className="cursor-pointer text-muted-foreground">
+        근거 보기 (카드 {cards.length}장)
+      </summary>
+      <div className="space-y-1.5 pt-1.5">
+        <p className="text-muted-foreground">{sourceNote(topic)}</p>
+        <EvidenceList cards={cards} showIds={false} />
+        {omitted > 0 && (
+          <p className="text-muted-foreground" data-omitted>
+            문장 수를 줄이느라 카드 {omitted}장의 풀이는 뺐어요. 전문가 모드에서 모두 볼 수 있어요.
+          </p>
+        )}
+      </div>
+    </details>
+  );
+}
+
+/** 쉬운 모드: 문단 하나와 접어 둔 '낱말 풀이' (근거는 숨겨 둔다, T17.1) */
+function EasyTopic({ topic }: { topic: DisplayTopic }) {
   const text = topic.sentences.map((sentence) => sentence.text).join(' ');
   return (
     <>
       <p className="text-pretty">{webfontText(text)}</p>
       <div className="flex flex-wrap gap-x-4 gap-y-1">
         <ParagraphTerms text={text} />
-        <details className="text-xs open:basis-full" data-evidence>
-          <summary className="cursor-pointer text-muted-foreground">
-            근거 보기 (카드 {cards.length}장)
-          </summary>
-          <div className="space-y-1.5 pt-1.5">
-            <p className="text-muted-foreground">{sourceNote(topic)}</p>
-            <EvidenceList cards={cards} showIds={false} />
-            {omitted > 0 && (
-              <p className="text-muted-foreground" data-omitted>
-                문장 수를 줄이느라 카드 {omitted}장의 풀이는 뺐어요. 전문가 모드에서 모두 볼 수
-                있어요.
-              </p>
-            )}
-          </div>
-        </details>
+        <EvidenceOnly>
+          <EasyEvidence topic={topic} />
+        </EvidenceOnly>
       </div>
     </>
   );
 }
 
-/** 전문가 모드: 문장마다 카드 ID·자료 ID를 펼쳐 보이고, 아래에 근거 카드 (FR-INT-02·03·07) */
+/** 전문가 모드의 문장 한 줄. 카드 ID·자료 ID는 숨겨 둔다 (T17.1) */
+function ExpertSentence({ sentence }: { sentence: DisplayTopic['sentences'][number] }) {
+  return (
+    <li data-sentence>
+      {webfontText(sentence.text)}
+      {sentence.schoolDependent && (
+        <span
+          className="ml-1 inline-block rounded border px-1 text-xs whitespace-nowrap"
+          data-school-dependent
+        >
+          학파에 따라 다름
+        </span>
+      )}
+      <EvidenceOnly>
+        <span className="block text-xs break-words text-muted-foreground">
+          카드 {sentence.cardIds.join(', ')} · 자료 {sentence.sourceIds.join(', ')}
+        </span>
+      </EvidenceOnly>
+    </li>
+  );
+}
+
+/** 전문가 모드: 규칙 카드의 문장을 줄마다. 근거 카드는 숨겨 둔다 (T17.1) */
 function ExpertTopic({ topic, label }: { topic: DisplayTopic; label: string }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
   return (
     <>
-      <ol className="space-y-2" aria-label={`${label} 문장과 근거`}>
+      <ol className="space-y-2" aria-label={`${label} 문장`}>
         {topic.sentences.map((sentence) => (
-          <li key={sentence.text} data-sentence>
-            {webfontText(sentence.text)}
-            {sentence.schoolDependent && (
-              <span
-                className="ml-1 inline-block rounded border px-1 text-xs whitespace-nowrap"
-                data-school-dependent
-              >
-                학파에 따라 다름
-              </span>
-            )}
-            <span className="block text-xs break-words text-muted-foreground">
-              카드 {sentence.cardIds.join(', ')} · 자료 {sentence.sourceIds.join(', ')}
-            </span>
-          </li>
+          <ExpertSentence key={sentence.text} sentence={sentence} />
         ))}
       </ol>
-      <div className="space-y-1" data-evidence>
-        <p className="text-xs font-semibold">근거 카드</p>
-        <EvidenceList cards={cards} showIds />
-      </div>
+      <EvidenceOnly>
+        <div className="space-y-1" data-evidence>
+          <p className="text-xs font-semibold">근거 카드</p>
+          <EvidenceList cards={cards} showIds />
+        </div>
+      </EvidenceOnly>
     </>
   );
 }
@@ -149,7 +171,8 @@ export function InterpretationTopic(props: {
   currentYear: number | null;
   named?: { readonly id: string; readonly heading: string };
 }) {
-  const { topic, mode, currentYear, named } = props;
+  const { topic, currentYear, named } = props;
+  const mode = readingModeOf(props.mode);
   const headingId = named?.id ?? `interpretation-${topic.topic}`;
   const label = named?.heading ?? topicLabelOf(topic, currentYear);
   const empty = topic.sentences.length === 0;

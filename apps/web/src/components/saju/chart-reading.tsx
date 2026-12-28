@@ -2,9 +2,11 @@ import type { ChartAnalysis, FourPillars } from '@yeoksul/engine';
 
 import { ScreenSection } from '@/components/layout/screen-section';
 import { gongmangLines, letterUses, relationUses, stageUses } from '@/features/saju/reading';
+import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import { structureLines } from '@/features/saju/summary';
 import type { ViewMode } from '@/stores/view-mode-store';
 
+import { SectionGuide } from './section-guide';
 import { TermGroup } from './term-note';
 
 /** 합·충·형·파·해·공망 (FR-CHART-06·07) */
@@ -29,10 +31,6 @@ function RelationsBlock({ analysis, mode }: { analysis: ChartAnalysis; mode: Vie
   );
 }
 
-/** 제목 아래의 안내: 주제 풀이는 다른 칸에 있다 */
-const READING_NOTE =
-  "글자와 관계의 뜻을 문헌의 용어 정의로 풀었습니다. 성격·재물·올해 운 같은 풀이는 '주제별 풀이' 칸에 있습니다.";
-
 /** 셀 수 있는 구조 요약 */
 function ReadingSummary({ pillars, analysis }: { pillars: FourPillars; analysis: ChartAnalysis }) {
   return (
@@ -45,7 +43,7 @@ function ReadingSummary({ pillars, analysis }: { pillars: FourPillars; analysis:
 }
 
 /**
- * 원국 풀이 (T1.15): 셀 수 있는 구조 요약과, 글자·관계마다 출처 있는 용어 설명.
+ * 원국 풀이 (T1.15): 셀 수 있는 구조 요약과, 글자·관계마다 용어 설명.
  * 성격·운세 같은 판단 문장은 규칙 카드로 조립한 '주제별 풀이' 칸에 있다 (T5.8, PRD 7.1).
  */
 export function ChartReading({
@@ -58,7 +56,12 @@ export function ChartReading({
   mode: ViewMode;
 }) {
   return (
-    <ScreenSection titleId="reading-title" title="원국 풀이" note={READING_NOTE} wide>
+    <ScreenSection
+      titleId="reading-title"
+      title="원국 풀이"
+      note={<SectionGuide>{SECTION_GUIDES.reading}</SectionGuide>}
+      wide
+    >
       <div className="space-y-7">
         <ReadingSummary pillars={pillars} analysis={analysis} />
         <TermGroup title="글자의 뜻 (일간과 십신)" uses={letterUses(analysis)} mode={mode} />
