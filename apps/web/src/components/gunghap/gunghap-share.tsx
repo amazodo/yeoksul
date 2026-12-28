@@ -25,7 +25,7 @@ const TOGGLE_LABELS: Readonly<Record<GunghapParty, string>> = {
 function ShareGuide({ partnerBirth }: { partnerBirth: boolean }) {
   return (
     <>
-      <p className="text-xs leading-relaxed text-muted-foreground">
+      <p className="text-sm text-muted-foreground">
         두 사람의 일주 두 글자와 필요한 기운, 위의 풀이를 이미지로 만들어요. 이미지는 이 기기에서만
         만들고 서버로 보내지 않아요. 여덟 글자를 모두 넣으면 태어난 날을 거꾸로 찾을 수 있어서, 두
         글자만 넣어요.

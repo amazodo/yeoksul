@@ -1,5 +1,6 @@
 import { spouseStarSexOf } from '@yeoksul/engine';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { InterpretationTopic } from '@/components/saju/interpretation-topic';
 import type { GunghapInputs } from '@/features/gunghap/gunghap-card';
 import {
@@ -13,6 +14,8 @@ import { relationshipTopicOf } from '@/features/saju/interpretation-view';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
 
+/** 두 사람을 견준 말로 읽지 않게 하는 안내 */
+const SPOUSE_NOTE = '두 사람을 견준 말이 아니라, 각자의 사주에서 관계를 읽은 풀이예요.';
 /** 두 사람의 성별이 같을 때 배우자 별을 읽지 않은 까닭 (FR-GH-05) */
 const SAME_SEX_NOTE =
   '배우자를 나타내는 기운을 보는 옛 규칙은 남녀 부부를 전제로 해서, 여기서는 배우자 자리만 읽었어요.';
@@ -46,19 +49,17 @@ export function SpousePlaces(props: {
 }) {
   const sameSex = props.inputs.mine.sex === props.inputs.partner.sex;
   return (
-    <section aria-labelledby="gunghap-spouse-title" className="space-y-3">
-      <div className="space-y-1">
-        <h2 id="gunghap-spouse-title" className="font-semibold">
-          각자의 배우자 자리
-        </h2>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          두 사람을 견준 말이 아니라, 각자의 사주에서 관계를 읽은 풀이예요.
-          {sameSex && ` ${SAME_SEX_NOTE}`}
-        </p>
+    <ScreenSection
+      titleId="gunghap-spouse-title"
+      title="각자의 배우자 자리"
+      note={sameSex ? `${SPOUSE_NOTE} ${SAME_SEX_NOTE}` : SPOUSE_NOTE}
+      wide
+    >
+      <div className="grid gap-x-12 gap-y-7 md:grid-cols-2">
+        {GUNGHAP_PARTIES.map((party) => (
+          <PartyTopic key={party} party={party} {...props} />
+        ))}
       </div>
-      {GUNGHAP_PARTIES.map((party) => (
-        <PartyTopic key={party} party={party} {...props} />
-      ))}
-    </section>
+    </ScreenSection>
   );
 }

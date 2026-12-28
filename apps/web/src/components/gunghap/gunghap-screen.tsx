@@ -1,9 +1,10 @@
 'use client';
 
 import type { BirthInput, CalculationResult, CalculationOutcome } from '@yeoksul/engine';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 
 import { BackToResult } from '@/components/layout/back-to-result';
+import { ScreenBand, ScreenBody } from '@/components/layout/screen-band';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
 import { BackToForm, NoInput } from '@/components/saju/no-input';
@@ -46,7 +47,8 @@ function MethodNote() {
 }
 
 /** 두 사람의 궁합 결과 (FR-GH-01~08) */
-function GunghapResult({ mine, partner }: { mine: Person; partner: Person }) {
+function GunghapResult(props: { mine: Person; partner: Person; actions: ReactNode }) {
+  const { mine, partner, actions } = props;
   const mode = useViewModeStore((state) => state.mode);
   const inputs = { mine: mine.input, partner: partner.input };
   const results = { mine: mine.result, partner: partner.result };
@@ -54,18 +56,20 @@ function GunghapResult({ mine, partner }: { mine: Person; partner: Person }) {
   const comparison = comparisonOf(results);
   return (
     <>
-      <header className="space-y-2">
-        <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
-        <p className="text-sm leading-relaxed">{GUNGHAP_CAUTION}</p>
+      <ScreenBand title={<ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>}>
+        <p>{GUNGHAP_CAUTION}</p>
         <AppliedSettingsLine options={mine.result.options} mode={mode} />
-      </header>
+      </ScreenBand>
       <PartyCharts inputs={inputs} results={results} mode={mode} />
-      <NeededElements results={results} />
-      <GunghapReadingSections comparison={comparison} mode={mode} />
-      {mode === 'expert' && <ComparedLetters results={results} comparison={comparison} />}
-      <SpousePlaces inputs={inputs} results={results} mode={mode} />
-      <MethodNote />
-      <GunghapShare inputs={inputs} results={results} />
+      <ScreenBody>
+        <NeededElements results={results} />
+        <GunghapReadingSections comparison={comparison} mode={mode} />
+        {mode === 'expert' && <ComparedLetters results={results} comparison={comparison} />}
+        <SpousePlaces inputs={inputs} results={results} mode={mode} />
+        <MethodNote />
+        <GunghapShare inputs={inputs} results={results} />
+        {actions}
+      </ScreenBody>
     </>
   );
 }
@@ -81,22 +85,28 @@ function failureText(mine: CalculationOutcome, partner: CalculationOutcome): str
 function GunghapBody(props: {
   inputs: Readonly<Record<'mine' | 'partner', BirthInput>>;
   outcomes: Readonly<Record<'mine' | 'partner', CalculationOutcome>>;
+  /** 맨 아래의 단추 */
+  actions: ReactNode;
 }) {
-  const { inputs, outcomes } = props;
+  const { inputs, outcomes, actions } = props;
   const { mine, partner } = outcomes;
   if (mine.ok && partner.ok) {
     return (
       <GunghapResult
         mine={{ input: inputs.mine, result: mine.result }}
         partner={{ input: inputs.partner, result: partner.result }}
+        actions={actions}
       />
     );
   }
   return (
     <>
-      <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
-      <p className="text-sm text-destructive">{failureText(mine, partner)}</p>
-      <BackToForm label="내 입력 고치기" />
+      <ScreenBand title={<ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>} />
+      <ScreenBody>
+        <p className="text-destructive">{failureText(mine, partner)}</p>
+        <BackToForm label="내 입력 고치기" />
+        {actions}
+      </ScreenBody>
     </>
   );
 }
@@ -108,16 +118,6 @@ function ResultActions({ onEdit }: { onEdit: () => void }) {
       <Button type="button" variant="outline" onClick={onEdit}>
         상대 입력 고치기
       </Button>
-      <BackToResult />
-    </div>
-  );
-}
-
-/** 상대를 처음 넣는 화면 */
-function FirstPartner({ onDone }: { onDone: () => void }) {
-  return (
-    <div className="space-y-4">
-      <PartnerForm onDone={onDone} />
       <BackToResult />
     </div>
   );
@@ -136,20 +136,20 @@ export function GunghapScreen() {
   };
   if (mine.entry === null || mine.calculation === null) return <NoInput />;
   if (partner.entry === null || partner.calculation === null) {
-    return <FirstPartner onDone={stopEditing} />;
+    return <PartnerForm onDone={stopEditing} />;
   }
   if (editing) return <PartnerForm onDone={stopEditing} onCancel={stopEditing} />;
   return (
-    <div className="space-y-6">
-      <GunghapBody
-        inputs={{ mine: mine.entry.input, partner: partner.entry.input }}
-        outcomes={{ mine: mine.calculation.outcome, partner: partner.calculation.outcome }}
-      />
-      <ResultActions
-        onEdit={() => {
-          setEditing(true);
-        }}
-      />
-    </div>
+    <GunghapBody
+      inputs={{ mine: mine.entry.input, partner: partner.entry.input }}
+      outcomes={{ mine: mine.calculation.outcome, partner: partner.calculation.outcome }}
+      actions={
+        <ResultActions
+          onEdit={() => {
+            setEditing(true);
+          }}
+        />
+      }
+    />
   );
 }

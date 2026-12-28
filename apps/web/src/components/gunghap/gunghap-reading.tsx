@@ -1,5 +1,7 @@
 import type { GunghapComparison, GunghapPoint, GunghapSection } from '@yeoksul/engine';
 
+import { Remedy } from '@/components/fortune/remedy';
+import { ScreenSection } from '@/components/layout/screen-section';
 import { EvidenceList, ParagraphTerms } from '@/components/saju/interpretation-topic';
 import {
   comparedRowsOf,
@@ -16,14 +18,12 @@ function PointItem({ point, mode }: { point: GunghapPoint; mode: ViewMode }) {
   const notes = elementNotesOf(point.elements);
   const remedy = pointTextOf(point, 'remedy');
   return (
-    <li className="space-y-1.5 text-sm leading-relaxed" data-gunghap-point={point.cardIds[0]}>
-      {notes.length > 0 && <p className="text-xs font-semibold">{notes.join(' · ')}</p>}
-      <p>{pointTextOf(point, 'reading')}</p>
-      {remedy !== '' && (
-        <p className="border-l-2 pl-3" data-remedy>
-          <span className="font-semibold">해 볼 방법</span> {remedy}
-        </p>
+    <li className="space-y-2" data-gunghap-point={point.cardIds[0]}>
+      {notes.length > 0 && (
+        <p className="text-sm font-semibold text-primary">{notes.join(' · ')}</p>
       )}
+      <p>{pointTextOf(point, 'reading')}</p>
+      {remedy !== '' && <Remedy text={remedy} label="해 볼 방법" />}
       {mode === 'expert' && (
         <p className="text-xs break-words text-muted-foreground">
           카드 {point.cardIds.join(', ')} · 자료 {point.sourceIds.join(', ')}
@@ -45,7 +45,7 @@ function SectionEvidence({ section, mode }: { section: GunghapSection; mode: Vie
     );
   }
   return (
-    <details className="text-xs" data-evidence>
+    <details className="text-xs open:basis-full" data-evidence>
       <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
       <div className="pt-1.5">
         <EvidenceList cards={cards} showIds={false} />
@@ -59,18 +59,17 @@ function ReadingSection({ section, mode }: { section: GunghapSection; mode: View
   const id = `gunghap-${section.kind}-title`;
   const text = section.points.map((point) => pointTextOf(point, 'reading')).join(' ');
   return (
-    <section aria-labelledby={id} className="space-y-2" data-gunghap-section={section.kind}>
-      <h2 id={id} className="font-semibold">
-        {section.title}
-      </h2>
-      <ul className="space-y-3">
+    <ScreenSection titleId={id} title={section.title} data-gunghap-section={section.kind}>
+      <ul className="space-y-6">
         {section.points.map((point) => (
           <PointItem key={point.cardIds.join()} point={point} mode={mode} />
         ))}
       </ul>
-      {mode === 'easy' && <ParagraphTerms text={text} />}
-      <SectionEvidence section={section} mode={mode} />
-    </section>
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+        {mode === 'easy' && <ParagraphTerms text={text} />}
+        <SectionEvidence section={section} mode={mode} />
+      </div>
+    </ScreenSection>
   );
 }
 
@@ -95,11 +94,8 @@ export function GunghapReadingSections(props: { comparison: GunghapComparison; m
 /** 전문가 모드: 비교한 글자·관계·등급. 파·해·원진은 이름만 보인다 (FR-GH-02·03·04) */
 export function ComparedLetters(props: { results: GunghapResults; comparison: GunghapComparison }) {
   return (
-    <section aria-labelledby="gunghap-letters-title" className="space-y-2">
-      <h2 id="gunghap-letters-title" className="font-semibold">
-        비교한 글자
-      </h2>
-      <dl className="space-y-2 text-sm leading-relaxed">
+    <ScreenSection titleId="gunghap-letters-title" title="비교한 글자">
+      <dl className="space-y-3">
         {comparedRowsOf(props.results, props.comparison).map((row) => (
           <div key={row.label}>
             <dt className="text-xs font-semibold">{row.label}</dt>
@@ -109,6 +105,6 @@ export function ComparedLetters(props: { results: GunghapResults; comparison: Gu
           </div>
         ))}
       </dl>
-    </section>
+    </ScreenSection>
   );
 }

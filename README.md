@@ -449,6 +449,7 @@ yeoksul/
 - [x] T16.2 안쪽 화면의 공통 틀과 사주 결과 — 겹줄로 두른 두 쪽, 가는 줄로 나눈 본문, 이어서 보기 한 판 ([기록](docs/tasks/T16.2-screen-frame.md))
 - [x] T16.3 작명과 주역 점 화면 — 크게 쓴 이름 판, 던질 때마다 쌓이는 괘 ([기록](docs/tasks/T16.3-naming-iching-design.md))
 - [x] T16.4 날 고르기와 집 살펴보기 화면 — 누르면 그날로 가는 달력, 여덟 방위판 ([기록](docs/tasks/T16.4-daypick-house-design.md))
+- [x] T16.5 궁합과 자미두수 화면 — 나란한 두 사람의 여덟 글자, 남색 바탕의 명반 ([기록](docs/tasks/T16.5-gunghap-ziwei-design.md))
 
 ### 확정된 결정 사항
 

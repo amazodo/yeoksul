@@ -4,6 +4,7 @@ import type { CalculationResult, ZiweiChart } from '@yeoksul/engine';
 
 import { ReferenceSection } from '@/components/fortune/reference-section';
 import { BackToResult } from '@/components/layout/back-to-result';
+import { ScreenBand, ScreenBody } from '@/components/layout/screen-band';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
 import { NoInput } from '@/components/saju/no-input';
@@ -33,7 +34,6 @@ function ZiweiReading({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
   return (
     <>
       <ZiweiSummary report={report} />
-      <PalaceChart chart={chart} mode={mode} />
       <LifeSection chart={chart} mode="easy" />
       <AreaSection report={report} />
       <TransformSection chart={chart} mode="easy" />
@@ -49,20 +49,26 @@ function ZiweiBody({ result }: { result: CalculationResult }) {
   const chart = ziweiChartFrom(result);
   if (chart === null) {
     return (
-      <p className="rounded-md border p-4 text-sm leading-relaxed" data-ziwei-no-hour>
-        {ZIWEI_NO_HOUR}
-      </p>
+      <ScreenBody>
+        <p className="max-w-2xl leading-relaxed" data-ziwei-no-hour>
+          {ZIWEI_NO_HOUR}
+        </p>
+        <BackToResult />
+      </ScreenBody>
     );
   }
   return (
     <>
-      <AppliedSettingsLine options={result.options} mode={mode} />
-      {ziweiBirthNotes(result, chart).map((note) => (
-        <p key={note} className="rounded-md border p-3 text-sm leading-relaxed" data-ziwei-note>
-          {note}
-        </p>
-      ))}
-      <ZiweiReading chart={chart} mode={mode} />
+      <PalaceChart chart={chart} mode={mode} />
+      <ScreenBody>
+        {ziweiBirthNotes(result, chart).map((note) => (
+          <p key={note} className="border p-4 text-sm leading-relaxed" data-ziwei-note>
+            {note}
+          </p>
+        ))}
+        <ZiweiReading chart={chart} mode={mode} />
+        <BackToResult />
+      </ScreenBody>
     </>
   );
 }
@@ -73,20 +79,23 @@ function ZiweiBody({ result }: { result: CalculationResult }) {
  */
 export function ZiweiScreen() {
   const { entry, calculation } = useBirthInputStore();
+  const mode = useViewModeStore((state) => state.mode);
   if (entry === null || calculation === null) return <NoInput />;
   const { outcome } = calculation;
   return (
-    <div className="space-y-6">
-      <header className="space-y-2">
-        <ScreenHeading>{ZIWEI_TITLE}</ScreenHeading>
-        <p className="text-sm leading-relaxed">{ZIWEI_CAUTION}</p>
-      </header>
+    <>
+      <ScreenBand title={<ScreenHeading>{ZIWEI_TITLE}</ScreenHeading>}>
+        <p>{ZIWEI_CAUTION}</p>
+        {outcome.ok && <AppliedSettingsLine options={outcome.result.options} mode={mode} />}
+      </ScreenBand>
       {outcome.ok ? (
         <ZiweiBody result={outcome.result} />
       ) : (
-        <p className="text-sm text-destructive">내 사주를 계산하지 못해 별을 놓을 수 없어요.</p>
+        <ScreenBody>
+          <p className="text-destructive">내 사주를 계산하지 못해 별을 놓을 수 없어요.</p>
+          <BackToResult />
+        </ScreenBody>
       )}
-      <BackToResult />
-    </div>
+    </>
   );
 }

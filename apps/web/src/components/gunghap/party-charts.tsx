@@ -1,11 +1,14 @@
 import { analyzeChart, type BirthInput, type CalculationResult } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
 
+import { BookSpread } from '@/components/layout/book-spread';
+import { BandStage } from '@/components/layout/screen-band';
+import { PAGE_TITLE_CLASS, ScreenSection } from '@/components/layout/screen-section';
+import { cn } from '@/lib/utils';
 import { CandidateList } from '@/components/saju/boundary-notice';
 import { PillarChart } from '@/components/saju/pillar-chart';
 import type { GunghapInputs } from '@/features/gunghap/gunghap-card';
 import {
-  GUNGHAP_PARTIES,
   hourUnknownNote,
   neededElementsOf,
   PARTY_NAMES,
@@ -39,9 +42,11 @@ function PartyChart(props: {
   const name = PARTY_NAMES[party];
   const variants = getSchoolProfile(result.options.profileId).tableVariants;
   return (
-    <div className="space-y-2" data-party={party}>
-      <h3 className="text-sm font-semibold">{name}</h3>
-      <p className="text-xs text-muted-foreground">{describeInput(input)}</p>
+    <div className="space-y-3" data-party={party}>
+      <div className="space-y-0.5">
+        <h3 className={PAGE_TITLE_CLASS}>{name}</h3>
+        <p className="text-xs text-muted-foreground md:text-sm">{describeInput(input)}</p>
+      </div>
       <PillarChart
         pillars={result.pillars}
         analysis={analyzeChart(result.pillars, variants)}
@@ -53,7 +58,7 @@ function PartyChart(props: {
   );
 }
 
-/** 두 사람의 원국표. 넓은 화면에서는 나란히 둔다 */
+/** 두 사람의 원국표를 펼친 책의 두 쪽에 놓는다 (T16.5) */
 export function PartyCharts(props: {
   inputs: GunghapInputs;
   results: GunghapResults;
@@ -61,49 +66,47 @@ export function PartyCharts(props: {
 }) {
   const { inputs, results, mode } = props;
   const hourNote = hourUnknownNote(results);
+  const pageOf = (party: GunghapParty) => (
+    <PartyChart party={party} input={inputs[party]} result={results[party]} mode={mode} />
+  );
   return (
-    <section aria-labelledby="gunghap-chart-title" className="space-y-3">
-      <h2 id="gunghap-chart-title" className="font-semibold">
-        두 사람의 원국표
-      </h2>
-      <div className="grid gap-5 md:grid-cols-2">
-        {GUNGHAP_PARTIES.map((party) => (
-          <PartyChart
-            key={party}
-            party={party}
-            input={inputs[party]}
-            result={results[party]}
-            mode={mode}
-          />
-        ))}
-      </div>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        일주의 위 글자(굵은 테두리)는 그 사람을 나타내는 일간, 아래 글자는 배우자 자리인 일지예요.
-      </p>
-      {hourNote !== null && <p className="text-sm leading-relaxed">{hourNote}</p>}
+    <section aria-labelledby="gunghap-chart-title" className="text-band-foreground">
+      <BandStage className="space-y-3 leading-relaxed">
+        <h2 id="gunghap-chart-title" className={cn(PAGE_TITLE_CLASS, 'text-band-foreground')}>
+          두 사람의 원국표
+        </h2>
+        <BookSpread left={pageOf('mine')} right={pageOf('partner')} even />
+        <p className="text-xs text-band-muted md:text-sm">
+          일주의 위 글자(붉은 테두리)는 그 사람을 나타내는 일간, 아래 글자는 배우자 자리인 일지예요.
+        </p>
+        {hourNote !== null && <p className="text-sm">{hourNote}</p>}
+      </BandStage>
     </section>
   );
 }
 
+/** 필요한 기운이 무엇인지 한 줄 */
+const NEEDED_NOTE =
+  '필요한 기운(용신)은 사주의 치우침을 고르게 잡아 주는 오행이에요. 상대에게 많은 오행이 여기에 맞는지를 가장 먼저 견줘요.';
+
 /** 각자에게 필요한 기운(용신). 카드 문장은 이름 없이 '필요한 기운'이라고만 해서 먼저 밝혀 둔다 (T10.4) */
 export function NeededElements({ results }: { results: GunghapResults }) {
   return (
-    <section aria-labelledby="gunghap-needed-title" className="space-y-2">
-      <h2 id="gunghap-needed-title" className="font-semibold">
-        각자에게 필요한 기운
-      </h2>
-      <p className="text-xs leading-relaxed text-muted-foreground">
-        필요한 기운(용신)은 사주의 치우침을 고르게 잡아 주는 오행이에요. 상대에게 많은 오행이 여기에
-        맞는지를 가장 먼저 견줘요.
-      </p>
-      <dl className="space-y-1.5 text-sm leading-relaxed">
+    <ScreenSection titleId="gunghap-needed-title" title="각자에게 필요한 기운" note={NEEDED_NOTE}>
+      <dl className="grid grid-cols-2 gap-x-6">
         {neededElementsOf(results).map(({ party, element, reason }) => (
-          <div key={party} className="flex gap-3" data-needed={party}>
-            <dt className="w-9 shrink-0 font-semibold">{PARTY_NAMES[party]}</dt>
-            <dd>{element ?? reason}</dd>
+          <div key={party} className="space-y-1" data-needed={party}>
+            <dt className="text-sm font-semibold">{PARTY_NAMES[party]}</dt>
+            <dd
+              className={cn(
+                element !== null && 'font-display text-3xl font-bold text-primary md:text-5xl',
+              )}
+            >
+              {element ?? reason}
+            </dd>
           </div>
         ))}
       </dl>
-    </section>
+    </ScreenSection>
   );
 }

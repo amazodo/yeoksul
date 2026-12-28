@@ -1,5 +1,7 @@
 import type { PlacedPalace, PlacedStar, ZiweiChart } from '@yeoksul/engine';
 
+import { BandStage } from '@/components/layout/screen-band';
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import {
   BRANCH_CELLS,
   bureauLabel,
@@ -15,13 +17,15 @@ function StarName({ item }: { item: PlacedStar }) {
   const { star, transform } = item;
   return (
     <li
-      className={star.kind === 'major' ? 'text-sm font-semibold' : 'text-xs text-muted-foreground'}
+      className={
+        star.kind === 'major' ? 'font-display text-base font-bold md:text-xl' : 'text-xs md:text-sm'
+      }
       data-star={star.id}
       data-transform={transform ?? undefined}
     >
       {star.korean}
       {transform !== null && (
-        <span className="ml-0.5 rounded-sm border px-0.5 text-xs font-normal text-foreground">
+        <span className="ml-0.5 border border-current px-0.5 align-[0.1em] font-sans text-xs font-normal">
           {TRANSFORM_MARKS[transform]}
         </span>
       )}
@@ -36,52 +40,85 @@ function PalaceCell({ item, mode }: { item: PlacedPalace; mode: ViewMode }) {
   return (
     <li
       className={cn(
-        'flex min-w-0 flex-col gap-1 border p-1.5',
+        'flex min-w-0 flex-col gap-1 border border-gold/40 p-1.5 md:gap-2 md:p-3.5',
         BRANCH_CELLS[branch],
-        isLife && 'bg-muted',
+        isLife && 'bg-gold text-band',
       )}
       data-palace={palace.id}
       data-branch={branch}
     >
-      <p className="text-xs font-semibold">
+      <p className="text-xs font-semibold md:text-sm">
         {palace.korean}
         {isBody && <span className="inline-block font-normal">&nbsp;· 신궁</span>}
       </p>
-      <ul className="flex flex-wrap gap-x-1.5 leading-snug">
+      <ul className="flex flex-wrap items-baseline gap-x-1.5 leading-snug md:gap-x-2.5">
         {stars.map((star) => (
           <StarName key={star.star.id} item={star} />
         ))}
       </ul>
-      <p className="mt-auto text-xs text-muted-foreground">
+      <p className="mt-auto text-xs md:text-sm">
         {mode === 'expert' ? `${stem}${branch}` : ganjiReading(branch)}
       </p>
     </li>
   );
 }
 
-/** 열두 자리 그림 (FR-ZW-03). 읽는 차례는 명궁부터이고, 자리는 지지로 정한다 */
+/** 가운데에 놓은 북두칠성 ('두수'가 북두의 별이다) */
+const DIPPER = '4,14 14,7 23,10 32,17 33,30 48,35 53,22';
+const DIPPER_BOX = '0 0 57 40';
+
+/** 북두칠성 그림. 장식이라 화면 읽기에서는 뺀다 */
+function Dipper() {
+  return (
+    <svg viewBox={DIPPER_BOX} aria-hidden="true" className="w-16 md:mb-3 md:w-44">
+      <polyline points={DIPPER} className="fill-none stroke-gold/60" strokeWidth="0.5" />
+      {DIPPER.split(' ').map((point) => {
+        const [x, y] = point.split(',');
+        return <circle key={point} cx={x} cy={y} r="1.4" className="fill-gold" />;
+      })}
+    </svg>
+  );
+}
+
+/** 명반의 가운데: 태어난 때와 별을 놓는 틀 */
+function ChartCenter({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
+  return (
+    <div className="absolute inset-1/4 flex flex-col items-center justify-center gap-1 p-2 text-center text-xs md:text-base">
+      <Dipper />
+      <p data-ziwei-birth>{ziweiBirthLabel(chart)}</p>
+      <p className="text-sm font-semibold text-gold md:text-lg" data-ziwei-bureau>
+        {bureauLabel(chart.bureau, mode)}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * 열두 자리 그림 (FR-ZW-03). 읽는 차례는 명궁부터이고, 자리는 지지로 정한다.
+ * 밤하늘처럼 남색 판에 금색 줄로 긋고, 나를 보는 명궁만 금색으로 채운다 (T16.5)
+ */
 export function PalaceChart({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
   return (
-    <section aria-labelledby="ziwei-chart-title" className="space-y-2">
-      <h2 id="ziwei-chart-title" className="font-semibold">
-        열두 자리
-      </h2>
-      <div className="relative" data-ziwei-chart>
-        <ol className="grid grid-cols-4 grid-rows-4">
-          {chart.palaces.map((item) => (
-            <PalaceCell key={item.palace.id} item={item} mode={mode} />
-          ))}
-        </ol>
-        <div className="absolute inset-1/4 flex flex-col items-center justify-center gap-1 p-2 text-center text-xs">
-          <p data-ziwei-birth>{ziweiBirthLabel(chart)}</p>
-          <p className="text-sm font-semibold" data-ziwei-bureau>
-            {bureauLabel(chart.bureau, mode)}
-          </p>
+    <section aria-labelledby="ziwei-chart-title" className="text-band-foreground">
+      <BandStage className="space-y-3">
+        <h2 id="ziwei-chart-title" className={cn(PAGE_TITLE_CLASS, 'text-band-foreground')}>
+          열두 자리
+        </h2>
+        <div className="border-[3px] border-gold/70 p-[3px]">
+          <div className="relative border border-gold/70" data-ziwei-chart>
+            <ol className="grid grid-cols-4 grid-rows-4 md:min-h-[36rem]">
+              {chart.palaces.map((item) => (
+                <PalaceCell key={item.palace.id} item={item} mode={mode} />
+              ))}
+            </ol>
+            <ChartCenter chart={chart} mode={mode} />
+          </div>
         </div>
-      </div>
-      <p className="text-xs text-muted-foreground">
-        록·권·과·기는 태어난 해가 별에 붙인 네 가지 변화예요. 가운데의 이름은 별을 놓는 틀이에요.
-      </p>
+        <p className="text-xs leading-relaxed text-band-muted md:text-sm">
+          금색으로 채운 자리가 나를 보는 명궁이에요. 록·권·과·기는 태어난 해가 별에 붙인 네 가지
+          변화예요. 가운데의 이름은 별을 놓는 틀이에요.
+        </p>
+      </BandStage>
     </section>
   );
 }
