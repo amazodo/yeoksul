@@ -244,8 +244,19 @@ describe('쉬운 모드에서 묶는 말', () => {
   it('경계 사주의 용신으로 잘 맞는 점을 말할 때만 가볍게 보라고 한다', () => {
     const read = (grade: NeededElementGrade) =>
       leadsOf(readGunghap(CARDS, comparisonOf(side(['water', grade], [], true), none), 'easy'));
-    expect(read('fills')).toEqual({ fit: ['needed-fills-mine'], note: ['needed-tentative'] });
+    expect(read('fills')).toEqual({ fit: ['needed-fills-mine'], note: ['needed-tentative-mine'] });
     expect(read('none')).toEqual({ note: ['plain'] });
+  });
+
+  it('경계 사주가 나인지, 상대인지, 둘 다인지를 가려 말한다 (T10.7)', () => {
+    const plainSide = side(['water', 'fills']);
+    const borderline = side(['water', 'fills'], [], true);
+    const noteOf = (mine: GunghapSide, partner: GunghapSide) =>
+      leadsOf(readGunghap(CARDS, comparisonOf(mine, partner), 'easy')).note;
+    expect(noteOf(plainSide, plainSide)).toBeUndefined();
+    expect(noteOf(borderline, plainSide)).toEqual(['needed-tentative-mine']);
+    expect(noteOf(plainSide, borderline)).toEqual(['needed-tentative-partner']);
+    expect(noteOf(borderline, borderline)).toEqual(['needed-tentative-both']);
   });
 
   it("한 묶음에서 '옛 책은'은 처음 한 번만 쓴다", () => {

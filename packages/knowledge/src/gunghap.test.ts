@@ -27,8 +27,8 @@ function blockedBy(text: string): string[] {
 }
 
 describe('궁합 카드 (T10.3, T10.4)', () => {
-  it('31장: 필요한 기운 12, 오행 보완 6, 일지 7, 일간 3, 일주 1, 사이 전체 2', () => {
-    expect(CARDS).toHaveLength(31);
+  it('33장: 필요한 기운 14, 오행 보완 6, 일지 7, 일간 3, 일주 1, 사이 전체 2', () => {
+    expect(CARDS).toHaveLength(33);
     const tags = [
       'needed-element',
       'element-fill',
@@ -37,7 +37,7 @@ describe('궁합 카드 (T10.3, T10.4)', () => {
       'day-pillar',
       'plain',
     ];
-    expect(tags.map((tag) => tagged(tag).length)).toEqual([12, 6, 7, 3, 1, 2]);
+    expect(tags.map((tag) => tagged(tag).length)).toEqual([14, 6, 7, 3, 1, 2]);
   });
 
   it('개인 풀이 카드와 섞이지 않는다', () => {

@@ -58,7 +58,8 @@ export function gunghapFacts(comparison: GunghapComparison): GunghapFacts {
   return {
     'pair.needed.mine': neededValueOf(forFirst),
     'pair.needed.partner': neededValueOf(forSecond),
-    'pair.needed.tentative': readsTentatively(forFirst) || readsTentatively(forSecond),
+    'pair.needed.tentativeMine': readsTentatively(forFirst),
+    'pair.needed.tentativePartner': readsTentatively(forSecond),
     'pair.filled.mine': filledValueOf(forFirst),
     'pair.filled.partner': filledValueOf(forSecond),
     ...dayStemFacts(dayStems),
