@@ -15,6 +15,7 @@ import {
   type GunghapComparison,
   type GunghapElements,
   type GunghapPerson,
+  type GunghapPoint,
   type GunghapReading,
   type GunghapSide,
   type InterpretationMode,
@@ -27,6 +28,7 @@ import { evidenceCardsOf, type EvidenceCard } from '@/features/saju/interpretati
 import { CHART_COLUMN_ORDER, elementLabel, pillarListLabel } from '@/features/saju/labels';
 import { withSubject } from '@/features/saju/particles';
 import { branchRelationName, stemRelationName } from '@/features/saju/reading';
+import { webfontText } from '@/lib/hanja-forms';
 
 const CARDS = listGunghapCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
@@ -36,6 +38,9 @@ export type GunghapParty = 'mine' | 'partner';
 export const GUNGHAP_PARTIES: readonly GunghapParty[] = ['mine', 'partner'];
 /** 화면에 쓰는 이름 */
 export const PARTY_NAMES: Readonly<Record<GunghapParty, string>> = { mine: '나', partner: '상대' };
+/** 화면과 이미지 머리의 안내 (FR-GH-06) */
+export const GUNGHAP_CAUTION =
+  '궁합은 재미와 참고로 봐 주세요. 관계의 결정은 두 사람의 대화가 먼저예요.';
 /** 문장 속 이름: '내 용신', '내가 채우는지', '내게 많은' */
 const PARTY_WORDS: Readonly<Record<GunghapParty, { owner: string; subject: string; to: string }>> =
   {
@@ -78,6 +83,12 @@ export function gunghapReadingOf(
 /** 궁합 카드 ID들의 근거 카드 */
 export function gunghapEvidenceOf(cardIds: readonly string[]): EvidenceCard[] {
   return evidenceCardsOf(cardIds, CARD_BY_ID);
+}
+
+/** 한 점의 문장 가운데 풀이(reading) 또는 해 볼 방법(remedy). 없으면 빈 글 */
+export function pointTextOf(point: GunghapPoint, role: 'reading' | 'remedy'): string {
+  const texts = point.sentences.filter((item) => item.role === role).map((item) => item.text);
+  return webfontText(texts.join(' '));
 }
 
 /** 오행 이름 목록 ('목(木)·화(火)') */

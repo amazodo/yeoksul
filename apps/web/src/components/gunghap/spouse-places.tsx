@@ -1,6 +1,7 @@
 import { spouseStarSexOf } from '@yeoksul/engine';
 
 import { InterpretationTopic } from '@/components/saju/interpretation-topic';
+import type { GunghapInputs } from '@/features/gunghap/gunghap-card';
 import {
   GUNGHAP_PARTIES,
   PARTY_NAMES,
@@ -11,8 +12,6 @@ import { displayTopicsOf } from '@/features/refine/display';
 import { relationshipTopicOf } from '@/features/saju/interpretation-view';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
-
-import type { GunghapInputs } from './party-charts';
 
 /** 두 사람의 성별이 같을 때 배우자 별을 읽지 않은 까닭 (FR-GH-05) */
 const SAME_SEX_NOTE =

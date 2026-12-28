@@ -201,7 +201,7 @@ v1.0은 사람 검수와 베타 없이 나갔다. 그래서 용신 기본값과 
 | **v1.1** | AI 문장 다듬기 켜기, AI 자유 질의 상담 (FR-CHAT-01~05) | 요청 수 제한 공용 저장소, 전체 CSP(`script-src`) 다시 보기, Console 월 한도, 수익 계획이 생기면 Vercel Pro |
 | **v1.2** | 로그인·저장, 링크 공유(FR-SHARE-02), 해외 출생 도시 검색, 역술인용 명조 관리 | 먼저 결정 TASK: 입력값을 서버에 저장할지, 저장소와 비용, 개인정보 처리 방침 |
 | **v1.2 후보** | v1.1에서 남은 일 ([T8.10](tasks/T8.10-m8-review.md#회고)): 격국의 쓰임으로 고르는 용신 규칙(견줄 새 예제부터, 잠정 용신·식신제살은 [T9.1](tasks/T9.1-yongsin-tentative.md)에서 끝냄), 상담 근거가 문장과 맞는지 검사, 측정만 한 문장 의견(RV-057~061) | 용신 규칙 설계, 상담 공개 뒤 의견 |
-| **v2** | 궁합 | v1 엔진 재사용. [계획](proposal-gunghap.md) 확정, 근거 정리([T10.1](tasks/T10.1-gunghap-basis.md)), 비교 엔진([T10.2](tasks/T10.2-gunghap-engine.md)), 카드([T10.3](tasks/T10.3-gunghap-cards.md)), 문장 고르기([T10.4](tasks/T10.4-gunghap-reading.md)), 화면([T10.5](tasks/T10.5-gunghap-screen.md)) 끝. 공유 이미지와 검수가 남음 |
+| **v2** | 궁합 | v1 엔진 재사용. [계획](proposal-gunghap.md) 확정, 근거 정리([T10.1](tasks/T10.1-gunghap-basis.md)), 비교 엔진([T10.2](tasks/T10.2-gunghap-engine.md)), 카드([T10.3](tasks/T10.3-gunghap-cards.md)), 문장 고르기([T10.4](tasks/T10.4-gunghap-reading.md)), 화면([T10.5](tasks/T10.5-gunghap-screen.md)), 공유 이미지([T10.6](tasks/T10.6-gunghap-share.md)) 끝. 검수가 남음 |
 | **v2** | 성명학 (음령·삼원·원형이정·자원오행, 작명 추천) | **음령오행 배속 결정**, 원획법 획수 테이블, 자원오행 테이블(NM-P11·P12), 인명용 한자 데이터(DV-D10) |
 | **v3** | 주역 점 | 원문 DB(DV-D13), 변효 해석 규칙(IC-P01~P05). 궁합 다음으로 당기는 안을 [제안](proposal-expansion.md)함 (결정 전) |
 | **후보** | 자미두수, 풍수·주거 분석, 기문둔갑 | [확장 분야 제안서](proposal-expansion.md)의 E1·E2 결정. 불교 경전 공부와 월하노인 점괘는 넣지 않는 안 |

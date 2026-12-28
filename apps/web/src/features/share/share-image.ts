@@ -1,5 +1,5 @@
 /**
- * 결과 이미지를 브라우저에서 만들고 공유·저장한다 (T6.3, FR-SHARE-01).
+ * 이미지를 브라우저에서 만들고 공유·저장한다 (T6.3, FR-SHARE-01). 결과 이미지와 궁합 이미지(T10.6)가 함께 쓴다.
  * 이미지는 이 기기의 캔버스로만 만들고 서버로 보내지 않는다 (NFR-PRIV-02).
  * 파일 이름과 공유 글에는 생년월일시를 넣지 않는다 (NFR-PRIV-01).
  */
@@ -7,14 +7,29 @@ import type { FiveElement } from '@yeoksul/knowledge';
 
 import { SERVICE_NAME } from '@/lib/site';
 
-import { drawShareCard, LAYOUT, type SharePalette, type ShareTheme } from './draw-share-card';
-import type { ShareCard } from './share-card';
+import { LAYOUT, type ShareCanvas, type SharePalette, type ShareTheme } from './draw-base';
+import { drawShareCard } from './draw-share-card';
+import type { ShareCard, ShareGlyph } from './share-card';
 
-/** 저장·공유 파일 이름 (개인정보 없음) */
-export const SHARE_FILE_NAME = 'kodosa-saju.png';
+/** 저장·공유할 파일의 이름과 공유 시트 제목 (개인정보 없음) */
+export interface ShareFileInfo {
+  readonly name: string;
+  readonly title: string;
+}
 
-/** 공유 시트 제목 */
-export const SHARE_TITLE = `${SERVICE_NAME} 사주 원국`;
+/** 결과 이미지 파일 */
+export const SAJU_FILE: ShareFileInfo = {
+  name: 'kodosa-saju.png',
+  title: `${SERVICE_NAME} 사주 원국`,
+};
+
+/** 그릴 이미지 하나 */
+export interface ShareImageSource {
+  /** 한자 웹폰트로 그릴 글자 (먼저 받아 둔다) */
+  readonly hanja: string;
+  /** 그리고 아래 여백까지 넣은 높이를 돌려준다 */
+  readonly draw: (ctx: ShareCanvas, theme: ShareTheme) => number;
+}
 
 /** 높이를 재는 첫 그리기의 캔버스 높이 (내용보다 넉넉하게) */
 const MEASURE_HEIGHT = 4000;
@@ -66,13 +81,22 @@ export function browserTheme(): ShareTheme {
 }
 
 /**
- * 한자 웹폰트로 먼저 그리는 글자: 원국표 칸의 간지 (같은 글자는 한 번).
+ * 한자 웹폰트로 먼저 그리는 글자: 글자 칸의 간지 (같은 글자는 한 번).
  * 오행 이름·요약의 한자는 화면처럼 기기 고딕이 먼저 그리고, 기기 글꼴에 없으면 화면이 이미 받은
  * Noto 조각을 쓴다
  */
-export function cardHanja(card: ShareCard): string {
-  const glyphs = card.columns.flatMap((column) => [column.stem, column.branch]);
+export function glyphHanja(glyphs: readonly (ShareGlyph | null)[]): string {
   return [...new Set(glyphs.flatMap((glyph) => (glyph === null ? [] : [glyph.char])))].join('');
+}
+
+/** 결과 이미지의 한자 */
+export function cardHanja(card: ShareCard): string {
+  return glyphHanja(card.columns.flatMap((column) => [column.stem, column.branch]));
+}
+
+/** 결과 이미지 내용 → 그릴 이미지 */
+export function sajuImageOf(card: ShareCard): ShareImageSource {
+  return { hanja: cardHanja(card), draw: (ctx, theme) => drawShareCard(ctx, card, theme) };
 }
 
 /**
@@ -97,8 +121,7 @@ function wait(ms: number): Promise<void> {
  * 화면의 원국표가 같은 간지를 이미 보여서 보통은 받을 것이 없다. 받지 못하거나 오래 걸려도
  * 이미지는 만든다 (휴대폰 망이 끊기거나 느릴 때, 이미 받은 글꼴과 기기 글꼴로 그린다)
  */
-async function loadFonts(card: ShareCard): Promise<void> {
-  const hanja = cardHanja(card);
+async function loadFonts(hanja: string): Promise<void> {
   const family = firstFamily(cssVar('--font-noto-serif-kr'));
   const loading = (async () => {
     if (hanja !== '' && family !== '') await document.fonts.load(`400 120px ${family}`, hanja);
@@ -117,20 +140,20 @@ function toPng(canvas: HTMLCanvasElement): Promise<Blob> {
   });
 }
 
-/** 결과 이미지 PNG를 만든다: 높이를 먼저 재고, 바탕을 칠해 다시 그린다 */
-export async function renderShareImage(card: ShareCard): Promise<Blob> {
+/** 이미지 PNG를 만든다: 높이를 먼저 재고, 바탕을 칠해 다시 그린다 */
+export async function renderShareImage(source: ShareImageSource): Promise<Blob> {
   const theme = browserTheme();
-  await loadFonts(card);
+  await loadFonts(source.hanja);
   const canvas = document.createElement('canvas');
   canvas.width = LAYOUT.width;
   canvas.height = MEASURE_HEIGHT;
   const ctx = canvas.getContext('2d');
   if (ctx === null) throw new ShareImageError('canvas');
   try {
-    canvas.height = drawShareCard(ctx, card, theme);
+    canvas.height = source.draw(ctx, theme);
     ctx.fillStyle = theme.palette.background;
     ctx.fillRect(0, 0, canvas.width, canvas.height);
-    drawShareCard(ctx, card, theme);
+    source.draw(ctx, theme);
   } catch (error) {
     throw new ShareImageError('draw', { cause: error });
   }
@@ -138,8 +161,8 @@ export async function renderShareImage(card: ShareCard): Promise<Blob> {
 }
 
 /** 공유·저장할 파일 */
-export function shareFileOf(blob: Blob): File {
-  return new File([blob], SHARE_FILE_NAME, { type: 'image/png' });
+export function shareFileOf(blob: Blob, info: ShareFileInfo): File {
+  return new File([blob], info.name, { type: 'image/png' });
 }
 
 /** 이 기기에서 파일 공유(Web Share)가 되는지 (확인이 오류를 내면 안 되는 것으로 본다) */
@@ -152,9 +175,9 @@ export function canShareFile(file: File): boolean {
 }
 
 /** 공유 시트를 연다. 사용자가 닫으면 'cancelled' */
-export async function shareFile(file: File): Promise<'shared' | 'cancelled'> {
+export async function shareFile(file: File, title: string): Promise<'shared' | 'cancelled'> {
   try {
-    await navigator.share({ files: [file], title: SHARE_TITLE });
+    await navigator.share({ files: [file], title });
     return 'shared';
   } catch (error) {
     if (error instanceof DOMException && error.name === 'AbortError') return 'cancelled';

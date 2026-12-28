@@ -8,7 +8,7 @@ import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
 import { BackToForm, NoInput } from '@/components/saju/no-input';
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
-import { comparisonOf } from '@/features/gunghap/gunghap-view';
+import { comparisonOf, GUNGHAP_CAUTION } from '@/features/gunghap/gunghap-view';
 import { GUNGHAP_TITLE, RESULT_PATH } from '@/features/navigation/paths';
 import { openResultOnClick } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
@@ -16,6 +16,7 @@ import { usePartnerStore } from '@/stores/partner-store';
 import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { ComparedLetters, GunghapReadingSections } from './gunghap-reading';
+import { GunghapShare } from './gunghap-share';
 import { NeededElements, PartyCharts } from './party-charts';
 import { PartnerForm } from './partner-form';
 import { ScreenHeading } from './screen-heading';
@@ -67,9 +68,7 @@ function GunghapResult({ mine, partner }: { mine: Person; partner: Person }) {
     <>
       <header className="space-y-2">
         <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
-        <p className="text-sm leading-relaxed">
-          궁합은 재미와 참고로 봐 주세요. 관계의 결정은 두 사람의 대화가 먼저예요.
-        </p>
+        <p className="text-sm leading-relaxed">{GUNGHAP_CAUTION}</p>
         <AppliedSettingsLine options={mine.result.options} mode={mode} />
       </header>
       <PartyCharts inputs={inputs} results={results} mode={mode} />
@@ -78,6 +77,7 @@ function GunghapResult({ mine, partner }: { mine: Person; partner: Person }) {
       {mode === 'expert' && <ComparedLetters results={results} comparison={comparison} />}
       <SpousePlaces inputs={inputs} results={results} mode={mode} />
       <MethodNote />
+      <GunghapShare inputs={inputs} results={results} />
     </>
   );
 }

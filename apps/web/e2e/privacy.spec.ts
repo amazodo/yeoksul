@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { type Page, type Request } from '@playwright/test';
+import { type Locator, type Page, type Request } from '@playwright/test';
 
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_PATH } from '../src/features/refine/contract';
@@ -29,6 +29,8 @@ import {
 
 /** 국내 입력(helpers의 1990-05-15 14:30 서울 종로)이 새면 보이는 글 */
 const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
+/** 궁합 상대의 입력(helpers의 1988-03-12 09:10 부산 해운대)이 새면 보이는 글 */
+const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
 /** 해외 입력: 1990-06-15 14:30 (경도는 화면에서 읽어 새는 글에 더한다) */
 const OVERSEAS_ENTRY = { year: '1990', month: '6', day: '15', time: '14:30', sex: '여' } as const;
 /** 해외 입력의 시간대: 미국 시카고 */
@@ -127,6 +129,13 @@ async function recordDrawnText(page: Page) {
   });
 }
 
+/** 모아 둔 그린 글을 비운다 */
+async function clearDrawnText(page: Page) {
+  await page.evaluate(() => {
+    (window as unknown as { drawnText: string[] }).drawnText.length = 0;
+  });
+}
+
 /** 그린 글 */
 async function drawnText(page: Page): Promise<string> {
   return page.evaluate(() => (window as unknown as { drawnText: string[] }).drawnText.join('\n'));
@@ -150,6 +159,18 @@ async function storedState(page: Page) {
   return { ...browser, cookies: await page.context().cookies() };
 }
 
+/** 이미지 칸에서 이미지를 만들어 저장하고 PNG 바이트를 돌려준다 */
+async function savePng(section: Locator, fileName: string): Promise<Buffer> {
+  await section.getByRole('button', { name: '이미지 만들기' }).click();
+  await expect(section).toHaveAttribute('data-share', 'ready');
+  const [download] = await Promise.all([
+    section.page().waitForEvent('download'),
+    section.getByRole('link', { name: '저장하기' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe(fileName);
+  return readFileSync(await download.path());
+}
+
 /** 결과 화면에서 이미지를 만들어 저장하고 PNG 바이트를 돌려준다 */
 async function saveShareImage(page: Page, withBirth: boolean): Promise<Buffer> {
   await page
@@ -158,14 +179,7 @@ async function saveShareImage(page: Page, withBirth: boolean): Promise<Buffer> {
     .click();
   const section = page.getByRole('region', { name: '결과 이미지' });
   if (withBirth) await section.getByLabel('생년월일시·성별·출생지 넣기').check();
-  await section.getByRole('button', { name: '이미지 만들기' }).click();
-  await expect(section).toHaveAttribute('data-share', 'ready');
-  const [download] = await Promise.all([
-    page.waitForEvent('download'),
-    section.getByRole('link', { name: '저장하기' }).click(),
-  ]);
-  expect(download.suggestedFilename()).toBe('kodosa-saju.png');
-  return readFileSync(await download.path());
+  return savePng(section, 'kodosa-saju.png');
 }
 
 /** PNG 덩어리 종류 (8바이트 서명 뒤로 길이 4 · 종류 4 · 내용 · CRC 4) */
@@ -291,30 +305,63 @@ test('AI 상담: 질문 요청 본문·주소·저장소에 입력값이 없고,
   expect(stored).not.toContain(answer);
 });
 
-test('궁합: 두 사람의 입력값이 요청·주소·저장소에 없고, 새로 고치면 상대도 지워진다 (T10.5, FR-GH-09)', async ({
+test('궁합: 이미지 저장까지 두 사람의 입력값이 요청·주소·저장소·이미지에 없고, 새로 고치면 상대도 지워진다 (T10.5·6, FR-GH-09·10)', async ({
   page,
 }) => {
   const traffic = recordTraffic(page);
+  await recordDrawnText(page);
   await stubRefine(page);
   await openGunghap(page);
   const before = traffic.requests.length;
   await switchMode(page, '전문가 모드');
   await switchMode(page, '쉬운 모드');
+  const png = await savePng(
+    page.getByRole('region', { name: '궁합 이미지' }),
+    'kodosa-gunghap.png',
+  );
   // 상대를 넣은 뒤에도 AI를 부르지 않는다 (FR-GH-10)
   const later = traffic.requests.slice(before).map((request) => new URL(request.url()).pathname);
   expect(later.filter((name) => [REFINE_PATH, CHAT_PATH].includes(name))).toEqual([]);
-  const leak = new RegExp(`${DOMESTIC_LEAK.source}|1988|0?9:10|부산|해운대`);
+  const leak = new RegExp(`${DOMESTIC_LEAK.source}|${PARTNER_LEAK.source}`);
   const leaked = traffic.requests.filter((request) => leak.test(requestText(request)));
   expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
   expect(traffic.urls.filter((url) => leak.test(safeDecode(url)))).toEqual([]);
   expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
   expect(JSON.stringify(await storedState(page))).not.toMatch(leak);
+  const drawn = await drawnText(page);
+  expect(drawn).toContain('궁합');
+  expect(drawn).not.toMatch(leak);
+  expect(pngChunkTypes(png).filter((type) => PNG_TEXT_CHUNKS.has(type))).toEqual([]);
   await expect(page).toHaveURL(/\/gunghap$/);
   await page.reload();
   await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
   await openResult(page);
   await page.getByRole('button', { name: '궁합 보기' }).click();
   await expect(page.getByLabel('태어난 해')).toHaveValue('');
+});
+
+test('궁합 이미지: 고른 사람의 입력값만 그린다 (검사가 실제로 잡는지 확인), PNG에 글 덩어리 없음 (T10.6)', async ({
+  page,
+}) => {
+  await recordDrawnText(page);
+  await stubRefine(page);
+  await openGunghap(page);
+  const section = page.getByRole('region', { name: '궁합 이미지' });
+  const mine = section.getByLabel('내 생년월일시·성별·출생지 넣기');
+  await mine.check();
+  await savePng(section, 'kodosa-gunghap.png');
+  const mineOnly = await drawnText(page);
+  expect(mineOnly).toMatch(/1990/);
+  expect(mineOnly).not.toMatch(PARTNER_LEAK);
+  await clearDrawnText(page);
+  await mine.uncheck();
+  await section.getByLabel('상대의 생년월일시·성별·출생지 넣기').check();
+  const png = await savePng(section, 'kodosa-gunghap.png');
+  const partnerOnly = await drawnText(page);
+  expect(partnerOnly).toMatch(/1988/);
+  expect(partnerOnly).toMatch(/해운대/);
+  expect(partnerOnly).not.toMatch(DOMESTIC_LEAK);
+  expect(pngChunkTypes(png).filter((type) => PNG_TEXT_CHUNKS.has(type))).toEqual([]);
 });
 
 /** 폴더 아래 모든 파일 */

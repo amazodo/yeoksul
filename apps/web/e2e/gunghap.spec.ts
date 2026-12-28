@@ -1,6 +1,6 @@
 /**
  * 궁합 화면 (T10.5, FR-GH-01~08): 결과 → 상대 입력 → 궁합 결과, 쉬운·전문가 모드, 시각 모름·같은 성별,
- * 상대 입력 고치기, 360px 넘침 없음. 새는 곳은 privacy.spec, 새 배포는 deploy-swap.spec,
+ * 상대 입력 고치기, 궁합 이미지(T10.6, FR-GH-10), 360px 넘침 없음. 새는 곳은 privacy.spec, 새 배포는 deploy-swap.spec,
  * 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
@@ -14,6 +14,7 @@ import {
   PARTNER_ENTRY,
   switchMode,
 } from './helpers';
+import { IMAGE_WIDTH, makeImage, previewSize, sharedData, stubShare } from './share-helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
 const MOBILE = { width: 360, height: 740 } as const;
@@ -64,6 +65,7 @@ test('쉬운 모드: 두 원국표 → 필요한 기운 → 풀이 → 각자의
     '각자에게 필요한 기운',
     '잘 맞는 점',
     '각자의 배우자 자리',
+    '궁합 이미지',
   ]);
   expect(await partyGlyphs(page, '나')).toBe('癸庚辛庚未辰巳午');
   expect(await partyGlyphs(page, '상대')).toMatch(/^.丙乙戊.寅卯辰$/);
@@ -137,4 +139,72 @@ test('빈칸으로 누르면 까닭이 보이고, 상대를 고치거나 내 사
   await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+});
+
+test('궁합 이미지: 서버 요청 없이 만들어 저장하고, 생년월일시는 내 것과 상대 것을 따로 고른다 (T10.6)', async ({
+  page,
+}) => {
+  await stubShare(page, 'none');
+  await openGunghap(page);
+  const section = page.getByRole('region', { name: '궁합 이미지' });
+  const mine = section.getByLabel('내 생년월일시·성별·출생지 넣기');
+  const partner = section.getByLabel('상대의 생년월일시·성별·출생지 넣기');
+  await expect(mine).not.toBeChecked();
+  await expect(partner).not.toBeChecked();
+  await expect(section).toContainText('상대에게 먼저 물어보고 공유해 주세요.');
+  // 화면이 같은 한자를 이미 받아 두어 글꼴 요청도 없다
+  expect(await makeImage(section)).toEqual({ others: [], fonts: 0 });
+  await expect(section.getByRole('img')).toHaveAttribute('data-include-birth', '');
+  const plain = await previewSize(section);
+  expect(plain.width).toBe(IMAGE_WIDTH);
+  await expect(section.getByRole('button', { name: '공유하기' })).toHaveCount(0);
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    section.getByRole('link', { name: '저장하기' }).click(),
+  ]);
+  expect(download.suggestedFilename()).toBe('kodosa-gunghap.png');
+  await download.saveAs('test-results/gunghap-share.png');
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  await section.screenshot({ path: 'test-results/gunghap-share-360.png', animations: 'disabled' });
+  // 상대 것을 고르면 옛 이미지를 지우고, 그대로 보인다고 알린다
+  await partner.check();
+  await expect(section.getByRole('img')).toHaveCount(0);
+  await expect(section).toContainText('이미지에 그대로 보여요');
+  await makeImage(section);
+  await expect(section.getByRole('img')).toHaveAttribute('data-include-birth', 'partner');
+  expect((await previewSize(section)).height).toBeGreaterThan(plain.height);
+  // 상대를 고치러 다녀오면 고른 것이 남지 않는다: 다음 상대에게 이어지지 않게 한다
+  await page.getByRole('button', { name: '상대 입력 고치기' }).click();
+  await page.getByRole('button', { name: '고치지 않고 돌아가기' }).click();
+  await expect(partner).not.toBeChecked();
+  await expect(section.getByRole('img')).toHaveCount(0);
+});
+
+test('궁합 이미지 공유: 공유 시트에 PNG 하나와 제목만 가고, 만들지 못하면 까닭이 보인다 (T10.6)', async ({
+  page,
+}) => {
+  await stubShare(page, 'ok');
+  await openGunghap(page);
+  const section = page.getByRole('region', { name: '궁합 이미지' });
+  await makeImage(section);
+  await section.getByRole('button', { name: '공유하기' }).click();
+  await expect
+    .poll(() => sharedData(page))
+    .toEqual({
+      names: ['kodosa-gunghap.png'],
+      types: ['image/png'],
+      title: '코도사 궁합',
+      text: null,
+      url: null,
+    });
+  await page.evaluate(() => {
+    HTMLCanvasElement.prototype.toBlob = function (callback: BlobCallback) {
+      callback(null);
+    };
+  });
+  await section.getByRole('button', { name: '이미지 만들기' }).click();
+  await expect(section).toHaveAttribute('data-share-error', 'png');
+  await expect(section.getByRole('alert')).toHaveText(
+    '이미지를 만들지 못했어요. 다시 눌러 주세요. (PNG 만들기 실패)',
+  );
 });

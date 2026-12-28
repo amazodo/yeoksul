@@ -6,71 +6,10 @@ import { analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
 import { describe, expect, it } from 'vitest';
 
-import {
-  drawShareCard,
-  LAYOUT,
-  wrapText,
-  type ShareCanvas,
-  type ShareTheme,
-} from './draw-share-card';
+import { LAYOUT, wrapText } from './draw-base';
+import { drawShareCard } from './draw-share-card';
+import { RecordingCanvas, rightEdge, TEST_THEME } from './recording-canvas';
 import { shareCardOf } from './share-card';
-
-/** 그린 글 한 줄 */
-interface DrawnText {
-  readonly text: string;
-  readonly x: number;
-  readonly font: string;
-  readonly align: CanvasTextAlign;
-}
-
-/** 그린 글을 기록하는 캔버스. 글 폭은 글자 수 × 글자 크기로 어림한다 */
-class RecordingCanvas implements ShareCanvas {
-  fillStyle: string | CanvasGradient | CanvasPattern = '';
-  strokeStyle: string | CanvasGradient | CanvasPattern = '';
-  lineWidth = 1;
-  font = '';
-  textAlign: CanvasTextAlign = 'start';
-  textBaseline: CanvasTextBaseline = 'alphabetic';
-  readonly texts: DrawnText[] = [];
-  /** 글 말고 그린 것 (칸·막대) */
-  readonly shapes: string[] = [];
-  fillRect() {
-    this.shapes.push('rect');
-  }
-  beginPath() {
-    this.shapes.push('path');
-  }
-  roundRect() {
-    this.shapes.push('round-rect');
-  }
-  fill() {
-    this.shapes.push('fill');
-  }
-  stroke() {
-    this.shapes.push('stroke');
-  }
-  fillText(text: string, x: number) {
-    this.texts.push({ text, x, font: this.font, align: this.textAlign });
-  }
-  measureText(text: string): TextMetrics {
-    const size = Number(/(\d+)px/.exec(this.font)?.[1] ?? '10');
-    return { width: text.length * size } as TextMetrics;
-  }
-}
-
-const THEME: ShareTheme = {
-  palette: {
-    background: 'bg',
-    foreground: 'fg',
-    muted: 'muted',
-    border: 'border',
-    primary: 'primary',
-    track: 'track',
-    cell: { wood: 'c1', fire: 'c2', earth: 'c3', metal: 'c4', water: 'c5' },
-    bar: { wood: 'b1', fire: 'b2', earth: 'b3', metal: 'b4', water: 'b5' },
-  },
-  fonts: { sans: 'sans-test', hanja: 'hanja-test' },
-};
 
 const SAMPLE: BirthInput = {
   date: { calendar: 'solar', year: 1990, month: 5, day: 15 },
@@ -92,17 +31,9 @@ function draw(input: BirthInput, includeBirth: boolean) {
   const height = drawShareCard(
     canvas,
     shareCardOf(input, result, analysis, { includeBirth }),
-    THEME,
+    TEST_THEME,
   );
   return { canvas, height, all: canvas.texts.map((item) => item.text).join('\n') };
-}
-
-/** 글줄의 오른쪽 끝 (정렬 기준에 따라) */
-function rightEdge(canvas: RecordingCanvas, item: DrawnText): number {
-  canvas.font = item.font;
-  const width = canvas.measureText(item.text).width;
-  if (item.align === 'right') return item.x;
-  return item.align === 'center' ? item.x + width / 2 : item.x + width;
 }
 
 describe('결과 이미지 그리기', () => {

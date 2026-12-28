@@ -3,6 +3,7 @@ import { getSchoolProfile } from '@yeoksul/knowledge';
 
 import { CandidateList } from '@/components/saju/boundary-notice';
 import { PillarChart } from '@/components/saju/pillar-chart';
+import type { GunghapInputs } from '@/features/gunghap/gunghap-card';
 import {
   GUNGHAP_PARTIES,
   hourUnknownNote,
@@ -14,9 +15,6 @@ import {
 } from '@/features/gunghap/gunghap-view';
 import { describeInput } from '@/features/saju/input-summary';
 import type { ViewMode } from '@/stores/view-mode-store';
-
-/** 두 사람의 입력 */
-export type GunghapInputs = Readonly<Record<GunghapParty, BirthInput>>;
 
 /** 경계 근처 출생이면 달라질 수 있는 기둥과 가능한 사주 (FR-CAL-11) */
 function PillarChangeNotice({ party, result }: { party: GunghapParty; result: CalculationResult }) {

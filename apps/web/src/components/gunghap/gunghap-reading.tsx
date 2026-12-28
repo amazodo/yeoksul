@@ -6,25 +6,19 @@ import {
   elementNotesOf,
   gunghapEvidenceOf,
   gunghapReadingOf,
+  pointTextOf,
   type GunghapResults,
 } from '@/features/gunghap/gunghap-view';
-import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
-
-/** 한 점의 문장 가운데 풀이(reading) 또는 해 볼 방법(remedy) */
-function textOf(point: GunghapPoint, role: 'reading' | 'remedy'): string {
-  const texts = point.sentences.filter((item) => item.role === role).map((item) => item.text);
-  return webfontText(texts.join(' '));
-}
 
 /** 궁합 풀이 한 점: 오행 이름, 풀이, 해 볼 방법. 전문가 모드는 카드·자료 ID (FR-GH-07) */
 function PointItem({ point, mode }: { point: GunghapPoint; mode: ViewMode }) {
   const notes = elementNotesOf(point.elements);
-  const remedy = textOf(point, 'remedy');
+  const remedy = pointTextOf(point, 'remedy');
   return (
     <li className="space-y-1.5 text-sm leading-relaxed" data-gunghap-point={point.cardIds[0]}>
       {notes.length > 0 && <p className="text-xs font-semibold">{notes.join(' · ')}</p>}
-      <p>{textOf(point, 'reading')}</p>
+      <p>{pointTextOf(point, 'reading')}</p>
       {remedy !== '' && (
         <p className="border-l-2 pl-3" data-remedy>
           <span className="font-semibold">해 볼 방법</span> {remedy}
@@ -63,7 +57,7 @@ function SectionEvidence({ section, mode }: { section: GunghapSection; mode: Vie
 /** 잘 맞는 점·맞춰 갈 점·참고할 점 가운데 한 묶음 */
 function ReadingSection({ section, mode }: { section: GunghapSection; mode: ViewMode }) {
   const id = `gunghap-${section.kind}-title`;
-  const text = section.points.map((point) => textOf(point, 'reading')).join(' ');
+  const text = section.points.map((point) => pointTextOf(point, 'reading')).join(' ');
   return (
     <section aria-labelledby={id} className="space-y-2" data-gunghap-section={section.kind}>
       <h2 id={id} className="font-semibold">

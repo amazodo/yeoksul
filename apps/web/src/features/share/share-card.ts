@@ -65,10 +65,14 @@ export interface ShareCardOptions {
 }
 
 /** 원국표 글자 → 이미지 글자 */
-function glyphOf(glyph: ChartGlyph | null): ShareGlyph | null {
-  if (glyph === null) return null;
+export function shareGlyphOf(glyph: ChartGlyph): ShareGlyph {
   const detail = `${YIN_YANG_LABELS[glyph.yinYang]} · ${elementLabel(glyph.element)}`;
   return { char: webfontText(glyph.char), korean: glyph.korean, detail, element: glyph.element };
+}
+
+/** 원국표의 한 칸. 시각을 몰라 비었으면 null */
+function glyphOf(glyph: ChartGlyph | null): ShareGlyph | null {
+  return glyph === null ? null : shareGlyphOf(glyph);
 }
 
 /** 오행 줄: '금(金)이 3글자로 가장 많고, 목(木)은 없어요' */
