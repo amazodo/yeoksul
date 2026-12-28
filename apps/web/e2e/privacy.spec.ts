@@ -386,6 +386,9 @@ test('집 살펴보기: 고른 답이 요청·주소·저장소에 없고, 나�
   await openHouse(page);
   const before = JSON.stringify(await storedState(page));
   const visited = traffic.urls.length;
+  await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
+  await page.getByLabel('태어난 해').selectOption('1984년');
+  await page.locator('[data-house-area="shape"] summary').click();
   await page.getByText('훨씬 넓어요', { exact: true }).click();
   await expect(page.locator('[data-house-point="house-yard-empty"]')).toBeVisible();
   await expect(page).toHaveURL(/\/house$/);
@@ -395,7 +398,7 @@ test('집 살펴보기: 고른 답이 요청·주소·저장소에 없고, 나�
   expect(JSON.stringify(await storedState(page))).toBe(before);
   await page.getByRole('link', { name: '첫 화면으로' }).click();
   await page.getByRole('button', { name: '집 살펴보기 시작' }).click();
-  await expect(page.getByText('아직 꼽을 점이 없어요.')).toBeVisible();
+  await expect(page.locator('[data-house-waiting]')).toBeVisible();
 });
 
 test('자미두수: 음력 생일과 명반이 요청·주소·저장소에 없다 (T14.4, FR-ZW-01)', async ({ page }) => {

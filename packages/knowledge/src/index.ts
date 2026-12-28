@@ -33,6 +33,7 @@ export type * from './schema/rows/special-structures';
 export type * from './schema/rows/ten-gods';
 export type * from './schema/rows/yongsin';
 export type * from './schema/rows/twelve-stages';
+export type * from './schema/rows/house';
 export type * from './schema/rows/ziwei';
 export type * from './schema/rule-card';
 export type * from './schema/school-profile';

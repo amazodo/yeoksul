@@ -41,6 +41,7 @@ import {
   ichingTextRowSchema,
   trigramRowSchema,
 } from './rows/iching';
+import { houseDirectionRowSchema, houseStarRowSchema } from './rows/house';
 import {
   initialSoundElementRowSchema,
   nameNumberRowSchema,
@@ -124,6 +125,8 @@ export const TABLE_ROW_SCHEMAS = {
   'ziwei-stars': ziweiStarRowSchema,
   'ziwei-year-stems': ziweiYearStemRowSchema,
   nayin: nayinRowSchema,
+  'house-directions': houseDirectionRowSchema,
+  'house-stars': houseStarRowSchema,
   'name-numbers': nameNumberRowSchema,
   'name-flows': nameFlowRowSchema,
   'name-elements': nameElementRowSchema,
@@ -189,6 +192,14 @@ export const ZIWEI_TABLE_IDS = [
 
 export type ZiweiTableId = (typeof ZIWEI_TABLE_IDS)[number];
 
+/** 집 살펴보기 표 (T15.5). 집 살펴보기 화면에서만 쓰므로 '@yeoksul/knowledge/house'의 getHouseRows로 읽는다 */
+export const HOUSE_TABLE_IDS = [
+  'house-directions',
+  'house-stars',
+] as const satisfies readonly TableId[];
+
+export type HouseTableId = (typeof HOUSE_TABLE_IDS)[number];
+
 /** 이름 풀이 표 (T11.5~T11.7). 이름 화면에서만 쓰므로 '@yeoksul/knowledge/naming'의 getNamingRows로 읽는다 */
 export const NAMING_TABLE_IDS = [
   'name-numbers',
@@ -214,11 +225,12 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'iching-tables.ts', constant: 'ICHING_TABLES', ids: ICHING_TABLE_IDS },
   { file: 'daypick-tables.ts', constant: 'DAYPICK_TABLES', ids: DAYPICK_TABLE_IDS },
   { file: 'ziwei-tables.ts', constant: 'ZIWEI_TABLES', ids: ZIWEI_TABLE_IDS },
+  { file: 'house-tables.ts', constant: 'HOUSE_TABLES', ids: HOUSE_TABLE_IDS },
   { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
 export type CoreTableId = Exclude<
   TableId,
-  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId | NamingTableId
+  JudgmentTableId | IchingTableId | DaypickTableId | ZiweiTableId | HouseTableId | NamingTableId
 >;

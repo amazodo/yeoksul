@@ -1,5 +1,5 @@
 /**
- * 집 살펴보기 화면 (T15.3, FR-HS-01~05): 물음 → 빈 점과 찬 점, 두 모드, 넣지 않은 것, 360px 넘침 없음.
+ * 집 살펴보기 화면 (T15.3·T15.5, FR-HS-01~09): 방향과 공간의 물음 → 종합 풀이, 나에게 맞는 방향, 참고, 360px 넘침 없음.
  * 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
@@ -26,36 +26,55 @@ async function pointIds(page: Page): Promise<(string | null)[]> {
     .evaluateAll((items) => items.map((item) => item.getAttribute('data-house-point')));
 }
 
-test('답을 고르면 손볼 곳과 찬 점이 나뉘어 나온다. 점수 없음, 360px 넘침 없음', async ({
+/** 접힌 칸을 모두 편다 */
+async function openAllDetails(page: Page) {
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
+}
+
+test('방향과 공간을 고르면 점수, 든든한 점, 먼저 할 일, 방향 풀이가 나온다. 360px 넘침 없음', async ({
   page,
 }) => {
   await openHouse(page);
   await expect(page).toHaveTitle('집 살펴보기 — 코도사');
   await expect(page).toHaveURL(/\/house$/);
-  await expect(page.getByText('아직 꼽을 점이 없어요.')).toBeVisible();
-  await page.getByText('넓어서 남아요', { exact: true }).click();
-  await page.getByText('온전해요', { exact: true }).click();
-  expect(await pointIds(page)).toEqual([
-    'house-size-empty',
-    'house-wall-full',
-    'house-note-repair',
-    'house-note-person',
-  ]);
-  await expect(page.locator('[data-remedy]')).toHaveCount(1);
-  await switchMode(page, '전문가 모드');
-  await expect(page.locator('[data-house-point="house-size-empty"]')).toContainText('宅大人少');
-  await page.evaluate(() => {
-    for (const details of document.querySelectorAll('details')) details.open = true;
-  });
-  expect(await page.locator('main').innerText()).not.toMatch(/\d+\s?점|\d+%/);
+  await expect(page.locator('[data-house-waiting]')).toBeVisible();
+  await page.getByLabel('거실의 큰 창이 보는 쪽').selectOption('남쪽');
+  await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
+  await page.getByLabel('안방(잠자는 방)이 있는 쪽').selectOption('남동쪽');
+  await page.locator('[data-house-area="entrance"] summary').click();
+  await page.getByText('큰 거울', { exact: true }).click();
+  await expect(page.locator('[data-fortune-score]')).toContainText(/\d+점/);
+  await expect(page.locator('[data-house-summary="good"]')).toContainText('남향이에요');
+  await expect(page.locator('[data-house-summary="todo"]')).toContainText('거울을');
+  expect(await pointIds(page)).toContain('house-view-mirror');
+  await openAllDetails(page);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 
-test('결과 화면에서도 가고, 바로 열어도 보인다', async ({ page }) => {
+test('태어난 해를 고르면 나에게 맞는 네 방향이 나오고, 근거는 참고에만 있다', async ({ page }) => {
+  await openHouse(page);
+  await page.getByLabel('태어난 해').selectOption('1984년');
+  await page.getByText('남', { exact: true }).click();
+  const person = page.locator('[data-house-person]');
+  await expect(person.getByRole('listitem')).toHaveCount(4);
+  await expect(person.getByRole('listitem').first()).toContainText('북서쪽');
+  await page.locator('[data-house-area="shape"] summary').click();
+  await page.getByText('넓어서 남아요', { exact: true }).click();
+  await switchMode(page, '전문가 모드');
+  await page.locator('[data-reference] summary').click();
+  await expect(page.locator('[data-house-point="house-size-empty"]')).not.toContainText('宅大人少');
+  await expect(page.locator('[data-evidence-card="house-size-empty"]')).toContainText('宅大人少');
+});
+
+test('결과 화면에서 가면 태어난 해가 채워져 있고, 바로 열어도 보인다', async ({ page }) => {
   await openResult(page);
   await page.getByRole('button', { name: '집 살펴보기 시작' }).click();
   await expect(page.getByRole('link', { name: '내 사주로 돌아가기' })).toBeVisible();
+  await expect(page.locator('[data-house-person]')).toBeVisible();
   await page.goto('/house');
-  await expect(page.locator('[data-house-question]')).toHaveCount(5);
+  await expect(page.locator('[data-house-area]')).toHaveCount(6);
+  await expect(page.locator('[data-house-person]')).toHaveCount(0);
   await expect(page.getByRole('link', { name: '첫 화면으로' })).toBeVisible();
 });

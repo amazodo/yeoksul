@@ -402,6 +402,12 @@ test('집 살펴보기 화면: 대비·구조·320px 넘침 위반 0건 (고르�
   await page.setViewportSize({ width: 320, height: 800 });
   await openHouse(page);
   const before = await problemsOf(page);
+  await page.getByLabel('거실의 큰 창이 보는 쪽').selectOption('남쪽');
+  await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
+  await page.getByLabel('태어난 해').selectOption('1984년');
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
   await page.getByText('불편해요', { exact: true }).click();
   await page.getByText('온전해요', { exact: true }).click();
   await page.evaluate(() => {

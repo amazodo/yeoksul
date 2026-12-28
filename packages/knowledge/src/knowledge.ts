@@ -4,6 +4,7 @@ import { EXPRESSION_POLICIES } from './generated/expression-policy';
 import { GLOSSARIES } from './generated/glossaries';
 import { GUNGHAP_CARDS } from './generated/gunghap-cards';
 import { HOUSE_CARDS } from './generated/house-cards';
+import { HOUSE_TABLES } from './generated/house-tables';
 import { ICHING_CARDS } from './generated/iching-cards';
 import { ICHING_TABLES } from './generated/iching-tables';
 import { KNOWLEDGE_JUDGMENTS } from './generated/judgments';
@@ -39,6 +40,7 @@ export const KNOWLEDGE: KnowledgeBundle = {
     ...ICHING_TABLES,
     ...DAYPICK_TABLES,
     ...ZIWEI_TABLES,
+    ...HOUSE_TABLES,
     ...NAMING_TABLES,
   ],
 };

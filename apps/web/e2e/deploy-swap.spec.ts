@@ -161,7 +161,7 @@ test('결과를 보는 도중 새 배포: 궁합·이름·자미두수·주역·
   await page.goBack();
   await expectResultKept(page);
   await page.getByRole('button', { name: '집 살펴보기 시작' }).click();
-  await expect(page.locator('[data-house-question]')).toHaveCount(5);
+  await expect(page.locator('[data-house-area]')).toHaveCount(6);
   await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
 });
 

@@ -77,7 +77,7 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     titleId: 'house-title',
     title: HOUSE_TITLE,
     description:
-      '옛 풍수 책이 집의 빈 점과 찬 점으로 꼽은 것을 우리 집에 대 보고 손볼 곳을 찾아요. 방향과 생년월일은 묻지 않아요.',
+      '집과 현관, 안방의 방향부터 빛과 바람까지 풍수의 눈으로 살펴보고 먼저 손볼 곳을 알려 드려요. 태어난 해를 넣으면 나에게 맞는 방향도 봐요.',
     buttonLabel: '집 살펴보기 시작',
     path: HOUSE_PATH,
     load: loadHouseScreen,
