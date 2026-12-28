@@ -1,6 +1,8 @@
 import type { Cast, IchingFocus, IchingPoint, IchingReading } from '@yeoksul/engine';
 import type { HexagramRow } from '@yeoksul/knowledge';
 
+import { Remedy } from '@/components/fortune/remedy';
+import { ScreenSection } from '@/components/layout/screen-section';
 import { ReferenceSection } from '@/components/fortune/reference-section';
 import { ScoreBox } from '@/components/fortune/score-box';
 import {
@@ -26,11 +28,7 @@ function PointText({ point }: { point: IchingPoint }) {
   return (
     <div className="space-y-1.5" data-iching-point={point.cardId}>
       <p>{point.text}</p>
-      {point.remedy !== null && (
-        <p className="border-l-2 pl-3" data-remedy>
-          <span className="font-semibold">해 볼 일</span> {point.remedy}
-        </p>
-      )}
+      {point.remedy !== null && <Remedy text={point.remedy} />}
     </div>
   );
 }
@@ -39,15 +37,15 @@ function PointText({ point }: { point: IchingPoint }) {
 function HexagramHeader(props: { row: HexagramRow; lines: readonly FigureLine[]; note: string }) {
   const title = hexagramTitle(props.row);
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <HexagramFigure lines={props.lines} name={title} />
       <div className="min-w-0">
-        <p className="font-semibold" data-hexagram-title>
+        <p className="text-xl font-semibold" data-hexagram-title>
           {title}
         </p>
-        <p className="text-xs text-muted-foreground">{props.note}</p>
+        <p className="text-sm text-muted-foreground">{props.note}</p>
         {props.lines.some((line) => line.changing) && (
-          <p className="text-xs text-muted-foreground">점이 찍힌 줄이 변하는 자리예요</p>
+          <p className="text-sm text-muted-foreground">속이 빈 줄이 변하는 자리예요</p>
         )}
       </div>
     </div>
@@ -64,29 +62,25 @@ function HexagramSection(props: {
   points: readonly IchingPoint[];
 }) {
   return (
-    <section aria-labelledby={props.titleId} className="space-y-3 text-sm leading-relaxed">
-      <h2 id={props.titleId} className="text-base font-semibold">
-        {props.heading}
-      </h2>
-      <HexagramHeader row={props.row} lines={props.lines} note={props.note} />
-      {props.points.map((point) => (
-        <PointText key={point.cardId} point={point} />
-      ))}
-    </section>
+    <ScreenSection titleId={props.titleId} title={props.heading}>
+      <div className="space-y-4">
+        <HexagramHeader row={props.row} lines={props.lines} note={props.note} />
+        {props.points.map((point) => (
+          <PointText key={point.cardId} point={point} />
+        ))}
+      </div>
+    </ScreenSection>
   );
 }
 
 /** 이번에 읽을 글의 풀이 (FR-IC-07). 원문과 길흉의 말은 참고에 적는다 */
 function ReadingTexts({ texts }: { texts: readonly ReadingTextView[] }) {
   return (
-    <section aria-labelledby="iching-texts-title" className="space-y-3 text-sm leading-relaxed">
-      <h2 id="iching-texts-title" className="text-base font-semibold">
-        이번에 읽을 글
-      </h2>
-      <ul className="space-y-3">
+    <ScreenSection titleId="iching-texts-title" title="이번에 읽을 글">
+      <ul className="space-y-5">
         {texts.map(({ id, label, isMain, easy }) => (
           <li key={id} className="space-y-1" data-reading-text={id}>
-            <p className="text-xs font-semibold">
+            <p className="text-sm font-semibold text-primary">
               {label}
               {isMain && ' (주로 읽어요)'}
             </p>
@@ -94,21 +88,20 @@ function ReadingTexts({ texts }: { texts: readonly ReadingTextView[] }) {
           </li>
         ))}
       </ul>
-    </section>
+    </ScreenSection>
   );
 }
 
 /** 읽는 법과 변하는 자리 */
 function ChangesSection(props: { method: readonly IchingPoint[]; lines: readonly IchingPoint[] }) {
   return (
-    <section aria-labelledby="iching-changes-title" className="space-y-3 text-sm leading-relaxed">
-      <h2 id="iching-changes-title" className="text-base font-semibold">
-        변하는 자리
-      </h2>
-      {[...props.method, ...props.lines].map((point) => (
-        <PointText key={point.cardId} point={point} />
-      ))}
-    </section>
+    <ScreenSection titleId="iching-changes-title" title="변하는 자리">
+      <div className="space-y-4">
+        {[...props.method, ...props.lines].map((point) => (
+          <PointText key={point.cardId} point={point} />
+        ))}
+      </div>
+    </ScreenSection>
   );
 }
 
@@ -138,7 +131,7 @@ export function IchingResult({ cast }: { cast: Cast }) {
   const reading = ichingReadingOf(cast);
   const { result, texts } = ichingScoreOf(cast);
   return (
-    <div className="space-y-6" data-iching-result>
+    <div className="space-y-9 md:space-y-14" data-iching-result>
       <ScoreBox titleId="iching-score-title" title="이번 점의 점수" result={result} />
       <CastHexagram which="original" cast={cast} reading={reading} />
       <ChangesSection method={reading.method} lines={reading.lines} />

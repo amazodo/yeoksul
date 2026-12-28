@@ -17,9 +17,10 @@ export function TossButtons(props: { throws: Throws; onChange: (throws: Throws) 
   const next = throws.indexOf(null);
   if (next === -1) return null;
   return (
-    <div className="flex flex-col gap-2 sm:flex-row">
+    <div className="flex flex-col gap-2">
       <Button
         type="button"
+        size="lg"
         onClick={() => {
           onChange(throws.map((heads, index) => (index === next ? tossCoins() : heads)));
         }}
@@ -50,7 +51,7 @@ export function ManualThrows(props: { throws: Throws; onChange: (throws: Throws)
   const { throws, onChange } = props;
   return (
     <div className="space-y-2">
-      <p className="text-sm leading-relaxed">
+      <p className="text-sm leading-relaxed text-muted-foreground">
         동전 세 개를 여섯 번 던지고, 던진 차례대로 앞면(숫자가 아닌 그림 쪽)이 몇 개 나왔는지
         고르세요.
       </p>

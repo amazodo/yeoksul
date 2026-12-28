@@ -2,9 +2,11 @@
 
 import type { CalculationResult } from '@yeoksul/engine';
 import { DEFAULT_SOUND_ELEMENT_VARIANT, type SoundElementVariant } from '@yeoksul/knowledge';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
+import { SoundPlate } from '@/components/home/service-plates';
+import { BandStage, ScreenBand, ScreenBody } from '@/components/layout/screen-band';
 import { BackToResult } from '@/components/layout/back-to-result';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { AppliedSettingsLine } from '@/components/saju/applied-settings-line';
@@ -41,32 +43,31 @@ function NamingHeader({ results }: { results: PersonResults }) {
   const mode = useViewModeStore((state) => state.mode);
   const result = results.owner ?? results.father ?? results.mother;
   return (
-    <header className="space-y-2">
-      <ScreenHeading>{NAMING_TITLE}</ScreenHeading>
-      <p className="text-sm leading-relaxed">{NAMING_CAUTION}</p>
-      <p className="text-xs text-muted-foreground">
+    <ScreenBand title={<ScreenHeading>{NAMING_TITLE}</ScreenHeading>}>
+      <p>{NAMING_CAUTION}</p>
+      <p className="text-xs">
         이름과 사주는 이 기기에서만 봐요. 서버로 보내거나 저장하지 않아요. 이름은 화면을 나가면,
         사주는 새로 고치면 지워져요.
       </p>
       {result === null ? (
-        <p className="text-xs text-muted-foreground" data-no-saju>
+        <p className="text-xs" data-no-saju>
           {NO_SAJU_NOTE}
         </p>
       ) : (
         <AppliedSettingsLine options={result.options} mode={mode} />
       )}
-    </header>
+    </ScreenBand>
   );
 }
 
-/** 소리의 오행을 보는 방식 고르기 (FR-NM-02) */
+/** 소리의 오행을 보는 방식 고르기 (FR-NM-02). 고른 방식으로 다섯 소리의 오행을 바로 보인다 (T16.3) */
 function MethodPicker(props: {
   value: SoundElementVariant;
   onChange: (value: SoundElementVariant) => void;
 }) {
   return (
-    <div className="space-y-1.5">
-      <p className="text-xs font-semibold">소리의 오행을 보는 방식</p>
+    <div className="space-y-2.5">
+      <p className="text-sm font-semibold">소리의 오행을 보는 방식</p>
       <SettingChoices
         name="naming-method"
         label="소리의 오행을 보는 방식"
@@ -74,12 +75,14 @@ function MethodPicker(props: {
         value={props.value}
         onChange={props.onChange}
       />
+      <SoundPlate variant={props.value} compact />
     </div>
   );
 }
 
 /** 이름 입력과 결과. 넣은 사람의 사주와 이름만 함께 본다 */
-function NamingBody({ onEditPerson }: { onEditPerson: (role: PersonRole) => void }) {
+function NamingBody(props: { onEditPerson: (role: PersonRole) => void; back: ReactNode }) {
+  const { onEditPerson, back } = props;
   const results = usePersonResults();
   const [method, setMethod] = useState<SoundElementVariant>(DEFAULT_SOUND_ELEMENT_VARIANT);
   const [state, setState] = useState<NamingState | null>(null);
@@ -89,16 +92,22 @@ function NamingBody({ onEditPerson }: { onEditPerson: (role: PersonRole) => void
   return (
     <>
       <NamingHeader results={results} />
-      <NameForm entry={state?.entry ?? null} onSubmit={read} onEditPerson={onEditPerson} />
-      <MethodPicker value={method} onChange={setMethod} />
-      {state !== null && (
-        <NameResult
-          state={state}
-          people={namePeopleOf(results, state.entry, method)}
-          method={method}
-          onChange={setState}
-        />
-      )}
+      <BandStage>
+        <NameForm entry={state?.entry ?? null} onSubmit={read} onEditPerson={onEditPerson}>
+          <MethodPicker value={method} onChange={setMethod} />
+        </NameForm>
+      </BandStage>
+      <ScreenBody>
+        {state !== null && (
+          <NameResult
+            state={state}
+            people={namePeopleOf(results, state.entry, method)}
+            method={method}
+            onChange={setState}
+          />
+        )}
+        {back}
+      </ScreenBody>
     </>
   );
 }
@@ -120,9 +129,11 @@ export function NamingScreen() {
   return (
     <>
       {editing !== null && <PersonForm role={editing} onDone={finishEditing} />}
-      <div className="space-y-6" hidden={editing !== null}>
-        <NamingBody onEditPerson={setEditing} />
-        {viewedEntry === null ? <BackToForm label="첫 화면으로" /> : <BackToResult />}
+      <div hidden={editing !== null}>
+        <NamingBody
+          onEditPerson={setEditing}
+          back={viewedEntry === null ? <BackToForm label="첫 화면으로" /> : <BackToResult />}
+        />
       </div>
     </>
   );

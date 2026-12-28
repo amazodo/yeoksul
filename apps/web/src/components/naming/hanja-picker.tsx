@@ -1,3 +1,4 @@
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import { NativeSelect } from '@/components/birth-form/native-select';
 import { Label } from '@/components/ui/label';
 import {
@@ -57,11 +58,11 @@ export function HanjaPicker(props: {
 }) {
   const { name, choice, onChange } = props;
   return (
-    <section aria-labelledby="name-hanja-title" className="space-y-2" data-hanja-picker>
-      <h2 id="name-hanja-title" className="font-semibold">
+    <section aria-labelledby="name-hanja-title" className="space-y-3" data-hanja-picker>
+      <h2 id="name-hanja-title" className={PAGE_TITLE_CLASS}>
         한자 (있으면)
       </h2>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {Array.from(name, (reading, index) => (
           <LetterSelect
             // 같은 글자가 두 번 나올 수 있어 자리로 구분한다

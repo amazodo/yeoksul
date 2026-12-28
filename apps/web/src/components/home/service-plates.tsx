@@ -1,9 +1,10 @@
-import { STEMS, getTableRows } from '@yeoksul/knowledge';
+import { STEMS, getTableRows, type SoundElementVariant } from '@yeoksul/knowledge';
 import type { ReactNode } from 'react';
 
 import { marksOf } from '@/features/home/ganji-dial';
 import { HEXAGRAM_GRID_SIZE, hexagramGridPath } from '@/features/home/hexagram-grid';
 import { elementLabel } from '@/features/saju/labels';
+import { cn } from '@/lib/utils';
 
 /** 그림판의 크기 (메뉴 칸마다 같다) */
 const PLATE_CLASS = 'size-24 shrink-0 text-primary sm:size-28';
@@ -30,13 +31,17 @@ function Plate({ children }: { children: ReactNode }) {
 /** 훈민정음 해례본에서 다섯 소리를 대표하는 글자 */
 const SOUND_LETTERS = ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ', 'ㅇ'] as const;
 
-/** 작명: 다섯 소리의 첫 글자와 그 오행 (해례본 배속, T11.1) */
-export function SoundPlate() {
-  const rows = getTableRows('initial-sound-elements', 'haerye');
+/** 작명: 다섯 소리의 첫 글자와 그 오행 (따로 고르지 않으면 해례본 배속, T11.1). compact면 놓인 자리의 너비를 따른다 */
+export function SoundPlate(props: { variant?: SoundElementVariant; compact?: boolean }) {
+  const { variant = 'haerye', compact = false } = props;
+  const rows = getTableRows('initial-sound-elements', variant);
   return (
     <ul
       aria-label="첫소리와 오행"
-      className="grid w-full grid-cols-5 border-y-2 border-primary text-center lg:w-[23rem] lg:shrink-0"
+      className={cn(
+        'grid w-full grid-cols-5 border-y-2 border-primary text-center',
+        !compact && 'lg:w-[23rem] lg:shrink-0',
+      )}
     >
       {SOUND_LETTERS.map((letter) => {
         const element = rows.find((row) => row.initial === letter)?.element;

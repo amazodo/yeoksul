@@ -1,61 +1,10 @@
-import type { NameComparison, NameSound } from '@yeoksul/engine';
-import { Fragment } from 'react';
-
+import { Remedy } from '@/components/fortune/remedy';
 import { ScoreBox } from '@/components/fortune/score-box';
-import { ELEMENT_CELL_CLASS } from '@/components/saju/element-style';
 import { HANJA_HINT, NAME_SUMMARIES, type NameReport } from '@/features/naming/name-report';
-import { RELATION_WORDS } from '@/features/naming/naming-view';
 import type { PeopleReport } from '@/features/naming/people-report';
-import { elementLabel } from '@/features/saju/labels';
-import { cn } from '@/lib/utils';
 
 import { PeopleReading } from './people-reading';
 import { ReportBlock } from './report-block';
-
-/** 글자 하나의 첫소리와 오행 */
-function SoundCell({ sound }: { sound: NameSound }) {
-  return (
-    <span
-      className={cn(
-        'flex min-w-14 flex-col items-center rounded-md px-2 py-1.5',
-        ELEMENT_CELL_CLASS[sound.element],
-      )}
-      data-sound={sound.element}
-    >
-      <span className="text-2xl leading-tight font-semibold">{sound.syllable}</span>
-      <span className="text-xs">첫소리 {sound.initial}</span>
-      <span className="text-xs">{elementLabel(sound.element)}</span>
-    </span>
-  );
-}
-
-/** 글자마다의 오행과 이웃한 소리의 사이 (FR-NM-01·03) */
-function NameSounds({ comparison }: { comparison: NameComparison }) {
-  const { sounds, relations } = comparison;
-  return (
-    <section aria-labelledby="name-sounds-title" className="space-y-2">
-      <h2 id="name-sounds-title" className="text-base font-semibold">
-        소리와 오행
-      </h2>
-      <p className="flex flex-wrap items-center gap-2" data-name-sounds>
-        {sounds.map((sound, index) => {
-          const relation = relations[index - 1];
-          return (
-            // 같은 글자가 두 번 나올 수 있어 자리로 구분한다
-            <Fragment key={`${String(index)}-${sound.syllable}`}>
-              {relation !== undefined && (
-                <span className="w-9 text-center text-xs leading-snug break-keep text-muted-foreground">
-                  {RELATION_WORDS[relation]}
-                </span>
-              )}
-              <SoundCell sound={sound} />
-            </Fragment>
-          );
-        })}
-      </p>
-    </section>
-  );
-}
 
 /** 이웃한 글자마다의 울림 */
 function FlowBlock({ report }: { report: NameReport }) {
@@ -71,11 +20,7 @@ function FlowBlock({ report }: { report: NameReport }) {
           </li>
         ))}
       </ul>
-      {report.flowTip !== null && (
-        <p className="border-l-2 pl-3" data-remedy>
-          <span className="font-semibold">해 볼 일</span> {report.flowTip}
-        </p>
-      )}
+      {report.flowTip !== null && <Remedy text={report.flowTip} />}
     </ReportBlock>
   );
 }
@@ -106,20 +51,20 @@ function PeriodBlock({ report }: { report: NameReport }) {
 export function NameReportView({ report, people }: { report: NameReport; people: PeopleReport }) {
   const { result } = report.evaluation;
   return (
-    <div className="space-y-5 text-sm leading-relaxed" data-name-report>
+    <div className="space-y-9 leading-relaxed md:space-y-14" data-name-report>
       <ScoreBox
         titleId="name-score-title"
-        title={report.title}
+        title="이름의 점수"
+        subject={report.title}
         result={result}
         note={NAME_SUMMARIES[result.grade]}
       />
       <PeopleReading report={people} hasName />
-      <NameSounds comparison={report.evaluation.comparison} />
       <ReportBlock id="impression" title="첫인상">
         <p>{report.impression}</p>
       </ReportBlock>
       {report.meaning === null ? (
-        <p className="rounded-md border p-4">{HANJA_HINT}</p>
+        <p className="border-t border-primary/30 pt-5 text-muted-foreground">{HANJA_HINT}</p>
       ) : (
         <ReportBlock id="meaning" title="이름의 뜻">
           <p>{report.meaning}</p>

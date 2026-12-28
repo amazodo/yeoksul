@@ -1,4 +1,5 @@
 import { OtherBirthForm, type SexRule } from '@/components/birth-form/other-birth-form';
+import { ScreenBand } from '@/components/layout/screen-band';
 import { ScreenHeading } from '@/components/layout/screen-heading';
 import { PARENT_SEX, PERSON_LABELS, type PersonRole } from '@/features/naming/people';
 import { useNamingPeople, useNamingPeopleStore } from '@/stores/naming-people-store';
@@ -19,16 +20,21 @@ function sexRuleOf(role: PersonRole): SexRule {
   return role === 'owner' ? { requiredMessage: SEX_REQUIRED } : { fixed: PARENT_SEX[role] };
 }
 
-/** 머리말과 개인정보 안내 */
-function PersonHeader({ role }: { role: PersonRole }) {
+/** 화면 머리 */
+function PersonBand({ role }: { role: PersonRole }) {
   return (
-    <header className="space-y-3">
-      <ScreenHeading>{PERSON_LABELS[role]}의 사주 넣기</ScreenHeading>
-      <p className="text-sm leading-relaxed text-muted-foreground">{PERSON_GUIDES[role]}</p>
-      <p className="rounded-lg border border-notice-border bg-notice p-3 text-sm leading-relaxed">
-        넣은 값은 이 기기에서만 계산하고, 서버로 보내거나 저장하지 않아요. 새로 고치면 지워져요.
-      </p>
-    </header>
+    <ScreenBand title={<ScreenHeading>{PERSON_LABELS[role]}의 사주 넣기</ScreenHeading>}>
+      <p>{PERSON_GUIDES[role]}</p>
+    </ScreenBand>
+  );
+}
+
+/** 개인정보 안내 */
+function PrivacyNote() {
+  return (
+    <p className="rounded-lg border border-notice-border bg-notice p-3 text-sm leading-relaxed">
+      넣은 값은 이 기기에서만 계산하고, 서버로 보내거나 저장하지 않아요. 새로 고치면 지워져요.
+    </p>
   );
 }
 
@@ -43,13 +49,14 @@ export function PersonForm({ role, onDone }: { role: PersonRole; onDone: () => v
       submitLabel="이 사주로 함께 보기"
       sexRule={sexRuleOf(role)}
       entry={record?.entry ?? null}
+      band={<PersonBand role={role} />}
       cancel={{ label: cancelLabel, onCancel: onDone }}
       onSubmit={(entry) => {
         setPerson(role, entry);
         onDone();
       }}
     >
-      <PersonHeader role={role} />
+      <PrivacyNote />
     </OtherBirthForm>
   );
 }

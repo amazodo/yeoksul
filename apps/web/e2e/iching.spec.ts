@@ -94,3 +94,21 @@ test('내 사주를 본 뒤에도 열리고, 돌아가면 내 사주가 그대�
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
   await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
 });
+
+test('던질 때마다 동전 세 닢이 나오고 괘가 아래부터 한 줄씩 쌓인다. 다시 던지면 비운다 (T16.3)', async ({
+  page,
+}) => {
+  await openIching(page);
+  await expect(page.getByRole('img', { name: '아직 비어 있는 여섯 줄' })).toBeVisible();
+  await page.getByRole('button', { name: '동전 세 개 던지기 (1/6)' }).click();
+  const progress = page.locator('[data-cast-progress]');
+  await expect(progress).toHaveAttribute('data-cast-progress', '1');
+  await expect(page.getByText(/^(앞|뒤)$/)).toHaveCount(3);
+  await expect(page.getByRole('img', { name: /^아래부터 쌓인 줄: [^/]+$/ })).toBeVisible();
+  await page.getByRole('button', { name: '남은 것 한꺼번에 던지기' }).click();
+  await expect(progress).toHaveAttribute('data-cast-progress', '6');
+  const title = await page.locator('[data-hexagram-title]').first().innerText();
+  await expect(progress).toContainText(title);
+  await page.getByRole('button', { name: '새 물음으로 다시 던지기' }).click();
+  await expect(progress).toHaveAttribute('data-cast-progress', '0');
+});

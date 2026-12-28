@@ -8,12 +8,13 @@ import type { HanjaChoice } from '@/features/naming/name-letters';
 import { nameReportOf, namingReferenceOf } from '@/features/naming/name-report';
 import { suggestionOf } from '@/features/naming/naming-view';
 import { orderTextOf } from '@/features/naming/people';
-import { peopleReportOf } from '@/features/naming/people-report';
+import { peopleReportOf, type PeopleReport } from '@/features/naming/people-report';
 import type { NameInput } from '@/features/naming/schema';
 import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { HanjaPicker } from './hanja-picker';
 import { NameCandidates, type CandidateFilter } from './name-candidates';
+import { NamePlate } from './name-plate';
 import { NameReportView } from './name-reading';
 import { PeopleReading } from './people-reading';
 import { SoundSuggestions } from './sound-suggestions';
@@ -64,28 +65,48 @@ function CandidateArea({ state, people, method, onChange }: NameResultProps) {
   );
 }
 
-/** 한자와 종합 풀이. 이름을 읽거나 후보를 고르면 여기로 초점을 옮긴다 */
-function NameTop({ state, people, method, onChange }: NameResultProps) {
-  const topRef = useRef<HTMLDivElement>(null);
-  const { entry, choice, turn } = state;
+/** 이름이 아직 없을 때: 함께 볼 사람만의 풀이 */
+function PeopleOnly({ report }: { report: PeopleReport }) {
+  return (
+    <div className="space-y-9 leading-relaxed md:space-y-14" data-name-people-only>
+      <PeopleReading report={report} hasName={false} />
+    </div>
+  );
+}
+
+/** 이름을 읽을 때마다 결과의 맨 위로 초점을 옮긴다 */
+function useFocusOnTurn(turn: number) {
+  const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    topRef.current?.focus();
+    ref.current?.focus();
   }, [turn]);
+  return ref;
+}
+
+/** 이름 판, 한자, 종합 풀이. 이름을 읽거나 후보를 고르면 여기로 초점을 옮긴다 */
+function NameTop({ state, people, method, onChange }: NameResultProps) {
+  const { entry, choice, turn } = state;
+  const topRef = useFocusOnTurn(turn);
+  const onChoice = (next: HanjaChoice) => {
+    onChange({ ...state, choice: next });
+  };
   const report = nameReportOf(entry, choice, people, method);
   const peopleReport = peopleReportOf(people, report?.evaluation ?? null, entry.givenName);
   return (
-    <div ref={topRef} tabIndex={-1} className="space-y-5 outline-none" data-name-top>
+    <div
+      ref={topRef}
+      tabIndex={-1}
+      className="scroll-mt-20 space-y-8 outline-none md:space-y-12"
+      data-name-top
+    >
+      {report !== null && <NamePlate comparison={report.evaluation.comparison} choice={choice} />}
       <HanjaPicker
         name={`${entry.surname}${entry.givenName}`}
         choice={choice}
-        onChange={(next) => {
-          onChange({ ...state, choice: next });
-        }}
+        onChange={onChoice}
       />
       {report === null ? (
-        <div className="space-y-5 text-sm leading-relaxed" data-name-people-only>
-          <PeopleReading report={peopleReport} hasName={false} />
-        </div>
+        <PeopleOnly report={peopleReport} />
       ) : (
         <NameReportView report={report} people={peopleReport} />
       )}
@@ -100,7 +121,7 @@ export function NameResult(props: NameResultProps) {
   const report = nameReportOf(state.entry, state.choice, people, method);
   const suggestion = suggestionOf(state.entry, people.owner, method);
   return (
-    <div className="space-y-7" data-name-result>
+    <div className="space-y-9 md:space-y-14" data-name-result>
       <NameTop {...props} />
       <CandidateArea {...props} />
       {suggestion !== null && <SoundSuggestions suggestion={suggestion} />}

@@ -1,6 +1,7 @@
 import type { NameTrait, NameWho } from '@yeoksul/knowledge';
 import { useState } from 'react';
 
+import { ScreenSection } from '@/components/layout/screen-section';
 import { SettingChoices } from '@/components/saju/settings-choices';
 import { Button } from '@/components/ui/button';
 import { GRADE_LABELS } from '@/features/fortune/fortune-view';
@@ -26,10 +27,10 @@ function CandidateTitle({ surname, candidate }: { surname: string; candidate: Ca
   return (
     <p className="flex flex-wrap items-baseline justify-between gap-x-2">
       <span>
-        <span className="text-base font-semibold">{`${surname}${name}`}</span>{' '}
-        <span className="text-muted-foreground">{shownHanja}</span>
+        <span className="font-hanja text-2xl text-primary">{`${surname}${name}`}</span>{' '}
+        <span className="font-hanja text-lg text-muted-foreground">{shownHanja}</span>
       </span>
-      <span className="font-semibold">
+      <span className="font-display text-lg font-bold text-primary">
         {result.score}점 {GRADE_LABELS[result.grade]}
       </span>
     </p>
@@ -39,11 +40,11 @@ function CandidateTitle({ surname, candidate }: { surname: string; candidate: Ca
 /** 이름 후보 하나 */
 function CandidateItem({ surname, candidate, onPick }: PickProps & { candidate: CandidateView }) {
   return (
-    <li className="space-y-1 py-3" data-candidate={candidate.name}>
+    <li className="space-y-1.5 border-t py-5" data-candidate={candidate.name}>
       <CandidateTitle surname={surname} candidate={candidate} />
       <p>{candidate.wish}</p>
       {candidate.carries !== null && <p data-carries>{candidate.carries}</p>}
-      <p className="text-xs text-muted-foreground">{candidate.meaning}</p>
+      <p className="text-sm text-muted-foreground">{candidate.meaning}</p>
       <Button
         type="button"
         variant="outline"
@@ -67,7 +68,7 @@ function CandidateList(props: PickProps & { candidates: readonly CandidateView[]
   const hidden = candidates.length - shown.length;
   return (
     <>
-      <ul className="divide-y">
+      <ul className="grid gap-x-12 border-b lg:grid-cols-2">
         {shown.map((candidate) => (
           <CandidateItem
             key={`${candidate.name}${candidate.hanja}`}
@@ -134,19 +135,19 @@ export function NameCandidates(
   const { filter, onFilter, orderText, ...list } = props;
   const lead = TRAIT_CHOICES.find((item) => item.value === filter.trait)?.text ?? '';
   return (
-    <section
-      aria-labelledby="name-candidates-title"
-      className="space-y-3 text-sm leading-relaxed"
+    <ScreenSection
+      titleId="name-candidates-title"
+      title="바람을 담은 이름 추천"
+      wide
       data-name-candidates={filter.trait}
     >
-      <h2 id="name-candidates-title" className="text-base font-semibold">
-        바람을 담은 이름 추천
-      </h2>
-      <CandidateFilters filter={filter} onFilter={onFilter} />
-      <p>
-        {lead}이에요. {orderText}
-      </p>
-      <CandidateList key={`${filter.trait}-${filter.who}`} {...list} />
-    </section>
+      <div className="space-y-4">
+        <CandidateFilters filter={filter} onFilter={onFilter} />
+        <p className="max-w-2xl">
+          {lead}이에요. {orderText}
+        </p>
+        <CandidateList key={`${filter.trait}-${filter.who}`} {...list} />
+      </div>
+    </ScreenSection>
   );
 }

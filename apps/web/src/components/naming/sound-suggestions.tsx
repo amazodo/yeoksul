@@ -1,3 +1,5 @@
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
+import { cn } from '@/lib/utils';
 import type { ElementSounds, SoundSuggestion } from '@/features/naming/naming-view';
 
 /** 필요한 기운을 어떻게 골랐는지 한 줄 */
@@ -14,7 +16,7 @@ function leadOf({ hasOwner, needed, provisional }: SoundSuggestion): string {
 function ElementSoundList({ item }: { item: ElementSounds }) {
   return (
     <li data-suggested={item.element}>
-      <p className="text-xs font-semibold">{item.label}</p>
+      <p className="text-sm font-semibold">{item.label}</p>
       <ul>
         {item.sounds.map((sound) => (
           <li key={sound.initial}>
@@ -31,7 +33,7 @@ function SoundOrders({ suggestion }: { suggestion: SoundSuggestion }) {
   if (suggestion.orders.length === 0) return null;
   return (
     <div className="space-y-1">
-      <h3 className="text-xs font-semibold">두 글자 이름의 소리 차례</h3>
+      <h3 className="text-sm font-semibold">두 글자 이름의 소리 차례</h3>
       <p>성 {suggestion.surname} 다음에 이렇게 놓으면 이웃한 소리가 부딪치지 않아요.</p>
       <ul className="list-disc pl-5" data-sound-orders>
         {suggestion.orders.map((order) => (
@@ -45,9 +47,11 @@ function SoundOrders({ suggestion }: { suggestion: SoundSuggestion }) {
 /** 직접 지을 때 어울리는 첫소리 (FR-NM-05, 접어 둠) */
 export function SoundSuggestions({ suggestion }: { suggestion: SoundSuggestion }) {
   return (
-    <details className="rounded-md border p-4 text-sm leading-relaxed" data-sound-suggestions>
-      <summary className="cursor-pointer font-semibold">직접 지을 때 어울리는 첫소리</summary>
-      <div className="space-y-3 pt-3">
+    <details className="border-t border-primary/30 pt-5 leading-relaxed" data-sound-suggestions>
+      <summary className={cn(PAGE_TITLE_CLASS, 'cursor-pointer')}>
+        직접 지을 때 어울리는 첫소리
+      </summary>
+      <div className="max-w-2xl space-y-4 pt-4">
         <p>{leadOf(suggestion)}</p>
         <ul className="space-y-2">
           {suggestion.elements.map((item) => (

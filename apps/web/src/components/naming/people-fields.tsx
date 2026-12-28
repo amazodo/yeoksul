@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import { PERSON_LABELS, PERSON_ROLES, type PersonRole } from '@/features/naming/people';
 import { describeInput } from '@/features/saju/input-summary';
@@ -124,8 +125,8 @@ interface PeopleFieldsProps {
 /** 사주와 부모님도 함께 보기: 이름 주인·아버지·어머니의 사주와 부모의 이름. 모두 넣지 않아도 된다 */
 export function PeopleFields(props: PeopleFieldsProps) {
   return (
-    <fieldset className="min-w-0 space-y-3 rounded-lg border p-4" data-name-people>
-      <legend className="px-1 text-sm font-semibold">사주와 부모님도 함께 보기 (선택)</legend>
+    <fieldset className="min-w-0 space-y-3" data-name-people>
+      <legend className={PAGE_TITLE_CLASS}>사주와 부모님도 함께 보기 (선택)</legend>
       <p className="text-xs leading-relaxed text-muted-foreground">
         아는 것만 넣으세요. 아기가 아직 태어나지 않았다면 이름 주인은 비워 두고 부모님만 넣어도
         돼요.
