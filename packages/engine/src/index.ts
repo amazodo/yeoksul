@@ -10,6 +10,7 @@
  *   경계 출생 감지와 시각 모름의 삼주·후보 (T1.9)
  * - chart: 원국 분석 — 십신·지장간·12운성·합충·공망·신살 1군 (T1.15)
  * - luck: 대운 — 순역·절입까지 거리·대운수·교운 순간·대운표, 시각 모름 하루 범위 (T4.5) · 세운·월운 — 입춘·12절 기준 간지와 기간 (T4.6)
+ * - fortune: 점수와 등급의 눈금 — 다섯 분야가 함께 쓴다 (T12.5)
  * - gunghap: 궁합 — 두 사주의 필요한 기운·일지·일간·오행 비교 (T10.2), 맞은 카드를 묶어 문장으로 (T10.4)
  * - iching: 주역 점 — 동전으로 얻은 괘, 변하는 효, 읽을 괘 (T12.2)
  * - daypick: 날 고르기 — 건제와 날의 신살, 할 일마다 좋은 까닭과 꺼리는 까닭 (T13.2)
@@ -23,6 +24,7 @@ export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
 export * from './calendar';
 export * from './chart';
 export * from './daypick';
+export * from './fortune';
 export * from './ganji';
 export * from './gunghap';
 export * from './house';
