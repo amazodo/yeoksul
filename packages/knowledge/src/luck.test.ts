@@ -19,8 +19,8 @@ function pairsOf(first: readonly string[], second: readonly string[]): string[] 
   return first.flatMap((a) => second.map((b) => `${a} ${b}`)).sort();
 }
 
-describe('오늘의 운과 이번 달의 운 표 (T17.2)', () => {
-  it('십신·느낌·갈림·자리·만남·한 달의 자리마다 말이 빠짐없이 하나씩 있다', () => {
+describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
+  it('십신·느낌·갈림·자리·만남·일·돈·사람마다 말이 빠짐없이 하나씩 있다', () => {
     expect(
       getLuckRows('luck-gods')
         .map((row) => `${row.god} ${row.span}`)
@@ -36,17 +36,20 @@ describe('오늘의 운과 이번 달의 운 표 (T17.2)', () => {
         .map((row) => `${row.split} ${row.span}`)
         .sort(),
     ).toEqual(pairsOf(LUCK_SPLITS, LUCK_SPANS));
-    expect(getLuckRows('luck-stages').map((row) => row.stage)).toEqual([...TWELVE_STAGES]);
-    expect(
-      getLuckRows('luck-meetings')
-        .map((row) => `${row.meeting} ${row.place}`)
-        .sort(),
-    ).toEqual(pairsOf(LUCK_MEETINGS, LUCK_PLACES));
-    expect(
-      getLuckRows('luck-areas')
-        .map((row) => `${row.group} ${row.area}`)
-        .sort(),
-    ).toEqual(pairsOf(TEN_GOD_GROUPS, LUCK_AREAS));
+  });
+
+  it.each(LUCK_SPANS)('자리와 만남의 말이 길이마다 빠짐없이 하나씩 있다: %s', (span) => {
+    const stages = getLuckRows('luck-stages').filter((row) => row.spans.includes(span));
+    expect(stages.map((row) => row.stage)).toEqual([...TWELVE_STAGES]);
+    const meetings = getLuckRows('luck-meetings').filter((row) => row.spans.includes(span));
+    expect(meetings.map((row) => `${row.meeting} ${row.place}`).sort()).toEqual(
+      pairsOf(LUCK_MEETINGS, LUCK_PLACES),
+    );
+    // 하루는 짧아서 일·돈·사람으로 나누지 않는다
+    const areas = getLuckRows('luck-areas').filter((row) => row.spans.includes(span));
+    expect(areas.map((row) => `${row.group} ${row.area}`).sort()).toEqual(
+      span === 'day' ? [] : pairsOf(TEN_GOD_GROUPS, LUCK_AREAS),
+    );
   });
 
   it('말에 한자·사주 용어·금지 표현이 없고, 같은 말이 되풀이되지 않는다', () => {

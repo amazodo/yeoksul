@@ -1,3 +1,4 @@
+import { Remedy } from '@/components/fortune/remedy';
 import type { DisplayTopic } from '@/features/refine/display';
 import {
   emptyTopicNote,
@@ -8,11 +9,13 @@ import {
   type EvidenceCard,
 } from '@/features/saju/interpretation-view';
 import { paragraphTermsOf } from '@/features/saju/paragraph-terms';
+import type { TopicBase } from '@/features/saju/topic-base';
 import { readingModeOf } from '@/lib/feature-flags';
 import { webfontText } from '@/lib/hanja-forms';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 import { EvidenceOnly } from './evidence-only';
+import { AreaList, ReadingLead } from './reading-texts';
 
 /** 문단 글의 출처 안내 (FR-INT-04: AI는 규칙 문장만 다듬는다) */
 function sourceNote(topic: DisplayTopic): string {
@@ -155,27 +158,55 @@ function YearHint() {
   );
 }
 
-/** 맞는 카드가 없는 주제의 안내 (운 문단은 그해 들어오는 기운을 먼저 적는다, T7.5) */
-function EmptyTopicNote({ topic, label }: { topic: DisplayTopic; label: string }) {
-  return <p className="text-muted-foreground">{emptyTopicNote(topic.topic, label, topic.year)}</p>;
+/** 규칙 카드로 조립한 풀이. 맞는 카드가 없으면 아무것도 없다 */
+function CardTopic(props: { topic: DisplayTopic; mode: ViewMode; label: string }) {
+  const { topic, mode, label } = props;
+  if (topic.sentences.length === 0) return null;
+  return mode === 'easy' ? (
+    <EasyTopic topic={topic} />
+  ) : (
+    <ExpertTopic topic={topic} label={label} />
+  );
 }
 
 /**
- * 주제 하나. 맞는 카드가 없으면 안내만 (근거 없는 문장은 보이지 않는다, PRD 7.1).
- * 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2).
+ * 주제의 글 (T17.5): 어느 사주에나 있는 기본 풀이 → 규칙 카드의 풀이 → 일·돈·사람 → 해 볼 일.
+ * 기본 풀이가 없는 주제(성격, 적성·직업)는 규칙 카드의 풀이만 둔다
+ */
+function TopicBody(props: {
+  topic: DisplayTopic;
+  base: TopicBase | null;
+  mode: ViewMode;
+  label: string;
+}) {
+  const { topic, base, mode, label } = props;
+  if (base === null && topic.sentences.length === 0) {
+    return <p className="text-muted-foreground">{emptyTopicNote(label)}</p>;
+  }
+  return (
+    <>
+      {base !== null && <ReadingLead headline={base.headline} paragraphs={base.paragraphs} />}
+      <CardTopic topic={topic} mode={mode} label={label} />
+      {base !== null && <AreaList areas={base.areas} />}
+      {base !== null && <Remedy text={base.tip} />}
+    </>
+  );
+}
+
+/**
+ * 주제 하나. 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2).
  * 궁합 화면은 같은 주제를 두 사람 것으로 나란히 두므로 제목과 id를 넘긴다 (named, T10.5)
  */
 export function InterpretationTopic(props: {
   topic: DisplayTopic;
+  base: TopicBase | null;
   mode: ViewMode;
   currentYear: number | null;
   named?: { readonly id: string; readonly heading: string };
 }) {
-  const { topic, currentYear, named } = props;
-  const mode = readingModeOf(props.mode);
+  const { topic, base, currentYear, named } = props;
   const headingId = named?.id ?? `interpretation-${topic.topic}`;
   const label = named?.heading ?? topicLabelOf(topic, currentYear);
-  const empty = topic.sentences.length === 0;
   return (
     <article
       aria-labelledby={headingId}
@@ -183,14 +214,12 @@ export function InterpretationTopic(props: {
       data-topic={topic.topic}
       data-year={topic.year ?? undefined}
       data-source={topic.source}
-      data-empty={empty ? '' : undefined}
+      data-empty={base === null && topic.sentences.length === 0 ? '' : undefined}
     >
       <h3 id={headingId} className="text-lg font-semibold">
         {named?.heading ?? topicHeadingOf(topic, currentYear)}
       </h3>
-      {empty && <EmptyTopicNote topic={topic} label={topicLabelOf(topic, currentYear)} />}
-      {!empty && mode === 'easy' && <EasyTopic topic={topic} />}
-      {!empty && mode === 'expert' && <ExpertTopic topic={topic} label={label} />}
+      <TopicBody topic={topic} base={base} mode={readingModeOf(props.mode)} label={label} />
       {topic.topic === 'year' && <YearHint />}
     </article>
   );

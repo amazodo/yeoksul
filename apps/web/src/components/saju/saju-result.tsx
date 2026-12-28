@@ -164,12 +164,11 @@ function ChartSpread({ result, analysis, mode }: SectionContext) {
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
   const { input, result, analysis, mode, elapsedMs, timeline, luck, moments, shown } = context;
   const { pillars } = result;
+  const { currentYear } = timeline;
   if (isFirstLinked(id)) return <LinkedMenu />;
   switch (id) {
     case 'interpretation':
-      return (
-        <InterpretationSection {...{ shown, moments, mode }} currentYear={timeline.currentYear} />
-      );
+      return <InterpretationSection {...{ shown, moments, luck, mode, currentYear }} />;
     case 'yongsin':
       return yongsinNode(context);
     case 'luck':

@@ -18,6 +18,7 @@
     "./naming": "./src/naming.ts",
     "./rules": "./src/rules.ts",
     "./schema": "./src/schema/index.ts",
+    "./topics": "./src/topics.ts",
     "./validation": "./src/validation/index.ts",
     "./ziwei": "./src/ziwei.ts",
     "./house": "./src/house.ts"

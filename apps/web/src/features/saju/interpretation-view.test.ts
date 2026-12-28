@@ -151,19 +151,11 @@ describe('주제별 풀이 재료', () => {
   });
 
   it('빈 주제 안내는 표현 검사를 통과한다 (경고 포함)', () => {
-    const notes = [...NATAL_TOPICS, 'year' as const].map((topic) =>
-      emptyTopicNote(topic, TOPIC_TITLES[topic]),
-    );
-    notes.push(emptyTopicNote('year', '2027년 운', 2027), YEAR_TOPIC_HINT);
-    expect(notes.flatMap((note) => checkSentence(note, 'user'))).toEqual([]);
+    const notes = NATAL_TOPICS.map((topic) => emptyTopicNote(TOPIC_TITLES[topic]));
+    expect([...notes, YEAR_TOPIC_HINT].flatMap((note) => checkSentence(note, 'user'))).toEqual([]);
     expect(notes[2]).toContain('재물');
-    // 비어 있는 것이 좋고 나쁨이 아님을 밝히고 (T7.5 RV-025), 운은 그해 들어오는 기운을 먼저 적는다 (RV-026).
-    // 세운·천간·지지·원국·규칙 카드 같은 낱말 없이 읽히게 (T8.5 RV-051)
+    // 비어 있는 것이 좋고 나쁨이 아님을 밝힌다 (T7.5 RV-025)
     expect(notes[2]).toContain('좋거나 나쁘다는 뜻은 아니에요');
-    expect(notes.at(-2)).toBe(
-      "2027년(丁未)은 화(火)·토(土) 기운이 들어오는 해예요. 2027년 운에는 이 사주에 맞춰 따로 짚어 드릴 풀이가 없어요. 좋거나 나쁜 해라는 뜻은 아니에요. '운의 흐름' 칸에서 그해 기운이 내 사주와 어떻게 만나는지 볼 수 있어요.",
-    );
-    expect(notes.at(-2)).not.toMatch(/세운|천간|지지|원국|규칙 카드/u);
   });
 });
 

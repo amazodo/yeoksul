@@ -11,7 +11,7 @@ import {
 } from '../luck-facts';
 import { defineRowSchema } from '../table';
 
-/** 날과 달에 드는 십신의 모습 (luck-gods, T17.2) */
+/** 날과 달과 해에 드는 십신의 모습 (luck-gods, T17.2) */
 export const luckGodRowSchema = defineRowSchema({
   god: z.enum(TEN_GODS),
   span: z.enum(LUCK_SPANS),
@@ -38,6 +38,8 @@ export const luckSplitRowSchema = defineRowSchema({
 /** 내 힘이 놓이는 자리 (luck-stages, T17.2) */
 export const luckStageRowSchema = defineRowSchema({
   stage: z.enum(TWELVE_STAGES),
+  /** 이 말을 쓰는 길이: 하루와 한 달은 같은 말, 한 해는 다른 말을 쓴다 (T17.5) */
+  spans: z.array(z.enum(LUCK_SPANS)).min(1),
   text: z.string().min(1),
 });
 
@@ -45,12 +47,14 @@ export const luckStageRowSchema = defineRowSchema({
 export const luckMeetingRowSchema = defineRowSchema({
   meeting: z.enum(LUCK_MEETINGS),
   place: z.enum(LUCK_PLACES),
+  spans: z.array(z.enum(LUCK_SPANS)).min(1),
   text: z.string().min(1),
 });
 
-/** 한 달의 일·돈·사람 (luck-areas, T17.2) */
+/** 한 달과 한 해의 일·돈·사람 (luck-areas, T17.2) */
 export const luckAreaRowSchema = defineRowSchema({
   group: z.enum(TEN_GOD_GROUPS),
   area: z.enum(LUCK_AREAS),
+  spans: z.array(z.enum(LUCK_SPANS)).min(1),
   text: z.string().min(1),
 });

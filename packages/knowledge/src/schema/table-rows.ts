@@ -51,6 +51,12 @@ import {
   luckToneRowSchema,
 } from './rows/luck';
 import {
+  topicHealthMissingRowSchema,
+  topicHealthRowSchema,
+  topicSpouseRowSchema,
+  topicWealthRowSchema,
+} from './rows/topic';
+import {
   initialSoundElementRowSchema,
   nameNumberRowSchema,
   nameFlowRowSchema,
@@ -156,6 +162,10 @@ export const TABLE_ROW_SCHEMAS = {
   'luck-stages': luckStageRowSchema,
   'luck-meetings': luckMeetingRowSchema,
   'luck-areas': luckAreaRowSchema,
+  'topic-wealth': topicWealthRowSchema,
+  'topic-spouse': topicSpouseRowSchema,
+  'topic-health': topicHealthRowSchema,
+  'topic-health-missing': topicHealthMissingRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -250,6 +260,16 @@ export const LUCK_TABLE_IDS = [
 
 export type LuckTableId = (typeof LUCK_TABLE_IDS)[number];
 
+/** 재물·관계·건강 관리의 기본 풀이 표 (T17.5). '@yeoksul/knowledge/topics'의 getTopicRows로 읽는다 */
+export const TOPIC_TABLE_IDS = [
+  'topic-wealth',
+  'topic-spouse',
+  'topic-health',
+  'topic-health-missing',
+] as const satisfies readonly TableId[];
+
+export type TopicTableId = (typeof TOPIC_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -263,6 +283,7 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'house-tables.ts', constant: 'HOUSE_TABLES', ids: HOUSE_TABLE_IDS },
   { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
   { file: 'luck-tables.ts', constant: 'LUCK_TABLES', ids: LUCK_TABLE_IDS },
+  { file: 'topic-tables.ts', constant: 'TOPIC_TABLES', ids: TOPIC_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
@@ -275,4 +296,5 @@ export type CoreTableId = Exclude<
   | HouseTableId
   | NamingTableId
   | LuckTableId
+  | TopicTableId
 >;

@@ -1,0 +1,18 @@
+# 건강 관리: 비어 있는 기운 (T17.5)
+kind: table
+id: topic-health-missing
+title: 건강 관리에서 빈 기운의 말
+description: '천간·지지 겉 글자에 없는 오행마다 생활에서 챙길 것 한 문장이다. 말은 이 서비스가 지었다. 장기와 병은 말하지 않는다.'
+sources:
+  - { id: DV-D35, locator: '「疾病論」 五行和者，一世無災' }
+rows:
+  - element: wood
+    text: '나무의 기운은 비어 있어서, 몸을 펴고 새로 시작하는 일을 일부러 넣어 주면 좋아요.'
+  - element: fire
+    text: '불의 기운은 비어 있어서, 햇볕을 쬐고 웃을 일을 챙기면 활기가 돌아요.'
+  - element: earth
+    text: '흙의 기운은 비어 있어서, 끼니와 잠의 때를 정해 두면 하루가 든든해져요.'
+  - element: metal
+    text: '쇠의 기운은 비어 있어서, 끝내는 때와 쉬는 때를 정해 두면 흐트러지지 않아요.'
+  - element: water
+    text: '물의 기운은 비어 있어서, 조용히 쉬는 시간을 먼저 떼어 두면 오래 버틸 수 있어요.'

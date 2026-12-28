@@ -20,7 +20,7 @@ import { emptyTopicNote, topicHeadingOf, topicLabelOf } from '../saju/interpreta
 import { ganjiKorean, PILLAR_LABELS } from '../saju/labels';
 import { daeunAgeLabel, ganjiText } from '../saju/luck-labels';
 import { daeunReadingOf, easyLines, seunViewOf, type LuckContext } from '../saju/luck-view';
-import type { MomentReading } from '../saju/moment-luck';
+import type { LuckTexts, MomentReading } from '../saju/moment-luck';
 import {
   gongmangLines,
   letterUses,
@@ -29,6 +29,7 @@ import {
   type TermUse,
 } from '../saju/reading';
 import { structureLines } from '../saju/summary';
+import { topicBaseOf } from '../saju/topic-base';
 import type { LuckTimeline } from '../saju/use-luck-timeline';
 import { plainYongsinOf } from '../saju/yongsin-plain';
 import { easySummary, yongsinReportOf } from '../saju/yongsin-view';
@@ -97,30 +98,41 @@ export function chartSection(source: SajuTextSource): TextSection {
   };
 }
 
+/** 한마디, 문단, 일·돈·사람, 해 볼 일. between은 문단 뒤에 끼운다 */
+function baseLines(item: LuckTexts, between: readonly string[] = []): string[] {
+  return [
+    item.headline,
+    ...item.paragraphs,
+    ...between,
+    ...item.areas.map((area) => `${area.label}: ${area.text}`),
+    `해 볼 일: ${item.tip}`,
+  ];
+}
+
 /** 오늘의 운과 이번 달의 운 */
 export function momentSections({ moments }: SajuTextSource): TextSection[] {
   return moments.map((item) => ({
     title: `${item.title} (${item.period}, ${ganjiText(item.ganji)} ${item.ganjiName})`,
-    lines: [
-      item.headline,
-      ...item.paragraphs,
-      ...item.areas.map((area) => `${area.label}: ${area.text}`),
-      `해 볼 일: ${item.tip}`,
-    ],
+    lines: baseLines(item),
   }));
 }
 
-/** 주제 하나의 글 */
-function topicText(topic: DisplayTopic, currentYear: number | null): string {
-  if (topic.sentences.length > 0) return topic.sentences.map((item) => item.text).join(' ');
-  return emptyTopicNote(topic.topic, topicLabelOf(topic, currentYear), topic.year);
+/** 주제 하나의 글: 기본 풀이, 규칙 카드의 풀이, 일·돈·사람, 해 볼 일 (화면과 같은 차례) */
+function topicLines(source: SajuTextSource, topic: DisplayTopic): string[] {
+  const base = topicBaseOf(source.luck, topic.topic, topic.year);
+  const cards = topic.sentences.map((item) => item.text).join(' ');
+  const lines = cards === '' ? [] : [cards];
+  if (base !== null) return baseLines(base, lines);
+  return lines.length > 0
+    ? lines
+    : [emptyTopicNote(topicLabelOf(topic, source.timeline.currentYear))];
 }
 
 /** 주제별 풀이 */
-export function topicSections({ topics, timeline }: SajuTextSource): TextSection[] {
-  return topics.map((topic) => ({
-    title: topicHeadingOf(topic, timeline.currentYear),
-    lines: [topicText(topic, timeline.currentYear)],
+export function topicSections(source: SajuTextSource): TextSection[] {
+  return source.topics.map((topic) => ({
+    title: topicHeadingOf(topic, source.timeline.currentYear),
+    lines: topicLines(source, topic),
   }));
 }
 

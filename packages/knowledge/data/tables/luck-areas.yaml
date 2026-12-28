@@ -1,7 +1,7 @@
 # 이번 달의 일·돈·사람 (T17.2)
 kind: table
 id: luck-areas
-title: 한 달의 일과 돈과 사람
+title: 한 달과 한 해의 일과 돈과 사람
 description: '월운 천간의 십신 묶음마다 일·돈·사람에서 나타나기 쉬운 모습을 적었다. 십신 묶음의 뜻은 자료를 따르고, 말은 이 서비스가 썼다.'
 sources:
   - { id: SJ-P36, locator: 'p.26~27 (십성의 개념과 성립)' }
@@ -10,75 +10,151 @@ rows:
   - {
       group: bigeop,
       area: work,
+      spans: [month],
       text: '혼자 맡기보다 나눠서 할 때 속도가 붙어요. 누가 무엇을 할지 먼저 정해 두면 좋아요.',
     }
   - {
       group: bigeop,
       area: money,
+      spans: [month],
       text: '함께 쓰는 돈이 늘기 쉬워요. 모임이나 선물처럼 사람에게 쓰는 돈을 따로 떼어 두세요.',
     }
   - {
       group: bigeop,
       area: people,
+      spans: [month],
       text: '친구와 동료가 가까워지는 때예요. 비슷한 사람끼리라 편한 만큼 양보도 한 번씩 필요해요.',
     }
   - {
       group: siksang,
       area: work,
+      spans: [month],
       text: '생각을 내고 만드는 일이 잘 맞아요. 결과를 눈에 보이게 정리하면 알아봐 주는 사람이 생기기 쉬워요.',
     }
   - {
       group: siksang,
       area: money,
+      spans: [month],
       text: '솜씨를 살린 일이 벌이로 이어지기 쉬워요. 즐기는 데 쓰는 돈도 함께 늘 수 있어요.',
     }
   - {
       group: siksang,
       area: people,
+      spans: [month],
       text: '말이 잘 통해서 모임이 즐거워요. 농담이 지나치지 않게만 살피면 좋아요.',
     }
   - {
       group: jaeseong,
       area: work,
+      spans: [month],
       text: '숫자와 마감이 있는 일에 손이 빨라져요. 여러 일이 겹치면 급한 것부터 하나씩 하세요.',
     }
   - {
       group: jaeseong,
       area: money,
+      spans: [month],
       text: '돈이 드나드는 일이 많아져요. 어디로 나가는지 적어 두면 남기기 쉬워요.',
     }
   - {
       group: jaeseong,
       area: people,
+      spans: [month],
       text: '챙겨 주고 베푸는 일로 가까워져요. 마음을 돈으로만 재지 않으면 더 편안해요.',
     }
   - {
       group: gwanseong,
       area: work,
+      spans: [month],
       text: '맡은 책임이 또렷해지고 보는 눈도 많아져요. 보고와 절차를 챙기면 믿음을 얻기 쉬워요.',
     }
   - {
       group: gwanseong,
       area: money,
+      spans: [month],
       text: '정해진 비용이나 공적인 일에 나가는 돈을 먼저 살펴보세요. 미리 떼어 두면 마음이 놓여요.',
     }
   - {
       group: gwanseong,
       area: people,
+      spans: [month],
       text: '예의와 약속이 관계를 지켜 줘요. 어려운 자리일수록 짧고 분명하게 말하면 좋아요.',
     }
   - {
       group: inseong,
       area: work,
+      spans: [month],
       text: '배우고 준비하는 일이 결과로 이어지기 좋아요. 문서와 계약은 천천히 끝까지 읽어 보세요.',
     }
   - {
       group: inseong,
       area: money,
+      spans: [month],
       text: '당장 벌기보다 나를 채우는 데 쓰는 돈이 눈에 들어와요. 꼭 필요한 배움인지 한 번 견줘 보세요.',
     }
   - {
       group: inseong,
       area: people,
+      spans: [month],
       text: '어른이나 선배의 도움을 받기 쉬워요. 받은 마음에는 짧게라도 답을 해 두세요.',
     }
+  # 한 해 (T17.5)
+  - group: bigeop
+    area: work
+    spans: [year]
+    text: '사람을 모으거나 내 이름으로 하는 일이 잘 맞아요. 역할과 몫은 시작할 때 정해 두세요.'
+  - group: bigeop
+    area: money
+    spans: [year]
+    text: '모임, 경조사, 동업처럼 사람과 얽힌 돈이 커지기 쉬워요. 한 해의 한도를 미리 정해 두면 좋아요.'
+  - group: bigeop
+    area: people
+    spans: [year]
+    text: '새 친구와 동료가 늘어요. 가까울수록 돈과 일의 선은 또렷이 긋는 편이 오래가요.'
+  - group: siksang
+    area: work
+    spans: [year]
+    text: '기획, 글, 강의, 요리처럼 내 솜씨가 보이는 일이 잘 맞아요. 작게라도 이름을 걸고 내놓아 보세요.'
+  - group: siksang
+    area: money
+    spans: [year]
+    text: '재주로 버는 길이 열리기 쉬워요. 취미에 드는 돈도 늘어나니 따로 주머니를 만들어 두세요.'
+  - group: siksang
+    area: people
+    spans: [year]
+    text: '말이 통하는 사람을 만나기 쉬워요. 가르치거나 돌보는 관계에서 정이 깊어져요.'
+  - group: jaeseong
+    area: work
+    spans: [year]
+    text: '성과가 숫자로 드러나는 일이 잘 맞아요. 욕심껏 늘리기보다 잘되는 것에 힘을 모으세요.'
+  - group: jaeseong
+    area: money
+    spans: [year]
+    text: '큰돈이 오가는 결정이 생기기 쉬워요. 조건을 비교하고 하루 이상 두었다가 정하세요.'
+  - group: jaeseong
+    area: people
+    spans: [year]
+    text: '챙겨야 할 사람이 늘어요. 바쁜 만큼 가까운 사람과의 시간을 먼저 잡아 두면 좋아요.'
+  - group: gwanseong
+    area: work
+    spans: [year]
+    text: '조직이나 공적인 일에서 역할이 커지기 쉬워요. 맡을 것과 거절할 것을 먼저 나눠 두세요.'
+  - group: gwanseong
+    area: money
+    spans: [year]
+    text: '세금, 보험, 회비처럼 정해진 지출이 늘 수 있어요. 미리 달력에 적어 두면 놀라지 않아요.'
+  - group: gwanseong
+    area: people
+    spans: [year]
+    text: '윗사람이나 격식 있는 자리가 많아져요. 약속 시간과 말투가 인상을 좌우해요.'
+  - group: inseong
+    area: work
+    spans: [year]
+    text: '공부, 연구, 문서를 다루는 일이 잘 맞아요. 배운 것을 써먹을 자리까지 함께 찾아보세요.'
+  - group: inseong
+    area: money
+    spans: [year]
+    text: '배움이나 집처럼 오래 남는 데 쓰는 돈이 늘기 쉬워요. 계약서는 믿을 만한 사람과 같이 읽어 보세요.'
+  - group: inseong
+    area: people
+    spans: [year]
+    text: '기댈 만한 어른이나 스승을 만나기 쉬워요. 도움을 받은 뒤에는 내 결정을 또렷이 전하세요.'

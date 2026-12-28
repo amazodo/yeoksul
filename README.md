@@ -455,6 +455,7 @@ yeoksul/
 - [x] T17.2 오늘의 운과 이번 달의 운 — 들어온 간지를 내 사주와 견준 풀이와 해 볼 일 ([기록](docs/tasks/T17.2-today-month-luck.md))
 - [x] T17.3 풀이 내려받기 — 위와 아래의 단추, 각자의 AI에 올리는 글 파일 ([기록](docs/tasks/T17.3-save-text.md))
 - [x] T17.4 AI 상담 숨김 — 코드는 남기고 스위치 하나로 되살림 ([기록](docs/tasks/T17.4-hide-chat.md))
+- [x] T17.5 빈 주제 채우기 — 재물·관계·건강 관리·올해 운에 어느 사주에나 나오는 기본 풀이 ([기록](docs/tasks/T17.5-topic-base.md))
 
 ### 확정된 결정 사항
 

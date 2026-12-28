@@ -17,6 +17,7 @@ export * from './schema/iching-facts';
 export * from './schema/luck-facts';
 export * from './schema/naming-facts';
 export * from './schema/rule-facts';
+export * from './schema/topic-facts';
 export * from './schema/ziwei-facts';
 export type * from './schema/common';
 export type * from './schema/document';

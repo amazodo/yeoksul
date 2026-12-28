@@ -1,7 +1,7 @@
 # 몸과 마음의 힘 (T17.2)
 kind: table
 id: luck-stages
-title: 날과 달에 내 힘이 놓이는 자리
+title: 날과 달과 해에 내 힘이 놓이는 자리
 description: '일간이 일진·월운의 지지를 만난 12운성 단계다. 단계의 이름과 차례는 자료를 따르고, 풀어 쓴 말은 이 서비스가 썼다. 좋고 나쁨이 아니라 힘을 쓰는 방식으로 읽는다.'
 sources:
   - { id: SJ-P22, locator: 'p.141~143' }
@@ -9,37 +9,98 @@ sources:
 rows:
   - {
       stage: jangsaeng,
+      spans: [day, month],
       text: '내 힘은 새싹이 돋듯 막 살아나는 자리에 있어요. 처음 해 보는 일에도 가볍게 손이 가요.',
     }
   - {
       stage: mogyok,
+      spans: [day, month],
       text: '기분의 오르내림이 있는 자리예요. 호기심이 커지는 만큼 마음이 들뜨기도 해요.',
     }
-  - { stage: gwandae, text: '자신감이 차오르는 자리예요. 앞에 나서는 일이 어색하지 않아요.' }
-  - { stage: geollok, text: '내 힘을 고르게 쓰는 자리예요. 스스로 정하고 움직일 때 능률이 올라요.' }
+  - {
+      stage: gwandae,
+      spans: [day, month],
+      text: '자신감이 차오르는 자리예요. 앞에 나서는 일이 어색하지 않아요.',
+    }
+  - {
+      stage: geollok,
+      spans: [day, month],
+      text: '내 힘을 고르게 쓰는 자리예요. 스스로 정하고 움직일 때 능률이 올라요.',
+    }
   - {
       stage: jewang,
+      spans: [day, month],
       text: '내 힘이 가장 높이 올라 있는 자리예요. 밀어붙이는 힘이 세니 주변의 속도도 살펴 주면 좋아요.',
     }
   - {
       stage: soe,
+      spans: [day, month],
       text: '들뜬 힘이 차분하게 가라앉는 자리예요. 새로 벌이기보다 하던 일을 다듬는 데 어울려요.',
     }
   - {
       stage: byeong,
+      spans: [day, month],
       text: '몸보다 마음이 앞서는 자리예요. 남의 사정이 잘 보이는 대신 쉽게 지치니 사이사이 쉬어 주세요.',
     }
   - {
       stage: sa,
+      spans: [day, month],
       text: '움직임은 잦아들고 생각은 또렷해지는 자리예요. 알아보고 정리하는 일이 잘 맞아요.',
     }
-  - { stage: myo, text: '힘을 안에 갈무리하는 자리예요. 모으고 간직하고 정돈하는 일이 편안해요.' }
+  - {
+      stage: myo,
+      spans: [day, month],
+      text: '힘을 안에 갈무리하는 자리예요. 모으고 간직하고 정돈하는 일이 편안해요.',
+    }
   - {
       stage: jeol,
+      spans: [day, month],
       text: '한 흐름을 매듭짓고 다음으로 넘어가는 자리예요. 마음이 자주 바뀔 수 있으니 중요한 것은 적어 두면 좋아요.',
     }
   - {
       stage: tae,
+      spans: [day, month],
       text: '새로운 생각이 싹트는 자리예요. 아직 밖으로 드러낼 때는 아니어서 구상하고 그려 보기에 알맞아요.',
     }
-  - { stage: yang, text: '조용히 힘을 기르는 자리예요. 서두르지 않고 준비하면 마음이 넉넉해져요.' }
+  - {
+      stage: yang,
+      spans: [day, month],
+      text: '조용히 힘을 기르는 자리예요. 서두르지 않고 준비하면 마음이 넉넉해져요.',
+    }
+  # 한 해 (T17.5)
+  - stage: jangsaeng
+    spans: [year]
+    text: '새로 배우고 새로 만나는 일에서 힘이 돋아요. 처음이라 서툴러도 도와주는 사람이 생기기 쉬워요.'
+  - stage: mogyok
+    spans: [year]
+    text: '관심사가 자주 바뀌고 겉모습에도 신경이 쓰여요. 새로운 경험은 좋지만 약속은 가려서 하는 편이 나아요.'
+  - stage: gwandae
+    spans: [year]
+    text: '나를 내세울 자리가 늘어요. 의욕이 앞서는 만큼 경험 많은 사람의 말을 한 번 들어 두면 좋아요.'
+  - stage: geollok
+    spans: [year]
+    text: '스스로 벌고 스스로 책임지는 힘이 있어요. 독립하거나 내 몫을 넓히는 일과 잘 맞아요.'
+  - stage: jewang
+    spans: [year]
+    text: '한 해 내내 기세가 높아요. 가장 세게 밀 수 있는 때이니, 멈출 지점을 미리 정해 두면 더 좋아요.'
+  - stage: soe
+    spans: [year]
+    text: '화려함보다 실속에 마음이 가요. 하던 일을 다듬고 물려줄 것을 정리하기에 어울려요.'
+  - stage: byeong
+    spans: [year]
+    text: '남을 돌보는 일이 늘고 마음이 여려져요. 일을 조금 줄이면 오히려 오래 갈 수 있어요.'
+  - stage: sa
+    spans: [year]
+    text: '겉으로 벌이는 일보다 공부나 연구처럼 한곳에 머무는 일이 잘돼요. 결론을 서두르지 않아도 돼요.'
+  - stage: myo
+    spans: [year]
+    text: '모으고 지키는 힘이 좋아요. 저축이나 정리, 오래된 일을 마무리하는 데서 보람을 얻기 쉬워요.'
+  - stage: jeol
+    spans: [year]
+    text: '끊고 새로 잇는 일이 생기기 쉬워요. 오래 끌던 일을 정리하면 그 자리에 새 인연이 들어와요.'
+  - stage: tae
+    spans: [year]
+    text: '아직 보이지 않는 씨앗을 품는 때예요. 계획을 널리 알리기보다 조용히 키우는 편이 나아요.'
+  - stage: yang
+    spans: [year]
+    text: '보살핌을 받으며 천천히 자라요. 눈앞의 성과보다 다음 해에 쓸 힘을 모은다고 보면 돼요.'

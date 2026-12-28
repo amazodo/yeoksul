@@ -298,7 +298,7 @@ test('관계 풀이의 배우자 별: 기본 켬이면 여명 관성 카드가 �
   await switchMode(page, '전문가 모드');
   const section = page.getByRole('region', { name: '주제별 풀이' });
   // 근거를 숨겨 카드 ID가 안 보이므로(T17.1) 관계 주제의 글로 견준다
-  const reading = section.locator('article[data-topic="relationship"] > p').first();
+  const reading = section.locator('article[data-topic="relationship"]');
   await expect(reading).toContainText('배우자를 나타내는 기운');
   const withStar = await reading.innerText();
   const panel = page.getByRole('region', { name: '계산 설정' });
@@ -310,7 +310,7 @@ test('관계 풀이의 배우자 별: 기본 켬이면 여명 관성 카드가 �
     'true',
   );
   await panel.getByRole('button', { name: '기본값으로' }).click();
-  await expect(reading).toHaveText(withStar);
+  await expect.poll(() => reading.innerText()).toBe(withStar);
 });
 
 /** 1985-02-03 12:00 서울 종로구: 중화(경계)이고 戊癸 화기라 억부 용신을 보류하는 명조 */
@@ -624,10 +624,12 @@ test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제
   await first.getByText(/^낱말 풀이/).click();
   await expect(terms.locator('[data-term="ilgan"]')).toBeVisible();
   await expect(section).not.toContainText(EVIDENCE);
-  // 맞는 카드가 없는 주제는 지어내지 않고 안내만 보인다 (만드는 쪽 말인 '규칙 카드'는 쓰지 않는다, T8.5 RV-051)
-  for (const empty of await section.locator('article[data-empty]').all()) {
-    await expect(empty).toContainText(/뜻은 아니에요/);
-    await expect(empty).not.toContainText('규칙 카드');
+  // 재물·관계·건강 관리·올해 운에는 어느 사주에나 기본 풀이와 해 볼 일이 있어 빈 주제가 없다 (T17.5)
+  await expect(section.locator('article[data-empty]')).toHaveCount(0);
+  for (const topic of ['wealth', 'relationship', 'health', 'year']) {
+    const article = section.locator(`article[data-topic="${topic}"]`);
+    await expect(article.locator('[data-headline]')).not.toBeEmpty();
+    await expect(article).toContainText('해 볼 일');
   }
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await section.screenshot({

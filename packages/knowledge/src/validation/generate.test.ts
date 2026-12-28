@@ -34,6 +34,7 @@ describe('renderKnowledgeModules', () => {
       'house-tables.ts',
       'naming-tables.ts',
       'luck-tables.ts',
+      'topic-tables.ts',
     ]);
     expect(tableSets['judgments.ts']).toContain(
       'export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];',

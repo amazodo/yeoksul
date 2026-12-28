@@ -123,7 +123,7 @@ test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바
   await select.selectOption(OTHER_YEAR);
   // 다른 해는 그해 규칙 원문, 원국 주제의 다듬은 글은 그대로
   await expectYearTopic(topic, `${OTHER_YEAR}년 운`, OTHER_YEAR, 'rule');
-  await expect(topic.locator('p').first()).not.toContainText(REFINED_TEXT);
+  await expect(topic).not.toContainText(REFINED_TEXT);
   await expect(section.locator('article[data-topic="personality"]')).toHaveAttribute(
     'data-source',
     'ai',
