@@ -4,6 +4,7 @@
  */
 import { DAYPICK_DOCUMENT_ID, DAYPICK_FACTS } from './daypick-facts';
 import { GUNGHAP_DOCUMENT_ID, GUNGHAP_FACTS } from './gunghap-facts';
+import { HOUSE_DOCUMENT_ID, HOUSE_FACTS } from './house-facts';
 import { ICHING_DOCUMENT_ID, ICHING_FACTS } from './iching-facts';
 import { NAMING_DOCUMENT_ID, NAMING_FACTS } from './naming-facts';
 import type { RuleFactSpec } from './rule-facts';
@@ -55,6 +56,13 @@ export const SEPARATE_CARD_SETS: readonly SeparateCardSet[] = [
     constant: 'ZIWEI_CARDS',
     factsName: 'schema/ziwei-facts.ts의 ZIWEI_FACTS',
     facts: ZIWEI_FACTS,
+  },
+  {
+    documentId: HOUSE_DOCUMENT_ID,
+    file: 'house-cards.ts',
+    constant: 'HOUSE_CARDS',
+    factsName: 'schema/house-facts.ts의 HOUSE_FACTS',
+    facts: HOUSE_FACTS,
   },
 ];
 

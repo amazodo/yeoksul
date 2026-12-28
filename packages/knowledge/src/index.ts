@@ -12,6 +12,7 @@ export * from './schema/chart-judgments';
 export * from './schema/constants';
 export * from './schema/daypick-facts';
 export * from './schema/gunghap-facts';
+export * from './schema/house-facts';
 export * from './schema/iching-facts';
 export * from './schema/naming-facts';
 export * from './schema/rule-facts';

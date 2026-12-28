@@ -4,6 +4,7 @@ import {
   documentTitleOf,
   GUNGHAP_PATH,
   DAYPICK_PATH,
+  HOUSE_PATH,
   ZIWEI_PATH,
   HOME_PATH,
   ICHING_PATH,
@@ -19,6 +20,7 @@ describe('화면 이름', () => {
     expect(documentTitleOf(ICHING_PATH)).toBe('주역 점 — 코도사');
     expect(documentTitleOf(DAYPICK_PATH)).toBe('날 고르기 — 코도사');
     expect(documentTitleOf(ZIWEI_PATH)).toBe('자미두수 — 코도사');
+    expect(documentTitleOf(HOUSE_PATH)).toBe('집 살펴보기 — 코도사');
     expect(documentTitleOf(HOME_PATH)).toBe('코도사 — 근거를 보여주는 사주 분석');
   });
 });

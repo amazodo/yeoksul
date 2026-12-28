@@ -25,6 +25,7 @@ import {
   openDaypick,
   openGunghap,
   openIching,
+  openHouse,
   openNaming,
   openZiwei,
   openResult,
@@ -371,6 +372,25 @@ test('이름 풀이: 이름이 요청·주소·저장소에 없고, 나갔다 �
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);
   await page.reload();
   await expect(page.getByRole('heading', { name: '입력한 사주 정보가 없습니다' })).toBeVisible();
+});
+
+test('집 살펴보기: 고른 답이 요청·주소·저장소에 없고, 나갔다 오면 지워진다 (T15.3, FR-HS-05)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await openHouse(page);
+  const before = JSON.stringify(await storedState(page));
+  const visited = traffic.urls.length;
+  await page.getByText('훨씬 넓어요', { exact: true }).click();
+  await expect(page.locator('[data-house-point="house-yard-empty"]')).toBeVisible();
+  await expect(page).toHaveURL(/\/house$/);
+  expect(traffic.urls.length).toBe(visited);
+  expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).toBe(before);
+  await page.getByRole('link', { name: '첫 화면으로' }).click();
+  await page.getByRole('button', { name: '집 살펴보기 시작' }).click();
+  await expect(page.getByText('아직 꼽을 점이 없어요.')).toBeVisible();
 });
 
 test('자미두수: 음력 생일과 명반이 요청·주소·저장소에 없다 (T14.4, FR-ZW-01)', async ({ page }) => {

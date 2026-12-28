@@ -127,7 +127,7 @@ test('결과 화면 코드를 못 받으면 입력을 그대로 두고 알리고
   await expectResultKept(page);
 });
 
-test('결과를 보는 도중 새 배포: 궁합·이름·자미두수·주역·날 고르기 화면도 미리 받아 두어 그대로 열린다 (T10.5, T11.4, T12.4, T13.4, T14.4)', async ({
+test('결과를 보는 도중 새 배포: 궁합·이름·자미두수·주역·날 고르기·집 살펴보기 화면도 미리 받아 두어 그대로 열린다 (T10.5, T11.4, T12.4, T13.4, T14.4, T15.3)', async ({
   page,
 }) => {
   await openHomeReady(page);
@@ -157,6 +157,11 @@ test('결과를 보는 도중 새 배포: 궁합·이름·자미두수·주역·
   await expectResultKept(page);
   await page.getByRole('button', { name: '날 고르기 보기' }).click();
   await expect(page.locator('[data-activity]')).toBeVisible();
+  await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
+  await page.goBack();
+  await expectResultKept(page);
+  await page.getByRole('button', { name: '집 살펴보기 시작' }).click();
+  await expect(page.locator('[data-house-question]')).toHaveCount(5);
   await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
 });
 

@@ -7,6 +7,7 @@ import {
   enterThrows,
   openDaypick,
   openGunghap,
+  openHouse,
   openIching,
   openNaming,
   openZiwei,
@@ -393,6 +394,23 @@ test('날 고르기 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸
   await switchMode(page, '전문가 모드');
   const expert = await problemsOf(page);
   expect({ easy, expert }).toEqual({ easy: CLEAN, expert: CLEAN });
+});
+
+test('집 살펴보기 화면: 대비·구조·320px 넘침 위반 0건 (고르기 전, 결과 두 모드, T15.3)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openHouse(page);
+  const before = await problemsOf(page);
+  await page.getByText('불편해요', { exact: true }).click();
+  await page.getByText('온전해요', { exact: true }).click();
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
+  const easy = await problemsOf(page);
+  await switchMode(page, '전문가 모드');
+  const expert = await problemsOf(page);
+  expect({ before, easy, expert }).toEqual({ before: CLEAN, easy: CLEAN, expert: CLEAN });
 });
 
 test('자미두수 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸 펼침, 두 모드, T14.4)', async ({

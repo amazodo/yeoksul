@@ -206,7 +206,8 @@ v1.0은 사람 검수와 베타 없이 나갔다. 그래서 용신 기본값과 
 | **v3** | 주역 점 | v2로 당겨 만듦 ([계획](proposal-iching.md), [T12.4](tasks/T12.4-iching-screen.md)). 효사 풀이는 원문을 받은 뒤 |
 | **v2** | 날 고르기(택일) | 만듦 ([계획](proposal-daypick.md), [T13.4](tasks/T13.4-daypick-screen.md)). 시각과 방향은 근거를 더 읽은 뒤 |
 | **v2** | 자미두수 | 만듦 ([계획](proposal-ziwei.md), [T14.4](tasks/T14.4-ziwei-screen.md)). 때의 운은 근거를 찾은 뒤 |
-| **후보** | 풍수·주거 분석, 기문둔갑 | [확장 분야 제안서](proposal-expansion.md)의 E1·E2 결정. 불교 경전 공부와 월하노인 점괘는 넣지 않는 안 |
+| **v2** | 집 살펴보기(풍수) | 만듦 ([계획](proposal-house.md), [T15.3](tasks/T15.3-house-screen.md)). 방향은 다른 판본과 대조한 뒤 |
+| **후보** | 기문둔갑, 풍수의 방향 | [확장 분야 제안서](proposal-expansion.md)의 E1·E2 결정. 불교 경전 공부와 월하노인 점괘는 넣지 않는 안 |
 
 ---
 

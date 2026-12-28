@@ -3,6 +3,7 @@ import { DAYPICK_TABLES } from './generated/daypick-tables';
 import { EXPRESSION_POLICIES } from './generated/expression-policy';
 import { GLOSSARIES } from './generated/glossaries';
 import { GUNGHAP_CARDS } from './generated/gunghap-cards';
+import { HOUSE_CARDS } from './generated/house-cards';
 import { ICHING_CARDS } from './generated/iching-cards';
 import { ICHING_TABLES } from './generated/iching-tables';
 import { KNOWLEDGE_JUDGMENTS } from './generated/judgments';
@@ -16,7 +17,7 @@ import type { KnowledgeBundle } from './schema/document';
 /**
  * 전체 지식 묶음 (검사·테스트용, 패키지 밖으로 내보내지 않는다).
  * 브라우저 코드는 필요한 쪽만 불러온다: 계산은 '@yeoksul/knowledge', 용어 풀이는 '@yeoksul/knowledge/glossary',
- * 규칙 카드는 '@yeoksul/knowledge/rules', 분야별 카드는 '/gunghap'·'/naming'·'/iching'·'/daypick'·'/ziwei', 판단 표는 '@yeoksul/knowledge/judgments'
+ * 규칙 카드는 '@yeoksul/knowledge/rules', 분야별 카드는 '/gunghap'·'/naming'·'/iching'·'/daypick'·'/ziwei'·'/house', 판단 표는 '@yeoksul/knowledge/judgments'
  */
 export const KNOWLEDGE: KnowledgeBundle = {
   glossaries: GLOSSARIES,
@@ -27,6 +28,7 @@ export const KNOWLEDGE: KnowledgeBundle = {
     ...ICHING_CARDS,
     ...DAYPICK_CARDS,
     ...ZIWEI_CARDS,
+    ...HOUSE_CARDS,
   ],
   expressionPolicies: EXPRESSION_POLICIES,
   ...KNOWLEDGE_CORE,

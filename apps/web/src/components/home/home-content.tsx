@@ -26,6 +26,7 @@ export function HomeContent() {
       </section>
       <LinkedEntry id="iching" />
       <LinkedEntry id="daypick" />
+      <LinkedEntry id="house" />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">간지 22자</h2>
         <GanjiPreview />

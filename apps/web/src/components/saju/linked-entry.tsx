@@ -5,6 +5,8 @@ import {
   DAYPICK_TITLE,
   GUNGHAP_PATH,
   GUNGHAP_TITLE,
+  HOUSE_PATH,
+  HOUSE_TITLE,
   ICHING_PATH,
   ICHING_TITLE,
   NAMING_PATH,
@@ -15,6 +17,7 @@ import {
 import {
   loadDaypickScreen,
   loadGunghapScreen,
+  loadHouseScreen,
   loadIchingScreen,
   loadNamingScreen,
   loadZiweiScreen,
@@ -70,9 +73,18 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     path: DAYPICK_PATH,
     load: loadDaypickScreen,
   },
+  house: {
+    titleId: 'house-title',
+    title: HOUSE_TITLE,
+    description:
+      '옛 풍수 책이 집의 빈 점과 찬 점으로 꼽은 것을 우리 집에 대 보고 손볼 곳을 찾아요. 방향과 생년월일은 묻지 않아요.',
+    buttonLabel: '집 살펴보기 시작',
+    path: HOUSE_PATH,
+    load: loadHouseScreen,
+  },
 };
 
-/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4)·자미두수(T14.4) 화면으로 가는 칸 */
+/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4)·자미두수(T14.4)·집 살펴보기(T15.3) 화면으로 가는 칸 */
 export function LinkedEntry({ id }: { id: LinkedSectionId }) {
   return <ScreenEntry {...LINKED_ENTRIES[id]} />;
 }

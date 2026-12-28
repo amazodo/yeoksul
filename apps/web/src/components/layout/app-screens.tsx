@@ -7,6 +7,7 @@ import {
   documentTitleOf,
   DAYPICK_PATH,
   GUNGHAP_PATH,
+  HOUSE_PATH,
   ICHING_PATH,
   NAMING_PATH,
   RESULT_PATH,
@@ -15,6 +16,7 @@ import {
 import {
   loadDaypickScreen,
   loadGunghapScreen,
+  loadHouseScreen,
   loadIchingScreen,
   loadNamingScreen,
   loadResultScreen,
@@ -41,10 +43,14 @@ const DaypickScreen = lazy(async () => ({ default: (await loadDaypickScreen()).D
 /** 자미두수 화면 (T14.4) */
 const ZiweiScreen = lazy(async () => ({ default: (await loadZiweiScreen()).ZiweiScreen }));
 
+/** 집 살펴보기 화면 (T15.3) */
+const HouseScreen = lazy(async () => ({ default: (await loadHouseScreen()).HouseScreen }));
+
 /** 생년월일 없이도 보이는 화면: 주소 → 화면 */
 const OPEN_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
   [ICHING_PATH, <IchingScreen key={ICHING_PATH} />],
   [DAYPICK_PATH, <DaypickScreen key={DAYPICK_PATH} />],
+  [HOUSE_PATH, <HouseScreen key={HOUSE_PATH} />],
 ]);
 
 /** 내 사주가 있어야 보이는 화면: 주소 → 화면 */
@@ -86,7 +92,7 @@ function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNod
 }
 
 /**
- * 주소에 맞는 화면. 페이지(/·/saju·/gunghap·/naming·/iching·/days·/ziwei)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
+ * 주소에 맞는 화면. 페이지(/·/saju·/gunghap·/naming·/iching·/days·/ziwei·/house)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
  * 오간다. 화면이 바뀌면 문서 제목을 바꾸고 화면 읽기 프로그램에 알린다.
  */
 export function AppScreens({

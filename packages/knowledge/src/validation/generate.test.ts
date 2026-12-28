@@ -45,6 +45,7 @@ describe('renderKnowledgeModules', () => {
       'iching-cards.ts',
       'daypick-cards.ts',
       'ziwei-cards.ts',
+      'house-cards.ts',
     ]);
     expect(cardSets['gunghap-cards.ts']).toContain(
       'export const GUNGHAP_CARDS: RuleCardDocument[] = [];',
