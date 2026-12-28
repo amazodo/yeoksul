@@ -14,6 +14,7 @@ import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import { describeInput } from '@/features/saju/input-summary';
 import {
+  isLinkedSection,
   resultSectionLinksOf,
   resultSectionsOf,
   type ResultSectionId,
@@ -101,6 +102,7 @@ function yongsinNode({ input, result, analysis, mode }: SectionContext): ReactNo
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
   const { input, result, analysis, mode, elapsedMs, timeline } = context;
   const { pillars } = result;
+  if (isLinkedSection(id)) return <LinkedEntry id={id} />;
   switch (id) {
     case 'chart':
       return <ChartSection result={result} analysis={analysis} mode={mode} />;
@@ -116,10 +118,6 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
     case 'sinsal':
       return <SinsalReference analysis={analysis} mode={mode} />;
-    case 'gunghap':
-    case 'naming':
-    case 'iching':
-      return <LinkedEntry id={id} />;
     case 'share':
       return <ShareSection input={input} result={result} analysis={analysis} />;
     case 'chat':

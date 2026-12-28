@@ -22,6 +22,10 @@ export const NAMING_TITLE = '이름 풀이';
 export const ICHING_PATH = '/iching';
 /** 주역 점 화면 이름 */
 export const ICHING_TITLE = '주역 점';
+/** 날 고르기 화면 주소 (T13.4) */
+export const DAYPICK_PATH = '/days';
+/** 날 고르기 화면 이름 */
+export const DAYPICK_TITLE = '날 고르기';
 
 /** 첫 화면이 아닌 화면의 이름 */
 const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
@@ -29,6 +33,7 @@ const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
   [GUNGHAP_PATH, GUNGHAP_TITLE],
   [NAMING_PATH, NAMING_TITLE],
   [ICHING_PATH, ICHING_TITLE],
+  [DAYPICK_PATH, DAYPICK_TITLE],
 ]);
 
 /** 주소에 맞는 문서 제목 (layout.tsx의 metadata와 같은 꼴) */

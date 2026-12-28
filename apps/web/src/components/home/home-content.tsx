@@ -25,6 +25,7 @@ export function HomeContent() {
         <ModeHint />
       </section>
       <LinkedEntry id="iching" />
+      <LinkedEntry id="daypick" />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">간지 22자</h2>
         <GanjiPreview />

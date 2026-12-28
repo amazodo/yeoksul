@@ -1,0 +1,20 @@
+# 건제십이신 — 월건의 지지에서 建이 시작해 날마다 하나씩 돈다 (T13.1)
+kind: table
+id: day-officers
+title: 건제십이신
+description: '그달의 지지(월건)와 같은 지지의 날이 建이고, 다음 날부터 除·滿·平·定·執·破·危·成·收·開·閉 차례로 돈다. 절이 드는 날은 새 달의 월건으로 세므로 앞날과 같은 이름이 한 번 더 온다(交節則疊兩值日).'
+sources:
+  - { id: DV-D66, locator: '卷四 「建除十二神」 正月建寅則寅為建' }
+rows:
+  - { id: geon, korean: 건, hanja: 建 }
+  - { id: je, korean: 제, hanja: 除 }
+  - { id: man, korean: 만, hanja: 滿 }
+  - { id: pyeong, korean: 평, hanja: 平 }
+  - { id: jeong, korean: 정, hanja: 定 }
+  - { id: jip, korean: 집, hanja: 執 }
+  - { id: pa, korean: 파, hanja: 破 }
+  - { id: wi, korean: 위, hanja: 危 }
+  - { id: seong, korean: 성, hanja: 成 }
+  - { id: su, korean: 수, hanja: 收 }
+  - { id: gae, korean: 개, hanja: 開 }
+  - { id: pye, korean: 폐, hanja: 閉 }

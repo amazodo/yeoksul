@@ -5,6 +5,7 @@ import {
   SAMPLE_ENTRY,
   fillBirth,
   enterThrows,
+  openDaypick,
   openGunghap,
   openIching,
   openNaming,
@@ -376,6 +377,22 @@ async function problemsOf(page: Page) {
 
 /** 위반이 없는 화면 */
 const CLEAN = { contrast: [], structure: [], overflows: false };
+
+test('날 고르기 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸 펼침, 두 모드, T13.4)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openDaypick(page);
+  await page.getByText('이사', { exact: true }).click();
+  await page.getByRole('button', { name: '다음 달' }).click();
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
+  const easy = await problemsOf(page);
+  await switchMode(page, '전문가 모드');
+  const expert = await problemsOf(page);
+  expect({ easy, expert }).toEqual({ easy: CLEAN, expert: CLEAN });
+});
 
 test('주역 점 화면: 대비·구조·320px 넘침 위반 0건 (던지기 전, 직접 넣기, 결과 두 모드, T12.4)', async ({
   page,

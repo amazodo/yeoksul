@@ -1,6 +1,8 @@
 'use client';
 
 import {
+  DAYPICK_PATH,
+  DAYPICK_TITLE,
   GUNGHAP_PATH,
   GUNGHAP_TITLE,
   ICHING_PATH,
@@ -9,6 +11,7 @@ import {
   NAMING_TITLE,
 } from '@/features/navigation/paths';
 import {
+  loadDaypickScreen,
   loadGunghapScreen,
   loadIchingScreen,
   loadNamingScreen,
@@ -46,9 +49,18 @@ const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, ScreenEntryProps>> = {
     path: ICHING_PATH,
     load: loadIchingScreen,
   },
+  daypick: {
+    titleId: 'daypick-title',
+    title: DAYPICK_TITLE,
+    description:
+      '혼인, 이사, 개업, 계약, 먼 길에 옛 달력 책이 좋다고 본 날과 꺼린 날을 까닭과 함께 봐요. 생년월일은 쓰지 않아요.',
+    buttonLabel: '날 고르기 보기',
+    path: DAYPICK_PATH,
+    load: loadDaypickScreen,
+  },
 };
 
-/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4) 화면으로 가는 칸 */
+/** 궁합(T10.5)·이름 풀이(T11.4)·주역 점(T12.4)·날 고르기(T13.4) 화면으로 가는 칸 */
 export function LinkedEntry({ id }: { id: LinkedSectionId }) {
   return <ScreenEntry {...LINKED_ENTRIES[id]} />;
 }

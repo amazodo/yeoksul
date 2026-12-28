@@ -26,7 +26,11 @@ describe('renderKnowledgeModules', () => {
     expect(core).not.toContain('ruleCards');
     expect(core).not.toContain('expressionPolicies');
     expect(core.endsWith('};\n')).toBe(true);
-    expect(Object.keys(tableSets)).toEqual(['judgments.ts', 'iching-tables.ts']);
+    expect(Object.keys(tableSets)).toEqual([
+      'judgments.ts',
+      'iching-tables.ts',
+      'daypick-tables.ts',
+    ]);
     expect(tableSets['judgments.ts']).toContain(
       'export const KNOWLEDGE_JUDGMENTS: TableDocument[] = [];',
     );
@@ -38,6 +42,7 @@ describe('renderKnowledgeModules', () => {
       'gunghap-cards.ts',
       'naming-cards.ts',
       'iching-cards.ts',
+      'daypick-cards.ts',
     ]);
     expect(cardSets['gunghap-cards.ts']).toContain(
       'export const GUNGHAP_CARDS: RuleCardDocument[] = [];',

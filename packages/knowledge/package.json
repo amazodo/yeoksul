@@ -8,6 +8,7 @@
   "exports": {
     ".": "./src/index.ts",
     "./expression": "./src/expression/index.ts",
+    "./daypick": "./src/daypick.ts",
     "./glossary": "./src/glossary.ts",
     "./gunghap": "./src/gunghap.ts",
     "./iching": "./src/iching.ts",

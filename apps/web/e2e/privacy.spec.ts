@@ -22,6 +22,7 @@ import {
   fillBirth,
   fillDateTimeSex,
   jsonKeys,
+  openDaypick,
   openGunghap,
   openIching,
   openNaming,
@@ -384,6 +385,21 @@ test('주역 점: 나온 괘가 요청·주소·저장소에 없고, 나갔다 �
   await page.getByRole('link', { name: '첫 화면으로' }).click();
   await page.getByRole('button', { name: '주역 점 보기' }).click();
   await expect(page.locator('[data-throws]')).toHaveAttribute('data-throws', '0');
+});
+
+test('날 고르기: 고른 할 일과 달이 요청·주소·저장소에 없다 (T13.4, FR-DP-06)', async ({ page }) => {
+  const traffic = recordTraffic(page);
+  await openDaypick(page);
+  const before = JSON.stringify(await storedState(page));
+  const visited = traffic.urls.length;
+  await page.getByText('이사', { exact: true }).click();
+  await page.getByRole('button', { name: '다음 달' }).click();
+  await expect(page.locator('[data-activity="moving"] [data-sonless]').first()).toBeAttached();
+  await expect(page).toHaveURL(/\/days$/);
+  expect(traffic.urls.length).toBe(visited);
+  expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).toBe(before);
 });
 
 test('궁합 이미지: 고른 사람의 입력값만 그린다 (검사가 실제로 잡는지 확인), PNG에 글 덩어리 없음 (T10.6)', async ({

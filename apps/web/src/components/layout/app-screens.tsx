@@ -5,12 +5,14 @@ import { lazy, Suspense, useEffect, type ReactNode } from 'react';
 import { NoInput } from '@/components/saju/no-input';
 import {
   documentTitleOf,
+  DAYPICK_PATH,
   GUNGHAP_PATH,
   ICHING_PATH,
   NAMING_PATH,
   RESULT_PATH,
 } from '@/features/navigation/paths';
 import {
+  loadDaypickScreen,
   loadGunghapScreen,
   loadIchingScreen,
   loadNamingScreen,
@@ -28,8 +30,17 @@ const GunghapScreen = lazy(async () => ({ default: (await loadGunghapScreen()).G
 /** 이름 풀이 화면 (T11.4) */
 const NamingScreen = lazy(async () => ({ default: (await loadNamingScreen()).NamingScreen }));
 
-/** 주역 점 화면 (T12.4). 생년월일이 필요 없어 입력이 없어도 보인다 */
+/** 주역 점 화면 (T12.4) */
 const IchingScreen = lazy(async () => ({ default: (await loadIchingScreen()).IchingScreen }));
+
+/** 날 고르기 화면 (T13.4) */
+const DaypickScreen = lazy(async () => ({ default: (await loadDaypickScreen()).DaypickScreen }));
+
+/** 생년월일 없이도 보이는 화면: 주소 → 화면 */
+const OPEN_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
+  [ICHING_PATH, <IchingScreen key={ICHING_PATH} />],
+  [DAYPICK_PATH, <DaypickScreen key={DAYPICK_PATH} />],
+]);
 
 /** 내 사주가 있어야 보이는 화면: 주소 → 화면 */
 const LINKED_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
@@ -62,19 +73,14 @@ function screenOf(path: string, home: ReactNode, chatEnabled: boolean): ReactNod
       </EntryScreen>
     );
   }
-  if (path === ICHING_PATH) {
-    return (
-      <LoadingScreen key={path}>
-        <IchingScreen />
-      </LoadingScreen>
-    );
-  }
+  const open = OPEN_SCREENS.get(path);
+  if (open !== undefined) return <LoadingScreen key={path}>{open}</LoadingScreen>;
   const linked = LINKED_SCREENS.get(path);
   return linked === undefined ? home : <EntryScreen key={path}>{linked}</EntryScreen>;
 }
 
 /**
- * 주소에 맞는 화면. 페이지(/·/saju·/gunghap·/naming·/iching)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
+ * 주소에 맞는 화면. 페이지(/·/saju·/gunghap·/naming·/iching·/days)가 같은 틀을 써서, 어느 쪽으로 들어와도 페이지를 새로 열지 않고
  * 오간다. 화면이 바뀌면 문서 제목을 바꾸고 화면 읽기 프로그램에 알린다.
  */
 export function AppScreens({

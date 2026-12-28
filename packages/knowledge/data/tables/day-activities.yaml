@@ -1,0 +1,160 @@
+# 할 일마다 좋다고 본 까닭과 꺼리는 까닭 (T13.1)
+kind: table
+id: day-activities
+title: 할 일별 날의 까닭
+description: 'good은 宜, avoid는 忌에 적힌 것 가운데 표로 확인한 것이다. 天願·天喜·五富·王日은 책 안에서 말이 갈려 뺐다. 大耗는 月破와, 吉期는 除日과 같은 날이라 하나로 적는다.'
+sources:
+  - { id: DV-D66, locator: '卷十一 「用事」 嫁娶 · 般移 · 開市 · 立券交易 · 行幸遣使' }
+rows:
+  - id: marriage
+    korean: 혼인
+    hanja: 嫁娶
+    good: [cheondeok, woldeok, cheondeokhap, woldeokhap, cheonsa, samhap, yukhap, bujang]
+    avoid:
+      [
+        wolpa,
+        pyeong,
+        su,
+        pye,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolhae,
+        wolyeom,
+        yeomdae,
+        daesi,
+        cheolli,
+        sapye,
+        sagi,
+        sagung,
+        omyo,
+        wangmang,
+        paljeon,
+        haeil,
+      ]
+  - id: moving
+    korean: 이사
+    hanja: 般移
+    good:
+      [
+        cheondeok,
+        woldeok,
+        cheondeokhap,
+        woldeokhap,
+        cheonsa,
+        woleun,
+        sasang,
+        sideok,
+        minil,
+        yeokma,
+        cheonma,
+        seong,
+        gae,
+      ]
+    avoid:
+      [
+        wolpa,
+        pyeong,
+        su,
+        pye,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolyeom,
+        daesi,
+        cheolli,
+        sapye,
+        omyo,
+        gwigi,
+        wangmang,
+      ]
+  - id: opening
+    korean: 개업
+    hanja: 開市
+    good: [minil, man, seong, gae]
+    avoid:
+      [
+        wolpa,
+        pyeong,
+        su,
+        pye,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolhae,
+        wolyeom,
+        daesi,
+        cheolli,
+        somo,
+        samo,
+        sapye,
+        sagung,
+        omyo,
+        gugong,
+      ]
+  - id: contract
+    korean: 계약
+    hanja: 立券交易
+    good: [minil, samhap, man, yukhap, ohap]
+    avoid:
+      [
+        wolpa,
+        pyeong,
+        su,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolhae,
+        wolyeom,
+        daesi,
+        cheolli,
+        somo,
+        samo,
+        sapye,
+        sagung,
+        omyo,
+        gugong,
+        ori,
+      ]
+  - id: travel
+    korean: 먼 길
+    hanja: 出行
+    good:
+      [
+        cheondeok,
+        woldeok,
+        cheondeokhap,
+        woldeokhap,
+        cheonsa,
+        woleun,
+        sasang,
+        sideok,
+        yeokma,
+        cheonma,
+        geon,
+        je,
+        gae,
+      ]
+    avoid:
+      [
+        wolpa,
+        pyeong,
+        su,
+        pye,
+        geopsal,
+        jaesal,
+        wolsal,
+        wolhyeong,
+        wolyeom,
+        daesi,
+        cheolli,
+        cheonjeok,
+        sapye,
+        omyo,
+        wangmang,
+        sail,
+      ]

@@ -2,6 +2,7 @@
  * 개인 풀이와 따로 나오는 카드 묶음 (T11.3). 문서마다 생성 파일과 쓸 수 있는 사실이 다르다.
  * 새 분야의 카드는 여기에 한 줄을 더하고, '@yeoksul/knowledge/<분야>' 진입점을 만든다.
  */
+import { DAYPICK_DOCUMENT_ID, DAYPICK_FACTS } from './daypick-facts';
 import { GUNGHAP_DOCUMENT_ID, GUNGHAP_FACTS } from './gunghap-facts';
 import { ICHING_DOCUMENT_ID, ICHING_FACTS } from './iching-facts';
 import { NAMING_DOCUMENT_ID, NAMING_FACTS } from './naming-facts';
@@ -39,6 +40,13 @@ export const SEPARATE_CARD_SETS: readonly SeparateCardSet[] = [
     constant: 'ICHING_CARDS',
     factsName: 'schema/iching-facts.ts의 ICHING_FACTS',
     facts: ICHING_FACTS,
+  },
+  {
+    documentId: DAYPICK_DOCUMENT_ID,
+    file: 'daypick-cards.ts',
+    constant: 'DAYPICK_CARDS',
+    factsName: 'schema/daypick-facts.ts의 DAYPICK_FACTS',
+    facts: DAYPICK_FACTS,
   },
 ];
 

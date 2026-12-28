@@ -26,6 +26,7 @@ import {
   twelveSpiritsRowSchema,
   woldeokRowSchema,
 } from './rows/sinsal';
+import { dayActivityRowSchema, dayOfficerRowSchema, dayStarRowSchema } from './rows/daypick';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
 import { hexagramRowSchema, trigramRowSchema } from './rows/iching';
 import { initialSoundElementRowSchema } from './rows/naming';
@@ -82,6 +83,9 @@ export const TABLE_ROW_SCHEMAS = {
   'initial-sound-elements': initialSoundElementRowSchema,
   trigrams: trigramRowSchema,
   hexagrams: hexagramRowSchema,
+  'day-officers': dayOfficerRowSchema,
+  'day-stars': dayStarRowSchema,
+  'day-activities': dayActivityRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -111,6 +115,15 @@ export const ICHING_TABLE_IDS = ['trigrams', 'hexagrams'] as const satisfies rea
 
 export type IchingTableId = (typeof ICHING_TABLE_IDS)[number];
 
+/** 날 고르기 표 (T13.1). 날 고르기 화면에서만 쓰므로 '@yeoksul/knowledge/daypick'의 getDaypickRows로 읽는다 */
+export const DAYPICK_TABLE_IDS = [
+  'day-officers',
+  'day-stars',
+  'day-activities',
+] as const satisfies readonly TableId[];
+
+export type DaypickTableId = (typeof DAYPICK_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -119,7 +132,8 @@ export const SEPARATE_TABLE_SETS: readonly {
 }[] = [
   { file: 'judgments.ts', constant: 'KNOWLEDGE_JUDGMENTS', ids: JUDGMENT_TABLE_IDS },
   { file: 'iching-tables.ts', constant: 'ICHING_TABLES', ids: ICHING_TABLE_IDS },
+  { file: 'daypick-tables.ts', constant: 'DAYPICK_TABLES', ids: DAYPICK_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
-export type CoreTableId = Exclude<TableId, JudgmentTableId | IchingTableId>;
+export type CoreTableId = Exclude<TableId, JudgmentTableId | IchingTableId | DaypickTableId>;
