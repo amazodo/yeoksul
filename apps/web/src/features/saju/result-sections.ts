@@ -6,6 +6,7 @@
  * 원국표와 오행은 맨 위의 펼친 책 두 쪽에 놓인다 (T16.2).
  * 다른 화면으로 가는 여섯 칸은 내 풀이를 다 읽은 뒤, 결과 이미지 앞의 이어 보기 한 판에 모은다 (T16.2). 내 사주를 쓰는 궁합과 자미두수가 앞이다.
  * AI 상담(T8.8)은 결과 이미지 바로 뒤다: 풀이를 다 읽은 뒤 묻는 칸이라 결과 화면 아래에 둔다.
+ * 풀이 내려받기(T17.3)는 두 모드 모두 맨 끝이다. 맨 위에도 단추가 하나 더 있다.
  */
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -26,7 +27,8 @@ export type ResultSectionId =
   | 'house'
   | 'share'
   | 'chat'
-  | 'trace';
+  | 'trace'
+  | 'save';
 
 /** 다른 화면으로 이어지는 칸 */
 const LINKED_SECTION_IDS = ['gunghap', 'ziwei', 'naming', 'iching', 'daypick', 'house'] as const;
@@ -67,6 +69,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'house',
     'share',
     'chat',
+    'save',
   ],
   expert: [
     'chart',
@@ -85,6 +88,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'share',
     'chat',
     'trace',
+    'save',
   ],
 };
 
@@ -106,6 +110,7 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, Omit<ResultSectionLink, 'i
   share: { label: '이미지 공유', anchor: 'share-title' },
   chat: { label: 'AI 상담', anchor: 'chat-title' },
   trace: { label: '계산 과정', anchor: 'trace-title' },
+  save: { label: '내려받기', anchor: 'save-title' },
 };
 
 /** 화면에 있는 칸 (운의 흐름은 대운을 구할 수 있을 때만, AI 상담은 서버에서 켰을 때만) */

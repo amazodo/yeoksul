@@ -89,10 +89,13 @@ test('휴대폰 기기 프로필: 입력 → 원국표 → 풀이, 가로 넘침
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: `test-results/device-${name}-easy.png`, animations: 'disabled' });
 
-  const reading = page.getByRole('region', { name: '원국 풀이' });
-  const firstNote = reading.getByRole('listitem').filter({ hasText: '근거 보기' }).first();
-  await firstNote.getByText('근거 보기').tap();
-  await expect(firstNote.getByText(/^근거: [A-Z]{2}-[A-Z]\d+/)).toBeVisible();
+  // 접힌 낱말 풀이를 손가락으로 펴고, 위의 단추로 풀이를 내려받는다 (T17.3)
+  const terms = page.locator('details[data-terms]').first();
+  await terms.getByText(/^낱말 풀이/).tap();
+  await expect(terms.locator('[data-term]').first()).toBeVisible();
+  const download = page.waitForEvent('download');
+  await page.locator('[data-save="top"]').getByRole('button', { name: '풀이 내려받기' }).tap();
+  expect((await download).suggestedFilename()).toMatch(/^kodosa-saju-\d{8}\.txt$/);
 
   await page.getByRole('button', { name: '전문가 모드' }).tap();
   const stages = page.locator('[data-detail="twelve-stage"] td');

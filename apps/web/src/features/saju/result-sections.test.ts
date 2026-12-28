@@ -24,14 +24,15 @@ describe('결과 화면 칸 차례', () => {
       'house',
       'share',
       'chat',
+      'save',
     ]);
   });
 
-  it('전문가 모드: 강약·용신 → 원국 풀이 → 주제별 풀이 → 운, 마지막에 계산 과정', () => {
+  it('전문가 모드: 강약·용신 → 원국 풀이 → 주제별 풀이 → 운, 끝에 계산 과정과 내려받기', () => {
     const sections = resultSectionsOf('expert', { luck: true, chat: true });
     expect(sections.indexOf('yongsin')).toBeLessThan(sections.indexOf('interpretation'));
     expect(sections.indexOf('reading')).toBeLessThan(sections.indexOf('interpretation'));
-    expect(sections.at(-1)).toBe('trace');
+    expect(sections.slice(-2)).toEqual(['trace', 'save']);
   });
 
   it('대운을 못 구하면 운의 흐름 칸은 없다', () => {
@@ -67,6 +68,7 @@ describe('결과 화면 칸 차례', () => {
       '이미지 공유',
       'AI 상담',
       '계산 과정',
+      '내려받기',
     ]);
     expect(new Set(links.map((link) => link.anchor)).size).toBe(links.length);
   });

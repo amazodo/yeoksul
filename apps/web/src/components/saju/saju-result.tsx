@@ -33,6 +33,7 @@ import {
   type ResultSectionId,
 } from '@/features/saju/result-sections';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
+import type { SajuTextSource } from '@/features/saju-file/saju-text-parts';
 import { useLuckTimeline, type LuckTimeline } from '@/features/saju/use-luck-timeline';
 import { useShownTopics } from '@/features/saju/use-shown-topics';
 import { useBirthInputStore } from '@/stores/birth-input-store';
@@ -49,6 +50,7 @@ import { LuckSection } from './luck-section';
 import { BackToForm, NoInput } from './no-input';
 import { PillarChart } from './pillar-chart';
 import { ResultNav } from './result-nav';
+import { SaveAtTop, SaveSection } from './save-file';
 import { SectionGuide } from './section-guide';
 import { ShareSection } from './share-section';
 import { SinsalReference } from './sinsal-reference';
@@ -132,6 +134,13 @@ interface SectionContext {
   readonly shown: RefinedTopics;
 }
 
+/** 내려받는 글의 재료 */
+function textSourceOf(context: SectionContext): SajuTextSource {
+  const { input, result, analysis, timeline, luck, moments, shown } = context;
+  const southern = isSouthernBirth(input.place);
+  return { result, analysis, timeline, luck, moments, topics: shown.topics, southern };
+}
+
 /** 강약·용신 칸 (남반구 출생이면 계절 안내가 붙는다) */
 function yongsinNode({ input, result, analysis, mode }: SectionContext): ReactNode {
   const southern = isSouthernBirth(input.place);
@@ -175,6 +184,8 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
       return <ChatSection {...{ input, result, mode, timeline }} />;
     case 'trace':
       return <TracePanel result={result} elapsedMs={elapsedMs} />;
+    case 'save':
+      return <SaveSection source={textSourceOf(context)} />;
     default:
       return null;
   }
@@ -188,18 +199,20 @@ function analysisOf(result: CalculationResult) {
   return analyzeChart(result.pillars, getSchoolProfile(result.options.profileId).tableVariants);
 }
 
-/** 화면 머리: 제목, 입력한 내용, 적용 설정 */
+/** 화면 머리: 제목, 입력한 내용, 적용 설정, 내려받기 단추 */
 function ResultBand(props: {
   input: BirthInput;
   /** 계산이 실패했으면 null */
   result: CalculationResult | null;
   mode: ViewMode;
+  children?: ReactNode;
 }) {
-  const { input, result, mode } = props;
+  const { input, result, mode, children } = props;
   return (
     <ScreenBand title={<h1 className={SCREEN_TITLE_CLASS}>{RESULT_TITLE}</h1>}>
       <p className="text-base text-band-foreground">{describeInput(input)}</p>
       {result !== null && <AppliedSettingsLine options={result.options} mode={mode} />}
+      {children}
     </ScreenBand>
   );
 }
@@ -236,7 +249,9 @@ function ResultBody(props: ResultBodyProps) {
   const sections = resultSectionsOf(mode, available);
   return (
     <>
-      <ResultBand input={input} result={result} mode={mode} />
+      <ResultBand input={input} result={result} mode={mode}>
+        <SaveAtTop source={textSourceOf(context)} />
+      </ResultBand>
       <ResultNav links={resultSectionLinksOf(sections)} />
       <ChartSpread {...context} />
       <ScreenBody>

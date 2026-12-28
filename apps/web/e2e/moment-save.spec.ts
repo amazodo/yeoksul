@@ -1,0 +1,113 @@
+/**
+ * 오늘의 운과 이번 달의 운(T17.2), 풀이 내려받기(T17.3).
+ * 파일의 묶음과 차례는 단위 시험(saju-text.test.ts)이 보고, 여기서는 화면의 글과 파일이 같은지,
+ * 입력값이 파일·복사한 글에 없는지, 서버에 아무것도 보내지 않는지를 본다.
+ */
+import { readFile } from 'node:fs/promises';
+
+import type { Download, Page } from '@playwright/test';
+
+import { expect, test } from './fixtures';
+import { openResult, switchMode } from './helpers';
+
+/** 오늘을 고정한다: 2026-12-29(화) 丁丑일, 대설~소한의 庚子월 */
+const NOW = new Date('2026-12-29T12:00:00+09:00');
+
+/** 파일과 복사한 글에 있으면 안 되는 표본의 입력값 (1990-05-15 14:30 여 서울 종로구) */
+const INPUT_VALUES = /1990|5월 15일|14:30|14시|종로|서울/;
+
+test.use({ viewport: { width: 360, height: 740 } });
+
+/** 단추를 눌러 받은 파일 */
+async function downloadBy(page: Page, place: 'top' | 'bottom', name: string): Promise<Download> {
+  const download = page.waitForEvent('download');
+  await page.locator(`[data-save="${place}"]`).getByRole('button', { name }).click();
+  return download;
+}
+
+/** 받은 파일의 글 */
+async function textOf(download: Download): Promise<string> {
+  return readFile(await download.path(), 'utf8');
+}
+
+test('오늘의 운과 이번 달의 운: 날짜와 간지, 풀이, 해 볼 일이 주제별 풀이의 맨 앞에 있고 운의 흐름에서 바로 간다', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(NOW);
+  await openResult(page);
+  const today = page.locator('article[data-moment="day"]');
+  await expect(today.getByRole('heading', { name: '오늘의 운' })).toBeVisible();
+  await expect(today).toContainText('12월 29일 화요일 · 丁丑 정축일');
+  await expect(today).toContainText('해 볼 일');
+  const month = page.locator('article[data-moment="month"]');
+  await expect(month).toContainText(/12월 7일부터 1월 5일까지 · 庚子 경자월/);
+  await expect(month.locator('dt')).toHaveText(['일', '돈', '사람']);
+  const luck = page.getByRole('region', { name: '운의 흐름' });
+  await expect(luck.locator('[data-moment-card="month"]')).toContainText('庚子');
+  await luck.getByRole('link', { name: '오늘 풀이 보기' }).click();
+  await expect(today.getByRole('heading', { name: '오늘의 운' })).toBeInViewport();
+  // 전문가 모드에서도 같은 풀이를 보인다
+  const paragraphs = await today.locator('p').allInnerTexts();
+  await switchMode(page, '전문가 모드');
+  await expect(today.locator('p')).toHaveText(paragraphs);
+});
+
+test('오늘의 운은 날이 바뀌면 바뀐다', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-12-30T00:10:00+09:00'));
+  await openResult(page);
+  await expect(page.locator('article[data-moment="day"]')).toContainText(
+    '12월 30일 수요일 · 戊寅 무인일',
+  );
+});
+
+test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면의 풀이가 들어 있고 입력값은 없다', async ({
+  page,
+}) => {
+  await page.clock.setFixedTime(NOW);
+  await openResult(page);
+  // AI 다듬기 요청이 끝난 뒤부터 센다
+  const reading = page.getByRole('region', { name: '주제별 풀이' });
+  await expect(reading).toHaveAttribute('data-refine', 'disabled');
+  const requests: string[] = [];
+  page.on('request', (request) => requests.push(request.url()));
+  const top = await downloadBy(page, 'top', '풀이 내려받기');
+  expect(top.suggestedFilename()).toBe('kodosa-saju-20261229.txt');
+  await expect(page.locator('[data-save="top"] [role="status"]')).toContainText('저장했어요');
+  const bottom = await downloadBy(page, 'bottom', '파일로 내려받기');
+  const text = await textOf(top);
+  expect(await textOf(bottom)).toBe(text);
+  const shown = await page.locator('article[data-moment] > p:not([data-remedy])').allInnerTexts();
+  expect(shown.length).toBeGreaterThan(4);
+  for (const paragraph of shown) expect(text).toContain(paragraph);
+  expect(text).toContain('연주: 庚午(경오)');
+  expect(text).not.toMatch(INPUT_VALUES);
+  // blob 주소는 기기 안의 주소다
+  expect(requests.filter((url) => !url.startsWith('blob:'))).toEqual([]);
+});
+
+test('글 복사하기: 클립보드에 같은 글을 넣는다. 막히면 내려받으라고 알린다', async ({ page }) => {
+  await page.addInitScript(() => {
+    const state = window as unknown as { copied: string | null; blocked: boolean };
+    state.copied = null;
+    state.blocked = false;
+    const writeText = (text: string) => {
+      if (state.blocked) return Promise.reject(new Error('막힘'));
+      state.copied = text;
+      return Promise.resolve();
+    };
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText } });
+  });
+  await openResult(page);
+  const section = page.locator('[data-save="bottom"]');
+  const copy = section.getByRole('button', { name: '글 복사하기' });
+  await copy.click();
+  await expect(section.locator('[data-save-done="copied"]')).toBeVisible();
+  const copied = await page.evaluate(() => (window as unknown as { copied: string }).copied);
+  expect(copied).toContain('[AI에게 주는 부탁]');
+  expect(copied).not.toMatch(INPUT_VALUES);
+  await page.evaluate(() => {
+    (window as unknown as { blocked: boolean }).blocked = true;
+  });
+  await copy.click();
+  await expect(section.locator('[data-save-done="blocked"]')).toBeVisible();
+});
