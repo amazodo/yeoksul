@@ -87,3 +87,11 @@ export const GUNGHAP_FACTS: Readonly<Record<GunghapFactName, RuleFactSpec>> = {
   },
   ...BOOLEAN_FACTS,
 };
+
+/** 두 사람의 일간·일지가 만나는 모습 (gunghap-lines, T18.7): 합만 / 합과 충·형 / 충·형만 / 같은 글자 / 어느 쪽도 아님 */
+export const GUNGHAP_BONDS = ['pull', 'spark', 'clash', 'alike', 'calm'] as const;
+export type GunghapBond = (typeof GUNGHAP_BONDS)[number];
+
+/** 필요한 기운을 누가 받는지 (T18.7): 서로 / 내가 받음 / 상대가 받음 / 뚜렷하지 않음 */
+export const GUNGHAP_GIVES = ['mutual', 'mine', 'partner', 'none'] as const;
+export type GunghapGive = (typeof GUNGHAP_GIVES)[number];

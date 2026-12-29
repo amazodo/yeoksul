@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { checkExpression, checkRuleCardExpressions, EXPRESSION_RULES } from './expression';
-import { listGunghapCards } from './gunghap';
+import { checkSentence } from './expression';
+import { getGunghapRows, listGunghapCards } from './gunghap';
 import { listRuleCards } from './rules';
-import { GUNGHAP_FACTS } from './schema/gunghap-facts';
+import { GUNGHAP_BONDS, GUNGHAP_FACTS, GUNGHAP_GIVES } from './schema/gunghap-facts';
 import type { Condition, RuleCard } from './schema/rule-card';
 
 const CARDS = listGunghapCards();
@@ -122,5 +123,27 @@ describe('두 사람용 금지 표현 (T10.3)', () => {
     '상대에게 많은 기운이 내게 필요한 기운을 북돋워 줘요.',
   ])('막지 않는다: %s', (text) => {
     expect(blockedBy(text)).toEqual([]);
+  });
+});
+
+describe('두 사람 사이를 부르는 한 줄 (T18.7)', () => {
+  const lines = getGunghapRows('gunghap-lines');
+  const bonds = getGunghapRows('gunghap-bonds');
+
+  it('만나는 모습 다섯과 주고받는 넷의 짝이 빠짐없이 하나씩, 해 볼 일이 모습마다 하나씩 있다', () => {
+    const pairs = GUNGHAP_BONDS.flatMap((bond) => GUNGHAP_GIVES.map((give) => `${bond} ${give}`));
+    expect(lines.map((row) => `${row.bond} ${row.give}`)).toEqual(pairs);
+    expect(bonds.map((row) => row.bond)).toEqual([...GUNGHAP_BONDS]);
+  });
+
+  it('모두 다른 말이고 사이로 끝나며, 점수·성별·금지 표현이 없다', () => {
+    expect(new Set(lines.map((row) => row.headline)).size).toBe(lines.length);
+    expect(lines.filter((row) => !row.headline.endsWith(' 사이'))).toEqual([]);
+    for (const text of [...lines.map((row) => row.headline), ...bonds.map((row) => row.tip)]) {
+      expect(text).not.toMatch(
+        /\d|점수|등급|남편|아내|부부|연인|결혼|이혼|남자|여자|[\u4e00-\u9fff]/u,
+      );
+      expect(checkSentence(text, 'user'), text).toEqual([]);
+    }
   });
 });

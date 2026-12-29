@@ -191,7 +191,7 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
     case 'sinsal':
       return <SinsalReference analysis={analysis} mode={mode} />;
     case 'share':
-      return <ShareSection input={input} result={result} analysis={analysis} />;
+      return <ShareSection {...{ input, result, analysis }} reading={context} />;
     case 'chat':
       return <ChatSection {...{ input, result, mode, timeline }} />;
     case 'trace':

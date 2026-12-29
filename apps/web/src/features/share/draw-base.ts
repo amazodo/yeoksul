@@ -79,6 +79,7 @@ export const TEXT = {
   hanja: { size: 120, line: 120, weight: 700 },
   korean: { size: 32, line: 40, weight: 400 },
   detail: { size: 26, line: 34, weight: 400 },
+  lead: { size: 48, line: 66, weight: 700 },
   section: { size: 40, line: 60, weight: 700 },
   heading: { size: 32, line: 52, weight: 700 },
   body: { size: 32, line: 48, weight: 400 },
@@ -248,6 +249,17 @@ export function drawCell(
     TEXT.detail,
     `${fonts.sans}, ${fonts.hanja}`,
   );
+}
+
+/** 받은 사람이 찾아올 주소 (T18.7) */
+export function drawAddress(
+  ctx: ShareCanvas,
+  address: string,
+  theme: ShareTheme,
+  top: number,
+): number {
+  ctx.fillStyle = theme.palette.primary;
+  return paragraph(ctx, `내 사주도 보기: ${address}`, top + LAYOUT.gap, TEXT.heading, theme);
 }
 
 /** 이미지 아래의 작은 글: 가는 줄, 계산 기준, 면책 문구 */

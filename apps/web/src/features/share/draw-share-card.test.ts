@@ -11,6 +11,17 @@ import { drawShareCard } from './draw-share-card';
 import { RecordingCanvas, rightEdge, TEST_THEME } from './recording-canvas';
 import { shareCardOf } from './share-card';
 
+/** 풀이 네 줄. 넷째는 폭을 넘겨 줄이 나뉘는 긴 말 */
+const LINES = [
+  { label: '나는', headline: '무쇠처럼 맺고 끊음이 또렷한 사람' },
+  { label: '일할 때는', headline: '스스로 서서 제 몫을 해내는 일꾼' },
+  { label: '재물은', headline: '재물보다 실력이 앞서는 사주' },
+  {
+    label: '지금은',
+    headline: '지금까지 쌓아 온 것을 하나씩 거두면서 다음 걸음을 천천히 고르는 때',
+  },
+];
+
 const SAMPLE: BirthInput = {
   date: { calendar: 'solar', year: 1990, month: 5, day: 15 },
   time: { known: true, hour: 14, minute: 30 },
@@ -30,7 +41,7 @@ function draw(input: BirthInput, includeBirth: boolean) {
   const canvas = new RecordingCanvas();
   const height = drawShareCard(
     canvas,
-    shareCardOf(input, result, analysis, { includeBirth }),
+    shareCardOf(input, result, analysis, { includeBirth, lines: LINES }),
     TEST_THEME,
   );
   return { canvas, height, all: canvas.texts.map((item) => item.text).join('\n') };
@@ -45,7 +56,9 @@ describe('결과 이미지 그리기', () => {
   it('서비스 이름·제목·간지 여덟 글자를 그리고, 간지는 한자 웹폰트로', () => {
     const { canvas, all } = draw(SAMPLE, false);
     expect(all).toContain('코도사');
-    expect(all).toContain('사주 원국');
+    expect(all).toContain('사주 풀이');
+    expect(all).toContain('무쇠처럼 맺고 끊음이 또렷한 사람');
+    expect(all).toContain('내 사주도 보기: yeoksul.vercel.app');
     const hanja = canvas.texts.filter((item) => item.font.includes('px ganji-test'));
     expect(hanja.map((item) => item.text).join('')).toBe('癸未庚辰辛巳庚午');
   });

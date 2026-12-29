@@ -3,6 +3,7 @@
  * 함께 쓰는 부품은 draw-base.ts에 있다.
  */
 import {
+  drawAddress,
   drawCell,
   drawFinePrint,
   drawHeader,
@@ -17,6 +18,25 @@ import {
   type ShareTheme,
 } from './draw-base';
 import type { ShareCard, ShareColumn } from './share-card';
+
+/** 풀이 네 줄의 이름 칸 폭 (px) */
+const LINE_LABEL_WIDTH = 176;
+
+/** 풀이 네 줄: 이름을 왼쪽에 작게, 한마디를 크게 (T18.7) */
+function drawLines(ctx: ShareCanvas, card: ShareCard, theme: ShareTheme, top: number): number {
+  const { palette, fonts } = theme;
+  let y = top;
+  for (const { label, headline } of card.lines) {
+    ctx.fillStyle = palette.muted;
+    line(ctx, label, LAYOUT.pad, y, TEXT.label, fonts.sans);
+    ctx.fillStyle = palette.primary;
+    y = paragraph(ctx, headline, y, TEXT.section, theme, {
+      x: LAYOUT.pad + LINE_LABEL_WIDTH,
+      width: LAYOUT.content - LINE_LABEL_WIDTH,
+    });
+  }
+  return y + LAYOUT.gap;
+}
 
 /** 원국표: 기둥 이름, 천간 줄, 지지 줄 */
 function drawChart(
@@ -76,7 +96,7 @@ function drawElements(ctx: ShareCanvas, card: ShareCard, theme: ShareTheme, top:
   return y + LAYOUT.section - LAYOUT.barRow + TEXT.body.size;
 }
 
-/** 요약·안내·계산 기준·면책 문구 */
+/** 요약·안내·주소·계산 기준·면책 문구 */
 function drawFooter(ctx: ShareCanvas, card: ShareCard, theme: ShareTheme, top: number): number {
   const { palette } = theme;
   let y = top;
@@ -84,6 +104,7 @@ function drawFooter(ctx: ShareCanvas, card: ShareCard, theme: ShareTheme, top: n
   for (const text of card.summary) y = paragraph(ctx, text, y, TEXT.body, theme);
   ctx.fillStyle = palette.muted;
   for (const text of card.notes) y = paragraph(ctx, text, y, TEXT.note, theme);
+  y = drawAddress(ctx, card.address, theme, y);
   return drawFinePrint(ctx, [card.settings, card.disclaimer], theme, y);
 }
 
@@ -95,7 +116,8 @@ export function drawShareCard(ctx: ShareCanvas, card: ShareCard, theme: ShareThe
   ctx.textBaseline = 'alphabetic';
   const birthLines = card.birthLine === null ? [] : [card.birthLine];
   let y = drawHeader(ctx, { ...card, birthLines }, theme, FIRST_LINE);
-  y = drawChart(ctx, card.columns, theme, y + LAYOUT.gap);
+  y = drawLines(ctx, card, theme, y + LAYOUT.gap);
+  y = drawChart(ctx, card.columns, theme, y);
   y = drawElements(ctx, card, theme, y);
   return imageHeight(drawFooter(ctx, card, theme, y));
 }

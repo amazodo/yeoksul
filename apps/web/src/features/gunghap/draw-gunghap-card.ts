@@ -1,9 +1,10 @@
 /**
- * 궁합 이미지 그리기 (T10.6). 위에서 아래로 머리 → 두 사람의 일주 → 풀이 → 안내를 쌓는다.
+ * 궁합 이미지 그리기 (T10.6). 위에서 아래로 머리 → 사이를 부르는 한 줄 → 두 사람의 일주 → 풀이 → 안내를 쌓는다.
  * 치수·글자 크기·글자 칸은 결과 이미지와 같은 부품(features/share/draw-base.ts)을 쓴다.
  */
 import { SERVICE_NAME } from '@/lib/site';
 import {
+  drawAddress,
   drawCell,
   drawFinePrint,
   drawHeader,
@@ -82,6 +83,14 @@ function drawParty(
   return neededY;
 }
 
+/** 두 사람 사이를 부르는 한 줄과 함께 해 볼 일 (T18.7) */
+function drawLine(ctx: ShareCanvas, card: GunghapCard, theme: ShareTheme, top: number): number {
+  ctx.fillStyle = theme.palette.primary;
+  const y = paragraph(ctx, card.line.headline, top + LAYOUT.gap, TEXT.lead, theme);
+  ctx.fillStyle = theme.palette.foreground;
+  return paragraph(ctx, card.line.tip, y, TEXT.body, theme) + LAYOUT.gap;
+}
+
 /** 두 사람을 나란히 그린다 */
 function drawParties(ctx: ShareCanvas, card: GunghapCard, theme: ShareTheme, top: number): number {
   const bottoms = card.parties.map((party, index) =>
@@ -140,10 +149,12 @@ function drawSection(
 export function drawGunghapCard(ctx: ShareCanvas, card: GunghapCard, theme: ShareTheme): number {
   ctx.textBaseline = 'alphabetic';
   let y = drawHeader(ctx, card, theme, FIRST_LINE);
+  y = drawLine(ctx, card, theme, y);
   y = drawParties(ctx, card, theme, y + LAYOUT.gap);
   for (const section of card.sections) y = drawSection(ctx, section, theme, y);
   ctx.fillStyle = theme.palette.muted;
   for (const text of card.notes) y = paragraph(ctx, text, y, TEXT.note, theme);
+  y = drawAddress(ctx, card.address, theme, y);
   return imageHeight(drawFinePrint(ctx, [card.settings, card.disclaimer], theme, y));
 }
 

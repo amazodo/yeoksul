@@ -69,6 +69,11 @@ test('쉬운 모드: 두 원국표 → 필요한 기운 → 풀이 → 각자의
   ]);
   expect(await partyGlyphs(page, '나')).toBe('癸庚辛庚未辰巳午');
   expect(await partyGlyphs(page, '상대')).toMatch(/^.丙乙戊.寅卯辰$/);
+  // 두 사람을 부르는 한 줄이 첫 화면에 있고, 풀이로 바로 간다 (T18.7)
+  await expect(page.locator('[data-gunghap-line]')).toHaveText(/ 사이$/u);
+  await expect(page.locator('[data-gunghap-line]')).toBeInViewport();
+  await page.getByRole('link', { name: '잘 맞는 점' }).click();
+  await expect(page.getByRole('heading', { name: '잘 맞는 점' })).toBeInViewport();
   await expect(page.locator('[data-needed="mine"] dd')).toHaveText('화(火)');
   await expect(page.locator('[data-needed="partner"] dd')).toHaveText('금(金)');
   await expect(page.getByText('궁합은 재미와 참고로 봐 주세요.')).toBeVisible();

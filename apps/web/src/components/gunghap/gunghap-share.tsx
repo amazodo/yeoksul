@@ -26,9 +26,9 @@ function ShareGuide({ partnerBirth }: { partnerBirth: boolean }) {
   return (
     <>
       <p className="text-sm text-muted-foreground">
-        두 사람의 일주 두 글자와 필요한 기운, 위의 풀이를 이미지로 만들어요. 이미지는 이 기기에서만
-        만들고 서버로 보내지 않아요. 여덟 글자를 모두 넣으면 태어난 날을 거꾸로 찾을 수 있어서, 두
-        글자만 넣어요.
+        두 사람을 부르는 한 줄과 일주 두 글자, 필요한 기운, 위의 풀이를 이미지로 만들어요. 이미지는
+        이 기기에서만 만들고 서버로 보내지 않아요. 여덟 글자를 모두 넣으면 태어난 날을 거꾸로 찾을
+        수 있어서, 두 글자만 넣어요.
       </p>
       <p className="rounded-lg border border-notice-border bg-notice p-3 text-sm leading-relaxed">
         <strong>상대에게 먼저 물어보고 공유해 주세요.</strong>{' '}
@@ -65,7 +65,7 @@ function BirthChoices(props: {
 /** 미리보기의 대체 글: 누구의 생년월일시가 들었는지까지 */
 function altOf(included: readonly GunghapParty[]): string {
   const births = included.map((party) => `, ${PARTY_NAMES[party]}의 생년월일시·출생지`);
-  return `궁합 이미지 미리보기: 두 사람의 일주, 필요한 기운, 풀이${births.join('')}`;
+  return `궁합 이미지 미리보기: 두 사람을 부르는 한 줄, 일주, 필요한 기운, 풀이${births.join('')}`;
 }
 
 /**

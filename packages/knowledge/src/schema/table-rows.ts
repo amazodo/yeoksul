@@ -34,6 +34,7 @@ import {
   dayWishRowSchema,
   dayWordRowSchema,
 } from './rows/daypick';
+import { gunghapBondRowSchema, gunghapLineRowSchema } from './rows/gunghap';
 import { gyeokgukOutcomeRowSchema, gyeokgukSelectionRowSchema } from './rows/gyeokguk';
 import {
   hexagramRowSchema,
@@ -182,6 +183,8 @@ export const TABLE_ROW_SCHEMAS = {
   'topic-career-ways': topicCareerWayRowSchema,
   'topic-career-moves': topicCareerMoveRowSchema,
   'topic-career-turns': topicCareerTurnRowSchema,
+  'gunghap-lines': gunghapLineRowSchema,
+  'gunghap-bonds': gunghapBondRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -294,6 +297,14 @@ export const TOPIC_TABLE_IDS = [
 
 export type TopicTableId = (typeof TOPIC_TABLE_IDS)[number];
 
+/** 궁합의 한 줄 표 (T18.7). '@yeoksul/knowledge/gunghap'의 getGunghapRows로 읽는다 */
+export const GUNGHAP_TABLE_IDS = [
+  'gunghap-lines',
+  'gunghap-bonds',
+] as const satisfies readonly TableId[];
+
+export type GunghapTableId = (typeof GUNGHAP_TABLE_IDS)[number];
+
 /** 따로 내보내는 표 묶음: 생성 파일과 그 안의 상수 이름 */
 export const SEPARATE_TABLE_SETS: readonly {
   readonly file: string;
@@ -308,6 +319,7 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
   { file: 'luck-tables.ts', constant: 'LUCK_TABLES', ids: LUCK_TABLE_IDS },
   { file: 'topic-tables.ts', constant: 'TOPIC_TABLES', ids: TOPIC_TABLE_IDS },
+  { file: 'gunghap-tables.ts', constant: 'GUNGHAP_TABLES', ids: GUNGHAP_TABLE_IDS },
 ];
 
 /** 기본 진입점(getTableRows)에서 읽는 표: 따로 내보내는 표를 뺀 나머지 */
@@ -321,4 +333,5 @@ export type CoreTableId = Exclude<
   | NamingTableId
   | LuckTableId
   | TopicTableId
+  | GunghapTableId
 >;

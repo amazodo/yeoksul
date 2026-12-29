@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { describeInput } from '@/features/saju/input-summary';
 
 import { gunghapCardOf, NO_BIRTH, type GunghapCard, type GunghapInputs } from './gunghap-card';
-import { comparisonOf, gunghapReadingOf, type GunghapResults } from './gunghap-view';
+import { comparisonOf, gunghapLineOf, gunghapReadingOf, type GunghapResults } from './gunghap-view';
 
 /** e2e 기본 입력과 같은 1990-05-15 14:30 여자 종로: 庚午 辛巳 庚辰 癸未 */
 const MINE: BirthInput = {
@@ -111,6 +111,15 @@ describe('궁합 이미지의 내용', () => {
     expect(card.sections[0]?.points[0]?.elements).toBe(
       '상대가 가진 기운: 목(木) · 내가 가진 기운: 금(金)',
     );
+  });
+
+  it('화면과 같은 한 줄과 해 볼 일, 찾아올 주소를 넣는다 (T18.7)', () => {
+    const { card, results } = cardOf();
+    expect(card.line).toEqual(gunghapLineOf(comparisonOf(results)));
+    expect(card.line.headline).toMatch(/ 사이$/u);
+    expect(card.address).toBe('yeoksul.vercel.app');
+    const headlines = new Set(PARTNERS.map((partner) => cardOf(partner).card.line.headline));
+    expect(headlines.size).toBeGreaterThan(8);
   });
 
   it('맞춰 갈 점에는 언제나 해 볼 방법이 있고, 점수로 읽힐 글은 없다 (FR-GH-06·07)', () => {

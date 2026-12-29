@@ -1,6 +1,11 @@
 'use client';
 
-import type { BirthInput, CalculationResult, CalculationOutcome } from '@yeoksul/engine';
+import type {
+  BirthInput,
+  CalculationOutcome,
+  CalculationResult,
+  GunghapComparison,
+} from '@yeoksul/engine';
 import { useState, type ReactNode } from 'react';
 
 import { BackToResult } from '@/components/layout/back-to-result';
@@ -11,7 +16,12 @@ import { EvidenceOnly } from '@/components/saju/evidence-only';
 import { BackToForm, NoInput } from '@/components/saju/no-input';
 import { Button } from '@/components/ui/button';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
-import { comparisonOf, GUNGHAP_CAUTION } from '@/features/gunghap/gunghap-view';
+import {
+  comparisonOf,
+  GUNGHAP_CAUTION,
+  gunghapLineOf,
+  gunghapReadingOf,
+} from '@/features/gunghap/gunghap-view';
 import { GUNGHAP_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { usePartnerStore } from '@/stores/partner-store';
@@ -47,6 +57,42 @@ function MethodNote() {
   );
 }
 
+/** 화면 머리: 제목, 두 사람 사이를 부르는 한 줄과 해 볼 일, 풀이로 가는 링크 (T18.7) */
+function GunghapBand(props: { comparison: GunghapComparison; children: ReactNode }) {
+  const { headline, tip } = gunghapLineOf(props.comparison);
+  const { sections } = gunghapReadingOf(props.comparison, 'easy');
+  return (
+    <ScreenBand
+      title={
+        <div className="space-y-2 md:space-y-4">
+          <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
+          <p
+            className="text-xl leading-snug font-semibold break-keep text-pretty md:text-3xl"
+            data-gunghap-line
+          >
+            {headline}
+          </p>
+        </div>
+      }
+    >
+      <p className="text-base text-band-foreground">{tip}</p>
+      <ul className="flex flex-wrap gap-x-5" aria-label="풀이 바로가기">
+        {sections.map((section) => (
+          <li key={section.kind}>
+            <a
+              href={`#gunghap-${section.kind}-title`}
+              className="inline-block py-2 text-base text-band-foreground underline underline-offset-4"
+            >
+              {section.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+      {props.children}
+    </ScreenBand>
+  );
+}
+
 /** 두 사람의 궁합 결과 (FR-GH-01~08) */
 function GunghapResult(props: { mine: Person; partner: Person; actions: ReactNode }) {
   const { mine, partner, actions } = props;
@@ -57,10 +103,10 @@ function GunghapResult(props: { mine: Person; partner: Person; actions: ReactNod
   const comparison = comparisonOf(results);
   return (
     <>
-      <ScreenBand title={<ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>}>
+      <GunghapBand comparison={comparison}>
         <p>{GUNGHAP_CAUTION}</p>
         <AppliedSettingsLine options={mine.result.options} mode={mode} />
-      </ScreenBand>
+      </GunghapBand>
       <PartyCharts inputs={inputs} results={results} mode={mode} />
       <ScreenBody>
         <NeededElements results={results} />

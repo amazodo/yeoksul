@@ -8,6 +8,7 @@ import {
   comparableYongsinOf,
   compareGunghap,
   FILLING_ELEMENT_COUNT,
+  gunghapLineKeyOf,
   readGunghap,
   type CalculationResult,
   type EokbuJudgment,
@@ -21,7 +22,7 @@ import {
   type PillarPosition,
 } from '@yeoksul/engine';
 import { getSchoolProfile, type NeededElementGrade } from '@yeoksul/knowledge';
-import { listGunghapCards } from '@yeoksul/knowledge/gunghap';
+import { getGunghapRows, listGunghapCards } from '@yeoksul/knowledge/gunghap';
 
 import { eokbuOf } from '@/features/saju/eokbu';
 import { evidenceCardsOf, type EvidenceCard } from '@/features/saju/interpretation-view';
@@ -73,6 +74,24 @@ export function gunghapReadingOf(
   mode: InterpretationMode,
 ): GunghapReading {
   return readGunghap(CARDS, comparison, mode);
+}
+
+/** 두 사람 사이를 부르는 한 줄과 함께 해 볼 일 (T18.7) */
+export interface GunghapLine {
+  readonly headline: string;
+  readonly tip: string;
+}
+
+/** 비교 결과의 한 줄. 아래 풀이와 같은 사실로 고른다. 점수나 등급이 아니다 (FR-GH-06) */
+export function gunghapLineOf(comparison: GunghapComparison): GunghapLine {
+  const { bond, give } = gunghapLineKeyOf(comparison);
+  const line = getGunghapRows('gunghap-lines').find(
+    (row) => row.bond === bond && row.give === give,
+  );
+  const tip = getGunghapRows('gunghap-bonds').find((row) => row.bond === bond);
+  if (line === undefined || tip === undefined)
+    throw new Error('궁합 한 줄 표에 맞는 행이 없습니다');
+  return { headline: line.headline, tip: tip.tip };
 }
 
 /** 궁합 카드 ID들의 근거 카드 */

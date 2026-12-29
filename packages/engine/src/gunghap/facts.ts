@@ -20,7 +20,7 @@ import type { DayStemComparison, GunghapComparison, GunghapSide } from './compar
 export const NEEDED_FILL_GRADES: readonly (NeededElementGrade | null)[] = ['fills', 'supports'];
 
 /** 잘 맞는 점으로 읽는 필요한 기운 값 */
-const FIT_NEEDED_VALUES: readonly PairNeededValue[] = ['fills', 'supports', 'assists'];
+export const FIT_NEEDED_VALUES: readonly PairNeededValue[] = ['fills', 'supports', 'assists'];
 
 /** 필요한 기운: 상대에게 많은 오행이 여럿이면 가장 좋은 등급. 읽을 것이 없으면 unread */
 function neededValueOf({ neededElement }: GunghapSide): PairNeededValue {

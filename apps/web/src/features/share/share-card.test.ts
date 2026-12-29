@@ -12,6 +12,12 @@ import { describeInput } from '@/features/saju/input-summary';
 import { shareCardOf } from './share-card';
 import { cardHanja } from './share-image';
 
+/** 풀이 네 줄 (고르는 것은 share-lines.test.ts가 본다) */
+const LINES = [
+  { label: '나는', headline: '무쇠처럼 맺고 끊음이 또렷한 사람' },
+  { label: '일할 때는', headline: '스스로 서서 제 몫을 해내는 일꾼' },
+];
+
 /** e2e 기본 입력과 같은 1990-05-15 14:30 여자 종로 */
 const SAMPLE: BirthInput = {
   date: { calendar: 'solar', year: 1990, month: 5, day: 15 },
@@ -29,7 +35,10 @@ function cardOf(input: BirthInput, includeBirth = false) {
   if (!outcome.ok) throw new Error(outcome.error.code);
   const { result } = outcome;
   const variants = getSchoolProfile(result.options.profileId).tableVariants;
-  return shareCardOf(input, result, analyzeChart(result.pillars, variants), { includeBirth });
+  return shareCardOf(input, result, analyzeChart(result.pillars, variants), {
+    includeBirth,
+    lines: LINES,
+  });
 }
 
 describe('결과 이미지 내용', () => {
@@ -55,6 +64,7 @@ describe('결과 이미지 내용', () => {
     expect(card.summary[0]).toBe('일간(나를 나타내는 글자): 庚(경) · 양 · 금(金)');
     expect(card.summary.at(-1)).toContain('목(木)은 없어요');
     expect(card.settings).toMatch(/^계산 기준: 기본 프로파일 · 자시 /);
+    expect(card).toMatchObject({ title: '사주 풀이', lines: LINES, address: 'yeoksul.vercel.app' });
   });
 
   it('시각을 모르면 시주를 비우고 안내한다, 입춘 날이면 경계 안내도', () => {

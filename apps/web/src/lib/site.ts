@@ -11,6 +11,9 @@ export const SERVICE_NAME = '코도사';
 /** 첫 화면 문서 제목의 꼬리 ('코도사 — 쉬운 말로 풀어 주는 사주') */
 export const SERVICE_TAGLINE = '쉬운 말로 풀어 주는 사주';
 
+/** 이미지에 적는 주소 (T18.7). 받은 사람이 찾아올 수 있게 한다 */
+export const SERVICE_ADDRESS = 'yeoksul.vercel.app';
+
 /** 검색·공유 미리보기 설명 */
 export const SERVICE_DESCRIPTION =
   '생년월일시로 사주를 세우고, 타고난 모습과 오늘·이번 달·올해의 운을 쉬운 말로 풀어 주는 서비스';

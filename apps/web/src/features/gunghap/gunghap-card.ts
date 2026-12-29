@@ -1,5 +1,5 @@
 /**
- * 궁합 이미지에 들어갈 내용 (T10.6, FR-GH-10): 두 사람의 일주, 필요한 기운, 화면과 같은 풀이.
+ * 궁합 이미지에 들어갈 내용 (T10.6, FR-GH-10): 사이를 부르는 한 줄(T18.7), 두 사람의 일주, 필요한 기운, 화면과 같은 풀이.
  * - 생년월일시·성별·출생지는 사람마다 따로 고를 때만 넣는다 (NFR-PRIV-01).
  * - 여덟 글자 전체는 넣지 않는다. 연·월·일주를 알면 60년 안에서 태어난 날이 하나로 정해져
  *   상대의 생일을 넣은 것과 같다.
@@ -13,19 +13,21 @@ import { appliedSettings } from '@/features/saju/applied-settings';
 import { chartColumns } from '@/features/saju/chart';
 import { describeInput } from '@/features/saju/input-summary';
 import { shareGlyphOf, type ShareGlyph } from '@/features/share/share-card';
-import { DISCLAIMER_TEXT, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
+import { DISCLAIMER_TEXT, SERVICE_ADDRESS, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
 
 import {
   comparisonOf,
   elementNotesOf,
   GUNGHAP_CAUTION,
   GUNGHAP_PARTIES,
+  gunghapLineOf,
   gunghapReadingOf,
   hourUnknownNote,
   neededElementsOf,
   PARTY_NAMES,
   pillarChangeNote,
   pointTextOf,
+  type GunghapLine,
   type GunghapParty,
   type GunghapResults,
 } from './gunghap-view';
@@ -67,11 +69,14 @@ export interface GunghapCard {
   readonly title: string;
   /** 생년월일시 줄. 넣기로 고른 사람 것만 있다 */
   readonly birthLines: readonly string[];
+  /** 두 사람 사이를 부르는 한 줄과 함께 해 볼 일 */
+  readonly line: GunghapLine;
   readonly parties: readonly GunghapCardParty[];
   readonly sections: readonly GunghapCardSection[];
   readonly notes: readonly string[];
   readonly settings: string;
   readonly disclaimer: string;
+  readonly address: string;
 }
 
 /** 일간과 일지가 무엇인지 (화면의 원국표 아래 안내와 같은 뜻) */
@@ -132,6 +137,7 @@ export function gunghapCardOf(
   birth: GunghapBirthChoice,
 ): GunghapCard {
   const applied = appliedSettings(results.mine.options);
+  const comparison = comparisonOf(results);
   return {
     serviceName: SERVICE_NAME,
     tagline: SERVICE_TAGLINE,
@@ -139,10 +145,12 @@ export function gunghapCardOf(
     birthLines: GUNGHAP_PARTIES.filter((party) => birth[party]).map(
       (party) => `${PARTY_NAMES[party]}: ${describeInput(inputs[party])}`,
     ),
+    line: gunghapLineOf(comparison),
     parties: partiesOf(results),
-    sections: gunghapReadingOf(comparisonOf(results), 'easy').sections.map(sectionOf),
+    sections: gunghapReadingOf(comparison, 'easy').sections.map(sectionOf),
     notes: notesOf(results),
     settings: `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
     disclaimer: DISCLAIMER_TEXT,
+    address: SERVICE_ADDRESS,
   };
 }

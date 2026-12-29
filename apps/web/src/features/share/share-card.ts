@@ -1,5 +1,5 @@
 /**
- * 결과 이미지에 들어갈 내용 (T6.3, FR-SHARE-01): 원국표·오행 분포·한 줄 요약·적용 설정·면책 문구.
+ * 결과 이미지에 들어갈 내용 (T6.3, FR-SHARE-01): 풀이 네 줄(T18.7)·원국표·오행 분포·요약·주소·적용 설정·면책 문구.
  * 생년월일시·성별·출생지는 사용자가 넣기로 고를 때만 넣는다 (NFR-PRIV-01).
  * 이 모델은 그리기(draw-share-card.ts)와 떨어진 순수 데이터라 내용을 단위 테스트로 확인한다.
  */
@@ -7,6 +7,7 @@ import type { BirthInput, CalculationResult, ChartAnalysis } from '@yeoksul/engi
 import type { FiveElement } from '@yeoksul/knowledge';
 
 import { appliedSettings } from '@/features/saju/applied-settings';
+import { RESULT_TITLE } from '@/features/navigation/paths';
 import { chartColumns, elementCounts, type ChartGlyph } from '@/features/saju/chart';
 import { describeInput } from '@/features/saju/input-summary';
 import { YIN_YANG_LABELS, elementLabel } from '@/features/saju/labels';
@@ -14,7 +15,9 @@ import { withSubject, withTopic } from '@/features/saju/particles';
 import { STRENGTH_LEVEL_LABELS } from '@/features/saju/yongsin-labels';
 import { yongsinReportOf } from '@/features/saju/yongsin-view';
 import { webfontText } from '@/lib/hanja-forms';
-import { DISCLAIMER_TEXT, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
+import { DISCLAIMER_TEXT, SERVICE_ADDRESS, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
+
+import type { ShareLine } from './share-lines';
 
 /** 이미지의 글자 한 칸 */
 export interface ShareGlyph {
@@ -49,6 +52,8 @@ export interface ShareCard {
   readonly title: string;
   /** 생년월일시·성별·출생지 한 줄. 넣기로 고르지 않으면 null */
   readonly birthLine: string | null;
+  /** 나는·일할 때는·재물은·지금은 */
+  readonly lines: readonly ShareLine[];
   readonly columns: readonly ShareColumn[];
   readonly elements: readonly ShareElement[];
   readonly elementCaption: string;
@@ -56,12 +61,15 @@ export interface ShareCard {
   readonly notes: readonly string[];
   readonly settings: string;
   readonly disclaimer: string;
+  readonly address: string;
 }
 
 /** 이미지 내용 선택 */
 export interface ShareCardOptions {
   /** 생년월일시·출생지를 넣을지 (기본 false) */
   readonly includeBirth: boolean;
+  /** 풀이 네 줄 (share-lines.ts) */
+  readonly lines: readonly ShareLine[];
 }
 
 /** 원국표 글자 → 이미지 글자 */
@@ -134,8 +142,9 @@ export function shareCardOf(
   return {
     serviceName: SERVICE_NAME,
     tagline: SERVICE_TAGLINE,
-    title: '사주 원국',
+    title: RESULT_TITLE,
     birthLine: options.includeBirth ? describeInput(input) : null,
+    lines: options.lines,
     columns,
     elements,
     elementCaption: `오행 분포 (천간·지지 ${String(total)}글자, 지장간 제외)`,
@@ -143,5 +152,6 @@ export function shareCardOf(
     notes: notesOf(result),
     settings: `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
     disclaimer: DISCLAIMER_TEXT,
+    address: SERVICE_ADDRESS,
   };
 }
