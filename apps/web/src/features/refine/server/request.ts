@@ -6,7 +6,6 @@
 import {
   EASY_SCHOOL_TEXT,
   NATAL_TOPICS,
-  withClassicLeadAgain,
   natalTopicCards,
   splitSentences,
   yearTopicCards,
@@ -56,14 +55,10 @@ function topicPoolOf(cards: readonly RuleCard[], topic: InterpretationTopic): Ru
   return topic === 'year' ? yearTopicCards(cards) : natalTopicCards(cards, topic);
 }
 
-/** 카드 한 장이 쉬운 모드에서 낼 수 있는 문장 (풀이·원문·보완, 문단 안에서 '옛 책은 '을 '옛 풀이로는 '으로 바꾼 꼴 포함, T8.5) */
+/** 카드 한 장이 쉬운 모드에서 낼 수 있는 문장 (풀이·원문·보완) */
 function cardSentences(card: RuleCard): string[] {
   const texts = [card.then.statement, card.then.easy, card.then.remedy];
-  const sentences = texts.flatMap((text) => (text === undefined ? [] : splitSentences(text)));
-  return sentences.flatMap((sentence) => {
-    const trimmed = withClassicLeadAgain(sentence);
-    return trimmed === undefined ? [sentence] : [sentence, trimmed];
-  });
+  return texts.flatMap((text) => (text === undefined ? [] : splitSentences(text)));
 }
 
 /** 주제 하나의 문장이 모두 그 주제 카드에서 나온 문장인지 */

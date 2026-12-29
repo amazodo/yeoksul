@@ -95,6 +95,17 @@ export function displayTopicsOf(
   });
 }
 
+/** 규칙 문장의 '올해'를 '그해'로 바꾼다. 카드는 지금 연도를 두고 쓴 글이라, 다른 해에 그대로 쓰면 어긋난다 (T18.3) */
+function asThatYear(topic: TopicInterpretation): TopicInterpretation {
+  return {
+    ...topic,
+    sentences: topic.sentences.map((sentence) => ({
+      ...sentence,
+      text: sentence.text.replaceAll('올해는 ', '그해에는 ').replaceAll('올해', '그해'),
+    })),
+  };
+}
+
 /**
  * 고른 해가 지금 연도가 아닐 때: 운 문단만 고른 해의 규칙 원문으로 바꾼다 (T6.2).
  * AI 다듬기는 지금 연도로 한 번만 부르므로 다른 주제의 다듬은 글은 그대로 둔다.
@@ -105,6 +116,6 @@ export function withPickedYear(
 ): DisplayTopic[] {
   const year = picked.find((topic) => topic.topic === 'year');
   return shown.map((topic) =>
-    topic.topic === 'year' && year !== undefined ? ruleTopic(year) : topic,
+    topic.topic === 'year' && year !== undefined ? ruleTopic(asThatYear(year)) : topic,
   );
 }

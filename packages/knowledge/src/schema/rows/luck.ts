@@ -4,6 +4,7 @@ import { TEN_GOD_GROUPS, TEN_GODS, TWELVE_STAGES } from '../constants';
 import {
   LUCK_AREAS,
   LUCK_MEETINGS,
+  LUCK_PAIR_SPANS,
   LUCK_PLACES,
   LUCK_SPANS,
   LUCK_SPLITS,
@@ -32,6 +33,14 @@ export const luckToneRowSchema = defineRowSchema({
 export const luckSplitRowSchema = defineRowSchema({
   split: z.enum(LUCK_SPLITS),
   span: z.enum(LUCK_SPANS),
+  text: z.string().min(1),
+});
+
+/** 대운과 세운의 앞뒤를 묶은 결론 하나 (luck-pairs, T18.3) */
+export const luckPairRowSchema = defineRowSchema({
+  front: z.enum(LUCK_TONES),
+  back: z.enum(LUCK_TONES),
+  span: z.enum(LUCK_PAIR_SPANS),
   text: z.string().min(1),
 });
 

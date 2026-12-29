@@ -142,7 +142,7 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
       {
         "health": 42,
         "relationship": 164,
-        "wealth": 58,
+        "wealth": 112,
       }
     `);
   });
@@ -208,7 +208,7 @@ describe('주제별 카드 분포 (T5.3·T5.4)', () => {
         "wealth-heavy-weak-self": 50,
         "wealth-hidden-strong": 16,
         "wealth-light-output": 132,
-        "wealth-light-output-weak": 172,
+        "wealth-light-output-weak": 108,
         "wealth-output-flow": 112,
         "wealth-output-heavy-weak": 38,
         "wealth-pair-weak-alone": 2,

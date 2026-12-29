@@ -10,6 +10,7 @@ import {
   luckFacts,
   luckInteractionOf,
   luckPairRelationOf,
+  luckToneOfRole,
   matchRuleCards,
   profileJudgmentOf,
   SEUN_YEAR_RANGE,
@@ -32,10 +33,12 @@ import {
 import {
   getSchoolProfile,
   type BranchDestructionsVariant,
+  type LuckPairSpan,
   type RuleCard,
   type RuleFacts,
   type TwelveStagesVariant,
 } from '@yeoksul/knowledge';
+import { getLuckRows } from '@yeoksul/knowledge/luck';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 
 /** 운 규칙 카드 (luck-interaction) */
@@ -43,6 +46,9 @@ const LUCK_CARDS = listRuleCards().filter((card) => card.id.startsWith('luck-'))
 
 /** 올해 운 규칙 카드 (year-luck, T5.5): 세운을 올해 운으로 볼 때만 맞는다 */
 const YEAR_CARDS = listRuleCards().filter((card) => card.id.startsWith('year-'));
+
+/** 운의 역할만 말하는 카드 (luck-role-*): 쉬운 풀이에서는 앞뒤를 묶은 결론 하나가 대신한다 (T18.3) */
+const ROLE_CARD_PREFIX = 'luck-role-';
 
 /** 세운을 고를 수 있는 햇수: 태어난 해부터 100년 */
 const SEUN_YEARS_AFTER_BIRTH = 100;
@@ -181,4 +187,25 @@ export function shownSeunYears(selected: number, range: { last: number }): numbe
 export function easyLines(cards: readonly RuleCard[]): string[] {
   const lines = cards.flatMap((card) => [card.then.easy, card.then.remedy]);
   return [...new Set(lines.filter((line) => line !== undefined))];
+}
+
+/** 운의 앞(천간)과 뒤(지지)를 묶은 결론. 억부가 용신을 정하지 않은 사주는 없다 */
+function pairOf({ stemRole, branchRole }: LuckInteraction, span: LuckPairSpan) {
+  if (stemRole === 'none' || branchRole === 'none') return undefined;
+  const [front, back] = [luckToneOfRole(stemRole), luckToneOfRole(branchRole)];
+  return getLuckRows('luck-pairs').find(
+    (row) => row.span === span && row.front === front && row.back === back,
+  );
+}
+
+/** 대운 한 칸이나 세운 한 해의 쉬운 풀이: 결론 하나를 앞세우고, 원국과의 합과 충을 잇는다 (T18.3) */
+export function luckLines({ interaction, cards }: LuckReading, span: LuckPairSpan): string[] {
+  const pair = pairOf(interaction, span);
+  const meetings = cards.filter((card) => !card.id.startsWith(ROLE_CARD_PREFIX));
+  const lines = easyLines(meetings);
+  if (pair === undefined) return lines;
+  // 결론이 밝은데 조심할 만남이 이어지면 '다만'으로 이어 어긋나 보이지 않게 한다
+  const calm = pair.front !== 'caution' && pair.back !== 'caution';
+  const turn = calm ? meetings.find((card) => card.then.caution === true)?.then.easy : undefined;
+  return [pair.text, ...lines.map((line) => (line === turn ? `다만 ${line}` : line))];
 }

@@ -2,6 +2,7 @@ import {
   PROFILE_COMPARISON_ASPECTS,
   STRONG_DOMINANT_ORDER,
   WEAK_DOMINANT_ORDER,
+  branchAttributes,
   chartFacts,
   compareProfiles,
   judgmentSourcesOf,
@@ -57,6 +58,9 @@ const YONGSIN_CARDS: readonly RuleCard[] = listRuleCards().filter((card) =>
   card.then.tags.includes('yongsin'),
 );
 
+/** 오행이 원국 어디에 있는지: 보이는 글자, 지장간, 일간뿐, 없음 (T18.3) */
+export type ElementPlace = 'letter' | 'hidden' | 'day-master' | 'absent';
+
 /** 결과 화면의 강약·용신 보고서 (T3.9) */
 export interface YongsinReport {
   /** 계산에 쓴 학파 프로파일의 판단 */
@@ -67,8 +71,33 @@ export interface YongsinReport {
   readonly relationCard: RuleCard | undefined;
   readonly timing: MonthTiming;
   readonly hourKnown: boolean;
+  /** 오행마다 원국 어디에 있는지 */
+  readonly places: Readonly<Record<FiveElement, ElementPlace>>;
   /** 판단별 근거 자료 (T3.11: 강약·억부·역할·조후·격국) */
   readonly sources: JudgmentSources;
+}
+
+/** 오행 하나가 원국 어디에 있는지. 일간은 나 자신이라 다른 글자를 먼저 본다 */
+function placeOf({ dayMaster, pillars }: ChartAnalysis, element: FiveElement): ElementPlace {
+  const letters = pillars.flatMap(({ position, ganji }) => [
+    ...(position === 'day' ? [] : [stemAttributes(ganji.stem).element]),
+    branchAttributes(ganji.branch).element,
+  ]);
+  if (letters.includes(element)) return 'letter';
+  const hidden = pillars.flatMap((pillar) => pillar.hiddenStems);
+  if (hidden.some(({ stem }) => stemAttributes(stem).element === element)) return 'hidden';
+  return stemAttributes(dayMaster).element === element ? 'day-master' : 'absent';
+}
+
+/** 오행마다 원국 어디에 있는지 */
+function placesOf(analysis: ChartAnalysis): YongsinReport['places'] {
+  return {
+    wood: placeOf(analysis, 'wood'),
+    fire: placeOf(analysis, 'fire'),
+    earth: placeOf(analysis, 'earth'),
+    metal: placeOf(analysis, 'metal'),
+    water: placeOf(analysis, 'water'),
+  };
 }
 
 /** 계산 결과에서 강약·용신 보고서를 만든다. 사령·조후 보름은 출생 순간의 그달 안 시점을 쓴다 */
@@ -92,6 +121,7 @@ export function yongsinReportOf(result: CalculationResult, analysis: ChartAnalys
     relationCard,
     timing,
     hourKnown: result.hourKnown,
+    places: placesOf(analysis),
     sources: judgmentSourcesOf(judgment),
   };
 }

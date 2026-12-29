@@ -239,33 +239,6 @@ export const EASY_SCHOOL_TEXT =
 /** 쉬운 모드 본문이 이미 학파 차이를 알리는지 볼 낱말 (격국 카드의 '사주를 보는 법에 따라') */
 const EASY_SCHOOL_WORDS = ['보는 법', '학파'] as const;
 
-/** 쉬운 문장이 옛 책의 풀이임을 밝히는 머리말 */
-export const CLASSIC_LEAD = '옛 책은 ';
-
-/** 한 문단에서 두 번째부터 '옛 책은 ' 대신 쓰는 머리말 (T8.5 재검수: 머리말을 아예 빼면 누가 그렇게 보는지 흐려짐) */
-export const CLASSIC_LEAD_AGAIN = '옛 풀이로는 ';
-
-/** '옛 책은 '으로 시작하는 문장이면 머리말을 '옛 풀이로는 '으로 바꾼 문장, 아니면 undefined (AI 다듬기 서버도 이 꼴을 허용한다) */
-export function withClassicLeadAgain(text: string): string | undefined {
-  return text.startsWith(CLASSIC_LEAD)
-    ? `${CLASSIC_LEAD_AGAIN}${text.slice(CLASSIC_LEAD.length)}`
-    : undefined;
-}
-
-/**
- * 쉬운 모드는 한 문단에서 '옛 책은'을 처음 한 번만 쓰고, 뒤에 '옛 책은 '으로 시작하는 문장은 '옛 풀이로는 '으로 바꾼다
- * (T8.5 RV-028: 문단마다 '옛 책은'이 되풀이됨. 머리말에서 '옛 책'이 무엇인지 한 번 풀어 둔다)
- */
-export function withoutRepeatedLeads<T extends { readonly text: string }>(
-  sentences: readonly T[],
-): T[] {
-  const firstAt = sentences.findIndex((sentence) => sentence.text.includes(CLASSIC_LEAD.trim()));
-  return sentences.map((sentence, index) => {
-    const trimmed = index > firstAt ? withClassicLeadAgain(sentence.text) : undefined;
-    return firstAt < 0 || trimmed === undefined ? sentence : { ...sentence, text: trimmed };
-  });
-}
-
 /** 지금 프로파일과 다른 프로파일의 카드 차이: 다른 쪽에서 더 맞는 카드, 맞지 않는 카드 */
 function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {
   const current = new Set(matched.map((card) => card.id));
@@ -317,9 +290,7 @@ function topicOf(request: TopicRequest, mode: InterpretationMode): TopicInterpre
   const matched = matchRuleCards(request.pool, request.views[0].facts);
   const diffs = profileDiffs(request, matched);
   const dependent = new Set(diffs.flatMap((diff) => diff.removed.map((card) => card.id)));
-  const fitted = fitUnits(unitsOf(matched, mode, dependent), mode);
-  const { omittedCardIds } = fitted;
-  const sentences = mode === 'easy' ? withoutRepeatedLeads(fitted.sentences) : fitted.sentences;
+  const { sentences, omittedCardIds } = fitUnits(unitsOf(matched, mode, dependent), mode);
   return {
     topic: request.topic,
     title: TOPIC_TITLES[request.topic],

@@ -2,12 +2,7 @@
  * AI 다듬기 요청 읽기 (T5.7): 크기 상한, 형식, 허용 문장(카드 문장만), 그리고 표본 전수 검사
  * (명조 274개 × 프로파일 2 × 2026·2027 쉬운 모드 요청이 모두 받아들여지고 상한 안이다).
  */
-import {
-  CLASSIC_LEAD,
-  CLASSIC_LEAD_AGAIN,
-  EASY_SCHOOL_TEXT,
-  splitSentences,
-} from '@yeoksul/engine';
+import { EASY_SCHOOL_TEXT } from '@yeoksul/engine';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
@@ -76,27 +71,8 @@ describe('요청 읽기', () => {
     expect(parse(withSchool).ok).toBe(true);
   });
 
-  it("문단 안에서 '옛 책은 '을 '옛 풀이로는 '으로 바꾼 문장은 받고, 카드에 없는 꼴은 받지 않는다 (T8.5 RV-028)", () => {
-    const cardTexts = new Set(
-      CARDS.flatMap((card) => (card.then.easy === undefined ? [] : splitSentences(card.then.easy))),
-    );
-    const isTrimmed = (text: string) =>
-      text.startsWith(CLASSIC_LEAD_AGAIN) &&
-      cardTexts.has(`${CLASSIC_LEAD}${text.slice(CLASSIC_LEAD_AGAIN.length)}`);
-    const request = SAMPLES.map((sample) => sample.request).find((item) =>
-      item.topics.some((topic) => topic.sentences.some((s) => isTrimmed(s.text))),
-    );
-    if (request === undefined) throw new Error("표본에 '옛 풀이로는' 문장 없음");
-    expect(parse(request).ok).toBe(true);
-    // 머리말만 떼어 낸 꼴은 카드에 없는 글이라 받지 않는다
-    const cut = {
-      topics: request.topics.map((topic) => ({
-        ...topic,
-        sentences: topic.sentences.map((s) =>
-          isTrimmed(s.text) ? { ...s, text: s.text.slice(CLASSIC_LEAD_AGAIN.length) } : s,
-        ),
-      })),
-    };
+  it('카드 문장의 앞머리를 떼어 낸 글은 받지 않는다', () => {
+    const cut = withFirstSentence(firstRequest(), (s) => ({ ...s, text: s.text.slice(1) }));
     expect(parse(cut).ok).toBe(false);
   });
 

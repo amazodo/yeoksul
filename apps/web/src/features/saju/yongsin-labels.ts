@@ -75,6 +75,14 @@ export const MONTH_HALF_LABELS: Readonly<Record<MonthHalf, string>> = {
   late: '중기 뒤 (뒤 보름)',
 };
 
+/** 역할 오행의 원국 자리. 보이는 글자에 있으면 덧붙이지 않는다 (T18.3) */
+export const ELEMENT_PLACE_LABELS = {
+  letter: null,
+  hidden: '지장간에만 있음',
+  'day-master': '일간뿐',
+  absent: '원국에 없음',
+} as const;
+
 /** 조후 천간의 원국 자리 */
 export const JOHU_PRESENCE_LABELS: Readonly<Record<JohuPresence, string>> = {
   stem: '천간에 있음',

@@ -17,8 +17,8 @@ function HeadlineBand() {
         <span className="block">{HOME_HEADLINE[1]}</span>
       </h1>
       <p className="relative mt-5 hidden max-w-md leading-relaxed break-keep text-band-muted lg:block">
-        생년월일시와 출생지로 사주 여덟 글자를 세우고, 판단마다 어느 이론과 문헌에서 나왔는지 함께
-        보여줍니다.
+        생년월일시와 출생지로 사주 여덟 글자를 세우고, 타고난 모습부터 10년의 운, 오늘의 운까지
+        한자리에서 풀어 드립니다.
       </p>
     </div>
   );

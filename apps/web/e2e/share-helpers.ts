@@ -51,6 +51,8 @@ const TAB_ICON = /\/icon\.svg\?[0-9a-f]{16}$/;
 /** 이미지를 만들고, 그동안 나간 요청(글꼴 파일과 탭 아이콘 말고)과 글꼴 요청 수를 돌려준다 */
 export async function makeImage(section: Locator) {
   const page = section.page();
+  // 첫 화면이 다른 화면의 코드를 미리 받는 일(T10.5)이 끝난 뒤부터 센다
+  await page.waitForLoadState('networkidle');
   const requests: Request[] = [];
   const listener = (request: Request) => requests.push(request);
   page.on('request', listener);

@@ -1,5 +1,6 @@
 import { analyzeChart, calculateSaju, type BirthInput, type UtcInstant } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
+import { getLuckRows } from '@yeoksul/knowledge/luck';
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
@@ -18,6 +19,7 @@ import {
   easyLines,
   initialSeunYear,
   luckContextOf,
+  luckLines,
   seunViewOf,
   seunYearRangeOf,
   shownSeunYears,
@@ -75,6 +77,13 @@ describe('대운 보기 (T4.8)', () => {
     expect(daeunSummary(view)).toMatch(/아직 첫 대운이 들기 전입니다\.$/u);
   });
 
+  it('첫돌 전에 드는 대운은 그렇다고 적는다 (T18.3)', () => {
+    const born = { ...SAMPLE, date: { calendar: 'solar' as const, year: 1990, month: 5, day: 7 } };
+    expect(daeunSummary(viewOf(born, NOW))).toMatch(
+      /^대운은 첫돌이 되기 전인 1990년 \d+월부터 10년마다 바뀝니다\(역행\)\. 표의 나이는 1부터 셉니다\./u,
+    );
+  });
+
   it('전문가 계산 방식: 순역·기준 절·거리·환산·대운수·첫 교운', () => {
     const lines = daeunMethodLines(viewOf(SAMPLE, NOW).calculation.primary, 'female');
     expect(lines).toHaveLength(6);
@@ -82,7 +91,7 @@ describe('대운 보기 (T4.8)', () => {
     expect(lines[1]).toContain('입하 1990년 5월 6일 03:35');
     expect(lines[2]).toBe('출생부터 절입까지: 9일 10시간 55분');
     expect(lines[3]).toContain('3년 1개월 24일 14시간');
-    expect(lines[4]).toBe('대운수: 만 3세 (반올림, 버림이면 만 3세)');
+    expect(lines[4]).toBe('대운수: 만 3세 (반올림하되 1보다 작으면 1, 버림이면 만 3세)');
     expect(lines[5]).toContain('1993년 7월 10일 04:30');
   });
 
@@ -301,5 +310,64 @@ describe('easyLines — 쉬운 모드 카드 문장', () => {
       '원국에 그 기운을 눌러 주는 글자가 있으면 부담이 줄어들 수 있어요. 조심할 부분을 미리 살펴보면 좋아요.',
       '이 운의 기운은 좋고 나쁨이 뚜렷하지 않아요.',
     ]);
+  });
+});
+
+/** 여러 해에 태어난 표본 */
+const PEOPLE: readonly BirthInput[] = Array.from({ length: 120 }, (_, index) => ({
+  ...SAMPLE,
+  date: {
+    calendar: 'solar',
+    year: 1955 + (index % 50),
+    month: 1 + (index % 12),
+    day: 1 + (index % 28),
+  },
+  time: { known: true, hour: index % 24, minute: 30 },
+}));
+
+describe('luckLines — 대운과 세운의 결론 하나 (T18.3)', () => {
+  const PAIRS = getLuckRows('luck-pairs').map((row) => row.text);
+  const pairText = (tone: { front: string; back: string }) =>
+    getLuckRows('luck-pairs').find(
+      (row) => row.span === 'year' && row.front === tone.front && row.back === tone.back,
+    )?.text;
+
+  it('천간은 힘이 되고 지지는 잔잔한 대운: 결론 하나로 묶는다', () => {
+    const current = viewOf(SAMPLE, NOW).current;
+    if (current === null) throw new Error('지금 대운 없음');
+    expect(luckLines(daeunReadingOf(contextOf(SAMPLE), current), 'decade')).toEqual([
+      '앞쪽 다섯 해에 나에게 힘이 되는 기운이 들어오고, 뒤쪽은 잔잔해요. 큰 시작은 앞쪽에 두고 뒤쪽에서 다져 가면 좋아요.',
+    ]);
+  });
+
+  it("밝은 결론 뒤에 조심할 만남이 오면 처음 한 번 '다만'으로 잇는다", () => {
+    const [strong, shaken] = [
+      { front: 'good', back: 'good' },
+      { front: 'caution', back: 'caution' },
+    ].map((tone) =>
+      PEOPLE.flatMap((input) => {
+        const context = contextOf(input);
+        const daeun = viewOf(input, NOW).calculation.primary;
+        return Array.from({ length: 10 }, (_, k) =>
+          luckLines(seunViewOf(context, daeun, 2026 + k), 'year'),
+        );
+      }).filter(([first]) => first === pairText(tone)),
+    );
+    const turns = (lines: readonly string[]) => lines.filter((l) => l.startsWith('다만 ')).length;
+    expect(Math.max(...(strong ?? []).map(turns))).toBe(1);
+    expect(Math.max(...(shaken ?? []).map(turns))).toBe(0);
+  });
+
+  it('용신을 정한 사주는 해마다 결론이 하나, 정하지 않은 사주는 없다. 역할마다의 말은 나오지 않는다', () => {
+    for (const input of PEOPLE) {
+      const context = contextOf(input);
+      const daeun = viewOf(input, NOW).calculation.primary;
+      for (const year of [2026, 2027, 2030, 2033]) {
+        const lines = luckLines(seunViewOf(context, daeun, year), 'year');
+        const count = lines.filter((line) => PAIRS.includes(line)).length;
+        expect(count).toBe(context.eokbu.status === 'decided' ? 1 : 0);
+        expect(lines.join(' ')).not.toMatch(/꺼리는 기운이 들어와요|뚜렷하지 않아요|올해/u);
+      }
+    }
   });
 });

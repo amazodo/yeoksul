@@ -14,6 +14,10 @@ export type LuckTone = (typeof LUCK_TONES)[number];
 export const LUCK_SPLITS = ['front', 'back'] as const;
 export type LuckSplit = (typeof LUCK_SPLITS)[number];
 
+/** 앞뒤를 묶은 결론을 두는 길이: 대운 10년 / 세운 한 해 (T18.3) */
+export const LUCK_PAIR_SPANS = ['decade', 'year'] as const;
+export type LuckPairSpan = (typeof LUCK_PAIR_SPANS)[number];
+
 /** 운의 지지가 원국의 지지와 만나는 모습: 합 / 충 / 형·파·해 */
 export const LUCK_MEETINGS = ['join', 'clash', 'friction'] as const;
 export type LuckMeetingKind = (typeof LUCK_MEETINGS)[number];

@@ -111,10 +111,18 @@ export function versusLines(daeun: DaeunPillar, seun: Ganji, versus: LuckPairRel
   return [...stems, ...branches];
 }
 
+/** 첫 대운이 드는 때. 첫돌 전에 들면 표의 '만 1세'와 어긋나지 않게 관례임을 밝힌다 (T18.3) */
+function daeunStartLabel({ startAge, span, handover }: Daeun['start']): string {
+  const month = monthLabel(handover);
+  if (span.years > 0 || startAge === 0) return `만 ${String(startAge)}세(${month})부터`;
+  return `첫돌이 되기 전인 ${month}부터`;
+}
+
 /** 쉬운 모드 대운 요약 */
 export function daeunSummary(view: DaeunView): string {
   const { start } = view.calculation.primary;
-  const first = `대운은 만 ${String(start.startAge)}세(${monthLabel(start.handover)})부터 10년마다 바뀝니다(${DAEUN_DIRECTION_LABELS[start.direction]}).`;
+  const custom = start.span.years === 0 && start.startAge > 0 ? ' 표의 나이는 1부터 셉니다.' : '';
+  const first = `대운은 ${daeunStartLabel(start)} 10년마다 바뀝니다(${DAEUN_DIRECTION_LABELS[start.direction]}).${custom}`;
   if (view.current === null) return `${first} 아직 첫 대운이 들기 전입니다.`;
   return `${first} 지금은 ${ganjiText(view.current.ganji)} 대운(${daeunAgeLabel(view.current)})입니다.`;
 }
@@ -141,7 +149,7 @@ export function daeunMethodLines(daeun: Daeun, sex: Sex): string[] {
     `기준 절: ${start.jeol.term.korean} ${formatLocal(localClockOf(start.jeol.instant))} (순행은 다음 절, 역행은 지난 절)`,
     `출생부터 절입까지: ${distanceLabel(start.distanceMinutes)}`,
     `환산: ${DAEUN_RATIO} → ${String(years)}년 ${String(months)}개월 ${String(days)}일 ${String(Math.floor(hours))}시간`,
-    `대운수: 만 ${String(start.startAge)}세 (반올림, 버림이면 만 ${String(floorAge)}세)`,
+    `대운수: 만 ${String(start.startAge)}세 (반올림하되 1보다 작으면 1, 버림이면 만 ${String(floorAge)}세)`,
     `첫 교운: ${formatLocal(localClockOf(start.handover))}. 대운 간지는 월주 ${ganjiText(daeun.monthPillar)}에서 ${start.direction === 'forward' ? '하나씩 앞으로' : '하나씩 뒤로'} 간다`,
   ];
 }

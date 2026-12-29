@@ -1,0 +1,83 @@
+# 운의 앞(천간)과 뒤(지지)를 묶은 결론 하나 (T18.3)
+kind: table
+id: luck-pairs
+title: 10년과 한 해의 앞뒤를 묶은 결론
+description: '대운과 세운의 천간을 앞, 지지를 뒤로 보고 저마다 필요한 기운(용신·희신)이면 good, 꺼리는 기운(기신·구신)이면 caution, 어느 쪽도 아니면 even으로 나눠 아홉 짝마다 결론 하나를 둔다. 역할마다 한 줄씩 적으면 좋다는 말과 꺼린다는 말이 나란히 나와 어긋나 보여서 묶었다. 앞뒤를 다섯 해씩 보는 것은 요즘 널리 쓰는 방법이고, 말은 이 서비스가 정했다.'
+sources:
+  - { id: DV-D31, locator: '卷一 「看流年大运法」' }
+  - { id: DV-D34, locator: '「论喜忌干支有别」(27) 干主天，动而有为' }
+rows:
+  # 대운 10년
+  - front: good
+    back: good
+    span: decade
+    text: '앞뒤로 모두 나에게 힘이 되는 기운이 들어오는 10년이에요. 벌여 둔 일을 키우고 새로운 일을 시작하기 좋은 때예요.'
+  - front: good
+    back: even
+    span: decade
+    text: '앞쪽 다섯 해에 나에게 힘이 되는 기운이 들어오고, 뒤쪽은 잔잔해요. 큰 시작은 앞쪽에 두고 뒤쪽에서 다져 가면 좋아요.'
+  - front: good
+    back: caution
+    span: decade
+    text: '앞쪽 다섯 해는 힘을 받고, 뒤쪽 다섯 해는 힘이 더 드는 10년이에요. 키울 일은 앞쪽에 두고, 뒤쪽에서는 벌인 일을 줄여 여유를 남기면 좋아요.'
+  - front: even
+    back: good
+    span: decade
+    text: '앞쪽은 잔잔하고, 뒤쪽 다섯 해로 갈수록 나에게 힘이 되는 기운이 들어오는 10년이에요. 앞에서 준비하고 뒤에서 움직이면 좋아요.'
+  - front: even
+    back: even
+    span: decade
+    text: '크게 밀어 주지도 붙잡지도 않는 10년이에요. 내가 쌓는 만큼 달라지는 때라, 꾸준히 할 일 하나를 정해 두면 좋아요.'
+  - front: even
+    back: caution
+    span: decade
+    text: '앞쪽은 잔잔하고, 뒤쪽 다섯 해는 힘이 더 드는 10년이에요. 앞쪽에 몸과 살림의 여유를 만들어 두면 뒤쪽이 한결 편안해요.'
+  - front: caution
+    back: good
+    span: decade
+    text: '앞쪽 다섯 해는 힘이 들지만, 뒤로 갈수록 풀리는 10년이에요. 앞에서는 배우고 준비하고, 큰일은 뒤쪽에 두면 좋아요.'
+  - front: caution
+    back: even
+    span: decade
+    text: '앞쪽 다섯 해에 힘이 더 들고, 뒤쪽은 잔잔해지는 10년이에요. 처음에는 크게 벌이지 말고, 자리를 잡은 뒤에 넓혀 가면 좋아요.'
+  - front: caution
+    back: caution
+    span: decade
+    text: '앞뒤로 조심할 기운이 들어오는 10년이에요. 크게 벌이기보다 지키고 다지는 데 마음을 두고, 어려운 일은 혼자 맡지 말고 나누면 좋아요.'
+  # 세운 한 해
+  - front: good
+    back: good
+    span: year
+    text: '앞뒤로 모두 나에게 힘이 되는 기운이 들어오는 해예요. 미뤄 둔 일을 시작하기 좋아요.'
+  - front: good
+    back: even
+    span: year
+    text: '한 해의 앞쪽에 힘이 실리고 뒤쪽은 잔잔한 해예요. 중요한 일은 상반기에 시작해 두면 좋아요.'
+  - front: good
+    back: caution
+    span: year
+    text: '앞쪽은 가볍고 뒤로 갈수록 힘이 드는 해예요. 중요한 결정은 상반기에 마치고, 하반기에는 일을 늘리지 않으면 좋아요.'
+  - front: even
+    back: good
+    span: year
+    text: '앞쪽은 잔잔하고 뒤로 갈수록 힘이 실리는 해예요. 상반기에 준비한 일을 하반기에 펼치면 좋아요.'
+  - front: even
+    back: even
+    span: year
+    text: '크게 밀어 주지도 붙잡지도 않는 해예요. 하던 일을 꾸준히 이어 가면 그만큼 남아요.'
+  - front: even
+    back: caution
+    span: year
+    text: '앞쪽은 잔잔하고 뒤로 갈수록 힘이 드는 해예요. 하반기에는 약속과 지출을 조금 줄여 두면 편안해요.'
+  - front: caution
+    back: good
+    span: year
+    text: '앞쪽은 더디고 뒤로 갈수록 풀리는 해예요. 상반기에는 서두르지 말고, 큰일은 가을 무렵부터 움직이면 좋아요.'
+  - front: caution
+    back: even
+    span: year
+    text: '앞쪽에 힘이 들고 뒤로 갈수록 잔잔해지는 해예요. 상반기에는 새 일을 벌이기보다 하던 일을 마무리하면 좋아요.'
+  - front: caution
+    back: caution
+    span: year
+    text: '앞뒤로 조심할 기운이 들어오는 해예요. 크게 벌이기보다 지키는 데 마음을 두고, 쉬는 날을 미리 정해 두면 좋아요.'

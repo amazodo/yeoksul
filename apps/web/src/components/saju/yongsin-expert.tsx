@@ -4,6 +4,7 @@ import type { ReactNode } from 'react';
 
 import { elementLabel } from '@/features/saju/labels';
 import {
+  ELEMENT_PLACE_LABELS,
   GYEOKGUK_LABELS,
   GYEOKGUK_OUTCOME_LABELS,
   GYEOKGUK_STEP_LABELS,
@@ -93,13 +94,11 @@ function RoleList({ report }: { report: YongsinReport }) {
       <ul className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
         {YONGSIN_ROLES.map((role) => {
           const element = roleElement(eokbu, role);
-          const inChart = eokbu.roles.find((item) => item.role === role)?.inChart;
+          const place = element === undefined ? null : ELEMENT_PLACE_LABELS[report.places[element]];
           return (
             <li key={role}>
               {YONGSIN_ROLE_LABELS[role]} {element === undefined ? '-' : elementLabel(element)}
-              {inChart === false && (
-                <span className="text-xs text-muted-foreground"> (원국에 없음)</span>
-              )}
+              {place !== null && <span className="text-xs text-muted-foreground"> ({place})</span>}
             </li>
           );
         })}

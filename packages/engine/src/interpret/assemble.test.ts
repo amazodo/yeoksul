@@ -13,8 +13,6 @@ import { matchRuleCards } from '../chart/rule-match';
 import type { FourPillars } from '../types/pillars';
 
 import {
-  CLASSIC_LEAD,
-  CLASSIC_LEAD_AGAIN,
   EASY_SCHOOL_TEXT,
   assembleInterpretation,
   splitSentences,
@@ -260,21 +258,13 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
     expect(flagged).toEqual([]);
   });
 
-  it("쉬운 모드는 한 문단에서 '옛 책은'을 한 번만 쓰고, 뒤의 '옛 풀이로는' 문장도 카드 문장의 꼴이다 (T8.5 RV-028)", () => {
-    const easyTopics = runs.filter((run) => run.mode === 'easy').flatMap((run) => run.topics);
-    const repeated = easyTopics.filter(
-      (topic) => topic.sentences.filter((s) => s.text.startsWith(CLASSIC_LEAD)).length > 1,
-    );
-    expect(repeated.map((topic) => topic.topic)).toEqual([]);
-    const trimmed = easyTopics.flatMap((topic) =>
-      topic.sentences.filter((s) => s.role !== 'school' && !CARD_TEXTS.has(s.text)),
-    );
-    expect(trimmed.length).toBeGreaterThan(0);
-    for (const sentence of trimmed) {
-      expect(sentence.text.startsWith(CLASSIC_LEAD_AGAIN), sentence.text).toBe(true);
-      const original = `${CLASSIC_LEAD}${sentence.text.slice(CLASSIC_LEAD_AGAIN.length)}`;
-      expect(CARD_TEXTS.has(original), sentence.text).toBe(true);
-    }
+  it("쉬운 모드 문장은 카드의 글 그대로이고 '옛 책'을 끌어오지 않는다 (T18.3)", () => {
+    const sentences = runs
+      .filter((run) => run.mode === 'easy')
+      .flatMap((run) => run.topics.flatMap((topic) => topic.sentences));
+    const changed = sentences.filter((s) => s.role !== 'school' && !CARD_TEXTS.has(s.text));
+    expect(changed.map((s) => s.text)).toEqual([]);
+    expect(sentences.filter((s) => /옛 (?:책|풀이)/u.test(s.text)).map((s) => s.text)).toEqual([]);
   });
 
   it('약점 풀이 문장 뒤에는 같은 카드의 보완 문장이 있다 (FR-INT-06)', () => {
@@ -328,8 +318,8 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
           "school": 0,
         },
         "easyCharacters": {
-          "max": 1350,
-          "mean": 867,
+          "max": 1248,
+          "mean": 769,
         },
         "health": {
           "empty": 42,
@@ -340,7 +330,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
         "personality": {
           "empty": 0,
           "maxSentences": 8,
-          "omitted": 80,
+          "omitted": 34,
           "school": 0,
         },
         "relationship": {
@@ -350,8 +340,8 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
           "school": 0,
         },
         "wealth": {
-          "empty": 58,
-          "maxSentences": 7,
+          "empty": 112,
+          "maxSentences": 6,
           "omitted": 0,
           "school": 0,
         },

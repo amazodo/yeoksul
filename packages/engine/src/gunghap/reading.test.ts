@@ -259,17 +259,9 @@ describe('쉬운 모드에서 묶는 말', () => {
     expect(noteOf(borderline, borderline)).toEqual(['needed-tentative-both']);
   });
 
-  it("한 묶음에서 '옛 책은'은 처음 한 번만 쓴다", () => {
-    const { sections } = readGunghap(
-      CARDS,
-      comparisonOf(side(['water', 'fills']), side(['fire', 'assists'])),
-      'easy',
-    );
-    const leads = sections.flatMap(({ points }) =>
-      points.flatMap((point) => point.sentences.map((s) => s.text)),
-    );
-    expect(leads.filter((text) => text.startsWith('옛 책은 '))).toHaveLength(1);
-    expect(leads.filter((text) => text.startsWith('옛 풀이로는 '))).toHaveLength(1);
+  it("풀이 문장은 '옛 책'을 끌어오지 않는다 (T18.3)", () => {
+    const easy = CARDS.flatMap((card) => [card.then.easy, card.then.remedy]);
+    expect(easy.filter((text) => /옛 (?:책|풀이)/u.test(text ?? ''))).toEqual([]);
   });
 });
 

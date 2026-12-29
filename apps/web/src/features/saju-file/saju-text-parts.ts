@@ -19,7 +19,7 @@ import { glossaryEntry } from '../saju/glossary';
 import { emptyTopicNote, topicHeadingOf, topicLabelOf } from '../saju/interpretation-view';
 import { ganjiKorean, PILLAR_LABELS } from '../saju/labels';
 import { daeunAgeLabel, ganjiText } from '../saju/luck-labels';
-import { daeunReadingOf, easyLines, seunViewOf, type LuckContext } from '../saju/luck-view';
+import { daeunReadingOf, luckLines, seunViewOf, type LuckContext } from '../saju/luck-view';
 import type { LuckTexts, MomentReading } from '../saju/moment-luck';
 import {
   gongmangLines,
@@ -160,7 +160,8 @@ function daeunLine(pillar: DaeunPillar, current: DaeunPillar | null): string {
 export function daeunSection({ timeline, luck }: SajuTextSource): TextSection[] {
   const { view } = timeline;
   if (view === null) return [];
-  const reading = view.current === null ? [] : easyLines(daeunReadingOf(luck, view.current).cards);
+  const reading =
+    view.current === null ? [] : luckLines(daeunReadingOf(luck, view.current), 'decade');
   return [
     {
       title: '대운 (10년마다 바뀌는 운)',
@@ -180,7 +181,7 @@ export function seunSection({ timeline, luck }: SajuTextSource): TextSection[] {
     (year) => year <= range.last,
   );
   const seunLine = (year: number) => {
-    const text = easyLines(seunViewOf(luck, view.calculation.primary, year).cards).join(' ');
+    const text = luckLines(seunViewOf(luck, view.calculation.primary, year), 'year').join(' ');
     return `${String(year)}년 ${ganjiName(seunOf(year).ganji)}${text === '' ? '' : `: ${text}`}`;
   };
   const months = wolunOf(currentYear).map(

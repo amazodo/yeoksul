@@ -1,7 +1,7 @@
 'use client';
 
 import { wolunOf, type BirthInput, type DaeunPillar } from '@yeoksul/engine';
-import type { RuleCard } from '@yeoksul/knowledge';
+import type { LuckPairSpan } from '@yeoksul/knowledge';
 
 import { ScreenSection } from '@/components/layout/screen-section';
 import {
@@ -17,7 +17,7 @@ import {
 } from '@/features/saju/luck-labels';
 import {
   daeunReadingOf,
-  easyLines,
+  luckLines,
   seunViewOf,
   shownSeunYears,
   type DaeunView,
@@ -65,20 +65,24 @@ function LineList({ lines, label }: { lines: readonly string[]; label: string })
   );
 }
 
-/** 카드 문장: 쉬운 문장과 보완 문장. 근거를 보일 때만 전문가 모드가 원문 요약과 출처를 쓴다 (T17.1) */
-function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode }) {
-  if (readingModeOf(mode) === 'easy') {
-    return (
-      <ul className="space-y-0.5" data-luck-lines>
-        {easyLines(cards).map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-    );
-  }
+/** 운 하나의 쉬운 풀이: 결론 하나와 원국과의 만남 (T18.3) */
+function EasyLuckLines({ lines }: { lines: readonly string[] }) {
+  return (
+    <ul className="space-y-0.5" data-luck-lines>
+      {lines.map((line) => (
+        <li key={line}>{line}</li>
+      ))}
+    </ul>
+  );
+}
+
+/** 운 하나의 풀이 문장. 근거를 보일 때만 전문가 모드가 카드의 원문 요약과 출처를 쓴다 (T17.1) */
+function CardLines(props: { reading: LuckReading; mode: ViewMode; span: LuckPairSpan }) {
+  const { reading, mode, span } = props;
+  if (readingModeOf(mode) === 'easy') return <EasyLuckLines lines={luckLines(reading, span)} />;
   return (
     <ul aria-label="운 해석 카드" className="space-y-1.5 text-xs leading-relaxed">
-      {cards.map((card) => (
+      {reading.cards.map((card) => (
         <li key={card.id} data-luck-card={card.id}>
           <span className="font-semibold">{card.title}</span> {webfontText(card.then.statement)}
           {card.then.remedy !== undefined && (
@@ -98,8 +102,13 @@ function CardLines({ cards, mode }: { cards: readonly RuleCard[]; mode: ViewMode
 }
 
 /** 운 하나의 읽기: 들어오는 기운(전문가는 역할 줄과 관계 줄까지), 카드 문장 */
-function ReadingBlock(props: { reading: LuckReading; mode: ViewMode; versus?: readonly string[] }) {
-  const { reading, mode, versus = [] } = props;
+function ReadingBlock(props: {
+  reading: LuckReading;
+  mode: ViewMode;
+  span: LuckPairSpan;
+  versus?: readonly string[];
+}) {
+  const { reading, mode, span, versus = [] } = props;
   return (
     <div className="space-y-1">
       <p className="text-sm text-muted-foreground">
@@ -111,7 +120,7 @@ function ReadingBlock(props: { reading: LuckReading; mode: ViewMode; versus?: re
           <LineList lines={versus} label="세운과 대운의 관계" />
         </>
       )}
-      <CardLines cards={reading.cards} mode={mode} />
+      <CardLines reading={reading} mode={mode} span={span} />
     </div>
   );
 }
@@ -221,7 +230,7 @@ function CurrentDaeun(props: { pillar: DaeunPillar; context: LuckContext; mode: 
         지금 대운 <span className="font-hanja">{ganjiText(pillar.ganji)}</span> (
         {daeunAgeLabel(pillar)})
       </p>
-      <ReadingBlock reading={daeunReadingOf(context, pillar)} mode={mode} />
+      <ReadingBlock reading={daeunReadingOf(context, pillar)} mode={mode} span="decade" />
     </div>
   );
 }
@@ -245,7 +254,7 @@ function SeunCard(props: { view: DaeunView; context: LuckContext; year: number; 
       <p className="text-xs text-muted-foreground">
         입춘 {formatLocal(localClockOf(seun.seun.start.instant))}부터
       </p>
-      <ReadingBlock reading={seun} mode={mode} versus={versus} />
+      <ReadingBlock reading={seun} mode={mode} span="year" versus={versus} />
     </article>
   );
 }

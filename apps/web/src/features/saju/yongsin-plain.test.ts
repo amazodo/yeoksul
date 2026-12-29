@@ -64,6 +64,28 @@ describe('강약과 용신의 쉬운 말', () => {
     }
   });
 
+  it('계절에 맞는 기운이 조심할 기운과 겹치면 어느 쪽을 먼저 따를지 적는다 (T18.3)', () => {
+    const elementsOf = (value = '') =>
+      [...value.matchAll(/[木火土金水]/gu)].map(([element]) => element);
+    const plains = REPORTS.map((report) => plainYongsinOf(report, false));
+    const overlapped = plains.filter((plain) => {
+      const care = elementsOf(rowOf(plain, 'care')?.value);
+      return elementsOf(rowOf(plain, 'season')?.value).some((element) => care.includes(element));
+    });
+    expect(overlapped.length).toBeGreaterThan(0);
+    for (const plain of plains) {
+      const told = rowOf(plain, 'season')?.text.includes('그쪽을 먼저 따르고') ?? false;
+      expect(told).toBe(overlapped.includes(plain));
+    }
+  });
+
+  it('계절에 맞는 기운은 오행마다 하는 일을 적는다 (T18.3)', () => {
+    const plain = plainYongsinOf(reportOf(inputOf(1990, 5, 15, 14)), false);
+    expect(rowOf(plain, 'season')?.text).toMatch(
+      /^태어난 달의 날씨에 맞춰 나를 돕는 기운이에요\. 수\(水\)는 메마르지 않게 적시고 흐르게 하는 일을 맡아요\./u,
+    );
+  });
+
   it('남반구 출생에는 계절을 어떻게 봤는지 적는다 (RV-015)', () => {
     const report = reportOf(inputOf(1990, 5, 15, 14));
     expect(rowOf(plainYongsinOf(report, true), 'season')?.text).toContain('남반구');

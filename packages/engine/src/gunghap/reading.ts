@@ -10,7 +10,6 @@ import type { FiveElement, RuleCard } from '@yeoksul/knowledge';
 import {
   readingText,
   splitSentences,
-  withoutRepeatedLeads,
   type InterpretationMode,
   type SentenceRole,
 } from '../interpret/assemble';
@@ -128,20 +127,6 @@ function pointOf(
   };
 }
 
-/** 쉬운 모드는 한 묶음에서 '옛 책은'을 한 번만 쓴다 (개인 풀이와 같은 규칙) */
-function softenLeads(points: readonly GunghapPoint[]): GunghapPoint[] {
-  const flat = points.flatMap((point, index) =>
-    point.sentences.map((sentence) => ({ ...sentence, index })),
-  );
-  const softened = withoutRepeatedLeads(flat);
-  return points.map((point, index) => ({
-    ...point,
-    sentences: softened
-      .filter((sentence) => sentence.index === index)
-      .map(({ text, role }) => ({ text, role })),
-  }));
-}
-
 /** 비교 결과와 궁합 카드로 풀이를 만든다. 첫째 사람이 '나'다 */
 export function readGunghap(
   cards: readonly RuleCard[],
@@ -157,7 +142,7 @@ export function readGunghap(
       .filter((entry) => sectionKindOf(entry.card) === kind)
       .map((entry) => pointOf(entry, comparison, mode));
     const title = GUNGHAP_SECTION_TITLES[kind];
-    return { kind, title, points: mode === 'easy' ? softenLeads(points) : points };
+    return { kind, title, points };
   });
   return { sections: sections.filter(({ points }) => points.length > 0), omittedCardIds };
 }

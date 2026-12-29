@@ -56,6 +56,17 @@ describe('강약·용신 보고서 (T3.9)', () => {
     expect(report.relationCard?.sources.length).toBeGreaterThan(0);
   });
 
+  it('오행이 원국 어디에 있는지: 보이는 글자, 지장간, 없음 (T18.3)', () => {
+    // 庚午 辛巳 庚辰 癸未: 목은 진과 미의 지장간(乙)에만 있다
+    expect(reportOf(result(1990, 5, 15, 14, 30)).places).toEqual({
+      wood: 'hidden',
+      fire: 'letter',
+      earth: 'letter',
+      metal: 'letter',
+      water: 'letter',
+    });
+  });
+
   it('같은 명조를 사령파로 보면 억부 용신이 갈려 비교 표에 표시된다', () => {
     const rows = profileRows(reportOf(result(1990, 5, 15, 14, 30)).comparison);
     expect(rows.map((row) => [row.label, row.differs])).toEqual([

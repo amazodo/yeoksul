@@ -65,6 +65,11 @@ function leaningOf(role: LuckRole): number {
   return role === 'gisin' || role === 'gusin' ? -1 : 0;
 }
 
+/** 운의 글자 하나가 힘이 되는지: 필요한 기운 / 꺼리는 기운 / 어느 쪽도 아님 (T18.3) */
+export function luckToneOfRole(role: LuckRole): LuckTone {
+  return toneOf(leaningOf(role), 0);
+}
+
 /** 천간과 지지를 함께 본 느낌 */
 function toneOf(stem: number, branch: number): LuckTone {
   const sum = stem + branch;

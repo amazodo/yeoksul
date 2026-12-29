@@ -9,7 +9,7 @@ describe('근거 보기 예시', () => {
     expect(
       columns.map((column) => `${column.stem?.char ?? ''}${column.branch?.char ?? ''}`),
     ).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
-    expect(sentences).toHaveLength(3);
+    expect(sentences).toHaveLength(2);
     expect(sentences[0]).toContain('금(金)');
   });
 

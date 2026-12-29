@@ -5,6 +5,7 @@ import {
   LUCK_AREAS,
   LUCK_MEETINGS,
   LUCK_PLACES,
+  LUCK_PAIR_SPANS,
   LUCK_SPANS,
   LUCK_SPLITS,
   LUCK_TONES,
@@ -36,6 +37,11 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
         .map((row) => `${row.split} ${row.span}`)
         .sort(),
     ).toEqual(pairsOf(LUCK_SPLITS, LUCK_SPANS));
+    expect(
+      getLuckRows('luck-pairs')
+        .map((row) => `${row.front} ${row.back} ${row.span}`)
+        .sort(),
+    ).toEqual(pairsOf(pairsOf(LUCK_TONES, LUCK_TONES), LUCK_PAIR_SPANS));
   });
 
   it.each(LUCK_SPANS)('자리와 만남의 말이 길이마다 빠짐없이 하나씩 있다: %s', (span) => {
@@ -52,11 +58,17 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
     );
   });
 
+  it('내 힘이 강하다고 넘겨짚지 않는다: 힘이 약한 사람에게도 나오는 말이다 (T18.3)', () => {
+    const texts = getLuckRows('luck-tones').map((row) => row.text);
+    expect(texts.filter((text) => /이미 (?:강한|넉넉한)/u.test(text))).toEqual([]);
+  });
+
   it('말에 한자·사주 용어·금지 표현이 없고, 같은 말이 되풀이되지 않는다', () => {
     const texts = [
       ...getLuckRows('luck-gods').flatMap((row) => [row.headline, row.text]),
       ...getLuckRows('luck-tones').flatMap((row) => [row.text, row.tip]),
       ...getLuckRows('luck-splits').map((row) => row.text),
+      ...getLuckRows('luck-pairs').map((row) => row.text),
       ...getLuckRows('luck-stages').map((row) => row.text),
       ...getLuckRows('luck-meetings').map((row) => row.text),
       ...getLuckRows('luck-areas').map((row) => row.text),

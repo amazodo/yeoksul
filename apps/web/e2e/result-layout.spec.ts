@@ -121,8 +121,9 @@ test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바
   await expectYearTopic(topic, '올해 운 (2026년)', '2026', 'ai');
   const select = page.getByLabel('보고 싶은 해');
   await select.selectOption(OTHER_YEAR);
-  // 다른 해는 그해 규칙 원문, 원국 주제의 다듬은 글은 그대로
+  // 다른 해는 그해 규칙 원문, 원국 주제의 다듬은 글은 그대로. 다른 해를 '올해'라고 부르지 않는다 (T18.3)
   await expectYearTopic(topic, `${OTHER_YEAR}년 운`, OTHER_YEAR, 'rule');
+  await expect(topic).not.toContainText('올해');
   await expect(topic).not.toContainText(REFINED_TEXT);
   await expect(section.locator('article[data-topic="personality"]')).toHaveAttribute(
     'data-source',

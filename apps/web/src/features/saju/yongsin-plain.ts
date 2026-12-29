@@ -63,6 +63,15 @@ const ELEMENT_WAYS: Readonly<Record<FiveElement, string>> = {
   water: '하루에 한 번 조용히 쉬며 책을 읽거나, 물가를 천천히 걸어 보세요.',
 };
 
+/** 오행이 태어난 계절에서 맡는 일 (T18.3) */
+const SEASON_WORKS: Readonly<Record<FiveElement, string>> = {
+  wood: '굳은 흙을 헤치고 불을 이어 주는 일',
+  fire: '차가운 기운을 데우고 밝히는 일',
+  earth: '넘치는 물을 막고 바탕을 다지는 일',
+  metal: '웃자란 것을 다듬고 물줄기를 이어 주는 일',
+  water: '메마르지 않게 적시고 흐르게 하는 일',
+};
+
 /** 오행 이름을 이어 적는다 (없는 것은 뺀다) */
 function namesOf(elements: readonly (FiveElement | undefined)[]): string {
   return elements
@@ -100,7 +109,7 @@ function decidedRows(eokbu: EokbuJudgment, element: FiveElement): PlainRow[] {
             id: 'care' as const,
             label: '조심할 기운',
             value: roleNames(eokbu, ['gisin', 'gusin']),
-            text: `${withTopic(elementLabel(care))} 이미 넉넉하거나 내 힘을 흩뜨리기 쉬운 기운이에요. 나쁜 일이 생긴다는 뜻이 아니라, 이 기운이 드는 때에는 한 번 더 살피고 천천히 가면 된다는 뜻이에요.`,
+            text: `${withTopic(elementLabel(care))} 더해지면 내 균형이 흐트러지기 쉬운 기운이에요. 나쁜 일이 생긴다는 뜻이 아니라, 이 기운이 드는 때에는 한 번 더 살피고 천천히 가면 된다는 뜻이에요.`,
           },
         ]),
   ];
@@ -121,17 +130,36 @@ function heldRow(tentative: EokbuYongsin | null): PlainRow {
   };
 }
 
+/** 계절에 맞는 기운이 조심할 기운과 겹칠 때 어느 쪽을 먼저 따를지 (T18.3) */
+function overlapText(eokbu: EokbuJudgment, elements: readonly FiveElement[]): string {
+  const care = [roleElement(eokbu, 'gisin'), roleElement(eokbu, 'gusin')];
+  const both = elements.filter((element) => care.includes(element));
+  if (eokbu.status !== 'decided' || both.length === 0) return '';
+  const name = both.length === elements.length ? '이 기운은' : withTopic(namesOf(both));
+  return ` ${name} 위의 조심할 기운과 겹쳐요. 해와 달, 날의 풀이는 조심할 기운 쪽에 맞췄으니 그쪽을 먼저 따르고, 계절에 맞는 기운은 생활에서 조금만 가까이하면 돼요.`;
+}
+
+/** 계절에 맞는 기운이 하는 일: '화(火)는 …는 일, 금(金)은 …는 일을 맡아요' */
+function seasonText(elements: readonly FiveElement[]): string {
+  if (elements.length === 0) return '태어난 달에 따로 챙길 기운이 없어요.';
+  const works = elements.map(
+    (element) => `${withTopic(elementLabel(element))} ${SEASON_WORKS[element]}`,
+  );
+  return `태어난 달의 날씨에 맞춰 나를 돕는 기운이에요. ${works.join(', ')}을 맡아요.`;
+}
+
 /** 태어난 계절에 맞는 기운 */
 function seasonRow({ judgment }: YongsinReport, southern: boolean): PlainRow {
-  const elements = [...new Set(judgment.yongsin.johu.primary.map((item) => item.element))];
+  const { eokbu, johu } = judgment.yongsin;
+  const elements = [...new Set(johu.primary.map((item) => item.element))];
   const note = southern
-    ? ' 남반구에서 태어나 실제 계절은 반대예요. 여기서는 옛 책대로 북반구 계절로 봤어요.'
+    ? ' 남반구에서 태어나 실제 계절은 반대예요. 여기서는 관례대로 북반구 계절로 봤어요.'
     : '';
   return {
     id: 'season',
     label: '계절에 맞는 기운',
     value: namesOf(elements) || '따로 없음',
-    text: `태어난 달이 너무 차거나 덥지 않게 온도를 맞춰 주는 기운이에요.${note}`,
+    text: `${seasonText(elements)}${overlapText(eokbu, elements)}${note}`,
   };
 }
 

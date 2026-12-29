@@ -157,6 +157,18 @@ describe('고른 해의 운 문단 (T6.2)', () => {
     ]);
   });
 
+  it("다른 해의 문단은 '올해'를 '그해'로 바꾼다 (T18.3)", () => {
+    const [year] = PICKED.slice(-1);
+    if (year === undefined) throw new Error('운 문단 없음');
+    const texts = ['올해는 배움이 늘어요.', '올해 안에 10년 운이 바뀌어요.'];
+    const next = { ...year, sentences: texts.map((text) => sentence(text, ['y3'], ['DV-D35'])) };
+    const picked = withPickedYear(displayTopicsOf(TOPICS, null), [next]);
+    expect(picked[2]?.sentences.map((s) => s.text)).toEqual([
+      '그해에는 배움이 늘어요.',
+      '그해 안에 10년 운이 바뀌어요.',
+    ]);
+  });
+
   it('고른 해의 조립에 운 문단이 없으면 그대로 둔다', () => {
     const shown = displayTopicsOf(TOPICS, null);
     expect(withPickedYear(shown, TOPICS.slice(0, 2))).toEqual(shown);
