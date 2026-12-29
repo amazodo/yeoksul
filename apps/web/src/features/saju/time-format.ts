@@ -8,6 +8,8 @@ import {
 import { viewedTimeZone } from './viewed-place';
 
 const MINUTES_PER_HOUR = 60;
+const HOURS_PER_DAY = 24;
+const NOON_HOUR = 12;
 const MS_PER_SECOND = 1000;
 const CLOCK_DIGITS = 2;
 /** 보정량을 보여 줄 소수 자릿수 */
@@ -21,6 +23,18 @@ function pad(value: number): string {
 /** 시계 시각 '14:30' */
 export function formatClock(local: Pick<LocalDateTime, 'hour' | 'minute'>): string {
   return `${pad(local.hour)}:${pad(local.minute)}`;
+}
+
+/** 시를 말로: '오전 3시', '낮 12시', '밤 12시'(0시) */
+export function spokenHour(hour: number): string {
+  if (hour % HOURS_PER_DAY === 0) return '밤 12시';
+  if (hour === NOON_HOUR) return '낮 12시';
+  return hour < NOON_HOUR ? `오전 ${String(hour)}시` : `오후 ${String(hour - NOON_HOUR)}시`;
+}
+
+/** 시각을 말로 '오후 2시 30분' (정각이면 분을 뺀다) */
+export function spokenClock({ hour, minute }: Pick<LocalDateTime, 'hour' | 'minute'>): string {
+  return minute === 0 ? spokenHour(hour) : `${spokenHour(hour)} ${String(minute)}분`;
 }
 
 /** 날짜와 시각 '1990년 5월 15일 14:30' */

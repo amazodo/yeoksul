@@ -68,5 +68,8 @@ describe('오늘의 운과 이번 달의 운', () => {
     }
     expect(days.every((day, index) => day.headline !== days[index + 1]?.headline)).toBe(true);
     expect(new Set(days.map((day) => day.paragraphs.join(''))).size).toBeGreaterThan(50);
+    // 해 볼 일도 이틀 이어서 같지 않다 (T18.9)
+    expect(days.every((day, index) => day.tip !== days[index + 1]?.tip)).toBe(true);
+    expect(new Set(days.map((day) => day.tip)).size).toBeGreaterThan(15);
   });
 });

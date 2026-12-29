@@ -6,11 +6,12 @@ import { SCREEN_TITLE_CLASS, ScreenBand, ScreenBody } from '@/components/layout/
 import { Button } from '@/components/ui/button';
 import { HOME_PATH } from '@/features/navigation/paths';
 import { openHomeOnClick } from '@/features/navigation/screens';
+import { cn } from '@/lib/utils';
 
 /** 입력으로 돌아가는 단추 */
-export function BackToForm({ label }: { label: string }) {
+export function BackToForm({ label, className }: { label: string; className?: string }) {
   return (
-    <Button asChild variant="outline" className="w-full sm:w-auto">
+    <Button asChild variant="outline" className={cn('w-full sm:w-auto', className)}>
       <Link href={HOME_PATH} prefetch={false} onClick={openHomeOnClick}>
         {label}
       </Link>

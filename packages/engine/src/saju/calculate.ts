@@ -2,23 +2,23 @@
  * 사주 계산 진입점 (T1.10): 출생 입력 → 양력 날짜 → 현지 시각 해석 → 4주·경계 후보 → 계산 과정.
  * 입력 때문에 계산할 수 없으면 오류를 값으로 돌려준다 (FR-IN-06). 같은 입력·옵션이면 늘 같은 결과다 (NFR-ACC-05).
  */
+import type { Branch } from '@yeoksul/knowledge';
+
 import { epochDayOf } from '../calendar/gregorian';
 import { monthTimingOf } from '../calendar/solar-terms';
 import { toSolarDate } from '../calendar/lunar';
 import { analyzeKnownTime, analyzeUnknownTime, type BoundaryAnalysis } from '../pillars/boundaries';
 import type { PillarComputation, PillarSettings } from '../pillars/four-pillars';
+import { hourRangeOf, middleHourOf, type DayPeriod } from '../time/day-period';
 import { birthTimeZoneOf, resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
 import type { EngineError, EngineResult } from '../types/errors';
-import type { BirthDateInput, BirthInput } from '../types/input';
+import type { BirthDateInput, BirthInput, BirthTimeInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import { SUPPORTED_FIRST_BIRTH_DATE, SUPPORTED_LAST_BIRTH_DATE } from '../types/range';
 import type { CalculateSaju, CalculationOutcome } from '../types/result';
 import { resolveCalculationOptions } from './options';
 import { buildTrace } from './trace';
-
-/** 시각을 모를 때 기준으로 삼는 시각 (정오) */
-const NOON_HOUR = 12;
 
 /** 시각 해석과 4주·경계 분석을 묶은 중간 결과 */
 interface Analysis extends BoundaryAnalysis {
@@ -26,6 +26,7 @@ interface Analysis extends BoundaryAnalysis {
   readonly resolution: LocalTimeResolution;
   readonly computation: PillarComputation;
   readonly pillars: FourPillars;
+  readonly possibleHours: readonly Branch[];
 }
 
 /** 지원 범위 밖 오류 (Q2) */
@@ -67,23 +68,31 @@ function analyzeKnown(
   const { computation } = analysis;
   return {
     ok: true,
-    value: { ...analysis, local, resolution: resolution.value, pillars: computation.pillars },
+    value: {
+      ...analysis,
+      local,
+      resolution: resolution.value,
+      pillars: computation.pillars,
+      possibleHours: [],
+    },
   };
 }
 
-/** 시각을 모를 때: 정오 기준 삼주와 그날 안의 후보 */
+/** 시각을 모를 때: 정오(때를 알면 그 가운데) 기준 삼주와 그날(그 때) 안의 후보 */
 function analyzeUnknown(
   date: CalendarDate,
   longitude: number,
   settings: PillarSettings,
+  period: DayPeriod | undefined,
 ): EngineResult<Analysis> {
-  const local = { ...date, hour: NOON_HOUR, minute: 0 };
+  const range = hourRangeOf(period);
+  const local = { ...date, hour: middleHourOf(range), minute: 0 };
   const resolution = resolveLocalTime(local, settings.timeZone);
-  const analysis = analyzeUnknownTime(date, longitude, settings);
+  const analysis = analyzeUnknownTime(date, longitude, settings, period);
   if (!resolution.ok) return resolution;
   if (!analysis.ok) return analysis;
-  const { noon, ...rest } = analysis.value;
-  return { ok: true, value: { ...rest, local, resolution: resolution.value, computation: noon } };
+  const { middle, ...rest } = analysis.value;
+  return { ok: true, value: { ...rest, local, resolution: resolution.value, computation: middle } };
 }
 
 /** 입력 시각(앎·대략·모름)에 따라 4주와 경계 후보 */
@@ -93,9 +102,18 @@ function analyzeInput(
   settings: PillarSettings,
 ): EngineResult<Analysis> {
   const { longitude } = input.place;
-  if (!input.time.known) return analyzeUnknown(date, longitude, settings);
+  if (!input.time.known) return analyzeUnknown(date, longitude, settings, input.time.period);
   const { hour, minute, approximate = false } = input.time;
   return analyzeKnown({ ...date, hour, minute }, longitude, settings, approximate);
+}
+
+/** 시각을 얼마나 아는지: 앎, 대략, 때만 앎 (T18.9) */
+function timeFactsOf(time: BirthTimeInput) {
+  return {
+    hourKnown: time.known,
+    timeApproximate: time.known && time.approximate === true,
+    timePeriod: time.known ? null : (time.period ?? null),
+  };
 }
 
 /** 사주를 계산한다 (FR-CAL-01~13) */
@@ -110,17 +128,14 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
   };
   const analysis = analyzeInput(input, solar.value, settings);
   if (!analysis.ok) return analysis;
-  const { local, resolution, computation, pillars, boundaries, candidates } = analysis.value;
-  const hourKnown = input.time.known;
+  const { local, resolution, computation, ...found } = analysis.value;
+  const facts = timeFactsOf(input.time);
   const context = { input, options: resolved, solarDate: solar.value, local, resolution };
   const result = {
-    pillars,
+    ...found,
+    ...facts,
     dayDate: computation.dayDate,
-    hourKnown,
-    timeApproximate: input.time.known && input.time.approximate === true,
-    boundaries,
-    candidates,
-    trace: buildTrace({ ...context, computation, hourKnown }),
+    trace: buildTrace({ ...context, computation, hourKnown: facts.hourKnown }),
     options: resolved,
     monthTiming: monthTimingOf(resolution.instant),
   };

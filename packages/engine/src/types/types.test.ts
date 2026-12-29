@@ -28,6 +28,8 @@ const RESULT_WITHOUT_HOUR: CalculationResult = {
   dayDate: { year: 1990, month: 5, day: 10 },
   hourKnown: false,
   timeApproximate: false,
+  timePeriod: null,
+  possibleHours: [],
   boundaries: [],
   candidates: [],
   trace: [{ step: 'input', sources: [] }],

@@ -4,14 +4,20 @@ import { HOME_HEADLINE } from '@/lib/display-text';
 import { DialPlate } from './dial-plate';
 import { GanjiDial } from './ganji-dial';
 
+/**
+ * 윤도의 자리. 휴대폰에서는 제목 오른쪽 남은 칸에 두고, 글자를 키워 제목이 넓어지면 그만큼 오른쪽으로 밀려
+ * 제목과 겹치지 않는다 (T18.9)
+ */
+const DIAL_CLASS =
+  'absolute -top-1.5 left-[max(-1.125rem,calc(100%-11.75rem))] w-[18.75rem] min-[380px]:-top-2.5 md:top-auto md:-bottom-56 md:left-1/2 md:w-[30rem] md:-translate-x-1/2 lg:-bottom-72 lg:w-[38rem]';
+
 /** 제목과 윤도. 휴대폰에서는 낮은 띠에 윤도의 위쪽만, 넓은 화면에서는 아래에서 반쯤 떠오른다 */
 function HeadlineBand() {
   return (
-    <div className="relative overflow-clip bg-band px-4 pt-4 pb-5 text-band-foreground min-[380px]:pt-5 min-[380px]:pb-7 md:overflow-visible md:bg-transparent md:px-0 md:pt-14 lg:pt-16">
-      <GanjiDial
-        plate={<DialPlate />}
-        className="absolute top-2.5 -right-24 w-[18.75rem] md:top-auto md:right-auto md:-bottom-56 md:left-1/2 md:w-[30rem] md:-translate-x-1/2 lg:-bottom-72 lg:w-[38rem]"
-      />
+    <div className="relative flex overflow-clip bg-band px-4 pt-4 pb-4 text-band-foreground min-[380px]:pt-5 min-[380px]:pb-7 md:block md:overflow-visible md:bg-transparent md:px-0 md:pt-14 lg:pt-16">
+      <div className="relative order-last flex-1 md:static">
+        <GanjiDial plate={<DialPlate />} className={DIAL_CLASS} />
+      </div>
       <h1 className="relative font-display text-[1.625rem] leading-[1.3] font-bold min-[380px]:text-3xl min-[380px]:leading-[1.3] md:text-4xl md:leading-tight lg:text-6xl lg:leading-[1.15]">
         <span className="block">{HOME_HEADLINE[0]} </span>
         <span className="block">{HOME_HEADLINE[1]}</span>

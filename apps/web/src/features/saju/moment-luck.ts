@@ -13,7 +13,7 @@ import {
   type MomentLuck,
   type UtcInstant,
 } from '@yeoksul/engine';
-import type { LuckArea, LuckSpan } from '@yeoksul/knowledge';
+import type { LuckArea, LuckSpan, TableRowTypes } from '@yeoksul/knowledge';
 import { getLuckRows } from '@yeoksul/knowledge/luck';
 
 import { koreaDayNumberOf } from '../daypick/use-korea-today';
@@ -107,6 +107,15 @@ function areasOf(luck: MomentLuck, span: LuckSpan): MomentArea[] {
     .map(({ area, text }) => ({ area, label: AREA_LABELS[area], text }));
 }
 
+/** 해 볼 일: 하루는 그날의 십신과 느낌에서, 한 달과 한 해는 느낌의 말에 붙은 것 (T18.9) */
+function tipOf(luck: MomentLuck, tone: TableRowTypes['luck-tones']): string {
+  if (tone.tip !== undefined) return tone.tip;
+  return rowOf(
+    getLuckRows('luck-day-tips'),
+    (row) => row.god === luck.god && row.tone === luck.tone,
+  ).text;
+}
+
 /** 간지 하나의 풀이 */
 export function luckTextsOf(context: LuckContext, ganji: Ganji, span: LuckSpan): LuckTexts {
   const luck = momentLuckOf(context, ganji);
@@ -122,7 +131,7 @@ export function luckTextsOf(context: LuckContext, ganji: Ganji, span: LuckSpan):
       placeTexts(luck, span).join(' '),
     ],
     areas: areasOf(luck, span),
-    tip: tone.tip,
+    tip: tipOf(luck, tone),
   };
 }
 

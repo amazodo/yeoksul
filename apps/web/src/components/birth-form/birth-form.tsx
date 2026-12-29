@@ -76,7 +76,7 @@ function BirthFormFields(remember: Pick<RememberFieldProps, 'onForgotten' | 'onC
       <form
         noValidate
         aria-label="사주 입력"
-        className="space-y-4"
+        className="space-y-3.5 md:space-y-4"
         onSubmit={(event) => {
           void onSubmit(event);
         }}

@@ -67,7 +67,16 @@ describe('상담 맥락 (T8.7, ADR-0005)', () => {
   it('입력값을 싣지 않는다: 생년월일·시각·출생지·경도·성별 (NFR-PRIV-03)', () => {
     const { context } = contextOf(INPUT);
     const json = JSON.stringify(context);
-    for (const text of ['1990', '5월 15일', '14:30', '14시', '종로', '126.98', 'female']) {
+    for (const text of [
+      '1990',
+      '5월 15일',
+      '14:30',
+      '14시',
+      '오후 2시',
+      '종로',
+      '126.98',
+      'female',
+    ]) {
       expect(json).not.toContain(text);
     }
     expect(keysOf(context)).toEqual(

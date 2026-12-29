@@ -161,6 +161,14 @@ describe('출생 입력의 대운 (시각 모름·경계 출생)', () => {
     expect(result.alternatives.map(summary)).toEqual(['forward 甲辰/丁卯 10 戊辰 己巳 庚午']);
   });
 
+  it('때를 알면 그 때의 가운데를 대표로 하고, 그 때에 절입이 없으면 다른 대운도 없다 (T18.9)', () => {
+    const dawn = daeunOf([2024, 2, 4], { known: false, period: 'dawn' });
+    expect(summary(dawn.primary)).toBe('backward 癸卯/乙丑 10 甲子 癸亥 壬戌');
+    expect(dawn.alternatives).toEqual([]);
+    const night = daeunOf([2024, 2, 4], { known: false, period: 'night' });
+    expect(summary(night.primary)).toBe('forward 甲辰/丙寅 10 丁卯 戊辰 己巳');
+  });
+
   it('지원 범위 밖 날짜는 사주 계산과 같은 오류', () => {
     const result = calculateDaeun({
       date: { calendar: 'solar', year: 1900, month: 1, day: 1 },

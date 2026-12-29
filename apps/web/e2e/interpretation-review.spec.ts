@@ -36,7 +36,7 @@ const REVIEW_CASES: readonly ReviewCase[] = [
   {
     name: '대표 사례 1990-05-15 14:30 여 서울 종로구',
     entry: SAMPLE_ENTRY,
-    leak: /1990|05-15|14:30|종로/,
+    leak: /1990|05-15|14:30|오후 2시|종로/,
   },
   {
     name: '판단 보류 1985-02-03 12:00 여 서울 종로구',

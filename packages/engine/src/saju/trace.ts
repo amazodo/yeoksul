@@ -9,7 +9,7 @@ import { JASI_RULE_SOURCE_IDS } from '../pillars/boundaries';
 import type { PillarComputation } from '../pillars/four-pillars';
 import type { LocalTimeResolution } from '../time/timezone';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
-import type { BirthInput } from '../types/input';
+import type { BirthInput, BirthTimeInput } from '../types/input';
 import type { ResolvedCalculationOptions } from '../types/options';
 import type { TraceStep } from '../types/result';
 
@@ -72,10 +72,16 @@ function shiftLocal(local: LocalDateTime, minutes: number): LocalDateTime {
   };
 }
 
+/** 입력한 시각: '14:30', 모르면 'unknown', 때만 알면 'unknown(dawn)' */
+function timeText(time: BirthTimeInput): string {
+  if (time.known) return `${pad(time.hour)}:${pad(time.minute)}`;
+  return time.period === undefined ? 'unknown' : `unknown(${time.period})`;
+}
+
 /** 입력 단계: 달력·날짜·윤달·시각(대략이면 approximate=true, T2.5)·경도 */
 function inputStep({ input }: TraceContext): TraceStep {
   const leap = input.date.calendar === 'lunar' ? ` leap=${String(input.date.isLeapMonth)}` : '';
-  const time = input.time.known ? `${pad(input.time.hour)}:${pad(input.time.minute)}` : 'unknown';
+  const time = timeText(input.time);
   const approximate =
     input.time.known && input.time.approximate === true ? ' approximate=true' : '';
   return {

@@ -1,5 +1,7 @@
-import type { TraceStep, TraceStepKind } from '@yeoksul/engine';
+import { DAY_PERIODS, type TraceStep, type TraceStepKind } from '@yeoksul/engine';
 import type { JasiRule, TrueSolarTimeMode } from '@yeoksul/knowledge';
+
+import { DAY_PERIOD_LABELS } from '@/features/birth-form/day-periods';
 
 import { JASI_RULE_LABELS, TRUE_SOLAR_TIME_LABELS, solarTermLabel } from './labels';
 import {
@@ -61,13 +63,19 @@ function longitudeLabel(value: string): string {
   return `${side} ${Math.abs(degrees).toFixed(LONGITUDE_DIGITS)}°`;
 }
 
+/** 입력한 시각: '14:30', '시각 모름', 때만 알면 '새벽(시각 모름)' (T18.9) */
+function timeValue(time: string, approximate: string): string {
+  if (!time.startsWith('unknown')) return `${time}${approximate}`;
+  const period = DAY_PERIODS.find((item) => time === `unknown(${item})`);
+  return period === undefined ? '시각 모름' : `${DAY_PERIOD_LABELS[period]}(시각 모름)`;
+}
+
 /** 입력 단계 */
 function inputValue(get: (key: string) => string): string {
   const calendar = get('calendar') === 'lunar' ? '음력' : '양력';
   const date = koreanDate(get('date'), get('leap') === 'true');
   const approximate = get('approximate') === 'true' ? ' (대략 ±10분)' : '';
-  const time = get('time') === 'unknown' ? '시각 모름' : `${get('time')}${approximate}`;
-  return `${calendar} ${date} ${time} · ${longitudeLabel(get('longitude'))}`;
+  return `${calendar} ${date} ${timeValue(get('time'), approximate)} · ${longitudeLabel(get('longitude'))}`;
 }
 
 /** 당시 표준시 단계 */

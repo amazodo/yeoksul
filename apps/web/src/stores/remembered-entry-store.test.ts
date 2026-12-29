@@ -96,6 +96,7 @@ describe('이 기기에 기억하기', () => {
     ['국내 양력', SEOUL],
     ['대략의 시각', { ...SEOUL, timeApproximate: true }],
     ['시각 모름', { ...SEOUL, timeUnknown: true, hour: '', minute: '' }],
+    ['때만 앎', { ...SEOUL, timeUnknown: true, timePeriod: 'dawn', hour: '', minute: '' }],
     ['음력 윤달', { ...SEOUL, calendar: 'lunar', isLeapMonth: true }],
     ['해외에서 직접 정한 표준시', CHICAGO],
   ] as const satisfies readonly (readonly [string, BirthFormValues])[])(
@@ -113,6 +114,14 @@ describe('이 기기에 기억하기', () => {
       expect(remembered()).toMatchObject({ wanted: true, remembered: true, revision: 1 });
     },
   );
+
+  it('때를 고르는 칸이 생기기 전에 남긴 입력도 그대로 읽는다 (T18.9)', async () => {
+    const { timePeriod, ...before } = SEOUL;
+    expect(timePeriod).toBe('');
+    memory.data.set(REMEMBERED_ENTRY_KEY, JSON.stringify(before));
+    await reopen();
+    expect(birth().entry).toEqual(entryOf(SEOUL));
+  });
 
   it('끄면 남긴 것을 바로 지우고, 보고 있는 사주는 그대로 둔다', () => {
     birth().setEntry(entryOf(SEOUL));

@@ -80,7 +80,7 @@ export function BirthToggle(props: {
   onChange: (checked: boolean) => void;
 }) {
   return (
-    <label className="flex items-center gap-2 text-sm">
+    <label className="tap-area flex items-center gap-2 text-sm">
       <input
         type="checkbox"
         className="size-4 accent-primary"

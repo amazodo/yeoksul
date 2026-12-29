@@ -7,7 +7,7 @@
  * - standard-time·daylight-saving: 건너뛴·두 번 있는 시각, 출처마다 서머타임이 다른 기간의 다른 해석 (T1.6)
  * 경계 너머의 사주가 같으면 안내하지 않는다.
  */
-import type { JasiRule } from '@yeoksul/knowledge';
+import type { Branch, JasiRule } from '@yeoksul/knowledge';
 
 import { calendarDateOf, epochDayOf } from '../calendar/gregorian';
 import {
@@ -15,6 +15,7 @@ import {
   SOLAR_TERM_BOUNDARY_MARGIN_MINUTES,
   SOLAR_TERM_SOURCE_IDS,
 } from '../calendar/solar-terms';
+import { hourRangeOf, middleHourOf, type DayPeriod } from '../time/day-period';
 import {
   resolveLocalTime,
   type AlternativeInterpretation,
@@ -30,7 +31,7 @@ import { fourPillarsOf, type PillarComputation, type PillarSettings } from './fo
 const MINUTE_MS = 60_000;
 const HOUR_MS = 3_600_000;
 const DAY_MS = 86_400_000;
-const NOON_HOUR = 12;
+const HOURS_PER_DAY = 24;
 
 /** 시진 하나의 길이 (2시간, 밀리초) */
 const BRANCH_MS = 7_200_000;
@@ -85,11 +86,13 @@ export interface KnownTimeAnalysis extends BoundaryAnalysis {
   readonly computation: PillarComputation;
 }
 
-/** 시각을 모를 때의 결과: 시주 없는 삼주(그날 정오 기준), 경계 안내와 후보 */
+/** 시각을 모를 때의 결과: 시주 없는 삼주(그날 정오, 때를 알면 그 가운데 기준), 경계 안내와 후보 */
 export interface UnknownTimeAnalysis extends BoundaryAnalysis {
   readonly pillars: FourPillars;
-  /** 그날 정오(현지 시계)로 낸 4주와 근거 */
-  readonly noon: PillarComputation;
+  /** 대표로 삼은 시각(현지 시계)으로 낸 4주와 근거 */
+  readonly middle: PillarComputation;
+  /** 새벽·아침처럼 때를 알 때 될 수 있는 시지 (시간 순서). 때도 모르면 빈 배열 */
+  readonly possibleHours: readonly Branch[];
 }
 
 /** 경계 하나: 종류, 경계 순간, 경계 너머의 사주, 근거 */
@@ -282,58 +285,79 @@ function segments(points: readonly number[], longitude: number, settings: Pillar
   return result;
 }
 
-/** 정오의 구간과 다른 구간을 경계로: 정오 앞 구간은 다음 구간의 시작, 뒤 구간은 자기 시작이 경계 */
+/** 대표 시각의 구간과 다른 구간을 경계로: 앞 구간은 다음 구간의 시작, 뒤 구간은 자기 시작이 경계 */
 function unknownTimeCrossings(
   parts: readonly { start: number; pillars: FourPillars }[],
-  noon: PillarComputation,
-  noonMs: number,
+  middle: PillarComputation,
+  middleMs: number,
 ): Crossing[] {
   return parts.flatMap((part, index) => {
-    if (changedPositions(noon.pillars, part.pillars).every((position) => position === 'hour'))
+    if (changedPositions(middle.pillars, part.pillars).every((position) => position === 'hour'))
       return [];
-    const boundary = part.start < noonMs ? (parts[index + 1]?.start ?? part.start) : part.start;
-    const affects = changedPositions(withoutHour(noon.pillars), part.pillars);
+    const boundary = part.start < middleMs ? (parts[index + 1]?.start ?? part.start) : part.start;
+    const affects = changedPositions(withoutHour(middle.pillars), part.pillars);
     const kind: BoundaryKind =
       affects.includes('year') || affects.includes('month') ? 'solar-term' : 'jasi';
-    const sources = kind === 'solar-term' ? SOLAR_TERM_SOURCE_IDS[noon.jeol.source] : [];
+    const sources = kind === 'solar-term' ? SOLAR_TERM_SOURCE_IDS[middle.jeol.source] : [];
     return [{ kind, at: { epochMilliseconds: boundary }, pillars: part.pillars, sources }];
   });
 }
 
-/** 현지 날짜의 시각 해석 (기본 순간) */
+/** 구간 안에서 될 수 있는 시지: 시작과, 그 뒤 두 시간마다 바뀌는 때 */
+function hourBranchesBetween(
+  start: number,
+  end: number,
+  longitude: number,
+  settings: PillarSettings,
+): Branch[] {
+  const { clock } = fourPillarsOf({ epochMilliseconds: start }, longitude, settings);
+  const sinceMark = (((clock.clockMilliseconds - HOUR_MS) % BRANCH_MS) + BRANCH_MS) % BRANCH_MS;
+  const branches: Branch[] = [];
+  for (let at = start; at < end; at += at === start ? BRANCH_MS - sinceMark : BRANCH_MS) {
+    const { pillars } = fourPillarsOf({ epochMilliseconds: at }, longitude, settings);
+    branches.push(pillars.hour.branch);
+  }
+  return branches;
+}
+
+/** 현지 날짜의 시각 해석 (기본 순간). 24시는 다음 날 0시다 */
 function localInstant(
   date: CalendarDate,
   hour: number,
   settings: PillarSettings,
 ): EngineResult<UtcInstant> {
-  const resolved = resolveLocalTime({ ...date, hour, minute: 0 }, settings.timeZone);
+  const isNextDay = hour === HOURS_PER_DAY;
+  const day = isNextDay ? calendarDateOf(epochDayOf(date) + 1) : date;
+  const local = { ...day, hour: isNextDay ? 0 : hour, minute: 0 };
+  const resolved = resolveLocalTime(local, settings.timeZone);
   return resolved.ok ? { ok: true, value: resolved.value.instant } : resolved;
 }
 
 /**
  * 시각을 모를 때 (FR-CAL-12): 시주 없이 그날 정오 기준 삼주를 내고,
  * 그날(현지 0시~다음 날 0시) 안에서 절입이나 자시 때문에 삼주가 달라질 수 있으면 후보로 돌려준다.
+ * 새벽·아침처럼 때를 알면 그 때의 가운데를 기준으로, 그 때 안에서 달라지는 것만 본다 (T18.9).
  */
 export function analyzeUnknownTime(
   date: CalendarDate,
   longitude: number,
   settings: PillarSettings,
+  period?: DayPeriod,
 ): EngineResult<UnknownTimeAnalysis> {
-  const start = localInstant(date, 0, settings);
+  const range = hourRangeOf(period);
+  const start = localInstant(date, range.start, settings);
   if (!start.ok) return start;
-  const noonInstant = localInstant(date, NOON_HOUR, settings);
-  const end = localInstant(calendarDateOf(epochDayOf(date) + 1), 0, settings);
-  if (!noonInstant.ok) return noonInstant;
+  const birth = localInstant(date, middleHourOf(range), settings);
+  const end = localInstant(date, range.end, settings);
+  if (!birth.ok) return birth;
   if (!end.ok) return end;
-  const noon = fourPillarsOf(noonInstant.value, longitude, settings);
-  const points = changePoints(
-    start.value.epochMilliseconds,
-    end.value.epochMilliseconds,
-    longitude,
-    settings,
-  );
-  const parts = segments(points, longitude, settings);
-  const crossings = unknownTimeCrossings(parts, noon, noonInstant.value.epochMilliseconds);
-  const pillars = withoutHour(noon.pillars);
-  return { ok: true, value: { pillars, noon, ...collect(pillars, noonInstant.value, crossings) } };
+  const span = [start.value.epochMilliseconds, end.value.epochMilliseconds] as const;
+  const middle = fourPillarsOf(birth.value, longitude, settings);
+  const parts = segments(changePoints(...span, longitude, settings), longitude, settings);
+  const crossings = unknownTimeCrossings(parts, middle, birth.value.epochMilliseconds);
+  const pillars = withoutHour(middle.pillars);
+  const possibleHours =
+    period === undefined ? [] : hourBranchesBetween(...span, longitude, settings);
+  const found = collect(pillars, birth.value, crossings);
+  return { ok: true, value: { pillars, middle, possibleHours, ...found } };
 }

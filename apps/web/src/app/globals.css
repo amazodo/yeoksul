@@ -118,6 +118,30 @@
   }
 }
 
+/* 손가락으로 누르는 화면: 휴대폰 너비이거나 터치가 주된 입력 (NFR-WEB-07, T18.9) */
+@custom-variant touch {
+  @media (pointer: coarse), (width < 48rem) {
+    @slot;
+  }
+}
+
+/* 글줄이나 좁은 줄에 있어 키우기 어려운 단추는 보이는 크기를 두고 누르는 넓이만 44px로 넓힌다 */
+@utility tap-area {
+  position: relative;
+  isolation: isolate;
+
+  &::after {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    content: '';
+    translate: -50% -50%;
+  }
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -129,6 +153,15 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
+
+    /* 낱말 가운데서 줄을 바꾸지 않는다. 한 줄보다 긴 낱말만 끊는다 (T18.9) */
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
+
+  /* 접는 줄은 글자 높이뿐이라 누르는 넓이를 넓힌다 (T18.9) */
+  summary {
+    @apply tap-area;
   }
 
   ::selection {

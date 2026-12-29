@@ -97,7 +97,7 @@ test('결과를 보는 도중 새 배포: 입력 고치기와 뒤로 가기에 �
   await page.waitForLoadState('networkidle');
   await markDocument(page);
   await swapDeployment(page);
-  await page.getByRole('link', { name: '입력 고치기' }).click();
+  await page.getByRole('link', { name: '입력 고치기' }).first().click();
   await expect(page.getByLabel('태어난 해')).toHaveValue(SAMPLE_ENTRY.year);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expectResultKept(page);

@@ -21,13 +21,20 @@ export const luckGodRowSchema = defineRowSchema({
   text: z.string().min(1),
 });
 
-/** 그 기운이 나에게 주는 느낌과 해 볼 일 (luck-tones, T17.2) */
+/** 그 기운이 나에게 주는 느낌과 해 볼 일 (luck-tones, T17.2). 하루의 해 볼 일은 luck-day-tips에 있다 */
 export const luckToneRowSchema = defineRowSchema({
   group: z.enum(TEN_GOD_GROUPS),
   tone: z.enum(LUCK_TONES),
   span: z.enum(LUCK_SPANS),
   text: z.string().min(1),
-  tip: z.string().min(1),
+  tip: z.string().min(1).optional(),
+});
+
+/** 하루의 해 볼 일 (luck-day-tips, T18.9) */
+export const luckDayTipRowSchema = defineRowSchema({
+  god: z.enum(TEN_GODS),
+  tone: z.enum(LUCK_TONES),
+  text: z.string().min(1),
 });
 
 /** 앞과 뒤의 기운이 갈릴 때의 말 (luck-splits, T17.2) */

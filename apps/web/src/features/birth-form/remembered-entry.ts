@@ -66,10 +66,14 @@ function isOverseas(values: unknown): boolean {
   );
 }
 
+/** 나중에 생긴 칸의 처음 값. 그 전에 남긴 입력도 그대로 읽는다 (T18.9) */
+const ADDED_LATER: Pick<BirthFormValues, 'timePeriod'> = { timePeriod: '' };
+
 /** 폼과 같은 검사를 통과한 입력. 맞지 않으면 null */
 function validEntry(values: unknown): BirthFormResult | null {
+  if (typeof values !== 'object' || values === null) return null;
   try {
-    return birthFormSchema.parse(values);
+    return birthFormSchema.parse({ ...ADDED_LATER, ...values });
   } catch {
     return null;
   }

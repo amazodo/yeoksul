@@ -9,14 +9,16 @@ import type { ResultSectionLink } from '@/features/saju/result-sections';
 export function ResultNav({ links }: { links: readonly ResultSectionLink[] }) {
   return (
     <nav aria-label="결과 칸 바로가기" className="sticky top-14 z-[5] bg-band text-band-foreground">
-      <ul className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pt-1 pb-3 md:px-8 lg:flex-wrap lg:overflow-visible">
+      <ul className="mx-auto flex max-w-6xl gap-1.5 overflow-x-auto px-4 pt-1 pb-3 touch:pt-0 touch:pb-1 md:px-8 lg:flex-wrap lg:overflow-visible">
         {links.map((link) => (
           <li key={link.anchor} className="shrink-0">
             <a
               href={`#${link.anchor}`}
-              className="block rounded-md bg-band-raised px-3 py-2 text-xs leading-none whitespace-nowrap outline-none hover:bg-band-foreground hover:text-band focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+              className="group flex items-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset touch:min-h-11"
             >
-              {link.label}
+              <span className="rounded-md bg-band-raised px-3 py-2 text-xs leading-none whitespace-nowrap group-hover:bg-band-foreground group-hover:text-band">
+                {link.label}
+              </span>
             </a>
           </li>
         ))}

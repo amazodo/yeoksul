@@ -1,6 +1,7 @@
 import {
   BIRTH_REGIONS,
   CALENDAR_KINDS,
+  DAY_PERIODS,
   SEXES,
   birthPlaceOf,
   findPlaceByCode,
@@ -8,6 +9,7 @@ import {
   type BirthDateInput,
   type BirthInput,
   type BirthPlace,
+  type BirthTimeInput,
   type EngineError,
 } from '@yeoksul/engine';
 import { z } from 'zod';
@@ -200,6 +202,11 @@ function placeOf(values: BirthFormValues): { place: BirthPlace; placeCode: strin
   return { place: birthPlaceOf(entry), placeCode: entry.code };
 }
 
+/** '모름'의 시각 입력. 새벽·아침 같은 때를 골랐으면 붙인다 (FR-IN-09) */
+function unknownTimeOf({ timePeriod }: BirthFormValues): BirthTimeInput {
+  return timePeriod === '' ? { known: false } : { known: false, period: timePeriod };
+}
+
 /** 검증을 통과한 폼 값을 사주 계산 입력으로 바꾼다 */
 export function birthFormResultOf(values: BirthFormValues): BirthFormResult {
   const { place, placeCode } = placeOf(values);
@@ -209,7 +216,7 @@ export function birthFormResultOf(values: BirthFormValues): BirthFormResult {
   // '모름'이면 '대략'은 무시한다. 대략일 때만 approximate를 붙인다 (T2.5)
   const approximate = values.timeApproximate ? ({ approximate: true } as const) : {};
   const time = values.timeUnknown
-    ? ({ known: false } as const)
+    ? unknownTimeOf(values)
     : ({
         known: true,
         hour: number(values.hour),
@@ -228,6 +235,7 @@ export const birthFormSchema = z
     month: z.string(),
     day: z.string(),
     timeUnknown: z.boolean(),
+    timePeriod: z.union([z.enum(DAY_PERIODS), z.literal('')]),
     timeApproximate: z.boolean(),
     hour: z.string(),
     minute: z.string(),

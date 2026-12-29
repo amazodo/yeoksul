@@ -33,7 +33,7 @@ const IPCHUN_UNKNOWN: BirthEntry = {
 };
 
 /** 요청에 들어가면 안 되는 입력값: 생년, 시각, 출생지 이름 */
-const LEAK_PATTERN = /1990|14:30|종로/;
+const LEAK_PATTERN = /1990|14:30|오후 2시|종로/;
 
 /** AI 다듬기 흉내에 쓰는 글 */
 const REFINED_TEXT = 'AI가 다듬은 글이에요.';
@@ -119,6 +119,18 @@ test('계산과 표시가 1초 안에 끝난다 (NFR-WEB-05)', async ({ page }) 
 
 test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준다 (FR-CAL-11·12)', async ({ page }) => {
   await openResult(page, IPCHUN_UNKNOWN);
+  // 쉬운 모드는 한자 없이 쉬운 말로 (T18.9)
+  const easy = page.getByRole('region', { name: '태어난 때에 따라 사주가 달라질 수 있어요' });
+  await expect(
+    easy.getByText('오후 5시 27분이 지나 태어났다면 해·달의 글자가 달라져요.'),
+  ).toBeVisible();
+  await expect(easy.getByRole('listitem').filter({ hasText: '갑진' })).toHaveCount(2);
+  await expect(easy).not.toContainText(/[\u4e00-\u9fff]/u);
+  await expect(easy.getByText(/태어난 시각을 알게 되면/)).toBeVisible();
+  await expect(page.getByText(/시각을 몰라 시주는 판단하지 않고/)).toBeVisible();
+  expect(await chartPillars(page)).toEqual(['??', '戊戌', '乙丑', '癸卯']);
+
+  await switchMode(page, '전문가 모드');
   const notice = page.getByRole('region', { name: /경계 근처 출생/ });
   await expect(
     notice.getByText('시계로 17:27 이후에 태어났다면 연주·월주가 달라집니다.'),
@@ -128,10 +140,6 @@ test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준�
   ).toBeVisible();
   const candidates = notice.getByRole('listitem').filter({ hasText: '甲辰' });
   await expect(candidates).toHaveCount(2);
-  expect(await chartPillars(page)).toEqual(['??', '戊戌', '乙丑', '癸卯']);
-  await expect(page.getByText(/시각을 몰라 시주는 판단하지 않고/)).toBeVisible();
-
-  await switchMode(page, '전문가 모드');
   await expect(notice.getByText('경계와 -327.00분')).toBeVisible();
   await expect(notice).not.toContainText(EVIDENCE);
   const stemTenGods = page.locator('[data-detail="stem-ten-god"] td');
@@ -239,9 +247,11 @@ test("출생 시각 '대략': 경계 판정 폭 10분으로 다른 사주를 함
   // 서울 종로 15:40 → 진태양시 15:07:56: 申시 경계에서 7.93분 뒤 (기본 3분 밖, 대략 10분 안)
   const entry = { ...SAMPLE_ENTRY, time: '15:40' };
   await openResult(page, entry);
-  await expect(page.getByRole('heading', { name: /경계 근처 출생/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /사주가 달라질 수/ })).toHaveCount(0);
   await openResult(page, { ...entry, approximate: true });
-  await expect(page.getByRole('heading', { name: /경계 근처 출생/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /사주가 달라질 수/ })).toBeVisible();
+  await expect(page.getByText(/오후 3시 32분에 바뀌는데, 그보다 8분 뒤에/)).toBeVisible();
+  await switchMode(page, '전문가 모드');
   await expect(
     page.getByText('입력한 시각이 대략(±10분)이라 시주가 달라질 수 있습니다.', { exact: false }),
   ).toBeVisible();

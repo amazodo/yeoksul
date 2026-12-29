@@ -6,6 +6,7 @@
 import { jeolOnOrBefore, nextJeolAfter, type SolarTermMoment } from '../calendar/solar-terms';
 import { solarTermMarginMinutes } from '../pillars/boundaries';
 import { supportedSolarDate } from '../saju/calculate';
+import { hourRangeOf, middleHourOf } from '../time/day-period';
 import { birthTimeZoneOf, resolveLocalTime, utcOffsetAt } from '../time/timezone';
 import type { CalendarDate, UtcInstant } from '../types/calendar';
 import type { EngineResult } from '../types/errors';
@@ -18,7 +19,7 @@ export type DaeunBasis = 'birth-time' | 'day-range';
 
 /** 출생 입력의 대운 */
 export interface DaeunCalculation {
-  /** 시각을 알면 출생 순간, 모르면 그날 정오(원국과 같은 기준)의 대운 */
+  /** 시각을 알면 출생 순간, 모르면 그날 정오(때를 알면 그 가운데, 원국과 같은 기준)의 대운 */
   readonly primary: Daeun;
   /** 순역·월주·대운수가 대표와 다른 가능한 대운 (없으면 빈 배열) */
   readonly alternatives: readonly Daeun[];
@@ -28,9 +29,7 @@ export interface DaeunCalculation {
 }
 
 const MINUTE_MS = 60_000;
-/** 시각 모름: 원국 기준 시각(정오)과 그날의 마지막 분 */
-const NOON_HOUR = 12;
-const LAST_HOUR = 23;
+/** 시각 모름: 마지막 시의 마지막 분 */
 const LAST_MINUTE = 59;
 /** 마지막 분(23:59)의 끝까지 (59.999초) */
 const LAST_MINUTE_REST_MS = 59_999;
@@ -79,6 +78,8 @@ function boundarySides(birth: UtcInstant, approximate: boolean): UtcInstant[] {
 
 /** 시각을 아는 입력 */
 type KnownTime = Extract<BirthTimeInput, { readonly known: true }>;
+/** 시각을 모르는 입력 */
+type UnknownTime = Extract<BirthTimeInput, { readonly known: false }>;
 
 /** 시각을 알 때: 출생 순간, 서머타임으로 달리 읽히는 순간, 절입 경계 건너편 */
 function knownTimeDaeun(
@@ -118,21 +119,23 @@ function dayRangeInstants(start: UtcInstant, end: UtcInstant): UtcInstant[] {
   return [start, ...crossings, end];
 }
 
-/** 시각을 모를 때: 정오를 대표로, 그날 0시~24시 범위의 다른 대운을 함께 낸다 */
+/** 시각을 모를 때: 정오를 대표로, 그날 0시~24시 범위의 다른 대운을 함께 낸다. 때를 알면 그 때만 본다 (T18.9) */
 function unknownTimeDaeun(
+  { period }: UnknownTime,
   subject: DaeunSubject,
   date: CalendarDate,
   options: DaeunOptions,
 ): EngineResult<DaeunCalculation> {
   const { zone } = subject;
-  const noon = resolveLocalTime({ ...date, hour: NOON_HOUR, minute: 0 }, zone);
-  const start = resolveLocalTime({ ...date, hour: 0, minute: 0 }, zone);
-  const last = resolveLocalTime({ ...date, hour: LAST_HOUR, minute: LAST_MINUTE }, zone);
-  if (!noon.ok) return noon;
+  const range = hourRangeOf(period);
+  const middle = resolveLocalTime({ ...date, hour: middleHourOf(range), minute: 0 }, zone);
+  const start = resolveLocalTime({ ...date, hour: range.start, minute: 0 }, zone);
+  const last = resolveLocalTime({ ...date, hour: range.end - 1, minute: LAST_MINUTE }, zone);
+  if (!middle.ok) return middle;
   if (!start.ok) return start;
   if (!last.ok) return last;
   const end = { epochMilliseconds: last.value.instant.epochMilliseconds + LAST_MINUTE_REST_MS };
-  const primary = daeunAt(noon.value.instant, subject.sex, noon.value.offsetSeconds, options);
+  const primary = daeunAt(middle.value.instant, subject.sex, middle.value.offsetSeconds, options);
   const daeuns = dayRangeInstants(start.value.instant, end).map((item) =>
     daeunOfInstant(item, subject, options),
   );
@@ -157,5 +160,5 @@ export function calculateDaeun(
   const subject = { sex: input.sex, zone: birthTimeZoneOf(input.place) };
   return input.time.known
     ? knownTimeDaeun(input.time, subject, solar.value, options)
-    : unknownTimeDaeun(subject, solar.value, options);
+    : unknownTimeDaeun(input.time, subject, solar.value, options);
 }

@@ -1,3 +1,4 @@
+import type { DayPeriod } from '../time/day-period';
 import type { CalendarDate, ClockTime, LunarDate } from './calendar';
 import type { TimeZoneTable } from './time-zone';
 
@@ -21,10 +22,11 @@ export type BirthDateInput =
 /**
  * 출생 시각 입력: 현지 시계의 시·분, 또는 '모름' (FR-IN-02, FR-CAL-12).
  * approximate: 시각이 대략(±10분)이면 true — 경계 판정 폭을 10분으로 넓힌다 (T2.5)
+ * period: 시각은 모르지만 새벽·아침처럼 때는 알 때 (FR-IN-09, T18.9)
  */
 export type BirthTimeInput =
   | ({ readonly known: true; readonly approximate?: boolean } & ClockTime)
-  | { readonly known: false };
+  | { readonly known: false; readonly period?: DayPeriod };
 
 /** 국내 출생지: 표준시·서머타임은 Asia/Seoul 표 (FR-IN-04) */
 export interface DomesticBirthPlace {

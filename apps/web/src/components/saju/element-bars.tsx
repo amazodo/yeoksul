@@ -74,7 +74,7 @@ function ViewToggle({
           size="sm"
           variant={view === value ? 'default' : 'ghost'}
           aria-pressed={view === value}
-          className="h-7 px-2 text-xs"
+          className="h-7 tap-area px-2 text-xs touch:min-h-0"
           onClick={() => {
             onChange(value);
           }}

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { solarTermsOfYear } from '../calendar/solar-terms';
 import { formatGanji } from '../ganji/sexagenary';
+import type { DayPeriod } from '../time/day-period';
 import { resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
 import type { LocalDateTime } from '../types/calendar';
 import type { FourPillars } from '../types/pillars';
@@ -233,6 +234,25 @@ describe('시각 모름 (FR-CAL-12)', () => {
       ['solar-term', 'year,month,day'],
     ]);
     expect(result.value.boundaries[0]?.at.epochMilliseconds).toBe(termInstant(2024, 'ipchun'));
+  });
+
+  it('때를 알면 그 때 안에서 달라지는 것만 보고, 될 수 있는 시지를 함께 낸다 (T18.9)', () => {
+    const day = { year: 2024, month: 2, day: 4 };
+    const read = (period: DayPeriod) => {
+      const result = analyzeUnknownTime(day, SEOUL, JEONG_LMT, period);
+      if (!result.ok) throw new Error(result.error.code);
+      const { pillars, boundaries, possibleHours } = result.value;
+      return [
+        text(pillars),
+        boundaries.map(({ affects }) => affects.join(',')),
+        possibleHours.join(''),
+      ];
+    };
+    // 입춘은 17시 27분, 서울의 사주 시계는 표준시보다 32분 늦다
+    expect(read('dawn')).toEqual(['癸卯 乙丑 戊戌 -', [], '子丑寅卯']);
+    expect(read('daytime')).toEqual(['癸卯 乙丑 戊戌 -', [], '巳午未申']);
+    expect(read('evening')).toEqual(['甲辰 丙寅 戊戌 -', ['year,month'], '申酉戌']);
+    expect(read('night')).toEqual(['甲辰 丙寅 戊戌 -', ['day'], '戌亥子']);
   });
 
   it('없는 날짜는 INVALID_DATE', () => {

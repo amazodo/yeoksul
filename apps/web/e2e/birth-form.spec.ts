@@ -98,12 +98,15 @@ test('내면 결과 화면에 여덟 글자, 고치기로 돌아오면 입력이
   await fillValid(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page).toHaveURL(/\/saju$/);
-  await expect(page.getByText('양력 1990년 5월 15일 14:30 · 여 · 서울특별시 종로구')).toBeVisible();
+  await expect(
+    page.getByText('양력 1990년 5월 15일 오후 2시 30분 · 여 · 서울특별시 종로구'),
+  ).toBeVisible();
   // 1990년 庚午년, 입하(5월 6일) 뒤라 辛巳월
   expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
   await page.screenshot({ path: 'test-results/saju-summary-360.png' });
 
-  await page.getByRole('link', { name: '입력 고치기' }).click();
+  // 맨 위의 단추. 맨 아래에도 같은 단추가 있다 (T18.9)
+  await page.getByRole('link', { name: '입력 고치기' }).first().click();
   await expect(page.getByLabel('태어난 해')).toHaveValue('1990');
   await expect(page.getByRole('combobox', { name: '출생지' })).toHaveValue('서울특별시 종로구');
 });
@@ -114,7 +117,7 @@ test("시각 '모름'이면 시주 없이 계산하고, 새로 고침하면 입�
   await page.goto('/');
   await fillValid(page);
   await page.getByLabel('모름').check();
-  await expect(page.getByText('시주 없이 연·월·일 세 기둥으로 봅니다.')).toBeVisible();
+  await expect(page.getByText(/시주 없이 연월일 세 기둥으로 봐요/)).toBeVisible();
   await expect(page.getByLabel('대략(±10분)')).toHaveCount(0);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByText(/시각 모름/)).toBeVisible();

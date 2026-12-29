@@ -19,7 +19,7 @@ export function SiteHeader() {
           href={HOME_PATH}
           prefetch={false}
           onClick={openHomeOnClick}
-          className="flex items-center gap-2 rounded-md font-display text-xl font-bold outline-none focus-visible:ring-2 focus-visible:ring-gold"
+          className="tap-area flex items-center gap-2 rounded-md font-display text-xl font-bold outline-none focus-visible:ring-2 focus-visible:ring-gold"
         >
           <BrandMark className="size-6" />
           {SERVICE_NAME}

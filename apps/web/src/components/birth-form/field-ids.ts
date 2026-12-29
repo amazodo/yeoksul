@@ -9,6 +9,8 @@ export const FIELD_IDS = {
   hour: 'birth-hour',
   minute: 'birth-minute',
   timeError: 'birth-time-error',
+  timeEcho: 'birth-time-echo',
+  periodNote: 'birth-period-note',
   sexLabel: 'birth-sex-label',
   sexError: 'birth-sex-error',
   place: 'birth-place',

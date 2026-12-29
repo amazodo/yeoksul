@@ -8,7 +8,7 @@ export interface SettingChoice<T extends string> {
 
 /** 단추 하나: 숨긴 라디오를 감싼 이름표. 고르면 색이 채워진다 (입력 폼의 ChoiceGroup과 같은 모양) */
 const CHOICE_CLASS =
-  'cursor-pointer rounded-[5px] px-3 py-1 text-sm text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring';
+  'flex cursor-pointer items-center justify-center rounded-[5px] px-3 py-1 text-sm touch:min-h-11 text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring';
 
 /** 단추 하나 */
 function ChoiceOption<T extends string>({

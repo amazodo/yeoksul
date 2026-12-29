@@ -27,7 +27,7 @@ const SAMPLE: BirthInput = {
 };
 
 /** 입력이 새면 보이는 글 (연도·월일·시각·성별·출생지) */
-const LEAK = /1990|5월 15일|14:30|종로|서울|여자|· 여 ·/;
+const LEAK = /1990|5월 15일|14:30|오후 2시|종로|서울|여자|· 여 ·/;
 
 /** 결과 화면과 같은 계산과 분석으로 이미지 내용을 만든다 */
 function cardOf(input: BirthInput, includeBirth = false) {
@@ -51,7 +51,7 @@ describe('결과 이미지 내용', () => {
   it('넣기로 고르면 입력 요약 한 줄을 넣는다', () => {
     const card = cardOf(SAMPLE, true);
     expect(card.birthLine).toBe(describeInput(SAMPLE));
-    expect(card.birthLine).toMatch(/1990년 5월 15일 14:30/);
+    expect(card.birthLine).toMatch(/1990년 5월 15일 오후 2시 30분/);
   });
 
   it('원국표는 시·일·월·연 차례, 일주만 표시하고 오행은 8글자', () => {

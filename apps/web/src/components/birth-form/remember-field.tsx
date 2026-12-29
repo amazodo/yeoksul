@@ -66,7 +66,7 @@ function useRemember({ unchanged, onForgotten }: RememberFieldProps) {
 /** 이름이 붙은 체크 */
 function CheckLine(props: { label: string; checked: boolean; onChange: (next: boolean) => void }) {
   return (
-    <label className="flex items-center gap-2 py-1 text-sm font-medium">
+    <label className="tap-area flex items-center gap-2 py-1 text-sm font-medium">
       <input
         type="checkbox"
         className="size-4 accent-primary"

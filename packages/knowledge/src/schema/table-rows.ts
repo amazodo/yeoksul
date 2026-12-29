@@ -45,6 +45,7 @@ import {
 import { houseDirectionRowSchema, houseStarRowSchema } from './rows/house';
 import {
   luckAreaRowSchema,
+  luckDayTipRowSchema,
   luckGodRowSchema,
   luckMeetingRowSchema,
   luckNowRowSchema,
@@ -167,6 +168,7 @@ export const TABLE_ROW_SCHEMAS = {
   'name-candidates': nameCandidateRowSchema,
   'luck-gods': luckGodRowSchema,
   'luck-tones': luckToneRowSchema,
+  'luck-day-tips': luckDayTipRowSchema,
   'luck-splits': luckSplitRowSchema,
   'luck-pairs': luckPairRowSchema,
   'luck-now': luckNowRowSchema,
@@ -271,6 +273,7 @@ export type NamingTableId = (typeof NAMING_TABLE_IDS)[number];
 export const LUCK_TABLE_IDS = [
   'luck-gods',
   'luck-tones',
+  'luck-day-tips',
   'luck-splits',
   'luck-pairs',
   'luck-now',

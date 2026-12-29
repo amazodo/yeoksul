@@ -33,6 +33,14 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
         .map((row) => `${row.group} ${row.tone} ${row.span}`)
         .sort(),
     ).toEqual(pairsOf(pairsOf(TEN_GOD_GROUPS, LUCK_TONES), LUCK_SPANS));
+    // 하루의 해 볼 일은 십신마다 따로 두어, 이틀 이어서 같은 일이 나오지 않는다 (T18.9)
+    expect(
+      getLuckRows('luck-day-tips')
+        .map((row) => `${row.god} ${row.tone}`)
+        .sort(),
+    ).toEqual(pairsOf(TEN_GODS, LUCK_TONES));
+    const toneRows = getLuckRows('luck-tones');
+    expect(toneRows.every((row) => (row.tip === undefined) === (row.span === 'day'))).toBe(true);
     expect(
       getLuckRows('luck-splits')
         .map((row) => `${row.split} ${row.span}`)
@@ -72,7 +80,8 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
   it('말에 한자·사주 용어·금지 표현이 없고, 같은 말이 되풀이되지 않는다', () => {
     const texts = [
       ...getLuckRows('luck-gods').flatMap((row) => [row.headline, row.text]),
-      ...getLuckRows('luck-tones').flatMap((row) => [row.text, row.tip]),
+      ...getLuckRows('luck-tones').flatMap((row) => [row.text, row.tip ?? []].flat()),
+      ...getLuckRows('luck-day-tips').map((row) => row.text),
       ...getLuckRows('luck-splits').map((row) => row.text),
       ...getLuckRows('luck-pairs').map((row) => row.text),
       ...getLuckRows('luck-now').flatMap((row) => [row.headline, row.text]),

@@ -85,7 +85,9 @@ test('서머타임으로 건너뛴 시각의 해외 출생은 다른 해석을 �
   await page.getByLabel('나라').selectOption({ label: '미국' });
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
-  await expect(page.getByText(/서머타임이 시작·끝나던 때/).first()).toBeVisible();
+  const notice = page.getByRole('region', { name: '태어난 때에 따라 사주가 달라질 수 있어요' });
+  await expect(notice).toContainText('서머타임이 시작하거나 끝나던 때');
+  await expect(notice).toContainText('같은 시계 시각을');
 });
 
 test('첫 화면 묶음에는 해외 시간대 표가 없고, 해외를 고르면 모든 시간대를 한 묶음으로 받는다 (NFR-PRIV-01)', async ({

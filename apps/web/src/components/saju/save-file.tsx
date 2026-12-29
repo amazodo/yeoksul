@@ -10,7 +10,9 @@ import { sajuFileNameOf, sajuTextOf } from '@/features/saju-file/saju-text';
 import { copyText, saveTextFile } from '@/features/saju-file/save-text';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
 import { useInAppBrowser } from '@/lib/in-app-browser';
+import { cn } from '@/lib/utils';
 
+import { BackToForm } from './no-input';
 import { SectionGuide } from './section-guide';
 
 /** 단추를 누른 뒤의 안내 */
@@ -46,19 +48,26 @@ function DoneNote({ done, source }: { done: Done | null; source: SajuTextSource 
   );
 }
 
-/** 화면 머리의 단추 (T17.3). 파일을 저장하지 못하는 앱 안에서는 글을 복사한다 */
+/** 남색 판 위의 단추 모양 */
+const BAND_BUTTON_CLASS =
+  'border border-gold bg-transparent text-band-foreground hover:bg-band-raised hover:text-band-foreground';
+
+/** 화면 머리의 단추 (T17.3): 내려받기와 입력 고치기 (T18.9). 파일을 저장하지 못하는 앱 안에서는 글을 복사한다 */
 export function SaveAtTop({ source }: { source: SajuTextSource }) {
   const { done, save, copy } = useSave(source);
   const savable = !useInAppBrowser();
   return (
     <div className="space-y-2 pt-1" data-save="top">
-      <Button
-        type="button"
-        className="border border-gold bg-transparent text-band-foreground hover:bg-band-raised"
-        onClick={savable ? save : () => void copy()}
-      >
-        {savable ? '풀이 내려받기' : '풀이 글 복사하기'}
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          className={BAND_BUTTON_CLASS}
+          onClick={savable ? save : () => void copy()}
+        >
+          {savable ? '풀이 내려받기' : '풀이 글 복사하기'}
+        </Button>
+        <BackToForm label="입력 고치기" className={cn(BAND_BUTTON_CLASS, 'w-auto')} />
+      </div>
       <DoneNote done={done} source={source} />
     </div>
   );

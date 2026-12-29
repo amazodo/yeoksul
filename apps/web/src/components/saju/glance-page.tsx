@@ -14,7 +14,7 @@ function GlanceItem({ row }: { row: GlanceRow }) {
           <span className="font-semibold">{label}</span>{' '}
           <span className="text-xs text-muted-foreground">{note}</span>
         </p>
-        <a href={`#${link.anchor}`} className="shrink-0 py-1 underline underline-offset-2">
+        <a href={`#${link.anchor}`} className="tap-area shrink-0 py-1 underline underline-offset-2">
           {link.label}
         </a>
       </div>

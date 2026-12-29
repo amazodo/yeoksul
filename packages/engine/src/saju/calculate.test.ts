@@ -254,6 +254,20 @@ describe('모든 계산 결과에 trace (PLAN T1.10 완료 조건)', () => {
   });
 });
 
+describe('때만 아는 출생 (T18.9)', () => {
+  it('시주는 비우고, 고른 때와 될 수 있는 시지, 계산 과정에 그 때를 남긴다', () => {
+    const base = solarInput({ year: 2000, month: 6, day: 15, hour: 0, minute: 0 });
+    const result = calculate({ ...base, time: { known: false, period: 'dawn' } });
+    expect(result.pillars.hour).toBeNull();
+    expect([result.hourKnown, result.timePeriod]).toEqual([false, 'dawn']);
+    expect(result.possibleHours.join('')).toBe('子丑寅卯');
+    expect(result.boundaries).toEqual([]);
+    expect(result.trace[0]?.detail).toContain('time=unknown(dawn)');
+    const whole = calculate({ ...base, time: { known: false } });
+    expect([whole.timePeriod, whole.possibleHours]).toEqual([null, []]);
+  });
+});
+
 describe('출생 시각 대략 (T2.5)', () => {
   // 서울 종로 15:40 → 진태양시 15:07:56, 申시 경계(15:00)에서 7.93분 뒤
   const local = { year: 1990, month: 5, day: 15, hour: 15, minute: 40 };

@@ -20,13 +20,18 @@ import { describeInput } from '@/features/saju/input-summary';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 경계 근처 출생이면 달라질 수 있는 기둥과 가능한 사주 (FR-CAL-11) */
-function PillarChangeNotice({ party, result }: { party: GunghapParty; result: CalculationResult }) {
+function PillarChangeNotice(props: {
+  party: GunghapParty;
+  result: CalculationResult;
+  mode: ViewMode;
+}) {
+  const { party, result, mode } = props;
   const note = pillarChangeNote(result, party);
   if (note === null) return null;
   return (
     <div className="space-y-2 rounded-lg border border-notice-border bg-notice p-3 text-sm leading-relaxed">
       <p>{note}</p>
-      <CandidateList result={result} />
+      <CandidateList result={result} mode={mode} />
     </div>
   );
 }
@@ -53,7 +58,7 @@ function PartyChart(props: {
         mode={mode}
         title={`${name}의 사주 원국표`}
       />
-      <PillarChangeNotice party={party} result={result} />
+      <PillarChangeNotice party={party} result={result} mode={mode} />
     </div>
   );
 }

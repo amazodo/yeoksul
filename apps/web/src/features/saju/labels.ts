@@ -1,6 +1,7 @@
 import type { BoundaryKind, Ganji, PillarPosition } from '@yeoksul/engine';
 import {
   getTableRows,
+  type Branch,
   type FiveElement,
   type JasiRule,
   type Stem,
@@ -78,6 +79,24 @@ export function stemKorean(stem: Stem): string {
 /** 간지의 한글 이름 (예: 경진) */
 export function ganjiKorean({ stem, branch }: Ganji): string {
   return `${GANJI_NAMES.get(stem) ?? ''}${GANJI_NAMES.get(branch) ?? ''}`;
+}
+
+/** 시지의 이름 (예: 자시) */
+export function hourBranchLabel(branch: Branch): string {
+  return `${GANJI_NAMES.get(branch) ?? ''}시`;
+}
+
+/** 쉬운 모드의 기둥 이름 (T18.9) */
+export const EASY_PILLAR_LABELS: Readonly<Record<PillarPosition, string>> = {
+  year: '해',
+  month: '달',
+  day: '날',
+  hour: '시',
+};
+
+/** 기둥 목록 → 쉬운 모드의 '해·달의 글자' */
+export function easyPillarListLabel(positions: readonly PillarPosition[]): string {
+  return `${positions.map((position) => EASY_PILLAR_LABELS[position]).join('·')}의 글자`;
 }
 
 /** 기둥 목록 → '연주·월주' */

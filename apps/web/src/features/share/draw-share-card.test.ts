@@ -49,8 +49,8 @@ function draw(input: BirthInput, includeBirth: boolean) {
 
 describe('결과 이미지 그리기', () => {
   it('기본 이미지에는 생년월일시·출생지가 없고, 넣기로 고르면 있다', () => {
-    expect(draw(SAMPLE, false).all).not.toMatch(/1990|14:30|종로|5월 15일/);
-    expect(draw(SAMPLE, true).all).toMatch(/1990년 5월 15일 14:30/);
+    expect(draw(SAMPLE, false).all).not.toMatch(/1990|14:30|오후 2시|종로|5월 15일/);
+    expect(draw(SAMPLE, true).all).toMatch(/1990년 5월 15일 오후 2시 30분/);
   });
 
   it('서비스 이름·제목·간지 여덟 글자를 그리고, 간지는 한자 웹폰트로', () => {

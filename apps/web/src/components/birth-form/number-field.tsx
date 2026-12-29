@@ -16,7 +16,10 @@ interface NumberFieldProps extends Pick<
   readonly describedBy: string | undefined;
 }
 
-/** 단위가 붙은 숫자 칸 (예: 1990 년). 휴대폰에서 숫자 자판이 뜬다 */
+/**
+ * 단위가 붙은 숫자 칸 (예: 1990 년). 휴대폰에서 숫자 자판이 뜬다.
+ * 위아래 단추의 넓힌 누르는 자리가 칸을 덮지 않게 칸을 위에 둔다 (T18.9)
+ */
 export function NumberField({
   name,
   unit,
@@ -26,7 +29,7 @@ export function NumberField({
   ...inputProps
 }: NumberFieldProps) {
   return (
-    <div className="relative">
+    <div className="relative z-1">
       <Input
         autoComplete="off"
         {...inputProps}

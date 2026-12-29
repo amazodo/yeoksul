@@ -2,6 +2,7 @@ import type { GyeokgukResult, JohuYongsin, StrengthAnalysis } from '@yeoksul/eng
 import { YONGSIN_ROLES } from '@yeoksul/knowledge';
 import type { ReactNode } from 'react';
 
+import { unknownTimeBasis } from '@/features/birth-form/day-periods';
 import { elementLabel } from '@/features/saju/labels';
 import {
   ELEMENT_PLACE_LABELS,
@@ -200,7 +201,7 @@ function ProfileTable({ report }: { report: YongsinReport }) {
       <ComparisonTable comparison={report.comparison} />
       <p className="text-xs leading-relaxed text-muted-foreground">
         사령파는 절입 후 {report.timing.elapsedDaysInMonth.toFixed(1)}일로 사령을 정했습니다.
-        {!report.hourKnown && ' 시각을 몰라 그날 정오 기준입니다.'}
+        {!report.hourKnown && ` 시각을 몰라 ${unknownTimeBasis(report.timePeriod)} 기준입니다.`}
       </p>
     </div>
   );

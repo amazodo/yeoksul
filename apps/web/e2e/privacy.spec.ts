@@ -40,7 +40,7 @@ import {
 } from './helpers';
 
 /** 국내 입력(helpers의 1990-05-15 14:30 서울 종로)이 새면 보이는 글 */
-const DOMESTIC_LEAK = /1990|14:30|종로|서울/;
+const DOMESTIC_LEAK = /1990|14:30|오후 2시|종로|서울/;
 /** 궁합 상대의 입력(helpers의 1988-03-12 09:10 부산 해운대)이 새면 보이는 글 */
 const PARTNER_LEAK = /1988|0?9:10|부산|해운대/;
 /** 이름 풀이에 넣은 이름(남궁슬기)이 새면 보이는 글 */
@@ -301,7 +301,9 @@ test('해외 입력: 나라·시간대·경도도 요청·주소·저장소·이
   const longitude = await page.getByLabel('경도', { exact: true }).inputValue();
   expect(longitude).toMatch(/^\d+\.\d+$/);
   const leak = new RegExp(
-    ['1990', '14:30', '미국', 'America', 'Chicago', longitude.replace('.', '\\.')].join('|'),
+    ['1990', '14:30', '오후 2시', '미국', 'America', 'Chicago', longitude.replace('.', '\\.')].join(
+      '|',
+    ),
   );
   await expectNoLeak(page, traffic, leak);
 });

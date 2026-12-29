@@ -19,11 +19,13 @@ import {
 } from '@/components/layout/screen-band';
 import { PAGE_TITLE_CLASS, SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
+import { DAY_PERIOD_LABELS, unknownTimeBasis } from '@/features/birth-form/day-periods';
 import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import type { RefinedTopics } from '@/features/refine/use-refined-topics';
 import { glanceRowsOf } from '@/features/saju/glance';
 import { describeInput } from '@/features/saju/input-summary';
+import { hourBranchLabel } from '@/features/saju/labels';
 import { luckContextOf, type LuckContext } from '@/features/saju/luck-view';
 import { momentReadingsOf, type MomentReading } from '@/features/saju/moment-luck';
 import {
@@ -60,14 +62,20 @@ import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
 
+/** 시각을 모를 때의 안내. 새벽·아침 같은 때를 알면 될 수 있는 시주도 (FR-IN-09, T18.9) */
+function unknownTimeNote({ timePeriod, possibleHours }: CalculationResult): string {
+  const base = `시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 ${unknownTimeBasis(timePeriod)} 기준입니다.`;
+  if (timePeriod === null) return base;
+  const hours = possibleHours.map(hourBranchLabel).join('·');
+  return `${base} ${DAY_PERIOD_LABELS[timePeriod]}에 태어났으니 시주는 ${hours} 가운데 하나입니다.`;
+}
+
 /** 원국표 아래의 안내: 전문가 모드의 기준, 시각을 모르거나 대략일 때 (FR-CAL-12) */
-function chartNotes({ hourKnown, timeApproximate }: CalculationResult, mode: ViewMode): string[] {
+function chartNotes(result: CalculationResult, mode: ViewMode): string[] {
   return [
     ...(mode === 'expert' ? ['지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'] : []),
-    ...(hourKnown
-      ? []
-      : ['시각을 몰라 시주는 판단하지 않고, 나머지 세 기둥은 그날 정오 기준입니다.']),
-    ...(timeApproximate
+    ...(result.hourKnown ? [] : [unknownTimeNote(result)]),
+    ...(result.timeApproximate
       ? [
           '시각을 대략(±10분)으로 넣어, 시진·자시·절입 경계에서 10분 안이면 다른 사주도 함께 보여 줍니다.',
         ]

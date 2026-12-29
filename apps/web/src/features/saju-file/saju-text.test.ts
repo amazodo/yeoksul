@@ -86,7 +86,17 @@ describe('내려받는 사주 풀이 글', () => {
   });
 
   it('생년월일시·성별·출생지, 책 이름과 카드 ID·자료 ID는 넣지 않는다 (NFR-PRIV-01, T17.1)', () => {
-    for (const text of ['1990', '5월 15일', '14:30', '14시', '종로', '서울', '126.98', '여자']) {
+    for (const text of [
+      '1990',
+      '5월 15일',
+      '14:30',
+      '14시',
+      '오후 2시',
+      '종로',
+      '서울',
+      '126.98',
+      '여자',
+    ]) {
       expect(TEXT, text).not.toContain(text);
     }
     expect(TEXT).not.toMatch(/\b(?:DV|SJ|CM)-[A-Z]\d+|[『「]|근거/u);

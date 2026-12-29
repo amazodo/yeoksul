@@ -1,5 +1,6 @@
-import type { MonthHalf } from '@yeoksul/knowledge';
+import type { Branch, MonthHalf } from '@yeoksul/knowledge';
 
+import type { DayPeriod } from '../time/day-period';
 import type { CalendarDate, LocalDateTime, UtcInstant } from './calendar';
 import type { EngineError } from './errors';
 import type { BirthInput } from './input';
@@ -50,7 +51,7 @@ export interface BoundaryNotice {
    * jasi-rule은 사주 시계 23:00의 순간이다.
    */
   readonly at: UtcInstant;
-  /** 출생 순간 − 경계 순간 (분). 음수면 경계보다 앞. 시각 모름이면 그날 정오를 출생 순간으로 본다 */
+  /** 출생 순간 − 경계 순간 (분). 음수면 경계보다 앞. 시각 모름이면 그날 정오(때를 알면 그 가운데)를 출생 순간으로 본다 */
   readonly minutesFromBoundary: number;
   /** 경계를 넘으면 바뀌는 기둥 */
   readonly affects: readonly PillarPosition[];
@@ -97,13 +98,17 @@ export interface CalculationResult {
   readonly hourKnown: boolean;
   /** 출생 시각을 대략(±10분)으로 입력했으면 true. 경계 판정 폭을 10분으로 넓혔다 (T2.5) */
   readonly timeApproximate: boolean;
+  /** 시각을 모르고 때(새벽 등)만 알면 그 때. 시각을 알거나 때도 모르면 null (T18.9) */
+  readonly timePeriod: DayPeriod | null;
+  /** 때를 알 때 될 수 있는 시지 (시간 순서). 시각을 알거나 때도 모르면 빈 배열 (T18.9) */
+  readonly possibleHours: readonly Branch[];
   /** 경계 근처 출생 안내 (없으면 빈 배열) */
   readonly boundaries: readonly BoundaryNotice[];
   /** 경계 너머의 다른 사주 후보 (없으면 빈 배열) */
   readonly candidates: readonly PillarCandidate[];
   readonly trace: readonly TraceStep[];
   readonly options: ResolvedCalculationOptions;
-  /** 출생 순간(시각 모름이면 그날 정오)의 그달 안 시점 */
+  /** 출생 순간(시각 모름이면 그날 정오, 때를 알면 그 가운데)의 그달 안 시점 */
   readonly monthTiming: MonthTiming;
 }
 

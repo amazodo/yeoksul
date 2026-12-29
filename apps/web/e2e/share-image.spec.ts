@@ -14,7 +14,7 @@ import { IMAGE_WIDTH, makeImage, previewSize, sharedData, stubShare } from './sh
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
 const MOBILE = { width: 360, height: 740 } as const;
 /** 입력이 새면 보이는 글 */
-const LEAK = /1990|14:30|종로|서울|%EC%A2%85/;
+const LEAK = /1990|14:30|오후 2시|종로|서울|%EC%A2%85/;
 
 test.use({ viewport: MOBILE });
 

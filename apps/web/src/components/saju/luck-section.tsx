@@ -289,7 +289,7 @@ function SeunYearSelect(props: {
         onChange={(event) => {
           onSelect(Number(event.target.value));
         }}
-        className="rounded-md border border-input bg-card px-2.5 py-1.5 text-base"
+        className="rounded-md border border-input bg-card px-2.5 py-1.5 text-base touch:min-h-11"
       >
         {years.map((year) => (
           <option key={year} value={year}>
@@ -304,7 +304,10 @@ function SeunYearSelect(props: {
 /** 고른 해의 주제별 풀이로 가는 줄. 고른 해는 그 풀이에도 반영된다 (T6.2) */
 function SeunLink() {
   return (
-    <a href="#interpretation-year" className="text-sm underline underline-offset-2">
+    <a
+      href="#interpretation-year"
+      className="tap-area inline-block text-sm underline underline-offset-2"
+    >
       고른 해의 풀이 보기
     </a>
   );
@@ -352,7 +355,7 @@ function MomentCard({ reading }: { reading: MomentReading }) {
       <p>{reading.headline}</p>
       <a
         href={`#${momentHeadingId(reading.span)}`}
-        className="inline-block text-sm underline underline-offset-2"
+        className="tap-area inline-block text-sm underline underline-offset-2"
       >
         {MOMENT_NAMES[reading.span]} 풀이 보기
       </a>

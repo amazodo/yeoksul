@@ -11,6 +11,7 @@ import {
   stemAttributes,
   type CalculationResult,
   type ChartAnalysis,
+  type DayPeriod,
   type EokbuJudgment,
   type EokbuYongsin,
   type GyeokgukResult,
@@ -71,6 +72,8 @@ export interface YongsinReport {
   readonly relationCard: RuleCard | undefined;
   readonly timing: MonthTiming;
   readonly hourKnown: boolean;
+  /** 시각을 모를 때 고른 때 (T18.9) */
+  readonly timePeriod: DayPeriod | null;
   /** 오행마다 원국 어디에 있는지 */
   readonly places: Readonly<Record<FiveElement, ElementPlace>>;
   /** 판단별 근거 자료 (T3.11: 강약·억부·역할·조후·격국) */
@@ -121,6 +124,7 @@ export function yongsinReportOf(result: CalculationResult, analysis: ChartAnalys
     relationCard,
     timing,
     hourKnown: result.hourKnown,
+    timePeriod: result.timePeriod,
     places: placesOf(analysis),
     sources: judgmentSourcesOf(judgment),
   };

@@ -206,6 +206,22 @@ describe('할 일에 견주기 (T13.2·T13.3)', () => {
     }
   });
 
+  it('꺼리는 까닭은 두 가지까지 모두 말하고, 더 있을 때만 몇 가지 더 있는지 센다 (T18.9)', () => {
+    const cautionOf = (item: string) => TABLES.words.find((row) => row.item === item)?.caution;
+    const told = DAY_ACTIVITIES.flatMap((activity) =>
+      sampleDays(activity).map((day) => {
+        const { score } = scoreDay(day, activity, TABLES).result;
+        return { avoid: day.avoid, text: explainDay(day, activity, score, TABLES).text };
+      }),
+    ).filter(({ avoid }) => avoid.length > 1);
+    expect(told.length).toBeGreaterThan(20);
+    for (const { avoid, text } of told) {
+      const cautions = avoid.map((item) => cautionOf(item) ?? '');
+      expect(cautions.slice(0, 2).every((caution) => text.includes(caution))).toBe(true);
+      expect(text.includes('이 밖에도 꺼리는 까닭이')).toBe(avoid.length > 2);
+    }
+  });
+
   it('손으로 셈한 하루: 2027-01-06 혼인은 천덕합·월덕합·삼합(+30), 흑도(-5), 손 없는 날(+5)이라 90점', () => {
     const date = { year: 2027, month: 1, day: 6 };
     const day = pickDay(calendarDayOf(date, TABLES), 'marriage', TABLES);

@@ -1,13 +1,21 @@
-import type {
-  BoundaryNotice as BoundaryNoticeValue,
-  CalculationResult,
-  FourPillars,
-  PillarCandidate,
-  PillarPosition,
+import {
+  PILLAR_POSITIONS,
+  type BoundaryNotice as BoundaryNoticeValue,
+  type CalculationResult,
+  type FourPillars,
+  type PillarCandidate,
+  type PillarPosition,
 } from '@yeoksul/engine';
 
+import { easyBoundaryAdvice, easyBoundaryText } from '@/features/saju/boundary-easy';
 import { boundaryText, type BoundaryContext } from '@/features/saju/boundary-messages';
-import { BOUNDARY_LABELS, CHART_COLUMN_ORDER, PILLAR_LABELS } from '@/features/saju/labels';
+import {
+  BOUNDARY_LABELS,
+  CHART_COLUMN_ORDER,
+  EASY_PILLAR_LABELS,
+  ganjiKorean,
+  PILLAR_LABELS,
+} from '@/features/saju/labels';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 import { EvidenceOnly } from './evidence-only';
@@ -15,40 +23,68 @@ import { EvidenceOnly } from './evidence-only';
 /** 소수 둘째 자리 (전문가 모드의 경계와의 차이) */
 const MINUTE_DIGITS = 2;
 
+/** 후보 한 줄에 쓰는 값 */
+interface CandidateRowProps {
+  readonly main: FourPillars;
+  readonly candidate: PillarCandidate;
+  readonly mode: ViewMode;
+}
+
+/** 기둥 하나의 이름과 글자. 쉬운 모드는 한글로 '날 신미' (T18.9) */
+function pillarWords(pillars: FourPillars, position: PillarPosition, mode: ViewMode) {
+  const ganji = pillars[position];
+  if (mode === 'easy') {
+    const text = ganji === null ? '모름' : ganjiKorean(ganji);
+    return { name: EASY_PILLAR_LABELS[position], text };
+  }
+  const text = ganji === null ? '모름' : `${ganji.stem}${ganji.branch}`;
+  return { name: PILLAR_LABELS[position].slice(0, 1), text };
+}
+
 /** 후보 사주 한 줄: 지금 결과와 다른 기둥을 굵게 */
-function CandidateRow({ main, candidate }: { main: FourPillars; candidate: PillarCandidate }) {
+function CandidateRow({ main, candidate, mode }: CandidateRowProps) {
+  const isEasy = mode === 'easy';
   const changed = (position: PillarPosition) =>
     candidate.pillars[position]?.index !== main[position]?.index;
   return (
     <li className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-      {CHART_COLUMN_ORDER.map((position) => {
-        const ganji = candidate.pillars[position];
-        const text = ganji === null ? '모름' : `${ganji.stem}${ganji.branch}`;
+      {(isEasy ? PILLAR_POSITIONS : CHART_COLUMN_ORDER).map((position) => {
+        const { name, text } = pillarWords(candidate.pillars, position, mode);
         return (
           <span
             key={position}
             className={changed(position) ? 'font-bold' : 'text-muted-foreground'}
           >
-            <span className="text-xs">{PILLAR_LABELS[position].slice(0, 1)} </span>
-            <span className="font-hanja text-lg">{text}</span>
+            <span className="text-xs">{name} </span>
+            <span className={isEasy ? undefined : 'font-hanja text-lg'}>{text}</span>
             {changed(position) && <span className="sr-only"> (다름)</span>}
           </span>
         );
       })}
-      <span className="text-xs text-muted-foreground">← {BOUNDARY_LABELS[candidate.boundary]}</span>
+      {!isEasy && (
+        <span className="text-xs text-muted-foreground">
+          ← {BOUNDARY_LABELS[candidate.boundary]}
+        </span>
+      )}
     </li>
   );
 }
 
+/** 후보 목록의 제목 */
+const CANDIDATE_TITLES: Readonly<Record<ViewMode, string>> = {
+  easy: '달라지면 이렇게 돼요 (굵은 글자가 지금과 다른 곳)',
+  expert: '가능한 다른 사주 (굵은 기둥이 지금 결과와 다름)',
+};
+
 /** 가능한 다른 사주 목록 (궁합 화면도 같이 쓴다) */
-export function CandidateList({ result }: { result: CalculationResult }) {
+export function CandidateList({ result, mode }: { result: CalculationResult; mode: ViewMode }) {
   if (result.candidates.length === 0) return null;
   return (
     <div className="space-y-1.5">
-      <h3 className="text-sm font-medium">가능한 다른 사주 (굵은 기둥이 지금 결과와 다름)</h3>
+      <h3 className="text-sm font-medium">{CANDIDATE_TITLES[mode]}</h3>
       <ul className="space-y-1">
         {result.candidates.map((candidate, index) => (
-          <CandidateRow key={index} main={result.pillars} candidate={candidate} />
+          <CandidateRow key={index} main={result.pillars} candidate={candidate} mode={mode} />
         ))}
       </ul>
     </div>
@@ -65,7 +101,7 @@ function NoticeItem({
   context: BoundaryContext;
   mode: ViewMode;
 }) {
-  const text = boundaryText(notice, context);
+  const text = (mode === 'easy' ? easyBoundaryText : boundaryText)(notice, context);
   return (
     <li>
       <strong>{text.title}</strong> {text.body}
@@ -81,7 +117,13 @@ function NoticeItem({
   );
 }
 
-/** 경계 근처 출생 안내 (FR-CAL-11): 이유와 가능한 사주를 모두 보여 준다 */
+/** 안내 칸의 제목 */
+const NOTICE_TITLES: Readonly<Record<ViewMode, string>> = {
+  easy: '태어난 때에 따라 사주가 달라질 수 있어요',
+  expert: '경계 근처 출생 — 사주가 달라질 수 있습니다',
+};
+
+/** 경계 근처 출생 안내 (FR-CAL-11): 이유와 가능한 사주를 모두 보여 준다. 쉬운 모드는 쉬운 말로 (T18.9) */
 export function BoundaryNotice({ result, mode }: { result: CalculationResult; mode: ViewMode }) {
   if (result.boundaries.length === 0) return null;
   const context = {
@@ -89,20 +131,22 @@ export function BoundaryNotice({ result, mode }: { result: CalculationResult; mo
     timeApproximate: result.timeApproximate,
     jasiRule: result.options.jasiRule,
   };
+  const advice = mode === 'easy' ? easyBoundaryAdvice(result.boundaries, context) : null;
   return (
     <section
       aria-labelledby="boundary-title"
       className="space-y-3 rounded-lg border border-notice-border bg-notice p-4"
     >
       <h2 id="boundary-title" className="font-semibold">
-        경계 근처 출생 — 사주가 달라질 수 있습니다
+        {NOTICE_TITLES[mode]}
       </h2>
       <ul className="space-y-2 text-sm leading-relaxed">
         {result.boundaries.map((notice, index) => (
           <NoticeItem key={index} notice={notice} context={context} mode={mode} />
         ))}
       </ul>
-      <CandidateList result={result} />
+      <CandidateList result={result} mode={mode} />
+      {advice !== null && <p className="text-sm leading-relaxed">{advice}</p>}
     </section>
   );
 }

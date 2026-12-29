@@ -151,7 +151,7 @@ function YearHint() {
   return (
     <p className="text-xs text-muted-foreground">
       {YEAR_TOPIC_HINT}{' '}
-      <a href="#seun-title" className="underline underline-offset-2">
+      <a href="#seun-title" className="tap-area inline-block underline underline-offset-2">
         해 바꾸기
       </a>
     </p>

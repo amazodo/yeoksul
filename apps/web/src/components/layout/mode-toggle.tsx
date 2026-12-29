@@ -9,7 +9,7 @@ const MODE_LABELS: Readonly<Record<ViewMode, string>> = {
   expert: '전문가 모드',
 };
 
-/** 쉬운 모드 ↔ 전문가 모드 전환 (FR-MODE-01) */
+/** 쉬운 모드 ↔ 전문가 모드 전환 (FR-MODE-01). 글자를 크게 키우면 이름이 두 줄이 되어 머리글이 넘치지 않는다 (T18.9) */
 export function ModeToggle() {
   const mode = useViewModeStore((state) => state.mode);
   const setMode = useViewModeStore((state) => state.setMode);
@@ -22,7 +22,7 @@ export function ModeToggle() {
           size="sm"
           variant="ghost"
           aria-pressed={mode === value}
-          className="h-8 px-2.5 text-xs text-band-muted hover:bg-transparent hover:text-band-foreground aria-pressed:bg-band-foreground aria-pressed:text-band focus-visible:ring-gold sm:px-3 sm:text-sm"
+          className="tap-area h-8 min-w-0 shrink px-2 text-xs leading-tight whitespace-normal text-band-muted hover:bg-transparent hover:text-band-foreground focus-visible:ring-gold aria-pressed:bg-band-foreground aria-pressed:text-band sm:px-3 sm:text-sm touch:min-h-0"
           onClick={() => {
             setMode(value);
           }}

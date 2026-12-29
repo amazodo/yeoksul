@@ -20,7 +20,7 @@ interface ChoiceGroupProps {
 
 /** 단추 하나: 숨긴 라디오를 감싼 이름표. 고르면 색이 채워진다 */
 const CHOICE_CLASS =
-  'cursor-pointer rounded-[5px] px-3 py-1 text-sm text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring';
+  'tap-area cursor-pointer rounded-[5px] px-3 py-1 text-sm text-secondary-foreground has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:ring-2 has-focus-visible:ring-ring';
 
 /** 나란히 놓인 단추 모양의 라디오 묶음 (양력/음력, 남/여) */
 export function ChoiceGroup({

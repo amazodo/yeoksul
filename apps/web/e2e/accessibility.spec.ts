@@ -219,11 +219,11 @@ test('글자 대비 WCAG AA: 결과 화면 두 모드(접힌 칸 펼침) 위반 
 });
 
 /**
- * Tab만 눌러 그 칸에 닿는다 (최대 60번: T8.5에서 주제 문단마다 '낱말 풀이' 접기가 생겨 거치는 곳이 늘었다).
+ * Tab만 눌러 그 칸에 닿는다 (최대 70번: 주제 문단마다 '낱말 풀이' 접기(T8.5), 맨 위의 입력 고치기(T18.9)를 거친다).
  * 닿으면 초점 표시가 보이는지도 본다
  */
 async function tabTo(page: Page, target: Locator) {
-  for (let count = 0; count < 60; count += 1) {
+  for (let count = 0; count < 70; count += 1) {
     await page.keyboard.press('Tab');
     if (await target.evaluate((element) => element === document.activeElement)) {
       const ring = await target.evaluate((element) => {

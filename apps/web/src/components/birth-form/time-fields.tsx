@@ -1,15 +1,22 @@
 import { useFormContext } from 'react-hook-form';
 
+import { DAY_PERIOD_CHOICES, dayPeriodNote } from '@/features/birth-form/day-periods';
 import type { BirthFormValues } from '@/features/birth-form/form-values';
+import { timeEchoOf } from '@/features/birth-form/time-echo';
 
+import { ChoiceGroup } from './choice-group';
 import { FIELD_IDS } from './field-ids';
 import { FieldError } from './field-error';
 import { NumberField } from './number-field';
 
 const SHORT_DIGITS = 2;
 
+/** 오전·오후를 바꾸는 단추. 글줄 안에 있어 누르는 넓이를 위아래로 넓힌다 */
+const SWAP_CLASS =
+  'tap-area shrink-0 rounded-sm font-medium text-primary underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring';
+
 /** 시·분 두 칸 (24시간제) */
-function TimeInputs({ describedBy }: { describedBy: string | undefined }) {
+function TimeInputs({ describedBy }: { describedBy: string }) {
   const { register, formState } = useFormContext<BirthFormValues>();
   const { errors } = formState;
   return (
@@ -44,7 +51,7 @@ function TimeChecks({ unknown }: { unknown: boolean }) {
   return (
     <span className="flex items-center gap-3">
       {!unknown && (
-        <label className="flex items-center gap-1.5 text-sm">
+        <label className="flex tap-area items-center gap-1.5 text-sm">
           <input
             type="checkbox"
             className="size-4 accent-primary"
@@ -53,11 +60,47 @@ function TimeChecks({ unknown }: { unknown: boolean }) {
           대략(±10분)
         </label>
       )}
-      <label className="flex items-center gap-1.5 text-sm">
+      <label className="flex tap-area items-center gap-1.5 text-sm">
         <input type="checkbox" className="size-4 accent-primary" {...register('timeUnknown')} />
         모름
       </label>
     </span>
+  );
+}
+
+/** 넣은 시각을 되짚는 말과, 오전·오후를 바꾸는 단추 (FR-IN-10). 읽을 수 없는 값이면 없다 */
+function TimeEchoLine() {
+  const { watch, setValue, formState } = useFormContext<BirthFormValues>();
+  const echo = timeEchoOf(watch('hour'), watch('minute'));
+  if (echo === null) return null;
+  const swap = () => {
+    setValue('hour', echo.swapHour, { shouldDirty: true, shouldValidate: formState.isSubmitted });
+  };
+  return (
+    <p className="flex items-center justify-between gap-2 text-sm">
+      <span id={FIELD_IDS.timeEcho}>{echo.text}</span>
+      <button type="button" className={SWAP_CLASS} onClick={swap}>
+        {echo.swapLabel}
+      </button>
+    </p>
+  );
+}
+
+/** '모름'일 때: 새벽·아침 같은 때라도 고르게 한다 (FR-IN-09) */
+function PeriodField() {
+  const { register, watch } = useFormContext<BirthFormValues>();
+  return (
+    <>
+      <ChoiceGroup
+        label="태어난 때"
+        choices={DAY_PERIOD_CHOICES}
+        registration={register('timePeriod')}
+        describedBy={FIELD_IDS.periodNote}
+      />
+      <p id={FIELD_IDS.periodNote} className="text-sm text-muted-foreground">
+        {dayPeriodNote(watch('timePeriod'))}
+      </p>
+    </>
   );
 }
 
@@ -67,7 +110,7 @@ export function TimeFields() {
   const { errors } = formState;
   const unknown = watch('timeUnknown');
   const message = unknown ? undefined : (errors.hour ?? errors.minute)?.message;
-  const describedBy = message === undefined ? undefined : FIELD_IDS.timeError;
+  const describedBy = message === undefined ? FIELD_IDS.timeEcho : FIELD_IDS.timeError;
   return (
     <div role="group" aria-labelledby={FIELD_IDS.timeLabel} className="space-y-2">
       <div className="flex items-center justify-between gap-2">
@@ -76,13 +119,8 @@ export function TimeFields() {
         </span>
         <TimeChecks unknown={unknown} />
       </div>
-      {unknown ? (
-        <p className="flex h-10 items-center text-sm text-muted-foreground">
-          시주 없이 연·월·일 세 기둥으로 봅니다.
-        </p>
-      ) : (
-        <TimeInputs describedBy={describedBy} />
-      )}
+      {unknown ? <PeriodField /> : <TimeInputs describedBy={describedBy} />}
+      {!unknown && message === undefined && <TimeEchoLine />}
       <FieldError id={FIELD_IDS.timeError} message={message} />
     </div>
   );

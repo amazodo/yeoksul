@@ -13,8 +13,9 @@ export interface DayExplanation {
   readonly text: string;
 }
 
-/** 풀어 쓰는 좋은 까닭의 수 */
+/** 풀어 쓰는 좋은 까닭의 수와 꺼리는 까닭의 수 */
 const TOLD_GOOD_COUNT = 2;
+const TOLD_AVOID_COUNT = 2;
 /** 겹친 수를 부르는 말. 자리가 곧 수다 */
 const COUNT_WORDS = ['', '한', '두', '세', '네', '다섯', '여섯'] as const;
 const SUNDAY = 0;
@@ -45,15 +46,19 @@ function goodSentences(day: PickedDay, activity: DayActivity, tables: DaypickTab
     : texts;
 }
 
-/** 꺼리는 까닭의 말. 좋은 까닭 뒤에 이어질 때는 '다만'으로 잇는다 */
+/**
+ * 꺼리는 까닭의 말. 좋은 까닭 뒤에 이어질 때는 '다만'으로 잇는다.
+ * 몇 가지라고 세는 것은 다 말하지 못할 때뿐이다 (T18.9)
+ */
 function avoidSentences({ good, avoid }: PickedDay, tables: DaypickTables): string[] {
-  const [first] = avoid;
-  if (first === undefined) return [];
-  const caution = wordOf(first, tables).caution ?? '';
-  return [
-    good.length > 0 ? `다만 ${caution}` : caution,
-    ...(avoid.length > 1 ? [`꺼리는 까닭이 모두 ${countText(avoid.length)}예요.`] : []),
-  ];
+  const texts = avoid.slice(0, TOLD_AVOID_COUNT).map((item, index) => {
+    const caution = wordOf(item, tables).caution ?? '';
+    if (index > 0) return `또 ${caution}`;
+    return good.length > 0 ? `다만 ${caution}` : caution;
+  });
+  return avoid.length > TOLD_AVOID_COUNT
+    ? [...texts, `이 밖에도 꺼리는 까닭이 ${countText(avoid.length - TOLD_AVOID_COUNT)} 더 있어요.`]
+    : texts;
 }
 
 /** 하루의 제목: 점수가 기운 쪽의 첫 까닭. 까닭이 없으면 건제의 이름 뜻 */

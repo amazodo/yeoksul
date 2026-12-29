@@ -17,7 +17,7 @@ import { KAKAOTALK_ANDROID, openResult, switchMode } from './helpers';
 const NOW = new Date('2026-12-29T12:00:00+09:00');
 
 /** 파일과 복사한 글에 있으면 안 되는 표본의 입력값 (1990-05-15 14:30 여 서울 종로구) */
-const INPUT_VALUES = /1990|5월 15일|14:30|14시|종로|서울/;
+const INPUT_VALUES = /1990|5월 15일|14:30|14시|오후 2시|종로|서울/;
 
 test.use({ viewport: { width: 360, height: 740 } });
 

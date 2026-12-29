@@ -153,6 +153,26 @@ describe('사주 계산 입력으로 바꾸기', () => {
   });
 });
 
+describe('새벽·아침처럼 때만 앎 (FR-IN-09, T18.9)', () => {
+  it("'모름'에서 때를 고르면 계산 입력에 붙고, 고치기로 돌아오면 그대로다", () => {
+    const values: BirthFormValues = {
+      ...VALID,
+      timeUnknown: true,
+      timePeriod: 'dawn',
+      hour: '',
+      minute: '',
+    };
+    const parsed = birthFormSchema.parse(values);
+    expect(parsed.input.time).toEqual({ known: false, period: 'dawn' });
+    expect(formValuesOf(parsed.input, parsed.placeCode)).toEqual(values);
+  });
+
+  it('시각을 넣었으면 앞서 고른 때는 무시한다', () => {
+    const { input } = birthFormSchema.parse({ ...VALID, timePeriod: 'dawn' });
+    expect(input.time).toEqual({ known: true, hour: 14, minute: 30 });
+  });
+});
+
 describe("출생 시각 '대략' (T2.5)", () => {
   it('대략을 고르면 계산 입력에 approximate가 붙고, 고치기로 돌아오면 그대로다', () => {
     const values: BirthFormValues = { ...VALID, timeApproximate: true };

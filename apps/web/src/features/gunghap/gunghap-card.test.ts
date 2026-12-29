@@ -26,7 +26,7 @@ const PARTNER: BirthInput = {
   place: { region: 'KR', name: '부산광역시 해운대구', longitude: 129.163594 },
 };
 /** 입력이 새면 보이는 글 (연도·월일·시각·성별·출생지) */
-const MINE_LEAK = /1990|5월 15일|14:30|종로|서울|· 여 ·/;
+const MINE_LEAK = /1990|5월 15일|14:30|오후 2시|종로|서울|· 여 ·/;
 const PARTNER_LEAK = /1988|3월 12일|0?9:10|해운대|부산|· 남 ·/;
 /** 이미지에 있어도 되는 한자: 두 사람의 일주와 오행 이름 */
 const ALLOWED_HANJA = /[庚辰丙寅木火土金水]/u;
