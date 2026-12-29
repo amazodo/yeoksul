@@ -80,9 +80,20 @@ export function useScreenPath(initialPath: string): string {
   );
 }
 
+/**
+ * 주소만 바꾼 기록을 남긴다. Next는 기록마다 어느 페이지인지 적어 두고(window.history.pushState도 바꿔 끼운다),
+ * 새로 고친 뒤 그 기록으로 돌아가면 그 페이지를 서버에서 다시 받는다. 주소와 페이지가 다르면 화면이 멈추고,
+ * 같아도 화면을 갈아 끼워 그사이 친 글이 지워진다. 그래서 브라우저의 원래 함수로 떠나는 기록과 새 기록을
+ * 모두 비운다. 빈 기록은 Next가 건드리지 않고, 화면은 useScreenPath가 고른다 (T18.2)
+ */
+function pushPath(path: string) {
+  History.prototype.replaceState.call(window.history, null, '');
+  History.prototype.pushState.call(window.history, null, '', path);
+}
+
 /** 서버에 묻지 않고 화면을 바꾼다 */
 export function openScreen(path: string) {
-  if (window.location.pathname !== path) window.history.pushState(null, '', path);
+  if (window.location.pathname !== path) pushPath(path);
   window.dispatchEvent(new Event(SCREEN_CHANGE));
   window.scrollTo(0, 0);
 }
