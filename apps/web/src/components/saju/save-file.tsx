@@ -6,8 +6,9 @@ import { ScreenSection } from '@/components/layout/screen-section';
 import { Button } from '@/components/ui/button';
 import type { SajuTextSource } from '@/features/saju-file/saju-text-parts';
 import { sajuFileNameOf, sajuTextOf } from '@/features/saju-file/saju-text';
-import { canSaveFile, copyText, saveTextFile } from '@/features/saju-file/save-text';
+import { copyText, saveTextFile } from '@/features/saju-file/save-text';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
+import { useInAppBrowser } from '@/lib/in-app-browser';
 
 import { SectionGuide } from './section-guide';
 
@@ -61,7 +62,7 @@ function DoneNote({ done, source }: { done: Done | null; source: SajuTextSource 
 /** 화면 머리의 단추 (T17.3). 파일을 저장하지 못하는 앱 안에서는 글을 복사한다 */
 export function SaveAtTop({ source }: { source: SajuTextSource }) {
   const { done, save, copy } = useSave(source);
-  const savable = canSaveFile();
+  const savable = !useInAppBrowser();
   return (
     <div className="space-y-2 pt-1" data-save="top">
       <Button
@@ -79,7 +80,7 @@ export function SaveAtTop({ source }: { source: SajuTextSource }) {
 /** 파일로 내려받기와 글 복사하기 단추. 앱 안에서는 복사하기만 둔다 */
 function SaveActions({ source }: { source: SajuTextSource }) {
   const { done, save, copy } = useSave(source);
-  const savable = canSaveFile();
+  const savable = !useInAppBrowser();
   return (
     <>
       <div className="flex flex-wrap gap-2">

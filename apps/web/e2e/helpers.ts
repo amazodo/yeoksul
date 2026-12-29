@@ -1,5 +1,9 @@
 import { expect, type Page } from '@playwright/test';
 
+/** 카카오톡 안에서 연 화면의 브라우저 표시 (T17.3·T17.6) */
+export const KAKAOTALK_ANDROID =
+  'Mozilla/5.0 (Linux; Android 15; SM-S921N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.0 (INAPP)';
+
 /** 폼에 넣을 출생 정보 */
 export interface BirthEntry {
   readonly year: string;

@@ -23,18 +23,6 @@ export function saveTextFile(name: string, text: string): void {
   }, URL_KEEP_MS);
 }
 
-/**
- * 앱 안의 브라우저 표시: 카카오톡, 안드로이드 웹뷰(wv), 네이버, 인스타그램, 페이스북, 라인.
- * 이런 곳은 기기 안에서 만든 파일(blob 주소)을 저장하지 못한다. 카카오톡은 받기를 시작한다고 한 뒤
- * '지원하지 않는 파일 형식'이라고 한다 (2026-12-29 사용자 제보, devtalk.kakao.com/t/topic/146696)
- */
-const IN_APP_BROWSER = /KAKAOTALK|; wv\)|NAVER\(inapp|Instagram|FBA[NV]|\bLine\//i;
-
-/** 파일을 저장할 수 있는 브라우저인지. 앱 안의 브라우저면 false */
-export function canSaveFile(userAgent: string = navigator.userAgent): boolean {
-  return !IN_APP_BROWSER.test(userAgent);
-}
-
 /** 옛 방식의 복사. 앱 안의 브라우저는 새 방식(clipboard)을 막기도 한다 */
 function copyByCommand(text: string): boolean {
   const focused = document.activeElement;

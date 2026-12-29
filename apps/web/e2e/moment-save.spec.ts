@@ -11,7 +11,7 @@ import { CHAT_PATH } from '../src/features/chat/contract';
 import { FEATURES } from '../src/lib/feature-flags';
 
 import { expect, test } from './fixtures';
-import { openResult, switchMode } from './helpers';
+import { KAKAOTALK_ANDROID, openResult, switchMode } from './helpers';
 
 /** 오늘을 고정한다: 2026-12-29(화) 丁丑일, 대설~소한의 庚子월 */
 const NOW = new Date('2026-12-29T12:00:00+09:00');
@@ -146,10 +146,7 @@ test('글 복사하기: 클립보드에 같은 글을 넣는다. 둘 다 막히�
 });
 
 test.describe('카카오톡 안에서 연 화면', () => {
-  test.use({
-    userAgent:
-      'Mozilla/5.0 (Linux; Android 15; SM-S921N; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/140.0.0.0 Mobile Safari/537.36 KAKAOTALK/25.9.0 (INAPP)',
-  });
+  test.use({ userAgent: KAKAOTALK_ANDROID });
 
   test('되지 않는 내려받기 대신 위아래 모두 글 복사하기를 두고, 새 방식이 막히면 옛 방식으로 복사한다', async ({
     page,

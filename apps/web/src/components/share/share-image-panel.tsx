@@ -14,6 +14,9 @@ import {
   type ShareFileInfo,
   type ShareImageSource,
 } from '@/features/share/share-image';
+import { useInAppBrowser } from '@/lib/in-app-browser';
+
+import { ImageViewer } from './image-viewer';
 
 /** 만든 이미지: 어떤 내용으로 만들었는지(key)와 파일·미리보기 주소 */
 interface MadeImage {
@@ -36,6 +39,12 @@ const FAILURE_TEXT: Record<MakeFailure, string> = {
   png: 'PNG 만들기 실패',
   other: '알 수 없는 오류',
 };
+
+/** 공유하지 못했을 때 대신할 일 */
+const SAVE_GUIDES = {
+  save: '저장한 뒤 직접 보내 주세요.',
+  capture: '크게 본 화면을 캡처해 보내 주세요.',
+} as const;
 
 /** 이미지 만들기 상태와 동작. 내용(key, 생년월일시 넣기 포함)이 바뀌면 옛 이미지는 쓰지 않는다 */
 function useShareImage(key: string, source: ShareImageSource, info: ShareFileInfo) {
@@ -94,32 +103,55 @@ function FailureNote({ children }: { children: ReactNode }) {
   );
 }
 
-/** 공유(되는 기기만)·저장 단추 */
-function ShareActions({ image, title }: { image: MadeImage; title: string }) {
+/** 공유 단추 (되는 기기만). 하지 못하면 onFail */
+function ShareButton(props: {
+  image: MadeImage;
+  title: string;
+  onFail: (failed: boolean) => void;
+}) {
+  const { image, title, onFail } = props;
+  if (!image.canShare) return null;
+  return (
+    <Button
+      type="button"
+      onClick={() => {
+        onFail(false);
+        shareFile(image.file, title).catch(() => {
+          onFail(true);
+        });
+      }}
+    >
+      공유하기
+    </Button>
+  );
+}
+
+/** 공유·저장 단추. 저장이 막힌 앱 안에서는 저장하기 대신 캡처할 수 있게 크게 보여 준다 (T17.6) */
+function ShareActions({ image, title, alt }: { image: MadeImage; title: string; alt: string }) {
   const [shareFailed, setShareFailed] = useState(false);
+  const inApp = useInAppBrowser();
   return (
     <>
       <div className="flex flex-wrap gap-2">
-        {image.canShare && (
-          <Button
-            type="button"
-            onClick={() => {
-              setShareFailed(false);
-              shareFile(image.file, title).catch(() => {
-                setShareFailed(true);
-              });
-            }}
-          >
-            공유하기
+        <ShareButton image={image} title={title} onFail={setShareFailed} />
+        {inApp ? (
+          <ImageViewer src={image.url} alt={alt} />
+        ) : (
+          <Button asChild variant="outline">
+            <a href={image.url} download={image.file.name}>
+              저장하기
+            </a>
           </Button>
         )}
-        <Button asChild variant="outline">
-          <a href={image.url} download={image.file.name}>
-            저장하기
-          </a>
-        </Button>
       </div>
-      {shareFailed && <FailureNote>공유하지 못했어요. 저장한 뒤 직접 보내 주세요.</FailureNote>}
+      {inApp && (
+        <p className="text-sm text-muted-foreground" data-in-app>
+          크게 보기를 누르고 화면을 캡처해 주세요. 그림을 누르면 닫혀요.
+        </p>
+      )}
+      {shareFailed && (
+        <FailureNote>공유하지 못했어요. {SAVE_GUIDES[inApp ? 'capture' : 'save']}</FailureNote>
+      )}
     </>
   );
 }
@@ -159,7 +191,7 @@ function ImagePreview(props: {
         className="w-full max-w-sm rounded border"
         data-include-birth={includeBirth}
       />
-      <ShareActions image={image} title={title} />
+      <ShareActions image={image} title={title} alt={alt} />
     </figure>
   );
 }
