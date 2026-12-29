@@ -16,13 +16,13 @@ export function ReadingLead({ headline, paragraphs }: Pick<LuckTexts, 'headline'
   );
 }
 
-/** 한 달이나 한 해의 일·돈·사람 */
+/** 나눠 본 줄: 한 달이나 한 해의 일·돈·사람, 적성·직업의 맞는 일·지치는 일·옮길 때. 이름 칸은 가장 긴 이름에 맞춘다 */
 export function AreaList({ areas }: Pick<LuckTexts, 'areas'>) {
   if (areas.length === 0) return null;
   return (
-    <dl className="space-y-1.5" data-areas>
+    <dl className="grid grid-cols-[max-content_minmax(0,1fr)] gap-x-3 gap-y-1.5" data-areas>
       {areas.map((item) => (
-        <div key={item.area} className="grid grid-cols-[2.75rem_minmax(0,1fr)] gap-x-2">
+        <div key={item.area} className="contents">
           <dt className="font-semibold text-primary">{item.label}</dt>
           <dd className="text-pretty">{item.text}</dd>
         </div>

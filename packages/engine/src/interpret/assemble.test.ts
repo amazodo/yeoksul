@@ -177,10 +177,13 @@ describe('학파 차이 문장 (FR-INT-07)', () => {
   const run = (profiles: readonly [ProfileFacts, ...ProfileFacts[]], mode: InterpretationMode) =>
     assembleInterpretation({ cards: CARDS, profiles, mode });
 
-  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 본문의 보는 법 안내로 갈음한다 (T7.5 RV-028, T8.5 RV-027)', () => {
+  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 보는 법 안내를 한 번 붙인다 (T7.5 RV-028, T8.5 RV-027, T18.6)', () => {
     const easy = topicOf(run([current, changed], 'easy'), 'career');
-    expect(easy.sentences.filter((sentence) => sentence.role === 'school')).toEqual([]);
-    expect(easy.sentences.some((sentence) => sentence.text.includes('사주를 보는 법'))).toBe(true);
+    expect(
+      easy.sentences.filter((sentence) => sentence.role === 'school').map((item) => item.text),
+    ).toEqual([EASY_SCHOOL_TEXT]);
+    const same = topicOf(run([current], 'easy'), 'career');
+    expect(same.sentences.some((sentence) => sentence.text.includes('보는 법'))).toBe(false);
     expect(easy.sentences.some((sentence) => sentence.text.includes('학파'))).toBe(false);
     const readings = easy.sentences.filter((sentence) => sentence.role === 'reading');
     expect(readings.every((sentence) => sentence.schoolDependent)).toBe(true);
@@ -313,13 +316,13 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       {
         "career": {
           "empty": 0,
-          "maxSentences": 5,
+          "maxSentences": 4,
           "omitted": 0,
-          "school": 0,
+          "school": 4,
         },
         "easyCharacters": {
-          "max": 1248,
-          "mean": 769,
+          "max": 1218,
+          "mean": 739,
         },
         "health": {
           "empty": 42,

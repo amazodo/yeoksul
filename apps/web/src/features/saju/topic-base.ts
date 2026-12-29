@@ -1,5 +1,5 @@
 /**
- * 주제의 기본 풀이 (T17.5): 어느 사주에나 나오는 재물·관계·건강 관리와 고른 해의 운.
+ * 주제의 기본 풀이 (T17.5): 어느 사주에나 나오는 적성·직업(T18.6), 재물·관계·건강 관리와 고른 해의 운.
  * 규칙 카드로 조립한 풀이(interpretation-view.ts)는 이 뒤에 덧붙인다. AI에 보내지 않는다.
  */
 import {
@@ -10,6 +10,7 @@ import {
 } from '@yeoksul/engine';
 import { getTopicRows } from '@yeoksul/knowledge/topics';
 
+import { careerBaseOf } from './career-base';
 import type { LuckContext } from './luck-view';
 import { luckTextsOf, type LuckTexts } from './moment-luck';
 
@@ -49,14 +50,17 @@ function healthBase({ pattern, missing }: TopicBaseFacts['health']): TopicBase {
   );
 }
 
-/** 주제 하나의 기본 풀이. 성격과 적성·직업은 규칙 카드가 늘 있어 두지 않는다 */
+/** 주제 하나의 기본 풀이. 성격은 규칙 카드가 늘 있어 두지 않는다. moveYears는 옮길 때를 견줄 해들 (적성·직업) */
 export function topicBaseOf(
   context: LuckContext,
   topic: InterpretationTopic,
   year: number | null = null,
+  moveYears: readonly number[] = [],
 ): TopicBase | null {
   const facts = topicBaseFactsOf(context.pillars, context.facts);
   switch (topic) {
+    case 'career':
+      return careerBaseOf(context, moveYears);
     case 'wealth':
       return wealthBase(facts.wealth);
     case 'relationship':

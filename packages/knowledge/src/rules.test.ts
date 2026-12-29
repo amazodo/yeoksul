@@ -81,14 +81,14 @@ describe('성격·적성·직업 규칙 카드 (T5.3)', () => {
     ]);
   });
 
-  it('격국(학파마다 갈리는 판단)에 기대는 카드는 원문 요약에 학파, 쉬운 문장에 보는 법 차이를 밝힌다 (FR-INT-07, T8.5 RV-027)', () => {
+  it('격국(학파마다 갈리는 판단)에 기대는 카드는 원문 요약에 학파를 밝힌다. 쉬운 문장에는 갈리는 사주에만 조립할 때 붙인다 (FR-INT-07, T18.6)', () => {
     const schoolDependent = cards.filter((card) =>
       leavesOf(card.when).some((leaf) => leaf.fact === 'chart.gyeokguk'),
     );
     expect(schoolDependent).toHaveLength(career.length);
     for (const card of schoolDependent) {
       expect(card.then.statement, card.id).toContain('학파');
-      expect(card.then.easy, card.id).toContain('사주를 보는 법에 따라');
+      expect(card.then.easy, card.id).not.toContain('사주를 보는 법');
     }
   });
 

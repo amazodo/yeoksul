@@ -1,4 +1,4 @@
-/** 주제의 기본 풀이 (T17.5): 어느 사주에나 재물·관계·건강 관리·고른 해의 운이 나온다 */
+/** 주제의 기본 풀이 (T17.5·T18.6): 어느 사주에나 적성·직업, 재물·관계·건강 관리, 고른 해의 운이 나온다 */
 import { analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
@@ -31,9 +31,8 @@ function textsOf(base: TopicBase | null): string[] {
 }
 
 describe('주제의 기본 풀이', () => {
-  it('성격과 적성·직업에는 두지 않고, 해를 모르면 운도 비운다', () => {
+  it('성격에는 두지 않고, 해를 모르면 운도 비운다', () => {
     expect(topicBaseOf(CONTEXT, 'personality')).toBeNull();
-    expect(topicBaseOf(CONTEXT, 'career')).toBeNull();
     expect(topicBaseOf(CONTEXT, 'year', null)).toBeNull();
   });
 
@@ -54,8 +53,8 @@ describe('주제의 기본 풀이', () => {
       time: index % 5 === 0 ? { known: false } : { known: true, hour: index % 24, minute: 30 },
     }));
     for (const context of inputs.map(contextOf)) {
-      for (const topic of ['wealth', 'relationship', 'health', 'year'] as const) {
-        for (const text of textsOf(topicBaseOf(context, topic, 2026))) {
+      for (const topic of ['career', 'wealth', 'relationship', 'health', 'year'] as const) {
+        for (const text of textsOf(topicBaseOf(context, topic, 2026, [2027, 2028, 2029]))) {
           expect(checkSentence(text, 'user'), text).toEqual([]);
         }
       }

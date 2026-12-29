@@ -53,6 +53,10 @@ import {
   luckToneRowSchema,
 } from './rows/luck';
 import {
+  topicCareerMoveRowSchema,
+  topicCareerRowSchema,
+  topicCareerTurnRowSchema,
+  topicCareerWayRowSchema,
   topicHealthMissingRowSchema,
   topicHealthRowSchema,
   topicSelfPowerRowSchema,
@@ -174,6 +178,10 @@ export const TABLE_ROW_SCHEMAS = {
   'topic-health-missing': topicHealthMissingRowSchema,
   'topic-self-stems': topicSelfStemRowSchema,
   'topic-self-powers': topicSelfPowerRowSchema,
+  'topic-career': topicCareerRowSchema,
+  'topic-career-ways': topicCareerWayRowSchema,
+  'topic-career-moves': topicCareerMoveRowSchema,
+  'topic-career-turns': topicCareerTurnRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -270,7 +278,7 @@ export const LUCK_TABLE_IDS = [
 
 export type LuckTableId = (typeof LUCK_TABLE_IDS)[number];
 
-/** 재물·관계·건강 관리의 기본 풀이 표 (T17.5). '@yeoksul/knowledge/topics'의 getTopicRows로 읽는다 */
+/** 재물·관계·건강 관리(T17.5)와 적성·직업(T18.6)의 기본 풀이 표. '@yeoksul/knowledge/topics'의 getTopicRows로 읽는다 */
 export const TOPIC_TABLE_IDS = [
   'topic-wealth',
   'topic-spouse',
@@ -278,6 +286,10 @@ export const TOPIC_TABLE_IDS = [
   'topic-health-missing',
   'topic-self-stems',
   'topic-self-powers',
+  'topic-career',
+  'topic-career-ways',
+  'topic-career-moves',
+  'topic-career-turns',
 ] as const satisfies readonly TableId[];
 
 export type TopicTableId = (typeof TOPIC_TABLE_IDS)[number];

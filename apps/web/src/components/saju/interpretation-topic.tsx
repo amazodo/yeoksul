@@ -170,8 +170,8 @@ function CardTopic(props: { topic: DisplayTopic; mode: ViewMode; label: string }
 }
 
 /**
- * 주제의 글 (T17.5): 어느 사주에나 있는 기본 풀이 → 규칙 카드의 풀이 → 일·돈·사람 → 해 볼 일.
- * 기본 풀이가 없는 주제(성격, 적성·직업)는 규칙 카드의 풀이만 둔다
+ * 주제의 글 (T17.5): 어느 사주에나 있는 기본 풀이 → 규칙 카드의 풀이 → 나눠 본 줄(일·돈·사람, 맞는 일·옮길 때) → 해 볼 일.
+ * 기본 풀이가 없는 주제(성격)는 규칙 카드의 풀이만 둔다
  */
 function TopicBody(props: {
   topic: DisplayTopic;

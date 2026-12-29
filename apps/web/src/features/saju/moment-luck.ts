@@ -33,9 +33,12 @@ const AREA_LABELS: Readonly<Record<LuckArea, string>> = {
   people: '사람',
 };
 
-/** 한 달이나 한 해를 나눠 본 한 줄 */
+/** 적성·직업을 나눠 본 자리 (T18.6): 맞는 일, 지치는 일, 옮길 때, 옮기기 전 */
+export type CareerArea = 'fit' | 'tiring' | 'when' | 'before';
+
+/** 나눠 본 한 줄: 한 달이나 한 해의 일·돈·사람, 적성·직업의 네 자리 */
 export interface MomentArea {
-  readonly area: LuckArea;
+  readonly area: LuckArea | CareerArea;
   readonly label: string;
   readonly text: string;
 }

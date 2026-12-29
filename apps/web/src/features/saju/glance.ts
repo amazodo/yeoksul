@@ -3,13 +3,14 @@
  * 아래 칸들과 같은 판단을 쓰고(강약, 대운의 앞뒤, 오늘의 일진) 여기서는 말만 짧게 고른다. AI에 보내지 않는다.
  */
 import { daeunHalfAt, luckToneOfRole, seunOf, type UtcInstant } from '@yeoksul/engine';
-import type { LuckNext, LuckTone, SelfPower } from '@yeoksul/knowledge';
+import type { LuckNext, LuckTone } from '@yeoksul/knowledge';
 import { getLuckRows } from '@yeoksul/knowledge/luck';
 import { getTopicRows } from '@yeoksul/knowledge/topics';
 
 import { stemKorean } from './labels';
 import { daeunReadingOf, type LuckContext } from './luck-view';
 import { luckTextsOf, type MomentReading } from './moment-luck';
+import { powerOf } from './self-power';
 import { localClockOf } from './time-format';
 import type { LuckTimeline } from './use-luck-timeline';
 
@@ -36,12 +37,6 @@ function rowOf<T>(rows: readonly T[], matches: (row: T) => boolean): T {
   const row = rows.find(matches);
   if (row === undefined) throw new Error('한눈에 보기 표에 맞는 행이 없습니다');
   return row;
-}
-
-/** 내 힘: 한 기운이 크게 모였거나 용신을 하나로 정하기 어려우면 special */
-function powerOf({ eokbu, facts }: LuckContext): SelfPower {
-  const plain = eokbu.status === 'decided' && !('special' in eokbu);
-  return plain ? facts['chart.dayMaster.strength'] : 'special';
 }
 
 /** 나는: 태어난 날의 글자를 빗댄 한마디와 내 힘 */

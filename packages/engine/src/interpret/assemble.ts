@@ -236,7 +236,7 @@ function expertSchoolText(title: string, added: RuleCard[], removed: RuleCard[])
 export const EASY_SCHOOL_TEXT =
   '사주를 보는 법(전문가 모드의 계산 설정)에 따라 이 주제의 풀이가 달라질 수 있어요.';
 
-/** 쉬운 모드 본문이 이미 학파 차이를 알리는지 볼 낱말 (격국 카드의 '사주를 보는 법에 따라') */
+/** 쉬운 모드 본문이 이미 학파 차이를 알리는지 볼 낱말 */
 const EASY_SCHOOL_WORDS = ['보는 법', '학파'] as const;
 
 /** 지금 프로파일과 다른 프로파일의 카드 차이: 다른 쪽에서 더 맞는 카드, 맞지 않는 카드 */
@@ -258,7 +258,7 @@ function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {
 
 /**
  * 학파 차이 문장 (FR-INT-07). 근거는 프로파일에 따라 갈린 카드다.
- * 쉬운 모드는 본문에 이미 학파 안내가 있으면(격국 카드) 같은 뜻의 문장을 또 붙이지 않는다 (T7.5 RV-028)
+ * 쉬운 모드는 본문에 이미 학파 안내가 있으면 같은 뜻의 문장을 또 붙이지 않는다 (T7.5 RV-028)
  */
 function schoolSentences(
   diffs: ReturnType<typeof profileDiffs>,

@@ -13,6 +13,7 @@ import {
 } from '@yeoksul/engine';
 
 import type { DisplayTopic } from '../refine/display';
+import { moveYearsOf } from '../saju/career-base';
 import { elementCounts } from '../saju/chart';
 import { branchDetailRows, stemDetailRows } from '../saju/chart-details';
 import { glanceRowsOf } from '../saju/glance';
@@ -130,7 +131,7 @@ export function momentSections({ moments }: SajuTextSource): TextSection[] {
 
 /** 주제 하나의 글: 기본 풀이, 규칙 카드의 풀이, 일·돈·사람, 해 볼 일 (화면과 같은 차례) */
 function topicLines(source: SajuTextSource, topic: DisplayTopic): string[] {
-  const base = topicBaseOf(source.luck, topic.topic, topic.year);
+  const base = topicBaseOf(source.luck, topic.topic, topic.year, moveYearsOf(source.timeline));
   const cards = topic.sentences.map((item) => item.text).join(' ');
   const lines = cards === '' ? [] : [cards];
   if (base !== null) return baseLines(base, lines);

@@ -15,3 +15,19 @@ export type HealthPattern = (typeof HEALTH_PATTERNS)[number];
 /** 한눈에 보기의 내 힘 (T18.5): 강약 셋, 한 기운이 크게 모인 짜임이면 special */
 export const SELF_POWERS = [...STRENGTH_LEVELS, 'special'] as const;
 export type SelfPower = (typeof SELF_POWERS)[number];
+
+/**
+ * 자리를 옮길 때의 말 (topic-career-moves, T18.6): 고른 해가 힘이 되는 해인지(good) 어느 쪽도 아닌지(even),
+ * 첫 해인지 뒤의 해인지, 역할을 정하기 어려운 사주(open), 세 해가 모두 부담(hold), 일터의 자리와 충하는 해(shaken)
+ */
+export const CAREER_CUES = [
+  'good-first',
+  'good-later',
+  'even-first',
+  'even-later',
+  'open',
+  'hold',
+  'shaken-then',
+  'shaken-apart',
+] as const;
+export type CareerCue = (typeof CAREER_CUES)[number];

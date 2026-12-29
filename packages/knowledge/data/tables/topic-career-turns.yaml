@@ -1,0 +1,18 @@
+# 적성·직업: 옮기는 해에 잘 맞는 자리 (T18.6)
+kind: table
+id: topic-career-turns
+title: 옮기는 해에 잘 맞는 자리
+description: '고른 해의 천간이 일간에게 무슨 십신 묶음인지에 따라 어떤 자리로 옮기는 것이 어울리는지 적었다. 십신 묶음의 뜻은 자료를 따르고, 말은 이 서비스가 썼다.'
+sources:
+  - { id: SJ-P36, locator: 'p.26~27 (십성의 개념과 성립)' }
+rows:
+  - group: bigeop
+    text: '뜻이 맞는 사람과 함께 움직이거나, 내 이름을 걸고 시작하는 쪽이 잘 맞아요.'
+  - group: siksang
+    text: '재주를 보여 주고 뽑히는 자리나 새로 만드는 일이 잘 맞아요.'
+  - group: jaeseong
+    text: '벌이와 조건이 또렷하게 나아지는 자리가 잘 맞아요.'
+  - group: gwanseong
+    text: '맡는 책임이 커지는 자리나 틀이 잡힌 큰 곳이 잘 맞아요.'
+  - group: inseong
+    text: '배울 것이 많은 자리나 자격을 살리는 자리가 잘 맞아요.'
