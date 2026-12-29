@@ -30,7 +30,7 @@ function FormPanel() {
     <div className="px-4 pt-3.5 md:relative md:z-10 md:my-10 md:self-center md:rounded-xl md:bg-card md:p-6 lg:my-14 lg:p-7">
       <BirthForm />
       <p className="mt-3 text-sm leading-relaxed break-keep text-muted-foreground">
-        계산은 이 기기의 브라우저 안에서만 하고, 입력값은 저장하지 않습니다.
+        계산은 이 기기의 브라우저 안에서만 하고, 입력값은 서버로 보내지 않습니다.
       </p>
     </div>
   );

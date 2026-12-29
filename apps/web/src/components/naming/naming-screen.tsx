@@ -46,8 +46,8 @@ function NamingHeader({ results }: { results: PersonResults }) {
     <ScreenBand title={<ScreenHeading>{NAMING_TITLE}</ScreenHeading>}>
       <p>{NAMING_CAUTION}</p>
       <p className="text-xs">
-        이름과 사주는 이 기기에서만 봐요. 서버로 보내거나 저장하지 않아요. 이름은 화면을 나가면,
-        사주는 새로 고치면 지워져요.
+        이름과 사주는 이 기기에서만 보고 서버로 보내지 않아요. 이름은 화면을 나가면 지워지고, 내
+        사주는 첫 화면에서 '이 기기에 기억하기'를 켰을 때만 남아요.
       </p>
       {result === null ? (
         <p className="text-xs" data-no-saju>

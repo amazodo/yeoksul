@@ -12,6 +12,7 @@ import path from 'node:path';
 
 import { type Locator, type Page, type Request } from '@playwright/test';
 
+import { REMEMBERED_ENTRY_KEY } from '../src/features/birth-form/remembered-entry';
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { REFINE_PATH } from '../src/features/refine/contract';
 import { FEATURES } from '../src/lib/feature-flags';
@@ -249,6 +250,41 @@ test('국내 입력: 입력 → 결과 → 두 모드 → 이미지 저장까지
   await page.goto('/');
   await fillBirth(page);
   await expectNoLeak(page, traffic, DOMESTIC_LEAK);
+});
+
+/** 새로 고친 결과 화면이 기억한 사주로 다시 뜨고 AI 다듬기 요청까지 끝날 때까지 기다린다 */
+async function reloadAndRefine(page: Page) {
+  // 이 탭에 남은 다듬기 응답을 지워 요청이 다시 나가게 한다. 응답이 남기 전에 지우면 다시 나가지 않는다
+  await page.waitForFunction(() => sessionStorage.length > 0);
+  await page.evaluate(() => {
+    sessionStorage.clear();
+  });
+  const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await refine;
+}
+
+test('이 기기에 기억하기: 켜도 입력값이 요청·주소에 없고, localStorage 한 곳에만 남는다 (T18.4, FR-IN-08)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await stubRefine(page);
+  await page.goto('/');
+  await waitForHydration(page);
+  await fillBirth(page);
+  await page.getByLabel('이 기기에 기억하기').check();
+  await submitAndRefine(page);
+  await reloadAndRefine(page);
+  const leaked = traffic.requests.filter((request) => DOMESTIC_LEAK.test(requestText(request)));
+  expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
+  expect(traffic.urls.filter((url) => DOMESTIC_LEAK.test(safeDecode(url)))).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  const { local, ...others } = await storedState(page);
+  const holders = local.filter((item) => DOMESTIC_LEAK.test(JSON.stringify(item)));
+  expect(holders.map(([key]) => key)).toEqual([REMEMBERED_ENTRY_KEY]);
+  expect(others.cookies).toEqual([]);
+  expect(JSON.stringify(others)).not.toMatch(DOMESTIC_LEAK);
 });
 
 test('해외 입력: 나라·시간대·경도도 요청·주소·저장소·이미지에 없다 (NFR-PRIV-01~04)', async ({
@@ -620,13 +656,14 @@ test('전체 CSP: 입력 → 결과 → 전문가 모드 → 공유 이미지까
   expect(violations).toEqual([]);
 });
 
-test('바닥글: 면책 문구·개인정보 안내(저장하지 않음, 이용 통계 없음)·지원 브라우저·버전이 보인다 (T7.8)', async ({
+test('바닥글: 면책 문구·개인정보 안내(보내지 않음, 켰을 때만 남음, 이용 통계 없음)·지원 브라우저·버전이 보인다 (T7.8)', async ({
   page,
 }) => {
   await page.goto('/');
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
-  await expect(footer).toContainText('서버로 보내거나 저장하지 않습니다');
+  await expect(footer).toContainText('서버로 보내지 않습니다');
+  await expect(footer).toContainText("'이 기기에 기억하기'를 켰을 때만 이 브라우저에 남고");
   await expect(footer).toContainText('이용 통계도 모으지 않습니다');
   await expect(footer).toContainText('풀이 문장만 AI(Anthropic Claude)에 보냅니다');
   // AI 상담이 보내는 것은 상담을 보일 때만 적는다 (T17.4)

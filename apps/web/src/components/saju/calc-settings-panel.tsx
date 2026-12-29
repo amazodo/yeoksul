@@ -59,7 +59,8 @@ function ResetRow() {
         기본값으로
       </Button>
       <p className="text-xs text-muted-foreground">
-        계산 설정만 이 브라우저에 기억합니다. 사주 정보는 저장하지 않습니다.
+        계산 설정은 이 브라우저에 기억합니다. 사주 정보는 첫 화면에서 '이 기기에 기억하기'를 켰을
+        때만 기억합니다.
       </p>
     </div>
   );

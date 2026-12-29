@@ -16,6 +16,7 @@ import {
 } from '@/features/house/house-view';
 import { HOUSE_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
+import { useRememberedEntryStore } from '@/stores/remembered-entry-store';
 import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { DirectionPlate } from './direction-plate';
@@ -52,8 +53,8 @@ function DirectionQuestions(props: { form: HouseForm; onChange: (form: HouseForm
   );
 }
 
-/** 집 살펴보기 화면 (T15.3, T15.5에서 방향과 종합 풀이를 더함, FR-HS-01~09) */
-export function HouseScreen() {
+/** 묻는 것과 풀이 */
+function HouseForms() {
   const hasEntry = useBirthInputStore((state) => state.entry !== null);
   const mode = useViewModeStore((state) => state.mode);
   const [form, setForm] = useState<HouseForm>(initialForm);
@@ -75,4 +76,13 @@ export function HouseScreen() {
       </ScreenBody>
     </>
   );
+}
+
+/**
+ * 집 살펴보기 화면 (T15.3, T15.5에서 방향과 종합 풀이를 더함, FR-HS-01~09).
+ * 이 주소를 바로 열면 기억한 사주를 화면을 그린 뒤에 읽으므로, 읽으면 새로 그려 태어난 해와 성별을 채운다 (T18.4)
+ */
+export function HouseScreen() {
+  const revision = useRememberedEntryStore((state) => state.revision);
+  return <HouseForms key={revision} />;
 }

@@ -19,14 +19,15 @@ export const SERVICE_DESCRIPTION =
 export const SERVICE_VERSION = '1.1.0';
 
 /**
- * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지도 저장하지도 않고, 이용 통계도 없다.
+ * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지 않고, 켠 사람만 이 기기에 남기며, 이용 통계도 없다.
  * AI 다듬기에는 풀이 문장만, AI 상담에는 질문·대화·풀이 문장·계산 결과를 보낸다.
  * 상담은 숨겨 두어 그 문장도 보이지 않는다 (T17.4, lib/feature-flags.ts).
  * 보관 기간은 Anthropic 안내를 따른다: https://privacy.claude.com/en/articles/7996866 (2026-12-27 확인)
  */
 export function privacyTextOf(chatVisible: boolean): string {
   return [
-    '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고, 서버로 보내거나 저장하지 않습니다.',
+    '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고 서버로 보내지 않습니다.',
+    "'이 기기에 기억하기'를 켰을 때만 이 브라우저에 남고, 언제든 지울 수 있습니다.",
     '풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다.',
     ...(chatVisible
       ? ['AI 상담에서는 질문과 대화, 풀이 문장, 사주 여덟 글자 같은 계산 결과를 보냅니다.']

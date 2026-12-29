@@ -34,7 +34,7 @@ export const DEFAULT_CALC_SETTINGS: CalcSettings = {
   spouseStar: true,
 };
 
-/** 브라우저 저장소 키 (계산 설정만 저장하고 사주 정보는 저장하지 않는다, T2.6) */
+/** 브라우저 저장소 키 (계산 설정만 넣고 사주 정보는 넣지 않는다, T2.6) */
 export const CALC_SETTINGS_STORAGE_KEY = 'yeoksul-calc-settings';
 
 /** 계산 설정 상태와 바꾸는 동작 */

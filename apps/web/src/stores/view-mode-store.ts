@@ -12,7 +12,7 @@ interface ViewModeState {
   readonly setMode: (mode: ViewMode) => void;
 }
 
-/** 브라우저 저장소 키 (화면 설정만 저장하고 사주 정보는 저장하지 않는다, FR-MODE-02) */
+/** 브라우저 저장소 키 (화면 설정만 넣고 사주 정보는 넣지 않는다, FR-MODE-02) */
 export const VIEW_MODE_STORAGE_KEY = 'yeoksul-view-mode';
 
 /**

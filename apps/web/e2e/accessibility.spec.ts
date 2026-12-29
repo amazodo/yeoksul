@@ -386,6 +386,35 @@ async function problemsOf(page: Page) {
 /** 위반이 없는 화면 */
 const CLEAN = { contrast: [], structure: [], overflows: false };
 
+test('이 기기에 기억하기: 대비·구조·320px 넘침 위반 0건 (켬, 기억함, 바꾸기, 지움, T18.4)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await waitForHydration(page);
+  await fillBirth(page);
+  await page.getByLabel('이 기기에 기억하기').check();
+  const wanted = await problemsOf(page);
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await page.goto('/');
+  const clear = page.getByRole('button', { name: '기억한 내용 지우기' });
+  await expect(clear).toBeVisible();
+  const remembered = await problemsOf(page);
+  await page.getByLabel('태어난 해').fill('1962');
+  await expect(page.getByLabel('지금 넣은 사주로 바꿔 기억하기')).toBeVisible();
+  const replacing = await problemsOf(page);
+  await clear.click();
+  await expect(page.getByText('기억한 내용을 지웠어요.')).toBeVisible();
+  const cleared = await problemsOf(page);
+  expect({ wanted, remembered, replacing, cleared }).toEqual({
+    wanted: CLEAN,
+    remembered: CLEAN,
+    replacing: CLEAN,
+    cleared: CLEAN,
+  });
+});
+
 test('날 고르기 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸 펼침, 두 모드, T13.4)', async ({
   page,
 }) => {

@@ -1,7 +1,7 @@
 /**
  * 화면 전환: 첫 화면(/)·결과 화면(/saju)·궁합(/gunghap)·이름 풀이(/naming)·주역 점(/iching)·날 고르기(/days)·자미두수(/ziwei)·집 살펴보기(/house)를 페이지를 새로 열지 않고 바꾼다.
  * Next 라우터로 옮기면 그사이 새 배포가 올라왔을 때 페이지 전체를 새로 열어, 메모리에만 있는 입력이
- * 사라진다 (NFR-PRIV-02로 저장하지 않는다). 그래서 주소만 바꾸고 화면은 AppScreens가 고른다.
+ * 사라진다 (기억하기를 켠 사람만 내 사주가 남는다, FR-IN-08). 그래서 주소만 바꾸고 화면은 AppScreens가 고른다.
  */
 import { useSyncExternalStore, type MouseEvent } from 'react';
 

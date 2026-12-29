@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: ZIWEI_TITLE };
 
 /**
  * 자미두수 화면 (T14.4). 보통은 결과 화면에서 페이지를 새로 열지 않고 온다. 바로 열거나 새로 고치면
- * 입력이 없으므로 첫 화면으로 안내한다.
+ * 이 기기에 기억한 입력이 없을 때 첫 화면으로 안내한다.
  */
 export default function ZiweiPage() {
   return (

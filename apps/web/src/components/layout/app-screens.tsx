@@ -24,6 +24,7 @@ import {
   useScreenPath,
 } from '@/features/navigation/screens';
 import { useBirthInputStore } from '@/stores/birth-input-store';
+import { useRememberedEntryStore } from '@/stores/remembered-entry-store';
 
 import { ScreenBody } from './screen-band';
 
@@ -62,25 +63,28 @@ const LINKED_SCREENS: ReadonlyMap<string, ReactNode> = new Map([
   [ZIWEI_PATH, <ZiweiScreen key={ZIWEI_PATH} />],
 ]);
 
-/** 화면 코드를 받는 동안의 안내 */
-function LoadingScreen({ children }: { children: ReactNode }) {
+/** 불러오는 동안의 안내 */
+function LoadingNote() {
   return (
-    <Suspense
-      fallback={
-        <ScreenBody>
-          <p className="text-muted-foreground">결과를 불러오는 중…</p>
-        </ScreenBody>
-      }
-    >
-      {children}
-    </Suspense>
+    <ScreenBody>
+      <p className="text-muted-foreground">결과를 불러오는 중…</p>
+    </ScreenBody>
   );
 }
 
-/** 입력이 있어야 보이는 화면: 없으면(새로 고침·바로 열기) 화면 코드를 받지 않고 안내만 보인다 */
+/** 화면 코드를 받는 동안 안내를 보인다 */
+function LoadingScreen({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<LoadingNote />}>{children}</Suspense>;
+}
+
+/**
+ * 입력이 있어야 보이는 화면: 없으면(새로 고침·바로 열기) 화면 코드를 받지 않고 안내만 보인다.
+ * 이 기기에 기억한 입력을 읽기 전에는 없다고 말하지 않는다 (T18.4)
+ */
 function EntryScreen({ children }: { children: ReactNode }) {
   const hasEntry = useBirthInputStore((state) => state.entry !== null);
-  if (!hasEntry) return <NoInput />;
+  const restored = useRememberedEntryStore((state) => state.restored);
+  if (!hasEntry) return restored ? <NoInput /> : <LoadingNote />;
   return <LoadingScreen>{children}</LoadingScreen>;
 }
 
@@ -118,9 +122,14 @@ export function AppScreens({
 }) {
   const path = useScreenPath(initialPath);
   const title = documentTitleOf(path);
+  const restore = useRememberedEntryStore((state) => state.restore);
   useEffect(() => {
     document.title = title;
   }, [title]);
+  // 이 기기에 기억한 입력은 화면을 그린 뒤에 읽는다 (서버가 만든 화면과 어긋나지 않게)
+  useEffect(() => {
+    void restore();
+  }, [restore]);
   return (
     <>
       <p className="sr-only" aria-live="polite">
