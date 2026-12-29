@@ -9,17 +9,19 @@ import { shareCardOf } from '@/features/share/share-card';
 import { SAJU_FILE, sajuImageOf } from '@/features/share/share-image';
 import { shareLinesOf } from '@/features/share/share-lines';
 
+interface ShareSectionProps {
+  readonly input: BirthInput;
+  readonly result: CalculationResult;
+  readonly analysis: ChartAnalysis;
+  /** 풀이 네 줄의 재료 */
+  readonly reading: GlanceSource;
+}
+
 /**
  * 결과 이미지 (T6.3, FR-SHARE-01): 풀이 네 줄(T18.7)·원국표·오행 분포·요약을 이미지로 만들어 공유하거나 저장한다.
  * 생년월일시·출생지는 고를 때만 넣고, 이미지는 이 기기에서만 만든다 (NFR-PRIV-01·02).
  */
-export function ShareSection(props: {
-  input: BirthInput;
-  result: CalculationResult;
-  analysis: ChartAnalysis;
-  /** 풀이 네 줄의 재료 */
-  reading: GlanceSource;
-}) {
+export function ShareSection(props: ShareSectionProps) {
   const [includeBirth, setIncludeBirth] = useState(false);
   const lines = shareLinesOf(props.reading);
   const card = shareCardOf(props.input, props.result, props.analysis, { includeBirth, lines });

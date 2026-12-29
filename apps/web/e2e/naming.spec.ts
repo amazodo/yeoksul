@@ -83,6 +83,66 @@ test('바람과 사람을 골라 이름을 추천받고, 고른 이름의 풀이
   await expect(page.locator('[data-name-block="meaning"]')).toContainText('이름 그대로 슬기롭기를');
 });
 
+test('아기의 성별을 따라 추천하고, 성과 겹치는 이름은 없다. 고르면 고른 대로 보인다 (T18.8)', async ({
+  page,
+}) => {
+  await openNamingFromHome(page);
+  await addNamingPerson(page, '이름 주인', SAMPLE_ENTRY);
+  await readName(page, '정', '');
+  await expect(page.getByRole('radio', { name: '딸' })).toBeChecked();
+  await expect(page.locator('[data-name-candidates="all"]')).toBeVisible();
+  await page.getByRole('button', { name: /개 더 보기/ }).click();
+  const names = await page
+    .locator('[data-candidate]')
+    .evaluateAll((items) => items.map((item) => item.getAttribute('data-candidate') ?? ''));
+  expect(names.length).toBeGreaterThan(30);
+  expect(names.filter((name) => name.startsWith('정'))).toEqual([]);
+  expect(names).not.toContain('건우');
+  await page.getByText('아들', { exact: true }).click();
+  await expect(page.getByRole('radio', { name: '아들' })).toBeChecked();
+});
+
+test('이름을 담아 견주고 보낸다. 담은 이름은 다시 열어도 있고, 모두 빼면 지워진다 (T18.8)', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    const copied: string[] = [];
+    Object.assign(globalThis, { copied });
+    const writeText = (text: string) => {
+      copied.push(text);
+      return Promise.resolve();
+    };
+    Object.defineProperty(navigator, 'share', { value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText } });
+  });
+  await openNamingFromHome(page);
+  await readName(page, '김', '서윤');
+  await expect(page.locator('[data-name-report] [data-name-points]')).toHaveText(
+    /좋은 점'서·윤'의 소리가 서로 도와요\..*아쉬운 점'김·서'의 소리가 서로 눌러요\./u,
+  );
+  await page.getByRole('button', { name: '김서윤 담아 두기' }).click();
+  await page.getByRole('link', { name: '이름 추천으로' }).click();
+  await expect(page.getByRole('heading', { name: '바람을 담은 이름 추천' })).toBeInViewport();
+  const first = page.locator('[data-candidate]').first();
+  await first.getByRole('button', { name: /담아 두기$/ }).click();
+  await expect(first.getByRole('button', { name: /담아 두기$/ })).toHaveText('담았어요 ✓');
+  await expect(page.locator('[data-kept]')).toHaveCount(2);
+  await page.getByRole('button', { name: '이름 후보 보내기' }).click();
+  await expect(page.locator('[data-send-result="copied"]')).toBeVisible();
+  const sent = await page.evaluate(() => (globalThis as unknown as { copied: string[] }).copied);
+  expect(sent).toHaveLength(1);
+  expect(sent[0]).toContain('김서윤');
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  await page.goto('/naming');
+  await expect(page.locator('[data-kept]')).toHaveCount(2);
+  await page.getByRole('button', { name: /^담아 둔 김서윤.* 풀이 보기$/ }).click();
+  await expect(page.locator('[data-name-top]')).toBeFocused();
+  await expect(page.getByLabel('이름', { exact: true })).toHaveValue('서윤');
+  await page.getByRole('button', { name: '모두 빼기' }).click();
+  await expect(page.locator('[data-name-shortlist]')).toHaveCount(0);
+  expect(await page.evaluate(() => JSON.stringify(localStorage))).not.toContain('서윤');
+});
+
 test('이름을 비우면 추천과 어울리는 첫소리만 나오고, 긴 이름도 넘치지 않는다', async ({ page }) => {
   await openNaming(page, '김', '');
   await expect(page.locator('[data-name-sounds]')).toHaveCount(0);

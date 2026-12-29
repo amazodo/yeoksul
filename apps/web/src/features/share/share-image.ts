@@ -20,7 +20,7 @@ export interface ShareFileInfo {
 /** 결과 이미지 파일 */
 export const SAJU_FILE: ShareFileInfo = {
   name: 'kodosa-saju.png',
-  title: `${SERVICE_NAME} 사주 원국`,
+  title: `${SERVICE_NAME} 사주 풀이`,
 };
 
 /** 그릴 이미지 하나 */

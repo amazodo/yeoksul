@@ -3,6 +3,7 @@ import { ScoreBox } from '@/components/fortune/score-box';
 import { HANJA_HINT, NAME_SUMMARIES, type NameReport } from '@/features/naming/name-report';
 import type { PeopleReport } from '@/features/naming/people-report';
 
+import { NamePointList } from './name-points';
 import { PeopleReading } from './people-reading';
 import { ReportBlock } from './report-block';
 
@@ -47,18 +48,29 @@ function PeriodBlock({ report }: { report: NameReport }) {
   );
 }
 
-/** 이름의 종합 풀이 (FR-NM-08~10). 사주와 부모님을 넣었으면 그 몫을 먼저 보인다 (FR-NM-13·14) */
-export function NameReportView({ report, people }: { report: NameReport; people: PeopleReport }) {
+/** 점수와 등급, 이 이름의 좋은 점과 아쉬운 점 (T18.8) */
+function ScorePart({ report }: { report: NameReport }) {
+  const { points, title } = report;
   const { result } = report.evaluation;
   return (
+    <ScoreBox
+      titleId="name-score-title"
+      title="이름의 점수"
+      subject={title}
+      result={result}
+      note={NAME_SUMMARIES[result.grade]}
+    >
+      <NamePointList points={points} />
+      {points.tip !== null && <Remedy text={points.tip} />}
+    </ScoreBox>
+  );
+}
+
+/** 이름의 종합 풀이 (FR-NM-08~10). 사주와 부모님을 넣었으면 그 몫을 먼저 보인다 (FR-NM-13·14) */
+export function NameReportView({ report, people }: { report: NameReport; people: PeopleReport }) {
+  return (
     <div className="space-y-9 leading-relaxed md:space-y-14" data-name-report>
-      <ScoreBox
-        titleId="name-score-title"
-        title="이름의 점수"
-        subject={report.title}
-        result={result}
-        note={NAME_SUMMARIES[result.grade]}
-      />
+      <ScorePart report={report} />
       <PeopleReading report={people} hasName />
       <ReportBlock id="impression" title="첫인상">
         <p>{report.impression}</p>

@@ -1,4 +1,5 @@
 import type { FortuneGrade, FortuneScore } from '@yeoksul/engine';
+import type { ReactNode } from 'react';
 
 import { SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
 import { GRADE_LABELS, GRADE_NOTES, SCORE_CLUE } from '@/features/fortune/fortune-view';
@@ -15,6 +16,8 @@ interface ScoreBoxProps {
   readonly result: FortuneScore;
   /** 등급의 풀이. 없으면 공통 문장 */
   readonly note?: string;
+  /** 등급의 풀이 아래에 더 적을 것 (이름의 좋은 점과 아쉬운 점, T18.8) */
+  readonly children?: ReactNode;
 }
 
 /** 0점부터 100점까지의 눈금과 이번 점수의 자리. 숫자와 등급은 위에 글로 있어 화면 읽기에서는 뺀다 */
@@ -58,7 +61,8 @@ function BigScore({ score, grade }: FortuneScore) {
 }
 
 /** 점수와 등급. 옛 책에 없는 점수라 단서를 바로 아래에 붙이고, 셈법은 맨 아래 참고에 적는다 (T12.5) */
-export function ScoreBox({ titleId, title, subject, result, note }: ScoreBoxProps) {
+export function ScoreBox(props: ScoreBoxProps) {
+  const { titleId, title, subject, result, note, children } = props;
   const { score, grade } = result;
   return (
     <section
@@ -78,6 +82,7 @@ export function ScoreBox({ titleId, title, subject, result, note }: ScoreBoxProp
         <div className="max-w-xl space-y-3 leading-relaxed">
           <GradeScale score={score} current={grade} />
           <p>{note ?? GRADE_NOTES[grade]}</p>
+          {children}
           <p className="text-xs text-muted-foreground" data-score-clue>
             {SCORE_CLUE}
           </p>

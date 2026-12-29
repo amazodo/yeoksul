@@ -1,21 +1,24 @@
-import type { NamePeople } from '@yeoksul/engine';
+import type { NamePeople, Sex } from '@yeoksul/engine';
 import type { SoundElementVariant } from '@yeoksul/knowledge';
 import { useEffect, useRef, useState } from 'react';
 
 import { ReferenceSection } from '@/components/fortune/reference-section';
-import { candidatesOf, type CandidateView } from '@/features/naming/name-candidates';
+import { candidatesOf, whoOf, type CandidateView } from '@/features/naming/name-candidates';
 import type { HanjaChoice } from '@/features/naming/name-letters';
+import type { KeptName } from '@/features/naming/name-shortlist';
 import { nameReportOf, namingReferenceOf } from '@/features/naming/name-report';
 import { suggestionOf } from '@/features/naming/naming-view';
-import { orderTextOf } from '@/features/naming/people';
+import { NO_PARENT_NAMES, orderTextOf } from '@/features/naming/people';
 import { peopleReportOf, type PeopleReport } from '@/features/naming/people-report';
 import type { NameInput } from '@/features/naming/schema';
 import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { HanjaPicker } from './hanja-picker';
-import { NameCandidates, type CandidateFilter } from './name-candidates';
+import { KeepButton } from './keep-button';
+import { CANDIDATES_TITLE_ID, NameCandidates, type CandidateFilter } from './name-candidates';
 import { NamePlate } from './name-plate';
 import { NameReportView } from './name-reading';
+import { NameShortlist } from './name-shortlist';
 import { PeopleReading } from './people-reading';
 import { SoundSuggestions } from './sound-suggestions';
 
@@ -30,6 +33,8 @@ export interface NamingState {
 interface NameResultProps {
   readonly state: NamingState;
   readonly people: NamePeople;
+  /** 이름 주인의 성별. 사주를 넣지 않았으면 null */
+  readonly ownerSex: Sex | null;
   readonly method: SoundElementVariant;
   readonly onChange: (state: NamingState) => void;
 }
@@ -44,9 +49,16 @@ function pickedState(state: NamingState, { name, hanja }: CandidateView): Naming
   };
 }
 
-/** 이름 후보 칸: 성만 있어도 나온다 */
-function CandidateArea({ state, people, method, onChange }: NameResultProps) {
-  const [filter, setFilter] = useState<CandidateFilter>({ trait: 'sports', who: 'both' });
+/** 담아 둔 이름을 연 상태: 부모님은 그대로 둔다. 아직 읽은 이름이 없으면 부모님의 이름을 비운다 */
+export function openedState(state: NamingState | null, { entry, choice }: KeptName): NamingState {
+  const parents = state?.entry ?? NO_PARENT_NAMES;
+  return { entry: { ...parents, ...entry }, choice, turn: (state?.turn ?? 0) + 1 };
+}
+
+/** 이름 후보 칸: 성만 있어도 나온다. 누구의 이름인지는 고르기 전까지 이름 주인의 성별을 따른다 */
+function CandidateArea({ state, people, ownerSex, method, onChange }: NameResultProps) {
+  const [picked, setPicked] = useState<CandidateFilter | null>(null);
+  const filter = picked ?? { trait: 'all', who: whoOf(ownerSex) };
   const { surname } = state.entry;
   const surnameHanja = state.choice.slice(0, surname.length);
   const candidates = candidatesOf({ surname, surnameHanja, ...filter }, people, method);
@@ -54,10 +66,11 @@ function CandidateArea({ state, people, method, onChange }: NameResultProps) {
   return (
     <NameCandidates
       surname={surname}
+      surnameHanja={surnameHanja}
       filter={filter}
       orderText={orderTextOf(people, hasCarrier)}
       candidates={candidates}
-      onFilter={setFilter}
+      onFilter={setPicked}
       onPick={(candidate) => {
         onChange(pickedState(state, candidate));
       }}
@@ -83,6 +96,21 @@ function useFocusOnTurn(turn: number) {
   return ref;
 }
 
+/** 이름 판 아래: 이 이름을 담아 두거나 추천으로 간다 (T18.8) */
+function NameActions({ entry, choice }: Pick<NamingState, 'entry' | 'choice'>) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-5 gap-y-2" data-name-actions>
+      <KeepButton kept={{ entry, choice }} />
+      <a
+        href={`#${CANDIDATES_TITLE_ID}`}
+        className="py-2 text-primary underline underline-offset-4"
+      >
+        이름 추천으로
+      </a>
+    </div>
+  );
+}
+
 /** 이름 판, 한자, 종합 풀이. 이름을 읽거나 후보를 고르면 여기로 초점을 옮긴다 */
 function NameTop({ state, people, method, onChange }: NameResultProps) {
   const { entry, choice, turn } = state;
@@ -105,6 +133,7 @@ function NameTop({ state, people, method, onChange }: NameResultProps) {
         choice={choice}
         onChange={onChoice}
       />
+      {report !== null && <NameActions entry={entry} choice={choice} />}
       {report === null ? (
         <PeopleOnly report={peopleReport} />
       ) : (
@@ -114,9 +143,9 @@ function NameTop({ state, people, method, onChange }: NameResultProps) {
   );
 }
 
-/** 읽은 이름의 결과: 한자, 종합 풀이, 이름 후보, 어울리는 첫소리, 참고 */
+/** 읽은 이름의 결과: 한자, 종합 풀이, 이름 후보, 담아 둔 이름, 어울리는 첫소리, 참고 */
 export function NameResult(props: NameResultProps) {
-  const { state, people, method } = props;
+  const { state, people, method, onChange } = props;
   const mode = useViewModeStore((store) => store.mode);
   const report = nameReportOf(state.entry, state.choice, people, method);
   const suggestion = suggestionOf(state.entry, people.owner, method);
@@ -124,6 +153,13 @@ export function NameResult(props: NameResultProps) {
     <div className="space-y-9 md:space-y-14" data-name-result>
       <NameTop {...props} />
       <CandidateArea {...props} />
+      <NameShortlist
+        people={people}
+        method={method}
+        onOpen={(kept) => {
+          onChange(openedState(state, kept));
+        }}
+      />
       {suggestion !== null && <SoundSuggestions suggestion={suggestion} />}
       <ReferenceSection content={namingReferenceOf(report, people)} showIds={mode === 'expert'} />
     </div>

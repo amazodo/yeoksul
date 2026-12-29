@@ -26,6 +26,7 @@ import { referenceCardsOf, type ReferenceContent } from '@/features/fortune/refe
 import { webfontText } from '@/lib/hanja-forms';
 
 import { chosenHanjaOf, nameSubjectOf, type HanjaChoice, type HanjaOption } from './name-letters';
+import { namePointsOf, type NamePoints } from './name-points';
 import type { NameEntry } from './schema';
 
 const CARDS = listNamingCards();
@@ -45,8 +46,8 @@ const TONES = new Map(getNamingRows('name-tones').map((row) => [row.tone, row.te
 export const NAME_SUMMARIES: Readonly<Record<FortuneGrade, string>> = {
   great: '소리와 뜻, 기운이 두루 잘 맞는 이름이에요. 자신 있게 불러 주세요.',
   good: '고르게 잘 지은 이름이에요. 좋은 점이 더 또렷해요.',
-  even: '무난하고 부르기 편한 이름이에요. 한자를 바꿔 보면 더 좋은 짝을 찾을 수 있어요.',
-  bad: '한두 가지가 어긋나는 이름이에요. 이름이 나쁘다는 뜻은 아니고, 한자를 바꾸면 달라져요.',
+  even: '무난하고 부르기 편한 이름이에요.',
+  bad: '몇 가지가 어긋나는 이름이에요. 이름이 나쁘다는 뜻은 아니에요.',
   terrible:
     '작명법의 눈으로는 아쉬운 점이 많아요. 그래도 부르는 사람의 마음이 이름을 키운다고 믿어요.',
 };
@@ -86,6 +87,8 @@ export interface NameReport {
   readonly evaluation: NameEvaluation;
   /** '김건우 (金健宇)' */
   readonly title: string;
+  /** 점수가 왜 그런지: 좋은 점과 아쉬운 점 (T18.8) */
+  readonly points: NamePoints;
   readonly impression: string;
   readonly flows: readonly FlowView[];
   /** 소리가 부딪칠 때 해 볼 방법 */
@@ -197,6 +200,7 @@ export function nameReportOf(
   return {
     evaluation,
     ...hanjaViewOf(entry, choice),
+    points: namePointsOf(evaluation),
     impression: impressionOf(entry.givenName, sounds[entry.surname.length]),
     flows: flowsOf(sounds),
     flowTip: points.find((point) => point.remedy !== null)?.remedy ?? null,

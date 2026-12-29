@@ -12,7 +12,7 @@ import { FIVE_ELEMENTS, SOUND_ELEMENT_VARIANTS } from '@yeoksul/knowledge';
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
-import { candidatesOf } from './name-candidates';
+import { candidatesOf, whoOf } from './name-candidates';
 import {
   chosenHanjaOf,
   hanjaLabel,
@@ -20,8 +20,10 @@ import {
   initialChoiceOf,
   nameSubjectOf,
 } from './name-letters';
+import { POINT_SENTENCES, POINT_TIPS } from './name-points';
 import { HANJA_HINT, NAME_SUMMARIES, nameReportOf, namingReferenceOf } from './name-report';
 import { nameOwnerOf, NAMING_CAUTION, NO_SAJU_NOTE, suggestionOf } from './naming-view';
+import { namePeopleOf } from './people';
 import { nameFormSchema } from './schema';
 
 /** 1990-05-15 14:30 서울 종로 (대표 사례) */
@@ -139,6 +141,8 @@ describe('종합 풀이', () => {
         ...[NAMING_CAUTION, NO_SAJU_NOTE, HANJA_HINT, ...Object.values(NAME_SUMMARIES)],
         ...[report.impression, report.meaning ?? '', report.balance ?? ''],
         ...[basis ?? '', report.flowTip ?? '', ...notes.map((note) => note.text)],
+        ...[...Object.values(POINT_SENTENCES), ...Object.values(POINT_TIPS)],
+        ...[...report.points.goods, ...report.points.lacks].map((point) => point.text),
       ];
       for (const text of texts) expect(checkSentence(text), text).toEqual([]);
     }
@@ -163,6 +167,85 @@ describe('이름 후보', () => {
     );
     expect(listOf('김', '金', 'boy').map((item) => item.name)).not.toContain('지혜');
     expect(listOf('김', '金', 'girl').map((item) => item.name)).toContain('지혜');
+  });
+});
+
+describe('이름을 추천하는 규칙 (T18.8)', () => {
+  const queryOf = (surname: string, hanja: string) =>
+    ({ surname, surnameHanja: [hanja], trait: 'all', who: 'girl' }) as const;
+
+  it('이름 주인의 성별을 따라가고, 모르면 모두를 보인다', () => {
+    expect([whoOf('female'), whoOf('male'), whoOf(null)]).toEqual(['girl', 'boy', 'both']);
+  });
+
+  it('전체는 바람을 가리지 않고 모으고, 딸을 고르면 남자 이름이 없다', () => {
+    const names = candidatesOf(queryOf('김', '金'), NO_PEOPLE, 'haerye').map((item) => item.name);
+    expect(names.length).toBeGreaterThan(100);
+    expect(names).toContain('지혜');
+    expect(names).not.toContain('건우');
+  });
+
+  it('성과 첫 글자가 겹치는 이름은 권하지 않는다 (정정은)', () => {
+    for (const [surname, hanja] of [
+      ['정', '鄭'],
+      ['서', '徐'],
+      ['유', '柳'],
+      ['하', '河'],
+    ] as const) {
+      const names = candidatesOf(queryOf(surname, hanja), NO_PEOPLE, 'haerye');
+      expect(names.filter((item) => item.name.startsWith(surname))).toEqual([]);
+      expect(names.length).toBeGreaterThan(50);
+    }
+  });
+
+  it('부모와 똑같은 이름은 권하지 않는다', () => {
+    const query = { ...queryOf('김', '金'), who: 'both' } as const;
+    const parents = namePeopleOf(
+      { owner: null, father: null, mother: null },
+      { fatherName: '건우', motherName: '' },
+      'haerye',
+    );
+    const namesOf = (people: NamePeople) =>
+      candidatesOf(query, people, 'haerye').map((item) => item.name);
+    expect(namesOf(NO_PEOPLE)).toContain('건우');
+    expect(namesOf(parents)).not.toContain('건우');
+  });
+});
+
+describe('좋은 점과 아쉬운 점 (T18.8)', () => {
+  const owner = peopleWith(nameOwnerOf(sampleResult()));
+  const reportOf = (hanja: string) => {
+    const entry = { surname: '정', givenName: '서윤' };
+    const report = nameReportOf(entry, initialChoiceOf(entry, hanja), owner, 'haerye');
+    if (report === null) throw new Error(hanja);
+    return report;
+  };
+
+  it('같은 이름이라도 한자에 따라 점수가 다르면 말도 다르다', () => {
+    const reports = ['瑞潤', '書允', '瑞允', '序奫'].map(reportOf);
+    const scores = new Set(reports.map((report) => report.evaluation.result.score));
+    const texts = new Set(reports.map((report) => JSON.stringify(report.points)));
+    expect(scores.size).toBeGreaterThan(1);
+    expect(texts.size).toBeGreaterThanOrEqual(scores.size);
+  });
+
+  it('같은 갈래가 좋은 점과 아쉬운 점에 함께 나오면 서로 다른 글자 사이나 시기를 말한다', () => {
+    const candidates = candidatesOf(
+      { surname: '정', surnameHanja: ['鄭'], trait: 'all', who: 'both' },
+      owner,
+      'haerye',
+    );
+    for (const { name, points } of candidates) {
+      const lacks = new Map(points.lacks.map((point) => [point.part, point.text]));
+      for (const { part, text } of points.goods.filter((point) => lacks.has(point.part))) {
+        expect(['sound', 'numbers'], name).toContain(part);
+        const spots = text.match(/초년|청년|중년|말년|'[^']+'/gu) ?? [];
+        expect(spots.length, text).toBeGreaterThan(0);
+        expect(spots.filter((spot) => lacks.get(part)?.includes(spot))).toEqual([]);
+      }
+      expect(points.goods.length + points.lacks.length, name).toBeGreaterThan(0);
+      expect(points.tip === null, name).toBe(points.lacks.length === 0);
+    }
   });
 });
 

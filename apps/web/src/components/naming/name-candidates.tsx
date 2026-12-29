@@ -1,23 +1,37 @@
-import type { NameTrait, NameWho } from '@yeoksul/knowledge';
+import type { NameWho } from '@yeoksul/knowledge';
 import { useState } from 'react';
 
 import { ScreenSection } from '@/components/layout/screen-section';
 import { SettingChoices } from '@/components/saju/settings-choices';
 import { Button } from '@/components/ui/button';
 import { GRADE_LABELS } from '@/features/fortune/fortune-view';
-import { TRAIT_CHOICES, WHO_CHOICES, type CandidateView } from '@/features/naming/name-candidates';
+import {
+  TRAIT_CHOICES,
+  WHO_CHOICES,
+  type CandidateView,
+  type TraitChoice,
+} from '@/features/naming/name-candidates';
+import type { KeptName } from '@/features/naming/name-shortlist';
 
-/** 처음에 보이는 후보의 수 */
+import { KeepButton } from './keep-button';
+
+/** 처음에 보이는 후보의 수와 '더 보기'로 더하는 수. 바람 하나의 후보는 한 번에 다 보인다 */
 const FIRST_COUNT = 5;
+const MORE_COUNT = 30;
+
+/** 칸 제목의 id. 이름 판 아래의 '이름 추천으로'가 여기로 온다 */
+export const CANDIDATES_TITLE_ID = 'name-candidates-title';
 
 /** 고른 바람과 사람 */
 export interface CandidateFilter {
-  readonly trait: NameTrait;
+  readonly trait: TraitChoice;
   readonly who: NameWho;
 }
 
 interface PickProps {
   readonly surname: string;
+  /** 성의 한자 (담아 둘 때 함께 남긴다) */
+  readonly surnameHanja: readonly string[];
   readonly onPick: (candidate: CandidateView) => void;
 }
 
@@ -37,34 +51,59 @@ function CandidateTitle({ surname, candidate }: { surname: string; candidate: Ca
   );
 }
 
+/** 후보에 붙이는 좋은 점의 수 */
+const POINT_COUNT = 2;
+
+/** 이 이름의 좋은 점. 필요한 기운을 담았다는 말은 바로 위에 따로 있어 뺀다 */
+function goodPointsOf({ points, carries }: CandidateView): string {
+  return points.goods
+    .filter(({ part }) => carries === null || part !== 'need')
+    .slice(0, POINT_COUNT)
+    .map(({ text }) => text)
+    .join(' ');
+}
+
+/** 담아 둘 이름으로 */
+function keptOf({ surname, surnameHanja }: PickProps, { name, hanja }: CandidateView): KeptName {
+  return {
+    entry: { surname, givenName: name },
+    choice: [...surnameHanja, ...Array.from(hanja)],
+  };
+}
+
 /** 이름 후보 하나 */
-function CandidateItem({ surname, candidate, onPick }: PickProps & { candidate: CandidateView }) {
+function CandidateItem(props: PickProps & { candidate: CandidateView }) {
+  const { surname, candidate, onPick } = props;
   return (
     <li className="space-y-1.5 border-t py-5" data-candidate={candidate.name}>
       <CandidateTitle surname={surname} candidate={candidate} />
       <p>{candidate.wish}</p>
       {candidate.carries !== null && <p data-carries>{candidate.carries}</p>}
+      <p>{goodPointsOf(candidate)}</p>
       <p className="text-sm text-muted-foreground">{candidate.meaning}</p>
-      <Button
-        type="button"
-        variant="outline"
-        size="sm"
-        aria-label={`${surname}${candidate.name} 풀이 보기`}
-        onClick={() => {
-          onPick(candidate);
-        }}
-      >
-        풀이 보기
-      </Button>
+      <div className="flex flex-wrap gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          aria-label={`${surname}${candidate.name} 풀이 보기`}
+          onClick={() => {
+            onPick(candidate);
+          }}
+        >
+          풀이 보기
+        </Button>
+        <KeepButton kept={keptOf(props, candidate)} />
+      </div>
     </li>
   );
 }
 
-/** 후보 목록. 처음에는 다섯만 보인다 */
+/** 후보 목록. 처음에는 다섯만 보이고, 누를 때마다 더 보인다 */
 function CandidateList(props: PickProps & { candidates: readonly CandidateView[] }) {
   const { candidates, ...pick } = props;
-  const [isOpen, setIsOpen] = useState(false);
-  const shown = isOpen ? candidates : candidates.slice(0, FIRST_COUNT);
+  const [count, setCount] = useState(FIRST_COUNT);
+  const shown = candidates.slice(0, count);
   const hidden = candidates.length - shown.length;
   return (
     <>
@@ -82,10 +121,10 @@ function CandidateList(props: PickProps & { candidates: readonly CandidateView[]
           type="button"
           variant="outline"
           onClick={() => {
-            setIsOpen(true);
+            setCount(count + MORE_COUNT);
           }}
         >
-          {hidden}개 더 보기
+          {Math.min(hidden, MORE_COUNT)}개 더 보기
         </Button>
       )}
     </>
@@ -136,7 +175,7 @@ export function NameCandidates(
   const lead = TRAIT_CHOICES.find((item) => item.value === filter.trait)?.text ?? '';
   return (
     <ScreenSection
-      titleId="name-candidates-title"
+      titleId={CANDIDATES_TITLE_ID}
       title="바람을 담은 이름 추천"
       wide
       data-name-candidates={filter.trait}

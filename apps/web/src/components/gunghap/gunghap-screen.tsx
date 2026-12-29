@@ -57,37 +57,47 @@ function MethodNote() {
   );
 }
 
+/** 두 사람 사이를 부르는 한 줄 (T18.7) */
+function GunghapTitle({ headline }: { headline: string }) {
+  return (
+    <div className="space-y-2 md:space-y-4">
+      <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
+      <p
+        className="text-xl leading-snug font-semibold break-keep text-pretty md:text-3xl"
+        data-gunghap-line
+      >
+        {headline}
+      </p>
+    </div>
+  );
+}
+
+/** 풀이 칸으로 바로 가는 링크 (T18.7) */
+function ReadingLinks({ comparison }: { comparison: GunghapComparison }) {
+  const { sections } = gunghapReadingOf(comparison, 'easy');
+  return (
+    <ul className="flex flex-wrap gap-x-5" aria-label="풀이 바로가기">
+      {sections.map((section) => (
+        <li key={section.kind}>
+          <a
+            href={`#gunghap-${section.kind}-title`}
+            className="inline-block py-2 text-base text-band-foreground underline underline-offset-4"
+          >
+            {section.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** 화면 머리: 제목, 두 사람 사이를 부르는 한 줄과 해 볼 일, 풀이로 가는 링크 (T18.7) */
 function GunghapBand(props: { comparison: GunghapComparison; children: ReactNode }) {
   const { headline, tip } = gunghapLineOf(props.comparison);
-  const { sections } = gunghapReadingOf(props.comparison, 'easy');
   return (
-    <ScreenBand
-      title={
-        <div className="space-y-2 md:space-y-4">
-          <ScreenHeading>{GUNGHAP_TITLE}</ScreenHeading>
-          <p
-            className="text-xl leading-snug font-semibold break-keep text-pretty md:text-3xl"
-            data-gunghap-line
-          >
-            {headline}
-          </p>
-        </div>
-      }
-    >
+    <ScreenBand title={<GunghapTitle headline={headline} />}>
       <p className="text-base text-band-foreground">{tip}</p>
-      <ul className="flex flex-wrap gap-x-5" aria-label="풀이 바로가기">
-        {sections.map((section) => (
-          <li key={section.kind}>
-            <a
-              href={`#gunghap-${section.kind}-title`}
-              className="inline-block py-2 text-base text-band-foreground underline underline-offset-4"
-            >
-              {section.title}
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ReadingLinks comparison={props.comparison} />
       {props.children}
     </ScreenBand>
   );

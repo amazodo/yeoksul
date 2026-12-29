@@ -2,7 +2,7 @@
 
 import type { CalculationResult } from '@yeoksul/engine';
 import { DEFAULT_SOUND_ELEMENT_VARIANT, type SoundElementVariant } from '@yeoksul/knowledge';
-import { useState, type ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { flushSync } from 'react-dom';
 
 import { SoundPlate } from '@/components/home/service-plates';
@@ -14,15 +14,22 @@ import { BackToForm } from '@/components/saju/no-input';
 import { SettingChoices } from '@/components/saju/settings-choices';
 import { initialChoiceOf } from '@/features/naming/name-letters';
 import { NAMING_CAUTION, NO_SAJU_NOTE, SOUND_METHODS } from '@/features/naming/naming-view';
-import { namePeopleOf, type PersonResults, type PersonRole } from '@/features/naming/people';
+import {
+  namePeopleOf,
+  NO_PARENT_NAMES,
+  type PersonResults,
+  type PersonRole,
+} from '@/features/naming/people';
 import type { NameInput } from '@/features/naming/schema';
 import { NAMING_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
+import { useNameShortlistStore } from '@/stores/name-shortlist-store';
 import { useNamingPeople, type NamingPerson } from '@/stores/naming-people-store';
 import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { NameForm } from './name-form';
-import { NameResult, type NamingState } from './name-result';
+import { NameResult, openedState, type NamingState } from './name-result';
+import { NameShortlist } from './name-shortlist';
 import { personButtonId } from './people-fields';
 import { PersonForm } from './person-form';
 
@@ -46,8 +53,8 @@ function NamingHeader({ results }: { results: PersonResults }) {
     <ScreenBand title={<ScreenHeading>{NAMING_TITLE}</ScreenHeading>}>
       <p>{NAMING_CAUTION}</p>
       <p className="text-xs">
-        이름과 사주는 이 기기에서만 보고 서버로 보내지 않아요. 이름은 화면을 나가면 지워지고, 내
-        사주는 첫 화면에서 '이 기기에 기억하기'를 켰을 때만 남아요.
+        이름과 사주는 이 기기에서만 보고 서버로 보내지 않아요. 이름은 화면을 나가면 지워지고, 담아
+        둔 이름만 남아요. 내 사주는 첫 화면에서 '이 기기에 기억하기'를 켰을 때만 남아요.
       </p>
       {result === null ? (
         <p className="text-xs" data-no-saju>
@@ -80,32 +87,58 @@ function MethodPicker(props: {
   );
 }
 
+/** 이 기기에 담아 둔 이름을 화면이 열린 뒤에 읽는다 */
+function useKeptNames() {
+  useEffect(() => {
+    void useNameShortlistStore.persist.rehydrate();
+  }, []);
+}
+
+interface NamingResultProps {
+  readonly state: NamingState | null;
+  readonly method: SoundElementVariant;
+  readonly onChange: (state: NamingState) => void;
+}
+
+/** 읽은 이름의 결과. 아직 읽지 않았으면 전에 담아 둔 이름만 보인다 */
+function NamingResult({ state, method, onChange }: NamingResultProps) {
+  const results = usePersonResults();
+  const { owner } = useNamingPeople();
+  const people = namePeopleOf(results, state?.entry ?? NO_PARENT_NAMES, method);
+  if (state === null) {
+    return (
+      <NameShortlist
+        people={people}
+        method={method}
+        onOpen={(kept) => {
+          onChange(openedState(null, kept));
+        }}
+      />
+    );
+  }
+  const ownerSex = owner.record?.entry.input.sex ?? null;
+  return <NameResult {...{ state, people, ownerSex, method, onChange }} />;
+}
+
 /** 이름 입력과 결과. 넣은 사람의 사주와 이름만 함께 본다 */
 function NamingBody(props: { onEditPerson: (role: PersonRole) => void; back: ReactNode }) {
   const { onEditPerson, back } = props;
-  const results = usePersonResults();
   const [method, setMethod] = useState<SoundElementVariant>(DEFAULT_SOUND_ELEMENT_VARIANT);
   const [state, setState] = useState<NamingState | null>(null);
+  useKeptNames();
   const read = (entry: NameInput) => {
     setState({ entry, choice: initialChoiceOf(entry), turn: (state?.turn ?? 0) + 1 });
   };
   return (
     <>
-      <NamingHeader results={results} />
+      <NamingHeader results={usePersonResults()} />
       <BandStage>
         <NameForm entry={state?.entry ?? null} onSubmit={read} onEditPerson={onEditPerson}>
           <MethodPicker value={method} onChange={setMethod} />
         </NameForm>
       </BandStage>
       <ScreenBody>
-        {state !== null && (
-          <NameResult
-            state={state}
-            people={namePeopleOf(results, state.entry, method)}
-            method={method}
-            onChange={setState}
-          />
-        )}
+        <NamingResult state={state} method={method} onChange={setState} />
         {back}
       </ScreenBody>
     </>

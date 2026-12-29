@@ -62,6 +62,9 @@ export function HanjaPicker(props: {
       <h2 id="name-hanja-title" className={PAGE_TITLE_CLASS}>
         한자 (있으면)
       </h2>
+      <p className="text-sm text-muted-foreground">
+        목록의 글자는 모두 출생신고에 쓸 수 있는 인명용 한자예요.
+      </p>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {Array.from(name, (reading, index) => (
           <LetterSelect

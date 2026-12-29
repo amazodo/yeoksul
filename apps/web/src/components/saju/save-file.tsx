@@ -3,6 +3,7 @@
 import { useState } from 'react';
 
 import { ScreenSection } from '@/components/layout/screen-section';
+import { OpenedText } from '@/components/share/opened-text';
 import { Button } from '@/components/ui/button';
 import type { SajuTextSource } from '@/features/saju-file/saju-text-parts';
 import { sajuFileNameOf, sajuTextOf } from '@/features/saju-file/saju-text';
@@ -19,9 +20,6 @@ const DONE_TEXTS = {
   blocked: '복사가 막혀 있어 글을 아래에 펼쳤어요. 글 상자를 눌러 모두 선택한 뒤 복사하세요.',
 } as const;
 type Done = keyof typeof DONE_TEXTS;
-
-/** 펼친 글 상자의 줄 수 */
-const TEXT_ROWS = 8;
 
 /** 내려받기와 복사하기, 누른 뒤의 상태 */
 function useSave(source: SajuTextSource) {
@@ -43,18 +41,7 @@ function DoneNote({ done, source }: { done: Done | null; source: SajuTextSource 
       <p role="status" className="text-sm empty:hidden" data-save-done={done ?? undefined}>
         {done === null ? '' : DONE_TEXTS[done]}
       </p>
-      {done === 'blocked' && (
-        <textarea
-          readOnly
-          aria-label="풀이 글"
-          rows={TEXT_ROWS}
-          value={sajuTextOf(source)}
-          onClick={(event) => {
-            event.currentTarget.select();
-          }}
-          className="w-full rounded-md border bg-background p-3 text-base text-foreground"
-        />
-      )}
+      {done === 'blocked' && <OpenedText label="풀이 글" text={sajuTextOf(source)} />}
     </>
   );
 }

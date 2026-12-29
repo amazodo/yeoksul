@@ -88,7 +88,7 @@ test('공유 되는 기기: 공유 시트에 PNG 파일 하나, 제목만 있고
     .toEqual({
       names: ['kodosa-saju.png'],
       types: ['image/png'],
-      title: '코도사 사주 원국',
+      title: '코도사 사주 풀이',
       text: null,
       url: null,
     });

@@ -32,6 +32,8 @@ export type PersonResults = Readonly<Record<PersonRole, CalculationResult | null
 
 /** 성을 뺀 부모의 이름 */
 export type ParentNames = Pick<NameInput, 'fatherName' | 'motherName'>;
+/** 부모의 이름을 넣지 않았을 때 */
+export const NO_PARENT_NAMES: ParentNames = { fatherName: '', motherName: '' };
 
 /** 부모 한 사람. 사주도 이름도 없으면 빈 배열 */
 function parentOf(

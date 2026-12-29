@@ -123,6 +123,16 @@ function notesOf(result: CalculationResult): string[] {
   ];
 }
 
+/** 원국표의 네 기둥 */
+function columnsOf(result: CalculationResult): ShareColumn[] {
+  return chartColumns(result.pillars).map((column) => ({
+    label: column.label,
+    stem: glyphOf(column.stem),
+    branch: glyphOf(column.branch),
+    isDay: column.position === 'day',
+  }));
+}
+
 /** 계산 결과로 이미지 내용을 만든다 */
 export function shareCardOf(
   input: BirthInput,
@@ -130,12 +140,7 @@ export function shareCardOf(
   analysis: ChartAnalysis,
   options: ShareCardOptions,
 ): ShareCard {
-  const columns = chartColumns(result.pillars).map((column) => ({
-    label: column.label,
-    stem: glyphOf(column.stem),
-    branch: glyphOf(column.branch),
-    isDay: column.position === 'day',
-  }));
+  const columns = columnsOf(result);
   const elements = elementCounts(result.pillars);
   const total = elements.reduce((sum, item) => sum + item.count, 0);
   const applied = appliedSettings(result.options);
