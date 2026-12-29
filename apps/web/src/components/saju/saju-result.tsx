@@ -22,6 +22,7 @@ import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import type { RefinedTopics } from '@/features/refine/use-refined-topics';
+import { glanceRowsOf } from '@/features/saju/glance';
 import { describeInput } from '@/features/saju/input-summary';
 import { luckContextOf, type LuckContext } from '@/features/saju/luck-view';
 import { momentReadingsOf, type MomentReading } from '@/features/saju/moment-luck';
@@ -30,6 +31,7 @@ import {
   isSpreadSection,
   resultSectionLinksOf,
   resultSectionsOf,
+  topicLinksOf,
   type ResultSectionId,
 } from '@/features/saju/result-sections';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
@@ -45,6 +47,7 @@ import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChatSection } from './chat-section';
 import { ChartReading } from './chart-reading';
 import { ElementBars } from './element-bars';
+import { GlancePage } from './glance-page';
 import { InterpretationSection } from './interpretation-section';
 import { LuckSection } from './luck-section';
 import { BackToForm, NoInput } from './no-input';
@@ -147,15 +150,26 @@ function yongsinNode({ input, result, analysis, mode }: SectionContext): ReactNo
   return <YongsinSection {...{ result, analysis, mode, southern }} />;
 }
 
-/** 맨 위의 펼친 책: 원국표와 오행 분포 (T16.2) */
-function ChartSpread({ result, analysis, mode }: SectionContext) {
+/**
+ * 맨 위의 펼친 책 (T16.2). 쉬운 모드는 한눈에 보기와 원국표를 마주 놓고 오행을 그 아래에 걸친다 (T18.5).
+ * 전문가 모드는 원국표와 오행 분포
+ */
+function ChartSpread(context: SectionContext) {
+  const { result, analysis, mode } = context;
   const { pillars, options } = result;
+  const chart = <ChartSection result={result} analysis={analysis} mode={mode} />;
+  const elements = <ElementBars pillars={pillars} profileId={options.profileId} mode={mode} />;
   return (
     <BandStage>
-      <BookSpread
-        left={<ChartSection result={result} analysis={analysis} mode={mode} />}
-        right={<ElementBars pillars={pillars} profileId={options.profileId} mode={mode} />}
-      />
+      {mode === 'easy' ? (
+        <BookSpread
+          left={<GlancePage rows={glanceRowsOf(context)} />}
+          right={chart}
+          footer={elements}
+        />
+      ) : (
+        <BookSpread left={chart} right={elements} />
+      )}
     </BandStage>
   );
 }
@@ -164,11 +178,10 @@ function ChartSpread({ result, analysis, mode }: SectionContext) {
 function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
   const { input, result, analysis, mode, elapsedMs, timeline, luck, moments, shown } = context;
   const { pillars } = result;
-  const { currentYear } = timeline;
   if (isFirstLinked(id)) return <LinkedMenu />;
   switch (id) {
     case 'interpretation':
-      return <InterpretationSection {...{ shown, moments, luck, mode, currentYear }} />;
+      return <InterpretationSection {...{ shown, moments, luck, mode, timeline }} />;
     case 'yongsin':
       return yongsinNode(context);
     case 'luck':
@@ -239,19 +252,20 @@ function useSectionContext(props: ResultBodyProps): SectionContext {
 
 /**
  * 계산이 성공했을 때의 본문: 화면 머리, 칸 바로가기, 전문가 모드의 계산 설정, 경계 안내, 모드별 차례의 칸들 (T6.2).
- * 쉬운 모드는 원국표·오행 다음에 주제별 풀이, 전문가 모드는 강약·용신부터 (result-sections.ts)
+ * 쉬운 모드는 한눈에 보기와 원국표·오행 다음에 주제별 풀이, 전문가 모드는 강약·용신부터 (result-sections.ts)
  */
 function ResultBody(props: ResultBodyProps) {
   const { input, result, mode, chatEnabled } = props;
   const context = useSectionContext(props);
   const available = { luck: context.timeline.view !== null, chat: chatEnabled };
   const sections = resultSectionsOf(mode, available);
+  const topics = mode === 'easy' ? topicLinksOf(context.timeline) : undefined;
   return (
     <>
       <ResultBand input={input} result={result} mode={mode}>
         <SaveAtTop source={textSourceOf(context)} />
       </ResultBand>
-      <ResultNav links={resultSectionLinksOf(sections)} />
+      <ResultNav links={resultSectionLinksOf(sections, topics)} />
       <ChartSpread {...context} />
       <ScreenBody>
         {props.settings}

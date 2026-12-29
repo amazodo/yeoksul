@@ -15,7 +15,7 @@ import { SERVICE_DESCRIPTION, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
 
 import './globals.css';
 
-/** 문서 제목·메타 정보 (Q9 서비스 이름). 화면마다 제목은 '사주 원국 — 코도사'처럼 붙는다 */
+/** 문서 제목·메타 정보 (Q9 서비스 이름). 화면마다 제목은 '사주 풀이 — 코도사'처럼 붙는다 */
 export const metadata: Metadata = {
   title: { default: `${SERVICE_NAME} — ${SERVICE_TAGLINE}`, template: `%s — ${SERVICE_NAME}` },
   description: SERVICE_DESCRIPTION,

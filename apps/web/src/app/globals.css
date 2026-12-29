@@ -140,4 +140,11 @@
   main :is(h2, h3)[id] {
     scroll-margin-top: 7rem;
   }
+
+  /* 넓은 화면은 바로가기가 두 줄이다 (T18.5) */
+  @media (width >= 64rem) {
+    main :is(h2, h3)[id] {
+      scroll-margin-top: 9.25rem;
+    }
+  }
 }

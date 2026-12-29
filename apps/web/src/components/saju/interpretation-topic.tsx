@@ -194,19 +194,21 @@ function TopicBody(props: {
 }
 
 /**
- * 주제 하나. 운 문단의 제목은 지금 연도면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2).
- * 궁합 화면은 같은 주제를 두 사람 것으로 나란히 두므로 제목과 id를 넘긴다 (named, T10.5)
+ * 주제 하나. 운 문단의 제목은 '올해'라고 부를 해면 '올해 운 (2026년)', 다른 해면 '2027년 운' (T6.2, saju-year.ts).
+ * 같은 주제가 둘 나오면 제목과 id를 넘긴다 (named): 궁합의 두 사람(T10.5), 고른 해와 다음 해(T18.5)
  */
 export function InterpretationTopic(props: {
   topic: DisplayTopic;
   base: TopicBase | null;
   mode: ViewMode;
-  currentYear: number | null;
-  named?: { readonly id: string; readonly heading: string };
+  thisYear: number | null;
+  /** 제목 아래의 안내 (언제부터, 언제까지의 운인지) */
+  note?: string | null;
+  named?: { readonly id: string; readonly heading: string } | undefined;
 }) {
-  const { topic, base, currentYear, named } = props;
+  const { topic, base, thisYear, note = null, named } = props;
   const headingId = named?.id ?? `interpretation-${topic.topic}`;
-  const label = named?.heading ?? topicLabelOf(topic, currentYear);
+  const label = named?.heading ?? topicLabelOf(topic, thisYear);
   return (
     <article
       aria-labelledby={headingId}
@@ -217,10 +219,11 @@ export function InterpretationTopic(props: {
       data-empty={base === null && topic.sentences.length === 0 ? '' : undefined}
     >
       <h3 id={headingId} className="text-lg font-semibold">
-        {named?.heading ?? topicHeadingOf(topic, currentYear)}
+        {named?.heading ?? topicHeadingOf(topic, thisYear)}
       </h3>
+      {note !== null && <p className="text-sm text-muted-foreground">{note}</p>}
       <TopicBody topic={topic} base={base} mode={readingModeOf(props.mode)} label={label} />
-      {topic.topic === 'year' && <YearHint />}
+      {topic.topic === 'year' && named === undefined && <YearHint />}
     </article>
   );
 }

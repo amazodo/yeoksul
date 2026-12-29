@@ -1,8 +1,8 @@
 import { z } from 'zod';
 
-import { FIVE_ELEMENTS, STRENGTH_LEVELS, TEN_GODS } from '../constants';
+import { FIVE_ELEMENTS, STEMS, STRENGTH_LEVELS, TEN_GODS } from '../constants';
 import { defineRowSchema } from '../table';
-import { HEALTH_PATTERNS, WEALTH_AMOUNTS } from '../topic-facts';
+import { HEALTH_PATTERNS, SELF_POWERS, WEALTH_AMOUNTS } from '../topic-facts';
 
 /** 기본 풀이 한 묶음: 한마디, 모습, 조심할 점, 해 볼 일 */
 const BASE_TEXTS = {
@@ -34,5 +34,17 @@ export const topicHealthRowSchema = defineRowSchema({
 /** 비어 있는 오행의 한 문장 (topic-health-missing, T17.5) */
 export const topicHealthMissingRowSchema = defineRowSchema({
   element: z.enum(FIVE_ELEMENTS),
+  text: z.string().min(1),
+});
+
+/** 태어난 날의 글자를 빗댄 한마디 (topic-self-stems, T18.5) */
+export const topicSelfStemRowSchema = defineRowSchema({
+  stem: z.enum(STEMS),
+  headline: z.string().min(1),
+});
+
+/** 내 힘이 잘 쓰이는 때 (topic-self-powers, T18.5) */
+export const topicSelfPowerRowSchema = defineRowSchema({
+  power: z.enum(SELF_POWERS),
   text: z.string().min(1),
 });

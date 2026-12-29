@@ -600,9 +600,10 @@ async function refineDisabled(page: Page) {
   );
 }
 
-test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제, 낱말 풀이는 접혀 있고 근거 표기는 없음, 360px 넘침 없음 (T5.8, T17.1)', async ({
+test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제, 12월에는 다음 해의 운, 낱말 풀이는 접혀 있고 근거 표기는 없음, 360px 넘침 없음 (T5.8, T17.1)', async ({
   page,
 }) => {
+  await page.clock.setFixedTime(LUCK_NOW);
   await refineDisabled(page);
   await openResult(page);
   const section = page.getByRole('region', { name: '주제별 풀이' });
@@ -615,7 +616,8 @@ test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제
     '재물',
     '관계',
     '건강 관리',
-    /^올해 운 \(\d{4}년\)$/,
+    '올해 운 (2026년)',
+    '2027년 운',
   ]);
   const first = section.locator('article[data-topic]').first();
   // 문단에 나온 낱말의 풀이는 접어 두고, 펼치면 용어집 풀이가 보인다 (T8.5 RV-027)
@@ -627,7 +629,7 @@ test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제
   // 재물·관계·건강 관리·올해 운에는 어느 사주에나 기본 풀이와 해 볼 일이 있어 빈 주제가 없다 (T17.5)
   await expect(section.locator('article[data-empty]')).toHaveCount(0);
   for (const topic of ['wealth', 'relationship', 'health', 'year']) {
-    const article = section.locator(`article[data-topic="${topic}"]`);
+    const article = section.locator(`article[data-topic="${topic}"]`).first();
     await expect(article.locator('[data-headline]')).not.toBeEmpty();
     await expect(article).toContainText('해 볼 일');
   }

@@ -18,6 +18,10 @@ export type LuckSplit = (typeof LUCK_SPLITS)[number];
 export const LUCK_PAIR_SPANS = ['decade', 'year'] as const;
 export type LuckPairSpan = (typeof LUCK_PAIR_SPANS)[number];
 
+/** 10년 운의 앞쪽 다섯 해를 지날 때 뒤쪽이 어떤지. 이미 뒤쪽이면 last (T18.5) */
+export const LUCK_NEXTS = [...LUCK_TONES, 'last'] as const;
+export type LuckNext = (typeof LUCK_NEXTS)[number];
+
 /** 운의 지지가 원국의 지지와 만나는 모습: 합 / 충 / 형·파·해 */
 export const LUCK_MEETINGS = ['join', 'clash', 'friction'] as const;
 export type LuckMeetingKind = (typeof LUCK_MEETINGS)[number];

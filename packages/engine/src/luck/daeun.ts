@@ -32,6 +32,8 @@ export const DAEUN_SOURCE_IDS = ['DV-D29'] as const;
 /** 대운표의 대운 수와 한 대운의 길이 (년) */
 export const DAEUN_COUNT = 10;
 export const DAEUN_SPAN_YEARS = 10;
+/** 대운의 앞쪽(천간)과 뒤쪽(지지)의 길이 (년). 요즘 널리 쓰는 나눔이다 (T18.5) */
+export const DAEUN_HALF_YEARS = 5;
 
 /** 三日為一年: 3일(4,320분) = 1년 */
 const MINUTES_PER_YEAR = 4320;
@@ -222,6 +224,26 @@ export function daeunPillarsOf(
       handover,
     };
   });
+}
+
+/** 한 대운의 앞쪽 다섯 해인지 뒤쪽 다섯 해인지와, 그 다섯 해가 끝나는 순간 */
+export interface DaeunHalf {
+  readonly half: 'front' | 'back';
+  readonly until: UtcInstant;
+}
+
+/** 순간이 그 대운의 앞쪽과 뒤쪽 가운데 어디에 드는지 (T18.5). 끝은 출생 현지 달력으로 센다 */
+export function daeunHalfAt(
+  { offsetSeconds }: Pick<DaeunStart, 'offsetSeconds'>,
+  { handover }: Pick<DaeunPillar, 'handover'>,
+  instant: UtcInstant,
+): DaeunHalf {
+  const after = (years: number) =>
+    addLocalSpan(handover, offsetSeconds, { years, months: 0, days: 0, hours: 0 });
+  const middle = after(DAEUN_HALF_YEARS);
+  return instant.epochMilliseconds < middle.epochMilliseconds
+    ? { half: 'front', until: middle }
+    : { half: 'back', until: after(DAEUN_SPAN_YEARS) };
 }
 
 /** 출생 순간의 대운. 연주·월주는 그 순간의 절입으로 다시 정한다 */

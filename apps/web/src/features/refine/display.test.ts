@@ -11,7 +11,7 @@ import {
   refineRequestOf,
   type RefineResponse,
 } from './contract';
-import { displayTopicsOf, withPickedYear } from './display';
+import { displayTopicsOf, withNextYear, withoutThisYear, withPickedYear } from './display';
 
 /** 규칙 원문 문장 */
 function sentence(
@@ -166,6 +166,23 @@ describe('고른 해의 운 문단 (T6.2)', () => {
     expect(picked[2]?.sentences.map((s) => s.text)).toEqual([
       '그해에는 배움이 늘어요.',
       '그해 안에 10년 운이 바뀌어요.',
+    ]);
+  });
+
+  it('다음 해의 운은 맨 뒤에 규칙 원문으로 붙고, 다듬은 글은 그대로다 (T18.5)', () => {
+    const shown = displayTopicsOf(TOPICS, { ok: true, topics: REFINED });
+    const next = withNextYear(shown, PICKED);
+    expect(next.slice(0, -1)).toEqual(shown);
+    expect(next.at(-1)).toMatchObject({ topic: 'year', year: 2027, source: 'rule' });
+    expect(next.at(-1)?.sentences.map((s) => s.text)).toEqual(['그해는 배움이 늘어요.']);
+  });
+
+  it("새해 첫날부터 입춘까지는 다듬은 글의 '올해'도 '그해'로 바꾼다 (T18.5)", () => {
+    const shown = displayTopicsOf(TOPICS, { ok: true, topics: REFINED });
+    const renamed = withoutThisYear(shown);
+    expect(renamed.slice(0, 2)).toEqual(shown.slice(0, 2));
+    expect(renamed[2]?.sentences.map((s) => s.text)).toEqual([
+      '그해에는 일이 많아 쉬어 가는 것도 좋아요.',
     ]);
   });
 

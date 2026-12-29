@@ -4,11 +4,12 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import { resultSectionLinksOf, resultSectionsOf } from './result-sections';
+import { resultSectionLinksOf, resultSectionsOf, topicLinksOf } from './result-sections';
 
 describe('결과 화면 칸 차례', () => {
-  it('쉬운 모드: 원국표·오행 다음 주제별 풀이, 용어 뜻(원국 풀이)은 운의 흐름 뒤', () => {
+  it('쉬운 모드: 한눈에 보기, 원국표·오행 다음 주제별 풀이, 용어 뜻(원국 풀이)은 운의 흐름 뒤', () => {
     expect(resultSectionsOf('easy', { luck: true, chat: true })).toEqual([
+      'glance',
       'chart',
       'elements',
       'interpretation',
@@ -71,5 +72,37 @@ describe('결과 화면 칸 차례', () => {
       '내려받기',
     ]);
     expect(new Set(links.map((link) => link.anchor)).size).toBe(links.length);
+  });
+
+  it("쉬운 모드의 바로가기는 '주제별 풀이' 자리에 주제 이름을 두고, 12월에는 다음 해까지 (T18.5)", () => {
+    const topics = topicLinksOf({ year: 2026, thisYear: 2026, nextYear: 2027 });
+    const sections = resultSectionsOf('easy', { luck: true, chat: false });
+    const links = resultSectionLinksOf(sections, topics);
+    expect(links.slice(0, 13).map((link) => link.label)).toEqual([
+      '한눈에',
+      '원국표',
+      '오행',
+      '오늘',
+      '이번 달',
+      '성격',
+      '직업',
+      '재물',
+      '관계',
+      '건강',
+      '올해',
+      '2027년',
+      '강약·용신',
+    ]);
+    expect(new Set(links.map((link) => link.anchor)).size).toBe(links.length);
+  });
+
+  it('고른 해가 다음 해면 한 번만, 새해 첫날부터 입춘까지는 연도로 부르고, 대운을 못 구하면 해가 없다', () => {
+    const yearsOf = (years: Parameters<typeof topicLinksOf>[0]) =>
+      topicLinksOf(years)
+        .slice(7)
+        .map((link) => link.label);
+    expect(yearsOf({ year: 2027, thisYear: 2026, nextYear: 2027 })).toEqual(['2027년']);
+    expect(yearsOf({ year: 2026, thisYear: null, nextYear: 2027 })).toEqual(['2026년', '2027년']);
+    expect(yearsOf({ year: null, thisYear: null, nextYear: null })).toEqual([]);
   });
 });

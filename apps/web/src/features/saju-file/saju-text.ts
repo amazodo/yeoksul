@@ -12,6 +12,7 @@ import { koreaDayNumberOf } from '../daypick/use-korea-today';
 import {
   chartSection,
   daeunSection,
+  glanceSection,
   momentSections,
   seunSection,
   termSections,
@@ -68,6 +69,7 @@ export function sajuTextOf(source: SajuTextSource): string {
   const sections: TextSection[] = [
     GUIDE_SECTION,
     REQUEST_SECTION,
+    glanceSection(source),
     chartSection(source),
     ...momentSections(source),
     ...topicSections(source),

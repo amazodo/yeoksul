@@ -168,7 +168,7 @@ async function resultReports(page: Page): Promise<Record<'easy' | 'expert', Cont
   await page.goto('/');
   await fillBirth(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await openAllDetails(page);
   const easy = await contrastReport(page);
   await switchMode(page, '전문가 모드');
@@ -261,7 +261,7 @@ test('키보드만으로 입력 → 결과 → 모드 전환 (NFR-WEB-06, T6.5)'
   await expect(page.getByRole('combobox', { name: '출생지' })).toHaveValue(SAMPLE_ENTRY.placeLabel);
   await tabTo(page, page.getByRole('button', { name: '사주 보기' }));
   await page.keyboard.press('Enter');
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await tabTo(page, page.getByRole('button', { name: '전문가 모드' }));
   await page.keyboard.press('Enter');
   await expect(page.getByRole('button', { name: '전문가 모드' })).toHaveAttribute(
@@ -340,7 +340,7 @@ test('화면 낭독기 구조: 제목 차례·표 이름·입력 칸 이름·랜
   const form = await structureProblems(page);
   await fillBirth(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   const easy = await structureProblems(page);
   await switchMode(page, '전문가 모드');
   const expert = await structureProblems(page);
@@ -358,7 +358,7 @@ test('글자 200%·320px 화면에서 가로 넘침 없음 (WCAG 1.4.4·1.4.10)'
   const narrowForm = await overflows(page);
   await fillBirth(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   const narrowResult = await overflows(page);
   // 데스크톱 1280px에서 200% 확대한 것과 같은 640px 화면에 글자 기본 크기 200%
   await page.setViewportSize({ width: 640, height: 800 });
@@ -396,7 +396,7 @@ test('이 기기에 기억하기: 대비·구조·320px 넘침 위반 0건 (켬,
   await page.getByLabel('이 기기에 기억하기').check();
   const wanted = await problemsOf(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await page.goto('/');
   const clear = page.getByRole('button', { name: '기억한 내용 지우기' });
   await expect(clear).toBeVisible();

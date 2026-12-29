@@ -1,8 +1,16 @@
-/** 재물·관계·건강 관리의 기본 풀이 표 (T17.5): 빠진 짝, 용어, 금지 표현, 장기와 병 */
+/** 재물·관계·건강 관리의 기본 풀이 표 (T17.5)와 한눈에 보기의 '나는' (T18.5): 빠진 짝, 용어, 금지 표현, 장기와 병 */
 import { describe, expect, it } from 'vitest';
 
 import { checkSentence } from './expression';
-import { FIVE_ELEMENTS, HEALTH_PATTERNS, STRENGTH_LEVELS, TEN_GODS, WEALTH_AMOUNTS } from './index';
+import {
+  FIVE_ELEMENTS,
+  HEALTH_PATTERNS,
+  SELF_POWERS,
+  STEMS,
+  STRENGTH_LEVELS,
+  TEN_GODS,
+  WEALTH_AMOUNTS,
+} from './index';
 import { getTopicRows } from './topics';
 
 /** 기본 풀이 한 묶음의 글 */
@@ -28,10 +36,23 @@ describe('주제의 기본 풀이 표 (T17.5)', () => {
     ]);
   });
 
+  it('한눈에 보기: 태어난 날의 글자 열과 내 힘 넷이 빠짐없이 하나씩 있고, 한마디는 사람으로 끝난다', () => {
+    const stems = getTopicRows('topic-self-stems');
+    expect(stems.map((row) => row.stem)).toEqual([...STEMS]);
+    expect(stems.filter((row) => !row.headline.endsWith(' 사람'))).toEqual([]);
+    expect(
+      getTopicRows('topic-self-powers')
+        .map((row) => row.power)
+        .sort(),
+    ).toEqual([...SELF_POWERS].sort());
+  });
+
   it('말에 한자·사주 용어·금지 표현이 없고, 같은 말이 되풀이되지 않는다', () => {
     const texts = [
       ...BASE_ROWS.flatMap((row) => [row.headline, row.text, row.caution, row.tip]),
       ...getTopicRows('topic-health-missing').map((row) => row.text),
+      ...getTopicRows('topic-self-stems').map((row) => row.headline),
+      ...getTopicRows('topic-self-powers').map((row) => row.text),
     ];
     for (const text of texts) {
       expect(text).not.toMatch(/[\u4e00-\u9fff]/u);

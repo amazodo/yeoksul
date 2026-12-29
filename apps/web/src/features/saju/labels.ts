@@ -3,6 +3,7 @@ import {
   getTableRows,
   type FiveElement,
   type JasiRule,
+  type Stem,
   type TrueSolarTimeMode,
   type YinYang,
 } from '@yeoksul/knowledge';
@@ -68,6 +69,11 @@ const GANJI_NAMES: ReadonlyMap<string, string> = new Map([
   ...getTableRows('heavenly-stems').map((row) => [row.stem, row.korean] as const),
   ...getTableRows('earthly-branches').map((row) => [row.branch, row.korean] as const),
 ]);
+
+/** 천간 한 글자의 한글 이름 (예: 경) */
+export function stemKorean(stem: Stem): string {
+  return GANJI_NAMES.get(stem) ?? '';
+}
 
 /** 간지의 한글 이름 (예: 경진) */
 export function ganjiKorean({ stem, branch }: Ganji): string {

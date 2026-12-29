@@ -4,7 +4,7 @@
 import type { BirthInput, CalculationResult } from '@yeoksul/engine';
 import { useMemo } from 'react';
 
-import { withPickedYear } from '@/features/refine/display';
+import { withNextYear, withoutThisYear, withPickedYear } from '@/features/refine/display';
 import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
 import { readingModeOf } from '@/lib/feature-flags';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
@@ -21,25 +21,37 @@ interface TopicSource {
   readonly timeline: LuckTimeline;
 }
 
+/** 지금 연도가 아닌 한 해의 문단 (규칙 원문). 볼 해가 없으면 null */
+function useYearTopics(
+  { input, result, mode, timeline: { now } }: TopicSource,
+  year: number | null,
+) {
+  const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
+  const reading = readingModeOf(mode);
+  return useMemo(
+    () => (year === null ? null : interpretationOf(input, result, now, reading, year, spouseStar)),
+    [input, result, now, reading, year, spouseStar],
+  );
+}
+
 /**
  * 화면에 보일 문단. AI 다듬기는 지금 연도의 문단으로 한 번만 부르고,
- * 다른 해를 고르면 운 문단만 그해 규칙 원문으로 바꾼다 (요청 수 제한·비용, FR-INT-05)
+ * 다른 해를 고르면 운 문단만 그해 규칙 원문으로 바꾼다 (요청 수 제한·비용, FR-INT-05).
+ * 12월부터 입춘까지는 다음 해의 운을 뒤에 붙인다. 고른 해가 다음 해면 되풀이하지 않는다 (T18.5)
  */
-export function useShownTopics({ input, result, mode, timeline }: TopicSource): RefinedTopics {
-  const { now, currentYear, year } = timeline;
+export function useShownTopics(source: TopicSource): RefinedTopics {
+  const { input, result, mode, timeline } = source;
+  const { now, currentYear, thisYear, nextYear, year } = timeline;
   const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
   const reading = readingModeOf(mode);
   const base = useMemo(
     () => interpretationOf(input, result, now, reading, currentYear ?? undefined, spouseStar),
     [input, result, now, reading, currentYear, spouseStar],
   );
-  const picked = useMemo(
-    () =>
-      year === null || year === currentYear
-        ? null
-        : interpretationOf(input, result, now, reading, year, spouseStar),
-    [input, result, now, reading, currentYear, year, spouseStar],
-  );
+  const picked = useYearTopics(source, year === currentYear ? null : year);
+  const next = useYearTopics(source, nextYear === year ? null : nextYear);
   const refined = useRefinedTopics(base, mode === 'easy');
-  return picked === null ? refined : { ...refined, topics: withPickedYear(refined.topics, picked) };
+  const called = thisYear === null ? withoutThisYear(refined.topics) : refined.topics;
+  const shown = picked === null ? called : withPickedYear(called, picked);
+  return { ...refined, topics: next === null ? shown : withNextYear(shown, next) };
 }

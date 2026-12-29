@@ -4,6 +4,7 @@ import { TEN_GOD_GROUPS, TEN_GODS, TWELVE_STAGES } from '../constants';
 import {
   LUCK_AREAS,
   LUCK_MEETINGS,
+  LUCK_NEXTS,
   LUCK_PAIR_SPANS,
   LUCK_PLACES,
   LUCK_SPANS,
@@ -41,6 +42,14 @@ export const luckPairRowSchema = defineRowSchema({
   front: z.enum(LUCK_TONES),
   back: z.enum(LUCK_TONES),
   span: z.enum(LUCK_PAIR_SPANS),
+  text: z.string().min(1),
+});
+
+/** 10년 운에서 지금 지나는 다섯 해의 한마디 (luck-now, T18.5) */
+export const luckNowRowSchema = defineRowSchema({
+  now: z.enum(LUCK_TONES),
+  next: z.enum(LUCK_NEXTS),
+  headline: z.string().min(1),
   text: z.string().min(1),
 });
 

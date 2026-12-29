@@ -111,7 +111,7 @@ export async function openResult(page: Page, entry: BirthEntry = SAMPLE_ENTRY) {
   await waitForHydration(page);
   await fillBirth(page, entry);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 }
 
 /** 궁합 상대: 1988-03-12 09:10 남 부산 해운대구 (T10.5). 내 입력과 겹치는 글이 없어 새면 드러난다 */

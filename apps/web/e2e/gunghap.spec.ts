@@ -137,12 +137,12 @@ test('빈칸으로 누르면 까닭이 보이고, 상대를 고치거나 내 사
   await page.getByRole('button', { name: '고치지 않고 돌아가기' }).click();
   expect(await partyGlyphs(page, '상대')).toContain('丙');
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   // 다시 열면 넣어 둔 상대의 결과가 바로 나온다. 뒤로 가기도 된다
   await page.getByRole('button', { name: '궁합 보기' }).click();
   await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
   await page.goBack();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });
 
 test('궁합 이미지: 서버 요청 없이 만들어 저장하고, 생년월일시는 내 것과 상대 것을 따로 고른다 (T10.6)', async ({

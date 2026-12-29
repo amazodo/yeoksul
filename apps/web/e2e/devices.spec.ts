@@ -83,7 +83,7 @@ test('휴대폰 기기 프로필: 입력 → 원국표 → 풀이, 가로 넘침
   expect(await smallestInputFontPx(page)).toBeGreaterThanOrEqual(IOS_NO_ZOOM_FONT_PX);
   await fillBirth(page, SAMPLE_ENTRY);
   await page.getByRole('button', { name: '사주 보기' }).tap();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
   expect(await hanjaFontLoaded(page)).toBe(true);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);

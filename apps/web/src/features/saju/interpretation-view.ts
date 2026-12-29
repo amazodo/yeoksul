@@ -50,16 +50,16 @@ export function evidenceCardsOf(
 /** 화면 문단의 머리 (주제·제목·연도) */
 type TopicHead = Pick<TopicInterpretation, 'topic' | 'title' | 'year'>;
 
-/** 주제 이름: 운 문단은 지금 연도면 '올해 운', 다른 해면 '2027년 운' */
-export function topicLabelOf(topic: TopicHead, currentYear: number | null): string {
-  if (topic.year === null || topic.year === currentYear) return topic.title;
+/** 주제 이름: 운 문단은 '올해'라고 부를 해면 '올해 운', 다른 해면 '2027년 운' (saju-year.ts) */
+export function topicLabelOf(topic: TopicHead, thisYear: number | null): string {
+  if (topic.year === null || topic.year === thisYear) return topic.title;
   return `${String(topic.year)}년 운`;
 }
 
 /** 주제 제목: 올해 운은 연도를 붙인다 ('올해 운 (2026년)') */
-export function topicHeadingOf(topic: TopicHead, currentYear: number | null): string {
-  const label = topicLabelOf(topic, currentYear);
-  return topic.year === currentYear && topic.year !== null
+export function topicHeadingOf(topic: TopicHead, thisYear: number | null): string {
+  const label = topicLabelOf(topic, thisYear);
+  return topic.year === thisYear && topic.year !== null
     ? `${label} (${String(topic.year)}년)`
     : label;
 }

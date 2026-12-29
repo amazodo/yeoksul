@@ -68,7 +68,7 @@ function rowOf<T>(rows: readonly T[], matches: (row: T) => boolean): T {
 }
 
 /** 'N월 N일' */
-function dateLabel({ month, day }: CalendarDate): string {
+export function dateLabel({ month, day }: CalendarDate): string {
   return `${String(month)}월 ${String(day)}일`;
 }
 

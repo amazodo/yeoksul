@@ -35,6 +35,8 @@ function sourceOf(input: BirthInput): SajuTextSource {
     view,
     range,
     currentYear: 2026,
+    thisYear: 2026,
+    nextYear: 2027,
     year: 2026,
     selectYear: () => undefined,
   };
@@ -52,6 +54,7 @@ describe('내려받는 사주 풀이 글', () => {
     expect(titles).toEqual([
       '이 파일을 쓰는 법',
       'AI에게 주는 부탁',
+      '한눈에 보기',
       '여덟 글자',
       expect.stringMatching(/^오늘의 운 \(12월 29일 화요일, 丁丑 정축일\)$/),
       expect.stringMatching(/^이번 달의 운 \(12월 7일부터/),

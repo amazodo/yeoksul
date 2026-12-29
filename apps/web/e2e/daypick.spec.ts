@@ -93,7 +93,7 @@ test('내 사주를 본 뒤에도 열리고, 돌아가면 내 사주가 그대�
   await page.getByRole('button', { name: '날 고르기 보기' }).click();
   await expect(page.getByRole('heading', { name: '날 고르기', level: 1 })).toBeVisible();
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });
 
 test('달력: 지난 날은 못 누르고, 권하는 날과 오늘이 표시되며, 누르면 접힌 날의 풀이도 펴서 보여 준다 (T16.4)', async ({

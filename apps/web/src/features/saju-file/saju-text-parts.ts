@@ -15,6 +15,7 @@ import {
 import type { DisplayTopic } from '../refine/display';
 import { elementCounts } from '../saju/chart';
 import { branchDetailRows, stemDetailRows } from '../saju/chart-details';
+import { glanceRowsOf } from '../saju/glance';
 import { glossaryEntry } from '../saju/glossary';
 import { emptyTopicNote, topicHeadingOf, topicLabelOf } from '../saju/interpretation-view';
 import { ganjiKorean, PILLAR_LABELS } from '../saju/labels';
@@ -109,6 +110,16 @@ function baseLines(item: LuckTexts, between: readonly string[] = []): string[] {
   ];
 }
 
+/** 한눈에 보기 세 줄. 언제까지인지(교운 날짜)는 태어난 때를 짐작하게 하므로 적지 않는다 */
+export function glanceSection(source: SajuTextSource): TextSection {
+  return {
+    title: '한눈에 보기',
+    lines: glanceRowsOf(source).map(
+      ({ label, headline, text }) => `${label}: ${headline}. ${text}`,
+    ),
+  };
+}
+
 /** 오늘의 운과 이번 달의 운 */
 export function momentSections({ moments }: SajuTextSource): TextSection[] {
   return moments.map((item) => ({
@@ -123,15 +134,13 @@ function topicLines(source: SajuTextSource, topic: DisplayTopic): string[] {
   const cards = topic.sentences.map((item) => item.text).join(' ');
   const lines = cards === '' ? [] : [cards];
   if (base !== null) return baseLines(base, lines);
-  return lines.length > 0
-    ? lines
-    : [emptyTopicNote(topicLabelOf(topic, source.timeline.currentYear))];
+  return lines.length > 0 ? lines : [emptyTopicNote(topicLabelOf(topic, source.timeline.thisYear))];
 }
 
 /** 주제별 풀이 */
 export function topicSections(source: SajuTextSource): TextSection[] {
   return source.topics.map((topic) => ({
-    title: topicHeadingOf(topic, source.timeline.currentYear),
+    title: topicHeadingOf(topic, source.timeline.thisYear),
     lines: topicLines(source, topic),
   }));
 }

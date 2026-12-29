@@ -75,7 +75,7 @@ test('태어난 시각을 모르면 볼 수 없는 까닭을 알린다', async (
   await expect(page.locator('[data-ziwei-no-hour]')).toContainText('시각을 모르면 볼 수 없어요');
   await expect(page.locator('[data-palace]')).toHaveCount(0);
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국', level: 1 })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });
 
 test('바로 열면 첫 화면으로 안내한다', async ({ page }) => {

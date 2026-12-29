@@ -110,7 +110,7 @@ test('근거와 카드 ID는 보이지 않고, 돌아가면 내 사주가 그대
   await expect(page.locator('[data-name-report]')).not.toContainText(/DV-D|상극|해례본/);
   await expect(page.locator('main')).not.toContainText('naming-');
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });
 
 test('첫 화면에서 사주 없이 열어 이름을 추천받고 풀이를 본다. 바로 열어도 같은 화면이다', async ({

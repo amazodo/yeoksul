@@ -31,7 +31,7 @@ test('해외 출생: 나라 → 시간대(대표 도시) → 경도를 골라 �
   expect(overflow).toBe(false);
   await page.screenshot({ path: 'test-results/overseas-360.png', fullPage: true });
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await expect(page.getByText(/미국 · Los Angeles/).first()).toBeVisible();
   await switchMode(page, '전문가 모드');
   await expect(page.getByText(/UTC-08:00 \(America\/Los_Angeles\)/)).toBeVisible();
@@ -71,7 +71,7 @@ test('해외 출생 안내: 1970년 이전 합쳐진 시간대, 음력 기준, �
   await expect(page.getByLabel('당시 표준시')).toHaveValue('600');
   await expect(notes).toContainText('양력 날짜를 알면 양력으로 넣는 것이 가장 정확해요');
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   // 결과 화면도 한국 음력 기준임을 밝히고, 조후는 북반구 계절로 본 값이라고 알린다 (T7.5 RV-015·016)
   await expect(page.getByText(/음력\(한국 음력 기준\) 1965년/).first()).toBeVisible();
   await expect(page.locator('[data-yongsin-row="season"]')).toContainText('북반구 계절');
@@ -84,7 +84,7 @@ test('서머타임으로 건너뛴 시각의 해외 출생은 다른 해석을 �
   await chooseOverseas(page);
   await page.getByLabel('나라').selectOption({ label: '미국' });
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await expect(page.getByText(/서머타임이 시작·끝나던 때/).first()).toBeVisible();
 });
 

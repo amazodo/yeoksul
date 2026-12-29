@@ -46,6 +46,7 @@ import {
   luckAreaRowSchema,
   luckGodRowSchema,
   luckMeetingRowSchema,
+  luckNowRowSchema,
   luckPairRowSchema,
   luckSplitRowSchema,
   luckStageRowSchema,
@@ -54,6 +55,8 @@ import {
 import {
   topicHealthMissingRowSchema,
   topicHealthRowSchema,
+  topicSelfPowerRowSchema,
+  topicSelfStemRowSchema,
   topicSpouseRowSchema,
   topicWealthRowSchema,
 } from './rows/topic';
@@ -161,6 +164,7 @@ export const TABLE_ROW_SCHEMAS = {
   'luck-tones': luckToneRowSchema,
   'luck-splits': luckSplitRowSchema,
   'luck-pairs': luckPairRowSchema,
+  'luck-now': luckNowRowSchema,
   'luck-stages': luckStageRowSchema,
   'luck-meetings': luckMeetingRowSchema,
   'luck-areas': luckAreaRowSchema,
@@ -168,6 +172,8 @@ export const TABLE_ROW_SCHEMAS = {
   'topic-spouse': topicSpouseRowSchema,
   'topic-health': topicHealthRowSchema,
   'topic-health-missing': topicHealthMissingRowSchema,
+  'topic-self-stems': topicSelfStemRowSchema,
+  'topic-self-powers': topicSelfPowerRowSchema,
 } satisfies Readonly<Record<string, z.ZodType>>;
 
 export type TableId = keyof typeof TABLE_ROW_SCHEMAS;
@@ -256,6 +262,7 @@ export const LUCK_TABLE_IDS = [
   'luck-tones',
   'luck-splits',
   'luck-pairs',
+  'luck-now',
   'luck-stages',
   'luck-meetings',
   'luck-areas',
@@ -269,6 +276,8 @@ export const TOPIC_TABLE_IDS = [
   'topic-spouse',
   'topic-health',
   'topic-health-missing',
+  'topic-self-stems',
+  'topic-self-powers',
 ] as const satisfies readonly TableId[];
 
 export type TopicTableId = (typeof TOPIC_TABLE_IDS)[number];

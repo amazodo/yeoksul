@@ -89,7 +89,7 @@ test('머리글 메뉴: 넓은 화면에서 화면을 오가도 사주가 남고
     'page',
   );
   await page.goBack();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(nav).toBeHidden();
 });

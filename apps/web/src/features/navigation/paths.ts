@@ -9,7 +9,7 @@ export const HOME_PATH = '/';
 /** 결과 화면 주소 */
 export const RESULT_PATH = '/saju';
 /** 결과 화면 이름 */
-export const RESULT_TITLE = '사주 원국';
+export const RESULT_TITLE = '사주 풀이';
 /** 궁합 화면 주소 (T10.5). 누구의 사주인지는 주소에 넣지 않는다 (FR-GH-09) */
 export const GUNGHAP_PATH = '/gunghap';
 /** 궁합 화면 이름 */

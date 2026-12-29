@@ -6,6 +6,7 @@ import type { BirthInput, UtcInstant } from '@yeoksul/engine';
 import { useMemo, useState } from 'react';
 
 import { daeunViewOf, initialSeunYear, seunYearRangeOf, type DaeunView } from './luck-view';
+import { nextYearOf, thisYearOf } from './saju-year';
 
 /** 세운을 고를 수 있는 해 */
 export interface SeunYearRange {
@@ -20,6 +21,10 @@ export interface LuckTimeline {
   readonly range: SeunYearRange | null;
   /** 지금이 든 사주 연도 (처음 고른 해) */
   readonly currentYear: number | null;
+  /** '올해'라고 부를 해. 새해 첫날부터 입춘까지는 null (T18.5) */
+  readonly thisYear: number | null;
+  /** 함께 보일 다음 해. 12월 1일부터 입춘까지만 있다 (T18.5) */
+  readonly nextYear: number | null;
   /** 고른 해 (고르기 전에는 지금 연도) */
   readonly year: number | null;
   readonly selectYear: (year: number) => void;
@@ -42,5 +47,14 @@ export function useLuckTimeline(input: BirthInput): LuckTimeline {
   const currentYear = range === null ? null : initialSeunYear(range, now);
   const year =
     range === null || currentYear === null ? null : clampYear(picked ?? currentYear, range);
-  return { now, view, range, currentYear, year, selectYear: setPicked };
+  return {
+    now,
+    view,
+    range,
+    currentYear,
+    thisYear: thisYearOf(currentYear, now),
+    nextYear: nextYearOf(currentYear, range, now),
+    year,
+    selectYear: setPicked,
+  };
 }

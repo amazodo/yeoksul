@@ -65,7 +65,7 @@ async function markDocument(page: Page) {
 
 /** 결과가 보이고 페이지를 새로 열지 않았다 */
 async function expectResultKept(page: Page) {
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/\/saju$/);
   await expect(page.locator('html')).toHaveAttribute('data-same-document', 'yes');
 }
@@ -187,14 +187,14 @@ test('궁합 화면 코드를 못 받으면 결과를 그대로 두고 알리고
   await openResult(page);
   await page.getByRole('button', { name: '궁합 보기' }).click();
   await expect(page.getByText('궁합 화면을 불러오지 못했어요')).toBeVisible();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   blocked = false;
   await openPartnerForm(page);
 });
 
 test('화면을 바꾸면 문서 제목이 바뀌고, 새로 고치면 입력은 지워진다', async ({ page }) => {
   await openResult(page);
-  await expect(page).toHaveTitle('사주 원국 — 코도사');
+  await expect(page).toHaveTitle('사주 풀이 — 코도사');
   await page.getByRole('link', { name: '코도사' }).click();
   await expect(page.getByRole('button', { name: '사주 보기' })).toBeVisible();
   await expect(page).toHaveTitle(/^코도사 — /);
@@ -217,7 +217,7 @@ test('Next가 주소 변화를 듣기 전에 눌러도 화면이 멈추지 않�
   await page.getByRole('link', { name: '사주 입력하기' }).click();
   await fillBirth(page, SAMPLE_ENTRY);
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await page.goBack();
   await expect(page.getByLabel('태어난 해')).toHaveValue(SAMPLE_ENTRY.year);
 });

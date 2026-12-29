@@ -90,7 +90,7 @@ test('내 사주를 본 뒤에도 열리고, 돌아가면 내 사주가 그대�
   await page.getByRole('button', { name: '주역 점 보기' }).click();
   await expect(page.getByRole('heading', { name: '주역 점', level: 1 })).toBeVisible();
   await page.getByRole('link', { name: '내 사주로 돌아가기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });
 
 test('던질 때마다 동전 세 닢이 나오고 괘가 아래부터 한 줄씩 쌓인다. 다시 던지면 비운다 (T16.3)', async ({

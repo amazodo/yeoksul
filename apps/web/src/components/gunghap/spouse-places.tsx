@@ -51,7 +51,7 @@ function PartyTopic(props: {
       topic={shown}
       base={spouseBaseOf(results[party])}
       mode={mode}
-      currentYear={null}
+      thisYear={null}
       named={named}
     />
   );

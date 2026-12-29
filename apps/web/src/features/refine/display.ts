@@ -95,8 +95,8 @@ export function displayTopicsOf(
   });
 }
 
-/** 규칙 문장의 '올해'를 '그해'로 바꾼다. 카드는 지금 연도를 두고 쓴 글이라, 다른 해에 그대로 쓰면 어긋난다 (T18.3) */
-function asThatYear(topic: TopicInterpretation): TopicInterpretation {
+/** 문장의 '올해'를 '그해'로 바꾼다. 카드는 지금 연도를 두고 쓴 글이라, 다른 해에 그대로 쓰면 어긋난다 (T18.3) */
+function asThatYear(topic: DisplayTopic): DisplayTopic {
   return {
     ...topic,
     sentences: topic.sentences.map((sentence) => ({
@@ -116,6 +116,20 @@ export function withPickedYear(
 ): DisplayTopic[] {
   const year = picked.find((topic) => topic.topic === 'year');
   return shown.map((topic) =>
-    topic.topic === 'year' && year !== undefined ? ruleTopic(asThatYear(year)) : topic,
+    topic.topic === 'year' && year !== undefined ? asThatYear(ruleTopic(year)) : topic,
   );
+}
+
+/** 새해 첫날부터 입춘까지: 지금이 든 사주 연도를 '올해'라고 부르지 않는다 (T18.5) */
+export function withoutThisYear(shown: readonly DisplayTopic[]): DisplayTopic[] {
+  return shown.map((topic) => (topic.topic === 'year' ? asThatYear(topic) : topic));
+}
+
+/** 다음 해의 운을 맨 뒤에 붙인다 (12월 1일부터 입춘까지, T18.5). AI로 다듬지 않은 규칙 원문이다 */
+export function withNextYear(
+  shown: readonly DisplayTopic[],
+  next: readonly TopicInterpretation[],
+): DisplayTopic[] {
+  const year = next.filter((topic) => topic.topic === 'year');
+  return [...shown, ...year.map((topic) => asThatYear(ruleTopic(topic)))];
 }

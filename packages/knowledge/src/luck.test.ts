@@ -4,6 +4,7 @@ import { checkSentence } from './expression';
 import {
   LUCK_AREAS,
   LUCK_MEETINGS,
+  LUCK_NEXTS,
   LUCK_PLACES,
   LUCK_PAIR_SPANS,
   LUCK_SPANS,
@@ -42,6 +43,11 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
         .map((row) => `${row.front} ${row.back} ${row.span}`)
         .sort(),
     ).toEqual(pairsOf(pairsOf(LUCK_TONES, LUCK_TONES), LUCK_PAIR_SPANS));
+    expect(
+      getLuckRows('luck-now')
+        .map((row) => `${row.now} ${row.next}`)
+        .sort(),
+    ).toEqual(pairsOf(LUCK_TONES, LUCK_NEXTS));
   });
 
   it.each(LUCK_SPANS)('자리와 만남의 말이 길이마다 빠짐없이 하나씩 있다: %s', (span) => {
@@ -69,6 +75,7 @@ describe('오늘·이번 달·한 해의 운 표 (T17.2, T17.5)', () => {
       ...getLuckRows('luck-tones').flatMap((row) => [row.text, row.tip]),
       ...getLuckRows('luck-splits').map((row) => row.text),
       ...getLuckRows('luck-pairs').map((row) => row.text),
+      ...getLuckRows('luck-now').flatMap((row) => [row.headline, row.text]),
       ...getLuckRows('luck-stages').map((row) => row.text),
       ...getLuckRows('luck-meetings').map((row) => row.text),
       ...getLuckRows('luck-areas').map((row) => row.text),

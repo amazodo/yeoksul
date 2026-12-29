@@ -50,7 +50,7 @@ async function jumpTo(page: Page, name: string, hash: string) {
 test.describe('새로 고친 뒤 뒤로 가기', () => {
   test('칸 바로가기를 누르고 새로 고친 뒤 돌아와도 입력할 수 있다', async ({ page }) => {
     await openResult(page);
-    await jumpTo(page, '주제별 풀이', '#interpretation-title');
+    await jumpTo(page, '성격', '#interpretation-personality');
     await reloadResult(page);
     const pageData = watchPageData(page);
     await backToHome(page, 2);
@@ -74,7 +74,7 @@ test.describe('새로 고친 뒤 뒤로 가기', () => {
 
   test('첫 화면에서 앞으로 갔다가 다시 뒤로 와도 입력할 수 있다', async ({ page }) => {
     await openResult(page);
-    await jumpTo(page, '주제별 풀이', '#interpretation-title');
+    await jumpTo(page, '성격', '#interpretation-personality');
     await reloadResult(page);
     const pageData = watchPageData(page);
     await backToHome(page, 2);

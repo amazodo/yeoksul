@@ -45,7 +45,7 @@ async function rememberSample(page: Page) {
 /** 사주 보기를 누르고 결과를 기다린다 */
 async function submit(page: Page) {
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 }
 
 /** 첫 화면의 칸이 대표 사례로 채워져 있는지 */
@@ -76,7 +76,7 @@ test('처음에는 꺼져 있고, 끈 채로 보면 남지 않는다', async ({ 
 test('켜고 보면 새로 고쳐도 결과가 뜨고, 다시 열면 칸이 채워져 있다', async ({ page }) => {
   await rememberSample(page);
   await page.reload();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await page.goto('/');
   await expectFilled(page);
   await expect(checkbox(page)).toBeChecked();

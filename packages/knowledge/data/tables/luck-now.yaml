@@ -1,0 +1,59 @@
+# 한눈에 보기: 10년 운에서 지금 지나는 다섯 해 (T18.5)
+kind: table
+id: luck-now
+title: 지금 지나는 다섯 해의 한마디
+description: '대운의 천간을 앞쪽 다섯 해, 지지를 뒤쪽 다섯 해로 보고, 지금 지나는 쪽(now)과 이어질 쪽(next)이 저마다 힘이 되는지로 나눈다. 뒤쪽을 지나는 중이면 next는 last다. 느낌을 나누는 법은 luck-pairs와 같아 운의 흐름의 결론과 어긋나지 않는다. 앞뒤를 다섯 해씩 보는 것은 요즘 널리 쓰는 방법이고, 말은 이 서비스가 정했다.'
+sources:
+  - { id: DV-D31, locator: '卷一 「看流年大运法」' }
+  - { id: DV-D34, locator: '「论喜忌干支有别」(27) 干主天，动而有为' }
+rows:
+  # 앞쪽 다섯 해
+  - now: good
+    next: good
+    headline: '힘을 받아 넓혀 가는 때'
+    text: '뒤쪽 다섯 해에도 힘이 이어져요. 하고 싶던 일을 조금 크게 그려 봐도 좋아요.'
+  - now: good
+    next: even
+    headline: '큰 시작을 하기 좋은 때'
+    text: '뒤쪽 다섯 해는 잔잔해지니, 마음먹은 일은 미루지 말고 지금 시작해 보세요.'
+  - now: good
+    next: caution
+    headline: '힘이 실려 일을 키우는 때'
+    text: '뒤쪽 다섯 해는 힘이 더 드니, 키우는 만큼 여유도 함께 모아 두세요.'
+  - now: even
+    next: good
+    headline: '다음 걸음을 준비하는 때'
+    text: '뒤쪽 다섯 해에 힘이 실려요. 지금 배우고 갖춰 두면 그때 바로 움직일 수 있어요.'
+  - now: even
+    next: even
+    headline: '꾸준히 쌓아 가는 때'
+    text: '크게 밀어 주지도 붙잡지도 않아요. 꾸준히 할 일 하나를 정해 두면 쌓은 만큼 남아요.'
+  - now: even
+    next: caution
+    headline: '미리 여유를 만드는 때'
+    text: '뒤쪽 다섯 해에 힘이 더 드니, 잔잔할 때 몸과 살림을 먼저 다져 두세요.'
+  - now: caution
+    next: good
+    headline: '숨을 고르며 배우는 때'
+    text: '힘이 들어도 뒤쪽 다섯 해부터는 풀려요. 큰일은 그때로 두고 준비에 마음을 쓰세요.'
+  - now: caution
+    next: even
+    headline: '무리하지 않고 자리를 잡는 때'
+    text: '힘이 더 들지만 뒤쪽 다섯 해는 잔잔해져요. 넓히는 일은 자리를 잡은 뒤로 미뤄 두세요.'
+  - now: caution
+    next: caution
+    headline: '지키고 다지는 때'
+    text: '크게 벌이기보다 가진 것을 지켜 보세요. 어려운 일은 혼자 맡지 말고 나누면 한결 가벼워요.'
+  # 뒤쪽 다섯 해
+  - now: good
+    next: last
+    headline: '준비한 일을 펼치는 때'
+    text: '나에게 힘이 되는 기운이 들어와 있어요. 미뤄 둔 계획이 있다면 하나씩 움직여 보세요.'
+  - now: even
+    next: last
+    headline: '하던 일을 다져 가는 때'
+    text: '잔잔하게 흘러가는 다섯 해예요. 새로 벌이기보다 하던 일을 이어 가면 그만큼 남아요.'
+  - now: caution
+    next: last
+    headline: '속도를 늦추고 살피는 때'
+    text: '힘이 더 드는 다섯 해예요. 벌인 일을 조금 줄여 여유를 남기면 한결 편안해요.'

@@ -11,6 +11,7 @@ import {
   addLocalSpan,
   daeunAt,
   daeunDirectionOf,
+  daeunHalfAt,
   daeunPillarsOf,
   daeunSpanOf,
   daeunStartAgeOf,
@@ -114,6 +115,22 @@ describe('교운 순간과 대운표', () => {
       (365.2425 * 24 * HOUR_MS);
     expect(Math.abs(years - daeun.start.exactYears)).toBeLessThan(0.01);
     expect(Math.abs(daeun.start.startAge - daeun.start.exactYears)).toBeLessThanOrEqual(0.5);
+  });
+});
+
+describe('대운의 앞쪽과 뒤쪽 다섯 해 (T18.5)', () => {
+  const start = { offsetSeconds: KST_SECONDS };
+  const pillar = { handover: kst(2023, 8, 20, 6) };
+
+  it('다섯 해가 되는 순간부터 뒤쪽이고, 끝은 앞쪽은 다섯 해, 뒤쪽은 열 해 뒤다', () => {
+    const middle = kst(2028, 8, 20, 6);
+    const before = { epochMilliseconds: middle.epochMilliseconds - 1 };
+    expect(daeunHalfAt(start, pillar, pillar.handover)).toEqual({ half: 'front', until: middle });
+    expect(daeunHalfAt(start, pillar, before).half).toBe('front');
+    expect(daeunHalfAt(start, pillar, middle)).toEqual({
+      half: 'back',
+      until: kst(2033, 8, 20, 6),
+    });
   });
 });
 

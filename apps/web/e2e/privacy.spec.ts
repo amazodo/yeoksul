@@ -214,7 +214,7 @@ function pngChunkTypes(png: Buffer): string[] {
 async function submitAndRefine(page: Page): Promise<string> {
   const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   return (await refine).request().postData() ?? '';
 }
 
@@ -261,7 +261,7 @@ async function reloadAndRefine(page: Page) {
   });
   const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
   await page.reload();
-  await expect(page.getByRole('heading', { name: '사주 원국' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await refine;
 }
 

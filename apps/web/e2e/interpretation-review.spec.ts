@@ -18,6 +18,13 @@ import { SAMPLE_ENTRY, jsonKeys, openResult, switchMode, type BirthEntry } from 
 
 test.use({ viewport: { width: 360, height: 740 } });
 
+/** 12월이라 다음 해의 운까지 나온다 (T18.5) */
+const NOW = new Date('2026-12-29T12:00:00+09:00');
+
+test.beforeEach(async ({ page }) => {
+  await page.clock.setFixedTime(NOW);
+});
+
 /** 확인할 입력과, AI 요청에 들어가면 안 되는 그 입력의 값 */
 interface ReviewCase {
   readonly name: string;
@@ -55,8 +62,8 @@ const REVIEW_CASES: readonly ReviewCase[] = [
 /** AI 요청 본문에 있어도 되는 키: 주제·문장·카드 ID뿐 (Q8 결정, NFR-PRIV-03) */
 const ALLOWED_BODY_KEYS = ['cardIds', 'sentences', 'text', 'topic', 'topics'];
 
-/** 주제 수: 성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 올해 운 */
-const TOPIC_COUNT = 6;
+/** 주제 수: 성격 → 적성·직업 → 재물 → 관계 → 건강 관리 → 올해 운 → 2027년 운 */
+const TOPIC_COUNT = 7;
 /** 그 앞에 오는 것: 오늘의 운, 이번 달의 운 (T17.2) */
 const MOMENT_COUNT = 2;
 
@@ -146,7 +153,7 @@ const OUTAGES: readonly { name: string; answer: (route: Route) => Promise<void>;
     },
   ];
 
-test('AI 장애 11가지 모두 응답을 받은 뒤에도 여섯 주제가 규칙 원문이다 (FR-INT-05)', async ({
+test('AI 장애 11가지 모두 응답을 받은 뒤에도 모든 주제가 규칙 원문이다 (FR-INT-05)', async ({
   page,
 }) => {
   test.slow();

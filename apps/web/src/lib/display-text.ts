@@ -45,6 +45,7 @@ export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
  */
 export const SECTION_DISPLAY_TEXTS: readonly string[] = [
   RESULT_TITLE,
+  '한눈에 보기',
   '원국표 오행 분포 주제별 풀이 강약과 용신 운의 흐름 원국 풀이 참고 정보: 신살 건 이어서 보기',
   '결과 이미지 AI 상담 계산 과정 설정 경계 근처 출생 — 사주가 달라질 수 있습니다 풀이 내려받기',
   '한자 (있으면) 타고난 사주 사주와 이름 부모님과 이름 부모님의 사주 이름에 담으면 좋은 기운',
