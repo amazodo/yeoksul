@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { FEATURES } from './feature-flags';
 import {
   DISCLAIMER_TEXT,
+  PLACE_SOURCE_TEXT,
   PRIVACY_TEXT,
   privacyTextOf,
   SERVICE_VERSION,
@@ -33,6 +34,7 @@ describe('서비스 안내 (T7.8)', () => {
       privacyTextOf(true),
       privacyTextOf(false),
       SUPPORTED_BROWSERS_TEXT,
+      PLACE_SOURCE_TEXT,
     ];
     expect(sentences.flatMap((sentence) => checkSentence(sentence, 'user'))).toEqual([]);
   });

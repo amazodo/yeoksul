@@ -416,6 +416,30 @@ test('이 기기에 기억하기: 대비·구조·320px 넘침 위반 0건 (켬,
   });
 });
 
+test('출생지 목록: 대비·구조·320px 넘침 위반 0건 (시·도, 그 안의 시·군, 못 찾음, T18.10)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await page.goto('/');
+  await waitForHydration(page);
+  const place = page.getByRole('combobox', { name: '출생지' });
+  await place.click();
+  await expect(page.getByRole('option')).toHaveCount(17);
+  const provinces = await problemsOf(page);
+  await page.getByRole('option', { name: '강원' }).click();
+  await place.click();
+  await expect(page.getByRole('option', { name: '강원특별자치도 강릉시' })).toBeVisible();
+  const members = await problemsOf(page);
+  await place.fill('없는동네');
+  await expect(page.getByText(/찾는 이름이 없어요/)).toBeVisible();
+  const missing = await problemsOf(page);
+  expect({ provinces, members, missing }).toEqual({
+    provinces: CLEAN,
+    members: CLEAN,
+    missing: CLEAN,
+  });
+});
+
 test('날 고르기 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸 펼침, 두 모드, T13.4)', async ({
   page,
 }) => {

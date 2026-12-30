@@ -7,6 +7,7 @@ import { KOREA_TIME_ZONE, standardOffsetSecondsAt } from './timezone';
 /** 경도 1°당 시간 (밀리초): 360° = 24시간 → 4분 */
 const MS_PER_DEGREE = 240_000;
 const SECOND_MS = 1000;
+const MINUTE_MS = 60_000;
 const MAX_LONGITUDE = 180;
 
 /** 사주 계산에 쓰는 시계: 진태양시(지방평균태양시) 또는 당시 표준시 */
@@ -28,6 +29,11 @@ export function longitudeOffsetMilliseconds(longitude: number): number {
     throw new RangeError(`경도가 올바르지 않습니다: ${String(longitude)}`);
   }
   return Math.round(longitude * MS_PER_DEGREE);
+}
+
+/** 경도 차이(도)만큼 지방평균태양시가 벌어지는 시간 (분, T18.10) */
+export function longitudeSpanMinutes(degrees: number): number {
+  return (degrees * MS_PER_DEGREE) / MINUTE_MS;
 }
 
 /** UTC 순간의 당시 표준시 오프셋 (밀리초, 서머타임 보정량 제외. zone 생략: 국내) */

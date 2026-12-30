@@ -100,6 +100,22 @@ test('누르는 넓이가 40px 이상이다: 사주 결과의 두 모드', async
   expect((await smallTargets(page)).small).toEqual([]);
 });
 
+test('출생지 목록의 칸마다 누르는 높이가 40px 이상이다 (T18.10)', async ({ page }) => {
+  await page.goto('/');
+  await waitForHydration(page);
+  const place = page.getByRole('combobox', { name: '출생지' });
+  const heights = async (): Promise<number[]> =>
+    page
+      .getByRole('option')
+      .evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
+  await place.click();
+  expect(Math.min(...(await heights()))).toBeGreaterThanOrEqual(MIN_TAP_PX);
+  await page.getByRole('option', { name: '강원' }).click();
+  await place.click();
+  await expect(page.getByRole('option', { name: '강원특별자치도 강릉시' })).toBeVisible();
+  expect(Math.min(...(await heights()))).toBeGreaterThanOrEqual(MIN_TAP_PX);
+});
+
 test('낱말 가운데서 줄이 바뀌지 않는다', async ({ page }) => {
   await openResult(page);
   const broken = await page.evaluate(() => {

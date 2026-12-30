@@ -1,29 +1,16 @@
 /**
  * 국내 출생지 검색 (FR-IN-04, T1.7).
- * 기상청 동네예보 지점 좌표(DV-D30)의 시·도·시·군·구 대표 좌표에서 이름으로 찾아 경도를 넘긴다.
+ * 기상청 동네예보 지점 좌표(DV-D30)의 시·군·구와, 그것을 묶은 시·도와 시(places.ts)에서 이름으로 찾아 경도를 넘긴다.
  * 검색어를 빈칸으로 나눈 낱말이 모두 시·도(또는 옛 이름·줄임말) 또는 시·군·구 이름에 들어 있어야 한다.
  */
 import { PLACE_TABLE } from '../generated/place-table';
-import type { BirthPlace } from '../types';
+import type { DomesticBirthPlace } from '../types';
+import { PLACES, type PlaceEntry } from './places';
+
+export type { PlaceEntry } from './places';
 
 /** 검색 결과 기본 최대 개수 */
 export const DEFAULT_PLACE_SEARCH_LIMIT = 20;
-
-/** 출생지 한 곳 */
-export interface PlaceEntry {
-  /** 행정구역코드 10자리 */
-  readonly code: string;
-  /** 시·도 (예: 경기도) */
-  readonly province: string;
-  /** 시·군·구 (예: 수원시 장안구). 시·도 대표 좌표는 null */
-  readonly district: string | null;
-  /** 표시 이름 (예: 경기도 수원시 장안구) */
-  readonly label: string;
-  /** 동경(도) */
-  readonly longitude: number;
-  /** 북위(도) */
-  readonly latitude: number;
-}
 
 /**
  * 시·도의 옛 이름·줄임말 (이름에 그대로 들어 있지 않은 것만).
@@ -40,8 +27,14 @@ const PROVINCE_ALIASES: Readonly<Record<string, readonly string[]>> = {
   제주특별자치도: ['제주도'],
 };
 
-/** 낱말이 들어맞은 정도: 작을수록 앞에 둔다 */
+/** 시·군·구의 옛 이름 (표의 이름과 똑같이 친 것으로 본다) */
+const DISTRICT_ALIASES: Readonly<Record<string, readonly string[]>> = {
+  광주: ['광주광역시', '광주시'],
+};
+
+/** 낱말이 들어맞은 정도: 작을수록 앞에 둔다. 시·도 이름을 앞부터 치면 시·도 전체가 먼저다 (부산 → 부산광역시) */
 const MATCH_RANK = {
+  wholeProvince: 0,
   districtExact: 0,
   districtPrefix: 1,
   districtContains: 2,
@@ -53,18 +46,6 @@ const PROVINCE_SUFFIX = /[시도]$/;
 
 /** 시·도 낱말로 볼 최소 길이 (끝 글자를 뗀 뒤) */
 const MIN_PROVINCE_TERM_LENGTH = 2;
-
-/** 표의 행을 출생지로 */
-const PLACES: readonly PlaceEntry[] = PLACE_TABLE.places.map(
-  ([code, province, district, longitude, latitude]) => ({
-    code,
-    province,
-    district: district === '' ? null : district,
-    label: district === '' ? province : `${province} ${district}`,
-    longitude,
-    latitude,
-  }),
-);
 
 /** 비교용 정규화: NFC, 빈칸 제거 */
 function compact(text: string): string {
@@ -80,17 +61,26 @@ function matchesProvince(province: string, token: string): boolean {
   return candidates.some((candidate) => names.some((name) => name.includes(candidate)));
 }
 
+/** 낱말이 시·군·구 이름에 들어맞은 순위 (안 맞으면 undefined) */
+function districtRank(district: string, token: string): number | undefined {
+  const names = [...district.split(' '), compact(district), ...(DISTRICT_ALIASES[district] ?? [])];
+  if (names.includes(token)) return MATCH_RANK.districtExact;
+  if (names.some((name) => name.startsWith(token))) return MATCH_RANK.districtPrefix;
+  return names.some((name) => name.includes(token)) ? MATCH_RANK.districtContains : undefined;
+}
+
+/** 시·도 전체의 이름을 앞부터 쳤을 때의 순위 (아니면 undefined) */
+function wholeProvinceRank(province: string, token: string): number | undefined {
+  const named = token.length >= MIN_PROVINCE_TERM_LENGTH && province.startsWith(token);
+  return named ? MATCH_RANK.wholeProvince : undefined;
+}
+
 /** 낱말 하나의 순위 (안 맞으면 undefined) */
-function tokenRank(place: PlaceEntry, token: string): number | undefined {
-  if (place.district !== null) {
-    const parts = place.district.split(' ');
-    const whole = compact(place.district);
-    if (parts.includes(token) || whole === token) return MATCH_RANK.districtExact;
-    if (parts.some((part) => part.startsWith(token)) || whole.startsWith(token))
-      return MATCH_RANK.districtPrefix;
-    if (whole.includes(token)) return MATCH_RANK.districtContains;
-  }
-  return matchesProvince(place.province, token) ? MATCH_RANK.province : undefined;
+function tokenRank({ district, province }: PlaceEntry, token: string): number | undefined {
+  const rank =
+    district === null ? wholeProvinceRank(province, token) : districtRank(district, token);
+  if (rank !== undefined) return rank;
+  return matchesProvince(province, token) ? MATCH_RANK.province : undefined;
 }
 
 /** 모든 낱말이 맞으면 순위 합, 하나라도 안 맞으면 undefined */
@@ -105,8 +95,8 @@ function placeScore(place: PlaceEntry, tokens: readonly string[]): number | unde
 }
 
 /**
- * 이름으로 출생지를 찾는다. 순서: 맞은 정도(시·군·구 이름 일치 > 앞부분 일치 > 포함 > 시·도만 일치),
- * 같으면 시·도 대표 좌표 먼저, 그다음 행정구역코드 순.
+ * 이름으로 출생지를 찾는다. 순서: 맞은 정도(시·도 이름 앞부분, 시·군·구 이름 일치 > 앞부분 일치 > 포함 > 시·도만 일치),
+ * 같으면 시·도 전체 먼저, 그다음 행정구역코드 순 (구가 있는 시는 그 구들보다 앞).
  */
 export function searchPlaces(
   query: string,
@@ -137,14 +127,16 @@ export function findPlaceByCode(code: string): PlaceEntry | undefined {
   return PLACES.find((place) => place.code === code);
 }
 
-/** 모든 출생지 (좌표 표 순서) */
+/** 모든 출생지 (행정구역코드 순) */
 export function allPlaces(): readonly PlaceEntry[] {
   return PLACES;
 }
 
-/** 검색 결과를 사주 계산 입력의 출생지로 */
-export function birthPlaceOf(place: PlaceEntry): BirthPlace {
-  return { region: 'KR', name: place.label, longitude: place.longitude };
+/** 검색 결과를 사주 계산 입력의 출생지로. 넓게 골랐으면 동서 끝까지의 경도도 넘긴다 */
+export function birthPlaceOf(place: PlaceEntry): DomesticBirthPlace {
+  const { label: name, longitude, longitudeReach } = place;
+  const birthPlace = { region: 'KR', name, longitude } as const;
+  return longitudeReach === 0 ? birthPlace : { ...birthPlace, longitudeReach };
 }
 
 /** 좌표 표의 원본 파일 이름 (출처 표시용) */

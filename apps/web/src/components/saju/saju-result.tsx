@@ -20,6 +20,7 @@ import {
 import { PAGE_TITLE_CLASS, SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
 import { birthDateErrorMessage } from '@/features/birth-form/date-messages';
 import { DAY_PERIOD_LABELS, unknownTimeBasis } from '@/features/birth-form/day-periods';
+import { isWideReach } from '@/features/birth-form/place-choices';
 import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import type { RefinedTopics } from '@/features/refine/use-refined-topics';
@@ -70,6 +71,13 @@ function unknownTimeNote({ timePeriod, possibleHours }: CalculationResult): stri
   return `${base} ${DAY_PERIOD_LABELS[timePeriod]}에 태어났으니 시주는 ${hours} 가운데 하나입니다.`;
 }
 
+/** 출생지를 넓게 골랐어도 사주가 하나로 정해질 때의 안내. 달라질 수 있으면 경계 안내가 말한다 (T18.10) */
+function widePlaceNotes({ hourKnown, placeReachMinutes, boundaries }: CalculationResult): string[] {
+  const varies = boundaries.some(({ kind }) => kind === 'hour-branch' || kind === 'jasi');
+  if (!hourKnown || varies || !isWideReach(placeReachMinutes)) return [];
+  return ['출생지를 넓게 골랐지만, 그 안 어느 시·군에서 태어났어도 여덟 글자는 같습니다.'];
+}
+
 /** 원국표 아래의 안내: 전문가 모드의 기준, 시각을 모르거나 대략일 때 (FR-CAL-12) */
 function chartNotes(result: CalculationResult, mode: ViewMode): string[] {
   return [
@@ -80,6 +88,7 @@ function chartNotes(result: CalculationResult, mode: ViewMode): string[] {
           '시각을 대략(±10분)으로 넣어, 시진·자시·절입 경계에서 10분 안이면 다른 사주도 함께 보여 줍니다.',
         ]
       : []),
+    ...widePlaceNotes(result),
   ];
 }
 

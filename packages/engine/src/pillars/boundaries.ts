@@ -2,7 +2,8 @@
  * 경계 출생 감지와 시각 모름 (FR-CAL-11·12, NFR-ACC-04·06, T1.9).
  * 출생 순간이 경계에 가까우면 경계 너머의 사주를 후보로 만들고, 바뀌는 기둥과 이유(경계 종류)를 함께 돌려준다.
  * - solar-term: 절입 순간에서 절입 표 오차 폭(KASI 1분, 계산값 3분) 안 → 연주·월주. 시각이 대략(T2.5)이면 시진·자시와 함께 10분
- * - hour-branch·jasi: 사주 시계의 시진 경계(홀수 시)·자정에서 3분 안 → 시주, 일진이 바뀌면 jasi
+ * - hour-branch·jasi: 사주 시계의 시진 경계(홀수 시)·자정에서 3분 안 → 시주, 일진이 바뀌면 jasi.
+ *   출생지를 시·도나 시로 넓게 골랐으면 그 지역의 동서 끝까지 더한다 (T18.10)
  * - jasi-rule: 사주 시계 23시대 → 다른 자시 규칙의 일주
  * - standard-time·daylight-saving: 건너뛴·두 번 있는 시각, 출처마다 서머타임이 다른 기간의 다른 해석 (T1.6)
  * 경계 너머의 사주가 같으면 안내하지 않는다.
@@ -52,9 +53,18 @@ export const CLOCK_BOUNDARY_MARGIN_MINUTES = 3;
  */
 export const APPROXIMATE_TIME_MARGIN_MINUTES = 10;
 
-/** 시진·자시 경계 판정 폭 (분) */
-function clockMarginMinutes(approximate: boolean): number {
-  return approximate ? APPROXIMATE_TIME_MARGIN_MINUTES : CLOCK_BOUNDARY_MARGIN_MINUTES;
+/** 입력이 얼마나 정확한지: 시각이 대략인지(T2.5), 출생지를 넓게 골랐는지(T18.10) */
+export interface BirthPrecision {
+  readonly approximate?: boolean;
+  /** 고른 지역 안 어디냐에 따라 사주 시계가 달라지는 폭 (분, 한쪽) */
+  readonly placeReachMinutes?: number;
+}
+
+/** 시진·자시 경계 판정 폭 (분): 출생지를 넓게 골랐으면 그 지역의 동서 끝까지 더 본다 */
+function clockMarginMinutes({ approximate, placeReachMinutes = 0 }: BirthPrecision): number {
+  const base =
+    approximate === true ? APPROXIMATE_TIME_MARGIN_MINUTES : CLOCK_BOUNDARY_MARGIN_MINUTES;
+  return base + placeReachMinutes;
 }
 
 /** 절입 경계 판정 폭 (분): 절입 표 오차 폭, 시각이 대략이면 10분과 큰 쪽 */
@@ -159,13 +169,13 @@ function clockCrossings(
   computation: PillarComputation,
   longitude: number,
   settings: PillarSettings,
-  approximate: boolean,
+  precision: BirthPrecision,
 ): Crossing[] {
   const { clockMilliseconds, offsetMilliseconds } = computation.clock;
   const branchStart = Math.floor((clockMilliseconds - HOUR_MS) / BRANCH_MS) * BRANCH_MS + HOUR_MS;
   const dayStart = Math.floor(clockMilliseconds / DAY_MS) * DAY_MS;
   const marks = [branchStart, branchStart + BRANCH_MS, dayStart, dayStart + DAY_MS];
-  const marginMs = clockMarginMinutes(approximate) * MINUTE_MS;
+  const marginMs = clockMarginMinutes(precision) * MINUTE_MS;
   return marks.flatMap((mark) => {
     if (Math.abs(clockMilliseconds - mark) > marginMs) return [];
     const at = mark - offsetMilliseconds;
@@ -219,19 +229,21 @@ function interpretationCrossings(
 /**
  * 시각을 알 때: 현지 시각 해석(T1.6)의 기본 순간으로 4주를 내고 경계를 살핀다 (FR-CAL-11).
  * 경계 너머 후보는 경계 하나씩만 넘긴 사주다 (두 경계를 함께 넘긴 조합은 만들지 않는다).
- * approximate(시각이 대략)이면 시진·자시·절입 경계를 10분 안까지 본다 (T2.5).
+ * 시각이 대략이면 시진·자시·절입 경계를 10분 안까지 본다 (T2.5).
+ * 출생지를 넓게 골랐으면 시진·자시 경계를 그 지역의 동서 끝까지 더 본다 (T18.10).
  */
 export function analyzeKnownTime(
   resolution: LocalTimeResolution,
   longitude: number,
   settings: PillarSettings,
-  approximate = false,
+  precision: BirthPrecision = {},
 ): KnownTimeAnalysis {
+  const { approximate = false } = precision;
   const birth = resolution.instant;
   const computation = fourPillarsOf(birth, longitude, settings);
   const crossings = [
     ...solarTermCrossings(birth, computation, longitude, settings, approximate),
-    ...clockCrossings(birth, computation, longitude, settings, approximate),
+    ...clockCrossings(birth, computation, longitude, settings, precision),
     ...jasiRuleCrossings(birth, computation, longitude, settings),
     ...interpretationCrossings(resolution, longitude, settings),
   ];

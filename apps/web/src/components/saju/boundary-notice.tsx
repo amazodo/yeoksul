@@ -129,6 +129,7 @@ export function BoundaryNotice({ result, mode }: { result: CalculationResult; mo
   const context = {
     hourKnown: result.hourKnown,
     timeApproximate: result.timeApproximate,
+    placeReachMinutes: result.placeReachMinutes,
     jasiRule: result.options.jasiRule,
   };
   const advice = mode === 'easy' ? easyBoundaryAdvice(result.boundaries, context) : null;

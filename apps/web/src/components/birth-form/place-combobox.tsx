@@ -1,13 +1,33 @@
-import { findPlaceByCode, searchPlaces, type PlaceEntry } from '@yeoksul/engine';
+import { findPlaceByCode, searchPlaces } from '@yeoksul/engine';
 import { useMemo, useState, type ChangeEvent, type KeyboardEvent, type Ref } from 'react';
 
 import { Input } from '@/components/ui/input';
+import { PROVINCE_CHOICES } from '@/features/birth-form/place-choices';
 import { cn } from '@/lib/utils';
 
 import { FIELD_IDS } from './field-ids';
 
-/** 검색 결과를 몇 곳까지 보여 줄지 (360px 화면에서 자판 위에 들어가는 정도) */
-const PLACE_RESULT_LIMIT = 8;
+/** 검색 결과를 몇 곳까지 보여 줄지. 가장 많은 경기도의 시·군·구가 모두 들어간다 (목록 안에서 스크롤) */
+const PLACE_RESULT_LIMIT = 60;
+
+/** 목록 한 칸: 보이는 글과 출생지 코드 */
+interface PlaceOption {
+  readonly text: string;
+  readonly code: string;
+}
+
+/** 목록에 띄울 것: 찾은 곳, 아직 치지 않았거나 못 찾았으면 시·도 */
+interface PlaceOptions {
+  readonly kind: 'results' | 'provinces';
+  readonly options: readonly PlaceOption[];
+}
+
+/** 검색어로 목록에 띄울 것을 정한다 */
+function optionsOf(query: string): PlaceOptions {
+  const found = searchPlaces(query, PLACE_RESULT_LIMIT);
+  if (found.length === 0) return { kind: 'provinces', options: PROVINCE_CHOICES };
+  return { kind: 'results', options: found.map(({ code, label }) => ({ text: label, code })) };
+}
 
 /** 결과 목록 항목의 id */
 function optionId(index: number): string {
@@ -29,10 +49,11 @@ function usePlaceSearch(code: string, onSelect: (code: string) => void) {
   const [query, setQuery] = useState(() => findPlaceByCode(code)?.label ?? '');
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(NO_ACTIVE);
-  const results = useMemo(() => searchPlaces(query, PLACE_RESULT_LIMIT), [query]);
-  const choose = (place: PlaceEntry) => {
-    onSelect(place.code);
-    setQuery(place.label);
+  const list = useMemo(() => optionsOf(query), [query]);
+  const choose = (option: PlaceOption) => {
+    onSelect(option.code);
+    setQuery(findPlaceByCode(option.code)?.label ?? option.text);
+    setActive(NO_ACTIVE);
     setOpen(false);
   };
   const type = (text: string) => {
@@ -43,41 +64,40 @@ function usePlaceSearch(code: string, onSelect: (code: string) => void) {
   };
   const move = (step: number) => {
     setOpen(true);
-    setActive((index) => nextActive(index, step, results.length));
+    setActive((index) => nextActive(index, step, list.options.length));
   };
-  return { query, open, active, results, choose, type, move, setOpen };
+  /** 칸을 누르면 시·도를, 시·도만 골라 두었으면 그 안의 시·군을 펴 보인다 */
+  const reveal = () => {
+    if ((findPlaceByCode(code)?.district ?? null) === null) setOpen(true);
+  };
+  return { query, open, active, ...list, choose, type, move, reveal, setOpen };
 }
 
 type PlaceSearch = ReturnType<typeof usePlaceSearch>;
 
 /**
  * 위·아래 화살표로 가리키고 Enter로 정하고 Esc로 닫는다 (ARIA combobox).
- * 아무것도 가리키지 않고 Enter를 누르면 맨 위 결과를 고른다.
+ * 아무것도 가리키지 않고 Enter를 누르면 맨 위 결과를 고른다. 시·도를 권할 때는 고르지 않고 닫는다.
  */
 function handleKeyDown(event: KeyboardEvent<HTMLInputElement>, search: PlaceSearch) {
-  const place = search.results[Math.max(search.active, 0)];
+  const pointed = search.kind === 'results' ? Math.max(search.active, 0) : search.active;
+  const option = search.options[pointed];
   if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
     event.preventDefault();
     search.move(event.key === 'ArrowDown' ? 1 : -1);
-  } else if (event.key === 'Enter' && search.open && place !== undefined) {
+  } else if (event.key === 'Enter' && search.open && option !== undefined) {
     event.preventDefault();
-    search.choose(place);
-  } else if (event.key === 'Escape') {
+    search.choose(option);
+  } else if (event.key === 'Enter' || event.key === 'Escape') {
     search.setOpen(false);
   }
 }
 
-/** 결과 한 줄. 누르는 동안 입력 칸의 포커스를 잃지 않게 mousedown을 막는다 */
-function PlaceOption({
-  search,
-  place,
-  index,
-}: {
-  search: PlaceSearch;
-  place: PlaceEntry;
-  index: number;
-}) {
+/** 목록 한 칸. 누르는 동안 입력 칸의 포커스를 잃지 않게 mousedown을 막는다 */
+function PlaceOptionItem({ search, index }: { search: PlaceSearch; index: number }) {
+  const option = search.options[index];
   const active = index === search.active;
+  if (option === undefined) return null;
   return (
     <li
       id={optionId(index)}
@@ -87,38 +107,47 @@ function PlaceOption({
         event.preventDefault();
       }}
       onClick={() => {
-        search.choose(place);
+        search.choose(option);
       }}
-      className={cn('cursor-pointer px-3 py-2 text-sm', active && 'bg-accent')}
+      className={cn(
+        'flex min-h-10 touch:min-h-11 cursor-pointer items-center text-sm hover:bg-accent/60',
+        search.kind === 'results' ? 'px-3 py-2' : 'justify-center rounded-md',
+        active && 'bg-accent',
+      )}
     >
-      {place.label}
+      {option.text}
     </li>
   );
 }
 
-/** 검색 결과 목록 */
-function PlaceOptionList({ search }: { search: PlaceSearch }) {
+/** 시·도를 권하는 말. 이름을 쳤는데 못 찾았으면 그것부터 */
+function provinceNote(query: string): string {
+  return query.trim() === ''
+    ? '시·도만 골라도 돼요. 시·군·구를 알면 이름을 적어 주세요.'
+    : '찾는 이름이 없어요. 시·도만 골라도 돼요.';
+}
+
+/** 펼친 목록: 찾은 곳, 아니면 바로 고르는 시·도 */
+function PlacePanel({ search }: { search: PlaceSearch }) {
+  const isResults = search.kind === 'results';
   return (
-    <ul
-      id={FIELD_IDS.placeList}
-      role="listbox"
-      aria-label="출생지 검색 결과"
-      className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-md border bg-card py-1 shadow-md"
-    >
-      {search.results.length === 0 && (
-        <li
-          role="option"
-          aria-selected={false}
-          aria-disabled
-          className="px-3 py-2 text-sm text-muted-foreground"
-        >
-          검색 결과가 없습니다. 시·군·구 이름으로 찾아 보세요.
-        </li>
+    <div className="absolute inset-x-0 top-full z-20 mt-1 rounded-md border bg-card shadow-md">
+      {!isResults && (
+        <p role="status" className="px-3 pt-2.5 pb-1 text-xs leading-relaxed text-muted-foreground">
+          {provinceNote(search.query)}
+        </p>
       )}
-      {search.results.map((place, index) => (
-        <PlaceOption key={place.code} search={search} place={place} index={index} />
-      ))}
-    </ul>
+      <ul
+        id={FIELD_IDS.placeList}
+        role="listbox"
+        aria-label={isResults ? '출생지 검색 결과' : '시·도'}
+        className={cn('max-h-64 overflow-y-auto', isResults ? 'py-1' : 'grid grid-cols-6 p-1.5')}
+      >
+        {search.options.map(({ code }, index) => (
+          <PlaceOptionItem key={code} search={search} index={index} />
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -134,21 +163,22 @@ interface PlaceComboboxProps {
 }
 
 /** combobox 입력 칸의 ARIA 속성 */
-function comboboxAria(search: PlaceSearch, expanded: boolean) {
-  const hasActive = expanded && search.results[search.active] !== undefined;
+function comboboxAria(search: PlaceSearch) {
+  const hasActive = search.open && search.options[search.active] !== undefined;
   return {
     role: 'combobox',
     'aria-autocomplete': 'list',
-    'aria-expanded': expanded,
+    'aria-expanded': search.open,
     'aria-controls': FIELD_IDS.placeList,
     'aria-activedescendant': hasActive ? optionId(search.active) : undefined,
   } as const;
 }
 
-/** combobox 입력 칸의 값과 이벤트 (치기·자판·포커스 잃음) */
+/** combobox 입력 칸의 값과 이벤트 (누르기·치기·자판·포커스 잃음) */
 function comboboxHandlers(search: PlaceSearch, onBlur: () => void) {
   return {
     value: search.query,
+    onClick: search.reveal,
     onChange: (event: ChangeEvent<HTMLInputElement>) => {
       search.type(event.target.value);
     },
@@ -162,7 +192,10 @@ function comboboxHandlers(search: PlaceSearch, onBlur: () => void) {
   };
 }
 
-/** 출생지 검색 칸: 시·군·구 이름을 치면 목록에서 고른다 (FR-IN-04) */
+/**
+ * 출생지 검색 칸: 시·군·구 이름을 치거나 시·도를 눌러 고른다 (FR-IN-04, T18.10).
+ * 목록은 이 칸을 감싼 relative 상자의 너비로 펼친다
+ */
 export function PlaceCombobox({
   code,
   onSelect,
@@ -172,20 +205,19 @@ export function PlaceCombobox({
   describedBy,
 }: PlaceComboboxProps) {
   const search = usePlaceSearch(code, onSelect);
-  const expanded = search.open && search.query.trim() !== '';
   return (
-    <div className="relative">
+    <>
       <Input
         id={FIELD_IDS.place}
         ref={inputRef}
-        {...comboboxAria(search, expanded)}
+        {...comboboxAria(search)}
         aria-invalid={invalid}
         aria-describedby={describedBy}
         autoComplete="off"
-        placeholder="예: 종로구, 수원시, 제주"
+        placeholder="예: 종로구, 강원"
         {...comboboxHandlers(search, onBlur)}
       />
-      {expanded && <PlaceOptionList search={search} />}
-    </div>
+      {search.open && <PlacePanel search={search} />}
+    </>
   );
 }

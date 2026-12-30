@@ -4,14 +4,12 @@ import { useController, useFormContext, useWatch } from 'react-hook-form';
 
 import { Label } from '@/components/ui/label';
 import type { BirthFormValues } from '@/features/birth-form/form-values';
+import { placeHint } from '@/features/birth-form/place-choices';
 
 import { ChoiceGroup } from './choice-group';
 import { FIELD_IDS } from './field-ids';
 import { FieldError } from './field-error';
 import { PlaceCombobox } from './place-combobox';
-
-/** 경도를 보여 줄 소수 자릿수 */
-const LONGITUDE_DIGITS = 2;
 
 const REGION_CHOICES = [
   { value: 'KR', label: '국내' },
@@ -30,7 +28,7 @@ const OverseasPlaceFields = dynamic(
 );
 
 /**
- * 출생지: 국내는 시·군·구 검색, 해외는 나라 → 시간대 + 경도 (FR-IN-04·05).
+ * 출생지: 국내는 시·군·구 검색이나 시·도 고르기(T18.10), 해외는 나라 → 시간대 + 경도 (FR-IN-04·05).
  * 국내·해외 전환은 검색 칸 옆에 두어 360px 화면 한 장에 폼이 들어가게 한다.
  */
 export function PlaceField() {
@@ -41,7 +39,7 @@ export function PlaceField() {
   return (
     <div className="space-y-2">
       <PlaceHeader overseas={overseas} />
-      <div className="flex items-center gap-2">
+      <div className="relative flex items-center gap-2">
         <ChoiceGroup
           label="출생지 지역"
           choices={REGION_CHOICES}
@@ -58,14 +56,10 @@ export function PlaceField() {
   );
 }
 
-/** 출생지 이름표와 도움말 (국내는 고른 곳의 경도) */
+/** 출생지 이름표와 도움말 (국내는 고른 곳의 경도, 넓게 골랐으면 시·군을 권하는 말) */
 function PlaceHeader({ overseas }: { overseas: boolean }) {
   const placeCode = useWatch<BirthFormValues, 'placeCode'>({ name: 'placeCode' });
   const place = overseas ? undefined : findPlaceByCode(placeCode);
-  const domesticHint =
-    place === undefined
-      ? '국내 시·군·구'
-      : `동경 ${place.longitude.toFixed(LONGITUDE_DIGITS)}° (진태양시 보정)`;
   return (
     <div className="flex items-baseline justify-between gap-2">
       {overseas ? (
@@ -74,7 +68,7 @@ function PlaceHeader({ overseas }: { overseas: boolean }) {
         <Label htmlFor={FIELD_IDS.place}>출생지</Label>
       )}
       <span className="text-xs text-muted-foreground">
-        {overseas ? '나라 → 시간대 → 경도' : domesticHint}
+        {overseas ? '나라 → 시간대 → 경도' : placeHint(place)}
       </span>
     </div>
   );

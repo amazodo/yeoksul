@@ -1,6 +1,8 @@
 import { jeolOnOrBefore, type BoundaryNotice } from '@yeoksul/engine';
 import type { JasiRule } from '@yeoksul/knowledge';
 
+import { isWideReach } from '@/features/birth-form/place-choices';
+
 import { BOUNDARY_LABELS, JASI_RULE_LABELS, pillarListLabel, solarTermLabel } from './labels';
 import { withSubject } from './particles';
 import { formatClock, formatDuration, formatLocal, localClockOf } from './time-format';
@@ -16,11 +18,29 @@ export interface BoundaryContext {
   readonly hourKnown: boolean;
   /** 시각을 대략(±10분)으로 넣었는지 (T2.5) */
   readonly timeApproximate: boolean;
+  /** 출생지를 넓게 골라 사주 시계가 달라지는 폭 (분, T18.10) */
+  readonly placeReachMinutes: number;
   readonly jasiRule: JasiRule;
 }
 
-/** 시각을 알 때 경계 안내의 이유: 입력이 대략이면 그 사실, 아니면 자료 오차 */
-function nearEventReason(notice: BoundaryNotice, timeApproximate: boolean): string {
+/** 폭을 보여 줄 소수 자릿수 */
+const REACH_DIGITS = 1;
+
+/** 출생지를 넓게 골라 달라질 수 있는 경계인지. 절기가 드는 순간은 어디서나 같다 */
+export function dependsOnPlace(
+  { kind }: BoundaryNotice,
+  { hourKnown, placeReachMinutes }: BoundaryContext,
+): boolean {
+  return hourKnown && isWideReach(placeReachMinutes) && (kind === 'hour-branch' || kind === 'jasi');
+}
+
+/** 시각을 알 때 경계 안내의 이유: 출생지가 넓거나 시각이 대략이면 그 사실, 아니면 자료 오차 */
+function nearEventReason(notice: BoundaryNotice, context: BoundaryContext): string {
+  const { timeApproximate, placeReachMinutes } = context;
+  if (dependsOnPlace(notice, context)) {
+    const place = `출생지를 넓게 골라(그 안에서 ±${placeReachMinutes.toFixed(REACH_DIGITS)}분)`;
+    return timeApproximate ? `입력한 시각이 대략(±10분)이고 ${place}` : place;
+  }
   if (timeApproximate) return '입력한 시각이 대략(±10분)이라';
   return notice.kind === 'solar-term'
     ? '절입 시각 자료의 오차 범위 안이라'
@@ -36,10 +56,10 @@ function eventName(notice: BoundaryNotice): string {
 }
 
 /** 시각을 알 때: 절입·시진·일진 경계와의 차이 */
-function nearEventBody(notice: BoundaryNotice, timeApproximate: boolean): string {
+function nearEventBody(notice: BoundaryNotice, context: BoundaryContext): string {
   const when = formatLocal(localClockOf(notice.at));
   const side = notice.minutesFromBoundary < 0 ? '앞' : '뒤';
-  const reason = nearEventReason(notice, timeApproximate);
+  const reason = nearEventReason(notice, context);
   const affects = withSubject(pillarListLabel(notice.affects));
   return `${eventName(notice)}(시계로 ${when})보다 ${formatDuration(notice.minutesFromBoundary)} ${side}에 태어났습니다. ${reason} ${affects} 달라질 수 있습니다.`;
 }
@@ -82,6 +102,6 @@ export function boundaryText(notice: BoundaryNotice, context: BoundaryContext): 
   }
   if (notice.kind === 'jasi-rule') return { title, body: jasiRuleBody(notice, context) };
   return context.hourKnown
-    ? { title, body: nearEventBody(notice, context.timeApproximate) }
+    ? { title, body: nearEventBody(notice, context) }
     : { title: UNKNOWN_TIME_TITLE, body: unknownTimeBody(notice) };
 }

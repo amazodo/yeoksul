@@ -42,7 +42,7 @@ export const BIRTH_FORM_MESSAGES = {
   hourInvalid: '시는 0~23 사이 숫자로 입력하세요. (오후 3시 → 15)',
   minuteInvalid: '분은 0~59 사이 숫자로 입력하세요.',
   sexRequired: '성별을 고르세요. 대운 방향을 정하는 데 씁니다.',
-  placeRequired: '출생지를 검색해서 목록에서 고르세요.',
+  placeRequired: '출생지를 목록에서 고르세요. 시·도만 골라도 됩니다.',
 } as const;
 
 /** 폼 칸 하나의 오류 */
@@ -158,7 +158,7 @@ function timeIssues(values: BirthFormValues): FieldIssue[] {
   ]);
 }
 
-/** 출생지 확인: 국내는 목록에서 고른 시·군·구, 해외는 나라·시간대·경도 (FR-IN-04·05) */
+/** 출생지 확인: 국내는 목록에서 고른 시·도나 시·군·구, 해외는 나라·시간대·경도 (FR-IN-04·05) */
 function placeIssues(values: BirthFormValues): FieldIssue[] {
   if (values.placeRegion === 'overseas') return overseasIssues(values);
   if (findPlaceByCode(values.placeCode) !== undefined) return [];

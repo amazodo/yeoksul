@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatGanji } from '../ganji/sexagenary';
+import { birthPlaceOf, searchPlaces, type PlaceEntry } from '../place';
+import { ULLEUNG_CODE } from '../place/places';
 import type { LocalDateTime } from '../types/calendar';
 import type { BirthInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
@@ -265,6 +267,54 @@ describe('때만 아는 출생 (T18.9)', () => {
     expect(result.trace[0]?.detail).toContain('time=unknown(dawn)');
     const whole = calculate({ ...base, time: { known: false } });
     expect([whole.timePeriod, whole.possibleHours]).toEqual([null, []]);
+  });
+});
+
+describe('출생지를 넓게 골랐을 때 (T18.10)', () => {
+  /** 그 출생지에서 그 시각에 태어난 사주 */
+  const calculateAt = (place: PlaceEntry, time: { hour: number; minute: number }) =>
+    calculate({
+      ...solarInput({ year: 1990, month: 5, day: 15, ...time }),
+      place: birthPlaceOf(place),
+    });
+  const placeOf = (query: string) => {
+    const [place] = searchPlaces(query);
+    if (place === undefined) throw new Error(query);
+    return place;
+  };
+  /** 오후 9시~11시 59분. 시진이 바뀌는 때와 밤 11시(사주 시계)가 모두 들어 있다 */
+  const times = Array.from({ length: 180 }, (_, index) => ({
+    hour: 21 + Math.floor(index / 60),
+    minute: index % 60,
+  }));
+
+  it.each(['강원', '경북', '전남', '경기', '수원', '광주광역시'])(
+    '%s: 그 안 어느 시·군의 사주든 지금 결과이거나 후보에 있다',
+    (query) => {
+      const area = placeOf(query);
+      const inside = searchPlaces(area.district ?? area.province, 100).filter(
+        ({ code, province, longitudeReach }) =>
+          code !== ULLEUNG_CODE && province === area.province && longitudeReach === 0,
+      );
+      expect(inside.length).toBeGreaterThan(3);
+      for (const time of times) {
+        const wide = calculateAt(area, time);
+        const known = [wide.pillars, ...wide.candidates.map(({ pillars }) => pillars)].map(text);
+        for (const place of inside) expect(known).toContain(text(calculateAt(place, time).pillars));
+      }
+    },
+  );
+
+  it('폭은 결과에 담고, 진태양시를 쓰지 않으면 0', () => {
+    const input = {
+      ...solarInput({ year: 1990, month: 5, day: 15, hour: 15, minute: 40 }),
+      place: birthPlaceOf(placeOf('강원')),
+    };
+    expect(calculate(input).placeReachMinutes).toBeCloseTo(3.7, 1);
+    expect(calculate(input, { trueSolarTime: 'off' }).placeReachMinutes).toBe(0);
+    expect(calculate(solarInput({ ...input.date, hour: 15, minute: 40 })).placeReachMinutes).toBe(
+      0,
+    );
   });
 });
 

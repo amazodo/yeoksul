@@ -7,13 +7,19 @@ import type { Branch } from '@yeoksul/knowledge';
 import { epochDayOf } from '../calendar/gregorian';
 import { monthTimingOf } from '../calendar/solar-terms';
 import { toSolarDate } from '../calendar/lunar';
-import { analyzeKnownTime, analyzeUnknownTime, type BoundaryAnalysis } from '../pillars/boundaries';
+import {
+  analyzeKnownTime,
+  analyzeUnknownTime,
+  type BirthPrecision,
+  type BoundaryAnalysis,
+} from '../pillars/boundaries';
 import type { PillarComputation, PillarSettings } from '../pillars/four-pillars';
 import { hourRangeOf, middleHourOf, type DayPeriod } from '../time/day-period';
 import { birthTimeZoneOf, resolveLocalTime, type LocalTimeResolution } from '../time/timezone';
+import { longitudeSpanMinutes } from '../time/true-solar-time';
 import type { CalendarDate, LocalDateTime } from '../types/calendar';
 import type { EngineError, EngineResult } from '../types/errors';
-import type { BirthDateInput, BirthInput, BirthTimeInput } from '../types/input';
+import type { BirthDateInput, BirthInput, BirthPlace, BirthTimeInput } from '../types/input';
 import type { FourPillars } from '../types/pillars';
 import { SUPPORTED_FIRST_BIRTH_DATE, SUPPORTED_LAST_BIRTH_DATE } from '../types/range';
 import type { CalculateSaju, CalculationOutcome } from '../types/result';
@@ -55,16 +61,16 @@ export function supportedSolarDate(date: BirthDateInput): EngineResult<CalendarD
   return inRange ? solar : { ok: false, error: outOfRange(date) };
 }
 
-/** 시각을 알 때: 그 시각으로 4주와 경계 후보 (시각이 대략이면 경계 판정 폭 10분, T2.5) */
+/** 시각을 알 때: 그 시각으로 4주와 경계 후보 (시각이 대략이거나 출생지가 넓으면 판정 폭을 넓힌다) */
 function analyzeKnown(
   local: LocalDateTime,
   longitude: number,
   settings: PillarSettings,
-  approximate: boolean,
+  precision: BirthPrecision,
 ): EngineResult<Analysis> {
   const resolution = resolveLocalTime(local, settings.timeZone);
   if (!resolution.ok) return resolution;
-  const analysis = analyzeKnownTime(resolution.value, longitude, settings, approximate);
+  const analysis = analyzeKnownTime(resolution.value, longitude, settings, precision);
   const { computation } = analysis;
   return {
     ok: true,
@@ -95,6 +101,12 @@ function analyzeUnknown(
   return { ok: true, value: { ...rest, local, resolution: resolution.value, computation: middle } };
 }
 
+/** 넓게 고른 출생지 안에서 사주 시계가 달라지는 폭 (분). 진태양시를 쓰지 않으면 지역과 상관없다 */
+function placeReachMinutesOf(place: BirthPlace, settings: PillarSettings): number {
+  if (place.region !== 'KR' || settings.trueSolarTime !== 'longitude') return 0;
+  return longitudeSpanMinutes(place.longitudeReach ?? 0);
+}
+
 /** 입력 시각(앎·대략·모름)에 따라 4주와 경계 후보 */
 function analyzeInput(
   input: BirthInput,
@@ -104,7 +116,8 @@ function analyzeInput(
   const { longitude } = input.place;
   if (!input.time.known) return analyzeUnknown(date, longitude, settings, input.time.period);
   const { hour, minute, approximate = false } = input.time;
-  return analyzeKnown({ ...date, hour, minute }, longitude, settings, approximate);
+  const precision = { approximate, placeReachMinutes: placeReachMinutesOf(input.place, settings) };
+  return analyzeKnown({ ...date, hour, minute }, longitude, settings, precision);
 }
 
 /** 시각을 얼마나 아는지: 앎, 대략, 때만 앎 (T18.9) */
@@ -134,6 +147,7 @@ export const calculateSaju: CalculateSaju = (input, options): CalculationOutcome
   const result = {
     ...found,
     ...facts,
+    placeReachMinutes: placeReachMinutesOf(input.place, settings),
     dayDate: computation.dayDate,
     trace: buildTrace({ ...context, computation, hourKnown: facts.hourKnown }),
     options: resolved,

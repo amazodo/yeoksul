@@ -28,6 +28,7 @@ const RESULT_WITHOUT_HOUR: CalculationResult = {
   dayDate: { year: 1990, month: 5, day: 10 },
   hourKnown: false,
   timeApproximate: false,
+  placeReachMinutes: 0,
   timePeriod: null,
   possibleHours: [],
   boundaries: [],

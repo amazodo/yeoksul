@@ -47,6 +47,10 @@ export const PRIVACY_TEXT = privacyTextOf(FEATURES.chat);
 export const SUPPORTED_BROWSERS_TEXT =
   '지원 브라우저: 아이폰 Safari, 안드로이드 Chrome·삼성 인터넷, 데스크톱 Chrome·Edge·Safari 최신 버전';
 
+/** 출생지 좌표의 출처. 공공누리 제1유형은 출처를 적는 것이 조건이다 (DV-D30, T18.10) */
+export const PLACE_SOURCE_TEXT =
+  '출생지 좌표 출처: 기상청 동네예보 지점 좌표(위도, 경도) 정보, 공공누리 제1유형';
+
 /** 면책 문구 (PRD 7.4): 화면 바닥글과 결과 이미지가 함께 쓴다 */
 export const DISCLAIMER_TEXT =
   '이 서비스의 결과는 전통 역학 이론에 기반한 참고 정보이며, 과학적으로 검증된 예측이 아닙니다. 건강·법률·재정 등 중요한 결정은 해당 분야 전문가와 상담하세요.';

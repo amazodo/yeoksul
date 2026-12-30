@@ -40,6 +40,7 @@ function boundaryBodies(result: CalculationResult): string[] {
   const context = {
     hourKnown: result.hourKnown,
     timeApproximate: result.timeApproximate,
+    placeReachMinutes: result.placeReachMinutes,
     jasiRule: result.options.jasiRule,
   };
   return result.boundaries.map((notice) => {

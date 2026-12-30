@@ -1,7 +1,13 @@
 import { type Page } from '@playwright/test';
 
 import { expect, test } from './fixtures';
-import { SAMPLE_ENTRY, chartPillars, fillBirth, waitForHydration } from './helpers';
+import {
+  SAMPLE_ENTRY,
+  chartPillars,
+  fillBirth,
+  fillDateTimeSex,
+  waitForHydration,
+} from './helpers';
 
 /** 작은 휴대폰 화면 (NFR-WEB-01). 주소창·자판을 뺀 높이를 넉넉히 잡은 값 */
 const MOBILE = { width: 360, height: 640 } as const;
@@ -39,7 +45,7 @@ test('빈 폼을 내면 칸마다 무엇을 넣어야 하는지 알리고 첫 �
   await expect(page.getByText('태어난 해를 입력하세요.')).toBeVisible();
   await expect(page.getByText("태어난 시를 입력하세요. 모르면 '모름'을 고르세요.")).toBeVisible();
   await expect(page.getByText('성별을 고르세요. 대운 방향을 정하는 데 씁니다.')).toBeVisible();
-  await expect(page.getByText('출생지를 검색해서 목록에서 고르세요.')).toBeVisible();
+  await expect(page.getByText('출생지를 목록에서 고르세요. 시·도만 골라도 됩니다.')).toBeVisible();
   await expect(page.getByLabel('태어난 해')).toBeFocused();
   await expect(page.getByLabel('태어난 해')).toHaveAttribute('aria-invalid', 'true');
   await page.evaluate(() => {
@@ -87,10 +93,53 @@ test('출생지는 자판으로도 고른다: 화살표와 Enter (FR-IN-04)', as
   await place.fill('제주시');
   await place.press('Enter');
   await expect(place).toHaveValue('제주특별자치도 제주시');
+  // 못 찾으면 시·도를 권한다. 가리키지 않은 Enter로는 고르지 않는다 (T18.10)
   await place.fill('없는동네');
-  await expect(
-    page.getByText('검색 결과가 없습니다. 시·군·구 이름으로 찾아 보세요.'),
-  ).toBeVisible();
+  await expect(page.getByText('찾는 이름이 없어요. 시·도만 골라도 돼요.')).toBeVisible();
+  await expect(page.getByRole('listbox', { name: '시·도' })).toBeVisible();
+  await place.press('Enter');
+  await expect(place).toHaveValue('없는동네');
+  await expect(page.getByRole('listbox', { name: '시·도' })).toHaveCount(0);
+});
+
+test('시·도만 골라도 사주를 보고, 이어서 시·군으로 좁힌다 (T18.10)', async ({ page }) => {
+  await page.goto('/');
+  await fillDateTimeSex(page, { ...SAMPLE_ENTRY, time: '15:32' });
+  const place = page.getByRole('combobox', { name: '출생지' });
+  await place.click();
+  const provinces = page.getByRole('listbox', { name: '시·도' });
+  await expect(provinces.getByRole('option')).toHaveCount(17);
+  await page.screenshot({ path: 'test-results/birth-form-provinces-360.png' });
+  await provinces.getByRole('option', { name: '강원' }).click();
+  await expect(place).toHaveValue('강원특별자치도');
+  await expect(page.getByText('시·군까지 알면 더 정확해요')).toBeVisible();
+
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByText(/어느 시나 군인지에 따라 시의 글자가 바뀔 수/)).toBeVisible();
+  await page.getByRole('link', { name: '입력 고치기' }).first().click();
+  await expect(place).toHaveValue('강원특별자치도');
+
+  // 다시 누르면 그 안의 시·군이 펼쳐진다
+  await place.click();
+  await page.getByRole('option', { name: '강원특별자치도 강릉시' }).click();
+  await page.getByRole('button', { name: '사주 보기' }).click();
+  await expect(page.getByText(/· 강원특별자치도 강릉시$/)).toBeVisible();
+  await expect(page.getByText(/어느 시나 군인지에 따라/)).toHaveCount(0);
+});
+
+test('구가 있는 시는 시까지만 골라도 된다 (T18.10)', async ({ page }) => {
+  await page.goto('/');
+  await waitForHydration(page);
+  const place = page.getByRole('combobox', { name: '출생지' });
+  await place.fill('수원');
+  await page.getByRole('option', { name: '경기도 수원시', exact: true }).click();
+  await expect(place).toHaveValue('경기도 수원시');
+  await expect(page.getByText(/^동경 127\.\d\d°/)).toBeVisible();
+});
+
+test('바닥글에 출생지 좌표의 출처를 적는다 (공공누리 제1유형)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('contentinfo').getByText(/출처: 기상청/)).toBeVisible();
 });
 
 test('내면 결과 화면에 여덟 글자, 고치기로 돌아오면 입력이 남아 있다', async ({ page }) => {

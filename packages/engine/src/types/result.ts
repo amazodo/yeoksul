@@ -98,6 +98,11 @@ export interface CalculationResult {
   readonly hourKnown: boolean;
   /** 출생 시각을 대략(±10분)으로 입력했으면 true. 경계 판정 폭을 10분으로 넓혔다 (T2.5) */
   readonly timeApproximate: boolean;
+  /**
+   * 출생지를 시·도나 시로 넓게 골랐을 때, 그 안 어디냐에 따라 사주 시계가 달라지는 폭(분, 한쪽).
+   * 경계 판정 폭을 그만큼 넓혔다. 시·군·구를 골랐거나 진태양시를 쓰지 않으면 0 (T18.10)
+   */
+  readonly placeReachMinutes: number;
   /** 시각을 모르고 때(새벽 등)만 알면 그 때. 시각을 알거나 때도 모르면 null (T18.9) */
   readonly timePeriod: DayPeriod | null;
   /** 때를 알 때 될 수 있는 시지 (시간 순서). 시각을 알거나 때도 모르면 빈 배열 (T18.9) */

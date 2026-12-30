@@ -35,6 +35,11 @@ export interface DomesticBirthPlace {
   readonly name: string;
   /** 동경(도, 소수). 지방평균태양시 = UTC + 경도 × 4분 (D9) */
   readonly longitude: number;
+  /**
+   * 시·도나 시까지만 골랐을 때, 경도(그 지역의 가운데)에서 동서 끝까지의 거리(도, T18.10).
+   * 그만큼 시진·자시 경계 판정 폭을 넓힌다. 시·군·구를 골랐으면 없다
+   */
+  readonly longitudeReach?: number;
 }
 
 /** 해외 출생지: 고른 시간대의 전이 표(또는 직접 정한 표준시)와 경도 (FR-IN-05, T6.4) */

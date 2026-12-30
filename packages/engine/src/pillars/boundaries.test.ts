@@ -11,6 +11,7 @@ import {
   analyzeUnknownTime,
   APPROXIMATE_TIME_MARGIN_MINUTES,
   CLOCK_BOUNDARY_MARGIN_MINUTES,
+  type BirthPrecision,
 } from './boundaries';
 import type { PillarSettings } from './four-pillars';
 
@@ -64,9 +65,10 @@ function termInstant(year: number, id: string): number {
   return moment.instant.epochMilliseconds;
 }
 
-describe('절입 경계 (solar-term)', () => {
-  const ipchun = termInstant(2024, 'ipchun'); // KASI 값: 판정 폭 1분
+/** 2024년 입춘. KASI 값이라 판정 폭 1분 */
+const ipchun = termInstant(2024, 'ipchun');
 
+describe('절입 경계 (solar-term)', () => {
   it('입춘 순간 출생: 1밀리초 전의 사주(전해·丑월)를 후보로, 연주·월주가 바뀐다', () => {
     const analysis = analyzeKnownTime(atInstant(ipchun), 135, JEONG);
     expect(text(analysis.computation.pillars).slice(0, 5)).toBe('甲辰 丙寅');
@@ -123,6 +125,27 @@ describe('시진 경계 (hour-branch)', () => {
     expect(notice?.kind).toBe('hour-branch');
     expect(notice?.minutesFromBoundary).toBeCloseTo(1.92, 2);
     expect(notices(resolve(local), 135, JEONG)).toEqual([]);
+  });
+});
+
+describe('출생지를 넓게 골랐을 때 (T18.10)', () => {
+  const local = { year: 2000, month: 6, day: 15, hour: 13, minute: 6 };
+  const wide = (precision: BirthPrecision) =>
+    analyzeKnownTime(resolve(local), 135, JEONG, precision).boundaries.map(({ kind }) => kind);
+
+  it('시진 경계를 그 지역의 동서 끝까지 더 본다 (6분 떨어짐, 폭 3분 + 3.7분)', () => {
+    expect(wide({})).toEqual([]);
+    expect(wide({ placeReachMinutes: 2.9 })).toEqual([]);
+    expect(wide({ placeReachMinutes: 3.7 })).toEqual(['hour-branch']);
+  });
+
+  it('시각까지 대략이면 두 폭을 더한다. 절입 경계는 출생지와 상관없다', () => {
+    const later = { ...local, minute: 13 };
+    const both = { approximate: true, placeReachMinutes: 3.7 };
+    expect(analyzeKnownTime(resolve(later), 135, JEONG, both).boundaries).toHaveLength(1);
+    const afterIpchun = atInstant(ipchun + 4 * MINUTE_MS);
+    const { boundaries } = analyzeKnownTime(afterIpchun, 135, JEONG, { placeReachMinutes: 3.7 });
+    expect(boundaries.filter(({ kind }) => kind === 'solar-term')).toEqual([]);
   });
 });
 
@@ -266,11 +289,9 @@ describe('출생 시각이 대략일 때 (T2.5): 판정 폭 3분 → 10분', () 
 
   /** 대략으로 넣은 시각의 경계 안내 */
   function approximate(resolution: LocalTimeResolution) {
-    return analyzeKnownTime(resolution, 135, JEONG, true).boundaries.map((notice) => [
-      notice.kind,
-      notice.affects.join(','),
-      notice.minutesFromBoundary,
-    ]);
+    return analyzeKnownTime(resolution, 135, JEONG, { approximate: true }).boundaries.map(
+      (notice) => [notice.kind, notice.affects.join(','), notice.minutesFromBoundary],
+    );
   }
 
   it('시진 경계 7분: 기본 폭이면 안내 없음, 대략이면 시주 후보', () => {
