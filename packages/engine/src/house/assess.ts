@@ -16,6 +16,7 @@ import { fortuneScoreOf, type FortuneScore } from '../fortune';
 import type { Sex } from '../types/input';
 import { birthGuaOf, directionRowOf, houseStarOf, oppositeDirection } from './directions';
 import type { HouseTables } from './directions';
+import { movedFindingsOf, starFindingsOf, type HouseBuilding } from './history';
 import { readHouseItem } from './reading';
 
 /** 방향을 묻는 자리: 거실의 큰 창, 현관, 안방, 부엌, 머리 두는 쪽 */
@@ -28,12 +29,16 @@ export interface HouseAnswersInput {
   readonly items: readonly HouseItem[];
   /** 함께 볼 사람. 해는 입춘에 바뀌는 해 */
   readonly person: { readonly year: number; readonly sex: Sex } | null;
+  /** 전에 살던 집이 있는 쪽 (T15.4) */
+  readonly from: HouseDirection | null;
+  /** 지은 때와 앉은 방향 (T15.4) */
+  readonly building: HouseBuilding | null;
 }
 
 /** 풀이 하나 */
 export interface HouseFinding {
   readonly id: string;
-  readonly area: 'direction' | 'person' | HouseArea;
+  readonly area: 'direction' | 'moved' | 'stars' | 'person' | HouseArea;
   readonly title: string;
   readonly text: string;
   readonly tip: string | null;
@@ -194,7 +199,7 @@ function itemFindingsOf({ items }: HouseAnswersInput, cards: readonly RuleCard[]
   });
 }
 
-/** 답한 것의 풀이 모두 (방향, 사람, 공간 차례) */
+/** 답한 것의 풀이 모두 (방향, 집의 내력, 사람, 공간 차례) */
 export function houseFindingsOf(input: HouseAnswersInput, sources: HouseSources): HouseFinding[] {
   const { tables, cards } = sources;
   return [
@@ -202,14 +207,16 @@ export function houseFindingsOf(input: HouseAnswersInput, sources: HouseSources)
     ...pairFindingsOf(input, tables),
     ...groupFindingsOf(input, tables),
     ...headFindingsOf(input, tables),
+    ...movedFindingsOf(input, tables),
+    ...starFindingsOf(input, tables),
     ...personFindingsOf(input, tables),
     ...itemFindingsOf(input, cards),
   ];
 }
 
-/** 종합 점수: 풀이마다의 점수를 무게로 평균한다. 풀이가 적으면 null */
+/** 종합 점수: 풀이마다의 점수를 무게로 평균한다. 셈에 드는 풀이가 적으면 null */
 export function houseScoreOf(findings: readonly HouseFinding[]): FortuneScore | null {
-  if (findings.length < HOUSE_MIN_FINDINGS) return null;
+  if (findings.filter((item) => item.weight > 0).length < HOUSE_MIN_FINDINGS) return null;
   const weight = findings.reduce((sum, item) => sum + item.weight, 0);
   const total = findings.reduce((sum, item) => sum + item.score * item.weight, 0);
   return fortuneScoreOf(total / weight);

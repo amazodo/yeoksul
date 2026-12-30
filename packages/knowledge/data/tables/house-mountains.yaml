@@ -1,0 +1,251 @@
+# 24방위와 현공의 음양, 양의 집에서의 자리 이름 (T15.4)
+kind: table
+id: house-mountains
+title: 24방위
+description: '정북(子)부터 시계 방향으로 15도씩이다. dragon은 한 궁의 세 자리 가운데 지원(earth)·천원(sky)·인원(person), forward는 그 자리로 셈할 때 별이 나아가는지, substitute는 자리의 가운데 아홉 도를 벗어났을 때(체괘) 쓰는 별이다. spirit은 양의 집에서 그 자리의 이름이고, 음의 집은 반 바퀴 돌려 쓴다(네 귀퉁이의 문 이름은 그대로). 체괘의 별은 「靑囊奧語」에 열두 자리가 있고 나머지는 DV-D58을 따랐다. 이름은 옛 책의 것이라 화면에 내지 않는다.'
+sources:
+  - { id: DV-D63, locator: '『宅經』 卷下 두 그림의 스물네 자리' }
+  - { id: DV-D100, locator: '2.2.3 24좌의 순역 · 2.2.4 하괘와 체괘' }
+  - { id: DV-D101, locator: '「靑囊奧語」 첫 네 구' }
+  - { id: DV-D58, locator: '替卦訣' }
+rows:
+  - {
+      id: 子,
+      korean: 자,
+      direction: north,
+      dragon: sky,
+      forward: false,
+      substitute: 1,
+      spirit: 사상,
+      spiritHanja: 死喪,
+    }
+  - {
+      id: 癸,
+      korean: 계,
+      direction: north,
+      dragon: person,
+      forward: false,
+      substitute: 1,
+      spirit: 벌옥,
+      spiritHanja: 罰獄,
+    }
+  - {
+      id: 丑,
+      korean: 축,
+      direction: northeast,
+      dragon: earth,
+      forward: false,
+      substitute: 7,
+      spirit: 관옥,
+      spiritHanja: 官獄,
+    }
+  - {
+      id: 艮,
+      korean: 간,
+      direction: northeast,
+      dragon: sky,
+      forward: true,
+      substitute: 7,
+      spirit: 귀문,
+      spiritHanja: 鬼門,
+    }
+  - {
+      id: 寅,
+      korean: 인,
+      direction: northeast,
+      dragon: person,
+      forward: true,
+      substitute: 9,
+      spirit: 천형,
+      spiritHanja: 天刑,
+    }
+  - {
+      id: 甲,
+      korean: 갑,
+      direction: east,
+      dragon: earth,
+      forward: true,
+      substitute: 1,
+      spirit: 택형,
+      spiritHanja: 宅刑,
+    }
+  - {
+      id: 卯,
+      korean: 묘,
+      direction: east,
+      dragon: sky,
+      forward: false,
+      substitute: 2,
+      spirit: 형옥,
+      spiritHanja: 刑獄,
+    }
+  - {
+      id: 乙,
+      korean: 을,
+      direction: east,
+      dragon: person,
+      forward: false,
+      substitute: 2,
+      spirit: 등사,
+      spiritHanja: 螣蛇,
+    }
+  - {
+      id: 辰,
+      korean: 진,
+      direction: southeast,
+      dragon: earth,
+      forward: false,
+      substitute: 6,
+      spirit: 백호,
+      spiritHanja: 白虎,
+    }
+  - {
+      id: 巽,
+      korean: 손,
+      direction: southeast,
+      dragon: sky,
+      forward: true,
+      substitute: 6,
+      spirit: 풍문,
+      spiritHanja: 風門,
+    }
+  - {
+      id: 巳,
+      korean: 사,
+      direction: southeast,
+      dragon: person,
+      forward: true,
+      substitute: 6,
+      spirit: 천복,
+      spiritHanja: 天福,
+    }
+  - {
+      id: 丙,
+      korean: 병,
+      direction: south,
+      dragon: earth,
+      forward: true,
+      substitute: 7,
+      spirit: 명당,
+      spiritHanja: 明堂,
+    }
+  - {
+      id: 午,
+      korean: 오,
+      direction: south,
+      dragon: sky,
+      forward: false,
+      substitute: 9,
+      spirit: 길창,
+      spiritHanja: 吉昌,
+    }
+  - {
+      id: 丁,
+      korean: 정,
+      direction: south,
+      dragon: person,
+      forward: false,
+      substitute: 9,
+      spirit: 천창,
+      spiritHanja: 天倉,
+    }
+  - {
+      id: 未,
+      korean: 미,
+      direction: southwest,
+      dragon: earth,
+      forward: false,
+      substitute: 2,
+      spirit: 천부,
+      spiritHanja: 天府,
+    }
+  - {
+      id: 坤,
+      korean: 곤,
+      direction: southwest,
+      dragon: sky,
+      forward: true,
+      substitute: 2,
+      spirit: 인문,
+      spiritHanja: 人門,
+    }
+  - {
+      id: 申,
+      korean: 신,
+      direction: southwest,
+      dragon: person,
+      forward: true,
+      substitute: 1,
+      spirit: 옥당,
+      spiritHanja: 玉堂,
+    }
+  - {
+      id: 庚,
+      korean: 경,
+      direction: west,
+      dragon: earth,
+      forward: true,
+      substitute: 9,
+      spirit: 택덕,
+      spiritHanja: 宅德,
+    }
+  - {
+      id: 酉,
+      korean: 유,
+      direction: west,
+      dragon: sky,
+      forward: false,
+      substitute: 7,
+      spirit: 대덕,
+      spiritHanja: 大德,
+    }
+  - {
+      id: 辛,
+      korean: 신,
+      direction: west,
+      dragon: person,
+      forward: false,
+      substitute: 7,
+      spirit: 금궤,
+      spiritHanja: 金匱,
+    }
+  - {
+      id: 戌,
+      korean: 술,
+      direction: northwest,
+      dragon: earth,
+      forward: false,
+      substitute: 6,
+      spirit: 청룡,
+      spiritHanja: 靑龍,
+    }
+  - {
+      id: 乾,
+      korean: 건,
+      direction: northwest,
+      dragon: sky,
+      forward: true,
+      substitute: 6,
+      spirit: 천문,
+      spiritHanja: 天門,
+    }
+  - {
+      id: 亥,
+      korean: 해,
+      direction: northwest,
+      dragon: person,
+      forward: true,
+      substitute: 6,
+      spirit: 주작,
+      spiritHanja: 朱雀,
+    }
+  - {
+      id: 壬,
+      korean: 임,
+      direction: north,
+      dragon: earth,
+      forward: true,
+      substitute: 2,
+      spirit: 대화,
+      spiritHanja: 大禍,
+    }

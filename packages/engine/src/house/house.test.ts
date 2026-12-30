@@ -19,9 +19,21 @@ const CARDS = listHouseCards();
 const TABLES: HouseTables = {
   directions: getHouseRows('house-directions'),
   stars: getHouseRows('house-stars'),
+  mountains: getHouseRows('house-mountains'),
+  kinds: getHouseRows('house-kinds'),
+  sides: getHouseRows('house-sides'),
+  times: getHouseRows('house-star-times'),
+  shapes: getHouseRows('house-star-shapes'),
+  yearStars: getHouseRows('house-year-stars'),
 };
 const SOURCES = { tables: TABLES, cards: CARDS };
-const EMPTY: HouseAnswersInput = { places: {}, items: [], person: null };
+const EMPTY: HouseAnswersInput = {
+  places: {},
+  items: [],
+  person: null,
+  from: null,
+  building: null,
+};
 
 /** 자료(DV-D74)의 여덟 괘 표: 생기·천의·연년·복위·화해·육살·오귀·절명의 방향 */
 const SOURCE_STARS: Readonly<Record<HouseDirection, string>> = {

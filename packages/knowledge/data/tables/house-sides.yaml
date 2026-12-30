@@ -1,0 +1,63 @@
+# 양의 집과 음의 집에서 여덟 쪽을 쓰는 법 (T15.4)
+kind: table
+id: house-sides
+title: 여덟 쪽의 쓰임
+description: 'yang과 yin은 집의 음양에 따라 그 쓰임이 놓이는 쪽이다. 스물네 자리를 세 자리씩 묶었다. 복덕 쪽은 넓고 두텁게, 형화 쪽은 낮고 비우고 조용하게, 風門은 비우고 트이게 하라는 말을 살림의 말로 옮겼다. 북서(양)와 남동(음)은 세 자리 가운데 하나가 복덕이라 두 기운이 만나는 자리로 묶었다. 점수와 문장은 이 서비스가 정한 것이다.'
+sources:
+  - { id: DV-D63, locator: '『宅經』 卷下 두 그림의 스물네 자리' }
+rows:
+  - id: open-gate
+    yang: southeast
+    score: 78
+    title: '바람이 드나드는 문의 자리'
+    text: '바람과 사람이 들어오는 길목이라 비워 둘수록 살아나요. 키 큰 장이나 짐으로 막지 않으면 집 전체가 가벼워져요.'
+  - id: deep-gate
+    yin: northwest
+    score: 86
+    title: '집의 어른이 앉는 자리'
+    text: '깊고 든든할수록 좋은 자리예요. 묵직한 가구를 두고 오래 머물면 집의 중심이 잡혀요.'
+  - id: bright
+    yang: south
+    yin: north
+    score: 88
+    title: '맑고 밝게 여는 자리'
+    text: '볕과 손님, 배움이 모이는 자리예요. 불을 환하게 켜고 자주 모이면 바깥일이 잘 풀려요.'
+  - id: store
+    yang: southwest
+    yin: northeast
+    score: 86
+    title: '살림이 쌓이는 자리'
+    text: '들어온 것이 머무는 자리예요. 수납을 이쪽에 모으고 빈 벽을 채우면 살림이 든든해져요.'
+  - id: virtue
+    yang: west
+    yin: east
+    score: 88
+    title: '사람과 이름이 자라는 자리'
+    text: '사람이 모이고 좋은 소식이 도는 자리예요. 깨끗하게 손보고 함께 웃을 일을 이쪽에서 벌이면 좋아요.'
+  - id: border
+    yang: northwest
+    yin: southeast
+    score: 62
+    title: '두 기운이 만나는 자리'
+    text: '힘이 모이는 쪽과 쉬는 쪽이 만나는 곳이에요. 평평하고 깨끗하게 두면 탈 없이 무난해요.'
+  - id: calm
+    yang: north
+    yin: south
+    score: 48
+    title: '조용히 가라앉히는 자리'
+    text: '움직임이 적을수록 좋은 자리예요. 시끄러운 물건이 적고 단정하면 마음이 잘 쉬어 가요.'
+    tip: '낮은 가구와 은은한 불로 차분하게 꾸미고, 못질이나 공사는 다른 쪽부터 하세요.'
+  - id: empty
+    yang: northeast
+    yin: southwest
+    score: 48
+    title: '비워 둘수록 좋은 자리'
+    text: '무겁게 채우면 답답해지는 자리예요. 빈 곳이 있어야 숨을 쉬어요.'
+    tip: '쌓아 둔 짐부터 덜어 내고, 벽 한 면은 비워 두세요.'
+  - id: low
+    yang: east
+    yin: west
+    score: 48
+    title: '낮고 작게 쓰는 자리'
+    text: '크게 벌이기보다 아담하게 쓸 때 편안한 자리예요.'
+    tip: '키 큰 장은 다른 벽으로 옮기고, 눈높이보다 낮은 가구로 맞추세요.'

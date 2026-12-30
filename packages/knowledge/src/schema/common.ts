@@ -4,10 +4,10 @@ import { z } from 'zod';
 export const KEBAB_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /**
- * 자료 ID 본문: 분야(CM·SJ·IC·NM·OT·DV) - 유형(B·P·C·L·D) + 두 자리 번호.
+ * 자료 ID 본문: 분야(CM·SJ·IC·NM·OT·DV) - 유형(B·P·C·L·D) + 두 자리나 세 자리 번호.
  * 규칙 출처: resource/README.md 1.2 자료 ID 규칙
  */
-export const SOURCE_ID_BODY = '(?:CM|SJ|IC|NM|OT|DV)-[BPCLD]\\d{2}';
+export const SOURCE_ID_BODY = '(?:CM|SJ|IC|NM|OT|DV)-[BPCLD]\\d{2,3}';
 
 /** 자료 ID 전체 일치 패턴 (예: SJ-P18) */
 export const SOURCE_ID_PATTERN = new RegExp(`^${SOURCE_ID_BODY}$`);

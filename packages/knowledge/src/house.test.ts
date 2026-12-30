@@ -6,6 +6,7 @@ import {
   HOUSE_AREAS,
   HOUSE_DIRECTIONS,
   HOUSE_ITEMS,
+  HOUSE_MOUNTAINS,
   HOUSE_NOTES,
   HOUSE_STARS,
 } from './schema/house-facts';
@@ -73,6 +74,53 @@ describe('방향과 팔택 표', () => {
     for (const sentence of sentences) {
       expect(checkSentence(sentence), sentence).toEqual([]);
       expect(sentence).not.toMatch(/[\u4e00-\u9fff]/u);
+    }
+  });
+});
+
+describe('집의 내력과 해의 별 표 (T15.4)', () => {
+  const mountains = getHouseRows('house-mountains');
+
+  it('24방위가 정북부터 차례대로 있고, 한 쪽에 지원·천원·인원이 하나씩 있다', () => {
+    expect(mountains.map((row) => row.id)).toEqual([...HOUSE_MOUNTAINS]);
+    for (const direction of HOUSE_DIRECTIONS) {
+      const own = mountains.filter((row) => row.direction === direction);
+      expect(own.map((row) => row.dragon).sort(), direction).toEqual(['earth', 'person', 'sky']);
+      // 천원과 인원은 음양이 같고 지원은 반대다 (DV-D100 2.2.3)
+      const signOf = (dragon: string) => own.find((row) => row.dragon === dragon)?.forward;
+      expect(signOf('person'), direction).toBe(signOf('sky'));
+      expect(signOf('earth'), direction).toBe(signOf('sky') === false);
+    }
+  });
+
+  it('체괘의 별이 「靑囊奧語」의 열두 자리와 같다', () => {
+    const verses = { 2: '坤壬乙', 7: '艮丙辛', 6: '巽辰亥', 1: '甲癸申' };
+    for (const [star, names] of Object.entries(verses)) {
+      for (const { id, substitute } of mountains.filter((row) => names.includes(row.id))) {
+        expect(String(substitute), id).toBe(star);
+      }
+    }
+  });
+
+  it('문장에 금지 표현과 한자가 없고, 사람의 일을 정해 말하지 않는다', () => {
+    const texts = [
+      ...getHouseRows('house-kinds').flatMap((row) => [row.title, row.text]),
+      ...getHouseRows('house-sides').flatMap((row) => [row.title, row.text, row.tip ?? '']),
+      ...getHouseRows('house-star-times').flatMap((row) => [
+        row.door,
+        row.doorText,
+        row.doorTip ?? '',
+        row.bedroom,
+        row.bedroomText,
+        row.bedroomTip ?? '',
+      ]),
+      ...getHouseRows('house-star-shapes').flatMap((row) => [row.title, row.text, row.use]),
+      ...getHouseRows('house-year-stars').map((row) => row.text ?? ''),
+    ].filter((text) => text !== '');
+    expect(new Set(texts).size).toBe(texts.length);
+    for (const text of texts) {
+      expect(checkSentence(text), text).toEqual([]);
+      expect(text).not.toMatch(/[\u4e00-\u9fff]|가난해|부자가|망하|죽|병이/u);
     }
   });
 });

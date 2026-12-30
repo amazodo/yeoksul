@@ -1,9 +1,11 @@
-import type { HouseFinding } from '@yeoksul/engine';
+import type { CalendarDate, HouseFinding } from '@yeoksul/engine';
 
 import { Remedy } from '@/components/fortune/remedy';
 import { PAGE_TITLE_CLASS, ScreenSection } from '@/components/layout/screen-section';
 import { ReferenceSection } from '@/components/fortune/reference-section';
 import { ScoreBox } from '@/components/fortune/score-box';
+import { starPlateOf } from '@/features/house/house-history';
+import { houseSeasonsOf, houseYearOf } from '@/features/house/house-seasons';
 import {
   houseReferenceOf,
   houseReportOf,
@@ -15,6 +17,9 @@ import {
   type HouseSection,
 } from '@/features/house/house-view';
 import type { ViewMode } from '@/stores/view-mode-store';
+
+import { SeasonSidesView } from './season-sides';
+import { StarPlateView } from './star-plate';
 
 /** 풀이 하나와 해 볼 일 */
 function FindingItem({ finding }: { finding: HouseFinding }) {
@@ -56,8 +61,8 @@ function PersonDirections({ person }: { person: HousePerson }) {
   );
 }
 
-/** 묶음 하나 */
-function SectionView({ section }: { section: HouseSection }) {
+/** 묶음 하나. children은 풀이 아래에 덧붙이는 그림 */
+function SectionView({ section, children }: { section: HouseSection; children?: React.ReactNode }) {
   const titleId = `house-section-${section.id}`;
   return (
     <ScreenSection titleId={titleId} title={section.title}>
@@ -66,6 +71,7 @@ function SectionView({ section }: { section: HouseSection }) {
           <FindingItem key={finding.id} finding={finding} />
         ))}
       </ul>
+      {children !== undefined && <div className="mt-7">{children}</div>}
     </ScreenSection>
   );
 }
@@ -106,19 +112,34 @@ function Summary({ report }: { report: HouseReport }) {
   );
 }
 
+const WHOLE_SECTIONS: readonly HouseSection['id'][] = ['direction', 'moved', 'stars', 'person'];
+
 /** 공간 하나가 아니라 집 전체와 사람을 보는 묶음인지 */
 function isWhole({ id }: HouseSection): boolean {
-  return id === 'direction' || id === 'person';
+  return WHOLE_SECTIONS.includes(id);
 }
 
-/** 고른 답의 종합 풀이와 참고 (FR-HS-02~09) */
-export function HouseReadingView({ form, mode }: { form: HouseForm; mode: ViewMode }) {
-  const report = houseReportOf(form);
+interface HouseReadingProps {
+  form: HouseForm;
+  mode: ViewMode;
+  /** 한국의 오늘. 브라우저에서 읽기 전에는 null */
+  today: CalendarDate | null;
+}
+
+/** 고른 답의 종합 풀이와 참고 (FR-HS-02~11) */
+export function HouseReadingView({ form, mode, today }: HouseReadingProps) {
+  const thisYear = today === null ? null : houseYearOf(today);
+  const report = houseReportOf(form, thisYear);
+  const plate = starPlateOf(form, thisYear);
   return (
     <div className="space-y-9 leading-relaxed md:space-y-14" data-house-reading>
       <Summary report={report} />
       {report.sections.filter(isWhole).map((section) => (
-        <SectionView key={section.id} section={section} />
+        <SectionView key={section.id} section={section}>
+          {section.id === 'stars' && plate !== null ? (
+            <StarPlateView plate={plate} isExpert={mode === 'expert'} />
+          ) : undefined}
+        </SectionView>
       ))}
       {form.person !== null && <PersonDirections person={form.person} />}
       {report.sections
@@ -126,7 +147,8 @@ export function HouseReadingView({ form, mode }: { form: HouseForm; mode: ViewMo
         .map((section) => (
           <SectionView key={section.id} section={section} />
         ))}
-      <ReferenceSection content={houseReferenceOf(form)} showIds={mode === 'expert'} />
+      {today !== null && <SeasonSidesView seasons={houseSeasonsOf(today)} />}
+      <ReferenceSection content={houseReferenceOf(form, thisYear)} showIds={mode === 'expert'} />
     </div>
   );
 }

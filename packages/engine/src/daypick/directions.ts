@@ -22,7 +22,10 @@ const LAST_MONTH_BRANCHES: readonly Branch[] = ['子', '丑'];
 const GUEST_CYCLE_DAYS = 10;
 
 /** 입춘에 바뀌는 해 */
-export function directionYearOf({ date, monthBranch }: CalendarDay): number {
+export function directionYearOf({
+  date,
+  monthBranch,
+}: Pick<CalendarDay, 'date' | 'monthBranch'>): number {
   const beforeNewYear = date.month <= NEW_YEAR_MONTH && LAST_MONTH_BRANCHES.includes(monthBranch);
   return beforeNewYear ? date.year - 1 : date.year;
 }

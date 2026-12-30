@@ -44,7 +44,16 @@ import {
   ichingTextRowSchema,
   trigramRowSchema,
 } from './rows/iching';
-import { houseDirectionRowSchema, houseStarRowSchema } from './rows/house';
+import {
+  houseDirectionRowSchema,
+  houseKindRowSchema,
+  houseMountainRowSchema,
+  houseSideRowSchema,
+  houseStarRowSchema,
+  houseStarShapeRowSchema,
+  houseStarTimeRowSchema,
+  houseYearStarRowSchema,
+} from './rows/house';
 import {
   luckAreaRowSchema,
   luckDayTipRowSchema,
@@ -164,6 +173,12 @@ export const TABLE_ROW_SCHEMAS = {
   nayin: nayinRowSchema,
   'house-directions': houseDirectionRowSchema,
   'house-stars': houseStarRowSchema,
+  'house-mountains': houseMountainRowSchema,
+  'house-kinds': houseKindRowSchema,
+  'house-sides': houseSideRowSchema,
+  'house-star-times': houseStarTimeRowSchema,
+  'house-star-shapes': houseStarShapeRowSchema,
+  'house-year-stars': houseYearStarRowSchema,
   'name-numbers': nameNumberRowSchema,
   'name-flows': nameFlowRowSchema,
   'name-elements': nameElementRowSchema,
@@ -262,6 +277,12 @@ export type ZiweiTableId = (typeof ZIWEI_TABLE_IDS)[number];
 export const HOUSE_TABLE_IDS = [
   'house-directions',
   'house-stars',
+  'house-mountains',
+  'house-kinds',
+  'house-sides',
+  'house-star-times',
+  'house-star-shapes',
+  'house-year-stars',
 ] as const satisfies readonly TableId[];
 
 export type HouseTableId = (typeof HOUSE_TABLE_IDS)[number];

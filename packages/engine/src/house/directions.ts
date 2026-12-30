@@ -5,7 +5,13 @@
 import type {
   HouseDirection,
   HouseDirectionRow,
+  HouseKindRow,
+  HouseMountainRow,
+  HouseSideRow,
   HouseStarRow,
+  HouseStarShapeRow,
+  HouseStarTimeRow,
+  HouseYearStarRow,
   HOUSE_DIRECTIONS,
 } from '@yeoksul/knowledge';
 
@@ -16,6 +22,12 @@ import { itemAt } from '../util/math';
 export interface HouseTables {
   readonly directions: readonly HouseDirectionRow[];
   readonly stars: readonly HouseStarRow[];
+  readonly mountains: readonly HouseMountainRow[];
+  readonly kinds: readonly HouseKindRow[];
+  readonly sides: readonly HouseSideRow[];
+  readonly times: readonly HouseStarTimeRow[];
+  readonly shapes: readonly HouseStarShapeRow[];
+  readonly yearStars: readonly HouseYearStarRow[];
 }
 
 /** 구궁의 차례 1~9에 놓이는 방향. 5는 가운데라 성별에 따라 곤괘나 간괘로 간다 */

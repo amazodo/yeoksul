@@ -1,0 +1,22 @@
+# 이사 온 쪽으로 정하는 집의 음양 (T15.4)
+kind: table
+id: house-kinds
+title: 양의 집과 음의 집
+description: '전에 살던 집이 있는 쪽(from)으로 정한다. 巽·午·坤·酉에서 오면 양, 乾·子·艮·卯에서 오면 음으로 든다. 양의 집은 남동에서 서까지가 복덕, 북서에서 동까지가 형화이고 음의 집은 거꾸로다. 책의 죽음과 병, 가난 이야기는 옮기지 않았다. 문장은 이 서비스가 쓴 것이다.'
+sources:
+  - { id: DV-D63, locator: '『宅經』 卷上 入陰·入陽 · 福德之方 · 刑禍之方' }
+rows:
+  - id: yang
+    korean: 양의 집
+    hanja: 陽宅
+    from: [southeast, south, southwest, west]
+    strong: '남동쪽에서 남쪽을 지나 서쪽까지'
+    title: '밝은 기운을 안고 들어온 집이에요'
+    text: '볕이 드는 쪽에 살다가 옮겨 와서 밝고 움직임이 많은 기운을 안고 들어온 집이에요.'
+  - id: yin
+    korean: 음의 집
+    hanja: 陰宅
+    from: [northwest, north, northeast, east]
+    strong: '북서쪽에서 북쪽을 지나 동쪽까지'
+    title: '차분한 기운을 안고 들어온 집이에요'
+    text: '그늘이 있는 쪽에 살다가 옮겨 와서 차분하고 안으로 모이는 기운을 안고 들어온 집이에요.'

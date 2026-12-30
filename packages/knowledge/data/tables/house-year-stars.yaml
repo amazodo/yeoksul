@@ -1,0 +1,60 @@
+# 해마다 자리를 옮기는 아홉 별 (T15.4)
+kind: table
+id: house-year-stars
+title: 해의 아홉 별
+description: '1984년(甲子)에 七赤이 가운데 들고 해마다 하나씩 줄어든다. 해는 입춘에 바뀐다. 흰 별 셋과 자주 별(紫白)을 반기고 五黃과 二黑을 꺼리는 것은 널리 쓰는 법이다. 태세·세파·삼살이 드는 쪽은 별이 좋아도 반기지 않는다. 문장은 이 서비스가 쓴 것이다.'
+sources:
+  - { id: DV-D66, locator: '卷八 三元年九星入中宮 · 卷三十四 紫白' }
+  - { id: DV-D58, locator: '流年紫白' }
+rows:
+  - {
+      id: star1,
+      star: 1,
+      korean: 일백,
+      hanja: 一白,
+      kind: good,
+      text: '새 사람과 배움이 들어오는 쪽이에요. 책상이나 손님 자리로 쓰면 좋아요.',
+    }
+  - {
+      id: star2,
+      star: 2,
+      korean: 이흑,
+      hanja: 二黑,
+      kind: quiet,
+      text: '기운이 무거워지기 쉬운 쪽이에요. 습기와 먼지를 덜고 조용히 두세요.',
+    }
+  - { id: star3, star: 3, korean: 삼벽, hanja: 三碧, kind: plain }
+  - { id: star4, star: 4, korean: 사록, hanja: 四綠, kind: plain }
+  - {
+      id: star5,
+      star: 5,
+      korean: 오황,
+      hanja: 五黃,
+      kind: quiet,
+      text: '한 해 동안 가장 조용히 두는 쪽이에요. 못질과 공사는 다른 쪽부터 하세요.',
+    }
+  - {
+      id: star6,
+      star: 6,
+      korean: 육백,
+      hanja: 六白,
+      kind: good,
+      text: '윗사람의 도움과 일의 매듭이 좋은 쪽이에요. 서류와 일감을 이쪽에 두세요.',
+    }
+  - { id: star7, star: 7, korean: 칠적, hanja: 七赤, kind: plain }
+  - {
+      id: star8,
+      star: 8,
+      korean: 팔백,
+      hanja: 八白,
+      kind: good,
+      text: '살림이 차곡차곡 쌓이는 쪽이에요. 저금통이나 수납을 이쪽에 두면 든든해요.',
+    }
+  - {
+      id: star9,
+      star: 9,
+      korean: 구자,
+      hanja: 九紫,
+      kind: good,
+      text: '기쁜 소식과 잔치의 기운이 도는 쪽이에요. 사진이나 꽃을 두어 밝혀 주세요.',
+    }

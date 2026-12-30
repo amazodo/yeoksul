@@ -28,7 +28,7 @@ interface QuestionProps {
 }
 
 /** 이름표와 고르기 상자 한 줄 */
-function SelectRow(props: { id: string; label: string } & React.ComponentProps<'select'>) {
+export function SelectRow(props: { id: string; label: string } & React.ComponentProps<'select'>) {
   const { id, label, ...select } = props;
   return (
     <div className="grid grid-cols-[1fr_8rem] items-center gap-2">

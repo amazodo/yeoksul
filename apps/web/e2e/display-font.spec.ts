@@ -76,6 +76,9 @@ test('작명, 주역 점, 날 고르기, 집 살펴보기의 제목 글자가 �
   await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
   await page.getByLabel('태어난 해').selectOption('1984년');
   await page.getByText('남', { exact: true }).click();
+  await page.getByLabel('전에 살던 집이 있는 쪽').selectOption('남동쪽');
+  await page.getByLabel('집을 지은 때').selectOption('2004~2023');
   await expect(page.locator('[data-house-person]')).toBeVisible();
+  await expect(page.locator('[data-star-plate]')).toBeVisible();
   expect(await missingGlyphs(page)).toEqual([]);
 });

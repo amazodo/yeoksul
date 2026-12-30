@@ -21,6 +21,9 @@ const FORM: HouseForm = {
   places: { window: 'south', door: 'north', bedroom: 'southeast', kitchen: 'west' },
   answers: { view: 'view-mirror', entry: 'entry-clear', light: 'light-bright', road: 'none' },
   person: { year: 1984, sex: 'male' },
+  from: null,
+  builtFrom: null,
+  degree: '',
 };
 
 describe('물음', () => {

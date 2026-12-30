@@ -1,5 +1,5 @@
 /**
- * 집 살펴보기 화면 (T15.3·T15.5, FR-HS-01~09): 방향과 공간의 물음 → 종합 풀이, 나에게 맞는 방향, 360px 넘침 없음.
+ * 집 살펴보기 화면 (T15.3·T15.5, FR-HS-01~11): 방향과 공간의 물음 → 종합 풀이, 나에게 맞는 방향, 360px 넘침 없음.
  * 새는 곳은 privacy.spec, 대비·구조는 accessibility.spec에서 본다.
  */
 import { type Page } from '@playwright/test';
@@ -98,5 +98,42 @@ test('방위판: 고른 자리가 그 방위에 놓이고, 태어난 해를 고�
   await page.getByText('남', { exact: true }).click();
   await expect(page.locator('[data-plate-direction]').getByText('나와 맞아요')).toHaveCount(4);
   await expect(cell('northwest')).toContainText('나와 맞아요');
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+});
+
+test('집의 내력을 넣으면 이사 온 길과 지은 때의 풀이, 별의 판이 나온다. 올해와 이번 달은 늘 보인다 (T15.4)', async ({
+  page,
+}) => {
+  await openHouse(page);
+  const seasons = page.locator('[data-house-seasons]');
+  await expect(seasons).toContainText('이번 달에 손보기 좋은 쪽은');
+  await expect(seasons.locator('[data-season-sides="quiet"]')).toBeVisible();
+  await expect(page.locator('[data-star-plate]')).toHaveCount(0);
+  await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');
+  await page.getByLabel('안방(잠자는 방)이 있는 쪽').selectOption('남쪽');
+  await page.getByLabel('전에 살던 집이 있는 쪽').selectOption('남동쪽');
+  await page.getByLabel('집을 지은 때').selectOption('2004~2023');
+  const degree = page.getByLabel('거실 창을 바라볼 때의 나침반 숫자');
+  await degree.fill('400');
+  await expect(page.getByText('0부터 360 사이의 숫자를 넣어 주세요.')).toBeVisible();
+  await expect(page.locator('[data-star-plate]')).toHaveCount(0);
+  await degree.fill('180');
+  await expect(page.getByText('180도는 남쪽이에요.')).toBeVisible();
+  expect(await pointIds(page)).toEqual([
+    'door-bedroom',
+    'moved-kind',
+    'moved-calm',
+    'moved-bright',
+    'star-shape',
+    'star-door',
+    'star-bedroom',
+  ]);
+  const plate = page.locator('[data-star-plate]');
+  await expect(plate.locator('[data-star-direction]')).toHaveCount(8);
+  await expect(plate).toContainText('재물 한창');
+  await expect(plate).not.toContainText('운');
+  await switchMode(page, '전문가 모드');
+  await expect(plate).toContainText('8운 子坐午向');
+  await openAllDetails(page);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });

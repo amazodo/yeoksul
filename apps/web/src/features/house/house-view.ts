@@ -18,7 +18,6 @@ import {
   type FortuneScore,
   type HouseFinding,
   type HousePlace,
-  type HouseTables,
   type Sex,
 } from '@yeoksul/engine';
 import {
@@ -27,18 +26,16 @@ import {
   HOUSE_NOTES,
   type HouseDirection,
 } from '@yeoksul/knowledge';
-import { getHouseRows, listHouseCards } from '@yeoksul/knowledge/house';
+import { listHouseCards } from '@yeoksul/knowledge/house';
 
 import { referenceCardsOf, type ReferenceContent } from '@/features/fortune/reference-view';
 
+import { houseBuildingOf } from './house-history';
 import { AREA_LABELS, AREA_QUESTIONS, NONE, type HouseAnswer } from './house-questions';
+import { HOUSE_TABLES as TABLES } from './house-tables';
 
 const CARDS = listHouseCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
-const TABLES: HouseTables = {
-  directions: getHouseRows('house-directions'),
-  stars: getHouseRows('house-stars'),
-};
 
 /** 화면 머리의 안내 */
 export const HOUSE_CAUTION =
@@ -59,9 +56,22 @@ export interface HouseForm {
   readonly places: Readonly<Partial<Record<HousePlace, HouseDirection>>>;
   readonly answers: Readonly<Record<string, HouseAnswer>>;
   readonly person: HousePerson | null;
+  /** 전에 살던 집이 있는 쪽 (T15.4) */
+  readonly from: HouseDirection | null;
+  /** 지은 때: 스무 해마다 바뀌는 운이 시작한 해 (T15.4) */
+  readonly builtFrom: number | null;
+  /** 집 앞이 보는 나침반 숫자. 넣은 글자 그대로 둔다 (T15.4) */
+  readonly degree: string;
 }
 
-export const EMPTY_HOUSE_FORM: HouseForm = { places: {}, answers: {}, person: null };
+export const EMPTY_HOUSE_FORM: HouseForm = {
+  places: {},
+  answers: {},
+  person: null,
+  from: null,
+  builtFrom: null,
+  degree: '',
+};
 
 /** 자리 하나의 방향을 바꾼다. 방향이 없으면 그 자리를 뺀다 */
 export function withPlace(
@@ -112,6 +122,8 @@ export interface HouseReport {
 
 const SECTION_TITLES: Readonly<Record<HouseFinding['area'], string>> = {
   direction: '방향 풀이',
+  moved: '이사 온 길로 본 집',
+  stars: '지은 때로 본 집',
   person: '나와 집',
   ...AREA_LABELS,
 };
@@ -124,20 +136,22 @@ function itemsOf(answers: HouseForm['answers']) {
   });
 }
 
-/** 고른 답의 풀이 모두 */
-function findingsOf({ places, answers, person }: HouseForm): HouseFinding[] {
+/** 고른 답의 풀이 모두. 올해(입춘에 바뀌는 해)를 모르면 지은 때의 풀이는 뺀다 */
+function findingsOf(form: HouseForm, thisYear: number | null): HouseFinding[] {
+  const { places, answers, person, from } = form;
+  const building = houseBuildingOf(form, thisYear);
   return houseFindingsOf(
-    { places, items: itemsOf(answers), person },
+    { places, items: itemsOf(answers), person, from, building },
     { tables: TABLES, cards: CARDS },
   );
 }
 
 /** 종합 풀이 (FR-HS-08) */
-export function houseReportOf(form: HouseForm): HouseReport {
-  const findings = findingsOf(form);
+export function houseReportOf(form: HouseForm, thisYear: number | null = null): HouseReport {
+  const findings = findingsOf(form, thisYear);
   const score = houseScoreOf(findings);
   const ordered = [...findings].sort((a, b) => b.score * b.weight - a.score * a.weight);
-  const areas = ['direction', 'person', ...HOUSE_AREAS] as const;
+  const areas = ['direction', 'moved', 'stars', 'person', ...HOUSE_AREAS] as const;
   return {
     score,
     summary: score === null ? null : HOUSE_SUMMARIES[score.grade],
@@ -191,13 +205,18 @@ function scorePartsOf(findings: readonly HouseFinding[]): string[] {
   const { good, care } = HOUSE_ITEM_SCORES;
   return [
     `공간마다의 답은 좋은 점 ${String(good)}점, 손볼 점 ${String(care)}점으로 세요. 방향과 사람의 풀이는 두 배로 세요.`,
-    ...findings.map(({ title, score }) => `${title}: ${String(score)}점`),
+    ...findings
+      .filter((item) => item.weight > 0)
+      .map(({ title, score }) => `${title}: ${String(score)}점`),
   ];
 }
 
 /** 맨 아래 참고 칸 (FR-HS-04) */
-export function houseReferenceOf(form: HouseForm): ReferenceContent {
-  const findings = findingsOf(form);
+export function houseReferenceOf(
+  form: HouseForm,
+  thisYear: number | null = null,
+): ReferenceContent {
+  const findings = findingsOf(form, thisYear);
   const hasScore = houseScoreOf(findings) !== null;
   const notes = HOUSE_NOTES.map((note) => readHouseNote(CARDS, note));
   return {

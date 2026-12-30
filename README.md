@@ -444,7 +444,7 @@ yeoksul/
 - [x] T14.6 자미두수의 때의 운과 남은 별 — 지금의 열 해, 올해와 다음 해, 별 넷과 밝기 ([기록](docs/tasks/T14.6-ziwei-limits.md))
 - [x] T15.1~T15.3 집 살펴보기(풍수) — 옛 책이 꼽은 집의 빈 점과 찬 점으로 손볼 곳을 알려 줌 ([계획](docs/proposal-house.md), [기록](docs/tasks/T15.3-house-screen.md))
 - [x] T15.5 집 살펴보기의 방향과 종합 풀이 — 볕, 문·안방·부엌의 어울림, 나에게 맞는 방향, 공간 여섯 곳 ([기록](docs/tasks/T15.5-house-directions.md))
-- [ ] T15.4 풍수의 24방위와 현공비성 — 보류. 다른 판본과 대조해야 함
+- [x] T15.4 풍수의 24방위와 현공비성 — 이사 온 길, 지은 때, 올해와 이번 달의 쪽 ([기록](docs/tasks/T15.4-house-history.md))
 - [ ] 기문둔갑 — 보류. 읽은 원문으로는 판을 하나로 정할 수 없음 ([까닭](docs/proposal-expansion.md))
 - [x] T16.1 첫 화면 디자인 — 오늘의 일진을 가리키는 윤도, 여섯 화면을 한 판에 실은 메뉴, 실제 풀이로 보여 주는 근거 ([기록](docs/tasks/T16.1-home-design.md))
 - [x] T16.2 안쪽 화면의 공통 틀과 사주 결과 — 겹줄로 두른 두 쪽, 가는 줄로 나눈 본문, 이어서 보기 한 판 ([기록](docs/tasks/T16.2-screen-frame.md))

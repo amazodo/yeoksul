@@ -4,6 +4,7 @@ import type { HouseDirection } from '@yeoksul/knowledge';
 
 import { DIRECTION_LABELS } from './house-questions';
 import { personDirectionsOf, type HouseForm } from './house-view';
+import { PLATE_ORDER } from './plate-order';
 
 /** 판에 적는 짧은 이름 */
 const PLACE_NAMES: readonly (readonly [HousePlace, string])[] = [
@@ -12,19 +13,6 @@ const PLACE_NAMES: readonly (readonly [HousePlace, string])[] = [
   ['bedroom', '안방'],
   ['kitchen', '부엌'],
   ['head', '머리맡'],
-];
-
-/** 북쪽을 위에 둔 세 줄 세 칸. 가운데(null)는 우리 집이다 */
-const PLATE_ORDER: readonly (HouseDirection | null)[] = [
-  'northwest',
-  'north',
-  'northeast',
-  'west',
-  null,
-  'east',
-  'southwest',
-  'south',
-  'southeast',
 ];
 
 /** 방위 한 칸 */

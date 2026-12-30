@@ -1618,6 +1618,103 @@ export const HOUSE_CARDS: RuleCardDocument[] = [
           }
         ],
         "references": []
+      },
+      {
+        "id": "house-note-moved",
+        "title": "이사 온 쪽으로 보는 법",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "house.note",
+          "op": "eq",
+          "value": "moved"
+        },
+        "then": {
+          "statement": "『宅經』은 집의 모양이나 문이 아니라 옮겨 온 길로 집의 음양을 정한다. 양의 집은 남동에서 서까지를 넓고 두텁게, 나머지를 낮고 조용하게 쓰고, 음의 집은 거꾸로 쓴다. 두 그림의 스물네 자리는 꼭 반 바퀴 돌아 있다. 책에 적힌 죽음과 병, 가난의 말은 옮기지 않았다.",
+          "easy": "옛 책은 집의 생김새보다 어느 쪽에서 옮겨 왔는지를 먼저 봤어요. 마지막 이사만 보고 셈했어요.",
+          "tags": [
+            "house",
+            "note",
+            "note-moved"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D63",
+            "locator": "『宅經』 卷上 入陰·入陽 · 卷下 스물네 자리"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "house-note-flying",
+        "title": "지은 때와 앉은 방향으로 보는 법",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "house.note",
+          "op": "eq",
+          "value": "flying"
+        },
+        "then": {
+          "statement": "현공비성은 스무 해마다 바뀌는 운과 스물네 방위로 별 아홉을 집에 놓는다. 자리의 가운데 아홉 도를 벗어나 앉은 집은 체괘의 별을 쓴다. 논문의 서울 건물 세 채와 9운의 스물네 방위 표로 셈을 맞춰 보았다. 지은 때로 볼지 들어와 산 때로 볼지는 말하는 곳마다 다르고, 이 법 자체에 근거가 모자란다는 비판도 있다. 여기서는 논문을 따라 지은 때로 본다.",
+          "easy": "스무 해마다 힘 있는 기운이 바뀐다고 보는 방법이에요. 지은 때로 셈했고, 크게 고친 집은 고친 때를 넣으면 돼요.",
+          "tags": [
+            "house",
+            "note",
+            "note-flying"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D100",
+            "locator": "2.2 이기적 풍수 · Ⅲ 적용사례"
+          },
+          {
+            "id": "DV-D58",
+            "locator": "玄空飛星 · 替卦"
+          },
+          {
+            "id": "DV-D101",
+            "locator": "「靑囊奧語」 첫 네 구"
+          },
+          {
+            "id": "DV-D102",
+            "locator": "초록"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "house-note-year-stars",
+        "title": "해와 달의 쪽",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "house.note",
+          "op": "eq",
+          "value": "year-stars"
+        },
+        "then": {
+          "statement": "해의 아홉 별은 『협기변방서』의 셈을 따르고, 달마다 손보기 좋은 쪽은 『宅經』의 다달 생기 방위를 따른다. 해는 입춘에, 달은 절기에 바뀐다. 태세와 세파, 삼살이 드는 쪽은 별이 좋아도 공사를 미루는 쪽으로 둔다.",
+          "easy": "해는 입춘에, 달은 절기에 바뀌는 것으로 셈했어요.",
+          "tags": [
+            "house",
+            "note",
+            "note-year-stars"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D66",
+            "locator": "卷八 三元年九星入中宮 · 卷三 太歲 · 歲破 · 三煞"
+          },
+          {
+            "id": "DV-D63",
+            "locator": "『宅經』 卷上 다달의 生氣·死氣"
+          }
+        ],
+        "references": []
       }
     ]
   }
