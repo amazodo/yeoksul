@@ -44,7 +44,9 @@ const CARDS = [
 describe('지식 데이터의 쉬운 글', () => {
   it('풀이 카드의 쉬운 문장과 보완 문장에 어려운 말이 없다', () => {
     const hard = CARDS.flatMap(({ id, then }) =>
-      [then.easy ?? '', then.remedy ?? ''].flatMap(findHardWords).map((word) => `${id}: ${word}`),
+      [then.easy ?? '', then.easyNext ?? '', then.remedy ?? '']
+        .flatMap(findHardWords)
+        .map((word) => `${id}: ${word}`),
     );
     expect(CARDS.length).toBeGreaterThan(100);
     expect(hard).toEqual([]);
@@ -74,12 +76,26 @@ describe('지식 데이터의 쉬운 글', () => {
     ]).filter(({ detail }) => detail !== undefined);
     expect(pairs.length).toBeGreaterThan(100);
     expect(pairs.filter(({ easy, detail }) => easy === undefined || easy === detail)).toEqual([]);
-    // 별 이름만 다른 자미두수의 세 장을 빼면 모두 역학 낱말이 있다
-    const plain = pairs.filter(({ detail }) => findHardWords(detail ?? '').length === 0);
+    // 별 이름만 다른 자미두수의 세 장과, 쉬운 문장만 줄인 주제별 풀이(T20.3)를 빼면 모두 역학 낱말이 있다
+    const topicCards = new Set(listRuleCards().map(({ id }) => id));
+    const plain = pairs.filter(
+      ({ id, detail }) => !topicCards.has(id) && findHardWords(detail ?? '').length === 0,
+    );
     expect(plain.map(({ id }) => id)).toEqual([
       'ziwei-star-yeomjeong',
       'ziwei-star-ubil',
       'ziwei-star-cheongong',
     ]);
+  });
+
+  it('이어질 때의 문장은 짝이 되는 쉬운 문장이 있고, 첫 문장만 다르다 (T20.3)', () => {
+    const cards = CARDS.filter(({ then }) => then.easyNext !== undefined);
+    expect(cards.length).toBeGreaterThan(30);
+    const rest = (text = '') => text.split(/(?<=\.)\s+/u).slice(1);
+    for (const { id, then } of cards) {
+      expect(then.easy, id).toBeDefined();
+      expect(then.easyNext, id).not.toBe(then.easy);
+      expect(rest(then.easyNext), id).toEqual(rest(then.easy));
+    }
   });
 });

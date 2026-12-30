@@ -5,6 +5,7 @@
  */
 import type { RuleCard } from '@yeoksul/knowledge';
 
+import { FEATURES } from '../../../lib/feature-flags';
 import {
   MAX_REQUEST_BYTES,
   REFINE_FAILURE_STATUS,
@@ -32,12 +33,18 @@ export const REFINE_ENV = {
   apiKey: 'ANTHROPIC_API_KEY',
 } as const;
 
-/** 환경 변수에서 설정을 읽는다. 켜기 값이 'true'이고 키가 있어야 켜진다 (키 값은 보지 않고 있는지만 본다) */
-export function refineConfigOf(env: Readonly<Record<string, string | undefined>>): RefineConfig {
+/**
+ * 환경 변수에서 설정을 읽는다. 켜기 값이 'true'이고 키가 있어야 켜진다 (키 값은 보지 않고 있는지만 본다).
+ * 다듬기를 꺼 둔 동안(FEATURES.refine)에는 환경 변수가 켜져 있어도 꺼진 것으로 본다 (T20.3)
+ */
+export function refineConfigOf(
+  env: Readonly<Record<string, string | undefined>>,
+  visible = FEATURES.refine,
+): RefineConfig {
   const key = env[REFINE_ENV.apiKey];
   const model = env[REFINE_ENV.model]?.trim();
   return {
-    enabled: env[REFINE_ENV.enabled] === 'true' && key !== undefined && key.length > 0,
+    enabled: visible && env[REFINE_ENV.enabled] === 'true' && key !== undefined && key.length > 0,
     model: model === undefined || model.length === 0 ? DEFAULT_REFINE_MODEL : model,
   };
 }

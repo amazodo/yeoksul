@@ -54,9 +54,10 @@ function topicPoolOf(cards: readonly RuleCard[], topic: InterpretationTopic): Ru
   return topic === 'year' ? yearTopicCards(cards) : natalTopicCards(cards, topic);
 }
 
-/** 카드 한 장이 쉬운 모드에서 낼 수 있는 문장 (풀이·원문·보완) */
+/** 카드 한 장이 쉬운 모드에서 낼 수 있는 문장 (풀이·이어질 때의 풀이·원문·보완) */
 function cardSentences(card: RuleCard): string[] {
-  const texts = [card.then.statement, card.then.easy, card.then.remedy];
+  const { statement, easy, easyNext, remedy } = card.then;
+  const texts = [statement, easy, easyNext, remedy];
   return texts.flatMap((text) => (text === undefined ? [] : splitSentences(text)));
 }
 

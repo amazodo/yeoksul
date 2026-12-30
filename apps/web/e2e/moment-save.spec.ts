@@ -10,7 +10,7 @@ import type { Download, Page } from '@playwright/test';
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { FEATURES } from '../src/lib/feature-flags';
 
-import { expect, test } from './fixtures';
+import { expect, REFINE_ON, test } from './fixtures';
 import { KAKAOTALK_ANDROID, openResult, switchMode } from './helpers';
 
 /** 오늘을 고정한다: 2026-12-29(화) 丁丑일, 대설~소한의 庚子월 */
@@ -73,9 +73,9 @@ test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면�
 }) => {
   await page.clock.setFixedTime(NOW);
   await openResult(page);
-  // AI 다듬기 요청이 끝난 뒤부터 센다
+  // AI 다듬기를 켰으면 그 요청이 끝난 뒤부터 센다
   const reading = page.getByRole('region', { name: '주제별 풀이' });
-  await expect(reading).toHaveAttribute('data-refine', 'disabled');
+  await expect(reading).toHaveAttribute('data-refine', REFINE_ON ? 'disabled' : 'off');
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
   const top = await downloadBy(page, 'top', '풀이 내려받기');

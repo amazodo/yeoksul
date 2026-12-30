@@ -31,7 +31,7 @@ const CAREER_TEXTS = [
 ];
 const HEALTH_TEXTS = [
   ...getTopicRows('topic-health').flatMap((row) => [row.headline, row.text, row.caution, row.tip]),
-  ...getTopicRows('topic-health-missing').map((row) => row.text),
+  ...getTopicRows('topic-health-missing').flatMap((row) => [row.text, row.next]),
 ];
 
 describe('주제의 기본 풀이 표 (T17.5)', () => {
@@ -84,7 +84,7 @@ describe('주제의 기본 풀이 표 (T17.5)', () => {
     const texts = [
       ...CAREER_TEXTS,
       ...BASE_ROWS.flatMap((row) => [row.headline, row.text, row.caution, row.tip]),
-      ...getTopicRows('topic-health-missing').map((row) => row.text),
+      ...getTopicRows('topic-health-missing').flatMap((row) => [row.text, row.next]),
       ...getTopicRows('topic-self-stems').map((row) => row.headline),
       ...getTopicRows('topic-self-powers').map((row) => row.text),
       ...getTopicRows('topic-stars').flatMap((row) => [`${row.headline}이에요.`, row.text]),

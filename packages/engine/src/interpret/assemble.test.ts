@@ -128,7 +128,6 @@ describe('같은 뜻 카드 합치기와 보완 문장 (FR-INT-06)', () => {
     const health = topicOf(assemble(chartWhere(crowded), 'easy'), 'health');
     expect(health.sentences.map((s) => `${s.role}:${s.cardIds.join('+')}`)).toEqual([
       'reading:health-element-crowded',
-      'reading:health-element-crowded',
       'remedy:health-element-crowded',
       'remedy:health-element-crowded',
     ]);
@@ -136,15 +135,52 @@ describe('같은 뜻 카드 합치기와 보완 문장 (FR-INT-06)', () => {
     expect(consult).toHaveLength(1);
   });
 
-  it('쉬운 모드는 한 주제 8문장까지, 넘치는 카드는 omittedCardIds로. 전문가 모드는 빼지 않는다', () => {
-    const many = (topics: TopicInterpretation[]) =>
-      topicOf(topics, 'personality').omittedCardIds.length > 0;
-    const index = chartWhere(many);
-    const easy = topicOf(assemble(index, 'easy'), 'personality');
+  it('자세한 풀이는 한 주제 8문장까지, 넘치는 카드는 omittedCardIds로. 원문 요약은 빼지 않는다', () => {
+    // 쉬운 문장은 짧아져서(T20.3) 이 표본에는 넘치는 사주가 없다. 상한은 문장이 긴 자세한 풀이로 본다
+    const index = CHARTS.findIndex(
+      (_, chart) => topicOf(assemble(chart, 'detail'), 'personality').omittedCardIds.length > 0,
+    );
+    const detail = topicOf(assemble(index, 'detail'), 'personality');
     const expert = topicOf(assemble(index, 'expert'), 'personality');
-    expect(easy.sentences.length).toBeLessThanOrEqual(EASY_SENTENCE_LIMIT);
+    expect(detail.sentences.length).toBeLessThanOrEqual(EASY_SENTENCE_LIMIT);
     expect(expert.omittedCardIds).toEqual([]);
-    expect(cardIdsIn(expert)).toEqual(expect.arrayContaining([...easy.omittedCardIds]));
+    expect(cardIdsIn(expert)).toEqual(expect.arrayContaining([...detail.omittedCardIds]));
+  });
+
+  it('둘째 카드부터는 앞을 받는 문장(easyNext)으로 잇고, 자세한 풀이는 그대로 둔다 (T20.3)', () => {
+    const index = chartWhere((topics) => {
+      const ids = cardIdsIn(topicOf(topics, 'personality'));
+      return ids.length === 2 && ids.includes('personality-ten-god-siksang');
+    });
+    const card = CARD_BY_ID.get('personality-ten-god-siksang');
+    const openingOf = (mode: InterpretationMode) =>
+      topicOf(assemble(index, mode), 'personality').sentences.find(
+        ({ cardIds }) => cardIds[0] === card?.id,
+      )?.text;
+    expect(openingOf('easy')).toBe(splitSentences(card?.then.easyNext ?? '')[0]);
+    expect(openingOf('detail')).toBe(splitSentences(card?.then.detail ?? '')[0]);
+  });
+
+  it('10년 운이 바뀐다는 안내는 쉬운 모드에서만 맨 뒤에 둔다 (T20.3)', () => {
+    const handedOver = (facts: ProfileFacts): ProfileFacts => ({
+      ...facts,
+      years: facts.years.map((entry) => ({
+        ...entry,
+        facts: { ...entry.facts, 'luck.handover': true },
+      })),
+    });
+    const orderOf = (facts: ProfileFacts, mode: InterpretationMode) =>
+      assembleInterpretation({ cards: CARDS, profiles: [handedOver(facts)], mode })
+        .filter(({ topic }) => topic === 'year')
+        .map(cardIdsIn);
+    const crowded = CHART_FACTS.flatMap(([facts]) =>
+      facts !== undefined && orderOf(facts, 'easy').some((ids) => ids.length > 2) ? [facts] : [],
+    );
+    expect(crowded.length).toBeGreaterThan(50);
+    for (const facts of crowded) {
+      for (const ids of orderOf(facts, 'easy')) expect(ids.at(-1)).toBe('year-handover');
+      for (const ids of orderOf(facts, 'detail')) expect(ids[0]).toBe('year-handover');
+    }
   });
 });
 
@@ -232,7 +268,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
   const sentences = (run: (typeof runs)[number]) => run.topics.flatMap((topic) => topic.sentences);
   const CARD_TEXTS = new Set(
     CARDS.flatMap((card) =>
-      [card.then.easy, card.then.remedy].flatMap((text) =>
+      [card.then.easy, card.then.easyNext, card.then.remedy].flatMap((text) =>
         text === undefined ? [] : splitSentences(text),
       ),
     ),
@@ -314,42 +350,42 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       {
         "career": {
           "empty": 0,
-          "maxSentences": 3,
+          "maxSentences": 2,
           "omitted": 0,
           "school": 0,
         },
         "easyCharacters": {
-          "max": 1080,
-          "mean": 618,
+          "max": 981,
+          "mean": 515,
         },
         "health": {
           "empty": 42,
-          "maxSentences": 4,
+          "maxSentences": 3,
           "omitted": 0,
           "school": 0,
         },
         "personality": {
           "empty": 0,
           "maxSentences": 8,
-          "omitted": 34,
+          "omitted": 0,
           "school": 0,
         },
         "relationship": {
           "empty": 164,
-          "maxSentences": 6,
+          "maxSentences": 4,
           "omitted": 0,
           "school": 0,
         },
         "wealth": {
           "empty": 112,
-          "maxSentences": 6,
+          "maxSentences": 3,
           "omitted": 0,
           "school": 0,
         },
         "year": {
           "empty": 282,
           "maxSentences": 8,
-          "omitted": 42,
+          "omitted": 0,
           "school": 0,
         },
       }

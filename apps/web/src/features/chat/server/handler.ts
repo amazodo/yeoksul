@@ -23,18 +23,19 @@ import { chatAnswerProblems, type ChatProblem } from './check';
 import type { ChatCall } from './claude';
 import { parseChatBody } from './request';
 
-/** 상담 켜기 환경 변수 (AI 다듬기 켜기 YEOKSUL_AI_ENABLED와 키도 있어야 켜진다) */
+/** 상담 켜기 환경 변수 (AI 켜기 YEOKSUL_AI_ENABLED와 키도 있어야 켜진다) */
 export const CHAT_ENV_ENABLED = 'YEOKSUL_CHAT_ENABLED';
 
 /**
  * 환경 변수에서 설정을 읽는다. 모델은 다듬기와 같다 (T8.1 P3).
- * 상담을 숨겨 둔 동안(FEATURES.chat)에는 환경 변수가 켜져 있어도 꺼진 것으로 본다 (T17.4)
+ * 상담을 숨겨 둔 동안(FEATURES.chat)에는 환경 변수가 켜져 있어도 꺼진 것으로 본다 (T17.4).
+ * 다듬기를 꺼 둔 것(FEATURES.refine)은 따르지 않는다: 상담만 따로 켤 수 있다 (T20.3)
  */
 export function chatConfigOf(
   env: Readonly<Record<string, string | undefined>>,
   visible = FEATURES.chat,
 ): RefineConfig {
-  const refine = refineConfigOf(env);
+  const refine = refineConfigOf(env, true);
   const enabled = visible && refine.enabled && env[CHAT_ENV_ENABLED] === 'true';
   return { enabled, model: refine.model };
 }

@@ -228,7 +228,7 @@ README → PRD → ROADMAP → PLAN → TASK → 구현 → 검증 → 기록
 | 상태 관리 | Zustand |
 | 폼·검증 | React Hook Form + Zod |
 | 계산·해석 | `packages/engine` (브라우저에서 계산), `packages/knowledge` (YAML 지식 데이터 → 생성 TS) |
-| AI 문장 다듬기 | Anthropic Claude API (서버 전용, v1.0은 꺼 둠) |
+| AI 문장 다듬기 | Anthropic Claude API (서버 전용). 2026-12-31부터 꺼 둠 ([T20.3](docs/tasks/T20.3-smooth-sentences.md#다시-켜기)) |
 | 검사 | Vitest, Playwright, ESLint, Prettier |
 | 배포 | Vercel Hobby (`yeoksul.vercel.app`) |
 
@@ -270,7 +270,7 @@ pnpm check               # lint → typecheck → test → knowledge:check → r
 - API 인증키는 루트 `.env.local`의 `DATA_GO_KR_SERVICE_KEY`에 둔다 ([kasi-openapi.md](docs/kasi-openapi.md)). `.env*` 파일과 `docs/공공데이터포털/`은 git에 올라가지 않는다.
 - AI 문장 다듬기(T5.7)의 서버 환경 변수는 `apps/web/.env.local`에 둔다. 없으면 AI는 꺼지고 규칙 원문만 보인다 ([설명](docs/tasks/T5.7-ai-refine.md#1-환경-변수-서버-전용-appsweb.envlocal)).
   - `ANTHROPIC_API_KEY`: Console 앱 전용 작업 공간의 키. 월 지출 한도는 그 작업 공간에 건다.
-  - `YEOKSUL_AI_ENABLED=true`: AI 켜기
+  - `YEOKSUL_AI_ENABLED=true`: AI 켜기. **지금은 코드에서 다듬기를 꺼 두어 이 값이 있어도 부르지 않는다** ([T20.3](docs/tasks/T20.3-smooth-sentences.md#다시-켜기))
   - `YEOKSUL_AI_MODEL`: 선택, 기본 `claude-opus-5-6`
   - `NEXT_PUBLIC_` 접두사는 쓰지 않는다 (브라우저로 가지 않게).
   - 공개 주소(Vercel)는 2026-12-27부터 켰다. 요청 수는 Vercel 방화벽 규칙(`/api/`, IP당 10분 10요청)과 Console 월 한도 $10으로 막는다 ([T8.6](docs/tasks/T8.6-ai-operations.md)).
@@ -469,6 +469,7 @@ yeoksul/
 - [x] T19.1 방향 고르기(기문둔갑) — 할 일마다 어느 쪽으로, 언제 나서면 좋은지. 미뤘던 근거를 더 찾아 만듦 ([기록](docs/tasks/T19.1-ways.md))
 - [x] T20.1 쉬운 모드 다시 쓰기: 사주 결과와 궁합 — 한자와 역학 낱말 없이 자연과 동물, 다섯 기운, 날씨로 ([기록](docs/tasks/T20.1-easy-result.md))
 - [x] T20.2 쉬운 모드 다시 쓰기: 나머지 화면 — 자미두수의 별, 주역의 괘, 작명, 날 고르기, 첫 화면 ([기록](docs/tasks/T20.2-easy-others.md))
+- [x] T20.3 AI 없이도 매끄러운 문장 — 겹치는 말을 빼고 이어질 때의 첫 문장을 따로 둠. AI 다듬기는 코드를 남기고 끔 ([기록](docs/tasks/T20.3-smooth-sentences.md))
 
 ### 확정된 결정 사항
 

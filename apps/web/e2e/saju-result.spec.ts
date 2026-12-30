@@ -2,7 +2,7 @@ import { type Page, type Request, type Route } from '@playwright/test';
 
 import { REFINE_PATH } from '../src/features/refine/contract';
 
-import { expect, test } from './fixtures';
+import { expect, REFINE_ON, test } from './fixtures';
 import {
   SAMPLE_ENTRY,
   chartPillars,
@@ -523,9 +523,11 @@ test('입력값을 서버로 보내지 않는다: AI 다듬기 요청 본문에�
   await page.route(`**${REFINE_PATH}`, (route) =>
     route.fulfill({ status: 503, json: { ok: false, reason: 'disabled' } }),
   );
-  const refine = page.waitForRequest((request) => request.url().endsWith(REFINE_PATH));
+  const refine = REFINE_ON
+    ? page.waitForRequest((request) => request.url().endsWith(REFINE_PATH))
+    : null;
   await openResult(page);
-  const body = (await refine).postData() ?? '';
+  const body = (await refine)?.postData() ?? null;
   await switchMode(page, '전문가 모드');
   await switchMode(page, '쉬운 모드');
   const leaked = requests.filter((request) => {
@@ -541,12 +543,13 @@ test('입력값을 서버로 보내지 않는다: AI 다듬기 요청 본문에�
   );
   expect(stored).not.toMatch(LEAK_PATTERN);
   expect(leaked.map((request) => request.url())).toEqual([]);
-  // GET 말고는 AI 다듬기 POST 하나뿐이고, 그 본문은 주제·문장·카드 ID만 담는다 (T5.7)
+  // GET 말고는 AI 다듬기 POST 하나뿐이고, 그 본문은 주제·문장·카드 ID만 담는다 (T5.7). 껐으면 하나도 없다 (T20.3)
   expect(
     requests
       .filter((request) => request.method() !== 'GET')
       .map((request) => `${request.method()} ${new URL(request.url()).pathname}`),
-  ).toEqual([`POST ${REFINE_PATH}`]);
+  ).toEqual(REFINE_ON ? [`POST ${REFINE_PATH}`] : []);
+  if (body === null) return;
   expect(body).not.toMatch(LEAK_PATTERN);
   expect([...jsonKeys(JSON.parse(body))].sort()).toEqual([
     'cardIds',
@@ -573,6 +576,7 @@ async function fulfillFirstTopic(route: Route) {
 test('AI 다듬기: 통과한 주제만 다듬은 글, 나머지와 장애 때는 규칙 원문 (FR-INT-04·05)', async ({
   page,
 }) => {
+  test.skip(!REFINE_ON, 'AI 다듬기를 꺼 두었다 (T20.3)');
   await page.route(`**${REFINE_PATH}`, fulfillFirstTopic);
   await openResult(page);
   const section = page.getByRole('region', { name: '주제별 풀이' });
@@ -588,6 +592,7 @@ test('AI 다듬기: 통과한 주제만 다듬은 글, 나머지와 장애 때�
 });
 
 test('AI 다듬기 장애(월 한도 초과)면 모든 주제가 규칙 원문이다 (FR-INT-05)', async ({ page }) => {
+  test.skip(!REFINE_ON, 'AI 다듬기를 꺼 두었다 (T20.3)');
   await page.route(`**${REFINE_PATH}`, (route) =>
     route.fulfill({ status: 503, json: { ok: false, reason: 'spend-limit' } }),
   );

@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 
 import { withNextYear, withoutThisYear, withPickedYear } from '@/features/refine/display';
 import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
-import { textModeOf } from '@/lib/feature-flags';
+import { FEATURES, textModeOf } from '@/lib/feature-flags';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -35,7 +35,7 @@ function useYearTopics(
 }
 
 /**
- * 화면에 보일 문단. AI 다듬기는 지금 연도의 문단으로 한 번만 부르고,
+ * 화면에 보일 문단. AI 다듬기는 켰을 때만(FEATURES.refine, T20.3) 지금 연도의 문단으로 한 번 부르고,
  * 다른 해를 고르면 운 문단만 그해 규칙 원문으로 바꾼다 (요청 수 제한·비용, FR-INT-05).
  * 12월부터 입춘까지는 다음 해의 운을 뒤에 붙인다. 고른 해가 다음 해면 되풀이하지 않는다 (T18.5)
  */
@@ -50,7 +50,7 @@ export function useShownTopics(source: TopicSource): RefinedTopics {
   );
   const picked = useYearTopics(source, year === currentYear ? null : year);
   const next = useYearTopics(source, nextYear === year ? null : nextYear);
-  const refined = useRefinedTopics(base, mode === 'easy');
+  const refined = useRefinedTopics(base, FEATURES.refine && mode === 'easy');
   const called = thisYear === null ? withoutThisYear(refined.topics) : refined.topics;
   const shown = picked === null ? called : withPickedYear(called, picked);
   return { ...refined, topics: next === null ? shown : withNextYear(shown, next) };

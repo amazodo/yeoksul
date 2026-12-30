@@ -43,6 +43,8 @@ export const topicHealthRowSchema = defineRowSchema({
 export const topicHealthMissingRowSchema = defineRowSchema({
   element: z.enum(FIVE_ELEMENTS),
   text: z.string().min(1),
+  /** 빈 기운이 둘 이상일 때 둘째부터 쓰는 문장 (T20.3) */
+  next: z.string().min(1),
 });
 
 /** 태어난 날의 글자를 빗댄 한마디 (topic-self-stems, T18.5) */

@@ -21,27 +21,33 @@ export const SERVICE_DESCRIPTION =
 /** 서비스 버전. 루트·apps/web package.json의 version과 같아야 한다 (site.test.ts가 본다, T7.8) */
 export const SERVICE_VERSION = '1.1.0';
 
+/** AI 회사의 보관 기간. AI에 보내는 것이 있을 때만 적는다 */
+const AI_RETENTION_TEXT =
+  'Anthropic은 받은 글과 답을 최대 30일 보관한 뒤 지웁니다(안전 검사에 걸리거나 법에 따라 필요하면 더 오래 보관합니다).';
+
 /**
  * 개인정보 안내 (NFR-PRIV-02·03·06): 입력값을 서버로 보내지 않고, 켠 사람만 이 기기에 남기며, 이용 통계도 없다.
  * AI 다듬기에는 풀이 문장만, AI 상담에는 질문·대화·풀이 문장·계산 결과를 보낸다.
- * 상담은 숨겨 두어 그 문장도 보이지 않는다 (T17.4, lib/feature-flags.ts).
+ * 둘 다 꺼 두어 AI에 보내는 것을 적은 문장도 보이지 않는다 (T17.4·T20.3, lib/feature-flags.ts).
  * 보관 기간은 Anthropic 안내를 따른다: https://privacy.claude.com/en/articles/7996866 (2026-12-27 확인)
  */
-export function privacyTextOf(chatVisible: boolean): string {
+export function privacyTextOf(visible: Readonly<Record<'refine' | 'chat', boolean>>): string {
   return [
     '생년월일시와 출생지는 이 기기의 브라우저 안에서만 계산하고 서버로 보내지 않습니다.',
     "'이 기기에 기억하기'를 켰을 때만 이 브라우저에 남고, 언제든 지울 수 있습니다.",
-    '풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다.',
-    ...(chatVisible
+    ...(visible.refine
+      ? ['풀이를 읽기 쉽게 다듬을 때는 풀이 문장만 AI(Anthropic Claude)에 보냅니다.']
+      : []),
+    ...(visible.chat
       ? ['AI 상담에서는 질문과 대화, 풀이 문장, 사주 여덟 글자 같은 계산 결과를 보냅니다.']
       : []),
-    'Anthropic은 받은 글과 답을 최대 30일 보관한 뒤 지웁니다(안전 검사에 걸리거나 법에 따라 필요하면 더 오래 보관합니다).',
+    ...(visible.refine || visible.chat ? [AI_RETENTION_TEXT] : []),
     '이용 통계도 모으지 않습니다.',
   ].join(' ');
 }
 
 /** 바닥글의 개인정보 안내 */
-export const PRIVACY_TEXT = privacyTextOf(FEATURES.chat);
+export const PRIVACY_TEXT = privacyTextOf(FEATURES);
 
 /** 지원 브라우저 (NFR-WEB-07) */
 export const SUPPORTED_BROWSERS_TEXT =

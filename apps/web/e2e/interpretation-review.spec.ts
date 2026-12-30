@@ -13,7 +13,7 @@ import {
   type RefineFailure,
 } from '../src/features/refine/contract';
 
-import { expect, test } from './fixtures';
+import { expect, REFINE_ON, test } from './fixtures';
 import { SAMPLE_ENTRY, jsonKeys, openResult, switchMode, type BirthEntry } from './helpers';
 
 test.use({ viewport: { width: 360, height: 740 } });
@@ -112,7 +112,7 @@ for (const review of REVIEW_CASES) {
     const bodies = await captureRefine(page, failWith('disabled'));
     await openResult(page, review.entry);
     const section = interpretation(page);
-    await expect(section).toHaveAttribute('data-refine', 'disabled');
+    await expect(section).toHaveAttribute('data-refine', REFINE_ON ? 'disabled' : 'off');
     await expect(section.locator('article[data-topic]')).toHaveCount(TOPIC_COUNT);
     await expect(section.locator('article[data-moment]')).toHaveCount(MOMENT_COUNT);
 
@@ -120,11 +120,12 @@ for (const review of REVIEW_CASES) {
     const easyTexts = await section.locator('p, [data-moment] dd').allTextContents();
     expect(flaggedSentences(easyTexts, 'user')).toEqual([]);
 
-    // AI 요청: 한 번, 입력값 없이 주제·문장·카드 ID만
-    expect(bodies).toHaveLength(1);
-    const body = bodies[0] ?? '';
-    expect(body).not.toMatch(review.leak);
-    expect([...jsonKeys(JSON.parse(body))].sort()).toEqual(ALLOWED_BODY_KEYS);
+    // AI 요청: 켰으면 한 번, 입력값 없이 주제·문장·카드 ID만. 껐으면 없다 (T20.3)
+    expect(bodies).toHaveLength(REFINE_ON ? 1 : 0);
+    for (const body of bodies) {
+      expect(body).not.toMatch(review.leak);
+      expect([...jsonKeys(JSON.parse(body))].sort()).toEqual(ALLOWED_BODY_KEYS);
+    }
 
     // 전문가 모드: 같은 카드를 역학 낱말로 적은 글. 근거는 없고 AI로 다듬지 않는다 (T17.1, T20.1)
     await switchMode(page, '전문가 모드');
@@ -134,7 +135,8 @@ for (const review of REVIEW_CASES) {
     expect(expertTexts.join(' ')).toMatch(/일간|일지|격국/u);
     expect(easyTexts.join(' ')).not.toMatch(/일간|일지|격국/u);
     await expect(section).not.toContainText(/근거|카드 [a-z]+-|[A-Z]{2}-[A-Z]\d+|[『「]/u);
-    expect(bodies).toHaveLength(1);
+    // 모드를 바꿔도 요청이 늘지 않는다
+    expect(bodies).toHaveLength(REFINE_ON ? 1 : 0);
     const easyCount = easyTexts.flatMap(sentencesOf).length;
     test.info().annotations.push({
       type: '검사한 문장',
@@ -158,6 +160,7 @@ const OUTAGES: readonly { name: string; answer: (route: Route) => Promise<void>;
 test('AI 장애 11가지 모두 응답을 받은 뒤에도 모든 주제가 규칙 원문이다 (FR-INT-05)', async ({
   page,
 }) => {
+  test.skip(!REFINE_ON, 'AI 다듬기를 꺼 두었다 (T20.3)');
   test.slow();
   for (const outage of OUTAGES) {
     await page.unrouteAll({ behavior: 'wait' });

@@ -9,15 +9,19 @@ import { easyStarsOf } from './easy-stars';
 import { luckSkyOf } from './luck-sky';
 import { readableParagraphs } from './readable';
 
-/** 서울 종로에서 태어난 사람의 계산 결과 */
-function resultOf(year: number, month: number, day: number, hour: number | null) {
-  const input: BirthInput = {
+/** 서울 종로에서 태어난 사람의 입력 */
+function inputOf(year: number, month: number, day: number, hour: number | null): BirthInput {
+  return {
     date: { calendar: 'solar', year, month, day },
     time: hour === null ? { known: false } : { known: true, hour, minute: 30 },
-    sex: 'female',
+    sex: day % 2 === 0 ? 'male' : 'female',
     place: { region: 'KR', name: '서울특별시 종로구', longitude: 126.981642 },
   };
-  const outcome = calculateSaju(input);
+}
+
+/** 그 사람의 계산 결과 */
+function resultOf(year: number, month: number, day: number, hour: number | null) {
+  const outcome = calculateSaju(inputOf(year, month, day, hour));
   if (!outcome.ok) throw new Error(outcome.error.code);
   return outcome.result;
 }

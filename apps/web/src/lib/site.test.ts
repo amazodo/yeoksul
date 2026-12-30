@@ -31,8 +31,8 @@ describe('서비스 안내 (T7.8)', () => {
   it('바닥글 안내는 표현 검사를 통과한다 (경고 포함)', () => {
     const sentences = [
       DISCLAIMER_TEXT,
-      privacyTextOf(true),
-      privacyTextOf(false),
+      privacyTextOf({ refine: true, chat: true }),
+      privacyTextOf({ refine: false, chat: false }),
       SUPPORTED_BROWSERS_TEXT,
       PLACE_SOURCE_TEXT,
     ];
@@ -43,16 +43,26 @@ describe('서비스 안내 (T7.8)', () => {
     expect(PRIVACY_TEXT).toContain('서버로 보내지 않습니다');
     expect(PRIVACY_TEXT).toContain("'이 기기에 기억하기'를 켰을 때만");
     expect(PRIVACY_TEXT).toContain('이용 통계도 모으지 않습니다');
-    // AI 다듬기에는 풀이 문장만 보낸다 (NFR-PRIV-03, T8.6)
-    expect(PRIVACY_TEXT).toContain('풀이 문장만 AI');
-    // AI 제공사의 보관 기간 (Anthropic 안내, 2026-12-27 확인)
-    expect(PRIVACY_TEXT).toContain('최대 30일 보관한 뒤 지웁니다');
+  });
+
+  it('AI 다듬기가 보내는 것(풀이 문장만)은 다듬기를 켰을 때만 적는다 (NFR-PRIV-03, T8.6, T20.3)', () => {
+    const sends = '풀이 문장만 AI';
+    expect(privacyTextOf({ refine: true, chat: false })).toContain(sends);
+    expect(privacyTextOf({ refine: false, chat: true })).not.toContain(sends);
+    expect(PRIVACY_TEXT.includes(sends)).toBe(FEATURES.refine);
+  });
+
+  it('AI 회사의 보관 기간은 AI에 보내는 것이 있을 때만 적는다 (Anthropic 안내, 2026-12-27 확인)', () => {
+    const keeps = '최대 30일 보관한 뒤 지웁니다';
+    expect(privacyTextOf({ refine: true, chat: false })).toContain(keeps);
+    expect(privacyTextOf({ refine: false, chat: true })).toContain(keeps);
+    expect(privacyTextOf({ refine: false, chat: false })).not.toMatch(/AI|Anthropic/);
   });
 
   it('AI 상담이 보내는 것은 상담을 보일 때만 적는다 (ADR-0005, T17.4)', () => {
     const sends = '사주 여덟 글자 같은 계산 결과를 보냅니다';
-    expect(privacyTextOf(true)).toContain(sends);
-    expect(privacyTextOf(false)).not.toContain('상담');
+    expect(privacyTextOf({ refine: true, chat: true })).toContain(sends);
+    expect(privacyTextOf({ refine: true, chat: false })).not.toContain('상담');
     expect(PRIVACY_TEXT.includes(sends)).toBe(FEATURES.chat);
   });
 });

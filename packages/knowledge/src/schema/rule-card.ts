@@ -49,6 +49,8 @@ export const ruleCardSchema = z.strictObject({
   then: z.strictObject({
     statement: z.string().min(1),
     easy: z.string().min(1).optional(),
+    /** 같은 주제에서 다른 카드 뒤에 이어질 때의 쉬운 문장: 뜻은 easy와 같고 앞을 받는 말로 시작한다. 없으면 easy를 쓴다 (T20.3) */
+    easyNext: z.string().min(1).optional(),
     /** 전문가 모드의 풀이: 쉬운 문장과 뜻은 같고 역학 낱말을 살려 쓴다. 없으면 easy를 쓴다 (T20.1) */
     detail: z.string().min(1).optional(),
     /** 약점·조심할 점을 말하는 카드 (FR-INT-06). true면 remedy가 있어야 한다 (검증기가 검사) */

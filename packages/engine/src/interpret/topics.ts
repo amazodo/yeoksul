@@ -31,6 +31,12 @@ export const YEAR_TAG = 'year';
  */
 export const EASY_SENTENCE_LIMIT = 8;
 
+/**
+ * 쉬운 모드에서 주제의 맨 뒤에 두는 카드 (T20.3). 풀이가 아니라 풀이를 읽는 법을 알리는 글이라,
+ * 앞에 두면 뒤따르는 풀이의 '또'·'~도'가 받을 말이 없다
+ */
+export const CLOSING_CARD_IDS: readonly string[] = ['year-handover'];
+
 /** 같은 뜻 카드 합치기: 두 카드가 함께 맞으면 absorb 카드를 keep 카드에 합친다 */
 export interface CardMerge {
   readonly keep: string;

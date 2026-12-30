@@ -5,6 +5,7 @@
 import { listRuleCards } from '@yeoksul/knowledge/rules';
 import { describe, expect, it } from 'vitest';
 
+import { FEATURES } from '../../../lib/feature-flags';
 import { REFINE_PATH, type RefineFailure, type RefineRequest } from '../contract';
 
 import type { RefineCall, RefineOutput } from './claude';
@@ -62,16 +63,21 @@ async function run(body: unknown, overrides: Partial<RefineDeps> = {}) {
 }
 
 describe('설정', () => {
+  const on = {
+    YEOKSUL_AI_ENABLED: 'true',
+    ANTHROPIC_API_KEY: 'test-key',
+    YEOKSUL_AI_MODEL: 'claude-haiku-5-5',
+  };
+
   it('켜기 값이 true이고 키가 있을 때만 켜지고, 모델은 기본 Opus 5.6', () => {
-    expect(refineConfigOf({})).toEqual({ enabled: false, model: 'claude-opus-5-6' });
-    expect(refineConfigOf({ YEOKSUL_AI_ENABLED: 'true' }).enabled).toBe(false);
-    expect(
-      refineConfigOf({
-        YEOKSUL_AI_ENABLED: 'true',
-        ANTHROPIC_API_KEY: 'test-key',
-        YEOKSUL_AI_MODEL: 'claude-haiku-5-5',
-      }),
-    ).toEqual({ enabled: true, model: 'claude-haiku-5-5' });
+    expect(refineConfigOf({}, true)).toEqual({ enabled: false, model: 'claude-opus-5-6' });
+    expect(refineConfigOf({ YEOKSUL_AI_ENABLED: 'true' }, true).enabled).toBe(false);
+    expect(refineConfigOf(on, true)).toEqual({ enabled: true, model: 'claude-haiku-5-5' });
+  });
+
+  it('꺼 둔 동안에는 환경 변수와 키가 있어도 꺼진 것으로 답한다 (T20.3)', () => {
+    expect(refineConfigOf(on, false).enabled).toBe(false);
+    expect(refineConfigOf(on).enabled).toBe(FEATURES.refine);
   });
 });
 

@@ -10,7 +10,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
 
-import { type Locator, type Page, type Request } from '@playwright/test';
+import { type Locator, type Page, type Request, type Response } from '@playwright/test';
 
 import { REMEMBERED_ENTRY_KEY } from '../src/features/birth-form/remembered-entry';
 import { CHAT_PATH } from '../src/features/chat/contract';
@@ -18,7 +18,7 @@ import { REFINE_PATH } from '../src/features/refine/contract';
 import { FEATURES } from '../src/lib/feature-flags';
 import { SERVICE_VERSION } from '../src/lib/site';
 
-import { CHAT_ON, expect, test } from './fixtures';
+import { CHAT_ON, expect, REFINE_ON, test } from './fixtures';
 import {
   addNamingPerson,
   enterThrows,
@@ -211,12 +211,19 @@ function pngChunkTypes(png: Buffer): string[] {
   return types;
 }
 
-/** 사주 보기를 누르고 결과와 AI 다듬기 요청 본문을 기다린다 */
-async function submitAndRefine(page: Page): Promise<string> {
-  const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+/** AI 다듬기 응답을 기다린다. 꺼 두었으면 요청이 없으니 기다리지 않는다 (T20.3, fixtures.ts가 없음을 본다) */
+function refineResponse(page: Page): Promise<Response | null> {
+  if (!REFINE_ON) return Promise.resolve(null);
+  return page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+}
+
+/** 사주 보기를 누르고 결과와 AI 다듬기 요청 본문을 기다린다 (꺼 두었으면 null) */
+async function submitAndRefine(page: Page): Promise<string | null> {
+  const refine = refineResponse(page);
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
-  return (await refine).request().postData() ?? '';
+  const response = await refine;
+  return response === null ? null : (response.request().postData() ?? '');
 }
 
 /** 결과 → 두 모드 → 이미지 저장까지 간 뒤, 새면 안 되는 곳을 모두 본다 */
@@ -230,10 +237,12 @@ async function expectNoLeak(page: Page, traffic: ReturnType<typeof recordTraffic
   expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
   expect(traffic.urls.filter((url) => leak.test(safeDecode(url)))).toEqual([]);
   expect(foreignOrigins(traffic.requests, origin)).toEqual([]);
-  expect([...jsonKeys(JSON.parse(refineBody))].sort()).toEqual(REFINE_KEYS);
+  if (refineBody !== null) {
+    expect([...jsonKeys(JSON.parse(refineBody))].sort()).toEqual(REFINE_KEYS);
+  }
   const stored = await storedState(page);
-  // 세션 저장소에 AI 다듬기 응답이 실제로 남았는데도 입력값은 없다
-  expect(stored.session.length).toBeGreaterThan(0);
+  // 세션 저장소에는 AI 다듬기 응답만 남고 입력값은 없다. 다듬기를 껐으면 아무것도 남지 않는다 (T20.3)
+  expect(stored.session.length > 0).toBe(REFINE_ON);
   expect(stored.cookies).toEqual([]);
   expect(JSON.stringify(stored)).not.toMatch(leak);
   const drawn = await drawnText(page);
@@ -256,11 +265,11 @@ test('국내 입력: 입력 → 결과 → 두 모드 → 이미지 저장까지
 /** 새로 고친 결과 화면이 기억한 사주로 다시 뜨고 AI 다듬기 요청까지 끝날 때까지 기다린다 */
 async function reloadAndRefine(page: Page) {
   // 이 탭에 남은 다듬기 응답을 지워 요청이 다시 나가게 한다. 응답이 남기 전에 지우면 다시 나가지 않는다
-  await page.waitForFunction(() => sessionStorage.length > 0);
+  if (REFINE_ON) await page.waitForFunction(() => sessionStorage.length > 0);
   await page.evaluate(() => {
     sessionStorage.clear();
   });
-  const refine = page.waitForResponse((response) => response.url().endsWith(REFINE_PATH));
+  const refine = refineResponse(page);
   await page.reload();
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   await refine;
@@ -687,11 +696,13 @@ test('바닥글: 면책 문구·개인정보 안내(보내지 않음, 켰을 때
   await expect(footer).toContainText('서버로 보내지 않습니다');
   await expect(footer).toContainText("'이 기기에 기억하기'를 켰을 때만 이 브라우저에 남고");
   await expect(footer).toContainText('이용 통계도 모으지 않습니다');
-  await expect(footer).toContainText('풀이 문장만 AI(Anthropic Claude)에 보냅니다');
-  // AI 상담이 보내는 것은 상담을 보일 때만 적는다 (T17.4)
+  // AI에 보내는 것은 그 기능을 켰을 때만 적는다 (T17.4, T20.3)
+  const refineText = '풀이 문장만 AI(Anthropic Claude)에 보냅니다';
+  await expect(footer.getByText(refineText)).toHaveCount(REFINE_ON ? 1 : 0);
   const chatText = '사주 여덟 글자 같은 계산 결과를 보냅니다';
   await expect(footer.getByText(chatText)).toHaveCount(FEATURES.chat ? 1 : 0);
-  await expect(footer).toContainText('최대 30일 보관한 뒤 지웁니다');
+  const keepText = '최대 30일 보관한 뒤 지웁니다';
+  await expect(footer.getByText(keepText)).toHaveCount(REFINE_ON || FEATURES.chat ? 1 : 0);
   await expect(footer).toContainText('삼성 인터넷');
   await expect(footer).toContainText(`코도사 v${SERVICE_VERSION}`);
 });

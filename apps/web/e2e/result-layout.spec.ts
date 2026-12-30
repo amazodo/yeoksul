@@ -12,7 +12,7 @@ import {
   type ResultSectionLink,
 } from '../src/features/saju/result-sections';
 
-import { CHAT_ON, expect, test } from './fixtures';
+import { CHAT_ON, expect, REFINE_ON, test } from './fixtures';
 import { openResult, switchMode } from './helpers';
 
 /** 360px 휴대폰 화면 (NFR-WEB-02) */
@@ -122,12 +122,14 @@ async function expectYearTopic(topic: Locator, heading: string, year: string, so
 test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바뀌고, AI 다듬기는 다시 부르지 않는다', async ({
   page,
 }) => {
+  // AI 다듬기를 꺼 두면 처음부터 규칙 원문이고 요청이 없다 (T20.3)
+  const source = REFINE_ON ? 'ai' : 'rule';
   const requests = await refineAll(page);
   await openResult(page);
   const section = page.getByRole('region', { name: '주제별 풀이' });
-  await expect(section).toHaveAttribute('data-refine', 'refined');
+  await expect(section).toHaveAttribute('data-refine', REFINE_ON ? 'refined' : 'off');
   const topic = section.locator(YEAR_TOPIC);
-  await expectYearTopic(topic, '올해 운 (2026년)', '2026', 'ai');
+  await expectYearTopic(topic, '올해 운 (2026년)', '2026', source);
   const select = page.getByLabel('보고 싶은 해');
   await select.selectOption(OTHER_YEAR);
   // 다른 해는 그해 규칙 원문, 원국 주제의 다듬은 글은 그대로. 다른 해를 '올해'라고 부르지 않는다 (T18.3)
@@ -136,7 +138,7 @@ test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바
   await expect(topic).not.toContainText(REFINED_TEXT);
   await expect(section.locator('article[data-topic="personality"]')).toHaveAttribute(
     'data-source',
-    'ai',
+    source,
   );
   await expect(page.locator(`article[data-seun-year="${OTHER_YEAR}"]`)).toBeVisible();
   await topic.screenshot({
@@ -149,8 +151,8 @@ test('세운 연도를 바꾸면 주제별 풀이의 운 문단도 그해로 바
   await topic.getByRole('link', { name: '해 바꾸기' }).click();
   await expect(select).toBeInViewport();
   await select.selectOption('2026');
-  await expectYearTopic(topic, '올해 운 (2026년)', '2026', 'ai');
-  expect(requests()).toBe(1);
+  await expectYearTopic(topic, '올해 운 (2026년)', '2026', source);
+  expect(requests()).toBe(REFINE_ON ? 1 : 0);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
 });
 

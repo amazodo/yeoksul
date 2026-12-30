@@ -11,6 +11,7 @@ import { matchRuleCards } from '../chart/rule-match';
 
 import {
   CARD_MERGES,
+  CLOSING_CARD_IDS,
   EASY_SENTENCE_LIMIT,
   NATAL_TOPICS,
   TOPIC_TITLES,
@@ -127,22 +128,34 @@ export function readingText({ then }: RuleCard, mode: InterpretationMode): strin
   return mode === 'detail' ? (then.detail ?? easy) : easy;
 }
 
+/** 같은 주제의 다른 카드 뒤에 이어질 때의 풀이 글. 쉬운 모드만 앞을 받는 말로 시작한다 (T20.3) */
+export function followingText(card: RuleCard, mode: InterpretationMode): string {
+  return (mode === 'easy' ? card.then.easyNext : undefined) ?? readingText(card, mode);
+}
+
 /** 모드에 맞는 카드 보완 글 (없으면 undefined) */
 export function remedyText({ then }: RuleCard, mode: InterpretationMode): string | undefined {
   return mode === 'easy' ? then.remedy : (then.remedyDetail ?? then.remedy);
+}
+
+/** 문장 묶음을 만드는 데 쓰는 것: 모드, 학파에 따라 갈리는 카드, 다른 묶음 뒤에 이어지는지 */
+interface UnitOptions {
+  readonly mode: InterpretationMode;
+  readonly dependent: ReadonlySet<string>;
+  readonly follows: boolean;
 }
 
 /** 카드 한 장과 거기 합친 카드로 문장 묶음을 만든다 (풀이 → 합친 풀이 → 보완) */
 function unitOf(
   card: RuleCard,
   merged: readonly { card: RuleCard; part: CardMerge['part'] }[],
-  mode: InterpretationMode,
-  dependent: ReadonlySet<string>,
+  { mode, dependent, follows }: UnitOptions,
 ): SentenceUnit {
   const absorbedAll = merged.filter((item) => item.part === 'all').map((item) => item.card);
   const absorbedRemedy = merged.filter((item) => item.part === 'remedy').map((item) => item.card);
+  const opening = follows ? followingText(card, mode) : readingText(card, mode);
   const reading = [
-    ...sentencesOf(readingText(card, mode), [card, ...absorbedAll], 'reading', dependent),
+    ...sentencesOf(opening, [card, ...absorbedAll], 'reading', dependent),
     ...absorbedRemedy.flatMap((other) =>
       sentencesOf(readingText(other, mode), [other], 'reading', dependent),
     ),
@@ -169,6 +182,14 @@ function byConfidence(cards: readonly RuleCard[]): RuleCard[] {
   return [...cards].sort((left, right) => rank(left) - rank(right));
 }
 
+/** 카드를 싣는 차례: 신뢰도 높은 카드부터. 쉬운 모드는 읽는 법을 알리는 카드를 맨 뒤에 둔다 */
+function inReadingOrder(cards: readonly RuleCard[], mode: InterpretationMode): RuleCard[] {
+  const sorted = byConfidence(cards);
+  if (mode !== 'easy') return sorted;
+  const closing = sorted.filter(({ id }) => CLOSING_CARD_IDS.includes(id));
+  return [...sorted.filter((card) => !closing.includes(card)), ...closing];
+}
+
 /** 맞은 카드를 같은 뜻끼리 합쳐 문장 묶음으로 만든다 */
 function unitsOf(
   matched: readonly RuleCard[],
@@ -178,14 +199,16 @@ function unitsOf(
   const byId = new Map(matched.map((card) => [card.id, card]));
   const active = CARD_MERGES.filter((merge) => byId.has(merge.keep) && byId.has(merge.absorb));
   const absorbed = new Set(active.map((merge) => merge.absorb));
-  return byConfidence(matched.filter((card) => !absorbed.has(card.id))).map((card) => {
+  const kept = matched.filter((card) => !absorbed.has(card.id));
+  return inReadingOrder(kept, mode).map((card, index) => {
     const merged = active
       .filter((merge) => merge.keep === card.id)
       .flatMap((merge) => {
         const other = byId.get(merge.absorb);
         return other === undefined ? [] : [{ card: other, part: merge.part }];
       });
-    return unitOf(card, merged, mode, dependent);
+    // 첫 묶음은 늘 싣는다(fitUnits). 그래서 둘째부터는 언제나 앞에 다른 풀이가 있다
+    return unitOf(card, merged, { mode, dependent, follows: index > 0 });
   });
 }
 
@@ -205,14 +228,18 @@ function addSentence(sentences: InterpretationSentence[], next: InterpretationSe
   };
 }
 
-/** 문장 묶음을 차례대로 싣는다. 쉬운 모드는 상한을 넘기는 묶음을 통째로 뺀다 (첫 묶음은 늘 싣는다) */
+/**
+ * 문장 묶음을 차례대로 싣는다. 쉬운 모드는 상한을 넘기는 묶음을 통째로 뺀다 (첫 묶음은 늘 싣는다).
+ * 읽는 법을 알리는 카드는 풀이가 많은 해에도 빠지지 않게 상한에 걸지 않는다 (T20.3)
+ */
 function fitUnits(units: readonly SentenceUnit[], mode: InterpretationMode) {
   const sentences: InterpretationSentence[] = [];
   const omittedCardIds: string[] = [];
   for (const unit of units) {
     const fresh = unit.sentences.filter((item) => !sentences.some((s) => s.text === item.text));
     const over = sentences.length > 0 && sentences.length + fresh.length > EASY_SENTENCE_LIMIT;
-    if (mode !== 'expert' && over) {
+    const closing = unit.cardIds.some((id) => CLOSING_CARD_IDS.includes(id));
+    if (mode !== 'expert' && over && !closing) {
       omittedCardIds.push(...unit.cardIds);
       continue;
     }

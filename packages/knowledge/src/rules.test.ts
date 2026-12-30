@@ -133,11 +133,15 @@ describe('재물·관계·건강 관리 규칙 카드 (T5.4)', () => {
 
   it('관계 카드는 아내·남편이라 쓰지 않는다. 일지 카드는 배우자 자리로 쓰고, 배우자 별 카드는 이성 배우자 전제를 밝힌다 (T8.4)', () => {
     for (const card of tagged('relationship')) {
-      const texts = [card.then.easy ?? '', card.then.remedy ?? ''];
+      const { easy, easyNext, remedy } = card.then;
+      const texts = [easy ?? '', easyNext ?? '', remedy ?? ''];
       for (const text of texts) expect(text, card.id).not.toMatch(/아내|남편|부인/);
       const star =
         card.then.tags.includes('spouse-star') && card.id !== 'relationship-spouse-star-mixed';
-      expect(card.then.easy, card.id).toContain(star ? '이성 배우자를 전제로' : '배우자 자리');
+      const told = star ? '이성 배우자를 전제로' : '배우자 자리';
+      expect(easy, card.id).toContain(told);
+      // 이어질 때는 바로 앞의 배우자 자리를 '이 자리'로 받기도 한다 (T20.3)
+      expect(easyNext ?? told, card.id).toMatch(star ? told : /배우자 자리|이 자리/u);
     }
   });
 

@@ -41,8 +41,10 @@ function wealthBase({ amount, strength }: TopicBaseFacts['wealth']): TopicBase {
 /** 건강 관리: 두드러진 기운의 생활 습관과, 비어 있는 기운을 챙기는 말 */
 function healthBase({ pattern, missing }: TopicBaseFacts['health']): TopicBase {
   const lines = getTopicRows('topic-health-missing');
-  const extra = missing.flatMap((element) =>
-    lines.filter((row) => row.element === element).map((row) => row.text),
+  const extra = missing.flatMap((element, index) =>
+    lines
+      .filter((row) => row.element === element)
+      .map((row) => (index === 0 ? row.text : row.next)),
   );
   return baseOf(
     getTopicRows('topic-health').find((row) => row.pattern === pattern),
