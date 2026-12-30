@@ -99,12 +99,6 @@ export function yearLuckRequestsOf(
   ];
 }
 
-/** 풀이 없이 '보는 법에 따라 달라질 수 있다'만 남은 주제는 비운다: 무엇이 달라지는지 알 수 없다 (T10.5, T17.1) */
-function withoutLoneSchoolNote(topic: TopicInterpretation): TopicInterpretation {
-  const onlySchool = topic.sentences.every((sentence) => sentence.role === 'school');
-  return onlySchool ? { ...topic, sentences: [] } : topic;
-}
-
 /** 지금 프로파일의 문단. 다른 프로파일과 견줘 학파 차이를 밝힌다. sex가 null이면 배우자 별을 읽지 않는다 */
 function topicsOf(
   result: CalculationResult,
@@ -116,12 +110,11 @@ function topicsOf(
   const factsOf = (profile: typeof current) =>
     profileFactsOf(result.pillars, profile, years, result.monthTiming, sex);
   const others = listSchoolProfiles().filter((profile) => profile.id !== current.id);
-  const topics = assembleInterpretation({
+  return assembleInterpretation({
     cards: CARDS,
     profiles: [factsOf(current), ...others.map(factsOf)],
     mode,
   });
-  return mode === 'easy' ? topics.map(withoutLoneSchoolNote) : topics;
 }
 
 /** 관계 문단 하나: 궁합 화면이 각자의 배우자 자리를 읽을 때 쓴다 (T10.5, FR-GH-05) */

@@ -14,6 +14,7 @@ import {
   type IchingReading,
   type IchingTables,
   type IchingTextTables,
+  type InterpretationMode,
   type TextScore,
 } from '@yeoksul/engine';
 import type { HexagramRow, IchingPlace } from '@yeoksul/knowledge';
@@ -65,9 +66,15 @@ export function castOf(heads: readonly number[]): Cast {
   return castHexagram(heads, TABLES);
 }
 
-/** 괘의 온 이름과 한마디 뜻 */
-export function hexagramTitle(row: HexagramRow): string {
+/** 괘의 온 이름과 한마디 뜻. 쉬운 모드는 뜻만 앞세운다 ('우물') */
+export function hexagramTitle(row: HexagramRow, mode: InterpretationMode): string {
+  if (mode === 'easy') return row.meaning;
   return webfontText(`${hexagramFullName(row, TABLES)} — ${row.meaning}`);
+}
+
+/** 괘의 온 이름을 한글로만 ('수풍정') */
+export function hexagramKoreanName(row: HexagramRow): string {
+  return hexagramFullName(row, TABLES).replace(/\(.*\)$/u, '');
 }
 
 /** 화면에 낼 글꼴로 바꾼 풀이 */
@@ -87,9 +94,16 @@ export function ichingReadingOf(cast: Cast): IchingReading {
   };
 }
 
-/** 효 하나를 읽는 말: '양', '음, 변함' */
+/** 괘를 처음 보는 사람에게 하는 말 (쉬운 모드, T20.2) */
+export const HEXAGRAM_INTRO =
+  '괘는 여섯 줄로 그린 그림이에요. 이어진 줄과 끊어진 줄이 놓인 모양이 예순네 가지이고, 저마다 우물이나 하늘 같은 뜻이 있어요.';
+/** 변하는 자리가 무엇인지 (쉬운 모드) */
+export const CHANGES_INTRO =
+  '동전 세 개가 모두 같은 면이면 그 줄이 변해요. 지금 움직이고 있는 일이 어디쯤 와 있는지 보는 자리예요.';
+
+/** 효 하나를 읽는 말: '이어진 줄', '끊어진 줄, 변함' */
 export function lineLabel({ yang, changing }: Pick<CastLine, 'yang' | 'changing'>): string {
-  return `${yang ? '양' : '음'}${changing ? ', 변함' : ''}`;
+  return `${yang ? '이어진 줄' : '끊어진 줄'}${changing ? ', 변함' : ''}`;
 }
 
 /** 바뀐 괘의 효: 변하는 효는 음양이 바뀌고, 더는 변하지 않는다 */

@@ -488,7 +488,7 @@ test('주역 점: 나온 괘가 요청·주소·저장소에 없고, 나갔다 �
   const traffic = recordTraffic(page);
   await openIching(page);
   await enterThrows(page, [3, 0, 1, 2, 1, 2]);
-  await expect(page.locator('[data-hexagram-title]')).toHaveText([/^수화기제/, /^수풍정/]);
+  await expect(page.locator('[data-hexagram-title]')).toHaveText([/수화기제$/, /수풍정$/]);
   const leaked = traffic.requests.filter((request) => HEXAGRAM_LEAK.test(requestText(request)));
   expect(leaked.map((request) => `${request.method()} ${request.url()}`)).toEqual([]);
   expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);

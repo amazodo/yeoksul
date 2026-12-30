@@ -51,7 +51,10 @@ describe('달과 날', () => {
     );
     if (today === undefined) throw new Error('오늘이 없다');
     expect(dateLabel(today.day)).toBe('2월 4일 (수)');
-    expect(calendarLabel(today.day)).toMatch(/^음력 12월 17일 · [가-힣]{2}일 · [가-힣]일$/u);
+    expect(calendarLabel(today.day, 'expert')).toMatch(
+      /^음력 12월 17일 · [가-힣]{2}일 · [가-힣]일$/u,
+    );
+    expect(calendarLabel(today.day, 'easy')).toMatch(/^음력 12월 17일 · [가-힣]+의 날$/u);
   });
 });
 

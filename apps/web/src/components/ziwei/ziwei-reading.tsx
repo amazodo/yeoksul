@@ -1,4 +1,4 @@
-import type { ZiweiChart, ZiweiPoint } from '@yeoksul/engine';
+import type { ZiweiChart } from '@yeoksul/engine';
 
 import { Remedy } from '@/components/fortune/remedy';
 import { PAGE_TITLE_CLASS, ScreenSection } from '@/components/layout/screen-section';
@@ -10,8 +10,10 @@ import {
   hasMajorStar,
   lifeReadingOf,
   otherPalacesOf,
+  palaceLabelOf,
   palaceKeywordsOf,
   transformReadingsOf,
+  type StarReading,
 } from '@/features/ziwei/ziwei-view';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -21,12 +23,34 @@ interface ReadingProps {
 }
 
 /** 별 풀이 하나와 해 볼 일 */
-function StarPoint({ point }: { point: ZiweiPoint }) {
+function StarPoint({ point }: { point: Omit<StarReading, 'name'> & { name?: string | null } }) {
   return (
     <div className="space-y-1.5" data-ziwei-point={point.cardId}>
-      <h3 className="text-lg font-semibold">{point.title}</h3>
+      <h3 className="text-lg font-semibold">
+        {point.title}
+        {typeof point.name === 'string' && (
+          <span className="ml-1 text-sm font-normal text-muted-foreground">{` ${point.name}`}</span>
+        )}
+      </h3>
       <p>{point.text}</p>
       {point.remedy !== null && <Remedy text={point.remedy} />}
+    </div>
+  );
+}
+
+/** 신궁 풀이: 쉬운 모드는 '힘을 많이 쏟는 곳'이라고 부른다 */
+function BodyPoint({ chart, mode }: ReadingProps) {
+  const { palace, point } = bodyReadingOf(chart, mode);
+  const isEasy = mode === 'easy';
+  return (
+    <div className="space-y-1.5" data-ziwei-point={point.cardId}>
+      <h3 className="text-lg font-semibold">
+        {isEasy ? `힘을 많이 쏟는 곳: ${palace.theme}` : point.title}
+      </h3>
+      <p>
+        {!isEasy && `${palace.korean}(${palace.theme})과 같은 자리예요. `}
+        {point.text}
+      </p>
     </div>
   );
 }
@@ -34,9 +58,11 @@ function StarPoint({ point }: { point: ZiweiPoint }) {
 /** 명궁과 신궁 풀이 (FR-ZW-04) */
 export function LifeSection({ chart, mode }: ReadingProps) {
   const { majors, empty, helpers } = lifeReadingOf(chart, mode);
-  const body = bodyReadingOf(chart, mode);
   return (
-    <ScreenSection titleId="ziwei-life-title" title="나를 보는 자리 (명궁)">
+    <ScreenSection
+      titleId="ziwei-life-title"
+      title={mode === 'easy' ? '나를 보는 자리' : '나를 보는 자리 (명궁)'}
+    >
       <div className="space-y-7">
         {majors.map((point) => (
           <StarPoint key={point.cardId} point={point} />
@@ -50,18 +76,13 @@ export function LifeSection({ chart, mode }: ReadingProps) {
         {helpers.map((point) => (
           <StarPoint key={point.cardId} point={point} />
         ))}
-        <div className="space-y-1.5" data-ziwei-point={body.point.cardId}>
-          <h3 className="text-lg font-semibold">{body.point.title}</h3>
-          <p>
-            {body.palace.korean}({body.palace.theme})과 같은 자리예요. {body.point.text}
-          </p>
-        </div>
+        <BodyPoint chart={chart} mode={mode} />
       </div>
     </ScreenSection>
   );
 }
 
-/** 네 가지 변화 (FR-ZW-05) */
+/** 네 가지 변화 (FR-ZW-05). 쉬운 모드에서는 자리마다의 풀이에 녹여 말하므로 두지 않는다 (T20.2) */
 export function TransformSection({ chart, mode }: ReadingProps) {
   return (
     <ScreenSection titleId="ziwei-transform-title" title="태어난 해가 붙인 네 가지 변화" wide>
@@ -78,11 +99,18 @@ export function TransformSection({ chart, mode }: ReadingProps) {
   );
 }
 
+/** 전문가 모드에서 자리의 뜻을 덧붙인다 */
+function PalaceTheme({ theme, mode }: { theme: string; mode: ViewMode }) {
+  return mode === 'expert' ? <span className="font-normal"> ({theme})</span> : null;
+}
+
 /** 명궁이 아닌 열한 자리의 별 (접어 둠) */
 export function OtherPalaces({ chart, mode }: ReadingProps) {
   return (
     <details className="border-t border-primary/30 pt-5 leading-relaxed" data-ziwei-others>
-      <summary className={cn(PAGE_TITLE_CLASS, 'cursor-pointer')}>나머지 열한 자리의 별</summary>
+      <summary className={cn(PAGE_TITLE_CLASS, 'cursor-pointer')}>
+        {mode === 'easy' ? '나머지 열한 자리' : '나머지 열한 자리의 별'}
+      </summary>
       <p className="pt-3 text-sm text-muted-foreground">
         자리마다 놓인 별과 그 별의 핵심 말이에요. 그 자리에서 무슨 일이 생긴다는 뜻은 아니에요.
       </p>
@@ -90,9 +118,12 @@ export function OtherPalaces({ chart, mode }: ReadingProps) {
         {otherPalacesOf(chart).map((item) => (
           <div key={item.palace.id}>
             <dt className="font-semibold">
-              {item.palace.korean} <span className="font-normal">({item.palace.theme})</span>
+              {palaceLabelOf(item.palace, mode)}
+              <PalaceTheme theme={item.palace.theme} mode={mode} />
             </dt>
-            {!hasMajorStar(item) && <dd className="text-muted-foreground">큰 별 없음</dd>}
+            {mode === 'expert' && !hasMajorStar(item) && (
+              <dd className="text-muted-foreground">큰 별 없음</dd>
+            )}
             {palaceKeywordsOf(item, mode).map((line) => (
               <dd key={line}>{line}</dd>
             ))}
@@ -126,12 +157,12 @@ function FactorList(props: {
 }
 
 /** 점수와 종합 풀이 (FR-ZW-08) */
-export function ZiweiSummary({ report }: { report: ZiweiReport }) {
+export function ZiweiSummary({ report, mode }: { report: ZiweiReport; mode: ViewMode }) {
   return (
     <div className="space-y-6 leading-relaxed md:space-y-8">
       <ScoreBox
         titleId="ziwei-score-title"
-        title="내 명반의 점수"
+        title={mode === 'easy' ? '내 별의 점수' : '내 명반의 점수'}
         result={report.result}
         note={ZIWEI_SUMMARIES[report.result.grade]}
       />

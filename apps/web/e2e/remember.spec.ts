@@ -178,7 +178,7 @@ test('켜 두어도 궁합 상대의 정보는 남기지 않는다 (FR-GH-09)', 
   await openPartnerForm(page);
   await fillBirth(page, PARTNER_ENTRY);
   await page.getByRole('button', { name: '두 사주 견주기' }).click();
-  await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '두 사람의 여덟 글자' })).toBeVisible();
   const stored = await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]));
   expect(stored).toContain('1990');
   expect(stored).not.toMatch(/1988|해운대/);

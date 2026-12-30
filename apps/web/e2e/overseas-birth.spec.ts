@@ -74,7 +74,8 @@ test('해외 출생 안내: 1970년 이전 합쳐진 시간대, 음력 기준, �
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   // 결과 화면도 한국 음력 기준임을 밝히고, 조후는 북반구 계절로 본 값이라고 알린다 (T7.5 RV-015·016)
   await expect(page.getByText(/음력\(한국 음력 기준\) 1965년/).first()).toBeVisible();
-  await expect(page.locator('[data-yongsin-row="season"]')).toContainText('북반구 계절');
+  await switchMode(page, '전문가 모드');
+  await expect(page.getByRole('region', { name: '강약과 용신' })).toContainText('북반구 계절');
 });
 
 // 02:59(뉴욕): 전이 전 오프셋이면 지방평균태양시 03:03(寅시), 바뀐 오프셋이면 02:03(丑시)이라 시주가 갈린다

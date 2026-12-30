@@ -78,6 +78,10 @@ export async function makeImage(section: Locator) {
 export async function previewSize(section: Locator) {
   const image = section.getByRole('img');
   await expect(image).toBeVisible();
+  // 주소를 넣은 뒤 그림을 푸는 데 시간이 걸린다 (Safari는 그동안 크기가 0이다)
+  await expect
+    .poll(() => image.evaluate((node: HTMLImageElement) => node.naturalHeight))
+    .toBeGreaterThan(0);
   return image.evaluate((node: HTMLImageElement) => ({
     width: node.naturalWidth,
     height: node.naturalHeight,

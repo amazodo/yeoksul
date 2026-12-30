@@ -87,6 +87,7 @@ describe('주제의 기본 풀이 표 (T17.5)', () => {
       ...getTopicRows('topic-health-missing').map((row) => row.text),
       ...getTopicRows('topic-self-stems').map((row) => row.headline),
       ...getTopicRows('topic-self-powers').map((row) => row.text),
+      ...getTopicRows('topic-stars').flatMap((row) => [`${row.headline}이에요.`, row.text]),
     ];
     for (const text of texts) {
       expect(text).not.toMatch(/[\u4e00-\u9fff]/u);

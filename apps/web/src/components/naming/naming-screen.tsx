@@ -25,7 +25,7 @@ import { NAMING_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
 import { useNameShortlistStore } from '@/stores/name-shortlist-store';
 import { useNamingPeople, type NamingPerson } from '@/stores/naming-people-store';
-import { useViewModeStore } from '@/stores/view-mode-store';
+import { useViewModeStore, type ViewMode } from '@/stores/view-mode-store';
 
 import { NameForm } from './name-form';
 import { NameResult, openedState, type NamingState } from './name-result';
@@ -67,22 +67,34 @@ function NamingHeader({ results }: { results: PersonResults }) {
   );
 }
 
+/** 방식 고르기의 이름 */
+const METHOD_LABELS: Readonly<Record<ViewMode, string>> = {
+  easy: '소리를 다섯 기운으로 나누는 방식',
+  expert: '소리의 오행을 보는 방식',
+};
+/** 쉬운 모드에서 무엇을 고르는지 알려 주는 말 */
+const METHOD_HINT =
+  '첫소리마다 나무, 불, 흙, 쇠, 물 가운데 하나로 봐요. 나누는 방식이 두 가지인데, 잘 모르면 그대로 두세요.';
+
 /** 소리의 오행을 보는 방식 고르기 (FR-NM-02). 고른 방식으로 다섯 소리의 오행을 바로 보인다 (T16.3) */
 function MethodPicker(props: {
   value: SoundElementVariant;
   onChange: (value: SoundElementVariant) => void;
 }) {
+  const mode = useViewModeStore((state) => state.mode);
+  const label = METHOD_LABELS[mode];
   return (
     <div className="space-y-2.5">
-      <p className="text-sm font-semibold">소리의 오행을 보는 방식</p>
+      <p className="text-sm font-semibold">{label}</p>
+      {mode === 'easy' && <p className="text-sm text-muted-foreground">{METHOD_HINT}</p>}
       <SettingChoices
         name="naming-method"
-        label="소리의 오행을 보는 방식"
+        label={label}
         choices={SOUND_METHODS}
         value={props.value}
         onChange={props.onChange}
       />
-      <SoundPlate variant={props.value} compact />
+      <SoundPlate variant={props.value} mode={mode} compact />
     </div>
   );
 }

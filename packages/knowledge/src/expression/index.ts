@@ -14,6 +14,7 @@ import {
 export * from './cards';
 export * from './check';
 export * from './evidence';
+export * from './hard-words';
 export { EXPRESSION_POLICIES };
 
 /** 생성된 사전 전체를 정규식으로 바꿔 둔 규칙 (모듈을 처음 불러올 때 한 번) */

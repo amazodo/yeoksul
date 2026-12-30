@@ -25,7 +25,8 @@ const CELLS: Readonly<Record<LinkedSectionId, MenuCell>> = {
     plate: <SoundPlate />,
   },
   iching: {
-    description: '물음을 하나 정하고 동전 셋을 여섯 번 던지면 64괘 가운데 하나가 나와요.',
+    description:
+      '물음을 하나 정하고 동전 셋을 여섯 번 던지면 예순네 가지 그림 가운데 하나가 답으로 나와요.',
     plate: <HexagramPlate />,
   },
   daypick: {

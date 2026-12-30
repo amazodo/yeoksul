@@ -9,13 +9,21 @@ import type { FiveElement } from '@yeoksul/knowledge';
 import { appliedSettings } from '@/features/saju/applied-settings';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import { chartColumns, elementCounts, type ChartGlyph } from '@/features/saju/chart';
+import { elementBalanceText, glyphWord } from '@/features/saju/easy-chart';
 import { describeInput } from '@/features/saju/input-summary';
-import { YIN_YANG_LABELS, elementLabel } from '@/features/saju/labels';
+import {
+  EASY_PILLAR_LABELS,
+  YIN_YANG_LABELS,
+  elementLabel,
+  plainElementName,
+} from '@/features/saju/labels';
 import { withSubject, withTopic } from '@/features/saju/particles';
 import { STRENGTH_LEVEL_LABELS } from '@/features/saju/yongsin-labels';
+import { plainYongsinOf, type PlainRow } from '@/features/saju/yongsin-plain';
 import { yongsinReportOf } from '@/features/saju/yongsin-view';
 import { webfontText } from '@/lib/hanja-forms';
 import { DISCLAIMER_TEXT, SERVICE_ADDRESS, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import type { ShareLine } from './share-lines';
 
@@ -23,8 +31,9 @@ import type { ShareLine } from './share-lines';
 export interface ShareGlyph {
   /** 한자 (웹폰트 자형) */
   readonly char: string;
+  /** 전문가 모드는 독음 '경', 쉬운 모드는 빗댄 말 '무쇠' (T20.2) */
   readonly korean: string;
-  /** '양 · 금(金)' */
+  /** 전문가 모드는 '양 · 금(金)', 쉬운 모드는 '쇠의 기운' */
   readonly detail: string;
   readonly element: FiveElement;
 }
@@ -59,7 +68,8 @@ export interface ShareCard {
   readonly elementCaption: string;
   readonly summary: readonly string[];
   readonly notes: readonly string[];
-  readonly settings: string;
+  /** 계산 기준. 쉬운 모드는 적지 않는다 (T20.2) */
+  readonly settings: string | null;
   readonly disclaimer: string;
   readonly address: string;
 }
@@ -70,17 +80,24 @@ export interface ShareCardOptions {
   readonly includeBirth: boolean;
   /** 풀이 네 줄 (share-lines.ts) */
   readonly lines: readonly ShareLine[];
+  /** 화면의 모드. 쉬운 모드는 이미지도 역학의 말 없이 적는다 (T20.2) */
+  readonly mode: ViewMode;
 }
 
-/** 원국표 글자 → 이미지 글자 */
-export function shareGlyphOf(glyph: ChartGlyph): ShareGlyph {
+/** 원국표 글자 → 이미지 글자. 쉬운 모드는 한자를 그림으로 두고 빗댄 말과 기운을 적는다 */
+export function shareGlyphOf(glyph: ChartGlyph, mode: ViewMode): ShareGlyph {
+  if (mode === 'easy') {
+    const detail = `${plainElementName(glyph.element)}의 기운`;
+    const korean = glyphWord(glyph.char);
+    return { char: webfontText(glyph.char), korean, detail, element: glyph.element };
+  }
   const detail = `${YIN_YANG_LABELS[glyph.yinYang]} · ${elementLabel(glyph.element)}`;
   return { char: webfontText(glyph.char), korean: glyph.korean, detail, element: glyph.element };
 }
 
 /** 원국표의 한 칸. 시각을 몰라 비었으면 null */
-function glyphOf(glyph: ChartGlyph | null): ShareGlyph | null {
-  return glyph === null ? null : shareGlyphOf(glyph);
+function glyphOf(glyph: ChartGlyph | null, mode: ViewMode): ShareGlyph | null {
+  return glyph === null ? null : shareGlyphOf(glyph, mode);
 }
 
 /** 오행 줄: '금(金)이 3글자로 가장 많고, 목(木)은 없어요' */
@@ -113,24 +130,67 @@ function summaryOf(
   ];
 }
 
-/** 이미지 아래 안내: 시각 모름, 경계 출생 */
-function notesOf(result: CalculationResult): string[] {
+/** 쉬운 모드의 요약: 나를 나타내는 글자, 내 힘, 다섯 기운의 많고 적음 (T20.2) */
+function easySummaryOf(result: CalculationResult, analysis: ChartAnalysis): string[] {
+  const { stem } = result.pillars.day;
+  const { rows } = plainYongsinOf(yongsinReportOf(result, analysis), {
+    southern: false,
+    easy: true,
+  });
+  const valueOf = (id: PlainRow['id']) => rows.find((row) => row.id === id)?.value ?? '';
   return [
-    ...(result.hourKnown ? [] : ['출생 시각을 몰라 시주는 비워 두었어요.']),
-    ...(result.candidates.length > 0
-      ? ['절입·시진 경계에 가까워 다른 사주가 있을 수 있어요. 결과 화면에서 함께 볼 수 있어요.']
-      : []),
+    `나를 나타내는 글자: ${glyphWord(stem)}`,
+    `내 힘: ${valueOf('strength')} · 도움이 되는 기운: ${valueOf('good')}`,
+    elementBalanceText(result.pillars),
   ];
 }
 
-/** 원국표의 네 기둥 */
-function columnsOf(result: CalculationResult): ShareColumn[] {
-  return chartColumns(result.pillars).map((column) => ({
-    label: column.label,
-    stem: glyphOf(column.stem),
-    branch: glyphOf(column.branch),
+/** 이미지 아래 안내의 글: 시각 모름, 경계 출생 */
+const NOTE_TEXTS: Readonly<
+  Record<ViewMode, { readonly hour: string; readonly candidates: string }>
+> = {
+  easy: {
+    hour: '태어난 시각을 몰라 시의 칸은 비워 두었어요.',
+    candidates: '글자가 바뀌는 때 가까이에 태어나 다른 사주가 있을 수 있어요.',
+  },
+  expert: {
+    hour: '출생 시각을 몰라 시주는 비워 두었어요.',
+    candidates:
+      '절입·시진 경계에 가까워 다른 사주가 있을 수 있어요. 결과 화면에서 함께 볼 수 있어요.',
+  },
+};
+
+/** 이미지 아래 안내 */
+function notesOf(result: CalculationResult, mode: ViewMode): string[] {
+  const { hour, candidates } = NOTE_TEXTS[mode];
+  return [
+    ...(result.hourKnown ? [] : [hour]),
+    ...(result.candidates.length > 0 ? [candidates] : []),
+  ];
+}
+
+/** 원국표의 네 기둥. 쉬운 모드는 읽는 차례(해·달·날·시)로 놓는다 */
+function columnsOf(result: CalculationResult, mode: ViewMode): ShareColumn[] {
+  const easy = mode === 'easy';
+  const columns = chartColumns(result.pillars).map((column) => ({
+    label: easy ? EASY_PILLAR_LABELS[column.position] : column.label,
+    stem: glyphOf(column.stem, mode),
+    branch: glyphOf(column.branch, mode),
     isDay: column.position === 'day',
   }));
+  return easy ? columns.reverse() : columns;
+}
+
+/** 다섯 기운의 막대와 제목 */
+function elementsOf(result: CalculationResult, mode: ViewMode) {
+  const counts = elementCounts(result.pillars);
+  const total = counts.reduce((sum, item) => sum + item.count, 0);
+  if (mode === 'expert') {
+    const elementCaption = `오행 분포 (천간·지지 ${String(total)}글자, 지장간 제외)`;
+    return { elements: counts, elementCaption };
+  }
+  const elements = counts.map((item) => ({ ...item, label: plainElementName(item.element) }));
+  return { elements, elementCaption: '내 안의 다섯 기운' };
 }
 
 /** 계산 결과로 이미지 내용을 만든다 */
@@ -140,9 +200,10 @@ export function shareCardOf(
   analysis: ChartAnalysis,
   options: ShareCardOptions,
 ): ShareCard {
-  const columns = columnsOf(result);
-  const elements = elementCounts(result.pillars);
-  const total = elements.reduce((sum, item) => sum + item.count, 0);
+  const { mode } = options;
+  const easy = mode === 'easy';
+  const columns = columnsOf(result, mode);
+  const { elements, elementCaption } = elementsOf(result, mode);
   const applied = appliedSettings(result.options);
   return {
     serviceName: SERVICE_NAME,
@@ -152,10 +213,12 @@ export function shareCardOf(
     lines: options.lines,
     columns,
     elements,
-    elementCaption: `오행 분포 (천간·지지 ${String(total)}글자, 지장간 제외)`,
-    summary: summaryOf(result, analysis, columns, elements),
-    notes: notesOf(result),
-    settings: `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
+    elementCaption,
+    summary: easy
+      ? easySummaryOf(result, analysis)
+      : summaryOf(result, analysis, columns, elements),
+    notes: notesOf(result, mode),
+    settings: easy ? null : `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
     disclaimer: DISCLAIMER_TEXT,
     address: SERVICE_ADDRESS,
   };

@@ -7,6 +7,7 @@ import {
   drawAddress,
   drawCell,
   drawFinePrint,
+  finePrintOf,
   drawHeader,
   FIRST_LINE,
   imageHeight,
@@ -155,7 +156,7 @@ export function drawGunghapCard(ctx: ShareCanvas, card: GunghapCard, theme: Shar
   ctx.fillStyle = theme.palette.muted;
   for (const text of card.notes) y = paragraph(ctx, text, y, TEXT.note, theme);
   y = drawAddress(ctx, card.address, theme, y);
-  return imageHeight(drawFinePrint(ctx, [card.settings, card.disclaimer], theme, y));
+  return imageHeight(drawFinePrint(ctx, finePrintOf(card), theme, y));
 }
 
 /** 궁합 이미지 내용 → 그릴 이미지 */

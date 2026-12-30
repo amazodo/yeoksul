@@ -3,6 +3,7 @@ import { LINE_COUNT } from '@yeoksul/knowledge';
 
 import { hexagramTitle, lineLabel } from '@/features/iching/iching-view';
 import { cn } from '@/lib/utils';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import type { Throws } from './coin-throws';
 import { barClassOf } from './hexagram-figure';
@@ -105,7 +106,8 @@ function castLabelOf(throws: Throws): string {
 }
 
 /** 괘의 이름과 변한 괘. 아직이면 몇 줄이 쌓였는지 */
-function CastCaption({ count, cast }: { count: number; cast: Cast | null }) {
+function CastCaption(props: { count: number; cast: Cast | null; mode: ViewMode }) {
+  const { count, cast, mode } = props;
   if (cast === null) {
     return (
       <span className="text-muted-foreground">
@@ -115,16 +117,19 @@ function CastCaption({ count, cast }: { count: number; cast: Cast | null }) {
   }
   return (
     <>
-      <span className="block text-lg font-semibold">{hexagramTitle(cast.original)}</span>
+      <span className="block text-lg font-semibold">{hexagramTitle(cast.original, mode)}</span>
       <span className="text-muted-foreground">
-        {cast.changed === null ? '변하는 줄이 없어요' : `변하면 ${hexagramTitle(cast.changed)}`}
+        {cast.changed === null
+          ? '변하는 줄이 없어요'
+          : `변하면 ${hexagramTitle(cast.changed, mode)}`}
       </span>
     </>
   );
 }
 
 /** 던질 때마다 아래에서부터 한 줄씩 쌓이는 괘 (T16.3). 다 쌓이면 괘의 이름이 나온다 */
-export function CastPlate({ throws, cast }: { throws: Throws; cast: Cast | null }) {
+export function CastPlate(props: { throws: Throws; cast: Cast | null; mode: ViewMode }) {
+  const { throws, cast, mode } = props;
   const count = throws.filter((heads) => heads !== null).length;
   return (
     <div className="flex h-full flex-col justify-center gap-6 md:gap-9">
@@ -138,7 +143,7 @@ export function CastPlate({ throws, cast }: { throws: Throws; cast: Cast | null 
         ))}
       </span>
       <p className="text-center text-sm leading-relaxed" data-cast-progress={count}>
-        <CastCaption count={count} cast={cast} />
+        <CastCaption count={count} cast={cast} mode={mode} />
       </p>
     </div>
   );

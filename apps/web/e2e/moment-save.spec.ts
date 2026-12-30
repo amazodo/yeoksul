@@ -40,27 +40,32 @@ test('오늘의 운과 이번 달의 운: 날짜와 간지, 풀이, 해 볼 일�
   await openResult(page);
   const today = page.locator('article[data-moment="day"]');
   await expect(today.getByRole('heading', { name: '오늘의 운' })).toBeVisible();
-  await expect(today).toContainText('12월 29일 화요일 · 丁丑 정축일');
+  await expect(today).toContainText('12월 29일 화요일');
   await expect(today).toContainText('해 볼 일');
   const month = page.locator('article[data-moment="month"]');
-  await expect(month).toContainText(/12월 7일부터 1월 5일까지 · 庚子 경자월/);
+  await expect(month).toContainText('12월 7일부터 1월 5일까지');
   await expect(month.locator('dt')).toHaveText(['일', '돈', '사람']);
   const luck = page.getByRole('region', { name: '운의 흐름' });
+  // 쉬운 모드의 운의 흐름은 이번 달과 오늘을 되풀이하지 않는다 (T20.1)
+  await expect(luck.locator('[data-moment-card]')).toHaveCount(0);
+  // 전문가 모드에서도 같은 풀이를 보이고, 간지를 함께 적는다 (T20.1)
+  const headline = await today.locator('p').nth(1).innerText();
+  await expect(today).not.toContainText('정축일');
+  await switchMode(page, '전문가 모드');
+  await expect(today).toContainText('12월 29일 화요일 · 丁丑 정축일');
+  await expect(month).toContainText(/12월 7일부터 1월 5일까지 · 庚子 경자월/);
+  await expect(today).toContainText(headline);
   await expect(luck.locator('[data-moment-card="month"]')).toContainText('庚子');
   await luck.getByRole('link', { name: '오늘 풀이 보기' }).click();
   await expect(today.getByRole('heading', { name: '오늘의 운' })).toBeInViewport();
-  // 전문가 모드에서도 같은 풀이를 보인다
-  const paragraphs = await today.locator('p').allInnerTexts();
-  await switchMode(page, '전문가 모드');
-  await expect(today.locator('p')).toHaveText(paragraphs);
 });
 
 test('오늘의 운은 날이 바뀌면 바뀐다', async ({ page }) => {
   await page.clock.setFixedTime(new Date('2026-12-30T00:10:00+09:00'));
   await openResult(page);
-  await expect(page.locator('article[data-moment="day"]')).toContainText(
-    '12월 30일 수요일 · 戊寅 무인일',
-  );
+  await expect(page.locator('article[data-moment="day"]')).toContainText('12월 30일 수요일');
+  await switchMode(page, '전문가 모드');
+  await expect(page.locator('article[data-moment="day"]')).toContainText('戊寅 무인일');
 });
 
 test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면의 풀이가 들어 있고 입력값은 없다', async ({

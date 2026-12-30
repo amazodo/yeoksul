@@ -5,7 +5,7 @@ import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import {
   BRANCH_CELLS,
   bureauLabel,
-  ganjiReading,
+  palaceLabelOf,
   TRANSFORM_MARKS,
   ziweiBirthLabel,
 } from '@/features/ziwei/ziwei-view';
@@ -13,19 +13,21 @@ import type { DecadeLine } from '@/features/ziwei/ziwei-limits-view';
 import { cn } from '@/lib/utils';
 import type { ViewMode } from '@/stores/view-mode-store';
 
-/** 별 이름 하나. 사화가 붙으면 한 글자로 표시한다 */
-function StarName({ item }: { item: PlacedStar }) {
+/** 별 이름 하나. 전문가 모드는 사화가 붙으면 한 글자로 표시하고, 쉬운 모드는 별의 성격을 적는다 */
+function StarName({ item, mode }: { item: PlacedStar; mode: ViewMode }) {
   const { star, transform } = item;
   return (
     <li
       className={
-        star.kind === 'major' ? 'font-display text-base font-bold md:text-xl' : 'text-xs md:text-sm'
+        star.kind === 'major'
+          ? cn('text-base font-bold md:text-xl', mode === 'expert' && 'font-display')
+          : 'text-xs md:text-sm'
       }
       data-star={star.id}
       data-transform={transform ?? undefined}
     >
-      {star.korean}
-      {transform !== null && (
+      {mode === 'expert' ? star.korean : star.plain}
+      {mode === 'expert' && transform !== null && (
         <span className="ml-0.5 border border-current px-0.5 align-[0.1em] font-sans text-xs font-normal">
           {TRANSFORM_MARKS[transform]}
         </span>
@@ -46,10 +48,22 @@ function CellAges({ decade: { ages, isNow } }: { decade: DecadeLine }) {
   );
 }
 
+/** 자리의 이름. 전문가 모드는 신궁을 함께 적는다 */
+function PalaceName({ item: { palace, isBody }, mode }: { item: PlacedPalace; mode: ViewMode }) {
+  return (
+    <p className="text-xs font-semibold md:text-sm">
+      {palaceLabelOf(palace, mode)}
+      {mode === 'expert' && isBody && (
+        <span className="inline-block font-normal">&nbsp;· 신궁</span>
+      )}
+    </p>
+  );
+}
+
 /** 궁 하나의 칸 */
 function PalaceCell(props: { item: PlacedPalace; mode: ViewMode; decade: DecadeLine | undefined }) {
   const { item, mode, decade } = props;
-  const { palace, stem, branch, isBody, stars } = item;
+  const { palace, stem, branch, stars } = item;
   const isLife = palace.id === 'ming';
   return (
     <li
@@ -61,17 +75,14 @@ function PalaceCell(props: { item: PlacedPalace; mode: ViewMode; decade: DecadeL
       data-palace={palace.id}
       data-branch={branch}
     >
-      <p className="text-xs font-semibold md:text-sm">
-        {palace.korean}
-        {isBody && <span className="inline-block font-normal">&nbsp;· 신궁</span>}
-      </p>
+      <PalaceName item={item} mode={mode} />
       <ul className="flex flex-wrap items-baseline gap-x-1.5 leading-snug md:gap-x-2.5">
         {stars.map((star) => (
-          <StarName key={star.star.id} item={star} />
+          <StarName key={star.star.id} item={star} mode={mode} />
         ))}
       </ul>
       <p className="mt-auto text-xs md:text-sm">
-        {mode === 'expert' ? `${stem}${branch}` : ganjiReading(branch)}
+        {mode === 'expert' && `${stem}${branch}`}
         {decade !== undefined && <CellAges decade={decade} />}
       </p>
     </li>
@@ -100,23 +111,22 @@ function ChartCenter({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
   return (
     <div className="absolute inset-1/4 flex flex-col items-center justify-center gap-1 p-2 text-center text-xs md:text-base">
       <Dipper />
-      <p data-ziwei-birth>{ziweiBirthLabel(chart)}</p>
-      <p className="text-sm font-semibold text-gold md:text-lg" data-ziwei-bureau>
-        {bureauLabel(chart.bureau, mode)}
-      </p>
+      <p data-ziwei-birth>{ziweiBirthLabel(chart, mode)}</p>
+      {mode === 'expert' && (
+        <p className="text-sm font-semibold text-gold md:text-lg" data-ziwei-bureau>
+          {bureauLabel(chart.bureau, mode)}
+        </p>
+      )}
     </div>
   );
 }
 
 /** 그림 읽는 법 */
-function ChartGuide() {
-  return (
-    <p className="text-xs leading-relaxed text-band-muted md:text-sm">
-      금색으로 채운 자리가 나를 보는 명궁이에요. 록·권·과·기는 태어난 해가 별에 붙인 네 가지
-      변화예요. 가운데의 이름은 별을 놓는 틀이고, 칸 아래의 나이는 그 자리에 머무는 열 해예요.
-    </p>
-  );
-}
+const CHART_GUIDES: Readonly<Record<ViewMode, string>> = {
+  easy: '금색으로 채운 자리가 나예요. 자리마다 적힌 말은 그 자리에 놓인 별의 성격이고, 큰 글자일수록 힘이 큰 별이에요. 아래의 나이는 그 자리가 이끄는 열 해예요.',
+  expert:
+    '금색으로 채운 자리가 나를 보는 명궁이에요. 록·권·과·기는 태어난 해가 별에 붙인 네 가지 변화예요. 가운데의 이름은 별을 놓는 틀이고, 칸 아래의 나이는 그 자리에 머무는 열 해예요.',
+};
 
 /** 열두 자리 그림의 속성 */
 interface PalaceChartProps {
@@ -152,7 +162,7 @@ export function PalaceChart({ chart, mode, decades }: PalaceChartProps) {
             <ChartCenter chart={chart} mode={mode} />
           </div>
         </div>
-        <ChartGuide />
+        <p className="text-sm leading-relaxed text-band-muted">{CHART_GUIDES[mode]}</p>
       </BandStage>
     </section>
   );

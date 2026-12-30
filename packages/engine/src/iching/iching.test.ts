@@ -79,12 +79,15 @@ describe('64괘 표', () => {
     });
   });
 
-  it('온 이름', () => {
-    const names = [1, 3, 11, 63, 64].map((number) => hexagramFullName(hexagram(number), TABLES));
+  it('온 이름. 앞머리의 뢰는 뇌로 적는다', () => {
+    const names = [1, 3, 11, 32, 63, 64].map((number) =>
+      hexagramFullName(hexagram(number), TABLES),
+    );
     expect(names).toEqual([
       '중천건(重天乾)',
       '수뢰둔(水雷屯)',
       '지천태(地天泰)',
+      '뇌풍항(雷風恆)',
       '수화기제(水火既濟)',
       '화수미제(火水未濟)',
     ]);

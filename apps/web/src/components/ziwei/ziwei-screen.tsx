@@ -40,14 +40,14 @@ import {
 /** 명반의 점수와 풀이, 참고 */
 function ZiweiReading(props: { chart: ZiweiChart; flow: ZiweiFlow | null; mode: ViewMode }) {
   const { chart, flow, mode } = props;
-  const report = ziweiReportOf(chart);
+  const report = ziweiReportOf(chart, mode);
   return (
     <>
-      <ZiweiSummary report={report} />
-      <LifeSection chart={chart} mode="easy" />
+      <ZiweiSummary report={report} mode={mode} />
+      <LifeSection chart={chart} mode={mode} />
       <AreaSection report={report} />
       {flow !== null && <FlowSection flow={flow} />}
-      <TransformSection chart={chart} mode="easy" />
+      {mode === 'expert' && <TransformSection chart={chart} mode="easy" />}
       <OtherPalaces chart={chart} mode={mode} />
       <ReferenceSection content={ziweiReferenceOf(chart, report)} showIds={mode === 'expert'} />
     </>
@@ -55,9 +55,13 @@ function ZiweiReading(props: { chart: ZiweiChart; flow: ZiweiFlow | null; mode: 
 }
 
 /** 때의 흐름. 오늘을 아직 모르거나 음력 표 밖의 해면 null */
-function flowOf(chart: ZiweiChart, sex: Sex, today: CalendarDate | null): ZiweiFlow | null {
+function flowOf(
+  person: { readonly chart: ZiweiChart; readonly sex: Sex },
+  today: CalendarDate | null,
+  mode: ViewMode,
+): ZiweiFlow | null {
   const lunar = today === null ? null : solarToLunar(today);
-  return lunar?.ok === true ? ziweiFlowOf(chart, sex, lunar.value.year) : null;
+  return lunar?.ok === true ? ziweiFlowOf(person, lunar.value.year, mode) : null;
 }
 
 /** 명반과 풀이. 시각을 모르면 까닭만 알린다 (FR-ZW-01) */
@@ -75,12 +79,12 @@ function ZiweiBody({ result, sex }: { result: CalculationResult; sex: Sex }) {
       </ScreenBody>
     );
   }
-  const flow = flowOf(chart, sex, today);
+  const flow = flowOf({ chart, sex }, today, mode);
   return (
     <>
       <PalaceChart chart={chart} mode={mode} decades={flow?.decades ?? []} />
       <ScreenBody>
-        {ziweiBirthNotes(result, chart).map((note) => (
+        {ziweiBirthNotes(result, chart, mode).map((note) => (
           <p key={note} className="border p-4 text-sm leading-relaxed" data-ziwei-note>
             {note}
           </p>

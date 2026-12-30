@@ -13,7 +13,9 @@ import { appliedSettings } from '@/features/saju/applied-settings';
 import { chartColumns } from '@/features/saju/chart';
 import { describeInput } from '@/features/saju/input-summary';
 import { shareGlyphOf, type ShareGlyph } from '@/features/share/share-card';
+import { textModeOf } from '@/lib/feature-flags';
 import { DISCLAIMER_TEXT, SERVICE_ADDRESS, SERVICE_NAME, SERVICE_TAGLINE } from '@/lib/site';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import {
   comparisonOf,
@@ -74,40 +76,47 @@ export interface GunghapCard {
   readonly parties: readonly GunghapCardParty[];
   readonly sections: readonly GunghapCardSection[];
   readonly notes: readonly string[];
-  readonly settings: string;
+  /** 계산 기준. 쉬운 모드는 적지 않는다 (T20.2) */
+  readonly settings: string | null;
   readonly disclaimer: string;
   readonly address: string;
 }
 
 /** 일간과 일지가 무엇인지 (화면의 원국표 아래 안내와 같은 뜻) */
-const DAY_PILLAR_NOTE = '일간은 그 사람을 나타내는 글자, 일지는 배우자 자리예요.';
+const DAY_PILLAR_NOTES: Readonly<Record<ViewMode, string>> = {
+  easy: '두 글자 가운데 앞은 그 사람을 나타내는 글자, 뒤는 배우자 자리예요.',
+  expert: '일간은 그 사람을 나타내는 글자, 일지는 배우자 자리예요.',
+};
 /** 경계 근처 출생이거나 시각을 모를 때. 어느 기둥인지는 적지 않는다 (태어난 때를 짐작하게 한다) */
 const CHANGE_NOTE = '태어난 때에 따라 일부 글자가 달라질 수 있고, 그러면 풀이도 달라져요.';
 /** 필요한 기운을 견주지 않은 사람 */
 const NOT_COMPARED = '견주지 않음';
 
 /** 일주의 두 글자 */
-function dayGlyphs(result: CalculationResult): Pick<GunghapCardParty, 'stem' | 'branch'> {
+function dayGlyphs(
+  result: CalculationResult,
+  mode: ViewMode,
+): Pick<GunghapCardParty, 'stem' | 'branch'> {
   const day = chartColumns(result.pillars).find((column) => column.position === 'day');
   if (day?.stem == null || day.branch === null) throw new Error('일주가 없는 사주입니다');
-  return { stem: shareGlyphOf(day.stem), branch: shareGlyphOf(day.branch) };
+  return { stem: shareGlyphOf(day.stem, mode), branch: shareGlyphOf(day.branch, mode) };
 }
 
 /** 두 사람의 칸 */
-function partiesOf(results: GunghapResults): GunghapCardParty[] {
-  return neededElementsOf(results).map(({ party, element }) => ({
+function partiesOf(results: GunghapResults, mode: ViewMode): GunghapCardParty[] {
+  return neededElementsOf(results, mode).map(({ party, element }) => ({
     name: PARTY_NAMES[party],
-    ...dayGlyphs(results[party]),
+    ...dayGlyphs(results[party], mode),
     needed: `필요한 기운: ${element ?? NOT_COMPARED}`,
   }));
 }
 
 /** 화면의 풀이 묶음 → 이미지의 묶음 */
-function sectionOf({ title, points }: GunghapSection): GunghapCardSection {
+function sectionOf({ title, points }: GunghapSection, mode: ViewMode): GunghapCardSection {
   return {
     title,
     points: points.map((point) => {
-      const elements = elementNotesOf(point.elements).join(' · ');
+      const elements = elementNotesOf(point.elements, mode).join(' · ');
       const remedy = pointTextOf(point, 'remedy');
       return {
         elements: elements === '' ? null : elements,
@@ -119,22 +128,30 @@ function sectionOf({ title, points }: GunghapSection): GunghapCardSection {
 }
 
 /** 이미지 아래 안내: 재미와 참고, 일간·일지의 뜻, 시각 모름, 달라질 수 있는 글자 */
-function notesOf(results: GunghapResults): string[] {
-  const hourNote = hourUnknownNote(results);
-  const changes = GUNGHAP_PARTIES.some((party) => pillarChangeNote(results[party], party) !== null);
+function notesOf(results: GunghapResults, mode: ViewMode): string[] {
+  const hourNote = hourUnknownNote(results, mode);
+  const changes = GUNGHAP_PARTIES.some(
+    (party) => pillarChangeNote(results[party], party, mode) !== null,
+  );
   return [
     GUNGHAP_CAUTION,
-    DAY_PILLAR_NOTE,
+    DAY_PILLAR_NOTES[mode],
     ...(hourNote === null ? [] : [hourNote]),
     ...(changes ? [CHANGE_NOTE] : []),
   ];
 }
 
-/** 두 계산 결과로 이미지 내용을 만든다. 풀이는 화면 모드와 상관없이 쉬운 모드의 글이다 */
+/** 이미지 내용 선택: 생년월일시를 넣을 사람, 화면의 모드 */
+export interface GunghapCardOptions {
+  readonly birth: GunghapBirthChoice;
+  readonly mode: ViewMode;
+}
+
+/** 두 계산 결과로 이미지 내용을 만든다. 풀이는 두 모드 모두 쉬운 글이고, 글자와 기운의 이름만 모드를 따른다 */
 export function gunghapCardOf(
   inputs: GunghapInputs,
   results: GunghapResults,
-  birth: GunghapBirthChoice,
+  { birth, mode }: GunghapCardOptions,
 ): GunghapCard {
   const applied = appliedSettings(results.mine.options);
   const comparison = comparisonOf(results);
@@ -146,10 +163,12 @@ export function gunghapCardOf(
       (party) => `${PARTY_NAMES[party]}: ${describeInput(inputs[party])}`,
     ),
     line: gunghapLineOf(comparison),
-    parties: partiesOf(results),
-    sections: gunghapReadingOf(comparison, 'easy').sections.map(sectionOf),
-    notes: notesOf(results),
-    settings: `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
+    parties: partiesOf(results, mode),
+    sections: gunghapReadingOf(comparison, textModeOf(mode)).sections.map((item) =>
+      sectionOf(item, mode),
+    ),
+    notes: notesOf(results, mode),
+    settings: mode === 'easy' ? null : `계산 기준: ${applied.profileTitle} · ${applied.timeRules}`,
     disclaimer: DISCLAIMER_TEXT,
     address: SERVICE_ADDRESS,
   };

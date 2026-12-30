@@ -17,9 +17,10 @@ import type { ZiweiLimitRow, ZiweiPalace, ZiweiTransform } from '@yeoksul/knowle
 import { getZiweiRows } from '@yeoksul/knowledge/ziwei';
 
 import { withSubject } from '@/features/saju/particles';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import { ziweiEffectOf } from './ziwei-report';
-import { ganjiReading, majorStarsOf, ZIWEI_LIGHTS, ZIWEI_TABLES } from './ziwei-view';
+import { ganjiReading, majorStarsOf, starLabelOf, ZIWEI_LIGHTS, ZIWEI_TABLES } from './ziwei-view';
 
 const LIMIT_ROWS = getZiweiRows('ziwei-limits');
 /** 좋은 쪽의 말을 고르는 낮은 쪽 끝 */
@@ -69,7 +70,7 @@ function limitRowOf({ palace }: PlacedPalace): ZiweiLimitRow {
 }
 
 /** 큰 별이 열 해에 하는 일. 첫 별에는 더 또렷한 다섯 해를 덧붙인다 */
-function majorSentences(place: PlacedPalace): string[] {
+function majorSentences(place: PlacedPalace, mode: ViewMode): string[] {
   const majors = majorStarsOf(place);
   if (majors.length === 0) {
     return ['큰 별이 없는 자리라 둘레 사람과 분위기를 많이 타요. 누구와 함께할지를 먼저 고르세요.'];
@@ -78,7 +79,7 @@ function majorSentences(place: PlacedPalace): string[] {
     const row = ZIWEI_LIGHTS.find((item) => item.id === star.id);
     if (row === undefined) return [];
     const verb = index === 0 ? '머물러' : '함께 있어';
-    const sentence = `${withSubject(star.korean)} ${verb} ${row.decade}`;
+    const sentence = `${withSubject(starLabelOf(star, mode))} ${verb} ${row.decade}`;
     if (index > 0 || row.half === undefined) return [sentence];
     const half = row.half === 'first' ? '앞' : '뒤';
     return [sentence, `이 힘은 ${half} 다섯 해에 더 또렷해요.`];
@@ -86,14 +87,14 @@ function majorSentences(place: PlacedPalace): string[] {
 }
 
 /** 곁의 별과 태어날 때 붙은 변화 */
-function sideSentences({ stars }: PlacedPalace): string[] {
+function sideSentences({ stars }: PlacedPalace, mode: ViewMode): string[] {
   return stars
     .flatMap(({ star, transform }) => [
       ...(ziweiStarSignOf(star.id) === 0 ? [] : [{ star: star.id, transform: null, light: null }]),
       ...(transform === null ? [] : [{ star: star.id, transform, light: null }]),
     ])
     .slice(0, TOLD_SIDE_COUNT)
-    .map((part) => `${ziweiEffectOf(part)}.`);
+    .map((part) => `${ziweiEffectOf(part, mode)}.`);
 }
 
 /** '45~54세' */
@@ -107,7 +108,7 @@ function yearsOf({ fromYear, toYear }: ZiweiDecade): string {
 }
 
 /** 열 해의 풀이 */
-export function decadeReadingOf(decade: ZiweiDecade): LimitReading {
+export function decadeReadingOf(decade: ZiweiDecade, mode: ViewMode): LimitReading {
   const { place, result } = decade;
   const row = limitRowOf(place);
   const tip = result.score >= GOOD_FLOOR ? row.good : row.care;
@@ -115,7 +116,7 @@ export function decadeReadingOf(decade: ZiweiDecade): LimitReading {
     label: `${agesOf(decade)} · ${yearsOf(decade)}`,
     title: row.title,
     grade: result.grade,
-    text: [row.text, ...majorSentences(place), ...sideSentences(place), tip].join(' '),
+    text: [row.text, ...majorSentences(place, mode), ...sideSentences(place, mode), tip].join(' '),
   };
 }
 
@@ -149,7 +150,11 @@ function themeWith(palaces: readonly PlacedPalace[], transform: ZiweiTransform):
 }
 
 /** 한 해의 풀이 */
-export function yearReadingOf(year: ZiweiYear, decade: ZiweiDecade | undefined): LimitReading {
+export function yearReadingOf(
+  year: ZiweiYear,
+  decade: ZiweiDecade | undefined,
+  mode: ViewMode,
+): LimitReading {
   const { stem, branch, palaces, place, result, age } = year;
   const good = themeWith(palaces, 'nok');
   const care = themeWith(palaces, 'gi');
@@ -157,8 +162,9 @@ export function yearReadingOf(year: ZiweiYear, decade: ZiweiDecade | undefined):
     good === care
       ? `그해의 복도 마음 쓸 일도 ${good} 쪽에 함께 와요.`
       : `그해의 복은 ${good} 쪽에 붙고, 마음은 ${care} 쪽에 자주 쓰여요.`;
+  const name = mode === 'expert' ? ` ${ganjiReading(stem)}${ganjiReading(branch)}년` : '';
   return {
-    label: `${String(year.year)}년 ${ganjiReading(stem)}${ganjiReading(branch)}년 · ${String(age)}세`,
+    label: `${String(year.year)}년${name} · ${String(age)}세`,
     title: `${place.palace.theme}의 해`,
     grade: result.grade,
     text: [limitRowOf(place).year, change, agreementOf(year, decade)].join(' '),
@@ -166,7 +172,11 @@ export function yearReadingOf(year: ZiweiYear, decade: ZiweiDecade | undefined):
 }
 
 /** 때의 흐름. lunarYear는 오늘의 음력 해 */
-export function ziweiFlowOf(chart: ZiweiChart, sex: Sex, lunarYear: number): ZiweiFlow {
+export function ziweiFlowOf(
+  { chart, sex }: { readonly chart: ZiweiChart; readonly sex: Sex },
+  lunarYear: number,
+  mode: ViewMode,
+): ZiweiFlow {
   const input = { chart, sex, tables: ZIWEI_TABLES, lights: ZIWEI_LIGHTS };
   const decades = ziweiDecades(input);
   const decadeAt = (year: number) =>
@@ -174,9 +184,9 @@ export function ziweiFlowOf(chart: ZiweiChart, sex: Sex, lunarYear: number): Ziw
   const now = decadeAt(lunarYear);
   const years = Array.from({ length: SHOWN_YEARS }, (_, index) => lunarYear + index);
   return {
-    now: now === undefined ? null : decadeReadingOf(now),
+    now: now === undefined ? null : decadeReadingOf(now, mode),
     firstAge: decades[0]?.fromAge ?? 0,
-    years: years.map((year) => yearReadingOf(ziweiYearOf(input, year), decadeAt(year))),
+    years: years.map((year) => yearReadingOf(ziweiYearOf(input, year), decadeAt(year), mode)),
     decades: decades
       .filter(({ fromAge }) => fromAge <= LAST_SHOWN_AGE)
       .map((decade) => ({

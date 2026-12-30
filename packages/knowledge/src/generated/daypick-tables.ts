@@ -2182,7 +2182,7 @@ export const DAYPICK_TABLES: TableDocument[] = [
       },
       {
         "item": "bujang",
-        "headline": "음양이 고르게 맞는 날"
+        "headline": "두 기운이 고르게 맞는 날"
       },
       {
         "item": "wolpa",

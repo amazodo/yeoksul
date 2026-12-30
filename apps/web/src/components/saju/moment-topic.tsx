@@ -1,6 +1,7 @@
 import { Remedy } from '@/components/fortune/remedy';
 import type { MomentReading } from '@/features/saju/moment-luck';
 import { ganjiText } from '@/features/saju/luck-labels';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import { AreaList, ReadingLead } from './reading-texts';
 
@@ -9,8 +10,8 @@ export function momentHeadingId(span: MomentReading['span']): string {
   return `moment-${span}`;
 }
 
-/** 오늘의 운 또는 이번 달의 운 (T17.2): 날짜와 간지, 한마디, 풀이, 해 볼 일 */
-export function MomentTopic({ reading }: { reading: MomentReading }) {
+/** 오늘의 운 또는 이번 달의 운 (T17.2): 날짜, 한마디, 풀이, 해 볼 일. 간지는 전문가 모드만 적는다 (T20.1) */
+export function MomentTopic({ reading, mode }: { reading: MomentReading; mode: ViewMode }) {
   const { span, title, period, ganji, ganjiName, headline, paragraphs, areas, tip } = reading;
   return (
     <article aria-labelledby={momentHeadingId(span)} className="space-y-2" data-moment={span}>
@@ -19,10 +20,16 @@ export function MomentTopic({ reading }: { reading: MomentReading }) {
           {title}
         </h3>
         <p className="text-sm text-muted-foreground">
-          {period} · <span className="font-hanja">{ganjiText(ganji)}</span> {ganjiName}
+          {period}
+          {mode === 'expert' && (
+            <>
+              {' '}
+              · <span className="font-hanja">{ganjiText(ganji)}</span> {ganjiName}
+            </>
+          )}
         </p>
       </div>
-      <ReadingLead headline={headline} paragraphs={paragraphs} />
+      <ReadingLead headline={headline} paragraphs={paragraphs} easy={mode === 'easy'} />
       <AreaList areas={areas} />
       <Remedy text={tip} />
     </article>

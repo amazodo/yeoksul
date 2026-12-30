@@ -11,7 +11,7 @@ import type {
 } from '@yeoksul/knowledge';
 
 import { conditionHolds } from '../chart/rule-match';
-import { readingText, type InterpretationMode } from '../interpret/assemble';
+import { readingText, remedyText, type InterpretationMode } from '../interpret/assemble';
 
 /** 문장 하나 */
 export interface ZiweiPoint {
@@ -41,7 +41,7 @@ function pointOf(
     (item) => item.then.tags.includes(tag) && conditionHolds(item.when, values),
   );
   if (card === undefined) throw new Error(`자미두수 카드가 없습니다: ${JSON.stringify(facts)}`);
-  const remedy = card.then.remedy ?? null;
+  const remedy = remedyText(card, mode) ?? null;
   return { cardId: card.id, title: card.title, text: readingText(card, mode), remedy };
 }
 

@@ -13,7 +13,7 @@ import { matchRuleCards } from '../chart/rule-match';
 import type { FourPillars } from '../types/pillars';
 
 import {
-  EASY_SCHOOL_TEXT,
+  DETAIL_SCHOOL_TEXT,
   assembleInterpretation,
   splitSentences,
   type InterpretationMode,
@@ -177,37 +177,35 @@ describe('학파 차이 문장 (FR-INT-07)', () => {
   const run = (profiles: readonly [ProfileFacts, ...ProfileFacts[]], mode: InterpretationMode) =>
     assembleInterpretation({ cards: CARDS, profiles, mode });
 
-  it('다른 프로파일에서 적성 카드가 갈리면 갈린 카드 문장에 표시. 쉬운 모드는 보는 법 안내를 한 번 붙인다 (T7.5 RV-028, T8.5 RV-027, T18.6)', () => {
-    const easy = topicOf(run([current, changed], 'easy'), 'career');
-    expect(
-      easy.sentences.filter((sentence) => sentence.role === 'school').map((item) => item.text),
-    ).toEqual([EASY_SCHOOL_TEXT]);
-    const same = topicOf(run([current], 'easy'), 'career');
-    expect(same.sentences.some((sentence) => sentence.text.includes('보는 법'))).toBe(false);
-    expect(easy.sentences.some((sentence) => sentence.text.includes('학파'))).toBe(false);
-    const readings = easy.sentences.filter((sentence) => sentence.role === 'reading');
-    expect(readings.every((sentence) => sentence.schoolDependent)).toBe(true);
+  it('다른 프로파일에서 적성 카드가 갈리면 전문가 모드는 갈린 카드를 문장으로 밝힌다 (T5.6)', () => {
     const expert = topicOf(run([current, changed], 'expert'), 'career').sentences.at(-1);
     expect(expert?.text).toMatch(
       /^견줄 프로파일 설정에서는 「.+」 카드가 더 맞고 「.+」 카드는 맞지 않는다\.$/u,
     );
   });
 
-  it('본문에 학파 안내가 없는 주제는 쉬운 모드도 문단 끝에 학파 차이 문장을 붙인다', () => {
-    const strength =
-      current.natal['chart.dayMaster.strength'] === 'balanced' ? 'strong' : 'balanced';
-    const other: ProfileFacts = {
-      ...changed,
-      natal: { ...current.natal, 'chart.dayMaster.strength': strength },
-    };
-    const notes = run([current, other], 'easy')
-      .map((topic) => topic.sentences.at(-1))
-      .filter((sentence) => sentence?.role === 'school');
-    expect(notes.length).toBeGreaterThan(0);
-    for (const note of notes) {
-      expect(note?.text).toBe(EASY_SCHOOL_TEXT);
-      expect(note?.text).not.toContain('학파');
-    }
+  it('쉬운 모드는 갈린 문장에 표시만 남기고 주제마다 같은 말을 되풀이하지 않는다 (T20.1)', () => {
+    const topics = run([current, changed], 'easy');
+    expect(topics.flatMap((topic) => topic.sentences).some((s) => s.role === 'school')).toBe(false);
+    const readings = topicOf(topics, 'career').sentences.filter((s) => s.role === 'reading');
+    expect(readings.length).toBeGreaterThan(0);
+    expect(readings.every((sentence) => sentence.schoolDependent)).toBe(true);
+    const same = topicOf(run([current], 'easy'), 'career');
+    expect(same.sentences.some((sentence) => sentence.schoolDependent)).toBe(false);
+  });
+
+  it('자세한 풀이는 같은 카드를 역학 낱말로 적고, 갈리는 주제에 보는 법 안내를 한 번 붙인다 (T8.5 RV-027, T20.1)', () => {
+    const [easy, detail] = (['easy', 'detail'] as const).map(
+      (mode) => topicOf(run([current, changed], mode), 'career').sentences,
+    );
+    const cardsOf = (sentences: typeof easy) =>
+      new Set(sentences?.filter((s) => s.role !== 'school').flatMap((s) => s.cardIds));
+    expect(cardsOf(detail)).toEqual(cardsOf(easy));
+    expect(detail?.some(({ text }) => text.includes('격국'))).toBe(true);
+    expect(easy?.some(({ text }) => text.includes('격국'))).toBe(false);
+    expect(detail?.filter((s) => s.role === 'school').map(({ text }) => text)).toEqual([
+      DETAIL_SCHOOL_TEXT,
+    ]);
   });
 
   it('프로파일이 하나뿐이거나 카드가 같으면 학파 차이 문장이 없다', () => {
@@ -316,13 +314,13 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
       {
         "career": {
           "empty": 0,
-          "maxSentences": 4,
+          "maxSentences": 3,
           "omitted": 0,
-          "school": 4,
+          "school": 0,
         },
         "easyCharacters": {
-          "max": 1218,
-          "mean": 739,
+          "max": 1080,
+          "mean": 618,
         },
         "health": {
           "empty": 42,
@@ -351,7 +349,7 @@ describe('전수 검사: 명조 274개 × 프로파일 2(차례로 지금 프로
         "year": {
           "empty": 282,
           "maxSentences": 8,
-          "omitted": 46,
+          "omitted": 42,
           "school": 0,
         },
       }

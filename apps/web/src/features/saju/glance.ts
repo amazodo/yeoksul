@@ -7,7 +7,6 @@ import type { LuckNext, LuckTone } from '@yeoksul/knowledge';
 import { getLuckRows } from '@yeoksul/knowledge/luck';
 import { getTopicRows } from '@yeoksul/knowledge/topics';
 
-import { stemKorean } from './labels';
 import { daeunReadingOf, type LuckContext } from './luck-view';
 import { luckTextsOf, type MomentReading } from './moment-luck';
 import { powerOf } from './self-power';
@@ -46,7 +45,7 @@ function selfRowOf(luck: LuckContext): GlanceRow {
   return {
     id: 'self',
     label: '나는',
-    note: `태어난 날의 글자 ${stemKorean(stem)}(${stem})`,
+    note: '타고난 모습',
     headline: rowOf(getTopicRows('topic-self-stems'), (row) => row.stem === stem).headline,
     text: rowOf(getTopicRows('topic-self-powers'), (row) => row.power === power).text,
     link: { label: '성격 보기', anchor: 'interpretation-personality' },

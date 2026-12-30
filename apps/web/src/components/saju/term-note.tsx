@@ -3,7 +3,6 @@ import type { GlossaryEntry } from '@yeoksul/knowledge';
 import { citationLabel, glossaryEntry, withoutSourceTalk } from '@/features/saju/glossary';
 import type { TermUse } from '@/features/saju/reading';
 import { FEATURES } from '@/lib/feature-flags';
-import type { ViewMode } from '@/stores/view-mode-store';
 
 import { EvidenceOnly } from './evidence-only';
 
@@ -41,45 +40,28 @@ function TermHead({ entry, use }: { entry: GlossaryEntry; use: TermUse }) {
   );
 }
 
-/** 용어 하나의 풀이: 이름, 원국에서의 자리, 쉬운 설명. 전문가 모드는 전문가 설명까지 */
-export function TermNote({ use, mode }: { use: TermUse; mode: ViewMode }) {
+/** 용어 하나의 풀이 (전문가 모드): 이름, 원국에서의 자리, 쉬운 설명과 전문가 설명 */
+export function TermNote({ use }: { use: TermUse }) {
   const entry = glossaryEntry(use.glossaryId);
   return (
     <li className="border-t py-3 sm:grid sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-x-6 sm:py-4">
       <TermHead entry={entry} use={use} />
       <div className="mt-1 space-y-1 sm:mt-0">
         <p className="leading-relaxed">{entry.easy}</p>
-        {mode === 'expert' ? (
-          <ExpertNote entry={entry} />
-        ) : (
-          <EvidenceOnly>
-            <details className="text-xs">
-              <summary className="cursor-pointer text-muted-foreground">근거 보기</summary>
-              <ExpertNote entry={entry} />
-            </details>
-          </EvidenceOnly>
-        )}
+        <ExpertNote entry={entry} />
       </div>
     </li>
   );
 }
 
 /** 제목이 붙은 용어 풀이 묶음 */
-export function TermGroup({
-  title,
-  uses,
-  mode,
-}: {
-  title: string;
-  uses: readonly TermUse[];
-  mode: ViewMode;
-}) {
+export function TermGroup({ title, uses }: { title: string; uses: readonly TermUse[] }) {
   return (
     <div className="space-y-2">
       <h3 className="text-lg font-semibold">{title}</h3>
       <ul className="border-b">
         {uses.map((use) => (
-          <TermNote key={use.glossaryId} use={use} mode={mode} />
+          <TermNote key={use.glossaryId} use={use} />
         ))}
       </ul>
     </div>

@@ -30,6 +30,8 @@ export const ziweiStarRowSchema = defineRowSchema({
   /** base에서 옮기는 칸 수. hour·month이면 세는 방향(1, -1) */
   offset: z.number().int(),
   /** 핵심 말 */
+  /** 쉬운 모드에서 별 이름 대신 부르는 말. '○○의 별'로 쓴다 (T20.2) */
+  plain: z.string().min(1),
   keyword: z.string().min(1),
 });
 

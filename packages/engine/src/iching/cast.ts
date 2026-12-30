@@ -108,12 +108,15 @@ export function castHexagram(heads: readonly number[], tables: IchingTables): Ca
   };
 }
 
-/** 괘의 온 이름: '수뢰둔(水雷屯)', 같은 팔괘가 겹치면 '중천건(重天乾)' */
+/** 이름의 첫 글자로 올 때 달라지는 소리 (두음법칙) */
+const INITIAL_SOUNDS: Readonly<Record<string, string>> = { 뢰: '뇌' };
+
+/** 괘의 온 이름: '수뢰둔(水雷屯)', '뇌풍항(雷風恆)', 같은 팔괘가 겹치면 '중천건(重天乾)' */
 export function hexagramFullName(row: HexagramRow, { trigrams }: IchingTables): string {
   const upper = trigrams.find((item) => item.id === row.upper);
   const lower = trigrams.find((item) => item.id === row.lower);
   if (upper === undefined || lower === undefined) throw new Error('팔괘를 찾을 수 없습니다');
   return row.upper === row.lower
     ? `중${upper.imageKorean}${row.korean}(重${upper.imageHanja}${row.hanja})`
-    : `${upper.imageKorean}${lower.imageKorean}${row.korean}(${upper.imageHanja}${lower.imageHanja}${row.hanja})`;
+    : `${INITIAL_SOUNDS[upper.imageKorean] ?? upper.imageKorean}${lower.imageKorean}${row.korean}(${upper.imageHanja}${lower.imageHanja}${row.hanja})`;
 }

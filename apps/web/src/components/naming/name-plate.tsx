@@ -6,15 +6,17 @@ import { PAGE_TITLE_CLASS } from '@/components/layout/screen-section';
 import { ELEMENT_CELL_CLASS } from '@/components/saju/element-style';
 import type { HanjaChoice } from '@/features/naming/name-letters';
 import { RELATION_WORDS } from '@/features/naming/naming-view';
-import { elementLabel } from '@/features/saju/labels';
+import { elementNameIn } from '@/features/saju/labels';
 import { webfontText } from '@/lib/hanja-forms';
 import { cn } from '@/lib/utils';
+import { useViewModeStore } from '@/stores/view-mode-store';
 
 /** 이름 글자의 크기: 여섯 글자까지 있어 길면 작게 쓴다 */
 const LONG_NAME = 4;
 
 /** 글자 하나: 고른 한자, 크게 쓴 글자, 첫소리와 오행 */
 function LetterCell({ sound, hanja, isLong }: LetterProps) {
+  const mode = useViewModeStore((state) => state.mode);
   return (
     <span
       className={cn(
@@ -35,7 +37,7 @@ function LetterCell({ sound, hanja, isLong }: LetterProps) {
         {sound.syllable}
       </span>
       <span className="mt-2 text-xs md:text-sm">첫소리 {sound.initial}</span>
-      <span className="text-xs md:text-sm">{elementLabel(sound.element)}</span>
+      <span className="text-xs md:text-sm">{elementNameIn(mode, sound.element)}</span>
     </span>
   );
 }
@@ -61,10 +63,11 @@ function RelationWord({ children }: { children: string }) {
  */
 export function NamePlate(props: { comparison: NameComparison; choice: HanjaChoice }) {
   const { sounds, relations } = props.comparison;
+  const mode = useViewModeStore((state) => state.mode);
   return (
     <section aria-labelledby="name-sounds-title" className="space-y-3">
       <h2 id="name-sounds-title" className={PAGE_TITLE_CLASS}>
-        소리와 오행
+        {mode === 'easy' ? '소리와 기운' : '소리와 오행'}
       </h2>
       <BookFrame className="p-2 md:p-5">
         <p className="flex flex-wrap items-stretch gap-y-2" data-name-sounds>

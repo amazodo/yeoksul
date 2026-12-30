@@ -283,6 +283,8 @@ test('키보드로 결과 칸 바로가기와 접힌 칸을 연다', async ({ pa
   else await tabTo(page, luck);
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL(/#luck-title$/);
+  // 접힌 칸은 전문가 모드에 있다 (T20.1에서 쉬운 모드의 낱말 풀이를 뺌)
+  await switchMode(page, '전문가 모드');
   const summary = page.locator('details > summary').first();
   await summary.focus();
   await page.keyboard.press('Enter');
@@ -319,11 +321,11 @@ async function structureProblems(page: Page): Promise<string[]> {
       if (!image.hasAttribute('alt'))
         problems.push(`대체 글 없는 이미지: ${image.src.slice(0, 40)}`);
     }
-    // 오행 색칠에는 같은 줄에 오행 글자가 있다 (색으로만 구분하지 않는다)
+    // 오행 색칠에는 같은 줄에 오행 글자가 있다 (색으로만 구분하지 않는다). 쉬운 모드는 '나무'처럼 적는다 (T20.1)
     for (const colored of document.querySelectorAll('[class*="bg-element-"]')) {
       const row =
         colored.closest('li, tr, td, [data-element-row]') ?? colored.parentElement?.parentElement;
-      if (!/[木火土金水]|[목화토금수]/.test(row?.textContent ?? '')) {
+      if (!/[木火土金水]|[목화토금수]|나무|불|흙|쇠|물/.test(row?.textContent ?? '')) {
         problems.push(`글자 없는 오행 색: ${colored.className.slice(0, 40)}`);
       }
     }

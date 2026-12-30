@@ -128,7 +128,7 @@ export function PersonQuestion(props: PersonProps & { thisYear: number }) {
         />
       )}
       <p className="text-xs leading-relaxed text-muted-foreground">
-        1월부터 입춘(2월 4일쯤) 전에 태어났으면 앞 해를 골라 주세요.
+        1월부터 2월 4일쯤(입춘) 전에 태어났으면 앞 해를 골라 주세요.
       </p>
     </section>
   );

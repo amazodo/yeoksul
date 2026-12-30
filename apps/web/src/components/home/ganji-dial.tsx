@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 import { DIAL_CENTER, DIAL_SIZE, marksOf, ringTurn } from '@/features/home/ganji-dial';
 import { useToday } from '@/features/home/use-today';
 import { cn } from '@/lib/utils';
+import { useViewModeStore } from '@/stores/view-mode-store';
 
 const STEM_MARKS = marksOf(STEMS);
 const BRANCH_MARKS = marksOf(BRANCHES);
@@ -59,6 +60,7 @@ const STEM_RING = { baseline: 131, size: 36 } as const;
  */
 export function GanjiDial({ plate, className }: { plate: ReactNode; className?: string }) {
   const today = useToday();
+  const isEasy = useViewModeStore((state) => state.mode) === 'easy';
   return (
     <div className={cn('pointer-events-none aspect-square', className)}>
       <div aria-hidden="true" data-testid="ganji-dial" className="absolute inset-0">
@@ -70,7 +72,7 @@ export function GanjiDial({ plate, className }: { plate: ReactNode; className?: 
         <p className="sr-only md:not-sr-only md:absolute md:inset-x-0 md:top-[35.5%] md:text-center md:text-sm md:text-band-muted">
           오늘 {today.dateLabel}은{' '}
           <span className="md:mt-0.5 md:block md:font-display md:text-3xl md:font-bold md:text-band-foreground">
-            {today.korean}일
+            {isEasy ? `${today.animal}의 날` : `${today.korean}일`}
           </span>
         </p>
       )}

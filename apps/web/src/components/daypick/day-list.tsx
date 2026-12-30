@@ -12,6 +12,7 @@ import {
   type DayView,
 } from '@/features/daypick/daypick-view';
 import { GRADE_LABELS, SCORE_CLUE } from '@/features/fortune/fortune-view';
+import { useViewModeStore } from '@/stores/view-mode-store';
 
 /** 점수와 등급 한 줄 */
 function DayScoreLabel({ result }: { result: FortuneScore }) {
@@ -48,6 +49,7 @@ function DayPlanLines({ plan }: { plan: DayPlan }) {
 
 /** 하루: 날짜, 점수, 한마디, 풀이, 시각과 방향 */
 function DayRow({ view, isPick }: { view: DayView; isPick: boolean }) {
+  const mode = useViewModeStore((state) => state.mode);
   const { day, result, headline, text, plan } = view;
   return (
     <li
@@ -65,7 +67,7 @@ function DayRow({ view, isPick }: { view: DayView; isPick: boolean }) {
         <span>{dateLabel(day)}</span>
         <DayScoreLabel result={result} />
       </p>
-      <p className="text-xs text-muted-foreground">{calendarLabel(day)}</p>
+      <p className="text-xs text-muted-foreground">{calendarLabel(day, mode)}</p>
       <p className="font-semibold">{headline}</p>
       <p>{text}</p>
       <DayPlanLines plan={plan} />

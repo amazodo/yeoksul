@@ -110,11 +110,11 @@ function CastingArea({ back }: { back: ReactNode }) {
         <BookSpread
           even
           left={<ThrowPage throws={throws} onChange={setThrows} />}
-          right={<CastPlate throws={throws} cast={cast} />}
+          right={<CastPlate throws={throws} cast={cast} mode={mode} />}
         />
       </BandStage>
       <ScreenBody>
-        {cast !== null && <IchingResult cast={cast} />}
+        {cast !== null && <IchingResult cast={cast} mode={mode} />}
         <IchingReference cast={cast} mode={mode} />
         {back}
       </ScreenBody>

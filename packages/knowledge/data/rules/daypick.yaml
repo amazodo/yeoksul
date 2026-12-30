@@ -75,7 +75,7 @@ cards:
     when: { fact: day.item, op: eq, value: cheondeok }
     then:
       statement: '달마다 정한 천간이다. 卯·午·酉·子월은 천간이 아니라 방위 자리에 있어 날로 쓰지 않는다. 권11은 혼인·이사·먼 길에 좋은 날로 적는다.'
-      easy: '달마다 하늘의 덕이 머문다고 본 천간이 오는 날이에요.'
+      easy: '하늘의 덕이 머문다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「天德」 · 卷十一 「用事」' }
@@ -86,7 +86,7 @@ cards:
     when: { fact: day.item, op: eq, value: woldeok }
     then:
       statement: '월지가 속한 삼합 국의 양간이다. 권11은 혼인·이사·먼 길에 좋은 날로 적는다.'
-      easy: '그달의 덕이 있다고 본 천간이 오는 날이에요.'
+      easy: '그달의 덕이 있다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「月德」 · 卷十一 「用事」' }
@@ -97,7 +97,7 @@ cards:
     when: { fact: day.item, op: eq, value: cheondeokhap }
     then:
       statement: '천덕과 합하는 천간이다. 권11은 혼인·이사·먼 길에 좋은 날로 적는다.'
-      easy: '천덕과 짝을 이루는 천간이 오는 날이에요.'
+      easy: '하늘의 덕과 짝을 이룬다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「天德合」 · 卷十一 「用事」' }
@@ -108,7 +108,7 @@ cards:
     when: { fact: day.item, op: eq, value: woldeokhap }
     then:
       statement: '월덕과 합하는 천간이다. 권11은 혼인·이사·먼 길에 좋은 날로 적는다.'
-      easy: '월덕과 짝을 이루는 천간이 오는 날이에요.'
+      easy: '그달의 덕과 짝을 이룬다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「月德合」 · 卷十一 「用事」' }
@@ -119,7 +119,7 @@ cards:
     when: { fact: day.item, op: eq, value: cheonsa }
     then:
       statement: '봄 戊寅, 여름 甲午, 가을 戊申, 겨울 甲子일이다. 권11은 혼인·이사·먼 길에 좋은 날로 적는다.'
-      easy: '철마다 정해진 간지 하나예요. 허물을 용서하는 날이라는 이름이 붙었어요.'
+      easy: '철마다 하루뿐인 날이에요. 허물을 용서하는 날이라는 이름이 붙었어요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「天赦」 · 卷十一 「用事」' }
@@ -130,7 +130,7 @@ cards:
     when: { fact: day.item, op: eq, value: woleun }
     then:
       statement: '월건의 오행이 낳는 천간을 달마다 하나씩 정했다. 권11은 이사·먼 길에 좋은 날로 적는다.'
-      easy: '그달의 은혜가 있다고 본 천간이 오는 날이에요.'
+      easy: '그달의 은혜가 있다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「月恩」 · 卷十一 「用事」' }
@@ -141,7 +141,7 @@ cards:
     when: { fact: day.item, op: eq, value: sasang }
     then:
       statement: '그 철의 오행이 낳는 천간이다. 권11은 이사·먼 길에 좋은 날로 적는다.'
-      easy: '그 철의 기운이 길러 내는 천간이 오는 날이에요.'
+      easy: '그 철의 기운이 길러 준다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「四相」 · 卷十一 「用事」' }
@@ -152,7 +152,7 @@ cards:
     when: { fact: day.item, op: eq, value: sideok }
     then:
       statement: '철마다 정한 지지로 봄 午, 여름 辰, 가을 子, 겨울 寅이다. 권11은 이사·먼 길에 좋은 날로 적는다.'
-      easy: '그 철의 덕이 있다고 본 지지가 오는 날이에요.'
+      easy: '그 철의 덕이 있다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「時德」 · 卷十一 「用事」' }
@@ -163,7 +163,7 @@ cards:
     when: { fact: day.item, op: eq, value: minil }
     then:
       statement: '철마다 정한 지지로 봄 午, 여름 酉, 가을 子, 겨울 卯이다. 권11은 이사·개업·계약에 좋은 날로 적는다.'
-      easy: '백성의 날이라는 이름이 붙은 날이에요. 철마다 정해진 지지가 와요.'
+      easy: '백성의 날이라는 이름이 붙은 날이에요. 철마다 정해져 있어요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「民日」 · 卷十一 「用事」' }
@@ -196,7 +196,7 @@ cards:
     when: { fact: day.item, op: eq, value: samhap }
     then:
       statement: '월건과 삼합을 이루는 두 지지다. 권11은 혼인·계약에 좋은 날로 적는다.'
-      easy: '그달의 지지와 셋이 어울리는 짝이 되는 날이에요.'
+      easy: '그달의 기운과 셋이 어울리는 짝이 되는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「三合」 · 卷十一 「用事」' }
@@ -207,7 +207,7 @@ cards:
     when: { fact: day.item, op: eq, value: yukhap }
     then:
       statement: '정월 亥에서 시작해 거꾸로 돌며, 월건과 육합을 이룬다. 권11은 혼인·계약에 좋은 날로 적는다.'
-      easy: '그달의 지지와 둘이 짝을 이루는 날이에요.'
+      easy: '그달의 기운과 둘이 짝을 이루는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「六合」 · 卷十一 「用事」' }
@@ -229,7 +229,7 @@ cards:
     when: { fact: day.item, op: eq, value: bujang }
     then:
       statement: '달마다 정한 천간과 지지가 함께 오는 간지다. 지지는 월염과 염대 사이의 다섯이다. 권11은 혼인에 좋은 날로 적는다.'
-      easy: '혼인 날을 고를 때 따로 보던 간지예요. 음과 양이 어느 쪽으로도 치우치지 않는다고 봤어요.'
+      easy: '혼인 날을 고를 때 따로 보던 날이에요. 남녀의 기운이 어느 쪽으로도 치우치지 않는다고 봤어요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷四 「陰陽不將」 · 卷十一 「用事」' }
@@ -240,7 +240,7 @@ cards:
     when: { fact: day.item, op: eq, value: wolpa }
     then:
       statement: '월건과 충하는 지지로, 건제의 파일과 같고 대모라고도 한다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '그달의 지지와 정면으로 부딪치는 날이에요.'
+      easy: '그달의 기운과 정면으로 부딪치는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷四 「月破」 · 卷十一 「用事」' }
@@ -251,7 +251,7 @@ cards:
     when: { fact: day.item, op: eq, value: geopsal }
     then:
       statement: '정월 亥에서 시작해 亥·申·巳·寅 차례로 돈다. 재살·월살과 묶어 삼살이라고 한다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '삼살의 첫째예요. 그달의 기운과 맞은편에 있는 지지가 오는 날이에요.'
+      easy: '그달의 기운과 맞은편에 있는 거친 날 셋 가운데 첫째예요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「劫煞」 · 卷十一 「用事」' }
@@ -262,7 +262,7 @@ cards:
     when: { fact: day.item, op: eq, value: jaesal }
     then:
       statement: '겁살의 다음 지지다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '삼살의 둘째예요. 그달의 기운과 바로 마주 보는 지지가 오는 날이에요.'
+      easy: '그달의 기운과 맞은편에 있는 거친 날 셋 가운데 둘째예요. 바로 마주 보는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「災煞」 · 卷十一 「用事」' }
@@ -273,7 +273,7 @@ cards:
     when: { fact: day.item, op: eq, value: wolsal }
     then:
       statement: '정월 丑에서 시작해 丑·戌·未·辰 차례로 돈다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '삼살의 셋째예요. 겁살, 재살에 이어지는 지지가 오는 날이에요.'
+      easy: '그달의 기운과 맞은편에 있는 거친 날 셋 가운데 셋째예요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「月煞」 · 卷十一 「用事」' }
@@ -284,7 +284,7 @@ cards:
     when: { fact: day.item, op: eq, value: wolhyeong }
     then:
       statement: '월건이 형하는 지지다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '그달의 지지와 서로 깎는 관계(형)가 되는 날이에요.'
+      easy: '그달의 기운과 서로 깎는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷三·卷六 「月刑」 · 卷十一 「用事」' }
@@ -295,7 +295,7 @@ cards:
     when: { fact: day.item, op: eq, value: wolhae }
     then:
       statement: '정월 巳에서 시작해 거꾸로 돌며, 월건과 해를 이룬다. 권11은 혼인·개업·계약에 꺼리는 날로 적는다.'
-      easy: '그달의 지지와 서로 방해하는 관계(해)가 되는 날이에요.'
+      easy: '그달의 기운과 서로 방해하는 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「月害」 · 卷十一 「用事」' }
@@ -306,7 +306,7 @@ cards:
     when: { fact: day.item, op: eq, value: wolyeom }
     then:
       statement: '정월 戌에서 시작해 거꾸로 돈다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '달마다 한 칸씩 거꾸로 도는 지지가 오는 날이에요. 다섯 가지 일에서 모두 꺼려요.'
+      easy: '달마다 자리를 옮겨 다니는 궂은 날이에요. 다섯 가지 일에서 모두 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷三 「月厭」 · 卷十一 「用事」' }
@@ -317,7 +317,7 @@ cards:
     when: { fact: day.item, op: eq, value: yeomdae }
     then:
       statement: '월염과 충하는 지지다. 권11은 혼인에 꺼리는 날로 적는다.'
-      easy: '월염의 맞은편 지지가 오는 날이에요. 혼인에서 꺼려요.'
+      easy: '달마다 자리를 옮겨 다니는 궂은 날의 맞은편이에요. 혼인에서 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷三 「厭對」 · 卷十一 「用事」' }
@@ -328,7 +328,7 @@ cards:
     when: { fact: day.item, op: eq, value: daesi }
     then:
       statement: '정월 卯에서 시작해 卯·子·酉·午 차례로 돈다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '달마다 토끼·쥐·닭·말 차례로 도는 지지가 오는 날이에요. 다섯 가지 일에서 모두 꺼려요.'
+      easy: '달마다 토끼·쥐·닭·말의 날로 돌아가며 드는 궂은 날이에요. 다섯 가지 일에서 모두 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「大時」 · 卷十一 「用事」' }
@@ -339,7 +339,7 @@ cards:
     when: { fact: day.item, op: eq, value: cheolli }
     then:
       statement: '정월 酉에서 시작해 酉·午·卯·子 차례로 돈다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '대시의 맞은편 지지가 오는 날이에요. 다섯 가지 일에서 모두 꺼려요.'
+      easy: '돌아가며 드는 궂은 날의 맞은편이에요. 다섯 가지 일에서 모두 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「天吏」 · 卷十一 「用事」' }
@@ -361,7 +361,7 @@ cards:
     when: { fact: day.item, op: eq, value: samo }
     then:
       statement: '봄 壬子, 여름 乙卯, 가을 戊午, 겨울 辛酉일이다. 권11은 개업·계약에 꺼리는 날로 적는다.'
-      easy: '철마다 하나씩 정해진 간지예요. 줄어든다는 이름이라 재물이 오가는 일에서 꺼려요.'
+      easy: '철마다 하루씩 정해진 날이에요. 줄어든다는 이름이라 재물이 오가는 일에서 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「四耗」 · 卷十一 「用事」' }
@@ -372,7 +372,7 @@ cards:
     when: { fact: day.item, op: eq, value: sapye }
     then:
       statement: '봄 庚申·辛酉, 여름 壬子·癸亥, 가을 甲寅·乙卯, 겨울 丙午·丁巳일이다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '그 철에 힘을 못 쓰는 오행만으로 된 날이에요.'
+      easy: '그 철에 힘을 못 쓰는 기운만으로 된 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「四廢」 · 卷十一 「用事」' }
@@ -405,7 +405,7 @@ cards:
     when: { fact: day.item, op: eq, value: omyo }
     then:
       statement: '봄 乙未, 여름 丙戌, 가을 辛丑, 겨울 壬辰일이고 철의 끝 달은 戊辰일이다. 권11은 혼인·이사·개업·계약·먼 길에 꺼리는 날로 적는다.'
-      easy: '그달의 오행이 창고에 들어간다고 본 날이에요.'
+      easy: '그달의 기운이 창고에 들어간다고 본 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「五墓」 · 卷十一 「用事」' }
@@ -427,7 +427,7 @@ cards:
     when: { fact: day.item, op: eq, value: paljeon }
     then:
       statement: '丁未·己未·庚申·甲寅·癸丑일이다. 권11은 혼인에 꺼리는 날로 적는다.'
-      easy: '같은 쪽 기운끼리 모인 다섯 간지예요. 혼인에서 꺼려요.'
+      easy: '같은 쪽 기운끼리만 모인 날이에요. 혼인에서 꺼려요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷五 「八專」 · 卷十一 「用事」' }
@@ -592,7 +592,7 @@ cards:
     when: { fact: day.item, op: eq, value: ikhu }
     then:
       statement: '달마다 정해진 지지의 날이다(정월 子, 이월 午 …). 자식을 바라는 일의 宜에 든다.'
-      easy: '뒤를 이을 사람을 이롭게 한다는 이름의 날이에요. 달마다 정해진 지지가 와요.'
+      easy: '뒤를 이을 사람을 이롭게 한다는 이름의 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「益後續世」 · 卷十一 「用事」 求嗣' }
@@ -603,7 +603,7 @@ cards:
     when: { fact: day.item, op: eq, value: sokse }
     then:
       statement: '달마다 익후의 다음 자리에 오는 지지의 날이다(정월 丑, 이월 未 …). 자식을 바라는 일의 宜에 든다.'
-      easy: '대를 잇는다는 이름의 날이에요. 익후처럼 달마다 정해진 지지가 와요.'
+      easy: '대를 잇는다는 이름의 날이에요.'
       tags: [daypick, item]
     sources:
       - { id: DV-D66, locator: '卷六 「益後續世」 · 卷十一 「用事」 求嗣' }

@@ -8,6 +8,7 @@ import { headsOfByte, tossCoins } from './coins';
 import {
   castOf,
   changedLinesOf,
+  hexagramKoreanName,
   hexagramTitle,
   ICHING_CAUTION,
   ichingReadingOf,
@@ -38,8 +39,10 @@ describe('동전', () => {
 describe('얻은 괘', () => {
   it('첫 효가 변한 건괘: 이름, 바뀐 괘의 줄, 근거 카드', () => {
     const cast = castOf([3, 1, 1, 1, 1, 1]);
-    expect(hexagramTitle(cast.original)).toBe('중천건(重天乾) — 하늘');
-    expect(lineLabel(cast.lines[0] ?? { yang: false, changing: false })).toBe('양, 변함');
+    expect(hexagramTitle(cast.original, 'expert')).toBe('중천건(重天乾) — 하늘');
+    expect(hexagramTitle(cast.original, 'easy')).toBe('하늘');
+    expect(hexagramKoreanName(cast.original)).toBe('중천건');
+    expect(lineLabel(cast.lines[0] ?? { yang: false, changing: false })).toBe('이어진 줄, 변함');
     expect(changedLinesOf(cast).map((line) => line.yang)).toEqual([
       false,
       true,

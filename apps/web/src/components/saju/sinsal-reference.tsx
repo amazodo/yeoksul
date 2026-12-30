@@ -4,7 +4,6 @@ import { SECTION_TITLE_CLASS } from '@/components/layout/screen-section';
 import { cn } from '@/lib/utils';
 import { extendedSinsalUses, SINGLE_SOURCE_NOTICE, sinsalUses } from '@/features/saju/reading';
 import { SECTION_GUIDES } from '@/features/saju/section-guides';
-import type { ViewMode } from '@/stores/view-mode-store';
 
 import { EvidenceOnly } from './evidence-only';
 import { SectionGuide } from './section-guide';
@@ -32,7 +31,7 @@ function ExtendedSinsal({ analysis }: { analysis: ChartAnalysis }) {
       ) : (
         <ul className="space-y-2">
           {uses.map((use) => (
-            <TermNote key={use.glossaryId} use={use} mode="expert" />
+            <TermNote key={use.glossaryId} use={use} />
           ))}
         </ul>
       )}
@@ -41,7 +40,7 @@ function ExtendedSinsal({ analysis }: { analysis: ChartAnalysis }) {
 }
 
 /** 신살 목록 또는 없다는 문장 */
-function SinsalBody({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMode }) {
+function SinsalBody({ analysis }: { analysis: ChartAnalysis }) {
   const uses = sinsalUses(analysis);
   return (
     <div className="space-y-4 pt-4">
@@ -49,25 +48,25 @@ function SinsalBody({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMod
       {uses.length === 0 ? (
         <p className="text-sm text-muted-foreground">원국에 신살 1군 8종이 없습니다.</p>
       ) : (
-        <TermGroup title="원국의 신살" uses={uses} mode={mode} />
+        <TermGroup title="원국의 신살" uses={uses} />
       )}
-      {mode === 'expert' && <ExtendedSinsal analysis={analysis} />}
+      <ExtendedSinsal analysis={analysis} />
     </div>
   );
 }
 
-/** 참고 정보: 신살 1군, 전문가 모드는 2군까지 (FR-CHART-08). 쉬운 모드는 접어 둔다 */
-export function SinsalReference({ analysis, mode }: { analysis: ChartAnalysis; mode: ViewMode }) {
+/** 전문가 모드의 참고 정보: 신살 1군과 2군 (FR-CHART-08). 쉬운 모드는 easy-stars.tsx가 쉬운 말로 적는다 (T20.1) */
+export function SinsalReference({ analysis }: { analysis: ChartAnalysis }) {
   return (
     <section aria-labelledby="sinsal-title" className="border-t border-primary/30 pt-5 md:pt-8">
-      <details open={mode === 'expert'}>
+      <details open>
         <summary className="cursor-pointer">
           <h2 id="sinsal-title" className={cn(SECTION_TITLE_CLASS, 'inline')}>
             참고 정보: 신살{' '}
             {analysis.sinsal.length > 0 ? `${String(analysis.sinsal.length)}건` : ''}
           </h2>
         </summary>
-        <SinsalBody analysis={analysis} mode={mode} />
+        <SinsalBody analysis={analysis} />
       </details>
     </section>
   );

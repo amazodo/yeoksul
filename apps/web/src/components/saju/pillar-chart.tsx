@@ -1,4 +1,4 @@
-import type { ChartAnalysis, FourPillars } from '@yeoksul/engine';
+import type { ChartAnalysis, FourPillars, PillarPosition } from '@yeoksul/engine';
 
 import { chartColumns, type ChartColumn, type ChartGlyph } from '@/features/saju/chart';
 import {
@@ -8,14 +8,17 @@ import {
 } from '@/features/saju/chart-details';
 import { YIN_YANG_LABELS, elementLabel } from '@/features/saju/labels';
 import { cn } from '@/lib/utils';
-import type { ViewMode } from '@/stores/view-mode-store';
 
 import { ELEMENT_CELL_CLASS } from './element-style';
 
 /** 시각을 몰라 비운 시주 칸 (FR-CAL-12) */
-function UnknownCell() {
+function UnknownCell({ position }: { position: PillarPosition }) {
   return (
-    <td className="border border-dashed border-primary/40 bg-muted py-2.5 text-muted-foreground md:py-4">
+    <td
+      data-pillar={position}
+      data-char="?"
+      className="border border-dashed border-primary/40 bg-muted py-2.5 text-muted-foreground md:py-4"
+    >
       <span className="block text-4xl leading-tight md:text-5xl">?</span>
       <span className="block text-xs">모름</span>
     </td>
@@ -25,14 +28,18 @@ function UnknownCell() {
 /** 원국표 글자 칸: 한자, 독음, 음양·오행 (NFR-WEB-06: 색과 글자를 함께). 나를 나타내는 일간은 붉은 테두리 */
 function GlyphCell({
   glyph,
+  position,
   isDayMaster = false,
 }: {
   glyph: ChartGlyph | null;
+  position: PillarPosition;
   isDayMaster?: boolean;
 }) {
-  if (glyph === null) return <UnknownCell />;
+  if (glyph === null) return <UnknownCell position={position} />;
   return (
     <td
+      data-pillar={position}
+      data-char={glyph.char}
       className={cn(
         'border border-primary/25 py-2.5 md:py-4',
         ELEMENT_CELL_CLASS[glyph.element],
@@ -68,6 +75,7 @@ function GlyphRow({
       {columns.map((column) => (
         <GlyphCell
           key={column.position}
+          position={column.position}
           glyph={column[row]}
           isDayMaster={row === 'stem' && column.position === 'day'}
         />
@@ -99,11 +107,11 @@ function DetailRow({ row, columns }: { row: ChartDetailRow; columns: readonly Ch
 }
 
 /** 머리줄: 시주·일주·월주·연주 */
-function ChartHead({ columns, wide }: { columns: readonly ChartColumn[]; wide: boolean }) {
+function ChartHead({ columns }: { columns: readonly ChartColumn[] }) {
   return (
     <thead>
       <tr>
-        <th scope="col" className={wide ? 'w-10' : 'w-8'}>
+        <th scope="col" className="w-10">
           <span className="sr-only">구분</span>
         </th>
         {columns.map((column) => (
@@ -121,34 +129,30 @@ function ChartHead({ columns, wide }: { columns: readonly ChartColumn[]; wide: b
 }
 
 /**
- * 원국표: 4주 × 천간·지지 8글자와 음양·오행 (FR-CHART-01).
- * 전문가 모드는 십신·지장간·12운성 줄을 덧붙인다 (FR-CHART-03~05). 360px에서 가로 스크롤 없음 (NFR-WEB-02).
+ * 전문가 모드의 원국표: 4주 × 천간·지지 8글자와 음양·오행, 십신·지장간·12운성 줄 (FR-CHART-01, 03~05).
+ * 360px에서 가로 스크롤 없음 (NFR-WEB-02). 쉬운 모드는 easy-chart.tsx가 읽는 말로 적는다 (T20.1).
  * 궁합은 표가 둘이라 이름(title)을 나눈다 (T10.5)
  */
 export function PillarChart(props: {
   pillars: FourPillars;
   analysis: ChartAnalysis;
-  mode: ViewMode;
   title?: string;
 }) {
-  const { pillars, analysis, mode, title = '사주 원국표' } = props;
+  const { pillars, analysis, title = '사주 원국표' } = props;
   const columns = chartColumns(pillars);
-  const expert = mode === 'expert';
   return (
-    <table className="w-full table-fixed border-collapse text-center">
+    <table className="w-full table-fixed border-collapse text-center" data-chart>
       <caption className="sr-only">{title}: 시주·일주·월주·연주의 천간과 지지</caption>
-      <ChartHead columns={columns} wide={expert} />
+      <ChartHead columns={columns} />
       <tbody>
-        {expert &&
-          stemDetailRows(analysis).map((row) => (
-            <DetailRow key={row.id} row={row} columns={columns} />
-          ))}
+        {stemDetailRows(analysis).map((row) => (
+          <DetailRow key={row.id} row={row} columns={columns} />
+        ))}
         <GlyphRow label="천간" columns={columns} row="stem" />
         <GlyphRow label="지지" columns={columns} row="branch" />
-        {expert &&
-          branchDetailRows(analysis).map((row) => (
-            <DetailRow key={row.id} row={row} columns={columns} />
-          ))}
+        {branchDetailRows(analysis).map((row) => (
+          <DetailRow key={row.id} row={row} columns={columns} />
+        ))}
       </tbody>
     </table>
   );

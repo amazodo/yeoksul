@@ -25,6 +25,7 @@ import { isSouthernBirth } from '@/features/birth-form/world-zones';
 import { RESULT_TITLE } from '@/features/navigation/paths';
 import type { RefinedTopics } from '@/features/refine/use-refined-topics';
 import { glanceRowsOf } from '@/features/saju/glance';
+import { easyStarsOf } from '@/features/saju/easy-stars';
 import { describeInput } from '@/features/saju/input-summary';
 import { hourBranchLabel } from '@/features/saju/labels';
 import { luckContextOf, type LuckContext } from '@/features/saju/luck-view';
@@ -37,7 +38,7 @@ import {
   topicLinksOf,
   type ResultSectionId,
 } from '@/features/saju/result-sections';
-import { SECTION_GUIDES } from '@/features/saju/section-guides';
+import { EASY_SECTION_GUIDES, SECTION_GUIDES } from '@/features/saju/section-guides';
 import type { SajuTextSource } from '@/features/saju-file/saju-text-parts';
 import { useLuckTimeline, type LuckTimeline } from '@/features/saju/use-luck-timeline';
 import { useShownTopics } from '@/features/saju/use-shown-topics';
@@ -49,6 +50,10 @@ import { BoundaryNotice } from './boundary-notice';
 import { CalcSettingsPanel } from './calc-settings-panel';
 import { ChatSection } from './chat-section';
 import { ChartReading } from './chart-reading';
+import { EasyChart } from './easy-chart';
+import { EasyElements } from './easy-elements';
+import { EasyLuckSection } from './easy-luck-section';
+import { EasyStars } from './easy-stars';
 import { ElementBars } from './element-bars';
 import { GlancePage } from './glance-page';
 import { InterpretationSection } from './interpretation-section';
@@ -62,6 +67,10 @@ import { ShareSection } from './share-section';
 import { SinsalReference } from './sinsal-reference';
 import { TracePanel } from './trace-panel';
 import { YongsinSection } from './yongsin-section';
+
+/** 쉬운 모드에서 시각을 모를 때의 안내 (T20.1) */
+const EASY_UNKNOWN_TIME_NOTE =
+  '태어난 시각을 몰라서 시의 칸은 비워 두고, 나머지 여섯 글자로 풀었어요.';
 
 /** 시각을 모를 때의 안내. 새벽·아침 같은 때를 알면 될 수 있는 시주도 (FR-IN-09, T18.9) */
 function unknownTimeNote({ timePeriod, possibleHours }: CalculationResult): string {
@@ -78,10 +87,21 @@ function widePlaceNotes({ hourKnown, placeReachMinutes, boundaries }: Calculatio
   return ['출생지를 넓게 골랐지만, 그 안 어느 시·군에서 태어났어도 여덟 글자는 같습니다.'];
 }
 
-/** 원국표 아래의 안내: 전문가 모드의 기준, 시각을 모르거나 대략일 때 (FR-CAL-12) */
-function chartNotes(result: CalculationResult, mode: ViewMode): string[] {
+/** 쉬운 모드에서 여덟 글자 아래의 안내: 시각을 모르거나 대략일 때 */
+function easyChartNotes(result: CalculationResult): string[] {
   return [
-    ...(mode === 'expert' ? ['지지의 십신은 정기 기준, 12운성은 일간 기준입니다.'] : []),
+    ...(result.hourKnown ? [] : [EASY_UNKNOWN_TIME_NOTE]),
+    ...(result.timeApproximate
+      ? ['시각을 대략으로 넣어서, 10분 차이로 글자가 바뀌면 다른 사주도 함께 보여 드려요.']
+      : []),
+    ...widePlaceNotes(result),
+  ];
+}
+
+/** 원국표 아래의 안내: 전문가 모드의 기준, 시각을 모르거나 대략일 때 (FR-CAL-12) */
+function chartNotes(result: CalculationResult): string[] {
+  return [
+    '지지의 십신은 정기 기준, 12운성은 일간 기준입니다.',
     ...(result.hourKnown ? [] : [unknownTimeNote(result)]),
     ...(result.timeApproximate
       ? [
@@ -92,7 +112,15 @@ function chartNotes(result: CalculationResult, mode: ViewMode): string[] {
   ];
 }
 
-/** 원국표 영역: 무엇을 보는 표인지, 원국표, 시각 모름 안내 */
+/** 표 아래의 작은 안내 */
+function ChartNotes({ notes }: { notes: readonly string[] }) {
+  if (notes.length === 0) return null;
+  return (
+    <p className="text-xs leading-relaxed text-pretty text-muted-foreground">{notes.join(' ')}</p>
+  );
+}
+
+/** 원국표 영역: 무엇을 보는 표인지, 원국표(쉬운 모드는 여덟 글자를 읽는 말로), 시각 모름 안내 */
 function ChartSection({
   result,
   analysis,
@@ -102,17 +130,21 @@ function ChartSection({
   analysis: ChartAnalysis;
   mode: ViewMode;
 }) {
-  const notes = chartNotes(result, mode);
+  const { pillars } = result;
+  const easy = mode === 'easy';
+  const notes = easy ? easyChartNotes(result) : chartNotes(result);
   return (
     <section aria-labelledby="chart-title" className="space-y-3">
       <h2 id="chart-title" className={PAGE_TITLE_CLASS}>
-        원국표
+        {easy ? '내 여덟 글자' : '원국표'}
       </h2>
-      <SectionGuide>{SECTION_GUIDES.chart}</SectionGuide>
-      <PillarChart pillars={result.pillars} analysis={analysis} mode={mode} />
-      {notes.length > 0 && (
-        <p className="text-xs leading-relaxed text-muted-foreground">{notes.join(' ')}</p>
+      <SectionGuide>{(easy ? EASY_SECTION_GUIDES : SECTION_GUIDES).chart}</SectionGuide>
+      {easy ? (
+        <EasyChart pillars={pillars} />
+      ) : (
+        <PillarChart pillars={pillars} analysis={analysis} />
       )}
+      <ChartNotes notes={notes} />
     </section>
   );
 }
@@ -121,7 +153,8 @@ function ChartSection({
 function EasyModeHint() {
   return (
     <p className="text-sm text-muted-foreground">
-      위쪽의 전문가 모드로 바꾸면 지장간과 12운성, 강약을 셈한 표, 계산 과정까지 볼 수 있어요.
+      사주를 공부한 분이라면 위쪽의 전문가 모드로 바꿔 보세요. 한자로 적은 사주와 셈한 과정까지 볼
+      수 있어요.
     </p>
   );
 }
@@ -175,20 +208,34 @@ function ChartSpread(context: SectionContext) {
   const { result, analysis, mode } = context;
   const { pillars, options } = result;
   const chart = <ChartSection result={result} analysis={analysis} mode={mode} />;
-  const elements = <ElementBars pillars={pillars} profileId={options.profileId} mode={mode} />;
   return (
     <BandStage>
       {mode === 'easy' ? (
         <BookSpread
           left={<GlancePage rows={glanceRowsOf(context)} />}
           right={chart}
-          footer={elements}
+          footer={<EasyElements pillars={pillars} />}
         />
       ) : (
-        <BookSpread left={chart} right={elements} />
+        <BookSpread
+          left={chart}
+          right={<ElementBars pillars={pillars} profileId={options.profileId} mode={mode} />}
+        />
       )}
     </BandStage>
   );
+}
+
+/** 운의 흐름 칸. 쉬운 모드는 나이와 하늘로 보이는 칸을 따로 그린다 (T20.1) */
+function luckNode({ input, mode, timeline, luck, moments }: SectionContext): ReactNode {
+  if (mode === 'easy') return <EasyLuckSection context={luck} timeline={timeline} />;
+  return <LuckSection {...{ input, timeline, moments }} context={luck} />;
+}
+
+/** 신살 칸. 쉬운 모드는 '타고난 별' */
+function starsNode({ analysis, mode }: SectionContext): ReactNode {
+  if (mode === 'easy') return <EasyStars stars={easyStarsOf(analysis)} />;
+  return <SinsalReference analysis={analysis} />;
 }
 
 /** 결과 칸 하나 */
@@ -202,13 +249,13 @@ function sectionNode(id: ResultSectionId, context: SectionContext): ReactNode {
     case 'yongsin':
       return yongsinNode(context);
     case 'luck':
-      return <LuckSection {...{ input, mode, timeline, moments }} context={luck} />;
+      return luckNode(context);
     case 'reading':
-      return <ChartReading pillars={pillars} analysis={analysis} mode={mode} />;
+      return <ChartReading pillars={pillars} analysis={analysis} />;
     case 'sinsal':
-      return <SinsalReference analysis={analysis} mode={mode} />;
+      return starsNode(context);
     case 'share':
-      return <ShareSection {...{ input, result, analysis }} reading={context} />;
+      return <ShareSection {...{ input, result, analysis, mode }} reading={context} />;
     case 'chat':
       return <ChatSection {...{ input, result, mode, timeline }} />;
     case 'trace':
@@ -267,6 +314,12 @@ function useSectionContext(props: ResultBodyProps): SectionContext {
   return { input, result, mode, elapsedMs, analysis, timeline, shown, luck, moments };
 }
 
+/** 이 결과에서 보일 칸 */
+function shownSections({ timeline, analysis, mode }: SectionContext, chat: boolean) {
+  const stars = easyStarsOf(analysis).length > 0;
+  return resultSectionsOf(mode, { luck: timeline.view !== null, chat, stars });
+}
+
 /**
  * 계산이 성공했을 때의 본문: 화면 머리, 칸 바로가기, 전문가 모드의 계산 설정, 경계 안내, 모드별 차례의 칸들 (T6.2).
  * 쉬운 모드는 한눈에 보기와 원국표·오행 다음에 주제별 풀이, 전문가 모드는 강약·용신부터 (result-sections.ts)
@@ -274,15 +327,14 @@ function useSectionContext(props: ResultBodyProps): SectionContext {
 function ResultBody(props: ResultBodyProps) {
   const { input, result, mode, chatEnabled } = props;
   const context = useSectionContext(props);
-  const available = { luck: context.timeline.view !== null, chat: chatEnabled };
-  const sections = resultSectionsOf(mode, available);
+  const sections = shownSections(context, chatEnabled);
   const topics = mode === 'easy' ? topicLinksOf(context.timeline) : undefined;
   return (
     <>
       <ResultBand input={input} result={result} mode={mode}>
         <SaveAtTop source={textSourceOf(context)} />
       </ResultBand>
-      <ResultNav links={resultSectionLinksOf(sections, topics)} />
+      <ResultNav links={resultSectionLinksOf(sections, mode, topics)} />
       <ChartSpread {...context} />
       <ScreenBody>
         {props.settings}

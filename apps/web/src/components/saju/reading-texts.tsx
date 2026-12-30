@@ -1,7 +1,12 @@
 import type { LuckTexts } from '@/features/saju/moment-luck';
+import { readableParagraphs } from '@/features/saju/readable';
 
-/** 풀이의 한마디와 문단 (오늘·이번 달의 운 T17.2, 주제의 기본 풀이 T17.5) */
-export function ReadingLead({ headline, paragraphs }: Pick<LuckTexts, 'headline' | 'paragraphs'>) {
+/** 풀이의 한마디와 문단 (오늘·이번 달의 운 T17.2, 주제의 기본 풀이 T17.5). 쉬운 모드는 문단을 짧게 나눈다 (T20.1) */
+export function ReadingLead(
+  props: Pick<LuckTexts, 'headline' | 'paragraphs'> & { readonly easy: boolean },
+) {
+  const { headline, easy } = props;
+  const paragraphs = easy ? props.paragraphs.flatMap(readableParagraphs) : props.paragraphs;
   return (
     <>
       <p className="text-xl leading-snug font-semibold text-pretty text-primary" data-headline>

@@ -40,14 +40,16 @@ async function sectionTitles(page: Page): Promise<string[]> {
   return page.locator('main h2').allTextContents();
 }
 
-/** 한 사람의 원국표 글자 (시·일·월·연의 천간과 지지) */
+/** 한 사람의 여덟 글자 (해·달·날·시의 천간, 이어서 지지) */
 async function partyGlyphs(page: Page, party: '나' | '상대'): Promise<string> {
-  const table = page.getByRole('table', { name: `${party}의 사주 원국표` });
-  const glyphs = table.locator('tbody tr:not([data-detail]) td > span:first-child');
-  return (await glyphs.allTextContents()).join('');
+  const cells = page.getByRole('table', { name: `${party}의 여덟 글자` }).locator('[data-char]');
+  const chars = await cells.evaluateAll((items) =>
+    items.map((item) => item.getAttribute('data-char') ?? ''),
+  );
+  return chars.join('');
 }
 
-test('쉬운 모드: 두 원국표 → 필요한 기운 → 풀이 → 각자의 배우자 자리, 점수·개수 없음, 360px 넘침 없음', async ({
+test('쉬운 모드: 두 사람의 여덟 글자 → 필요한 기운 → 풀이 → 각자의 배우자 자리, 점수·개수 없음, 360px 넘침 없음', async ({
   page,
 }) => {
   await openResult(page);
@@ -61,21 +63,21 @@ test('쉬운 모드: 두 원국표 → 필요한 기운 → 풀이 → 각자의
   await page.getByRole('button', { name: '두 사주 견주기' }).click();
   await expect(page.getByRole('heading', { name: '궁합', exact: true })).toBeFocused();
   expect(await sectionTitles(page)).toEqual([
-    '두 사람의 원국표',
+    '두 사람의 여덟 글자',
     '각자에게 필요한 기운',
     '잘 맞는 점',
     '각자의 배우자 자리',
     '궁합 이미지',
   ]);
-  expect(await partyGlyphs(page, '나')).toBe('癸庚辛庚未辰巳午');
-  expect(await partyGlyphs(page, '상대')).toMatch(/^.丙乙戊.寅卯辰$/);
+  expect(await partyGlyphs(page, '나')).toBe('庚辛庚癸午巳辰未');
+  expect(await partyGlyphs(page, '상대')).toMatch(/^戊乙丙.辰卯寅.$/);
   // 두 사람을 부르는 한 줄이 첫 화면에 있고, 풀이로 바로 간다 (T18.7)
   await expect(page.locator('[data-gunghap-line]')).toHaveText(/ 사이$/u);
   await expect(page.locator('[data-gunghap-line]')).toBeInViewport();
   await page.getByRole('link', { name: '잘 맞는 점' }).click();
   await expect(page.getByRole('heading', { name: '잘 맞는 점' })).toBeInViewport();
-  await expect(page.locator('[data-needed="mine"] dd')).toHaveText('화(火)');
-  await expect(page.locator('[data-needed="partner"] dd')).toHaveText('금(金)');
+  await expect(page.locator('[data-needed="mine"] dd')).toHaveText('불');
+  await expect(page.locator('[data-needed="partner"] dd')).toHaveText('쇠');
   await expect(page.getByText('궁합은 재미와 참고로 봐 주세요.')).toBeVisible();
   await openAllDetails(page);
   const text = await page.locator('main').innerText();
@@ -110,8 +112,8 @@ test('시각을 모르는 같은 성별의 상대: 빠진 것을 알리고, 배�
   page,
 }) => {
   await openGunghap(page, { ...PARTNER_ENTRY, time: null, sex: '여' });
-  await expect(page.getByText(/^상대의 태어난 시각을 몰라 시주를 빼고/)).toBeVisible();
-  expect(await partyGlyphs(page, '상대')).toMatch(/^\?丙乙戊\?寅卯辰$/);
+  await expect(page.getByText(/^상대의 태어난 시각을 몰라 시의 글자를 빼고/)).toBeVisible();
+  expect(await partyGlyphs(page, '상대')).toMatch(/^戊乙丙\?辰卯寅\?$/);
   await expect(page.locator('[data-party="partner"]')).toContainText('달라질 수 있어요');
   await switchMode(page, '전문가 모드');
   const spouse = page.getByRole('region', { name: '각자의 배우자 자리' });
@@ -145,7 +147,7 @@ test('빈칸으로 누르면 까닭이 보이고, 상대를 고치거나 내 사
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   // 다시 열면 넣어 둔 상대의 결과가 바로 나온다. 뒤로 가기도 된다
   await page.getByRole('button', { name: '궁합 보기' }).click();
-  await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: '두 사람의 여덟 글자' })).toBeVisible();
   await page.goBack();
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
 });

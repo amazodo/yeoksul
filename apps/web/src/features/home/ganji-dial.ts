@@ -84,6 +84,8 @@ export interface TodayGanji {
   readonly dateLabel: string;
   /** '무자' */
   readonly korean: string;
+  /** 오늘의 띠 동물 ('쥐'). 쉬운 모드는 일진 대신 '쥐의 날'이라고 부른다 (T20.2) */
+  readonly animal: string;
 }
 
 const STEM_ROWS = getTableRows('heavenly-stems');
@@ -100,6 +102,7 @@ export function todayGanjiOf(dateKey: string): TodayGanji {
     stemIndex,
     branchIndex,
     dateLabel: `${String(month)}월 ${String(day)}일`,
+    animal: BRANCH_ROWS[branchIndex]?.animal ?? '',
     korean: `${STEM_ROWS[stemIndex]?.korean ?? ''}${BRANCH_ROWS[branchIndex]?.korean ?? ''}`,
   };
 }

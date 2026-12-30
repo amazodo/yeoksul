@@ -119,14 +119,14 @@ function GunghapResult(props: { mine: Person; partner: Person; actions: ReactNod
       </GunghapBand>
       <PartyCharts inputs={inputs} results={results} mode={mode} />
       <ScreenBody>
-        <NeededElements results={results} />
+        <NeededElements results={results} mode={mode} />
         <GunghapReadingSections comparison={comparison} mode={mode} />
         {mode === 'expert' && <ComparedLetters results={results} comparison={comparison} />}
         <SpousePlaces inputs={inputs} results={results} mode={mode} />
         <EvidenceOnly>
           <MethodNote />
         </EvidenceOnly>
-        <GunghapShare inputs={inputs} results={results} />
+        <GunghapShare inputs={inputs} results={results} mode={mode} />
         {actions}
       </ScreenBody>
     </>

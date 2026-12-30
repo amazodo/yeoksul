@@ -142,6 +142,21 @@
   }
 }
 
+/* 칸 바탕에 흐리게 깐 글자 무늬 (data-mark). 글이 아니라 무늬라서 화면 낭독기가 읽지 않는다 (T20.1) */
+@utility glyph-mark {
+  &::before {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 4rem;
+    line-height: 1;
+    opacity: 0.09;
+    content: attr(data-mark) / '';
+  }
+}
+
 @layer base {
   * {
     @apply border-border;

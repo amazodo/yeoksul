@@ -16,7 +16,7 @@ import {
 import {
   daeunReadingOf,
   daeunViewOf,
-  easyLines,
+  cardLines,
   initialSeunYear,
   luckContextOf,
   luckLines,
@@ -297,17 +297,17 @@ describe('올해 운 카드 (T5.5): 2026-12-25 기준 올해·내년', () => {
   });
 });
 
-describe('easyLines — 쉬운 모드 카드 문장', () => {
+describe('cardLines — 운 카드의 문장', () => {
   const cardsOf = (...ids: string[]) => listRuleCards().filter((card) => ids.includes(card.id));
 
   it('약점 카드는 쉬운 문장 바로 뒤에 보완 문장을 붙인다 (FR-INT-06), 같은 문장은 한 번만', () => {
-    const lines = easyLines([
+    const cards = [
       ...cardsOf('luck-role-gisin'),
       ...cardsOf('luck-role-gisin', 'luck-role-hansin'),
-    ]);
-    expect(lines).toEqual([
+    ];
+    expect(cardLines(cards, 'easy')).toEqual([
       '이 운에는 사주가 꺼리는 기운이 들어와요.',
-      '원국에 그 기운을 눌러 주는 글자가 있으면 부담이 줄어들 수 있어요. 조심할 부분을 미리 살펴보면 좋아요.',
+      '타고난 글자에 그 기운을 눌러 주는 것이 있으면 부담이 줄어들 수 있어요. 조심할 부분을 미리 살펴보면 좋아요.',
       '이 운의 기운은 좋고 나쁨이 뚜렷하지 않아요.',
     ]);
   });
@@ -335,7 +335,7 @@ describe('luckLines — 대운과 세운의 결론 하나 (T18.3)', () => {
   it('천간은 힘이 되고 지지는 잔잔한 대운: 결론 하나로 묶는다', () => {
     const current = viewOf(SAMPLE, NOW).current;
     if (current === null) throw new Error('지금 대운 없음');
-    expect(luckLines(daeunReadingOf(contextOf(SAMPLE), current), 'decade')).toEqual([
+    expect(luckLines(daeunReadingOf(contextOf(SAMPLE), current), 'decade', 'easy')).toEqual([
       '앞쪽 다섯 해에 나에게 힘이 되는 기운이 들어오고, 뒤쪽은 잔잔해요. 큰 시작은 앞쪽에 두고 뒤쪽에서 다져 가면 좋아요.',
     ]);
   });
@@ -349,7 +349,7 @@ describe('luckLines — 대운과 세운의 결론 하나 (T18.3)', () => {
         const context = contextOf(input);
         const daeun = viewOf(input, NOW).calculation.primary;
         return Array.from({ length: 10 }, (_, k) =>
-          luckLines(seunViewOf(context, daeun, 2026 + k), 'year'),
+          luckLines(seunViewOf(context, daeun, 2026 + k), 'year', 'easy'),
         );
       }).filter(([first]) => first === pairText(tone)),
     );
@@ -363,7 +363,7 @@ describe('luckLines — 대운과 세운의 결론 하나 (T18.3)', () => {
       const context = contextOf(input);
       const daeun = viewOf(input, NOW).calculation.primary;
       for (const year of [2026, 2027, 2030, 2033]) {
-        const lines = luckLines(seunViewOf(context, daeun, year), 'year');
+        const lines = luckLines(seunViewOf(context, daeun, year), 'year', 'easy');
         const count = lines.filter((line) => PAIRS.includes(line)).length;
         expect(count).toBe(context.eokbu.status === 'decided' ? 1 : 0);
         expect(lines.join(' ')).not.toMatch(/꺼리는 기운이 들어와요|뚜렷하지 않아요|올해/u);

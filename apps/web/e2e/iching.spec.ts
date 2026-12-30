@@ -50,8 +50,10 @@ test('직접 던진 동전: 첫 번째가 맨 아래 줄이고, 변한 수에 �
 }) => {
   await openIching(page);
   await enterThrows(page, [3, 1, 1, 1, 1, 1]);
-  await expect(hexagramTitles(page)).toHaveText(['중천건(重天乾) — 하늘', /^천풍구/]);
-  await expect(page.getByRole('img', { name: /중천건.*아래부터 양, 변함 \/ 양/ })).toBeVisible();
+  await expect(hexagramTitles(page)).toHaveText([/^하늘\s*중천건$/, /천풍구$/]);
+  await expect(
+    page.getByRole('img', { name: /하늘.*아래부터 이어진 줄, 변함 \/ 이어진 줄/ }),
+  ).toBeVisible();
   const original = page.getByRole('region', { name: '처음 나온 괘' });
   await expect(original).toContainText('이 괘를 중심으로 읽어요');
   await enterThrows(page, [3, 3, 3, 3, 1, 1]);
@@ -59,7 +61,7 @@ test('직접 던진 동전: 첫 번째가 맨 아래 줄이고, 변한 수에 �
     '이 괘를 중심으로 읽어요',
   );
   await enterThrows(page, [1, 1, 1, 2, 2, 2]);
-  await expect(hexagramTitles(page)).toHaveText(['지천태(地天泰) — 통함']);
+  await expect(hexagramTitles(page)).toHaveText([/^통함\s*지천태$/]);
   await page.evaluate(() => {
     for (const details of document.querySelectorAll('details')) details.open = true;
   });
@@ -105,7 +107,12 @@ test('던질 때마다 동전 세 닢이 나오고 괘가 아래부터 한 줄�
   await expect(page.getByRole('img', { name: /^아래부터 쌓인 줄: [^/]+$/ })).toBeVisible();
   await page.getByRole('button', { name: '남은 것 한꺼번에 던지기' }).click();
   await expect(progress).toHaveAttribute('data-cast-progress', '6');
-  const title = await page.locator('[data-hexagram-title]').first().innerText();
+  // 제목은 뜻 뒤에 괘의 이름을 작게 곁들이고, 동전 칸에는 뜻만 나온다 (T20.2)
+  const title = await page
+    .locator('[data-hexagram-title]')
+    .first()
+    .evaluate((node) => node.firstChild?.textContent ?? '');
+  expect(title).not.toBe('');
   await expect(progress).toContainText(title);
   await page.getByRole('button', { name: '새 물음으로 다시 던지기' }).click();
   await expect(progress).toHaveAttribute('data-cast-progress', '0');

@@ -7,11 +7,13 @@ import type {
   SajuView,
 } from '@/features/naming/people-report';
 import { cn } from '@/lib/utils';
+import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { ReportBlock } from './report-block';
 
 /** 타고난 사주: 오행마다의 글자 수와 성향 */
 function SajuBlock({ saju }: { saju: SajuView }) {
+  const mode = useViewModeStore((state) => state.mode);
   return (
     <ReportBlock id="saju" title="타고난 사주">
       <ul className="grid grid-cols-5 border border-primary/40 text-center">
@@ -28,7 +30,7 @@ function SajuBlock({ saju }: { saju: SajuView }) {
               {count}
             </span>
             <span className="mt-2 text-sm font-semibold">{label}</span>
-            <span className="text-xs">{elementLabel(element)}</span>
+            {mode === 'expert' && <span className="text-xs">{elementLabel(element)}</span>}
           </li>
         ))}
       </ul>

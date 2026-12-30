@@ -262,7 +262,15 @@ export function drawAddress(
   return paragraph(ctx, `내 사주도 보기: ${address}`, top + LAYOUT.gap, TEXT.heading, theme);
 }
 
-/** 이미지 아래의 작은 글: 가는 줄, 계산 기준, 면책 문구 */
+/** 이미지 아래의 작은 글: 계산 기준(전문가 모드)과 면책 문구 */
+export function finePrintOf(card: {
+  readonly settings: string | null;
+  readonly disclaimer: string;
+}): string[] {
+  return card.settings === null ? [card.disclaimer] : [card.settings, card.disclaimer];
+}
+
+/** 이미지 아래의 작은 글을 가는 줄 밑에 그린다 */
 export function drawFinePrint(
   ctx: ShareCanvas,
   texts: readonly string[],

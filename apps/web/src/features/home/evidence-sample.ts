@@ -2,9 +2,8 @@
  * 첫 화면의 근거 보기 예시 (T16.1): 정해 둔 예시 사주를 실제로 계산해 성격 풀이와 그 근거를 뽑는다.
  * 서버에서 페이지를 만들 때만 돌아 첫 JS에 들어가지 않는다.
  */
-import { calculateSaju, type BirthInput } from '@yeoksul/engine';
+import { calculateSaju, type BirthInput, type FourPillars } from '@yeoksul/engine';
 
-import { chartColumns, type ChartColumn } from '@/features/saju/chart';
 import { evidenceCardsOf, interpretationOf } from '@/features/saju/interpretation-view';
 
 /** 예시 사주 (시험의 대표 사례와 같다) */
@@ -16,7 +15,8 @@ const SAMPLE_INPUT: BirthInput = {
 };
 
 /** 예시 설명 */
-export const SAMPLE_CAPTION = '예시로 세운 사주예요. 1990년 5월 15일 14시 30분, 서울 종로구.';
+export const SAMPLE_CAPTION =
+  '예시로 세운 사주예요. 1990년 5월 15일 오후 2시 30분, 서울 종로구에서 태어난 사람이에요.';
 
 /** 성격 풀이는 때를 타지 않는다. 함께 계산되는 올해 운에만 쓰는 고정 시각 */
 const FIXED_NOW = { epochMilliseconds: Date.parse('2026-01-01T00:00:00Z') };
@@ -31,7 +31,7 @@ export const SAMPLE_SOURCE = {
 
 /** 화면에 쓰는 예시 */
 export interface EvidenceSample {
-  readonly columns: readonly ChartColumn[];
+  readonly pillars: FourPillars;
   readonly sentences: readonly string[];
   /** 근거 카드의 출처 글 */
   readonly citations: readonly string[];
@@ -47,7 +47,7 @@ export function evidenceSample(): EvidenceSample {
   );
   const sentences = topic?.sentences ?? [];
   return {
-    columns: chartColumns(result.pillars),
+    pillars: result.pillars,
     sentences: sentences.map((sentence) => sentence.text),
     citations: evidenceCardsOf(sentences.flatMap((sentence) => sentence.cardIds)).map(
       (card) => card.citations,

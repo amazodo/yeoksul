@@ -33,13 +33,24 @@ function nextYearName(topic: DisplayTopic, { year, thisYear, nextYear }: LuckTim
   return { id: NEXT_YEAR_ANCHOR, heading: topicHeadingOf(topic, thisYear) };
 }
 
+/** 쉬운 모드: 보는 법에 따라 갈리는 풀이가 있으면 끝에 한 번만 알린다 (FR-INT-07, T20.1) */
+function SchoolNote({ shown, mode }: Pick<InterpretationProps, 'shown' | 'mode'>) {
+  const varies = shown.topics.some((topic) => topic.sentences.some((item) => item.schoolDependent));
+  if (mode !== 'easy' || !varies) return null;
+  return (
+    <p className="text-sm text-muted-foreground" data-school-note>
+      사주는 보는 법이 여러 가지라, 다른 곳에서 보면 조금 다르게 풀 수도 있어요.
+    </p>
+  );
+}
+
 /** 오늘과 이번 달, 그다음 주제들 */
 function ReadingList({ shown, moments, luck, mode, timeline }: InterpretationProps) {
   const moveYears = moveYearsOf(timeline);
   return (
     <div className="space-y-7 md:space-y-9">
       {moments.map((reading) => (
-        <MomentTopic key={reading.span} reading={reading} />
+        <MomentTopic key={reading.span} reading={reading} mode={mode} />
       ))}
       {shown.topics.map((topic) => (
         <InterpretationTopic
@@ -52,6 +63,7 @@ function ReadingList({ shown, moments, luck, mode, timeline }: InterpretationPro
           named={nextYearName(topic, timeline)}
         />
       ))}
+      <SchoolNote shown={shown} mode={mode} />
     </div>
   );
 }

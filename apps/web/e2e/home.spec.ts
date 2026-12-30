@@ -33,7 +33,7 @@ test('윤도가 돌아 오늘의 일진에 멈추고, 오늘을 글로도 알린
   for (const char of ['丙', '子']) {
     await expect.poll(() => placeOf(page, char)).toEqual({ offCenter: 0, upper: true });
   }
-  await expect(page.getByText('오늘 12월 28일은 병자일')).toBeVisible();
+  await expect(page.getByText('오늘 12월 28일은 쥐의 날')).toBeVisible();
 });
 
 test('움직임을 줄이는 설정이면 돌지 않고 바로 오늘을 가리킨다', async ({ page }) => {
@@ -100,7 +100,7 @@ test('예시 풀이: 예시 사주의 여덟 글자와 쉬운 문장이 보이�
 }) => {
   await page.goto('/');
   const sample = page.getByRole('region', { name: '이렇게 풀어 드려요' });
-  await expect(sample.getByRole('table')).toContainText('庚');
-  await expect(sample).toContainText('나를 나타내는 태어난 날의 글자(일간)가 금(金)이에요.');
+  await expect(sample.getByRole('table')).toContainText('무쇠');
+  await expect(sample).toContainText('쇠의 기운을 타고났어요.');
   await expect(sample).not.toContainText(/근거|『삼명통회』|金者其性義/);
 });

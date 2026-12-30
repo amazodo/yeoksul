@@ -1,4 +1,4 @@
-import type { BoundaryKind, Ganji, PillarPosition } from '@yeoksul/engine';
+import type { BoundaryKind, Ganji, InterpretationMode, PillarPosition } from '@yeoksul/engine';
 import {
   getTableRows,
   type Branch,
@@ -53,6 +53,25 @@ const ELEMENT_LABELS = new Map(
 /** 오행 이름 (예: 목(木)) */
 export function elementLabel(element: FiveElement): string {
   return ELEMENT_LABELS.get(element) ?? element;
+}
+
+/** 쉬운 모드의 오행 이름: 한자와 한자음 없이 (T20.1) */
+const PLAIN_ELEMENT_NAMES: Readonly<Record<FiveElement, string>> = {
+  wood: '나무',
+  fire: '불',
+  earth: '흙',
+  metal: '쇠',
+  water: '물',
+};
+
+/** 쉬운 모드의 오행 이름 (예: 나무) */
+export function plainElementName(element: FiveElement): string {
+  return PLAIN_ELEMENT_NAMES[element];
+}
+
+/** 모드에 맞는 다섯 기운의 이름: 쉬운 모드는 '나무', 전문가 모드는 '목(木)' (T20.2) */
+export function elementNameIn(mode: InterpretationMode, element: FiveElement): string {
+  return mode === 'expert' ? elementLabel(element) : plainElementName(element);
 }
 
 /** 절기 ID → '입하(立夏)' */

@@ -20,8 +20,8 @@ import {
   type InterpretationTopic,
 } from './topics';
 
-/** easy: 쉬운 문장(카드 easy), expert: 원문 요약(카드 statement) */
-export type InterpretationMode = 'easy' | 'expert';
+/** easy: 쉬운 문장(카드 easy), detail: 역학 낱말을 살린 문장(카드 detail, T20.1), expert: 원문 요약(카드 statement) */
+export type InterpretationMode = 'easy' | 'detail' | 'expert';
 
 /** reading 풀이 · remedy 약점 뒤 보완(FR-INT-06) · school 학파 차이(FR-INT-07) */
 export type SentenceRole = 'reading' | 'remedy' | 'school';
@@ -120,9 +120,16 @@ function sentencesOf(
   }));
 }
 
-/** 모드에 맞는 카드 풀이 글 (쉬운 문장이 없는 카드는 원문 요약) */
-export function readingText(card: RuleCard, mode: InterpretationMode): string {
-  return mode === 'easy' ? (card.then.easy ?? card.then.statement) : card.then.statement;
+/** 모드에 맞는 카드 풀이 글 (자세한 문장이 없으면 쉬운 문장, 그것도 없으면 원문 요약) */
+export function readingText({ then }: RuleCard, mode: InterpretationMode): string {
+  if (mode === 'expert') return then.statement;
+  const easy = then.easy ?? then.statement;
+  return mode === 'detail' ? (then.detail ?? easy) : easy;
+}
+
+/** 모드에 맞는 카드 보완 글 (없으면 undefined) */
+export function remedyText({ then }: RuleCard, mode: InterpretationMode): string | undefined {
+  return mode === 'easy' ? then.remedy : (then.remedyDetail ?? then.remedy);
 }
 
 /** 카드 한 장과 거기 합친 카드로 문장 묶음을 만든다 (풀이 → 합친 풀이 → 보완) */
@@ -141,9 +148,8 @@ function unitOf(
     ),
   ];
   const remedies = [card, ...absorbedRemedy].filter((item) => item.then.remedy !== undefined);
-  const remedyText = remedies[0]?.then.remedy;
-  const remedy =
-    remedyText === undefined ? [] : sentencesOf(remedyText, remedies, 'remedy', dependent);
+  const text = remedies[0] === undefined ? undefined : remedyText(remedies[0], mode);
+  const remedy = text === undefined ? [] : sentencesOf(text, remedies, 'remedy', dependent);
   return {
     cardIds: unique([card, ...merged.map((item) => item.card)].map((item) => item.id)),
     sentences: [...reading, ...remedy],
@@ -206,7 +212,7 @@ function fitUnits(units: readonly SentenceUnit[], mode: InterpretationMode) {
   for (const unit of units) {
     const fresh = unit.sentences.filter((item) => !sentences.some((s) => s.text === item.text));
     const over = sentences.length > 0 && sentences.length + fresh.length > EASY_SENTENCE_LIMIT;
-    if (mode === 'easy' && over) {
+    if (mode !== 'expert' && over) {
       omittedCardIds.push(...unit.cardIds);
       continue;
     }
@@ -229,16 +235,6 @@ function expertSchoolText(title: string, added: RuleCard[], removed: RuleCard[])
   return `${title} 설정에서는 ${titleList(removed)} 카드가 맞지 않는다.`;
 }
 
-/**
- * 쉬운 모드 학파 차이 문장 (AI 다듬기 서버가 허용 문장으로 확인한다, T5.7).
- * 쉬운 모드는 '학파' 대신 '사주를 보는 법'이라 쓴다 (T8.5 RV-027)
- */
-export const EASY_SCHOOL_TEXT =
-  '사주를 보는 법(전문가 모드의 계산 설정)에 따라 이 주제의 풀이가 달라질 수 있어요.';
-
-/** 쉬운 모드 본문이 이미 학파 차이를 알리는지 볼 낱말 */
-const EASY_SCHOOL_WORDS = ['보는 법', '학파'] as const;
-
 /** 지금 프로파일과 다른 프로파일의 카드 차이: 다른 쪽에서 더 맞는 카드, 맞지 않는 카드 */
 function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {
   const current = new Set(matched.map((card) => card.id));
@@ -256,33 +252,43 @@ function profileDiffs(request: TopicRequest, matched: readonly RuleCard[]) {
     .filter((diff) => diff.added.length > 0 || diff.removed.length > 0);
 }
 
+/** 자세한 풀이(detail)의 학파 차이 문장. 어느 카드인지는 말하지 않는다 (T5.7) */
+export const DETAIL_SCHOOL_TEXT =
+  '사주를 보는 법(전문가 모드의 계산 설정)에 따라 이 주제의 풀이가 달라질 수 있어요.';
+
+/** 자세한 풀이의 본문이 이미 학파 차이를 알리는지 볼 낱말 */
+const TOLD_SCHOOL_WORDS = ['보는 법', '학파'] as const;
+
+/** 학파 차이를 알릴 글과 그 카드: 원문 요약은 설정마다, 자세한 풀이는 본문이 아직 알리지 않았을 때 한 줄로 */
+function schoolLines(
+  diffs: ReturnType<typeof profileDiffs>,
+  mode: InterpretationMode,
+  body: readonly InterpretationSentence[],
+): { text: string; cards: RuleCard[] }[] {
+  const lines = diffs.map(({ title, added, removed }) => ({
+    text: expertSchoolText(title, added, removed),
+    cards: [...removed, ...added],
+  }));
+  if (mode === 'expert' || lines.length === 0) return lines;
+  const told = body.some(({ text }) => TOLD_SCHOOL_WORDS.some((word) => text.includes(word)));
+  return told ? [] : [{ text: DETAIL_SCHOOL_TEXT, cards: lines.flatMap(({ cards }) => cards) }];
+}
+
 /**
- * 학파 차이 문장 (FR-INT-07). 근거는 프로파일에 따라 갈린 카드다.
- * 쉬운 모드는 본문에 이미 학파 안내가 있으면 같은 뜻의 문장을 또 붙이지 않는다 (T7.5 RV-028)
+ * 전문가 모드의 학파 차이 문장 (FR-INT-07). 근거는 프로파일에 따라 갈린 카드다.
+ * 쉬운 모드는 주제마다 같은 말을 되풀이하지 않고, 갈린 카드의 문장에 표시(schoolDependent)만 남긴다.
+ * 화면은 그 표시를 보고 풀이 끝에 한 번만 알린다 (T20.1)
  */
 function schoolSentences(
   diffs: ReturnType<typeof profileDiffs>,
   mode: InterpretationMode,
   body: readonly InterpretationSentence[],
 ): InterpretationSentence[] {
-  const lines = diffs.map((diff) => ({
-    text: expertSchoolText(diff.title, diff.added, diff.removed),
-    cards: [...diff.removed, ...diff.added],
-  }));
-  if (mode === 'easy' && lines.length > 0) {
-    const told = body.some((sentence) =>
-      EASY_SCHOOL_WORDS.some((word) => sentence.text.includes(word)),
-    );
-    const easy = { text: EASY_SCHOOL_TEXT, cards: lines.flatMap((l) => l.cards) };
-    lines.splice(0, lines.length, ...(told ? [] : [easy]));
-  }
+  if (mode === 'easy') return [];
   const none = new Set<string>();
-  return lines
-    .flatMap((line) => sentencesOf(line.text, line.cards, 'school', none))
-    .map((s) => ({
-      ...s,
-      schoolDependent: true,
-    }));
+  return schoolLines(diffs, mode, body)
+    .flatMap(({ text, cards }) => sentencesOf(text, cards, 'school', none))
+    .map((sentence) => ({ ...sentence, schoolDependent: true }));
 }
 
 /** 주제 하나의 문단 */

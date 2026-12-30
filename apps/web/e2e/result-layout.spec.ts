@@ -97,7 +97,8 @@ for (const mode of ['easy', 'expert'] as const) {
     // 12월이라 다음 해의 운까지 있다 (T18.5)
     const topics = topicLinksOf({ year: 2026, thisYear: 2026, nextYear: 2027 });
     const links = resultSectionLinksOf(
-      resultSectionsOf(mode, { luck: true, chat: CHAT_ON }),
+      resultSectionsOf(mode, { luck: true, chat: CHAT_ON, stars: true }),
+      mode,
       mode === 'easy' ? topics : undefined,
     );
     await expect(nav.getByRole('link')).toHaveText(links.map((link) => link.label));

@@ -3,7 +3,7 @@ import type { GunghapComparison, GunghapPoint, GunghapSection } from '@yeoksul/e
 import { Remedy } from '@/components/fortune/remedy';
 import { ScreenSection } from '@/components/layout/screen-section';
 import { EvidenceOnly } from '@/components/saju/evidence-only';
-import { EvidenceList, ParagraphTerms } from '@/components/saju/interpretation-topic';
+import { EvidenceList } from '@/components/saju/interpretation-topic';
 import {
   comparedRowsOf,
   elementNotesOf,
@@ -12,12 +12,13 @@ import {
   pointTextOf,
   type GunghapResults,
 } from '@/features/gunghap/gunghap-view';
-import { readingModeOf } from '@/lib/feature-flags';
+import { readingModeOf, textModeOf } from '@/lib/feature-flags';
 import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 궁합 풀이 한 점: 오행 이름, 풀이, 해 볼 방법. 전문가 모드는 카드·자료 ID (FR-GH-07) */
-function PointItem({ point, mode }: { point: GunghapPoint; mode: ViewMode }) {
-  const notes = elementNotesOf(point.elements);
+function PointItem(props: { point: GunghapPoint; mode: ViewMode; names: ViewMode }) {
+  const { point, mode, names } = props;
+  const notes = elementNotesOf(point.elements, names);
   const remedy = pointTextOf(point, 'remedy');
   return (
     <li className="space-y-2" data-gunghap-point={point.cardIds[0]}>
@@ -59,22 +60,21 @@ function SectionEvidence({ section, mode }: { section: GunghapSection; mode: Vie
 }
 
 /** 잘 맞는 점·맞춰 갈 점·참고할 점 가운데 한 묶음 */
-function ReadingSection({ section, mode }: { section: GunghapSection; mode: ViewMode }) {
+function ReadingSection(props: { section: GunghapSection; mode: ViewMode; names: ViewMode }) {
+  const { section, mode, names } = props;
   const id = `gunghap-${section.kind}-title`;
-  const text = section.points.map((point) => pointTextOf(point, 'reading')).join(' ');
   return (
     <ScreenSection titleId={id} title={section.title} data-gunghap-section={section.kind}>
       <ul className="space-y-6">
         {section.points.map((point) => (
-          <PointItem key={point.cardIds.join()} point={point} mode={mode} />
+          <PointItem key={point.cardIds.join()} point={point} mode={mode} names={names} />
         ))}
       </ul>
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-        {mode === 'easy' && <ParagraphTerms text={text} />}
-        <EvidenceOnly>
+      <EvidenceOnly>
+        <div className="mt-3">
           <SectionEvidence section={section} mode={mode} />
-        </EvidenceOnly>
-      </div>
+        </div>
+      </EvidenceOnly>
     </ScreenSection>
   );
 }
@@ -82,13 +82,18 @@ function ReadingSection({ section, mode }: { section: GunghapSection; mode: View
 /** 궁합 풀이. 쉬운 모드에서 엇갈려 읽히는 카드를 뺐으면 그것을 알린다 */
 export function GunghapReadingSections(props: { comparison: GunghapComparison; mode: ViewMode }) {
   const { comparison } = props;
-  // 근거를 숨긴 동안은 전문가 모드도 쉬운 풀이를 쓴다. 전문가 문장에는 책 이름이 들어 있다 (T17.1)
   const mode = readingModeOf(props.mode);
-  const { sections, omittedCardIds } = gunghapReadingOf(comparison, mode);
+  const { sections, omittedCardIds } = gunghapReadingOf(comparison, textModeOf(props.mode));
   return (
     <>
       {sections.map((section) => (
-        <ReadingSection key={section.kind} section={section} mode={mode} />
+        <ReadingSection
+          key={section.kind}
+          section={section}
+          mode={mode}
+          // 놓는 모양이 같아도 오행 이름은 고른 모드의 말로 적는다 (T20.2)
+          names={props.mode}
+        />
       ))}
       {omittedCardIds.length > 0 && (
         <p className="text-xs text-muted-foreground" data-omitted>

@@ -17,6 +17,7 @@ import {
   type FortuneGrade,
   type FortuneScore,
   type PickedDay,
+  type InterpretationMode,
 } from '@yeoksul/engine';
 import {
   DAY_ITEMS,
@@ -46,6 +47,11 @@ const KOREAN_NAMES: ReadonlyMap<string, string> = new Map([
   ...getTableRows('heavenly-stems').map((row) => [row.stem, row.korean] as const),
   ...getTableRows('earthly-branches').map((row) => [row.branch, row.korean] as const),
 ]);
+
+/** 지지마다의 띠 동물 */
+const ANIMAL_NAMES: ReadonlyMap<string, string> = new Map(
+  getTableRows('earthly-branches').map((row) => [row.branch, row.animal] as const),
+);
 
 /** 고를 수 있는 할 일 */
 export const ACTIVITY_CHOICES = TABLES.activities.map((row) => ({
@@ -159,12 +165,18 @@ export function dateLabel({ date, weekday }: PickedDay): string {
   return `${String(date.month)}월 ${String(date.day)}일 (${WEEKDAYS[weekday] ?? ''})`;
 }
 
-/** '음력 12월 4일 · 갑자일 · 성일' */
-export function calendarLabel({ lunar, ganji, officer }: PickedDay): string {
+/** '음력 12월 4일 · 갑자일 · 성일'. 쉬운 모드는 '음력 12월 4일 · 쥐의 날' */
+export function calendarLabel(
+  { lunar, ganji, officer }: PickedDay,
+  mode: InterpretationMode,
+): string {
   const lunarText =
     lunar === null
       ? []
       : [`음력 ${lunar.isLeapMonth ? '윤' : ''}${String(lunar.month)}월 ${String(lunar.day)}일`];
+  if (mode === 'easy') {
+    return [...lunarText, `${ANIMAL_NAMES.get(ganji.branch) ?? ''}의 날`].join(' · ');
+  }
   const names = [ganji.stem, ganji.branch].map((letter) => KOREAN_NAMES.get(letter) ?? letter);
   return [...lunarText, `${names.join('')}일`, `${officer.korean}일`].join(' · ');
 }

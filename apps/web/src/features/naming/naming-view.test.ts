@@ -251,14 +251,20 @@ describe('좋은 점과 아쉬운 점 (T18.8)', () => {
 
 describe('참고할 첫소리', () => {
   it('필요한 기운을 정하지 않은 사주는 성과 부딪치지 않는 세 오행을 보이고 차례는 내지 않는다', () => {
-    const suggestion = suggestionOf({ surname: '김', givenName: '' }, UNDECIDED, 'haerye');
+    const suggestion = suggestionOf({ surname: '김', givenName: '' }, UNDECIDED, {
+      method: 'haerye',
+      mode: 'expert',
+    });
     expect(suggestion?.needed).toBeNull();
     expect(suggestion?.elements.map((item) => item.element)).toEqual(['wood', 'fire', 'water']);
     expect(suggestion?.orders).toEqual([]);
   });
 
   it('두 글자 성은 이름과 이웃한 뒤 글자를 쓴다', () => {
-    const suggestion = suggestionOf({ surname: '남궁', givenName: '' }, UNDECIDED, 'haerye');
+    const suggestion = suggestionOf({ surname: '남궁', givenName: '' }, UNDECIDED, {
+      method: 'haerye',
+      mode: 'expert',
+    });
     expect(suggestion?.surname).toBe('궁(ㄱ) 목(木)');
   });
 
@@ -271,7 +277,10 @@ describe('참고할 첫소리', () => {
       };
       const owner = { dayElement: 'wood', eokbu } as unknown as NameOwner;
       for (const method of SOUND_ELEMENT_VARIANTS) {
-        const suggestion = suggestionOf({ surname: '박', givenName: '' }, owner, method);
+        const suggestion = suggestionOf({ surname: '박', givenName: '' }, owner, {
+          method,
+          mode: 'easy',
+        });
         expect(suggestion?.orders.length).toBeGreaterThan(0);
         expect(suggestion?.elements.flatMap((item) => item.sounds).length).toBeGreaterThan(0);
         for (const order of suggestion?.orders ?? []) expect(order).toMatch(/[ㄱ-ㅎ] → .*[ㄱ-ㅎ]/);
@@ -300,7 +309,7 @@ describe('사주 없이 (T11.8, FR-NM-12)', () => {
   it('이름 후보와 어울리는 첫소리도 나온다', () => {
     const props = { surname: '김', surnameHanja: ['金'], trait: 'wisdom', who: 'both' } as const;
     expect(candidatesOf(props, NO_PEOPLE, 'haerye').length).toBeGreaterThan(0);
-    const suggestion = suggestionOf(entry, null, 'haerye');
+    const suggestion = suggestionOf(entry, null, { method: 'haerye', mode: 'easy' });
     expect(suggestion).toMatchObject({ hasOwner: false, needed: null, orders: [] });
   });
 });

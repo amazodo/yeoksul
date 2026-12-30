@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 
 import { marksOf } from '@/features/home/ganji-dial';
 import { HEXAGRAM_GRID_SIZE, hexagramGridPath } from '@/features/home/hexagram-grid';
-import { elementLabel } from '@/features/saju/labels';
+import { elementNameIn } from '@/features/saju/labels';
 import { cn } from '@/lib/utils';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 그림판의 크기 (메뉴 칸마다 같다) */
 const PLATE_CLASS = 'size-24 shrink-0 text-primary sm:size-28';
@@ -31,13 +32,29 @@ function Plate({ children }: { children: ReactNode }) {
 /** 훈민정음 해례본에서 다섯 소리를 대표하는 글자 */
 const SOUND_LETTERS = ['ㄱ', 'ㄴ', 'ㅁ', 'ㅅ', 'ㅇ'] as const;
 
+/** 소리 한 칸: 첫소리와 기운의 이름 */
+function SoundCell({ letter, name }: { letter: string; name: string }) {
+  return (
+    <li className="border-r border-border py-3 last:border-r-0 lg:py-5">
+      <span className="block font-display text-4xl leading-none font-bold text-primary sm:text-5xl">
+        {letter}
+      </span>
+      <span className="mt-2 block text-xs text-muted-foreground">{name}</span>
+    </li>
+  );
+}
+
 /** 작명: 다섯 소리의 첫 글자와 그 오행 (따로 고르지 않으면 해례본 배속, T11.1). compact면 놓인 자리의 너비를 따른다 */
-export function SoundPlate(props: { variant?: SoundElementVariant; compact?: boolean }) {
-  const { variant = 'haerye', compact = false } = props;
+export function SoundPlate(props: {
+  variant?: SoundElementVariant;
+  mode?: ViewMode;
+  compact?: boolean;
+}) {
+  const { variant = 'haerye', mode = 'easy', compact = false } = props;
   const rows = getTableRows('initial-sound-elements', variant);
   return (
     <ul
-      aria-label="첫소리와 오행"
+      aria-label="첫소리와 다섯 기운"
       className={cn(
         'grid w-full grid-cols-5 border-y-2 border-primary text-center',
         !compact && 'lg:w-[23rem] lg:shrink-0',
@@ -45,16 +62,8 @@ export function SoundPlate(props: { variant?: SoundElementVariant; compact?: boo
     >
       {SOUND_LETTERS.map((letter) => {
         const element = rows.find((row) => row.initial === letter)?.element;
-        return (
-          <li key={letter} className="border-r border-border py-3 last:border-r-0 lg:py-5">
-            <span className="block font-display text-4xl leading-none font-bold text-primary sm:text-5xl">
-              {letter}
-            </span>
-            <span className="mt-2 block text-xs text-muted-foreground">
-              {element === undefined ? '' : elementLabel(element)}
-            </span>
-          </li>
-        );
+        const name = element === undefined ? '' : elementNameIn(mode, element);
+        return <SoundCell key={letter} letter={letter} name={name} />;
       })}
     </ul>
   );

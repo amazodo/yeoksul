@@ -29,6 +29,9 @@ import {
   type Seun,
   type UtcInstant,
   type YearLuck,
+  readingText,
+  remedyText,
+  type InterpretationMode,
 } from '@yeoksul/engine';
 import {
   getSchoolProfile,
@@ -183,9 +186,9 @@ export function shownSeunYears(selected: number, range: { last: number }): numbe
   return selected < range.last ? [selected, selected + 1] : [selected];
 }
 
-/** 카드의 쉬운 문장과 보완 문장 (약점 카드는 보완 방향을 바로 뒤에, FR-INT-06. 같은 문장은 한 번만) */
-export function easyLines(cards: readonly RuleCard[]): string[] {
-  const lines = cards.flatMap((card) => [card.then.easy, card.then.remedy]);
+/** 카드의 풀이와 보완 문장 (약점 카드는 보완 방향을 바로 뒤에, FR-INT-06. 같은 문장은 한 번만) */
+export function cardLines(cards: readonly RuleCard[], mode: InterpretationMode): string[] {
+  const lines = cards.flatMap((card) => [readingText(card, mode), remedyText(card, mode)]);
   return [...new Set(lines.filter((line) => line !== undefined))];
 }
 
@@ -198,14 +201,19 @@ function pairOf({ stemRole, branchRole }: LuckInteraction, span: LuckPairSpan) {
   );
 }
 
-/** 대운 한 칸이나 세운 한 해의 쉬운 풀이: 결론 하나를 앞세우고, 원국과의 합과 충을 잇는다 (T18.3) */
-export function luckLines({ interaction, cards }: LuckReading, span: LuckPairSpan): string[] {
+/** 대운 한 칸이나 세운 한 해의 풀이: 결론 하나를 앞세우고, 원국과의 합과 충을 잇는다 (T18.3) */
+export function luckLines(
+  { interaction, cards }: LuckReading,
+  span: LuckPairSpan,
+  mode: InterpretationMode,
+): string[] {
   const pair = pairOf(interaction, span);
   const meetings = cards.filter((card) => !card.id.startsWith(ROLE_CARD_PREFIX));
-  const lines = easyLines(meetings);
+  const lines = cardLines(meetings, mode);
   if (pair === undefined) return lines;
   // 결론이 밝은데 조심할 만남이 이어지면 '다만'으로 이어 어긋나 보이지 않게 한다
   const calm = pair.front !== 'caution' && pair.back !== 'caution';
-  const turn = calm ? meetings.find((card) => card.then.caution === true)?.then.easy : undefined;
+  const caution = calm ? meetings.find((card) => card.then.caution === true) : undefined;
+  const turn = caution === undefined ? undefined : readingText(caution, mode);
   return [pair.text, ...lines.map((line) => (line === turn ? `다만 ${line}` : line))];
 }

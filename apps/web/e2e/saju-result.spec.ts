@@ -79,9 +79,8 @@ test('360px: 쉬운·전문가 모드 모두 원국표 가로 스크롤 없음 (
 }) => {
   await openResult(page);
   expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
-  const table = page.getByRole('table', { name: /사주 원국표/ });
-  await expect(table.getByRole('cell', { name: /庚\s*경\s*양 · 금\(金\)/ }).first()).toBeVisible();
-  await expect(page.getByText('3글자', { exact: true })).toBeVisible();
+  const easyTable = page.getByRole('table', { name: /내 여덟 글자/ });
+  await expect(easyTable.getByRole('cell', { name: /무쇠\s*쇠/ }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: '계산 과정' })).toHaveCount(0);
   expect(await horizontalOverflow(page)).toEqual({ page: 0, chartRight: expect.any(Number) });
   expect((await horizontalOverflow(page)).chartRight).toBeLessThanOrEqual(MOBILE.width);
@@ -95,6 +94,9 @@ test('360px: 쉬운·전문가 모드 모두 원국표 가로 스크롤 없음 (
   await expect(page.locator('[data-settings-differ]')).toHaveText(
     '계산 기준: 기본 프로파일 · 자시 정자시 · 진태양시 경도 보정',
   );
+  const table = page.getByRole('table', { name: /사주 원국표/ });
+  await expect(table.getByRole('cell', { name: /庚\s*경\s*양 · 금\(金\)/ }).first()).toBeVisible();
+  await expect(page.getByText('3글자', { exact: true })).toBeVisible();
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-expert-360');
 });
@@ -104,14 +106,14 @@ test('계산과 표시가 1초 안에 끝난다 (NFR-WEB-05)', async ({ page }) 
   await fillBirth(page);
   const started = Date.now();
   await page.getByRole('button', { name: '사주 보기' }).click();
-  await expect(page.getByRole('table', { name: /사주 원국표/ })).toBeVisible();
+  await expect(page.getByRole('table', { name: /내 여덟 글자/ })).toBeVisible();
   const shownMs = Date.now() - started;
   const calcMs = Number(await page.locator('[data-calc-ms]').getAttribute('data-calc-ms'));
   test
     .info()
     .annotations.push(
       { type: '계산 시간', description: `${String(calcMs)}ms` },
-      { type: '누르고 원국표가 보일 때까지', description: `${String(shownMs)}ms` },
+      { type: '누르고 여덟 글자가 보일 때까지', description: `${String(shownMs)}ms` },
     );
   expect(calcMs).toBeLessThan(RESULT_LIMIT_MS);
   expect(shownMs).toBeLessThan(RESULT_LIMIT_MS);
@@ -124,10 +126,9 @@ test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준�
   await expect(
     easy.getByText('오후 5시 27분이 지나 태어났다면 해·달의 글자가 달라져요.'),
   ).toBeVisible();
-  await expect(easy.getByRole('listitem').filter({ hasText: '갑진' })).toHaveCount(2);
+  await expect(easy.getByRole('listitem').filter({ hasText: '큰 나무·용' })).toHaveCount(2);
   await expect(easy).not.toContainText(/[\u4e00-\u9fff]/u);
   await expect(easy.getByText(/태어난 시각을 알게 되면/)).toBeVisible();
-  await expect(page.getByText(/시각을 몰라 시주는 판단하지 않고/)).toBeVisible();
   expect(await chartPillars(page)).toEqual(['??', '戊戌', '乙丑', '癸卯']);
 
   await switchMode(page, '전문가 모드');
@@ -148,20 +149,22 @@ test('입춘 날 시각 모름: 이유와 가능한 사주를 모두 보여 준�
   await screenshot(page, 'saju-boundary-expert-360');
 });
 
-test('원국 풀이 쉬운 모드: 구조 요약, 용어 풀이, 근거 표기 없음, 신살은 접힘 (T1.15, T17.1)', async ({
+test('쉬운 모드: 여덟 글자는 자연과 동물로, 다섯 기운과 타고난 별. 원국 풀이는 없다 (T20.1)', async ({
   page,
 }) => {
   await openResult(page);
-  const reading = page.getByRole('region', { name: '원국 풀이' });
-  await expect(reading.getByText(/^일간은 庚\(경\) — 양의 금\(金\)입니다/)).toBeVisible();
-  await expect(reading.getByText(/비겁 2 · 식상 1 · 재성 0 · 관성 2 · 인성 2/)).toBeVisible();
-  const pyeongwan = reading.getByRole('listitem').filter({ hasText: '월지 巳(정기 丙)' });
-  await expect(pyeongwan.getByText('편관(칠살)', { exact: true })).toBeVisible();
-  await expect(reading).not.toContainText(EVIDENCE);
+  const chart = page.getByRole('table', { name: /내 여덟 글자/ });
+  await expect(chart.locator('[data-pillar="day"]')).toHaveText(['나무쇠쇠', '용흙']);
+  await expect(chart.locator('[data-pillar="hour"]')).toHaveText(['봄비물', '양흙']);
+  const elements = page.locator('[data-elements]');
+  await expect(elements).toContainText('쇠가 3개로 가장 많고, 나무는 하나도 없어요.');
+  const stars = page.getByRole('region', { name: '타고난 별' });
+  expect(await stars.locator('[data-star]').count()).toBeGreaterThan(0);
+  await expect(stars).not.toContainText(EVIDENCE);
   await expect(page.locator('[data-detail]')).toHaveCount(0);
-  await expect(reading.getByRole('heading', { name: '12운성 (일간 기준)' })).toHaveCount(0);
-  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
-  await expect(sinsal.getByRole('heading', { name: '원국의 신살' })).toBeHidden();
+  for (const name of ['원국 풀이', '강약과 용신', /신살/]) {
+    await expect(page.getByRole('region', { name })).toHaveCount(0);
+  }
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await screenshot(page, 'saju-reading-easy-360');
 });
@@ -197,9 +200,9 @@ test('원국 풀이 전문가 모드: 십신·지장간·12운성 줄, 공망·�
 
 test('신살 2군: 전문가 모드에서만 전체 신살 (T2.3)', async ({ page }) => {
   await openResult(page);
-  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
-  await expect(sinsal.locator('[data-sinsal-group="2"]')).toHaveCount(0);
+  await expect(page.locator('[data-sinsal-group="2"]')).toHaveCount(0);
   await switchMode(page, '전문가 모드');
+  const sinsal = page.getByRole('region', { name: '참고 정보: 신살 3건' });
   await expect(sinsal.getByRole('heading', { name: '원국의 신살' })).toBeVisible();
   const group2 = sinsal.getByRole('heading', { name: '전체 신살 (2군) 11건' });
   await expect(group2).toBeVisible();
@@ -216,8 +219,11 @@ test('신살 2군: 전문가 모드에서만 전체 신살 (T2.3)', async ({ pag
   });
 });
 
-test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 (T2.4)', async ({ page }) => {
+test('오행 분포: 전문가 모드에서 천간·지지 ↔ 지장간 포함 전환, 본기 위주 (T2.4)', async ({
+  page,
+}) => {
   await openResult(page);
+  await switchMode(page, '전문가 모드');
   const figure = page.locator('figure[data-element-view]');
   const toggle = figure.getByRole('group', { name: '오행 분포 보기' });
   await expect(figure).toHaveAttribute('data-element-view', 'surface');
@@ -231,7 +237,6 @@ test('오행 분포: 천간·지지 ↔ 지장간 포함 전환, 본기 위주 (
   await expect(
     figure.getByRole('listitem', { name: '목(木) 천간·지지 0글자, 지장간 여기·중기 2개' }),
   ).toBeVisible();
-  await switchMode(page, '전문가 모드');
   await expect(figure).not.toContainText(EVIDENCE);
   const overflow = await horizontalOverflow(page);
   expect(overflow.page).toBeLessThanOrEqual(0);
@@ -266,8 +271,9 @@ test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하�
   // 서울 종로 15:20 → 진태양시 14:47: 未시(癸未). 진태양시를 끄면 申시(甲申)
   const entry = { ...SAMPLE_ENTRY, time: '15:20' };
   await openResult(page, entry);
+  // 기본 설정이면 쉬운 모드에는 아무 말도 없다 (T20.1)
   const applied = page.locator('[data-settings-differ]');
-  await expect(applied).toHaveText('계산 기준: 기본 프로파일');
+  await expect(applied).toHaveCount(0);
   await expect(page.getByRole('region', { name: '계산 설정' })).toHaveCount(0);
   await expect.poll(() => chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
   await switchMode(page, '전문가 모드');
@@ -291,7 +297,7 @@ test('전문가 설정: 쉬운 모드는 숨기고, 바꾸면 다시 계산하�
   await switchMode(page, '쉬운 모드');
   await openResult(page, entry);
   await expect(applied).toHaveText(
-    '계산 기준: 사령파 (연해자평 계열)· 기본 설정과 다름 (전문가 모드에서 바꿀 수 있습니다)',
+    '사주를 보는 법을 기본과 다르게 골라 두었어요. 전문가 모드에서 바꿀 수 있어요.',
   );
   await switchMode(page, '전문가 모드');
   await panel.getByRole('button', { name: '기본값으로' }).click();
@@ -343,17 +349,16 @@ async function widestTableRight(page: Page) {
   );
 }
 
-test('강약·용신 쉬운 모드: 내 힘과 도움이 되는·조심할·계절의 기운, 용어·근거·표는 없음 (T17.1)', async ({
+test('나에게 맞는 기운 (쉬운 모드): 내 힘과 도움이 되는·조심할 기운, 용어·근거·표는 없음 (T17.1, T20.1)', async ({
   page,
 }) => {
   await openResult(page);
-  const section = page.getByRole('region', { name: '강약과 용신' });
+  const section = page.getByRole('region', { name: '나에게 맞는 기운' });
   await expect(section.locator('[data-guide]')).toContainText('내 힘이 센지 약한지');
   await expect(section.locator('[data-yongsin-row]')).toHaveText([
     /^내 힘강한 편/,
-    /^도움이 되는 기운화\(火\), 목\(木\)/,
-    /^조심할 기운수\(水\), 금\(金\)/,
-    /^계절에 맞는 기운수\(水\)/,
+    /^도움이 되는 기운불, 나무/,
+    /^조심할 기운물, 쇠/,
   ]);
   await expect(section).toContainText('해 볼 일');
   await expect(section).not.toContainText(/신강|억부|조후|희신|기신|돕는 힘/);
@@ -408,14 +413,15 @@ test('경계·판단 보류: 쉬운 모드는 정하기 어렵다고만, 전문�
 }) => {
   await openResult(page, BOUNDARY_HELD);
   expect(await chartPillars(page)).toEqual(['戊午', '癸酉', '丁丑', '甲子']);
-  const section = page.getByRole('region', { name: '강약과 용신' });
-  await expect(section.locator('[data-yongsin-row="good"]')).toContainText('금(金) (참고)');
-  await expect(section.locator('[data-yongsin-row="care"]')).toHaveCount(0);
-  await expect(section.locator('[data-yongsin-status]')).toHaveCount(0);
+  const easy = page.getByRole('region', { name: '나에게 맞는 기운' });
+  await expect(easy.locator('[data-yongsin-row="good"]')).toContainText('쇠 (참고)');
+  await expect(easy.locator('[data-yongsin-row="care"]')).toHaveCount(0);
+  await expect(easy.locator('[data-yongsin-status]')).toHaveCount(0);
   // 운의 흐름: 억부를 보류했으니 운의 역할도 보류라고 한 번 알린다 (T4.9)
   const luck = page.getByRole('region', { name: '운의 흐름' });
   await expect(luck.locator('[data-luck-role-held]')).toBeVisible();
   await switchMode(page, '전문가 모드');
+  const section = page.getByRole('region', { name: '강약과 용신' });
   await expect(section.locator('[data-yongsin-status]')).toHaveText([
     '경계',
     '판단 보류',
@@ -437,34 +443,26 @@ test('경계·판단 보류: 쉬운 모드는 정하기 어렵다고만, 전문�
 /** 운 화면은 '지금'에 따라 지금 대운·올해 세운이 바뀌므로 시계를 고정한다 */
 const LUCK_NOW = new Date('2026-12-25T12:00:00+09:00');
 
-test('운의 흐름 쉬운 모드: 칸마다 보는 법, 10칸 대운표, 지금 대운, 올해·내년 세운, 연도 고르기 (T4.8, T17.1)', async ({
+test('운의 흐름 쉬운 모드: 10년마다의 하늘 열 칸, 지금의 10년, 올해·내년의 하늘, 연도 고르기 (T4.8, T20.1)', async ({
   page,
 }) => {
   await page.clock.setFixedTime(LUCK_NOW);
   await openResult(page);
   const section = page.getByRole('region', { name: '운의 흐름' });
-  await expect(section.locator('[data-guide]')).toHaveText([
-    /^시간이 지나며 나에게 들어오는 기운/,
-    /^10년마다 바뀌는 큰 흐름/,
-    /^해마다 바뀌는 운/,
-    /^지금 지나고 있는 달과 오늘/,
-  ]);
+  await expect(section.locator('[data-guide]').first()).toContainText('그 안의 날씨예요');
   await expect(section.locator('[data-daeun-summary]')).toHaveCount(0);
-  const grid = section.getByRole('list', { name: '대운표' });
+  const grid = section.getByRole('list', { name: '10년 운' });
   await expect(grid.getByRole('listitem')).toHaveCount(10);
-  await expect(grid.locator('[aria-current="true"]')).toContainText('丁丑');
+  await expect(grid.locator('[aria-current="true"]')).toContainText('33세~맑고 잔잔지금');
   await expect(section.locator('article[data-seun-year]')).toHaveCount(2);
-  await expect(section.locator('article[data-seun-year="2026"]')).toContainText('丙午');
-  await expect(section.locator('article[data-seun-year="2027"]')).toContainText('丁未');
+  await expect(section.locator('article[data-seun-year="2026"]')).toContainText('맑음');
+  await expect(section.locator('article[data-seun-year="2027"]')).toContainText('맑고 잔잔');
   // 쉬운 모드는 계산 방식·관계 줄·월운을 숨긴다
   await expect(section.getByRole('list', { name: '대운 계산 방식' })).toHaveCount(0);
   await expect(section.getByRole('list', { name: '운과 원국의 관계' })).toHaveCount(0);
   await expect(section.getByText(/월운 보기$/)).toHaveCount(0);
   await section.getByLabel('보고 싶은 해').selectOption('2030');
-  await expect(section.locator('article[data-seun-year]')).toHaveText([
-    /2030년 庚戌/,
-    /2031년 辛亥/,
-  ]);
+  await expect(section.locator('article[data-seun-year]')).toHaveText([/^2030년/, /^2031년/]);
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);
   await section.screenshot({
     path: 'test-results/saju-luck-easy-360-section.png',
@@ -610,7 +608,7 @@ async function refineDisabled(page: Page) {
   );
 }
 
-test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제, 12월에는 다음 해의 운, 낱말 풀이는 접혀 있고 근거 표기는 없음, 360px 넘침 없음 (T5.8, T17.1)', async ({
+test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제, 12월에는 다음 해의 운, 낱말 풀이와 근거 표기는 없음, 360px 넘침 없음 (T5.8, T17.1)', async ({
   page,
 }) => {
   await page.clock.setFixedTime(LUCK_NOW);
@@ -629,12 +627,9 @@ test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제
     '올해 운 (2026년)',
     '2027년 운',
   ]);
-  const first = section.locator('article[data-topic]').first();
-  // 문단에 나온 낱말의 풀이는 접어 두고, 펼치면 용어집 풀이가 보인다 (T8.5 RV-027)
-  const terms = first.locator('details[data-terms]');
-  await expect(terms).not.toHaveAttribute('open');
-  await first.getByText(/^낱말 풀이/).click();
-  await expect(terms.locator('[data-term="ilgan"]')).toBeVisible();
+  // 어려운 낱말이 없으니 낱말 풀이도 없고, 보는 법이 여럿이라는 말은 끝에 한 번만 한다 (T20.1)
+  await expect(section.locator('details')).toHaveCount(0);
+  await expect(section.locator('[data-school-note]')).toHaveCount(1);
   await expect(section).not.toContainText(EVIDENCE);
   // 재물·관계·건강 관리·올해 운에는 어느 사주에나 기본 풀이와 해 볼 일이 있어 빈 주제가 없다 (T17.5)
   await expect(section.locator('article[data-empty]')).toHaveCount(0);
@@ -650,7 +645,7 @@ test('주제별 풀이 쉬운 모드: 오늘·이번 달의 운과 여섯 주제
   });
 });
 
-test('주제별 풀이 전문가 모드: 쉬운 모드와 같은 풀이이고 근거 표기는 없으며, 면책 문구가 두 모드 모두 하단에 있다 (PRD 7.4, T17.1)', async ({
+test('주제별 풀이 전문가 모드: 같은 주제를 역학 낱말로 풀고 근거 표기는 없으며, 면책 문구가 두 모드 모두 하단에 있다 (PRD 7.4, T17.1, T20.1)', async ({
   page,
 }) => {
   await refineDisabled(page);
@@ -658,9 +653,12 @@ test('주제별 풀이 전문가 모드: 쉬운 모드와 같은 풀이이고 �
   const footer = page.getByRole('contentinfo');
   await expect(footer).toContainText('과학적으로 검증된 예측이 아닙니다');
   const section = page.getByRole('region', { name: '주제별 풀이' });
-  const easyTexts = await section.locator('article > p').allInnerTexts();
+  const personality = section.locator('article[data-topic="personality"]');
+  await expect(personality).toContainText('쇠의 기운을 타고났어요');
+  const topics = await section.locator('article').count();
   await switchMode(page, '전문가 모드');
-  await expect(section.locator('article > p')).toHaveText(easyTexts);
+  await expect(section.locator('article')).toHaveCount(topics);
+  await expect(personality).toContainText('태어난 날의 글자(일간)가 금(金)이에요');
   await expect(section).not.toContainText(EVIDENCE);
   await expect(footer).toContainText('전문가와 상담하세요');
   expect((await horizontalOverflow(page)).page).toBeLessThanOrEqual(0);

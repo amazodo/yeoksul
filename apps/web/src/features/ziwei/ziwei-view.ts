@@ -11,7 +11,6 @@ import {
   ziweiChartOf,
   ziweiLightOf,
   type CalculationResult,
-  type InterpretationMode,
   type PlacedPalace,
   type PlacedStar,
   type ZiweiBureau,
@@ -28,6 +27,9 @@ import {
   type ZiweiTransform,
 } from '@yeoksul/knowledge';
 import { getZiweiRows, listZiweiCards } from '@yeoksul/knowledge/ziwei';
+
+import { textModeOf } from '@/lib/feature-flags';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 명반의 표 */
 export const ZIWEI_TABLES: ZiweiTables = {
@@ -103,16 +105,17 @@ export function ziweiChartFrom(result: CalculationResult): ZiweiChart | null {
   return birth === null ? null : ziweiChartOf(birth, ZIWEI_TABLES);
 }
 
-/** '갑자년 음력 윤2월 15일 자시' */
-export function ziweiBirthLabel({ birth }: ZiweiChart): string {
+/** '갑자년 음력 윤2월 15일 자시'. 쉬운 모드는 '음력 윤2월 15일' */
+export function ziweiBirthLabel({ birth }: ZiweiChart, mode: ViewMode): string {
   const { lunar, yearStem, yearBranch, hourBranch } = birth;
   const month = `${lunar.isLeapMonth ? '윤' : ''}${String(lunar.month)}월`;
+  if (mode === 'easy') return `음력 ${month} ${String(lunar.day)}일`;
   const year = `${ganjiReading(yearStem)}${ganjiReading(yearBranch)}년`;
   return `${year} 음력 ${month} ${String(lunar.day)}일 ${ganjiReading(hourBranch)}시`;
 }
 
 /** 오행국 이름. 전문가 모드는 납음까지 */
-export function bureauLabel(bureau: ZiweiBureau, mode: InterpretationMode): string {
+export function bureauLabel(bureau: ZiweiBureau, mode: ViewMode): string {
   const label = BUREAU_LABELS[bureau.element];
   return mode === 'expert' ? `${label} (${bureau.nayin.hanja})` : label;
 }
@@ -120,24 +123,48 @@ export function bureauLabel(bureau: ZiweiBureau, mode: InterpretationMode): stri
 /** 이름표: 전문가 모드는 한자를 붙인다 */
 export function namedLabel(
   item: { readonly korean: string; readonly hanja: string },
-  mode: InterpretationMode,
+  mode: ViewMode,
 ): string {
   return mode === 'expert' ? `${item.korean}(${item.hanja})` : item.korean;
 }
 
+/** 별을 부르는 말: 쉬운 모드는 '결단의 별', 전문가 모드는 '무곡' (T20.2) */
+export function starLabelOf(
+  star: { readonly korean: string; readonly plain: string },
+  mode: ViewMode,
+): string {
+  return mode === 'expert' ? star.korean : `${star.plain}의 별`;
+}
+
+/** 자리를 부르는 말: 쉬운 모드는 '재물', 전문가 모드는 '재백궁' (T20.2) */
+export function palaceLabelOf(
+  palace: { readonly korean: string; readonly theme: string },
+  mode: ViewMode,
+): string {
+  return mode === 'expert' ? palace.korean : palace.theme;
+}
+
+/** 태어난 해가 다르게 세어질 때와 윤달의 안내 */
+const BIRTH_NOTES: Readonly<Record<ViewMode, { readonly year: string; readonly leap: string }>> = {
+  easy: {
+    year: '사주는 2월 초에, 자미두수는 음력 설에 해가 바뀌는 것으로 봐서 태어난 해가 서로 달라요.',
+    leap: '윤달에 태어나서 나를 보는 자리는 옛 책의 말대로 다음 달로 셌어요. 보는 곳마다 세는 법이 달라 결과가 다를 수 있어요.',
+  },
+  expert: {
+    year: '사주는 입춘에, 자미두수는 음력 설에 해가 바뀌는 것으로 봐서 태어난 해가 서로 달라요.',
+    leap: '윤달에 태어나서 명궁과 신궁은 옛 책의 말대로 다음 달로 셌어요. 좌보와 우필은 책에 말이 없어 태어난 달로 셌어요.',
+  },
+};
+
 /** 해를 나누는 기준과 윤달, 경계 출생 때문에 알려야 할 것들 (FR-ZW-02) */
-export function ziweiBirthNotes(result: CalculationResult, { birth }: ZiweiChart): string[] {
+export function ziweiBirthNotes(
+  result: CalculationResult,
+  { birth }: ZiweiChart,
+  mode: ViewMode,
+): string[] {
   const notes: string[] = [];
-  if (result.pillars.year.stem !== birth.yearStem) {
-    notes.push(
-      '사주는 입춘에, 자미두수는 음력 설에 해가 바뀌는 것으로 봐서 태어난 해가 서로 달라요.',
-    );
-  }
-  if (birth.lunar.isLeapMonth) {
-    notes.push(
-      '윤달에 태어나서 명궁과 신궁은 옛 책의 말대로 다음 달로 셌어요. 좌보와 우필은 책에 말이 없어 태어난 달로 셌어요.',
-    );
-  }
+  if (result.pillars.year.stem !== birth.yearStem) notes.push(BIRTH_NOTES[mode].year);
+  if (birth.lunar.isLeapMonth) notes.push(BIRTH_NOTES[mode].leap);
   const affected = new Set(result.boundaries.flatMap((item) => [...item.affects]));
   if (affected.has('hour') || affected.has('day')) {
     notes.push('시간 경계 가까이에 태어나서, 시가 달라지면 별자리가 모두 달라질 수 있어요.');
@@ -150,12 +177,17 @@ export function majorStarsOf(palace: PlacedPalace): PlacedStar[] {
   return palace.stars.filter(({ star }) => star.kind === 'major');
 }
 
+/** 별 하나의 풀이. 쉬운 모드의 제목은 '결단의 별'이고, 별의 이름은 따로 작게 적는다 */
+export interface StarReading extends ZiweiPoint {
+  readonly name: string | null;
+}
+
 /** 명궁 풀이 */
 export interface LifeReading {
-  readonly majors: readonly ZiweiPoint[];
+  readonly majors: readonly StarReading[];
   /** 명궁에 주성이 없을 때의 안내와 맞은편 자리의 별 이름 */
   readonly empty: { readonly point: ZiweiPoint; readonly opposite: string } | null;
-  readonly helpers: readonly ZiweiPoint[];
+  readonly helpers: readonly StarReading[];
 }
 
 /** 큰 별이 밝거나 그늘진 자리에 놓였을 때의 말 (T14.6) */
@@ -167,9 +199,13 @@ function lightTextOf(star: ZiweiStar, branch: Branch): string | undefined {
 }
 
 /** 명궁의 별 풀이 (FR-ZW-04) */
-export function lifeReadingOf(chart: ZiweiChart, mode: InterpretationMode): LifeReading {
+export function lifeReadingOf(chart: ZiweiChart, mode: ViewMode): LifeReading {
   const life = palaceOf(chart, 'ming');
-  const read = ({ star }: PlacedStar) => readZiweiStar(CARDS, star.id, mode);
+  const read = ({ star }: PlacedStar): StarReading => {
+    const point = readZiweiStar(CARDS, star.id, textModeOf(mode));
+    if (mode === 'expert') return { ...point, name: null };
+    return { ...point, title: starLabelOf(star, mode), name: star.korean };
+  };
   const majors = majorStarsOf(life).map((item) => {
     const point = read(item);
     const light = lightTextOf(item.star.id, life.branch);
@@ -182,8 +218,8 @@ export function lifeReadingOf(chart: ZiweiChart, mode: InterpretationMode): Life
       majors.length > 0
         ? null
         : {
-            point: readZiweiNote(CARDS, 'empty', mode),
-            opposite: opposite.map(({ star }) => namedLabel(star, mode)).join(', '),
+            point: readZiweiNote(CARDS, 'empty', textModeOf(mode)),
+            opposite: opposite.map(({ star }) => starLabelOf(star, mode)).join(', '),
           },
     helpers: life.stars.filter(({ star }) => star.kind === 'minor').map(read),
   };
@@ -197,16 +233,13 @@ export interface TransformReading {
 }
 
 /** 네 가지 변화가 어느 별과 자리에 있는지 (FR-ZW-05) */
-export function transformReadingsOf(
-  chart: ZiweiChart,
-  mode: InterpretationMode,
-): TransformReading[] {
+export function transformReadingsOf(chart: ZiweiChart, mode: ViewMode): TransformReading[] {
   return ZIWEI_TRANSFORMS.flatMap((transform) =>
     chart.palaces.flatMap(({ palace, stars }) =>
       stars
         .filter((item) => item.transform === transform)
         .map(({ star }) => ({
-          point: readZiweiTransform(CARDS, transform, mode),
+          point: readZiweiTransform(CARDS, transform, textModeOf(mode)),
           place: `${namedLabel(star, mode)} · ${palace.korean}(${palace.theme})`,
         })),
     ),
@@ -214,10 +247,10 @@ export function transformReadingsOf(
 }
 
 /** 신궁의 자리와 뜻 */
-export function bodyReadingOf(chart: ZiweiChart, mode: InterpretationMode) {
+export function bodyReadingOf(chart: ZiweiChart, mode: ViewMode) {
   const found = chart.palaces.find((item) => item.isBody);
   if (found === undefined) throw new Error('신궁이 없습니다');
-  return { palace: found.palace, point: readZiweiNote(CARDS, 'body', mode) };
+  return { palace: found.palace, point: readZiweiNote(CARDS, 'body', textModeOf(mode)) };
 }
 
 /** 명궁이 아닌 열한 자리 */
@@ -225,8 +258,9 @@ export function otherPalacesOf(chart: ZiweiChart): PlacedPalace[] {
   return chart.palaces.filter(({ palace }) => palace.id !== 'ming');
 }
 
-/** 한 자리의 별과 핵심 말: '무곡 — 굳센 결단과 재물' */
-export function palaceKeywordsOf(palace: PlacedPalace, mode: InterpretationMode): string[] {
+/** 한 자리의 별과 핵심 말: '무곡 — 굳센 결단과 재물'. 쉬운 모드는 핵심 말만 한 줄로 잇는다 */
+export function palaceKeywordsOf(palace: PlacedPalace, mode: ViewMode): string[] {
+  if (mode === 'easy') return [palace.stars.map(({ star }) => star.keyword).join(', ')];
   return palace.stars.map(({ star }) => `${namedLabel(star, mode)} — ${star.keyword}`);
 }
 

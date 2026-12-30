@@ -75,11 +75,16 @@ async function fillDateAndTime(
 
 /** 원국표의 기둥을 시·일·월·연 순서로 읽는다 (모르는 칸은 '?'). 전문가 덧붙임 줄은 건너뛴다 */
 export async function chartPillars(page: Page): Promise<string[]> {
-  const table = page.getByRole('table', { name: /사주 원국표/ });
-  const rows = table.locator('tbody tr:not([data-detail])');
-  const read = (row: number) => rows.nth(row).locator('td > span:first-child').allTextContents();
-  const [stems, branches] = await Promise.all([read(0), read(1)]);
-  return stems.map((stem, index) => `${stem}${branches[index] ?? ''}`);
+  const table = page.locator('table[data-chart]').first();
+  return Promise.all(
+    ['hour', 'day', 'month', 'year'].map(async (pillar) => {
+      const cells = table.locator(`[data-pillar="${pillar}"][data-char]`);
+      const chars = await cells.evaluateAll((items) =>
+        items.map((item) => item.getAttribute('data-char') ?? ''),
+      );
+      return chars.join('');
+    }),
+  );
 }
 
 /** JSON 값의 모든 키 */
@@ -141,7 +146,7 @@ export async function openGunghap(
   await openPartnerForm(page);
   await fillBirth(page, partner);
   await page.getByRole('button', { name: '두 사주 견주기' }).click();
-  await expect(page.getByRole('heading', { name: '두 사람의 원국표' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /두 사람의 (여덟 글자|원국표)/ })).toBeVisible();
 }
 
 /** 내 결과 → 이름 풀이 화면으로 가서 이름을 읽는다 (T11.4) */

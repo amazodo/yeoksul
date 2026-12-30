@@ -51,15 +51,15 @@ describe('사주의 한 해와 달력의 한 해', () => {
     const december = yearsAt(korea(2026, 12, 29), 2026);
     expect(yearNoteOf(2026, december)).toBeNull();
     expect(yearNoteOf(2027, december)).toBe(
-      '사주의 한 해는 입춘에 바뀌어서, 2월 4일부터 들어오는 운이에요. 2026년에 이어 불의 기운이 드는 해라 닮은 점이 많아요.',
+      '사주의 한 해는 설이 아니라 2월에 바뀌어서, 2월 4일부터 들어오는 운이에요. 2026년에 이어 불의 기운이 드는 해라 닮은 점이 많아요.',
     );
     // 2028년(戊申)은 흙의 기운이라 2027년(丁未)과 닮았다고 하지 않는다
     expect(yearNoteOf(2028, yearsAt(korea(2027, 12, 29), 2027))).toBe(
-      '사주의 한 해는 입춘에 바뀌어서, 2월 4일부터 들어오는 운이에요.',
+      '사주의 한 해는 설이 아니라 2월에 바뀌어서, 2월 4일부터 들어오는 운이에요.',
     );
     const january = yearsAt(korea(2027, 1, 10), 2026);
     expect(yearNoteOf(2026, january)).toBe(
-      '사주의 한 해는 입춘에 바뀌어서, 2월 4일 전까지는 아직 2026년의 운이에요.',
+      '사주의 한 해는 설이 아니라 2월에 바뀌어서, 2월 4일 전까지는 아직 2026년의 운이에요.',
     );
     expect(yearNoteOf(2027, january)).toContain('2월 4일부터');
     expect(yearNoteOf(2030, january)).toBeNull();

@@ -34,7 +34,11 @@ function cardOf(partner: BirthInput = PARTNER, birth = NO_BIRTH): GunghapCard {
     return outcome.result;
   });
   if (mine === undefined || other === undefined) throw new Error('계산 결과가 없습니다');
-  return gunghapCardOf({ mine: MINE, partner }, { mine, partner: other }, birth);
+  return gunghapCardOf(
+    { mine: MINE, partner },
+    { mine, partner: other },
+    { birth, mode: 'expert' },
+  );
 }
 
 /** 그린 글과 높이. 줄이 나뉘어도 견줄 수 있게 띄어쓰기를 뺀 글도 준다 */

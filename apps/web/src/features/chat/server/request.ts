@@ -3,6 +3,7 @@
  * 맥락은 결과 화면이 만든 글(chatContextOf)이어야 한다: 엔진 요약 줄은 정해진 꼴, 주제 문장은 실제 카드 문장,
  * 앞 답은 답 검사를 다시 통과해야 한다. 아무 글이나 맥락에 실어 이 경로를 AI 창구로 쓰지 못하게 한다 (남용 방지).
  */
+import { readingText } from '@yeoksul/engine';
 import type { RuleCard } from '@yeoksul/knowledge';
 import { z } from 'zod';
 
@@ -90,11 +91,11 @@ function isEngineFact(fact: ChatFact): boolean {
   return lead !== undefined && fact.text.startsWith(lead) && SUMMARY_PATTERN.test(fact.text);
 }
 
-/** 두 용신의 관계 줄이 그 카드의 쉬운 문장인지 */
+/** 두 용신의 관계 줄이 그 카드의 자세한 문장인지 (맥락은 역학 낱말로 적는다) */
 function isRelationFact(fact: ChatFact, cards: readonly RuleCard[]): boolean {
   if (!fact.id.startsWith(RELATION_CARD_PREFIX)) return false;
   const card = cards.find((item) => item.id === fact.id);
-  return card?.then.easy === fact.text;
+  return card !== undefined && readingText(card, 'detail') === fact.text;
 }
 
 /** 맥락 줄: 원국·구조·강약은 꼭 있고, ID는 한 번씩, 줄마다 정해진 꼴 */

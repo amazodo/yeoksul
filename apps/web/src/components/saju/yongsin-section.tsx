@@ -1,7 +1,7 @@
 import type { CalculationResult, ChartAnalysis } from '@yeoksul/engine';
 
 import { ScreenSection } from '@/components/layout/screen-section';
-import { SECTION_GUIDES } from '@/features/saju/section-guides';
+import { EASY_SECTION_GUIDES, SECTION_GUIDES } from '@/features/saju/section-guides';
 import { plainYongsinOf } from '@/features/saju/yongsin-plain';
 import { easySummary, yongsinReportOf, type YongsinReport } from '@/features/saju/yongsin-view';
 import type { ViewMode } from '@/stores/view-mode-store';
@@ -64,35 +64,36 @@ function YongsinDetail({ report }: { report: YongsinReport }) {
   );
 }
 
+/** 강약과 용신 칸의 속성 */
+interface YongsinSectionProps {
+  readonly result: CalculationResult;
+  readonly analysis: ChartAnalysis;
+  readonly mode: ViewMode;
+  /** 남반구 출생이면 조후 안내를 붙인다 */
+  readonly southern?: boolean;
+}
+
 /**
  * 강약과 용신 (T3.9, T17.1): 쉬운 말로 내 힘과 도움이 되는 기운을 보이고,
  * 전문가 모드는 득령·득지·득세 기여, 억부 역할, 조후, 관계 설명, 격국, 프로파일 비교를 더한다.
+ * 쉬운 모드는 칸 이름도 '나에게 맞는 기운'으로 부른다 (T20.1)
  */
-export function YongsinSection({
-  result,
-  analysis,
-  mode,
-  southern = false,
-}: {
-  result: CalculationResult;
-  analysis: ChartAnalysis;
-  mode: ViewMode;
-  /** 남반구 출생이면 조후 안내를 붙인다 */
-  southern?: boolean;
-}) {
+export function YongsinSection({ result, analysis, mode, southern = false }: YongsinSectionProps) {
   const report = yongsinReportOf(result, analysis);
+  const easy = mode === 'easy';
+  const guides = easy ? EASY_SECTION_GUIDES : SECTION_GUIDES;
   return (
     <ScreenSection
       titleId="yongsin-title"
-      title="강약과 용신"
-      note={<SectionGuide>{SECTION_GUIDES.yongsin}</SectionGuide>}
+      title={easy ? '나에게 맞는 기운' : '강약과 용신'}
+      note={<SectionGuide>{guides.yongsin}</SectionGuide>}
       wide
     >
       <div className="space-y-5">
-        <YongsinPlain plain={plainYongsinOf(report, southern)} />
-        {mode === 'expert' && <YongsinDetail report={report} />}
+        <YongsinPlain plain={plainYongsinOf(report, { southern, easy })} />
+        {!easy && <YongsinDetail report={report} />}
         <EvidenceOnly>
-          {mode === 'easy' && <EvidenceList report={report} />}
+          {easy && <EvidenceList report={report} />}
           <AdvisoryNote />
         </EvidenceOnly>
       </div>

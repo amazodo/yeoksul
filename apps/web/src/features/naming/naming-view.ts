@@ -14,11 +14,12 @@ import {
   type NameOwner,
   type NameSound,
   type SoundRelation,
+  type InterpretationMode,
 } from '@yeoksul/engine';
 import type { FiveElement, InitialSound, SoundElementVariant } from '@yeoksul/knowledge';
 
 import { eokbuOf } from '@/features/saju/eokbu';
-import { elementLabel } from '@/features/saju/labels';
+import { elementNameIn } from '@/features/saju/labels';
 
 import type { NameEntry } from './schema';
 
@@ -73,6 +74,12 @@ export function nameOwnerOf(result: CalculationResult): NameOwner {
   };
 }
 
+/** 첫소리를 보여 주는 법: 오행을 정하는 방식과 화면 모드 */
+interface SuggestionView {
+  readonly method: SoundElementVariant;
+  readonly mode: InterpretationMode;
+}
+
 /** 어느 오행의 첫소리와 글자 예 */
 export interface ElementSounds {
   readonly element: FiveElement;
@@ -81,12 +88,12 @@ export interface ElementSounds {
 }
 
 /** 어느 오행의 첫소리와 글자 예 (예가 없는 첫소리는 뺀다) */
-function elementSoundsOf(element: FiveElement, method: SoundElementVariant): ElementSounds {
+function elementSoundsOf(element: FiveElement, { method, mode }: SuggestionView): ElementSounds {
   const sounds = initialsOfElement(element, method).flatMap((initial) => {
     const examples = LETTER_EXAMPLES[initial];
     return examples === undefined ? [] : [{ initial, examples }];
   });
-  return { element, label: elementLabel(element), sounds };
+  return { element, label: elementNameIn(mode, element), sounds };
 }
 
 /** 어울리는 첫소리 */
@@ -111,9 +118,9 @@ function orderStep({ label, sounds }: ElementSounds): string {
 }
 
 /** 필요한 기운을 정한 사주의 소리 차례 */
-function ordersOf(surname: NameSound, needed: FiveElement, method: SoundElementVariant): string[] {
+function ordersOf(surname: NameSound, needed: FiveElement, view: SuggestionView): string[] {
   return soundOrdersFor(surname.element, needed).map((order) =>
-    order.map((element) => orderStep(elementSoundsOf(element, method))).join(' → '),
+    order.map((element) => orderStep(elementSoundsOf(element, view))).join(' → '),
   );
 }
 
@@ -121,8 +128,9 @@ function ordersOf(surname: NameSound, needed: FiveElement, method: SoundElementV
 export function suggestionOf(
   { surname }: NameEntry,
   owner: NameOwner | null,
-  method: SoundElementVariant,
+  view: SuggestionView,
 ): SoundSuggestion | null {
+  const { method, mode } = view;
   const last = nameSoundsOf(surname, method)?.at(-1);
   const comparison = compareName(surname, owner, method);
   if (last === undefined || comparison === null) return null;
@@ -130,10 +138,10 @@ export function suggestionOf(
   const elements = needed === null ? harmoniousElements(last.element) : [needed];
   return {
     hasOwner: owner !== null,
-    needed: needed === null ? null : elementLabel(needed),
+    needed: needed === null ? null : elementNameIn(mode, needed),
     provisional,
-    surname: `${last.syllable}(${last.initial}) ${elementLabel(last.element)}`,
-    elements: elements.map((element) => elementSoundsOf(element, method)),
-    orders: needed === null ? [] : ordersOf(last, needed, method),
+    surname: `${last.syllable}(${last.initial}) ${elementNameIn(mode, last.element)}`,
+    elements: elements.map((element) => elementSoundsOf(element, view)),
+    orders: needed === null ? [] : ordersOf(last, needed, view),
   };
 }

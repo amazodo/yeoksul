@@ -41,7 +41,7 @@ function draw(input: BirthInput, includeBirth: boolean) {
   const canvas = new RecordingCanvas();
   const height = drawShareCard(
     canvas,
-    shareCardOf(input, result, analysis, { includeBirth, lines: LINES }),
+    shareCardOf(input, result, analysis, { includeBirth, lines: LINES, mode: 'expert' }),
     TEST_THEME,
   );
   return { canvas, height, all: canvas.texts.map((item) => item.text).join('\n') };

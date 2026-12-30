@@ -31,8 +31,8 @@ function widthOf(value: number, total: number): string {
   return `${String(total === 0 ? 0 : (value / total) * PERCENT)}%`;
 }
 
-/** 오행 하나의 막대: 진한 몫 + 옅은 몫(지장간 여기·중기) */
-function ElementBarRow({ bar, total }: { bar: ElementBar; total: number }) {
+/** 오행 하나의 막대: 진한 몫 + 옅은 몫(지장간 여기·중기). 쉬운 모드의 다섯 기운도 같이 쓴다 (T20.1) */
+export function ElementBarRow({ bar, total }: { bar: ElementBar; total: number }) {
   return (
     <li
       className="grid grid-cols-[4rem_1fr_3.5rem] items-center gap-2 text-sm md:text-base"

@@ -52,7 +52,7 @@ describe('한눈에 보기', () => {
     ]);
     const [self, , today] = rows;
     expect(self).toMatchObject({
-      note: '태어난 날의 글자 경(庚)',
+      note: '타고난 모습',
       headline: '무쇠처럼 맺고 끊음이 또렷한 사람',
     });
     expect(today?.note).toBe('12월 29일 화요일');

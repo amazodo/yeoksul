@@ -148,7 +148,7 @@ export function NameResult(props: NameResultProps) {
   const { state, people, method, onChange } = props;
   const mode = useViewModeStore((store) => store.mode);
   const report = nameReportOf(state.entry, state.choice, people, method);
-  const suggestion = suggestionOf(state.entry, people.owner, method);
+  const suggestion = suggestionOf(state.entry, people.owner, { method, mode });
   return (
     <div className="space-y-9 md:space-y-14" data-name-result>
       <NameTop {...props} />

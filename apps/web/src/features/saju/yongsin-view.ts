@@ -22,6 +22,7 @@ import {
   type ProfileComparisonAspect,
   type ProfileJudgment,
   type StrengthAnalysis,
+  readingText,
 } from '@yeoksul/engine';
 import {
   getSchoolProfile,
@@ -267,11 +268,12 @@ export function johuStemsLabel(johu: JohuYongsin, which: 'primary' | 'auxiliary'
   return johu[which].map((item) => `${item.stem} ${elementLabel(item.element)}`).join('·');
 }
 
-/** 쉬운 모드 요약 한 단락 (문장 배열, 웹폰트에 없는 간체자는 정자로) */
+/** 역학 낱말로 적은 요약 한 단락. 전문가 모드와 내려받는 글에 쓴다 (문장 배열, 웹폰트에 없는 간체자는 정자로) */
 export function easySummary(report: YongsinReport): string[] {
   const { strength, yongsin } = report.judgment;
   const johu = `태어난 달의 차고 더움으로 보는 조후 용신은 ${johuStemsLabel(yongsin.johu, 'primary')}입니다.`;
-  const relation = report.relationCard?.then.easy;
+  const { relationCard } = report;
+  const relation = relationCard === undefined ? undefined : readingText(relationCard, 'detail');
   return [
     strengthSentence(strength),
     eokbuSentence(yongsin.eokbu),

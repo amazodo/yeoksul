@@ -18,6 +18,8 @@ import {
 import type { ZiweiPalace, ZiweiStar, ZiweiTransform } from '@yeoksul/knowledge';
 import { getZiweiRows, listZiweiCards } from '@yeoksul/knowledge/ziwei';
 
+import type { ViewMode } from '@/stores/view-mode-store';
+
 import {
   referenceCardsOf,
   type ReferenceContent,
@@ -25,7 +27,13 @@ import {
 } from '@/features/fortune/reference-view';
 import { withSubject } from '@/features/saju/particles';
 
-import { bodyReadingOf, lifeReadingOf, transformReadingsOf, ZIWEI_LIGHTS } from './ziwei-view';
+import {
+  bodyReadingOf,
+  lifeReadingOf,
+  starLabelOf,
+  transformReadingsOf,
+  ZIWEI_LIGHTS,
+} from './ziwei-view';
 
 const CARDS = listZiweiCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
@@ -60,11 +68,19 @@ const STAR_EFFECTS: Partial<Record<ZiweiStar, string>> = {
   hwaseong: '불같이 서두르다 식기 쉬워요',
   yeongseong: '속에 쌓인 것이 갑자기 터지기 쉬워요',
 };
-const TRANSFORM_EFFECTS: Readonly<Record<ZiweiTransform, string>> = {
-  nok: '화록이 붙어 복이 더해져요',
-  gwon: '화권이 붙어 스스로 쥐고 결정하는 힘이 커져요',
-  gwa: '화과가 붙어 이름과 글이 빛나요',
-  gi: '화기가 붙어 마음이 자꾸 쓰여요',
+const TRANSFORM_EFFECTS: Readonly<Record<ViewMode, Readonly<Record<ZiweiTransform, string>>>> = {
+  easy: {
+    nok: '태어난 해의 복이 더해져요',
+    gwon: '태어난 해의 힘이 실려 스스로 쥐고 결정하는 일이 많아요',
+    gwa: '태어난 해의 빛이 더해져 이름과 글이 빛나요',
+    gi: '태어난 해의 걱정이 붙어 마음이 자꾸 쓰여요',
+  },
+  expert: {
+    nok: '화록이 붙어 복이 더해져요',
+    gwon: '화권이 붙어 스스로 쥐고 결정하는 힘이 커져요',
+    gwa: '화과가 붙어 이름과 글이 빛나요',
+    gi: '화기가 붙어 마음이 자꾸 쓰여요',
+  },
 };
 
 /** 자리의 쉬운 이름 */
@@ -77,17 +93,23 @@ function starName(star: ZiweiStar): string {
   return STAR_BY_ID.get(star)?.korean ?? star;
 }
 
+/** 모드에 맞게 부르는 별의 이름 */
+function starWord(star: ZiweiStar, mode: ViewMode): string {
+  const row = STAR_BY_ID.get(star);
+  return row === undefined ? star : starLabelOf(row, mode);
+}
+
 /** 까닭 하나의 풀이 */
-export function ziweiEffectOf({
-  star,
-  transform,
-  light,
-}: Pick<ZiweiScorePart, 'star' | 'transform' | 'light'>): string {
+export function ziweiEffectOf(
+  { star, transform, light }: Pick<ZiweiScorePart, 'star' | 'transform' | 'light'>,
+  mode: ViewMode,
+): string {
+  const name = starWord(star, mode);
   if (light !== null) {
-    return `${withSubject(starName(star))} ${light === 'bright' ? '밝은' : '그늘진'} 자리에 놓였어요`;
+    return `${withSubject(name)} ${light === 'bright' ? '밝은' : '그늘진'} 자리에 놓였어요`;
   }
-  if (transform !== null) return `${starName(star)}에 ${TRANSFORM_EFFECTS[transform]}`;
-  return `${withSubject(starName(star))} 놓여 ${STAR_EFFECTS[star] ?? ''}`;
+  if (transform !== null) return `${name}에 ${TRANSFORM_EFFECTS[mode][transform]}`;
+  return `${withSubject(name)} 놓여 ${STAR_EFFECTS[star] ?? ''}`;
 }
 
 /** 힘이 되는 것이나 살필 것 하나 */
@@ -136,13 +158,14 @@ const AREA_WORDS = {
 const AREA_IDS = ['wealth', 'career', 'travel'] as const;
 
 /** 자리에 놓인 큰 별의 풀이 */
-function majorTextOf({ stars }: PlacedPalace): string {
+function majorTextOf({ stars }: PlacedPalace, mode: ViewMode): string {
   const majors = stars.filter(({ star }) => star.kind === 'major');
   if (majors.length === 0) {
     return '큰 별이 없어서 둘레의 분위기를 많이 따라가요.';
   }
-  const names = majors.map(({ star }) => star.korean).join('·');
   const words = majors.map(({ star }) => star.keyword).join(', ');
+  if (mode === 'easy') return `${withSubject(words)} 힘이 되는 자리예요.`;
+  const names = majors.map(({ star }) => star.korean).join('·');
   return `${withSubject(names)} 놓인 자리예요. ${words} 쪽으로 힘을 써요.`;
 }
 
@@ -151,29 +174,30 @@ function areaOf(
   chart: ZiweiChart,
   parts: readonly ZiweiScorePart[],
   id: (typeof AREA_IDS)[number],
+  mode: ViewMode,
 ): ZiweiArea {
   const words = AREA_WORDS[id];
   const mine = parts.filter((part) => part.palace === id);
   const sum = mine.reduce((total, part) => total + part.points, 0);
   const closing = sum > 0 ? words.good : sum < 0 ? words.care : words.even;
-  const effects = mine.map((part) => `${ziweiEffectOf(part)}.`);
-  const text = [majorTextOf(palaceOf(chart, id)), ...effects, closing].join(' ');
+  const effects = mine.map((part) => `${ziweiEffectOf(part, mode)}.`);
+  const text = [majorTextOf(palaceOf(chart, id), mode), ...effects, closing].join(' ');
   return { id, title: words.title, text };
 }
 
 /** 명반의 종합 풀이 */
-export function ziweiReportOf(chart: ZiweiChart): ZiweiReport {
+export function ziweiReportOf(chart: ZiweiChart, mode: ViewMode): ZiweiReport {
   const { result, parts } = scoreZiwei(chart, ZIWEI_LIGHTS);
   const factorsOf = (sign: number) =>
     parts
       .filter((part) => Math.sign(part.points) === sign)
-      .map((part) => ({ theme: themeOf(part.palace), text: `${ziweiEffectOf(part)}.` }));
+      .map((part) => ({ theme: themeOf(part.palace), text: `${ziweiEffectOf(part, mode)}.` }));
   return {
     result,
     parts,
     good: factorsOf(1),
     care: factorsOf(-1),
-    areas: AREA_IDS.map((id) => areaOf(chart, parts, id)),
+    areas: AREA_IDS.map((id) => areaOf(chart, parts, id, mode)),
   };
 }
 
@@ -242,14 +266,14 @@ const EMPTY_NOTE: ReferenceNote = {
 
 /** 맨 아래 참고 칸 (FR-ZW-06) */
 export function ziweiReferenceOf(chart: ZiweiChart, report: ZiweiReport): ReferenceContent {
-  const life = lifeReadingOf(chart, 'easy');
+  const life = lifeReadingOf(chart, 'expert');
   const method = readZiweiNote(CARDS, 'method', 'easy');
   const points = [
     ...life.majors,
     ...(life.empty === null ? [] : [life.empty.point]),
     ...life.helpers,
     ...transformReadingsOf(chart, 'easy').map(({ point }) => point),
-    bodyReadingOf(chart, 'easy').point,
+    bodyReadingOf(chart, 'expert').point,
     method,
   ];
   return {

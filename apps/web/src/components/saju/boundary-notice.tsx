@@ -9,11 +9,11 @@ import {
 
 import { easyBoundaryAdvice, easyBoundaryText } from '@/features/saju/boundary-easy';
 import { boundaryText, type BoundaryContext } from '@/features/saju/boundary-messages';
+import { ganjiWords } from '@/features/saju/easy-chart';
 import {
   BOUNDARY_LABELS,
   CHART_COLUMN_ORDER,
   EASY_PILLAR_LABELS,
-  ganjiKorean,
   PILLAR_LABELS,
 } from '@/features/saju/labels';
 import type { ViewMode } from '@/stores/view-mode-store';
@@ -30,11 +30,11 @@ interface CandidateRowProps {
   readonly mode: ViewMode;
 }
 
-/** 기둥 하나의 이름과 글자. 쉬운 모드는 한글로 '날 신미' (T18.9) */
+/** 기둥 하나의 이름과 글자. 쉬운 모드는 여덟 글자 표와 같은 말로 '날 보석·양' (T20.1) */
 function pillarWords(pillars: FourPillars, position: PillarPosition, mode: ViewMode) {
   const ganji = pillars[position];
   if (mode === 'easy') {
-    const text = ganji === null ? '모름' : ganjiKorean(ganji);
+    const text = ganji === null ? '모름' : ganjiWords(ganji);
     return { name: EASY_PILLAR_LABELS[position], text };
   }
   const text = ganji === null ? '모름' : `${ganji.stem}${ganji.branch}`;
@@ -72,7 +72,7 @@ function CandidateRow({ main, candidate, mode }: CandidateRowProps) {
 
 /** 후보 목록의 제목 */
 const CANDIDATE_TITLES: Readonly<Record<ViewMode, string>> = {
-  easy: '달라지면 이렇게 돼요 (굵은 글자가 지금과 다른 곳)',
+  easy: '달라지면 이렇게 돼요 (굵은 곳이 지금과 달라요)',
   expert: '가능한 다른 사주 (굵은 기둥이 지금 결과와 다름)',
 };
 

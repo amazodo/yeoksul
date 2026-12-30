@@ -14,7 +14,7 @@ import { displayTopicsOf } from '@/features/refine/display';
 import { relationshipTopicOf } from '@/features/saju/interpretation-view';
 import { luckContextOf } from '@/features/saju/luck-view';
 import { topicBaseOf, type TopicBase } from '@/features/saju/topic-base';
-import { readingModeOf } from '@/lib/feature-flags';
+import { textModeOf } from '@/lib/feature-flags';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -42,7 +42,7 @@ function PartyTopic(props: {
   const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
   const other = party === 'mine' ? 'partner' : 'mine';
   const sex = spouseStar ? spouseStarSexOf(inputs[party].sex, inputs[other].sex) : null;
-  const topic = relationshipTopicOf(results[party], readingModeOf(mode), sex);
+  const topic = relationshipTopicOf(results[party], textModeOf(mode), sex);
   const [shown] = topic === undefined ? [] : displayTopicsOf([topic], null);
   if (shown === undefined) return null;
   const named = { id: `gunghap-spouse-${party}`, heading: PARTY_NAMES[party] };

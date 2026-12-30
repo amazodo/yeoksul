@@ -85,14 +85,14 @@ describe('궁합 비교', () => {
   });
 
   it('오행 이름: 내가 받는 쪽은 상대가 가진 기운, 상대가 받는 쪽은 내가 가진 기운', () => {
-    expect(elementNotesOf({ mine: ['wood', 'fire'], partner: [] })).toEqual([
+    expect(elementNotesOf({ mine: ['wood', 'fire'], partner: [] }, 'expert')).toEqual([
       '상대가 가진 기운: 목(木)·화(火)',
     ]);
-    expect(elementNotesOf({ mine: ['water'], partner: ['metal'] })).toEqual([
+    expect(elementNotesOf({ mine: ['water'], partner: ['metal'] }, 'expert')).toEqual([
       '상대가 가진 기운: 수(水)',
       '내가 가진 기운: 금(金)',
     ]);
-    expect(elementNotesOf({ mine: [], partner: [] })).toEqual([]);
+    expect(elementNotesOf({ mine: [], partner: [] }, 'expert')).toEqual([]);
   });
 
   it('여러 상대와 견줘도 풀이가 있고, 점마다 근거 카드와 옛 책 자료가 있다 (FR-GH-07)', () => {
@@ -114,7 +114,7 @@ describe('궁합 비교', () => {
 describe('궁합 안내', () => {
   it('용신을 정하지 않은 사람은 견주지 않은 까닭을 알린다', () => {
     const results = pairWith(partnerOn(1980, 1, 11, 8));
-    expect(neededElementsOf(results)).toEqual([
+    expect(neededElementsOf(results, 'expert')).toEqual([
       { party: 'mine', element: '화(火)', reason: null },
       {
         party: 'partner',
@@ -123,26 +123,28 @@ describe('궁합 안내', () => {
           '사주의 힘이 한쪽으로 크게 치우쳐, 필요한 기운을 보통의 방법으로 정하지 않은 사주예요. 그래서 내가 이 기운을 채우는지는 견주지 않았어요. 나쁘다는 뜻은 아니에요.',
       },
     ]);
-    const swapped = neededElementsOf({ mine: results.partner, partner: results.mine });
+    const swapped = neededElementsOf({ mine: results.partner, partner: results.mine }, 'expert');
     expect(swapped[0]?.reason).toContain('그래서 상대가 이 기운을');
   });
 
   it('시각을 모르는 사람이 누구인지 알린다', () => {
     const known = resultOf(MINE);
     const unknown = resultOf(partnerOn(1988, 3, 12, null));
-    expect(hourUnknownNote({ mine: known, partner: known })).toBeNull();
-    expect(hourUnknownNote({ mine: known, partner: unknown })).toMatch(
+    expect(hourUnknownNote({ mine: known, partner: known }, 'expert')).toBeNull();
+    expect(hourUnknownNote({ mine: known, partner: unknown }, 'expert')).toMatch(
       /^상대의 태어난 시각을 몰라/u,
     );
-    expect(hourUnknownNote({ mine: unknown, partner: known })).toMatch(/^내 태어난 시각을 몰라/u);
-    expect(hourUnknownNote({ mine: unknown, partner: unknown })).toMatch(
+    expect(hourUnknownNote({ mine: unknown, partner: known }, 'expert')).toMatch(
+      /^내 태어난 시각을 몰라/u,
+    );
+    expect(hourUnknownNote({ mine: unknown, partner: unknown }, 'expert')).toMatch(
       /^두 사람의 태어난 시각을 몰라/u,
     );
   });
 
   it('경계 근처면 달라질 수 있는 기둥을 알린다 (FR-CAL-11)', () => {
-    expect(pillarChangeNote(resultOf(MINE), 'mine')).toBeNull();
-    expect(pillarChangeNote(resultOf(partnerOn(1980, 1, 3, null)), 'partner')).toBe(
+    expect(pillarChangeNote(resultOf(MINE), 'mine', 'expert')).toBeNull();
+    expect(pillarChangeNote(resultOf(partnerOn(1980, 1, 3, null)), 'partner', 'expert')).toBe(
       '태어난 시각에 따라 상대 일주가 달라질 수 있어요. 달라지면 궁합 풀이도 달라져요.',
     );
     // 진태양시 보정(약 32분) 뒤 13:00이 되는 때: 시진 경계
@@ -150,7 +152,7 @@ describe('궁합 안내', () => {
       ...MINE,
       time: { known: true, hour: 13, minute: 28, approximate: true },
     });
-    expect(pillarChangeNote(near, 'mine')).toBe(
+    expect(pillarChangeNote(near, 'mine', 'expert')).toBe(
       '시간 경계 가까이에 태어나 내 시주가 달라질 수 있어요. 달라지면 궁합 풀이도 달라져요.',
     );
   });
@@ -159,9 +161,9 @@ describe('궁합 안내', () => {
     const notes = [...PARTNERS, partnerOn(1980, 1, 3, null)].flatMap((partner) => {
       const results = pairWith(partner);
       return [
-        ...neededElementsOf(results).map((item) => item.reason),
-        hourUnknownNote(results),
-        pillarChangeNote(results.partner, 'partner'),
+        ...neededElementsOf(results, 'expert').map((item) => item.reason),
+        hourUnknownNote(results, 'expert'),
+        pillarChangeNote(results.partner, 'partner', 'expert'),
       ];
     });
     const texts = [...new Set(notes.filter((note) => note !== null))];

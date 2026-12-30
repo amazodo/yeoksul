@@ -37,6 +37,8 @@ export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
   GUNGHAP_TITLE,
   ZIWEI_TITLE,
   'ㄱㄴㅁㅅㅇ',
+  // 첫 화면의 예시 사주와 오늘의 띠 동물 (T20.1, T20.2)
+  '무쇠 보석 봄비 쥐소호랑이토끼용뱀말양원숭이닭개돼지의 날',
   // 날 고르기 칸의 오늘 날짜와 일진
   '0123456789월일 갑을병정무기경신임계 자축인묘진사오미신유술해',
 ];
@@ -48,6 +50,8 @@ export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
 export const SECTION_DISPLAY_TEXTS: readonly string[] = [
   RESULT_TITLE,
   '한눈에 보기',
+  '내 여덟 글자 내 안의 다섯 기운 나에게 맞는 기운 타고난 별 두 사람의 여덟 글자 내 별의 점수 나머지 열한 자리 소리와 기운',
+  '큰 나무 덩굴 해 등불 큰 산 밭 무쇠 보석 큰 강 봄비',
   '원국표 오행 분포 주제별 풀이 강약과 용신 운의 흐름 원국 풀이 참고 정보: 신살 건 이어서 보기',
   '결과 이미지 AI 상담 계산 과정 설정 경계 근처 출생 — 사주가 달라질 수 있습니다 풀이 내려받기',
   '한자 (있으면) 타고난 사주 사주와 이름 부모님과 이름 부모님의 사주 이름에 담으면 좋은 기운',

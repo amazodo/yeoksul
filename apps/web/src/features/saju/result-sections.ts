@@ -1,7 +1,8 @@
 /**
  * 결과 화면의 칸 차례와 칸 바로가기 (T6.2).
  * 쉬운 모드는 한눈에 보기 세 줄을 맨 앞에 두고(T18.5), 읽기 쉬운 풀이(주제별 풀이)를 원국표·오행 바로 다음에,
- * 용어 뜻(원국 풀이)은 뒤로 보낸다. 바로가기도 '주제별 풀이' 하나 대신 주제 이름으로 나눈다.
+ * 용어 뜻(원국 풀이)은 두지 않는다. 칸 이름도 역학의 말 대신 쉬운 말로 부르고(T20.1),
+ * 바로가기는 '주제별 풀이' 하나 대신 주제 이름으로 나눈다.
  * 전문가 모드는 근거가 쌓이는 차례(원국 → 강약·용신 → 원국 풀이 → 주제별 풀이 → 운)를 그대로 둔다.
  * 결과 이미지(T6.3)는 두 모드 모두 풀이 칸들 뒤, 전문가 모드의 계산 과정 앞이다.
  * 원국표와 오행은 맨 위의 펼친 책에 놓인다 (T16.2). 쉬운 모드는 한눈에 보기가 왼쪽 쪽이다.
@@ -70,7 +71,6 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'interpretation',
     'yongsin',
     'luck',
-    'reading',
     'sinsal',
     'gunghap',
     'ziwei',
@@ -128,14 +128,30 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, ResultSectionLink>> = {
   save: { label: '내려받기', anchor: 'save-title' },
 };
 
-/** 화면에 있는 칸 (운의 흐름은 대운을 구할 수 있을 때만, AI 상담은 서버에서 켰을 때만) */
+/** 쉬운 모드에서 달리 부르는 칸 이름 (T20.1) */
+const EASY_SECTION_LABELS: Readonly<Partial<Record<ResultSectionId, string>>> = {
+  chart: '여덟 글자',
+  elements: '다섯 기운',
+  yongsin: '맞는 기운',
+  sinsal: '타고난 별',
+};
+
+/** 칸의 바로가기. 쉬운 모드는 쉬운 이름으로 */
+function sectionLinkOf(id: ResultSectionId, mode: ViewMode): ResultSectionLink {
+  const link = SECTION_LINKS[id];
+  return mode === 'easy' ? { ...link, label: EASY_SECTION_LABELS[id] ?? link.label } : link;
+}
+
+/** 화면에 있는 칸 (운의 흐름은 대운을 구할 수 있을 때만, AI 상담은 서버에서 켰을 때만, 쉬운 모드의 별은 있을 때만) */
 export interface SectionAvailability {
   readonly luck: boolean;
   readonly chat: boolean;
+  readonly stars: boolean;
 }
 
 /** 칸이 화면에 있는지 */
-function isAvailable(id: ResultSectionId, available: SectionAvailability): boolean {
+function isAvailable(id: ResultSectionId, mode: ViewMode, available: SectionAvailability): boolean {
+  if (id === 'sinsal') return mode === 'expert' || available.stars;
   if (id === 'luck') return available.luck;
   if (id === 'chat') return available.chat;
   return true;
@@ -146,7 +162,7 @@ export function resultSectionsOf(
   mode: ViewMode,
   available: SectionAvailability,
 ): ResultSectionId[] {
-  return SECTION_ORDER[mode].filter((id) => isAvailable(id, available));
+  return SECTION_ORDER[mode].filter((id) => isAvailable(id, mode, available));
 }
 
 /** 다음 해의 운 제목의 id. 고른 해의 운(interpretation-year)과 함께 나와 따로 둔다 (T18.5) */
@@ -186,7 +202,8 @@ export function topicLinksOf({ year, thisYear, nextYear }: LinkedYears): ResultS
 /** 칸 바로가기 목록. 쉬운 모드는 '주제별 풀이' 자리에 주제마다의 바로가기(topics)를 넘긴다 */
 export function resultSectionLinksOf(
   sections: readonly ResultSectionId[],
+  mode: ViewMode,
   topics: readonly ResultSectionLink[] = [SECTION_LINKS.interpretation],
 ): ResultSectionLink[] {
-  return sections.flatMap((id) => (id === 'interpretation' ? topics : [SECTION_LINKS[id]]));
+  return sections.flatMap((id) => (id === 'interpretation' ? topics : [sectionLinkOf(id, mode)]));
 }

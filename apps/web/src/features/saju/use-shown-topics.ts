@@ -6,7 +6,7 @@ import { useMemo } from 'react';
 
 import { withNextYear, withoutThisYear, withPickedYear } from '@/features/refine/display';
 import { useRefinedTopics, type RefinedTopics } from '@/features/refine/use-refined-topics';
-import { readingModeOf } from '@/lib/feature-flags';
+import { textModeOf } from '@/lib/feature-flags';
 import { useCalcSettingsStore } from '@/stores/calc-settings-store';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -27,7 +27,7 @@ function useYearTopics(
   year: number | null,
 ) {
   const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
-  const reading = readingModeOf(mode);
+  const reading = textModeOf(mode);
   return useMemo(
     () => (year === null ? null : interpretationOf(input, result, now, reading, year, spouseStar)),
     [input, result, now, reading, year, spouseStar],
@@ -43,7 +43,7 @@ export function useShownTopics(source: TopicSource): RefinedTopics {
   const { input, result, mode, timeline } = source;
   const { now, currentYear, thisYear, nextYear, year } = timeline;
   const spouseStar = useCalcSettingsStore((state) => state.spouseStar);
-  const reading = readingModeOf(mode);
+  const reading = textModeOf(mode);
   const base = useMemo(
     () => interpretationOf(input, result, now, reading, currentYear ?? undefined, spouseStar),
     [input, result, now, reading, currentYear, spouseStar],

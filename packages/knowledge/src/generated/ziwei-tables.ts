@@ -589,7 +589,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
     "id": "ziwei-stars",
     "variant": "default",
     "title": "자미두수의 별",
-    "description": "base에서 offset만큼 옮긴 지지에 놓는다. base가 hour(생시)나 month(생월)이면 start 지지를 子시나 정월로 삼아 offset 방향으로 센다. 천괴·천월의 자리는 ziwei-year-stems 표, 화성·영성이 子시에 시작하는 자리는 ziwei-year-branches 표에 있고, 화성·영성은 거기서 태어난 시만큼 나아간다(T14.6).",
+    "description": "plain은 쉬운 모드에서 별 이름 대신 부르는 말로, 이 서비스가 keyword를 줄여 붙였다. base에서 offset만큼 옮긴 지지에 놓는다. base가 hour(생시)나 month(생월)이면 start 지지를 子시나 정월로 삼아 offset 방향으로 센다. 천괴·천월의 자리는 ziwei-year-stems 표, 화성·영성이 子시에 시작하는 자리는 ziwei-year-branches 표에 있고, 화성·영성은 거기서 태어난 시만큼 나아간다(T14.6).",
     "rows": [
       {
         "id": "jami",
@@ -598,6 +598,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": 0,
+        "plain": "으뜸",
         "keyword": "가운데에서 이끎"
       },
       {
@@ -607,6 +608,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": -1,
+        "plain": "재치",
         "keyword": "빠른 생각과 변통"
       },
       {
@@ -616,6 +618,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": -3,
+        "plain": "햇빛",
         "keyword": "앞에서 비춤"
       },
       {
@@ -625,6 +628,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": -4,
+        "plain": "결단",
         "keyword": "굳센 결단과 재물"
       },
       {
@@ -634,6 +638,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": -5,
+        "plain": "평온",
         "keyword": "온화함과 편안함"
       },
       {
@@ -643,6 +648,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "jami",
         "offset": -8,
+        "plain": "열정",
         "keyword": "거침없는 기세"
       },
       {
@@ -652,6 +658,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 0,
+        "plain": "살림",
         "keyword": "넉넉함과 살림"
       },
       {
@@ -661,6 +668,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 1,
+        "plain": "달빛",
         "keyword": "고움과 살뜰함"
       },
       {
@@ -670,6 +678,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 2,
+        "plain": "호기심",
         "keyword": "많은 관심과 욕심"
       },
       {
@@ -679,6 +688,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 3,
+        "plain": "말솜씨",
         "keyword": "말과 따지는 힘"
       },
       {
@@ -688,6 +698,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 4,
+        "plain": "정직",
         "keyword": "정직함과 도움"
       },
       {
@@ -697,6 +708,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 5,
+        "plain": "보살핌",
         "keyword": "곧음과 감싸 줌"
       },
       {
@@ -706,6 +718,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 6,
+        "plain": "용기",
         "keyword": "앞장서는 기운"
       },
       {
@@ -715,6 +728,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "major",
         "base": "cheonbu",
         "offset": 10,
+        "plain": "돌파",
         "keyword": "세게 밀고 나감"
       },
       {
@@ -725,6 +739,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "hour",
         "start": "戌",
         "offset": -1,
+        "plain": "배움",
         "keyword": "배움"
       },
       {
@@ -735,6 +750,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "hour",
         "start": "辰",
         "offset": 1,
+        "plain": "글재주",
         "keyword": "글재주"
       },
       {
@@ -745,6 +761,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "month",
         "start": "辰",
         "offset": 1,
+        "plain": "도움",
         "keyword": "너그러운 도움"
       },
       {
@@ -755,6 +772,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "month",
         "start": "戌",
         "offset": -1,
+        "plain": "뒷바라지",
         "keyword": "글을 아끼는 도움"
       },
       {
@@ -764,6 +782,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "nokjon",
         "offset": 0,
+        "plain": "곳간",
         "keyword": "재물과 보살핌"
       },
       {
@@ -773,6 +792,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "nokjon",
         "offset": 1,
+        "plain": "부딪침",
         "keyword": "굳세고 거침"
       },
       {
@@ -782,6 +802,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "nokjon",
         "offset": -1,
+        "plain": "속앓이",
         "keyword": "속으로 앓음"
       },
       {
@@ -791,6 +812,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "yeokma",
         "offset": 0,
+        "plain": "발걸음",
         "keyword": "옮겨 다님"
       },
       {
@@ -801,6 +823,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "hour",
         "start": "亥",
         "offset": 1,
+        "plain": "빈틈",
         "keyword": "새어 나감"
       },
       {
@@ -811,6 +834,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "base": "hour",
         "start": "亥",
         "offset": -1,
+        "plain": "뜬구름",
         "keyword": "비어 있음"
       },
       {
@@ -820,6 +844,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "goe",
         "offset": 0,
+        "plain": "길잡이",
         "keyword": "앞에서 끌어 주는 사람"
       },
       {
@@ -829,6 +854,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "wol",
         "offset": 0,
+        "plain": "뒷받침",
         "keyword": "뒤에서 밀어 주는 사람"
       },
       {
@@ -838,6 +864,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "fire",
         "offset": 0,
+        "plain": "불꽃",
         "keyword": "불같이 급함"
       },
       {
@@ -847,6 +874,7 @@ export const ZIWEI_TABLES: TableDocument[] = [
         "kind": "minor",
         "base": "bell",
         "offset": 0,
+        "plain": "불씨",
         "keyword": "속에서 타는 불"
       }
     ],

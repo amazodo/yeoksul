@@ -85,14 +85,10 @@ test('휴대폰 기기 프로필: 입력 → 원국표 → 풀이, 가로 넘침
   await page.getByRole('button', { name: '사주 보기' }).tap();
   await expect(page.getByRole('heading', { name: '사주 풀이', level: 1 })).toBeVisible();
   expect(await chartPillars(page)).toEqual(['癸未', '庚辰', '辛巳', '庚午']);
-  expect(await hanjaFontLoaded(page)).toBe(true);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page.screenshot({ path: `test-results/device-${name}-easy.png`, animations: 'disabled' });
 
-  // 접힌 낱말 풀이를 손가락으로 펴고, 위의 단추로 풀이를 내려받는다 (T17.3)
-  const terms = page.locator('details[data-terms]').first();
-  await terms.getByText(/^낱말 풀이/).tap();
-  await expect(terms.locator('[data-term]').first()).toBeVisible();
+  // 위의 단추로 풀이를 내려받는다 (T17.3)
   const download = page.waitForEvent('download');
   await page.locator('[data-save="top"]').getByRole('button', { name: '풀이 내려받기' }).tap();
   expect((await download).suggestedFilename()).toMatch(/^kodosa-saju-\d{8}\.txt$/);
@@ -100,6 +96,7 @@ test('휴대폰 기기 프로필: 입력 → 원국표 → 풀이, 가로 넘침
   await page.getByRole('button', { name: '전문가 모드' }).tap();
   const stages = page.locator('[data-detail="twelve-stage"] td');
   await expect(stages).toHaveText(['관대', '양', '장생', '목욕']);
+  expect(await hanjaFontLoaded(page)).toBe(true);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await page
     .getByRole('table', { name: /사주 원국표/ })

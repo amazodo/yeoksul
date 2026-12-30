@@ -46,13 +46,13 @@ test('명반과 명궁 풀이가 나오고, 전문가 모드는 한자를 붙인
   await openZiwei(page);
   await expect(page).toHaveTitle('자미두수 — 코도사');
   await expect(page).toHaveURL(/\/ziwei$/);
-  await expect(page.locator('[data-ziwei-birth]')).toHaveText('경오년 음력 4월 21일 미시');
-  await expect(page.locator('[data-ziwei-bureau]')).toHaveText('토오국');
+  await expect(page.locator('[data-ziwei-birth]')).toHaveText('음력 4월 21일');
+  await expect(page.locator('[data-ziwei-bureau]')).toHaveCount(0);
   await expect(page.locator('[data-palace]')).toHaveCount(12);
   await expect(page.locator('[data-star]')).toHaveCount(28);
   const life = page.locator('[data-palace="ming"]');
   await expect(life).toHaveAttribute('data-branch', '戌');
-  await expect(life.locator('[data-star]')).toHaveText(['자미', '천상', '영성']);
+  await expect(life.locator('[data-star]')).toHaveText(['으뜸', '정직', '불씨']);
   await expect(page.locator('[data-transform]')).toHaveCount(4);
   await openAllDetails(page);
   await expect(page.locator('[data-fortune-score]')).toContainText(/\d+점/);
@@ -63,7 +63,9 @@ test('명반과 명궁 풀이가 나오고, 전문가 모드는 한자를 붙인
   expect(await overflowingPalaces(page)).toEqual([]);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
   await switchMode(page, '전문가 모드');
+  await expect(page.locator('[data-ziwei-birth]')).toHaveText('경오년 음력 4월 21일 미시');
   await expect(page.locator('[data-ziwei-bureau]')).toHaveText('토오국 (屋上土)');
+  await expect(life.locator('[data-star]')).toHaveText(['자미', '천상', '영성']);
   await expect(life).toContainText('丙戌');
   expect(await overflowingPalaces(page)).toEqual([]);
   expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
@@ -77,8 +79,8 @@ test('때의 흐름: 지금의 열 해와 올해, 다음 해가 나오고, 그�
   const flow = page.locator('[data-ziwei-flow]');
   await expect(flow).toHaveCount(3);
   await expect(flow.first()).toContainText('35~44세 · 2024~2033년');
-  await expect(flow.nth(1)).toContainText('2026년 병오년 · 37세');
-  await expect(flow.nth(2)).toContainText('2027년 정미년 · 38세');
+  await expect(flow.nth(1)).toContainText('2026년 · 37세');
+  await expect(flow.nth(2)).toContainText('2027년 · 38세');
   await expect(page.locator('[data-ziwei-decades] [aria-current="true"]')).toContainText('지금');
   await expect(page.locator('[data-cell-ages]')).toHaveCount(9);
   expect(await overflowingPalaces(page)).toEqual([]);

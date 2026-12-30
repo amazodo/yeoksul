@@ -148,7 +148,7 @@ cards:
     when: { fact: name.method.unstated, op: eq, value: true }
     then:
       statement: 'ㄹ은 해례본이 반혀소리라고만 하고 오행을 적지 않았다. 혀소리를 따라 화(火)로 본다. 요즘 작명소도 화로 본다.'
-      easy: 'ㄹ은 『훈민정음 해례본』이 기운을 따로 적지 않은 소리예요. 여기서는 혀에서 나는 다른 소리를 따라 화(火)로 봤어요.'
+      easy: 'ㄹ은 『훈민정음 해례본』이 기운을 따로 적지 않은 소리예요. 여기서는 혀에서 나는 다른 소리를 따라 불로 봤어요.'
       tags: [naming, method]
     sources:
       - { id: DV-D64, locator: '「制字解」 舌銳而動，火也 (반혀소리는 오행이 없음)' }
@@ -197,7 +197,7 @@ cards:
     when: { fact: name.note, op: eq, value: three-elements }
     then:
       statement: '성의 획수에 1을 더한 수(천), 성과 첫 글자의 합(인), 이름 두 글자의 합(지)의 끝수를 오행으로 바꿔(1·2 목, 3·4 화, 5·6 토, 7·8 금, 9·0 수) 서로 돕는지 본다. 일본의 오격 성명학에서 온 방법이다.'
-      easy: '획수의 끝수를 오행으로 바꿔 위아래가 서로 돕는지 봐요.'
+      easy: '획수의 끝수를 다섯 기운으로 바꿔 위아래가 서로 돕는지 봐요.'
       tags: [naming, note]
     sources:
       - { id: DV-D69, locator: '三才' }
@@ -209,7 +209,7 @@ cards:
     when: { fact: name.note, op: eq, value: hanja-element }
     then:
       statement: '나무·풀·대·벼 부수는 목, 불·해는 화, 흙·산·밭은 토, 쇠·옥·칼은 금, 물·비·얼음·물고기는 수로 본다. 그 밖의 부수는 책마다 말이 달라 오행을 붙이지 않는다.'
-      easy: '글자의 부수가 나무, 불, 흙, 쇠, 물과 바로 이어질 때만 오행을 붙였어요.'
+      easy: '글자의 부수가 나무, 불, 흙, 쇠, 물과 바로 이어질 때만 기운을 붙였어요.'
       tags: [naming, note]
     sources:
       - { id: NM-P14, locator: '초록: 자원오행' }

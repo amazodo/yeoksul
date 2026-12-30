@@ -7,6 +7,9 @@ import { ReferenceSection } from '@/components/fortune/reference-section';
 import { ScoreBox } from '@/components/fortune/score-box';
 import {
   changedLinesOf,
+  CHANGES_INTRO,
+  HEXAGRAM_INTRO,
+  hexagramKoreanName,
   hexagramTitle,
   ichingReadingOf,
   ichingReferenceOf,
@@ -33,15 +36,28 @@ function PointText({ point }: { point: IchingPoint }) {
   );
 }
 
-/** 괘 그림과 이름, 읽는 자리 */
-function HexagramHeader(props: { row: HexagramRow; lines: readonly FigureLine[]; note: string }) {
-  const title = hexagramTitle(props.row);
+/** 괘 그림 하나의 재료 */
+interface HexagramProps {
+  row: HexagramRow;
+  lines: readonly FigureLine[];
+  note: string;
+  mode: ViewMode;
+}
+
+/** 괘 그림과 이름, 읽는 자리. 쉬운 모드는 뜻을 크게, 괘의 이름을 작게 적는다 */
+function HexagramHeader(props: HexagramProps) {
+  const title = hexagramTitle(props.row, props.mode);
   return (
     <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <HexagramFigure lines={props.lines} name={title} />
       <div className="min-w-0">
         <p className="text-xl font-semibold" data-hexagram-title>
           {title}
+          {props.mode === 'easy' && (
+            <span className="ml-1 text-sm font-normal text-muted-foreground">
+              {` ${hexagramKoreanName(props.row)}`}
+            </span>
+          )}
         </p>
         <p className="text-sm text-muted-foreground">{props.note}</p>
         {props.lines.some((line) => line.changing) && (
@@ -53,19 +69,17 @@ function HexagramHeader(props: { row: HexagramRow; lines: readonly FigureLine[];
 }
 
 /** 괘 하나: 그림, 이름, 풀이 */
-function HexagramSection(props: {
-  titleId: string;
-  heading: string;
-  note: string;
-  row: HexagramRow;
-  lines: readonly FigureLine[];
-  points: readonly IchingPoint[];
-}) {
+function HexagramSection({
+  titleId,
+  heading,
+  points,
+  ...header
+}: HexagramProps & { titleId: string; heading: string; points: readonly IchingPoint[] }) {
   return (
-    <ScreenSection titleId={props.titleId} title={props.heading}>
+    <ScreenSection titleId={titleId} title={heading}>
       <div className="space-y-4">
-        <HexagramHeader row={props.row} lines={props.lines} note={props.note} />
-        {props.points.map((point) => (
+        <HexagramHeader {...header} />
+        {points.map((point) => (
           <PointText key={point.cardId} point={point} />
         ))}
       </div>
@@ -92,12 +106,16 @@ function ReadingTexts({ texts }: { texts: readonly ReadingTextView[] }) {
   );
 }
 
-/** 읽는 법과 변하는 자리 */
-function ChangesSection(props: { method: readonly IchingPoint[]; lines: readonly IchingPoint[] }) {
+/** 읽는 법과 변하는 자리. 쉬운 모드는 읽는 법 대신 변하는 자리가 무엇인지 말하고, 변하는 자리가 없으면 비운다 */
+function ChangesSection({ reading, mode }: { reading: IchingReading; mode: ViewMode }) {
+  const isEasy = mode === 'easy';
+  if (isEasy && reading.lines.length === 0) return null;
+  const points = isEasy ? reading.lines : [...reading.method, ...reading.lines];
   return (
     <ScreenSection titleId="iching-changes-title" title="변하는 자리">
       <div className="space-y-4">
-        {[...props.method, ...props.lines].map((point) => (
+        {isEasy && <p className="text-sm text-muted-foreground">{CHANGES_INTRO}</p>}
+        {points.map((point) => (
           <PointText key={point.cardId} point={point} />
         ))}
       </div>
@@ -110,8 +128,9 @@ function CastHexagram(props: {
   which: 'original' | 'changed';
   cast: Cast;
   reading: IchingReading;
+  mode: ViewMode;
 }) {
-  const { which, cast, reading } = props;
+  const { which, cast, reading, mode } = props;
   const row = cast[which];
   if (row === null) return null;
   return (
@@ -122,21 +141,27 @@ function CastHexagram(props: {
       row={row}
       lines={which === 'original' ? cast.lines : changedLinesOf(cast)}
       points={reading[which]}
+      mode={mode}
     />
   );
 }
 
 /** 얻은 괘와 점수, 풀이 (FR-IC-03~08) */
-export function IchingResult({ cast }: { cast: Cast }) {
+export function IchingResult({ cast, mode }: { cast: Cast; mode: ViewMode }) {
   const reading = ichingReadingOf(cast);
   const { result, texts } = ichingScoreOf(cast);
   return (
     <div className="space-y-9 md:space-y-14" data-iching-result>
       <ScoreBox titleId="iching-score-title" title="이번 점의 점수" result={result} />
-      <CastHexagram which="original" cast={cast} reading={reading} />
-      <ChangesSection method={reading.method} lines={reading.lines} />
+      {mode === 'easy' && (
+        <p className="border-l-2 border-primary/40 pl-4 text-muted-foreground" data-hexagram-intro>
+          {HEXAGRAM_INTRO}
+        </p>
+      )}
+      <CastHexagram which="original" cast={cast} reading={reading} mode={mode} />
+      <ChangesSection reading={reading} mode={mode} />
       <ReadingTexts texts={texts} />
-      <CastHexagram which="changed" cast={cast} reading={reading} />
+      <CastHexagram which="changed" cast={cast} reading={reading} mode={mode} />
     </div>
   );
 }

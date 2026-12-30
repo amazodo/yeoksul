@@ -21,7 +21,7 @@ import type { LuckRole } from '@yeoksul/knowledge';
 
 import { FEATURES } from '@/lib/feature-flags';
 
-import { elementLabel, YIN_YANG_LABELS } from './labels';
+import { elementLabel, plainElementName, YIN_YANG_LABELS } from './labels';
 import { BRANCH_RELATION_TERMS, branchRelationDetail, elementSuffix, slotLabel } from './reading';
 import { formatLocal, localClockOf } from './time-format';
 import { YONGSIN_ROLE_LABELS } from './yongsin-labels';
@@ -57,6 +57,11 @@ export function daeunAgeLabel(pillar: DaeunPillar): string {
   return `만 ${String(pillar.startAge)}~${String(last)}세`;
 }
 
+/** 쉬운 모드의 10년 한 칸: '만 33~42세, 2023년부터' (T20.1) */
+export function daeunYearsLabel(pillar: DaeunPillar): string {
+  return `${daeunAgeLabel(pillar)}, ${String(localClockOf(pillar.handover).year)}년부터`;
+}
+
 /** 역할 이름 (억부 보류면 '역할 보류') */
 export function roleLabel(role: LuckRole): string {
   return role === 'none' ? '역할 보류' : YONGSIN_ROLE_LABELS[role];
@@ -73,7 +78,7 @@ export function roleLine(interaction: LuckInteraction): string {
 /** 쉬운 모드: 운으로 들어오는 기운 (같은 오행이면 한 번만) */
 export function energyLine({ luck }: LuckInteraction): string {
   const elements = [stemAttributes(luck.stem).element, branchAttributes(luck.branch).element];
-  return `들어오는 기운: ${[...new Set(elements)].map(elementLabel).join(', ')}`;
+  return `들어오는 기운: ${[...new Set(elements)].map(plainElementName).join(', ')}`;
 }
 
 /** 운과 원국의 합·충·형·파·해와 운이 갖추는 삼합·방합 (원진은 신살 영역처럼 뺀다) */
@@ -118,7 +123,7 @@ function daeunStartLabel({ startAge, span, handover }: Daeun['start']): string {
   return `첫돌이 되기 전인 ${month}부터`;
 }
 
-/** 쉬운 모드 대운 요약 */
+/** 대운 요약 */
 export function daeunSummary(view: DaeunView): string {
   const { start } = view.calculation.primary;
   const custom = start.span.years === 0 && start.startAge > 0 ? ' 표의 나이는 1부터 셉니다.' : '';
@@ -152,6 +157,16 @@ export function daeunMethodLines(daeun: Daeun, sex: Sex): string[] {
     `대운수: 만 ${String(start.startAge)}세 (반올림하되 1보다 작으면 1, 버림이면 만 ${String(floorAge)}세)`,
     `첫 교운: ${formatLocal(localClockOf(start.handover))}. 대운 간지는 월주 ${ganjiText(daeun.monthPillar)}에서 ${start.direction === 'forward' ? '하나씩 앞으로' : '하나씩 뒤로'} 간다`,
   ];
+}
+
+/** 쉬운 모드: 10년 운이 달라질 수 있는 까닭 (T20.1). 달라질 일이 없으면 null */
+export function easyAlternativeText(calculation: DaeunCalculation): string | null {
+  if (calculation.alternatives.length === 0) return null;
+  const reason =
+    calculation.basis === 'day-range'
+      ? '태어난 시각을 몰라서'
+      : '사주의 달이 바뀌는 때 가까이에 태어나서';
+  return `${reason}, 운이 바뀌는 나이와 풀이가 조금 다를 수 있어요.`;
 }
 
 /** 시각 모름·경계 출생이면 다른 해석의 대운 한 줄씩 */

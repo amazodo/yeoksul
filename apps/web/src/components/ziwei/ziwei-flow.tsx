@@ -35,7 +35,7 @@ function DecadeList({ decades }: { decades: readonly DecadeLine[] }) {
           <span className="tabular-nums">{ages}</span>
           <span>
             {title}
-            {isNow && <span className="ml-2 text-primary">지금</span>}
+            {isNow && <span className="ml-1 text-primary"> 지금</span>}
           </span>
           <span className="col-start-2 row-start-2 text-muted-foreground tabular-nums md:col-start-3 md:row-start-1 md:text-right">
             {years}

@@ -3,10 +3,11 @@
  * 풀이는 화면의 쉬운 모드와 같고, 시각 모름·경계·용신 보류를 알린다. 문장의 표현 검사.
  */
 import { calculateSaju, type BirthInput } from '@yeoksul/engine';
-import { checkSentence } from '@yeoksul/knowledge/expression';
+import { checkSentence, findHardWords } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
 import { describeInput } from '@/features/saju/input-summary';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 import { gunghapCardOf, NO_BIRTH, type GunghapCard, type GunghapInputs } from './gunghap-card';
 import { comparisonOf, gunghapLineOf, gunghapReadingOf, type GunghapResults } from './gunghap-view';
@@ -39,10 +40,15 @@ function resultOf(input: BirthInput) {
 }
 
 /** 나와 상대의 이미지 내용 */
-function cardOf(partner: BirthInput = PARTNER, birth = NO_BIRTH, mine: BirthInput = MINE) {
+function cardOf(
+  partner: BirthInput = PARTNER,
+  birth = NO_BIRTH,
+  mine: BirthInput = MINE,
+  mode: ViewMode = 'expert',
+) {
   const inputs: GunghapInputs = { mine, partner };
   const results: GunghapResults = { mine: resultOf(mine), partner: resultOf(partner) };
-  return { card: gunghapCardOf(inputs, results, birth), results };
+  return { card: gunghapCardOf(inputs, results, { birth, mode }), results };
 }
 
 /** 이미지에 그릴 글 전부 */
@@ -111,6 +117,21 @@ describe('궁합 이미지의 내용', () => {
     expect(card.sections[0]?.points[0]?.elements).toBe(
       '상대가 가진 기운: 목(木) · 내가 가진 기운: 금(金)',
     );
+  });
+
+  it('쉬운 모드는 글자와 기운을 한자 이름 없이 적는다 (T20.2)', () => {
+    const { card } = cardOf(PARTNER, NO_BIRTH, MINE, 'easy');
+    expect(
+      card.parties.map(({ stem, branch, needed }) => [stem.korean, branch.korean, needed]),
+    ).toEqual([
+      ['무쇠', '용', '필요한 기운: 불'],
+      ['해', '호랑이', '필요한 기운: 쇠'],
+    ]);
+    expect(card.settings).toBeNull();
+    const elements = card.sections.flatMap((section) =>
+      section.points.map((p) => p.elements ?? ''),
+    );
+    expect(findHardWords([...elements, ...textsOf(card)].join(' '))).toEqual([]);
   });
 
   it('화면과 같은 한 줄과 해 볼 일, 찾아올 주소를 넣는다 (T18.7)', () => {

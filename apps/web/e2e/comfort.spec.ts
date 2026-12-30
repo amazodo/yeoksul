@@ -68,7 +68,11 @@ test('새벽만 알면 새벽으로 보고, 될 수 있는 시주를 알려 준�
   await place.press('Enter');
   await page.getByRole('button', { name: '사주 보기' }).click();
   await expect(page.getByText(/5월 15일 새벽\(시각 모름\)/)).toBeVisible();
+  await expect(page.getByText(/시의 칸은 비워 두고, 나머지 여섯 글자로 풀었어요/)).toBeVisible();
+  // 될 수 있는 시주의 이름은 전문가 모드에서 알린다 (T20.1)
+  await switchMode(page, '전문가 모드');
   await expect(page.getByText(/시주는 자시·축시·인시·묘시 가운데 하나입니다/)).toBeVisible();
+  await switchMode(page, '쉬운 모드');
   expect((await chartPillars(page))[0]).toBe('??');
   // 밤 11시 뒤의 이야기는 새벽에 태어난 사람에게 하지 않는다
   await expect(page.getByRole('heading', { name: /사주가 달라질 수/ })).toHaveCount(0);

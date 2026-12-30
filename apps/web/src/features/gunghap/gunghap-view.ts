@@ -9,6 +9,7 @@ import {
   compareGunghap,
   FILLING_ELEMENT_COUNT,
   gunghapLineKeyOf,
+  PILLAR_POSITIONS,
   readGunghap,
   type CalculationResult,
   type EokbuJudgment,
@@ -21,15 +22,22 @@ import {
   type InterpretationMode,
   type PillarPosition,
 } from '@yeoksul/engine';
-import { getSchoolProfile, type NeededElementGrade } from '@yeoksul/knowledge';
+import { getSchoolProfile, type FiveElement, type NeededElementGrade } from '@yeoksul/knowledge';
 import { getGunghapRows, listGunghapCards } from '@yeoksul/knowledge/gunghap';
 
 import { eokbuOf } from '@/features/saju/eokbu';
 import { evidenceCardsOf, type EvidenceCard } from '@/features/saju/interpretation-view';
-import { CHART_COLUMN_ORDER, elementLabel, pillarListLabel } from '@/features/saju/labels';
+import {
+  CHART_COLUMN_ORDER,
+  easyPillarListLabel,
+  elementLabel,
+  pillarListLabel,
+  plainElementName,
+} from '@/features/saju/labels';
 import { withSubject } from '@/features/saju/particles';
 import { branchRelationName, stemRelationName } from '@/features/saju/reading';
 import { webfontText } from '@/lib/hanja-forms';
+import type { ViewMode } from '@/stores/view-mode-store';
 
 const CARDS = listGunghapCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
@@ -105,16 +113,17 @@ export function pointTextOf(point: GunghapPoint, role: 'reading' | 'remedy'): st
   return webfontText(texts.join(' '));
 }
 
-/** 오행 이름 목록 ('목(木)·화(火)') */
-function elementNames(elements: GunghapElements[GunghapParty]): string {
-  return elements.map(elementLabel).join('·');
+/** 화면의 말: 쉬운 모드는 '불', 전문가 모드는 '화(火)' (T20.2) */
+function elementNamerOf(mode: ViewMode): (element: FiveElement) => string {
+  return mode === 'easy' ? plainElementName : elementLabel;
 }
 
 /**
  * 한 점이 말하는 오행. 카드 문장은 '필요한 기운'이라고만 해서 이름을 함께 보인다 (T10.4).
  * mine 방향은 내가 상대에게서 받는 쪽이라 '상대가 가진 기운'이다
  */
-export function elementNotesOf(elements: GunghapElements): string[] {
+export function elementNotesOf(elements: GunghapElements, mode: ViewMode): string[] {
+  const elementNames = (items: readonly FiveElement[]) => items.map(elementNamerOf(mode)).join('·');
   return [
     ...(elements.mine.length > 0 ? [`상대가 가진 기운: ${elementNames(elements.mine)}`] : []),
     ...(elements.partner.length > 0 ? [`내가 가진 기운: ${elementNames(elements.partner)}`] : []),
@@ -141,29 +150,39 @@ function unusedReason(eokbu: EokbuJudgment, party: GunghapParty): string {
 }
 
 /** 두 사람에게 필요한 기운(용신) */
-export function neededElementsOf(results: GunghapResults): NeededElementView[] {
+export function neededElementsOf(results: GunghapResults, mode: ViewMode): NeededElementView[] {
   return GUNGHAP_PARTIES.map((party) => {
     const eokbu = eokbuOf(results[party]);
     const needed = comparableYongsinOf(eokbu);
-    if (needed !== null) return { party, element: elementLabel(needed), reason: null };
+    if (needed !== null) return { party, element: elementNamerOf(mode)(needed), reason: null };
     return { party, element: null, reason: unusedReason(eokbu, party) };
   });
 }
 
 /** 태어난 시각을 모르는 사람이 있을 때의 안내 (모두 알면 null) */
-export function hourUnknownNote({ mine, partner }: GunghapResults): string | null {
+export function hourUnknownNote({ mine, partner }: GunghapResults, mode: ViewMode): string | null {
   if (mine.hourKnown && partner.hourKnown) return null;
   const one = mine.hourKnown ? '상대의' : '내';
   const owner = mine.hourKnown === partner.hourKnown ? '두 사람의' : one;
-  return `${owner} 태어난 시각을 몰라 시주를 빼고 견줬어요. 시각을 알면 필요한 기운과 오행을 견준 결과가 달라질 수 있어요.`;
+  return mode === 'easy'
+    ? `${owner} 태어난 시각을 몰라 시의 글자를 빼고 봤어요. 시각을 알면 풀이가 조금 달라질 수 있어요.`
+    : `${owner} 태어난 시각을 몰라 시주를 빼고 견줬어요. 시각을 알면 필요한 기운과 오행을 견준 결과가 달라질 수 있어요.`;
 }
 
 /** 경계 근처 출생이라 달라질 수 있는 기둥의 안내 (없으면 null, FR-CAL-11) */
-export function pillarChangeNote(result: CalculationResult, party: GunghapParty): string | null {
+export function pillarChangeNote(
+  result: CalculationResult,
+  party: GunghapParty,
+  mode: ViewMode,
+): string | null {
   const affected = new Set<PillarPosition>(result.boundaries.flatMap((item) => [...item.affects]));
   if (affected.size === 0) return null;
-  const pillars = pillarListLabel(CHART_COLUMN_ORDER.filter((position) => affected.has(position)));
-  const reason = result.hourKnown ? '시간 경계 가까이에 태어나' : '태어난 시각에 따라';
+  const easy = mode === 'easy';
+  const pillars = easy
+    ? easyPillarListLabel(PILLAR_POSITIONS.filter((position) => affected.has(position)))
+    : pillarListLabel(CHART_COLUMN_ORDER.filter((position) => affected.has(position)));
+  const near = easy ? '글자가 바뀌는 때 가까이에 태어나' : '시간 경계 가까이에 태어나';
+  const reason = result.hourKnown ? near : '태어난 시각에 따라';
   return `${reason} ${PARTY_WORDS[party].owner} ${withSubject(pillars)} 달라질 수 있어요. 달라지면 궁합 풀이도 달라져요.`;
 }
 

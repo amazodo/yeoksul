@@ -149,7 +149,7 @@ export function topicSections(source: SajuTextSource): TextSection[] {
 /** 강약과 용신: 쉬운 말과 용어로 쓴 요약 */
 export function yongsinSection({ result, analysis, southern }: SajuTextSource): TextSection {
   const report = yongsinReportOf(result, analysis);
-  const { rows, tip } = plainYongsinOf(report, southern);
+  const { rows, tip } = plainYongsinOf(report, { southern, easy: false });
   return {
     title: '강약과 용신',
     lines: [
@@ -171,7 +171,7 @@ export function daeunSection({ timeline, luck }: SajuTextSource): TextSection[] 
   const { view } = timeline;
   if (view === null) return [];
   const reading =
-    view.current === null ? [] : luckLines(daeunReadingOf(luck, view.current), 'decade');
+    view.current === null ? [] : luckLines(daeunReadingOf(luck, view.current), 'decade', 'detail');
   return [
     {
       title: '대운 (10년마다 바뀌는 운)',
@@ -191,7 +191,9 @@ export function seunSection({ timeline, luck }: SajuTextSource): TextSection[] {
     (year) => year <= range.last,
   );
   const seunLine = (year: number) => {
-    const text = luckLines(seunViewOf(luck, view.calculation.primary, year), 'year').join(' ');
+    const text = luckLines(seunViewOf(luck, view.calculation.primary, year), 'year', 'detail').join(
+      ' ',
+    );
     return `${String(year)}년 ${ganjiName(seunOf(year).ganji)}${text === '' ? '' : `: ${text}`}`;
   };
   const months = wolunOf(currentYear).map(

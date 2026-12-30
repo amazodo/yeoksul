@@ -4,13 +4,15 @@
  */
 import { analyzeChart, calculateSaju, type BirthInput } from '@yeoksul/engine';
 import { getSchoolProfile } from '@yeoksul/knowledge';
-import { checkSentence } from '@yeoksul/knowledge/expression';
+import { checkSentence, findHardWords } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
 import { describeInput } from '@/features/saju/input-summary';
 
 import { shareCardOf } from './share-card';
 import { cardHanja } from './share-image';
+
+import type { ViewMode } from '@/stores/view-mode-store';
 
 /** 풀이 네 줄 (고르는 것은 share-lines.test.ts가 본다) */
 const LINES = [
@@ -30,7 +32,7 @@ const SAMPLE: BirthInput = {
 const LEAK = /1990|5월 15일|14:30|오후 2시|종로|서울|여자|· 여 ·/;
 
 /** 결과 화면과 같은 계산과 분석으로 이미지 내용을 만든다 */
-function cardOf(input: BirthInput, includeBirth = false) {
+function cardOf(input: BirthInput, includeBirth = false, mode: ViewMode = 'expert') {
   const outcome = calculateSaju(input);
   if (!outcome.ok) throw new Error(outcome.error.code);
   const { result } = outcome;
@@ -38,6 +40,7 @@ function cardOf(input: BirthInput, includeBirth = false) {
   return shareCardOf(input, result, analyzeChart(result.pillars, variants), {
     includeBirth,
     lines: LINES,
+    mode,
   });
 }
 
@@ -65,6 +68,27 @@ describe('결과 이미지 내용', () => {
     expect(card.summary.at(-1)).toContain('목(木)은 없어요');
     expect(card.settings).toMatch(/^계산 기준: 기본 프로파일 · 자시 /);
     expect(card).toMatchObject({ title: '사주 풀이', lines: LINES, address: 'yeoksul.vercel.app' });
+  });
+
+  it('쉬운 모드는 해·달·날·시 차례로, 빗댄 말과 기운으로 적고 계산 기준은 뺀다 (T20.2)', () => {
+    const cards = [SAMPLE, { ...SAMPLE, time: { known: false } } as const].map((input) =>
+      cardOf(input, false, 'easy'),
+    );
+    const [card] = cards;
+    expect(card?.columns.map((column) => column.label)).toEqual(['해', '달', '날', '시']);
+    expect(card?.columns[2]?.stem).toMatchObject({
+      char: '庚',
+      korean: '무쇠',
+      detail: '쇠의 기운',
+    });
+    expect(card?.elements.map((item) => item.label)).toEqual(['나무', '불', '흙', '쇠', '물']);
+    expect(card?.summary[1]).toBe('내 힘: 강한 편 · 도움이 되는 기운: 불, 나무');
+    expect(card?.settings).toBeNull();
+    for (const { summary, notes, elementCaption } of cards) {
+      const text = [...summary, ...notes, elementCaption].join(' ');
+      expect(findHardWords(text), text).toEqual([]);
+      expect(summary.flatMap((sentence) => checkSentence(sentence, 'user'))).toEqual([]);
+    }
   });
 
   it('시각을 모르면 시주를 비우고 안내한다, 입춘 날이면 경계 안내도', () => {

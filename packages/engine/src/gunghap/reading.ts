@@ -9,6 +9,7 @@ import type { FiveElement, RuleCard } from '@yeoksul/knowledge';
 
 import {
   readingText,
+  remedyText,
   splitSentences,
   type InterpretationMode,
   type SentenceRole,
@@ -108,7 +109,10 @@ function elementsOf({ card, absorbed }: GunghapEntry, comparison: GunghapCompari
 function sentencesOf(card: RuleCard, mode: InterpretationMode): GunghapSentence[] {
   const texts = (text: string, role: GunghapSentence['role']) =>
     splitSentences(text).map((sentence) => ({ text: sentence, role }));
-  return [...texts(readingText(card, mode), 'reading'), ...texts(card.then.remedy ?? '', 'remedy')];
+  return [
+    ...texts(readingText(card, mode), 'reading'),
+    ...texts(remedyText(card, mode) ?? '', 'remedy'),
+  ];
 }
 
 /** 카드 묶음 → 점 */
@@ -135,7 +139,7 @@ export function readGunghap(
 ): GunghapReading {
   const matched = matchGunghapCards(cards, gunghapFacts(comparison));
   const { entries, omittedCardIds } =
-    mode === 'easy' ? bundleGunghapCards(matched, comparison) : singleGunghapCards(matched);
+    mode === 'expert' ? singleGunghapCards(matched) : bundleGunghapCards(matched, comparison);
   const hasFit = entries.some((entry) => sectionKindOf(entry.card) === 'fit');
   const sections = (hasFit ? SECTION_ORDER : SECTION_ORDER_WITHOUT_FIT).map((kind) => {
     const points = entries

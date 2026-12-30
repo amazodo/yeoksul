@@ -7,7 +7,8 @@ import {
 } from './check';
 
 /** 규칙 카드에서 검사할 문장 칸 */
-export type CardTextField = 'then.statement' | 'then.easy' | 'then.remedy';
+export type CardTextField =
+  'then.statement' | 'then.easy' | 'then.detail' | 'then.remedy' | 'then.remedyDetail';
 
 /** 카드 문장 하나와 읽는 사람 */
 export interface CardText {
@@ -21,12 +22,17 @@ export interface CardTextFindings extends CardText {
   readonly findings: readonly ExpressionFinding[];
 }
 
-/** 카드의 문장 칸을 모은다: 원문 요약은 전문가용, 쉬운 문장·보완 문장은 사용자용 */
+/** 카드의 문장 칸을 모은다: 원문 요약은 전문가용, 쉬운 문장·보완 문장과 그 자세한 문장은 사용자용 */
 export function ruleCardTexts(card: RuleCard): CardText[] {
-  const { statement, easy, remedy } = card.then;
+  const { statement, easy, detail, remedy, remedyDetail } = card.then;
   const texts: CardText[] = [{ field: 'then.statement', audience: 'expert', text: statement }];
-  if (easy !== undefined) texts.push({ field: 'then.easy', audience: 'user', text: easy });
-  if (remedy !== undefined) texts.push({ field: 'then.remedy', audience: 'user', text: remedy });
+  const add = (field: CardTextField, text: string | undefined): void => {
+    if (text !== undefined) texts.push({ field, audience: 'user', text });
+  };
+  add('then.easy', easy);
+  add('then.detail', detail);
+  add('then.remedy', remedy);
+  add('then.remedyDetail', remedyDetail);
   return texts;
 }
 

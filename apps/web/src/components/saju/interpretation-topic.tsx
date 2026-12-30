@@ -8,7 +8,7 @@ import {
   YEAR_TOPIC_HINT,
   type EvidenceCard,
 } from '@/features/saju/interpretation-view';
-import { paragraphTermsOf } from '@/features/saju/paragraph-terms';
+import { readableParagraphs } from '@/features/saju/readable';
 import type { TopicBase } from '@/features/saju/topic-base';
 import { readingModeOf } from '@/lib/feature-flags';
 import { webfontText } from '@/lib/hanja-forms';
@@ -45,27 +45,6 @@ export function EvidenceList({
   );
 }
 
-/** 쉬운 모드 문단에 나온 낱말의 풀이 (접어 둠, T8.5 RV-027·054). 궁합 풀이도 같이 쓴다 */
-export function ParagraphTerms({ text }: { text: string }) {
-  const terms = paragraphTermsOf(text);
-  if (terms.length === 0) return null;
-  return (
-    <details className="text-xs open:basis-full" data-terms>
-      <summary className="cursor-pointer text-muted-foreground">
-        낱말 풀이 ({terms.length}개)
-      </summary>
-      <dl className="space-y-1 pt-1.5 leading-relaxed">
-        {terms.map((entry) => (
-          <div key={entry.id} data-term={entry.id}>
-            <dt className="inline font-semibold">{entry.term}</dt>{' '}
-            <dd className="inline">{entry.easy}</dd>
-          </div>
-        ))}
-      </dl>
-    </details>
-  );
-}
-
 /** 쉬운 모드 문단의 접어 둔 근거: 카드 제목과 옛 책 자료, 줄인 카드 수 */
 function EasyEvidence({ topic }: { topic: DisplayTopic }) {
   const cards = evidenceCardsOf(topic.sentences.flatMap((sentence) => sentence.cardIds));
@@ -88,18 +67,23 @@ function EasyEvidence({ topic }: { topic: DisplayTopic }) {
   );
 }
 
-/** 쉬운 모드: 문단 하나와 접어 둔 '낱말 풀이' (근거는 숨겨 둔다, T17.1) */
+/** 쉬운 모드: 문장을 이어 짧은 문단으로 나눈다. 어려운 낱말이 없어 낱말 풀이를 두지 않는다 (T20.1) */
+export function EasyText({ sentences }: { sentences: readonly { readonly text: string }[] }) {
+  return readableParagraphs(sentences.map((sentence) => sentence.text).join(' ')).map((text) => (
+    <p key={text} className="text-pretty">
+      {webfontText(text)}
+    </p>
+  ));
+}
+
+/** 쉬운 모드의 주제 풀이 (근거는 숨겨 둔다, T17.1) */
 function EasyTopic({ topic }: { topic: DisplayTopic }) {
-  const text = topic.sentences.map((sentence) => sentence.text).join(' ');
   return (
     <>
-      <p className="text-pretty">{webfontText(text)}</p>
-      <div className="flex flex-wrap gap-x-4 gap-y-1">
-        <ParagraphTerms text={text} />
-        <EvidenceOnly>
-          <EasyEvidence topic={topic} />
-        </EvidenceOnly>
-      </div>
+      <EasyText sentences={topic.sentences} />
+      <EvidenceOnly>
+        <EasyEvidence topic={topic} />
+      </EvidenceOnly>
     </>
   );
 }
@@ -185,7 +169,9 @@ function TopicBody(props: {
   }
   return (
     <>
-      {base !== null && <ReadingLead headline={base.headline} paragraphs={base.paragraphs} />}
+      {base !== null && (
+        <ReadingLead headline={base.headline} paragraphs={base.paragraphs} easy={mode === 'easy'} />
+      )}
       <CardTopic topic={topic} mode={mode} label={label} />
       {base !== null && <AreaList areas={base.areas} />}
       {base !== null && <Remedy text={base.tip} />}

@@ -4,7 +4,6 @@
  * 카드에 없는 글은 받지 않으므로 이 경로를 아무 글이나 보내는 AI 창구로 쓸 수 없다 (남용 방지).
  */
 import {
-  EASY_SCHOOL_TEXT,
   NATAL_TOPICS,
   natalTopicCards,
   splitSentences,
@@ -67,7 +66,6 @@ function isAllowedTopic(cards: readonly RuleCard[], input: RefineTopicInput): bo
   return input.sentences.every((sentence) => {
     const cited = sentence.cardIds.map((id) => pool.get(id));
     if (cited.some((card) => card === undefined)) return false;
-    if (sentence.text === EASY_SCHOOL_TEXT) return true;
     return cited.some((card) => card !== undefined && cardSentences(card).includes(sentence.text));
   });
 }

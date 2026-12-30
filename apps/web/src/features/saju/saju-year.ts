@@ -75,10 +75,10 @@ export function yearNoteOf(
 ): string | null {
   if (year === null || nextYear === null) return null;
   if (year === nextYear) {
-    return `사주의 한 해는 입춘에 바뀌어서, ${ipchunLabelOf(year)}부터 들어오는 운이에요.${likenessOf(year)}`;
+    return `사주의 한 해는 설이 아니라 2월에 바뀌어서, ${ipchunLabelOf(year)}부터 들어오는 운이에요.${likenessOf(year)}`;
   }
   if (year === currentYear && thisYear === null) {
-    return `사주의 한 해는 입춘에 바뀌어서, ${ipchunLabelOf(nextYear)} 전까지는 아직 ${String(year)}년의 운이에요.`;
+    return `사주의 한 해는 설이 아니라 2월에 바뀌어서, ${ipchunLabelOf(nextYear)} 전까지는 아직 ${String(year)}년의 운이에요.`;
   }
   return null;
 }

@@ -6,6 +6,7 @@ import {
   drawAddress,
   drawCell,
   drawFinePrint,
+  finePrintOf,
   drawHeader,
   FIRST_LINE,
   imageHeight,
@@ -105,7 +106,7 @@ function drawFooter(ctx: ShareCanvas, card: ShareCard, theme: ShareTheme, top: n
   ctx.fillStyle = palette.muted;
   for (const text of card.notes) y = paragraph(ctx, text, y, TEXT.note, theme);
   y = drawAddress(ctx, card.address, theme, y);
-  return drawFinePrint(ctx, [card.settings, card.disclaimer], theme, y);
+  return drawFinePrint(ctx, finePrintOf(card), theme, y);
 }
 
 /**

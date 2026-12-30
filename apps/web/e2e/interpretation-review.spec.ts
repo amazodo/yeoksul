@@ -126,11 +126,13 @@ for (const review of REVIEW_CASES) {
     expect(body).not.toMatch(review.leak);
     expect([...jsonKeys(JSON.parse(body))].sort()).toEqual(ALLOWED_BODY_KEYS);
 
-    // 전문가 모드: 근거를 숨긴 동안은 같은 쉬운 풀이를 쓴다 (AI로 다듬지 않은 규칙 원문, T17.1)
+    // 전문가 모드: 같은 카드를 역학 낱말로 적은 글. 근거는 없고 AI로 다듬지 않는다 (T17.1, T20.1)
     await switchMode(page, '전문가 모드');
     await expect(section).toHaveAttribute('data-refine', 'off');
     const expertTexts = await section.locator('p, [data-moment] dd').allTextContents();
-    expect(expertTexts).toEqual(easyTexts);
+    expect(flaggedSentences(expertTexts, 'user')).toEqual([]);
+    expect(expertTexts.join(' ')).toMatch(/일간|일지|격국/u);
+    expect(easyTexts.join(' ')).not.toMatch(/일간|일지|격국/u);
     await expect(section).not.toContainText(/근거|카드 [a-z]+-|[A-Z]{2}-[A-Z]\d+|[『「]/u);
     expect(bodies).toHaveLength(1);
     const easyCount = easyTexts.flatMap(sentencesOf).length;

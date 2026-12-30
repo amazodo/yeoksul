@@ -1,7 +1,14 @@
 import { z } from 'zod';
 
 import { REGULAR_GYEOKGUK } from '../chart-judgments';
-import { FIVE_ELEMENTS, STEMS, STRENGTH_LEVELS, TEN_GOD_GROUPS, TEN_GODS } from '../constants';
+import {
+  FIVE_ELEMENTS,
+  SINSAL_IDS,
+  STEMS,
+  STRENGTH_LEVELS,
+  TEN_GOD_GROUPS,
+  TEN_GODS,
+} from '../constants';
 import { defineRowSchema } from '../table';
 import { CAREER_CUES, HEALTH_PATTERNS, SELF_POWERS, WEALTH_AMOUNTS } from '../topic-facts';
 
@@ -41,7 +48,17 @@ export const topicHealthMissingRowSchema = defineRowSchema({
 /** 태어난 날의 글자를 빗댄 한마디 (topic-self-stems, T18.5) */
 export const topicSelfStemRowSchema = defineRowSchema({
   stem: z.enum(STEMS),
+  /** 쉬운 모드의 여덟 글자 표에 적는 짧은 이름 (T20.1) */
+  image: z.string().min(1),
   headline: z.string().min(1),
+});
+
+/** 쉬운 모드의 타고난 별: 신살 1군의 한마디와 풀이 (topic-stars, T20.1) */
+export const topicStarRowSchema = defineRowSchema({
+  sinsal: z.enum(SINSAL_IDS),
+  name: z.string().min(1),
+  headline: z.string().min(1),
+  text: z.string().min(1),
 });
 
 /** 내 힘이 잘 쓰이는 때 (topic-self-powers, T18.5) */
