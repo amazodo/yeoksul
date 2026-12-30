@@ -28,6 +28,16 @@ describe('자미두수 표', () => {
     for (const row of rows) expect(new Set(row.transforms).size).toBe(row.transforms.length);
   });
 
+  it('밝기는 큰 별마다 열두 자리이고, 그늘진 말은 그늘진 자리가 있는 별에만 있다 (T14.6)', () => {
+    const lights = getZiweiRows('ziwei-lights');
+    expect(lights.map((row) => row.id)).toEqual(ZIWEI_STARS.slice(0, MAJOR_COUNT));
+    for (const { id, grades, dim } of lights) {
+      expect(/[불함]/u.test(grades), id).toBe(dim !== undefined);
+    }
+    expect(getZiweiRows('ziwei-limits').map((row) => row.palace)).toEqual(ZIWEI_PALACES);
+    expect(getZiweiRows('ziwei-year-branches').map((row) => row.branch)).toEqual(BRANCHES);
+  });
+
   it('납음 서른이 육십갑자를 차례로 둘씩 묶고, 이름 끝 글자가 오행과 같다', () => {
     const rows = getZiweiRows('nayin');
     const cycle = Array.from({ length: 60 }, (_, index) => {

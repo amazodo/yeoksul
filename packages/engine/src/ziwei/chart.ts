@@ -15,6 +15,7 @@ import {
   type ZiweiPalaceRow,
   type ZiweiStarRow,
   type ZiweiTransform,
+  type ZiweiYearBranchRow,
   type ZiweiYearStemRow,
 } from '@yeoksul/knowledge';
 
@@ -28,6 +29,7 @@ export interface ZiweiTables {
   readonly palaces: readonly ZiweiPalaceRow[];
   readonly stars: readonly ZiweiStarRow[];
   readonly yearStems: readonly ZiweiYearStemRow[];
+  readonly yearBranches: readonly ZiweiYearBranchRow[];
   readonly nayin: readonly NayinRow[];
 }
 
@@ -146,14 +148,32 @@ function starIndexOf(star: ZiweiStarRow, birth: ZiweiBirth, bases: BaseIndexes):
   return branchIndex(star.start) + star.offset * steps;
 }
 
-/** 자미·천부·녹존·역마의 자리 */
-function baseIndexesOf(birth: ZiweiBirth, bureau: ZiweiBureau, row: ZiweiYearStemRow): BaseIndexes {
+/** 태어난 해의 지지의 행 */
+export function yearBranchRowOf(branch: Branch, tables: ZiweiTables): ZiweiYearBranchRow {
+  const row = tables.yearBranches.find((item) => item.branch === branch);
+  if (row === undefined) throw new Error(`연지의 행이 없습니다: ${branch}`);
+  return row;
+}
+
+/** 자미·천부와 태어난 해로 놓는 별들의 자리 */
+function baseIndexesOf(
+  birth: ZiweiBirth,
+  bureau: ZiweiBureau,
+  row: ZiweiYearStemRow,
+  { fire, bell }: ZiweiYearBranchRow,
+): BaseIndexes {
+  const hour = branchIndex(birth.hourBranch);
   const jami = branchIndex(jamiBranchOf(birth.lunar.day, bureau.number));
   return {
     jami,
     cheonbu: MIRROR_SUM - jami,
     nokjon: branchIndex(row.nokjon),
     yeokma: branchIndex(threeCombinationSinsalOf(birth.yearBranch).yeokma),
+    goe: branchIndex(row.goe),
+    wol: branchIndex(row.wol),
+    // 화성과 영성은 해마다의 첫 자리에서 태어난 시만큼 나아간다 (T14.6)
+    fire: branchIndex(fire) + hour,
+    bell: branchIndex(bell) + hour,
   };
 }
 
@@ -161,7 +181,7 @@ function baseIndexesOf(birth: ZiweiBirth, bureau: ZiweiBureau, row: ZiweiYearSte
 function placeStars(birth: ZiweiBirth, bureau: ZiweiBureau, tables: ZiweiTables) {
   const row = tables.yearStems.find((item) => item.stem === birth.yearStem);
   if (row === undefined) throw new Error(`연간의 행이 없습니다: ${birth.yearStem}`);
-  const bases = baseIndexesOf(birth, bureau, row);
+  const bases = baseIndexesOf(birth, bureau, row, yearBranchRowOf(birth.yearBranch, tables));
   return tables.stars.map((star) => ({
     star,
     branch: branchAt(starIndexOf(star, birth, bases)),

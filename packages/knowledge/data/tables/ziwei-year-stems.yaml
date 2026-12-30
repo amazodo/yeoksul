@@ -2,17 +2,25 @@
 kind: table
 id: ziwei-year-stems
 title: 자미두수 연간
-description: '사화는 화록·화권·화과·화기 차례다. 원문은 甲만 이름을 붙여 적고 나머지는 노래의 차례를 따른다. 戊·庚·壬은 책마다 다르며 여기서는 이 책을 따른다.'
+description: '사화는 화록·화권·화과·화기 차례다. 원문은 甲만 이름을 붙여 적고 나머지는 노래의 차례를 따른다. 戊·庚·壬은 책마다 다르며 여기서는 이 책을 따른다. goe와 wol은 천괴와 천월의 자리다. 이 책의 丙丁 줄은 「狗」(戌)로 적혔으나, 같은 노래를 적은 다른 책(DV-D66)과 다른 프로그램(DV-D54)이 모두 酉라서 酉로 고쳐 쓴다(T14.6).'
 sources:
-  - { id: DV-D59, locator: '卷二 「安祿存星訣」 · 「安祿權科忌四星變化訣」' }
+  - { id: DV-D59, locator: '卷二 「安祿存星訣」 · 「安祿權科忌四星變化訣」 · 「安天魁天鉞訣」' }
+  - { id: DV-D66, locator: '卷七 天乙貴人' }
+  - { id: DV-D54, locator: 'ziwei-doushu 명반 120개의 天魁·天鉞' }
 rows:
-  - { stem: 甲, nokjon: 寅, transforms: [yeomjeong, pagun, mugok, taeyang] }
-  - { stem: 乙, nokjon: 卯, transforms: [cheongi, cheonryang, jami, taeeum] }
-  - { stem: 丙, nokjon: 巳, transforms: [cheondong, cheongi, munchang, yeomjeong] }
-  - { stem: 丁, nokjon: 午, transforms: [taeeum, cheondong, cheongi, geomun] }
-  - { stem: 戊, nokjon: 巳, transforms: [tamrang, taeeum, ubil, cheongi] }
-  - { stem: 己, nokjon: 午, transforms: [mugok, tamrang, cheonryang, mungok] }
-  - { stem: 庚, nokjon: 申, transforms: [taeyang, mugok, taeeum, cheondong] }
-  - { stem: 辛, nokjon: 酉, transforms: [geomun, taeyang, mungok, munchang] }
-  - { stem: 壬, nokjon: 亥, transforms: [cheonryang, jami, cheonbu, mugok] }
-  - { stem: 癸, nokjon: 子, transforms: [pagun, geomun, taeeum, tamrang] }
+  - { stem: 甲, nokjon: 寅, goe: 丑, wol: 未, transforms: [yeomjeong, pagun, mugok, taeyang] }
+  - { stem: 乙, nokjon: 卯, goe: 子, wol: 申, transforms: [cheongi, cheonryang, jami, taeeum] }
+  - {
+      stem: 丙,
+      nokjon: 巳,
+      goe: 亥,
+      wol: 酉,
+      transforms: [cheondong, cheongi, munchang, yeomjeong],
+    }
+  - { stem: 丁, nokjon: 午, goe: 亥, wol: 酉, transforms: [taeeum, cheondong, cheongi, geomun] }
+  - { stem: 戊, nokjon: 巳, goe: 丑, wol: 未, transforms: [tamrang, taeeum, ubil, cheongi] }
+  - { stem: 己, nokjon: 午, goe: 子, wol: 申, transforms: [mugok, tamrang, cheonryang, mungok] }
+  - { stem: 庚, nokjon: 申, goe: 丑, wol: 未, transforms: [taeyang, mugok, taeeum, cheondong] }
+  - { stem: 辛, nokjon: 酉, goe: 午, wol: 寅, transforms: [geomun, taeyang, mungok, munchang] }
+  - { stem: 壬, nokjon: 亥, goe: 卯, wol: 巳, transforms: [cheonryang, jami, cheonbu, mugok] }
+  - { stem: 癸, nokjon: 子, goe: 卯, wol: 巳, transforms: [pagun, geomun, taeeum, tamrang] }

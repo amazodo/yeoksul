@@ -1,0 +1,21 @@
+# 태어난 해의 지지 — 화성과 영성, 소한의 첫 자리 (T14.6)
+kind: table
+id: ziwei-year-branches
+title: 자미두수 연지
+description: 'fire와 bell은 子시에 화성과 영성이 드는 자리다. 태어난 시만큼 나아간다. minor는 한 살의 소한이 머무는 자리다. 남자는 나아가고 여자는 물러난다.'
+sources:
+  - { id: DV-D59, locator: '卷二 「安火鈴二星訣」 · 「安小限訣」' }
+  - { id: DV-D54, locator: 'ziwei-doushu 명반 120개의 火星·鈴星' }
+rows:
+  - { branch: 子, fire: 寅, bell: 戌, minor: 戌 }
+  - { branch: 丑, fire: 卯, bell: 戌, minor: 未 }
+  - { branch: 寅, fire: 丑, bell: 卯, minor: 辰 }
+  - { branch: 卯, fire: 酉, bell: 戌, minor: 丑 }
+  - { branch: 辰, fire: 寅, bell: 戌, minor: 戌 }
+  - { branch: 巳, fire: 卯, bell: 戌, minor: 未 }
+  - { branch: 午, fire: 丑, bell: 卯, minor: 辰 }
+  - { branch: 未, fire: 酉, bell: 戌, minor: 丑 }
+  - { branch: 申, fire: 寅, bell: 戌, minor: 戌 }
+  - { branch: 酉, fire: 卯, bell: 戌, minor: 未 }
+  - { branch: 戌, fire: 丑, bell: 卯, minor: 辰 }
+  - { branch: 亥, fire: 酉, bell: 戌, minor: 丑 }

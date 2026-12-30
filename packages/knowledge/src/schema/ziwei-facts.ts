@@ -23,7 +23,7 @@ export const ZIWEI_PALACES = [
 ] as const;
 export type ZiweiPalace = (typeof ZIWEI_PALACES)[number];
 
-/** 별: 주성 열넷과 보조성 열 (ziwei-stars 표의 차례) */
+/** 별: 주성 열넷과 보조성 열넷 (ziwei-stars 표의 차례) */
 export const ZIWEI_STARS = [
   'jami',
   'cheongi',
@@ -49,6 +49,10 @@ export const ZIWEI_STARS = [
   'cheonma',
   'jigeop',
   'cheongong',
+  'cheongoe',
+  'cheonwol',
+  'hwaseong',
+  'yeongseong',
 ] as const;
 export type ZiweiStar = (typeof ZIWEI_STARS)[number];
 
@@ -57,7 +61,18 @@ export const ZIWEI_TRANSFORMS = ['nok', 'gwon', 'gwa', 'gi'] as const;
 export type ZiweiTransform = (typeof ZIWEI_TRANSFORMS)[number];
 
 /** 별을 놓는 기준 */
-export const ZIWEI_BASES = ['jami', 'cheonbu', 'nokjon', 'yeokma', 'hour', 'month'] as const;
+export const ZIWEI_BASES = [
+  'jami',
+  'cheonbu',
+  'nokjon',
+  'yeokma',
+  'goe',
+  'wol',
+  'fire',
+  'bell',
+  'hour',
+  'month',
+] as const;
 export type ZiweiBase = (typeof ZIWEI_BASES)[number];
 
 /** 별과 상관없는 안내: 명궁에 주성이 없음, 신궁, 읽는 법 */

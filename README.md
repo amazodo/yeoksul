@@ -441,7 +441,7 @@ yeoksul/
 - [x] T13.6 날 고르기의 시각과 방향 — 날마다 좋은 때와 비울 때, 이사 가는 쪽에 걸리는 것 ([기록](docs/tasks/T13.6-daypick-hours.md))
 - [x] T14.1~T14.4 자미두수 — 음력 생일과 태어난 시로 열두 자리에 별을 놓고 나를 보는 자리를 풀이함 ([계획](docs/proposal-ziwei.md), [기록](docs/tasks/T14.4-ziwei-screen.md))
 - [x] T14.5 자미두수 대조와 점수 — 다른 프로그램의 명반 120개와 대조, 재물·일·바깥 활동 풀이 ([기록](docs/tasks/T14.5-ziwei-score.md))
-- [ ] T14.6 자미두수의 때의 운과 남은 별 — 보류. 근거를 찾아야 함
+- [x] T14.6 자미두수의 때의 운과 남은 별 — 지금의 열 해, 올해와 다음 해, 별 넷과 밝기 ([기록](docs/tasks/T14.6-ziwei-limits.md))
 - [x] T15.1~T15.3 집 살펴보기(풍수) — 옛 책이 꼽은 집의 빈 점과 찬 점으로 손볼 곳을 알려 줌 ([계획](docs/proposal-house.md), [기록](docs/tasks/T15.3-house-screen.md))
 - [x] T15.5 집 살펴보기의 방향과 종합 풀이 — 볕, 문·안방·부엌의 어울림, 나에게 맞는 방향, 공간 여섯 곳 ([기록](docs/tasks/T15.5-house-directions.md))
 - [ ] T15.4 풍수의 24방위와 현공비성 — 보류. 다른 판본과 대조해야 함

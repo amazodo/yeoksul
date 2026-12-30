@@ -9,6 +9,7 @@ import {
   TRANSFORM_MARKS,
   ziweiBirthLabel,
 } from '@/features/ziwei/ziwei-view';
+import type { DecadeLine } from '@/features/ziwei/ziwei-limits-view';
 import { cn } from '@/lib/utils';
 import type { ViewMode } from '@/stores/view-mode-store';
 
@@ -33,8 +34,21 @@ function StarName({ item }: { item: PlacedStar }) {
   );
 }
 
+/** 그 자리에 머무는 열 해의 나이 (T14.6) */
+function CellAges({ decade: { ages, isNow } }: { decade: DecadeLine }) {
+  return (
+    <span
+      className={cn('inline-block pl-1 tabular-nums', isNow && 'font-bold underline')}
+      data-cell-ages
+    >
+      {ages}
+    </span>
+  );
+}
+
 /** 궁 하나의 칸 */
-function PalaceCell({ item, mode }: { item: PlacedPalace; mode: ViewMode }) {
+function PalaceCell(props: { item: PlacedPalace; mode: ViewMode; decade: DecadeLine | undefined }) {
+  const { item, mode, decade } = props;
   const { palace, stem, branch, isBody, stars } = item;
   const isLife = palace.id === 'ming';
   return (
@@ -58,6 +72,7 @@ function PalaceCell({ item, mode }: { item: PlacedPalace; mode: ViewMode }) {
       </ul>
       <p className="mt-auto text-xs md:text-sm">
         {mode === 'expert' ? `${stem}${branch}` : ganjiReading(branch)}
+        {decade !== undefined && <CellAges decade={decade} />}
       </p>
     </li>
   );
@@ -93,11 +108,29 @@ function ChartCenter({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
   );
 }
 
+/** 그림 읽는 법 */
+function ChartGuide() {
+  return (
+    <p className="text-xs leading-relaxed text-band-muted md:text-sm">
+      금색으로 채운 자리가 나를 보는 명궁이에요. 록·권·과·기는 태어난 해가 별에 붙인 네 가지
+      변화예요. 가운데의 이름은 별을 놓는 틀이고, 칸 아래의 나이는 그 자리에 머무는 열 해예요.
+    </p>
+  );
+}
+
+/** 열두 자리 그림의 속성 */
+interface PalaceChartProps {
+  readonly chart: ZiweiChart;
+  readonly mode: ViewMode;
+  /** 열 해마다의 차례. 오늘을 모르면 비어 있다 */
+  readonly decades: readonly DecadeLine[];
+}
+
 /**
  * 열두 자리 그림 (FR-ZW-03). 읽는 차례는 명궁부터이고, 자리는 지지로 정한다.
  * 밤하늘처럼 남색 판에 금색 줄로 긋고, 나를 보는 명궁만 금색으로 채운다 (T16.5)
  */
-export function PalaceChart({ chart, mode }: { chart: ZiweiChart; mode: ViewMode }) {
+export function PalaceChart({ chart, mode, decades }: PalaceChartProps) {
   return (
     <section aria-labelledby="ziwei-chart-title" className="text-band-foreground">
       <BandStage className="space-y-3">
@@ -108,16 +141,18 @@ export function PalaceChart({ chart, mode }: { chart: ZiweiChart; mode: ViewMode
           <div className="relative border border-gold/70" data-ziwei-chart>
             <ol className="grid grid-cols-4 grid-rows-4 md:min-h-[36rem]">
               {chart.palaces.map((item) => (
-                <PalaceCell key={item.palace.id} item={item} mode={mode} />
+                <PalaceCell
+                  key={item.palace.id}
+                  item={item}
+                  mode={mode}
+                  decade={decades.find(({ palace }) => palace === item.palace.id)}
+                />
               ))}
             </ol>
             <ChartCenter chart={chart} mode={mode} />
           </div>
         </div>
-        <p className="text-xs leading-relaxed text-band-muted md:text-sm">
-          금색으로 채운 자리가 나를 보는 명궁이에요. 록·권·과·기는 태어난 해가 별에 붙인 네 가지
-          변화예요. 가운데의 이름은 별을 놓는 틀이에요.
-        </p>
+        <ChartGuide />
       </BandStage>
     </section>
   );

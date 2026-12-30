@@ -25,7 +25,7 @@ import {
 } from '@/features/fortune/reference-view';
 import { withSubject } from '@/features/saju/particles';
 
-import { bodyReadingOf, lifeReadingOf, transformReadingsOf } from './ziwei-view';
+import { bodyReadingOf, lifeReadingOf, transformReadingsOf, ZIWEI_LIGHTS } from './ziwei-view';
 
 const CARDS = listZiweiCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
@@ -55,6 +55,10 @@ const STAR_EFFECTS: Partial<Record<ZiweiStar, string>> = {
   tara: '속으로 끙끙 앓으며 늦어지기 쉬워요',
   jigeop: '애써 모은 것이 새기 쉬워요',
   cheongong: '생각은 큰데 손에 잡히는 것이 비기 쉬워요',
+  cheongoe: '앞에서 끌어 주는 어른을 만나기 쉬워요',
+  cheonwol: '뒤에서 밀어 주는 사람이 있어요',
+  hwaseong: '불같이 서두르다 식기 쉬워요',
+  yeongseong: '속에 쌓인 것이 갑자기 터지기 쉬워요',
 };
 const TRANSFORM_EFFECTS: Readonly<Record<ZiweiTransform, string>> = {
   nok: '화록이 붙어 복이 더해져요',
@@ -74,7 +78,14 @@ function starName(star: ZiweiStar): string {
 }
 
 /** 까닭 하나의 풀이 */
-function effectOf({ star, transform }: ZiweiScorePart): string {
+export function ziweiEffectOf({
+  star,
+  transform,
+  light,
+}: Pick<ZiweiScorePart, 'star' | 'transform' | 'light'>): string {
+  if (light !== null) {
+    return `${withSubject(starName(star))} ${light === 'bright' ? '밝은' : '그늘진'} 자리에 놓였어요`;
+  }
   if (transform !== null) return `${starName(star)}에 ${TRANSFORM_EFFECTS[transform]}`;
   return `${withSubject(starName(star))} 놓여 ${STAR_EFFECTS[star] ?? ''}`;
 }
@@ -145,18 +156,18 @@ function areaOf(
   const mine = parts.filter((part) => part.palace === id);
   const sum = mine.reduce((total, part) => total + part.points, 0);
   const closing = sum > 0 ? words.good : sum < 0 ? words.care : words.even;
-  const effects = mine.map((part) => `${effectOf(part)}.`);
+  const effects = mine.map((part) => `${ziweiEffectOf(part)}.`);
   const text = [majorTextOf(palaceOf(chart, id)), ...effects, closing].join(' ');
   return { id, title: words.title, text };
 }
 
 /** 명반의 종합 풀이 */
 export function ziweiReportOf(chart: ZiweiChart): ZiweiReport {
-  const { result, parts } = scoreZiwei(chart);
+  const { result, parts } = scoreZiwei(chart, ZIWEI_LIGHTS);
   const factorsOf = (sign: number) =>
     parts
       .filter((part) => Math.sign(part.points) === sign)
-      .map((part) => ({ theme: themeOf(part.palace), text: `${effectOf(part)}.` }));
+      .map((part) => ({ theme: themeOf(part.palace), text: `${ziweiEffectOf(part)}.` }));
   return {
     result,
     parts,
@@ -177,18 +188,21 @@ function starNames(stars: readonly ZiweiStar[]): string {
 
 /** 점수를 셈한 내역 */
 function scorePartsOf(parts: readonly ZiweiScorePart[]): string[] {
-  const { life, other } = ZIWEI_WEIGHTS;
-  const lines = parts.map(({ palace, star, transform, points }) => {
-    const name = transform === null ? starName(star) : TRANSFORM_NAMES[transform];
+  const { life, other, light: lightPoints } = ZIWEI_WEIGHTS;
+  const lines = parts.map(({ palace, star, transform, light, points }) => {
+    const own = light === null ? starName(star) : `${starName(star)}의 ${LIGHT_NAMES[light]}`;
+    const name = transform === null ? own : TRANSFORM_NAMES[transform];
     const sign = points > 0 ? '+' : '-';
     return `${themeOf(palace)} — ${name}: ${sign}${String(Math.abs(points))}점`;
   });
   return [
     `더하는 것: ${starNames(HELPFUL_ZIWEI_STARS)}과 화록·화권·화과. 명궁은 ${String(life)}점, 나머지는 ${String(other)}점`,
     `빼는 것: ${starNames(HARSH_ZIWEI_STARS)}과 화기. 점수의 크기는 같아요`,
+    `명궁의 큰 별이 밝은 자리면 ${String(lightPoints)}점을 더하고, 그늘진 자리면 그만큼 빼요`,
     ...lines,
   ];
 }
+const LIGHT_NAMES = { bright: '밝기', dim: '그늘' } as const;
 const TRANSFORM_NAMES: Readonly<Record<ZiweiTransform, string>> = {
   nok: '화록',
   gwon: '화권',
@@ -204,7 +218,11 @@ const METHOD_NOTES: readonly ReferenceNote[] = [
   },
   {
     title: '넣은 별과 뺀 별',
-    text: '『자미두수전서』에서 놓는 법을 확인한 별 스물넷만 썼어요. 천괴·천월은 책의 글자가 다른 책과 달라서, 화성·영성은 시각마다 놓는 법을 찾지 못해서 뺐어요. 별의 밝기와 열 해마다의 운도 아직 없어요.',
+    text: '『자미두수전서』에서 놓는 법을 확인한 별 스물여덟을 썼어요. 천괴·천월은 책의 한 글자가 잘못 적힌 것으로 보고 다른 책을 따랐어요. 그 밖의 작은 별들은 넣지 않았어요.',
+  },
+  {
+    title: '열 해마다의 운을 세는 법',
+    text: '첫 열 해가 시작하는 나이는 오행국의 수이고, 명궁에서 시작해요. 책의 노래는 그다음 궁에서 시작한다고도 적었지만 지금 널리 쓰는 법을 따랐어요. 나이는 태어난 해를 한 살로 세요.',
   },
   {
     title: '다른 앱과 다를 수 있는 곳',

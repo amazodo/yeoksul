@@ -671,6 +671,114 @@ export const ZIWEI_CARDS: RuleCardDocument[] = [
         "references": []
       },
       {
+        "id": "ziwei-star-cheongoe",
+        "title": "천괴(天魁)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "ziwei.star",
+          "op": "eq",
+          "value": "cheongoe"
+        },
+        "then": {
+          "statement": "앞에서 끌어 주는 사람의 별이다. 원문은 시험에 붙는 별(二星主科甲)로 본다.",
+          "easy": "앞에서 끌어 주는 어른이나 선배를 만나기 쉬운 별이에요. 배우는 일과 시험에 힘이 된다고 봤어요.",
+          "tags": [
+            "ziwei",
+            "star",
+            "minor"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D59",
+            "locator": "卷二 「安天魁天鉞訣」"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "ziwei-star-cheonwol",
+        "title": "천월(天鉞)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "ziwei.star",
+          "op": "eq",
+          "value": "cheonwol"
+        },
+        "then": {
+          "statement": "천괴와 짝을 이루는 별이다. 원문은 귀인의 자리(此是貴人方)라고 한다.",
+          "easy": "뒤에서 조용히 밀어 주는 사람이 있는 별이에요. 어려울 때 뜻밖의 도움을 얻는다고 봤어요.",
+          "tags": [
+            "ziwei",
+            "star",
+            "minor"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D59",
+            "locator": "卷二 「安天魁天鉞訣」"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "ziwei-star-hwaseong",
+        "title": "화성(火星)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "ziwei.star",
+          "op": "eq",
+          "value": "hwaseong"
+        },
+        "then": {
+          "statement": "남두를 돕는 별이다. 원문은 「性剛強」이라고 한다.",
+          "easy": "불같이 빠르고 센 힘의 별이에요. 시작은 누구보다 빠르니 끝낼 날도 함께 정해 두면 힘이 돼요.",
+          "tags": [
+            "ziwei",
+            "star",
+            "minor"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D59",
+            "locator": "卷二 火星 · 「火星入限吉凶訣」"
+          }
+        ],
+        "references": []
+      },
+      {
+        "id": "ziwei-star-yeongseong",
+        "title": "영성(鈴星)",
+        "school": "common",
+        "confidence": "low",
+        "when": {
+          "fact": "ziwei.star",
+          "op": "eq",
+          "value": "yeongseong"
+        },
+        "then": {
+          "statement": "남두를 돕는 별이다. 원문은 「膽大出眾」이라고 한다.",
+          "easy": "겉은 조용해도 속에서 불이 타는 별이에요. 담이 큰 만큼 마음에 쌓인 것을 자주 풀어 주세요.",
+          "tags": [
+            "ziwei",
+            "star",
+            "minor"
+          ]
+        },
+        "sources": [
+          {
+            "id": "DV-D59",
+            "locator": "卷二 鈴星 · 「鈴星入限吉凶訣」"
+          }
+        ],
+        "references": []
+      },
+      {
         "id": "ziwei-transform-nok",
         "title": "화록(化祿)",
         "school": "common",

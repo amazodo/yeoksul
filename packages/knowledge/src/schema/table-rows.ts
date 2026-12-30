@@ -91,7 +91,10 @@ import {
   nayinRowSchema,
   ziweiPalaceRowSchema,
   ziweiStarRowSchema,
+  ziweiYearBranchRowSchema,
   ziweiYearStemRowSchema,
+  ziweiLightRowSchema,
+  ziweiLimitRowSchema,
 } from './rows/ziwei';
 
 /**
@@ -155,6 +158,9 @@ export const TABLE_ROW_SCHEMAS = {
   'ziwei-palaces': ziweiPalaceRowSchema,
   'ziwei-stars': ziweiStarRowSchema,
   'ziwei-year-stems': ziweiYearStemRowSchema,
+  'ziwei-year-branches': ziweiYearBranchRowSchema,
+  'ziwei-lights': ziweiLightRowSchema,
+  'ziwei-limits': ziweiLimitRowSchema,
   nayin: nayinRowSchema,
   'house-directions': houseDirectionRowSchema,
   'house-stars': houseStarRowSchema,
@@ -244,6 +250,9 @@ export const ZIWEI_TABLE_IDS = [
   'ziwei-palaces',
   'ziwei-stars',
   'ziwei-year-stems',
+  'ziwei-year-branches',
+  'ziwei-lights',
+  'ziwei-limits',
   'nayin',
 ] as const satisfies readonly TableId[];
 

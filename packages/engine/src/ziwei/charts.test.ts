@@ -11,18 +11,25 @@ import { describe, expect, it } from 'vitest';
 
 import { solarToLunar } from '../calendar/lunar';
 import { yearPillarOf } from '../pillars/four-pillars';
+import type { Sex } from '../types/input';
 import { itemAt } from '../util/math';
 import { ziweiChartOf, type ZiweiChart, type ZiweiTables } from './chart';
+import { ziweiDecades } from './limits';
 
 const CHARTS_CSV = join(import.meta.dirname, '../../../../data/reference/ziwei-charts/charts.csv');
 const TABLES: ZiweiTables = {
   palaces: getZiweiRows('ziwei-palaces'),
   stars: getZiweiRows('ziwei-stars'),
   yearStems: getZiweiRows('ziwei-year-stems'),
+  yearBranches: getZiweiRows('ziwei-year-branches'),
   nayin: getZiweiRows('nayin'),
 };
 /** 윤달을 앞뒤로 나누는 날 (iztro는 15일까지를 그달, 16일부터를 다음 달로 센다) */
 const LEAP_SPLIT_DAY = 15;
+
+/** 별 다음의 칸: 사화, 성별, 대한, 밝기 */
+const FIRST_LATE_CELL = 7;
+const LIGHTS = getZiweiRows('ziwei-lights');
 
 /** 자료의 한 줄 */
 interface ChartRow {
@@ -34,18 +41,26 @@ interface ChartRow {
   readonly body: string;
   readonly stars: string;
   readonly transforms: string;
+  readonly sex: Sex;
+  readonly decades: string;
+  readonly lights: string;
 }
 
 /** 자료를 읽는다 */
 function readRows(): ChartRow[] {
   const [, ...lines] = readFileSync(CHARTS_CSV, 'utf8').trim().split('\n');
   return lines.map((line) => {
-    const [id = '', birth = '', lunar = '', life = '', body = '', , stars = '', transforms = ''] =
-      line.trim().split(',');
+    const cells = line.trim().split(',');
+    const [id = '', birth = '', lunar = '', life = '', body = '', , stars = ''] = cells;
+    const [transforms = '', sex = '', decades = '', lights = ''] = cells.slice(FIRST_LATE_CELL);
     const [date = '', time = ''] = birth.split('T');
     const [year = 0, month = 0, day = 0] = date.split('-').map(Number);
-    const hour = Number(time.split(':')[0]);
-    return { id, solar: { year, month, day }, hour, lunar, life, body, stars, transforms };
+    return {
+      ...{ id, lunar, life, body, stars, transforms, decades, lights },
+      solar: { year, month, day },
+      hour: Number(time.split(':')[0]),
+      sex: sex === 'male' ? 'male' : 'female',
+    };
   });
 }
 
@@ -103,7 +118,7 @@ function differenceOf(row: ChartRow, chart: ZiweiChart): string {
 }
 
 describe('다른 프로그램의 명반과 견주기', () => {
-  it('까닭을 아는 것 말고는 별 스물넷과 네 변화, 명궁과 신궁이 모두 같다', () => {
+  it('까닭을 아는 것 말고는 별 스물여덟과 네 변화, 명궁과 신궁이 모두 같다', () => {
     const counts: Record<string, number> = {};
     for (const row of readRows()) {
       const chart = chartOf(row);
@@ -119,5 +134,39 @@ describe('다른 프로그램의 명반과 견주기', () => {
       '임년의 화과': 3,
       '음력 자료 밖의 해': 32,
     });
+  });
+
+  it('대한이 시작하는 나이가 명궁이 같은 명반에서 모두 같다 (T14.6)', () => {
+    let compared = 0;
+    for (const row of readRows()) {
+      const chart = chartOf(row);
+      if (chart === null || chart.palaces[0]?.branch !== row.life) continue;
+      const decades = ziweiDecades({ chart, sex: row.sex, tables: TABLES, lights: LIGHTS });
+      const ages = BRANCHES.map(
+        (branch) => decades.find(({ place }) => place.branch === branch)?.fromAge,
+      );
+      expect(ages.join(' '), row.id).toBe(row.decades);
+      compared += 1;
+    }
+    expect(compared).toBeGreaterThan(70);
+  });
+
+  it('큰 별 열넷의 밝기가 자료와 모두 같고, 열두 자리의 값이 거의 다 견주어진다 (T14.6)', () => {
+    const seen = new Set<string>();
+    for (const row of readRows()) {
+      const places = new Map(
+        row.stars.split(' ').map((pair) => pair.split(':') as [string, string]),
+      );
+      for (const pair of row.lights.split(' ')) {
+        const [star = '', light = ''] = pair.split(':');
+        const branch = places.get(star) ?? '';
+        const grades = LIGHTS.find(({ id }) => id === star)?.grades ?? '';
+        expect(grades[BRANCHES.findIndex((item) => item === branch)], `${star} ${branch}`).toBe(
+          light,
+        );
+        seen.add(`${star} ${branch}`);
+      }
+    }
+    expect(seen.size).toBeGreaterThan(160);
   });
 });

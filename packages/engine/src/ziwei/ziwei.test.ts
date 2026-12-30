@@ -22,6 +22,7 @@ const TABLES: ZiweiTables = {
   palaces: getZiweiRows('ziwei-palaces'),
   stars: getZiweiRows('ziwei-stars'),
   yearStems: getZiweiRows('ziwei-year-stems'),
+  yearBranches: getZiweiRows('ziwei-year-branches'),
   nayin: getZiweiRows('nayin'),
 };
 const CARDS = listZiweiCards();
@@ -138,14 +139,14 @@ describe('별의 자리', () => {
     // 화육국 초하루의 자미는 酉. 거꾸로 천기 申, 태양 午, 무곡 巳, 천동 辰, 염정 丑.
     // 천부는 마주 보는 未. 차례로 태음 申, 탐랑 酉, 거문 戌, 천상 亥, 천량 子, 칠살 丑, 파군 巳
     expect(placed).toEqual([
-      '寅祿存 天馬',
-      '丑廉貞 七殺 陀羅',
+      '寅祿存 天馬 火星',
+      '丑廉貞 七殺 陀羅 天魁',
       '子天梁',
       '亥天相 地劫 天空',
-      '戌巨門 文昌 右弼',
+      '戌巨門 文昌 右弼 鈴星',
       '酉紫微 貪狼',
       '申天機 太陰',
-      '未天府',
+      '未天府 天鉞',
       '午太陽',
       '巳武曲 破軍',
       '辰天同 文曲 左輔',
@@ -173,14 +174,20 @@ describe('별의 자리', () => {
 
 describe('점수', () => {
   it('갑자년 정월 초하루 자시를 손으로 센 것과 같다', () => {
-    // 명궁 寅: 녹존 +8, 천마 +8. 재백궁 戌: 문창 +4, 우필 +4. 관록궁 午: 태양 화기 -4. 천이궁 申: 없음
-    const { result, parts } = scoreZiwei(ziweiChartOf(birthOf({}), TABLES));
-    expect(result).toEqual({ score: 80, grade: 'good' });
+    // 명궁 寅: 녹존 +8, 천마 +8, 화성 -8. 재백궁 戌: 문창 +4, 우필 +4, 영성 -4. 관록궁 午: 태양 화기 -4.
+    // 천이궁 申: 없음. 명궁에 큰 별이 없어 밝기는 세지 않는다
+    const { result, parts } = scoreZiwei(
+      ziweiChartOf(birthOf({}), TABLES),
+      getZiweiRows('ziwei-lights'),
+    );
+    expect(result).toEqual({ score: 68, grade: 'even' });
     expect(parts.map(({ palace, star, points }) => `${palace} ${star} ${String(points)}`)).toEqual([
       'ming nokjon 8',
       'ming cheonma 8',
+      'ming hwaseong -8',
       'wealth munchang 4',
       'wealth ubil 4',
+      'wealth yeongseong -4',
       'career taeyang -4',
     ]);
   });
@@ -210,7 +217,7 @@ describe('사주 결과에서 얻는 생년월일시', () => {
 });
 
 describe('문장', () => {
-  it('별 스물넷과 사화 넷, 안내 셋이 카드와 한 장씩 맞는다', () => {
+  it('별 스물여덟과 사화 넷, 안내 셋이 카드와 한 장씩 맞는다', () => {
     const { palaces } = ziweiChartOf(birthOf({}), TABLES);
     const stars = palaces.flatMap((item) => item.stars.map(({ star }) => star));
     const ids = [

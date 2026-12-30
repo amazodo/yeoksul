@@ -2,13 +2,13 @@
 kind: referenceDataset
 id: ziwei-charts
 title: 자미두수 명반 120개
-purpose: '우리 명반(명궁·신궁·오행국·별 스물넷·사화)을 따로 만든 프로그램의 명반과 대조한다 (FR-ZW-03)'
+purpose: '우리 명반(명궁·신궁·오행국·별 스물여덟·사화·대한·밝기)을 따로 만든 프로그램의 명반과 대조한다 (FR-ZW-03)'
 status: collected
 collection:
   method: download
   procedure: '공개 저장소 FANzR-arch/Numerologist_skills의 ziwei-doushu/scripts/tests/fixtures/iztro_cases.json을 내려받아 raw/에 둔다. iztro 2.6.2의 출력에서 우리가 놓는 것만 우리 이름으로 바꾼다. iztro의 地空은 우리의 天空이다.'
   script: packages/knowledge/scripts/reference/extract-ziwei-charts.ts
-  collectedAt: 2026-12-28
+  collectedAt: 2026-12-30
 coverage: '1901~2099년 출생 120개 (23시 출생 없음). 우리 음력 표의 범위(1908~2050년)에 드는 것은 88개'
 license: 'MIT (DV-D54, © 2026 FANzR-arch)'
 tables:
@@ -27,6 +27,9 @@ tables:
       - { name: bureau, type: text, description: '오행국 (원본 표기)' }
       - { name: stars, type: text, description: '별:지지, 우리 별 표의 차례' }
       - { name: transforms, type: text, description: '사화:별, 화록·화권·화과·화기 차례' }
+      - { name: sex, type: text, description: 'male 또는 female' }
+      - { name: decades, type: text, description: '子궁부터 亥궁까지 대한이 시작하는 나이' }
+      - { name: lights, type: text, description: '큰 별:밝기 (묘·왕·득·이·평·불·함)' }
 sources:
   - { id: DV-D54, locator: 'ziwei-doushu/scripts/tests/fixtures/iztro_cases.json' }
 discrepancies:
@@ -47,6 +50,6 @@ files:
       path: charts.csv,
       table: charts,
       rows: 120,
-      sha256: ab70d103863837a24dc557cf1c59e75d9f6386e9e99f90dd4118e131c7e5d7f8,
+      sha256: 1ffcef17b2529bea8c740e2e3e3f7b7e80c5fab381504c38c7d8eb41f45e08a5,
     }
-note: 원본 iztro_cases.json (sha256 5fa334e3a8ab6ea9a5321f2f1de5e889ec331c707e83764e6c2c709ea8563192). 원본은 raw/에 두고 커밋하지 않는다. 원본에는 별의 밝기와 대한도 있으나 쓰지 않아 옮기지 않았다.
+note: 원본 iztro_cases.json (sha256 5fa334e3a8ab6ea9a5321f2f1de5e889ec331c707e83764e6c2c709ea8563192). 원본은 raw/에 두고 커밋하지 않는다. 원본의 잡성(天刑·天姚 등)은 쓰지 않아 옮기지 않았다.

@@ -101,7 +101,7 @@ describe('자미두수 화면의 재료', () => {
   it('참고의 근거 카드는 모두 『자미두수전서』를 대고, 셈한 내역이 점수와 맞는다', () => {
     const report = ziweiReportOf(SAMPLE.chart);
     const { basis, cards, notes } = ziweiReferenceOf(SAMPLE.chart, report);
-    expect(cards).toHaveLength(8);
+    expect(cards).toHaveLength(9);
     for (const card of cards) expect(card.citations).toContain('DV-D59');
     expect(basis).toContain('이 서비스가 정한 기준');
     expect(notes.map((note) => note.title)).toContain('넣은 별과 뺀 별');

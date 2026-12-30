@@ -9,6 +9,7 @@ import {
   readZiweiTransform,
   ziweiBirthOf,
   ziweiChartOf,
+  ziweiLightOf,
   type CalculationResult,
   type InterpretationMode,
   type PlacedPalace,
@@ -23,16 +24,21 @@ import {
   type Branch,
   type FiveElement,
   type Stem,
+  type ZiweiStar,
   type ZiweiTransform,
 } from '@yeoksul/knowledge';
 import { getZiweiRows, listZiweiCards } from '@yeoksul/knowledge/ziwei';
 
-const TABLES: ZiweiTables = {
+/** 명반의 표 */
+export const ZIWEI_TABLES: ZiweiTables = {
   palaces: getZiweiRows('ziwei-palaces'),
   stars: getZiweiRows('ziwei-stars'),
   yearStems: getZiweiRows('ziwei-year-stems'),
+  yearBranches: getZiweiRows('ziwei-year-branches'),
   nayin: getZiweiRows('nayin'),
 };
+/** 큰 별의 밝기 */
+export const ZIWEI_LIGHTS = getZiweiRows('ziwei-lights');
 const CARDS = listZiweiCards();
 
 /** 화면 머리의 안내 */
@@ -94,7 +100,7 @@ export function ganjiReading(character: Stem | Branch): string {
 /** 내 명반. 태어난 시각을 모르면 null */
 export function ziweiChartFrom(result: CalculationResult): ZiweiChart | null {
   const birth = ziweiBirthOf(result);
-  return birth === null ? null : ziweiChartOf(birth, TABLES);
+  return birth === null ? null : ziweiChartOf(birth, ZIWEI_TABLES);
 }
 
 /** '갑자년 음력 윤2월 15일 자시' */
@@ -140,7 +146,7 @@ export function ziweiBirthNotes(result: CalculationResult, { birth }: ZiweiChart
 }
 
 /** 궁의 주성들 */
-function majorStarsOf(palace: PlacedPalace): PlacedStar[] {
+export function majorStarsOf(palace: PlacedPalace): PlacedStar[] {
   return palace.stars.filter(({ star }) => star.kind === 'major');
 }
 
@@ -152,11 +158,23 @@ export interface LifeReading {
   readonly helpers: readonly ZiweiPoint[];
 }
 
+/** 큰 별이 밝거나 그늘진 자리에 놓였을 때의 말 (T14.6) */
+function lightTextOf(star: ZiweiStar, branch: Branch): string | undefined {
+  const row = ZIWEI_LIGHTS.find((item) => item.id === star);
+  const light = ziweiLightOf(star, branch, ZIWEI_LIGHTS);
+  if (row === undefined || light === 'even') return undefined;
+  return light === 'bright' ? row.bright : row.dim;
+}
+
 /** 명궁의 별 풀이 (FR-ZW-04) */
 export function lifeReadingOf(chart: ZiweiChart, mode: InterpretationMode): LifeReading {
   const life = palaceOf(chart, 'ming');
   const read = ({ star }: PlacedStar) => readZiweiStar(CARDS, star.id, mode);
-  const majors = majorStarsOf(life).map(read);
+  const majors = majorStarsOf(life).map((item) => {
+    const point = read(item);
+    const light = lightTextOf(item.star.id, life.branch);
+    return light === undefined ? point : { ...point, text: `${point.text} ${light}` };
+  });
   const opposite = majorStarsOf(palaceOf(chart, 'travel'));
   return {
     majors,
