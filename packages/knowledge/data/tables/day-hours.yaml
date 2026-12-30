@@ -1,0 +1,89 @@
+# 시각의 좋은 까닭과 꺼리는 까닭 (T13.6)
+kind: table
+id: day-hours
+title: 시각의 까닭
+description: 'stems는 날의 천간(甲부터), branches는 날의 지지(子부터), decades는 날이 든 열흘(甲子순부터)마다 그 까닭이 있는 시의 지지를 적은 것이다. only가 있으면 그 할 일에서만 본다. 시마다의 황도와 흑도는 day-gods 표를 날의 지지로 쓴다. text는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.'
+sources:
+  - { id: DV-D66, locator: '卷七 時의 神煞 · 卷三十二 「六十日時辰定局」 · 卷三十四 「用時法」' }
+rows:
+  - id: cheoneul
+    korean: 천을귀인
+    hanja: 天乙貴人
+    good: true
+    stems: [丑未, 子申, 亥酉, 亥酉, 丑未, 子申, 丑未, 寅午, 卯巳, 卯巳]
+    text: '귀한 사람이 손을 보태는 때예요.'
+  - id: hourLok
+    korean: 일록
+    hanja: 日祿
+    good: true
+    stems: [寅, 卯, 巳, 午, 巳, 午, 申, 酉, 亥, 子]
+    text: '들인 만큼 몫이 돌아오는 때예요.'
+  - id: cheongwan
+    korean: 천관귀인
+    hanja: 天官貴人
+    good: true
+    stems: [酉, 申, 子, 亥, 卯, 寅, 午, 巳, 丑未, 辰戌]
+    text: '윗사람과 관청 일이 수월한 때예요.'
+  - id: bokseong
+    korean: 복성귀인
+    hanja: 福星貴人
+    good: true
+    stems: [寅, 丑亥, 子戌, 酉, 申, 未, 午, 巳, 辰, 卯]
+    text: '작은 복이 따라붙는 때예요.'
+  - id: huisin
+    korean: 희신
+    hanja: 喜神
+    good: true
+    stems: [寅, 戌, 申, 午, 辰, 寅, 戌, 申, 午, 辰]
+    text: '기쁜 소식이 도는 때예요.'
+  - id: dayUnion
+    korean: 일합
+    hanja: 日合
+    good: true
+    branches: [丑, 子, 亥, 戌, 酉, 申, 未, 午, 巳, 辰, 卯, 寅]
+    text: '그날의 기운과 짝이 맞는 때예요.'
+  - id: dayHorse
+    korean: 일마
+    hanja: 日馬
+    good: true
+    only: [moving, travel]
+    branches: [寅, 亥, 申, 巳, 寅, 亥, 申, 巳, 寅, 亥, 申, 巳]
+    text: '발걸음이 가벼운 때예요.'
+  - id: dayClash
+    korean: 일파
+    hanja: 日破
+    good: false
+    branches: [午, 未, 申, 酉, 戌, 亥, 子, 丑, 寅, 卯, 辰, 巳]
+    text: '그날과 정면으로 부딪치는 때예요.'
+  - id: dayPunish
+    korean: 일형
+    hanja: 日刑
+    good: false
+    branches: [卯, 戌, 巳, 子, 辰, 申, 午, 丑, 寅, 酉, 未, 亥]
+    text: '말에 가시가 돋기 쉬운 때예요.'
+  - id: dayHarm
+    korean: 일해
+    hanja: 日害
+    good: false
+    branches: [未, 午, 巳, 辰, 卯, 寅, 丑, 子, 亥, 戌, 酉, 申]
+    text: '손발이 엇갈리기 쉬운 때예요.'
+  - id: misfit
+    korean: 오불우
+    hanja: 五不遇
+    good: false
+    stems: [午, 巳, 辰, 卯, 寅, 丑亥, 子戌, 酉, 申, 未]
+    text: '뜻대로 풀리지 않기 쉬운 때예요.'
+  - id: roadVoid
+    korean: 노공
+    hanja: 路空
+    good: false
+    only: [moving, travel]
+    stems: [申酉, 午未, 辰巳, 寅卯, 子丑戌亥, 申酉, 午未, 辰巳, 寅卯, 子丑戌亥]
+    text: '가는 길이 막히기 쉬운 때예요.'
+  - id: decadeVoid
+    korean: 순공
+    hanja: 旬空
+    good: false
+    only: [moving, travel]
+    decades: [戌亥, 申酉, 午未, 辰巳, 寅卯, 子丑]
+    text: '헛걸음하기 쉬운 때예요.'

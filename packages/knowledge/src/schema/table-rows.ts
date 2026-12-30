@@ -28,7 +28,9 @@ import {
 } from './rows/sinsal';
 import {
   dayActivityRowSchema,
+  dayDirectionRowSchema,
   dayGodRowSchema,
+  dayHourRowSchema,
   dayOfficerRowSchema,
   dayStarRowSchema,
   dayWishRowSchema,
@@ -148,6 +150,8 @@ export const TABLE_ROW_SCHEMAS = {
   'day-gods': dayGodRowSchema,
   'day-words': dayWordRowSchema,
   'day-wishes': dayWishRowSchema,
+  'day-hours': dayHourRowSchema,
+  'day-directions': dayDirectionRowSchema,
   'ziwei-palaces': ziweiPalaceRowSchema,
   'ziwei-stars': ziweiStarRowSchema,
   'ziwei-year-stems': ziweiYearStemRowSchema,
@@ -229,6 +233,8 @@ export const DAYPICK_TABLE_IDS = [
   'day-gods',
   'day-words',
   'day-wishes',
+  'day-hours',
+  'day-directions',
 ] as const satisfies readonly TableId[];
 
 export type DaypickTableId = (typeof DAYPICK_TABLE_IDS)[number];

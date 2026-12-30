@@ -24,6 +24,7 @@ import {
   monthViewOf,
   type YearMonth,
 } from '@/features/daypick/daypick-view';
+import type { MovingWay } from '@/features/daypick/day-plan';
 import { useKoreaToday } from '@/features/daypick/use-korea-today';
 import { DAYPICK_TITLE } from '@/features/navigation/paths';
 import { useBirthInputStore } from '@/stores/birth-input-store';
@@ -31,6 +32,7 @@ import { useViewModeStore } from '@/stores/view-mode-store';
 
 import { DayPicks, OtherDays } from './day-list';
 import { MonthCalendar } from './month-calendar';
+import { MovingWayPicker, type MovingWayProps } from './moving-way';
 
 /** 달 옮기기 */
 function MonthPicker(props: {
@@ -83,6 +85,7 @@ function PlannerPage(props: {
   onOffset: (offset: number) => void;
   month: YearMonth;
   calendar: Calendar;
+  moving: MovingWayProps;
 }) {
   const { activity, month } = props;
   return (
@@ -96,6 +99,7 @@ function PlannerPage(props: {
         onChange={props.onActivity}
       />
       {activity === 'birth' && <BirthNote />}
+      {activity === 'moving' && <MovingWayPicker {...props.moving} />}
       <MonthPicker month={month} offset={props.offset} onChange={props.onOffset} />
       <MonthCalendar calendar={props.calendar} month={month.month} />
     </div>
@@ -106,17 +110,19 @@ function PlannerPage(props: {
 function DayPicker({ today, back }: { today: CalendarDate; back: ReactNode }) {
   const [activity, setActivity] = useState<DayActivity>('marriage');
   const [offset, setOffset] = useState(0);
+  const [way, setWay] = useState<MovingWay>('unknown');
   const mode = useViewModeStore((state) => state.mode);
   const month = monthAfter(today, offset);
-  const view = monthViewOf(activity, month, today);
+  const view = monthViewOf(activity, month, today, way === 'unknown' ? null : way);
   const calendar = monthCalendarOf(month, view, today);
   const planner = { activity, onActivity: setActivity, offset, onOffset: setOffset };
+  const moving = { way, onWay: setWay, ways: view.ways };
   return (
     <div data-activity={activity}>
       <BandStage>
         <BookSpread
           even
-          left={<PlannerPage {...planner} month={month} calendar={calendar} />}
+          left={<PlannerPage {...planner} moving={moving} month={month} calendar={calendar} />}
           right={<DayPicks picks={view.picks} />}
         />
       </BandStage>

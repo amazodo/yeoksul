@@ -29,6 +29,8 @@ const TABLES: DaypickTables = {
   gods: getDaypickRows('day-gods'),
   words: getDaypickRows('day-words'),
   wishes: getDaypickRows('day-wishes'),
+  hours: getDaypickRows('day-hours'),
+  directions: getDaypickRows('day-directions'),
 };
 const CARDS = listDaypickCards();
 const CYCLE = sexagenaryCycle();

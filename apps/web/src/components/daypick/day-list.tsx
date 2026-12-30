@@ -1,6 +1,7 @@
 import type { FortuneScore } from '@yeoksul/engine';
 
 import { PAGE_TITLE_CLASS, ScreenSection } from '@/components/layout/screen-section';
+import { NO_HOUR_NOTE, type DayPlan } from '@/features/daypick/day-plan';
 import { dayItemId } from '@/features/daypick/month-calendar';
 import { cn } from '@/lib/utils';
 import {
@@ -21,9 +22,33 @@ function DayScoreLabel({ result }: { result: FortuneScore }) {
   );
 }
 
-/** 하루: 날짜, 점수, 한마디, 풀이 */
+/** 시각의 이름표 */
+const HOUR_KIND_LABELS = { best: '좋은 때', avoid: '비울 때' } as const;
+
+/** 하루의 시각과 방향 (T13.6) */
+function DayPlanLines({ plan }: { plan: DayPlan }) {
+  const { label, hours, way } = plan;
+  if (label === null && way === null) return null;
+  return (
+    <div className="space-y-1.5 border-l pl-3" data-day-plan>
+      {label !== null && <p className="font-semibold">{label}</p>}
+      {label !== null && !hours.some(({ kind }) => kind === 'best') && <p>{NO_HOUR_NOTE}</p>}
+      {hours.map(({ kind, range, text }) => (
+        <p key={range} data-hour={kind}>
+          <span className={cn('mr-2 text-xs', kind === 'best' && 'font-semibold text-primary')}>
+            {HOUR_KIND_LABELS[kind]}
+          </span>
+          <span className="font-semibold">{range}</span> <span>{text}</span>
+        </p>
+      ))}
+      {way !== null && <p data-day-way>{way}</p>}
+    </div>
+  );
+}
+
+/** 하루: 날짜, 점수, 한마디, 풀이, 시각과 방향 */
 function DayRow({ view, isPick }: { view: DayView; isPick: boolean }) {
-  const { day, result, headline, text } = view;
+  const { day, result, headline, text, plan } = view;
   return (
     <li
       id={dayItemId(day.date.day)}
@@ -43,6 +68,7 @@ function DayRow({ view, isPick }: { view: DayView; isPick: boolean }) {
       <p className="text-xs text-muted-foreground">{calendarLabel(day)}</p>
       <p className="font-semibold">{headline}</p>
       <p>{text}</p>
+      <DayPlanLines plan={plan} />
     </li>
   );
 }

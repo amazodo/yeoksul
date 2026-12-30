@@ -20,6 +20,8 @@ export const DAY_SCORES = {
   virtue: 10,
   /** 월파는 가장 크게 센다 */
   clash: -20,
+  /** 이사 가는 쪽에 손이 와 있을 때 (T13.6) */
+  guest: -10,
   /** 좋은 까닭 없이 꺼리는 까닭만 둘이 넘을 때 */
   onlyAvoid: -10,
 } as const;
@@ -52,10 +54,11 @@ export interface DayScore {
 
 /** 까닭의 수 말고 더하거나 뺄 것 */
 function extrasOf(day: PickedDay, hasSonless: boolean): DayScorePart[] {
-  const { good, avoid, god, sonless } = day;
+  const { good, avoid, god, sonless, guestInWay } = day;
   const checks: readonly (readonly [DayScorePart, boolean])[] = [
     [god.bright ? 'bright' : 'dark', true],
     ['sonless', sonless && hasSonless],
+    ['guest', guestInWay],
     ['virtue', avoid.length > 0 && good.some((item) => VIRTUES.includes(item))],
     ['clash', avoid.includes('wolpa')],
     ['onlyAvoid', good.length === 0 && avoid.length >= HEAVY_AVOID_COUNT],

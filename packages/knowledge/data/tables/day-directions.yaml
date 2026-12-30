@@ -1,0 +1,125 @@
+# 해와 날마다 꺼리거나 반기는 방향 (T13.6)
+kind: table
+id: day-directions
+title: 해와 날의 방향
+description: 'years는 해의 지지(子부터), lunarDays는 음력 날짜의 끝자리(1일부터 10일까지), stems는 날의 천간(甲부터)마다 그 이름이 머무는 방향이다. 해는 입춘에 바뀐다. 손은 1·2일 동, 3·4일 남, 5·6일 서, 7·8일 북으로 보는 풀이(DV-D67)에 여덟 방위로 적은 풀이(DV-D66)의 사이 방향을 더했다. text는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.'
+sources:
+  - { id: DV-D66, locator: '卷三 太歲 · 歲破 · 大將軍 · 三煞 · 奏議 太白遊方 · 卷七 喜神' }
+  - { id: DV-D67, locator: '손이 날마다 머무는 방향' }
+rows:
+  - id: yearFacing
+    korean: 세파
+    hanja: 歲破
+    good: false
+    years:
+      [
+        [south],
+        [southwest],
+        [southwest],
+        [west],
+        [northwest],
+        [northwest],
+        [north],
+        [northeast],
+        [northeast],
+        [east],
+        [southeast],
+        [southeast],
+      ]
+    text: '한 해의 기운과 마주 부딪치는 쪽이라 이사에서 가장 크게 꺼려요.'
+  - id: yearSeat
+    korean: 태세
+    hanja: 太歲
+    good: false
+    years:
+      [
+        [north],
+        [northeast],
+        [northeast],
+        [east],
+        [southeast],
+        [southeast],
+        [south],
+        [southwest],
+        [southwest],
+        [west],
+        [northwest],
+        [northwest],
+      ]
+    text: '한 해의 기운이 앉아 있는 쪽이라 건드리지 않고 비워 두는 자리로 봐요.'
+  - id: threeSal
+    korean: 삼살
+    hanja: 三煞
+    good: false
+    years:
+      [
+        [south],
+        [east],
+        [north],
+        [west],
+        [south],
+        [east],
+        [north],
+        [west],
+        [south],
+        [east],
+        [north],
+        [west],
+      ]
+    text: '거친 기운 셋이 모이는 쪽이라 집을 옮기거나 크게 고치는 일을 미루는 자리로 봐요.'
+  - id: general
+    korean: 대장군
+    hanja: 大將軍
+    good: false
+    years:
+      [
+        [west],
+        [west],
+        [north],
+        [north],
+        [north],
+        [east],
+        [east],
+        [east],
+        [south],
+        [south],
+        [south],
+        [west],
+      ]
+    text: '세 해 동안 장군이 지키는 쪽이라 서두르면 부딪치기 쉽다고 봐요.'
+  - id: guest
+    korean: 손
+    hanja: 太白
+    good: false
+    lunarDays:
+      [
+        [east],
+        [east, southeast],
+        [south],
+        [south, southwest],
+        [west],
+        [west, northwest],
+        [north],
+        [north, northeast],
+        [],
+        [],
+      ]
+    text: '이날은 가시는 쪽에 손이 와 있어요. 다른 날로 옮기면 비켜 갈 수 있어요.'
+  - id: joy
+    korean: 희신방
+    hanja: 喜神方
+    good: true
+    stems:
+      [
+        [northeast],
+        [northwest],
+        [southwest],
+        [south],
+        [southeast],
+        [northeast],
+        [northwest],
+        [southwest],
+        [south],
+        [southeast],
+      ]
+    text: '기쁜 기운이 머무는 쪽이에요.'

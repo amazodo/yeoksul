@@ -3,7 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { getDaypickRows, listDaypickCards } from './daypick';
 import { checkRuleCardExpressions, checkSentence, EXPRESSION_RULES } from './expression';
 import { listRuleCards } from './rules';
-import { DAY_GODS, DAY_ITEMS, DAY_OFFICERS, DAY_STARS } from './schema/daypick-facts';
+import {
+  DAY_DIRECTIONS,
+  DAY_GODS,
+  DAY_HOURS,
+  DAY_ITEMS,
+  DAY_OFFICERS,
+  DAY_STARS,
+} from './schema/daypick-facts';
 
 const CARDS = listDaypickCards();
 /** 원문 인용의 최대 글자 수 */
@@ -60,16 +67,38 @@ describe('날 고르기 카드 (T13.3)', () => {
     expect(getDaypickRows('day-gods').map((row) => row.id)).toEqual([...DAY_GODS]);
   });
 
+  it('시각과 방향의 표는 사실 목록의 차례이고, 찾는 조건이 하나씩 있다 (T13.6)', () => {
+    const hours = getDaypickRows('day-hours');
+    expect(hours.map((row) => row.id)).toEqual([...DAY_HOURS]);
+    for (const { id, stems, branches, decades } of hours) {
+      const kinds = [stems, branches, decades].filter((cells) => cells !== undefined);
+      expect(kinds, id).toHaveLength(1);
+    }
+    const directions = getDaypickRows('day-directions');
+    expect(directions.map((row) => row.id)).toEqual([...DAY_DIRECTIONS]);
+    for (const { id, years, lunarDays, stems } of directions) {
+      const kinds = [years, lunarDays, stems].filter((cells) => cells !== undefined);
+      expect(kinds, id).toHaveLength(1);
+    }
+    for (const { id, bright, hourText } of getDaypickRows('day-gods')) {
+      expect(hourText !== undefined, id).toBe(bright);
+    }
+  });
+
   it('풀어 쓴 말에 한자와 금지 표현이 없고, 같은 말이 되풀이되지 않는다 (T13.5)', () => {
     const texts = [
       ...getDaypickRows('day-wishes').map((row) => row.text),
       ...getDaypickRows('day-gods').map((row) => row.text),
+      ...getDaypickRows('day-gods').flatMap((row) => row.hourText ?? []),
+      ...getDaypickRows('day-hours').map((row) => row.text),
+      ...getDaypickRows('day-directions').map((row) => row.text),
       ...getDaypickRows('day-officers').map((row) => row.text),
       ...getDaypickRows('day-words').flatMap(({ headline, caution }) => [headline, caution ?? []]),
-      ...getDaypickRows('day-activities').flatMap(({ careTip, sonless, weekend }) => [
+      ...getDaypickRows('day-activities').flatMap(({ careTip, sonless, weekend, hours }) => [
         careTip,
         sonless ?? [],
         weekend ?? [],
+        hours?.label ?? [],
       ]),
     ].flat();
     for (const text of texts) {

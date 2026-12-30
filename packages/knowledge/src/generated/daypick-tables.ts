@@ -8,7 +8,7 @@ export const DAYPICK_TABLES: TableDocument[] = [
     "id": "day-activities",
     "variant": "default",
     "title": "할 일별 날의 까닭",
-    "description": "good은 宜, avoid는 忌에 적힌 것 가운데 표로 확인한 것이다. 天願·天喜·五富·王日은 책 안에서 말이 갈려 뺐다. 大耗는 月破와, 吉期는 除日과 같은 날이라 하나로 적는다. 출산은 날을 고르는 규칙이 책에 없어 자식을 바라는 일(求嗣)의 까닭을 빌려 쓰고, 遊禍는 표로 확인하지 못해 뺐다. careTip·sonless·weekend의 말은 이 서비스가 썼다.",
+    "description": "good은 宜, avoid는 忌에 적힌 것 가운데 표로 확인한 것이다. 天願·天喜·五富·王日은 책 안에서 말이 갈려 뺐다. 大耗는 月破와, 吉期는 除日과 같은 날이라 하나로 적는다. 출산은 날을 고르는 규칙이 책에 없어 자식을 바라는 일(求嗣)의 까닭을 빌려 쓰고, 遊禍는 표로 확인하지 못해 뺐다. hours는 그 일을 흔히 하는 시각의 테두리와 부르는 말이다(T13.6). careTip·sonless·weekend·hours의 말은 이 서비스가 썼다.",
     "rows": [
       {
         "id": "marriage",
@@ -46,6 +46,11 @@ export const DAYPICK_TABLES: TableDocument[] = [
           "paljeon",
           "haeil"
         ],
+        "hours": {
+          "from": "巳",
+          "to": "酉",
+          "label": "예식을 올리는 때"
+        },
         "careTip": "꼭 이날이어야 한다면 예식 시간을 넉넉히 잡고, 양가가 할 일을 미리 나눠 두면 마음이 편해요.",
         "sonless": "마침 손 없는 날이기도 해서 어른들도 반기실 날이에요.",
         "weekend": "주말이라 손님들이 오기에도 편해요."
@@ -86,6 +91,11 @@ export const DAYPICK_TABLES: TableDocument[] = [
           "gwigi",
           "wangmang"
         ],
+        "hours": {
+          "from": "卯",
+          "to": "申",
+          "label": "첫 짐을 들이는 때"
+        },
         "careTip": "이날밖에 없다면 전날 밤에 살림 한두 가지를 먼저 들여놓고, 서류와 귀중품은 직접 챙기세요.",
         "sonless": "마침 손 없는 날이라 어느 방향으로 짐을 옮겨도 걸릴 것이 없다고 봐요. 업체가 붐비니 예약은 서두르세요.",
         "weekend": "주말이라 온 식구가 함께 움직이기 좋아요."
@@ -120,6 +130,11 @@ export const DAYPICK_TABLES: TableDocument[] = [
           "omyo",
           "gugong"
         ],
+        "hours": {
+          "from": "辰",
+          "to": "申",
+          "label": "문을 여는 때"
+        },
         "careTip": "이미 정했다면 이날은 가까운 손님만 모시는 시범 영업으로 하고, 정식 인사는 더 좋은 날로 잡아도 좋아요.",
         "sonless": "마침 손 없는 날이라 간판을 어느 쪽에 걸어도 방해가 없다고 봐요."
       },
@@ -154,6 +169,11 @@ export const DAYPICK_TABLES: TableDocument[] = [
           "gugong",
           "ori"
         ],
+        "hours": {
+          "from": "巳",
+          "to": "酉",
+          "label": "도장을 찍는 때"
+        },
         "careTip": "이날 도장을 찍어야 한다면 계약서를 소리 내어 한 번 더 읽고, 금액과 특약을 꼭 다시 확인하세요.",
         "weekend": "주말이라 은행과 관공서가 쉬니, 확인할 서류는 전날 챙겨 두세요."
       },
@@ -194,6 +214,11 @@ export const DAYPICK_TABLES: TableDocument[] = [
           "wangmang",
           "sail"
         ],
+        "hours": {
+          "from": "卯",
+          "to": "酉",
+          "label": "길을 나서는 때"
+        },
         "careTip": "이날 떠나야 한다면 출발을 조금 앞당기고, 예약과 신분증은 전날 확인해 두세요.",
         "weekend": "주말이라 길이 붐빌 수 있으니 일찍 나서면 좋아요."
       },
@@ -242,24 +267,304 @@ export const DAYPICK_TABLES: TableDocument[] = [
   },
   {
     "kind": "table",
+    "id": "day-directions",
+    "variant": "default",
+    "title": "해와 날의 방향",
+    "description": "years는 해의 지지(子부터), lunarDays는 음력 날짜의 끝자리(1일부터 10일까지), stems는 날의 천간(甲부터)마다 그 이름이 머무는 방향이다. 해는 입춘에 바뀐다. 손은 1·2일 동, 3·4일 남, 5·6일 서, 7·8일 북으로 보는 풀이(DV-D67)에 여덟 방위로 적은 풀이(DV-D66)의 사이 방향을 더했다. text는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.",
+    "rows": [
+      {
+        "id": "yearFacing",
+        "korean": "세파",
+        "hanja": "歲破",
+        "good": false,
+        "years": [
+          [
+            "south"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "west"
+          ],
+          [
+            "northwest"
+          ],
+          [
+            "northwest"
+          ],
+          [
+            "north"
+          ],
+          [
+            "northeast"
+          ],
+          [
+            "northeast"
+          ],
+          [
+            "east"
+          ],
+          [
+            "southeast"
+          ],
+          [
+            "southeast"
+          ]
+        ],
+        "text": "한 해의 기운과 마주 부딪치는 쪽이라 이사에서 가장 크게 꺼려요."
+      },
+      {
+        "id": "yearSeat",
+        "korean": "태세",
+        "hanja": "太歲",
+        "good": false,
+        "years": [
+          [
+            "north"
+          ],
+          [
+            "northeast"
+          ],
+          [
+            "northeast"
+          ],
+          [
+            "east"
+          ],
+          [
+            "southeast"
+          ],
+          [
+            "southeast"
+          ],
+          [
+            "south"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "west"
+          ],
+          [
+            "northwest"
+          ],
+          [
+            "northwest"
+          ]
+        ],
+        "text": "한 해의 기운이 앉아 있는 쪽이라 건드리지 않고 비워 두는 자리로 봐요."
+      },
+      {
+        "id": "threeSal",
+        "korean": "삼살",
+        "hanja": "三煞",
+        "good": false,
+        "years": [
+          [
+            "south"
+          ],
+          [
+            "east"
+          ],
+          [
+            "north"
+          ],
+          [
+            "west"
+          ],
+          [
+            "south"
+          ],
+          [
+            "east"
+          ],
+          [
+            "north"
+          ],
+          [
+            "west"
+          ],
+          [
+            "south"
+          ],
+          [
+            "east"
+          ],
+          [
+            "north"
+          ],
+          [
+            "west"
+          ]
+        ],
+        "text": "거친 기운 셋이 모이는 쪽이라 집을 옮기거나 크게 고치는 일을 미루는 자리로 봐요."
+      },
+      {
+        "id": "general",
+        "korean": "대장군",
+        "hanja": "大將軍",
+        "good": false,
+        "years": [
+          [
+            "west"
+          ],
+          [
+            "west"
+          ],
+          [
+            "north"
+          ],
+          [
+            "north"
+          ],
+          [
+            "north"
+          ],
+          [
+            "east"
+          ],
+          [
+            "east"
+          ],
+          [
+            "east"
+          ],
+          [
+            "south"
+          ],
+          [
+            "south"
+          ],
+          [
+            "south"
+          ],
+          [
+            "west"
+          ]
+        ],
+        "text": "세 해 동안 장군이 지키는 쪽이라 서두르면 부딪치기 쉽다고 봐요."
+      },
+      {
+        "id": "guest",
+        "korean": "손",
+        "hanja": "太白",
+        "good": false,
+        "lunarDays": [
+          [
+            "east"
+          ],
+          [
+            "east",
+            "southeast"
+          ],
+          [
+            "south"
+          ],
+          [
+            "south",
+            "southwest"
+          ],
+          [
+            "west"
+          ],
+          [
+            "west",
+            "northwest"
+          ],
+          [
+            "north"
+          ],
+          [
+            "north",
+            "northeast"
+          ],
+          [],
+          []
+        ],
+        "text": "이날은 가시는 쪽에 손이 와 있어요. 다른 날로 옮기면 비켜 갈 수 있어요."
+      },
+      {
+        "id": "joy",
+        "korean": "희신방",
+        "hanja": "喜神方",
+        "good": true,
+        "stems": [
+          [
+            "northeast"
+          ],
+          [
+            "northwest"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "south"
+          ],
+          [
+            "southeast"
+          ],
+          [
+            "northeast"
+          ],
+          [
+            "northwest"
+          ],
+          [
+            "southwest"
+          ],
+          [
+            "south"
+          ],
+          [
+            "southeast"
+          ]
+        ],
+        "text": "기쁜 기운이 머무는 쪽이에요."
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D66",
+        "locator": "卷三 太歲 · 歲破 · 大將軍 · 三煞 · 奏議 太白遊方 · 卷七 喜神"
+      },
+      {
+        "id": "DV-D67",
+        "locator": "손이 날마다 머무는 방향"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
     "id": "day-gods",
     "variant": "default",
     "title": "황도와 흑도",
-    "description": "청룡에서 시작해 날의 지지마다 하나씩 돈다. 청룡이 드는 지지는 寅·申월 子, 卯·酉월 寅, 辰·戌월 辰, 巳·亥월 午, 子·午월 申, 丑·未월 戌이다. bright가 참이면 황도, 거짓이면 흑도다. text는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.",
+    "description": "청룡에서 시작해 날의 지지마다 하나씩 돈다. 청룡이 드는 지지는 寅·申월 子, 卯·酉월 寅, 辰·戌월 辰, 巳·亥월 午, 子·午월 申, 丑·未월 戌이다. bright가 참이면 황도, 거짓이면 흑도다. 시에는 같은 규칙을 날의 지지로 쓴다(T13.6). text와 hourText는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.",
     "rows": [
       {
         "id": "cheongnyong",
         "korean": "청룡",
         "hanja": "靑龍",
         "bright": true,
-        "text": "이날의 별은 푸른 용이라 새로 시작하는 일에 힘을 실어 줘요."
+        "text": "이날의 별은 푸른 용이라 새로 시작하는 일에 힘을 실어 줘요.",
+        "hourText": "새로 시작하는 일에 힘이 실리는 때예요."
       },
       {
         "id": "myeongdang",
         "korean": "명당",
         "hanja": "明堂",
         "bright": true,
-        "text": "이날의 별은 볕이 드는 명당이라 귀한 사람이 도와주는 자리로 봐요."
+        "text": "이날의 별은 볕이 드는 명당이라 귀한 사람이 도와주는 자리로 봐요.",
+        "hourText": "자리가 환하게 트이는 때예요."
       },
       {
         "id": "cheonhyeong",
@@ -280,14 +585,16 @@ export const DAYPICK_TABLES: TableDocument[] = [
         "korean": "금궤",
         "hanja": "金匱",
         "bright": true,
-        "text": "이날의 별은 황금 상자라 살림이 차곡차곡 모이는 복을 뜻해요."
+        "text": "이날의 별은 황금 상자라 살림이 차곡차곡 모이는 복을 뜻해요.",
+        "hourText": "살림이 불어나는 때예요."
       },
       {
         "id": "daedeok",
         "korean": "대덕",
         "hanja": "大德",
         "bright": true,
-        "text": "이날의 별은 큰 덕이라 모난 일도 둥글게 풀린다고 봐요."
+        "text": "이날의 별은 큰 덕이라 모난 일도 둥글게 풀린다고 봐요.",
+        "hourText": "모난 일도 둥글게 풀리는 때예요."
       },
       {
         "id": "baekho",
@@ -301,7 +608,8 @@ export const DAYPICK_TABLES: TableDocument[] = [
         "korean": "옥당",
         "hanja": "玉堂",
         "bright": true,
-        "text": "이날의 별은 옥으로 지은 집이라 집안과 배움에 좋은 자리로 봐요."
+        "text": "이날의 별은 옥으로 지은 집이라 집안과 배움에 좋은 자리로 봐요.",
+        "hourText": "집안과 배움에 좋은 때예요."
       },
       {
         "id": "cheonroe",
@@ -322,7 +630,8 @@ export const DAYPICK_TABLES: TableDocument[] = [
         "korean": "사명",
         "hanja": "司命",
         "bright": true,
-        "text": "이날의 별은 살림을 맡은 별이에요. 해가 떠 있는 동안 하는 일에 특히 좋다고 봐요."
+        "text": "이날의 별은 살림을 맡은 별이에요. 해가 떠 있는 동안 하는 일에 특히 좋다고 봐요.",
+        "hourText": "살림의 기운이 넉넉한 때예요."
       },
       {
         "id": "gujin",
@@ -340,6 +649,287 @@ export const DAYPICK_TABLES: TableDocument[] = [
       {
         "id": "DV-D80",
         "locator": "민간의 길일 — 황도일"
+      }
+    ],
+    "references": []
+  },
+  {
+    "kind": "table",
+    "id": "day-hours",
+    "variant": "default",
+    "title": "시각의 까닭",
+    "description": "stems는 날의 천간(甲부터), branches는 날의 지지(子부터), decades는 날이 든 열흘(甲子순부터)마다 그 까닭이 있는 시의 지지를 적은 것이다. only가 있으면 그 할 일에서만 본다. 시마다의 황도와 흑도는 day-gods 표를 날의 지지로 쓴다. text는 이름의 뜻을 바탕으로 이 서비스가 쓴 말이다.",
+    "rows": [
+      {
+        "id": "cheoneul",
+        "korean": "천을귀인",
+        "hanja": "天乙貴人",
+        "good": true,
+        "stems": [
+          "丑未",
+          "子申",
+          "亥酉",
+          "亥酉",
+          "丑未",
+          "子申",
+          "丑未",
+          "寅午",
+          "卯巳",
+          "卯巳"
+        ],
+        "text": "귀한 사람이 손을 보태는 때예요."
+      },
+      {
+        "id": "hourLok",
+        "korean": "일록",
+        "hanja": "日祿",
+        "good": true,
+        "stems": [
+          "寅",
+          "卯",
+          "巳",
+          "午",
+          "巳",
+          "午",
+          "申",
+          "酉",
+          "亥",
+          "子"
+        ],
+        "text": "들인 만큼 몫이 돌아오는 때예요."
+      },
+      {
+        "id": "cheongwan",
+        "korean": "천관귀인",
+        "hanja": "天官貴人",
+        "good": true,
+        "stems": [
+          "酉",
+          "申",
+          "子",
+          "亥",
+          "卯",
+          "寅",
+          "午",
+          "巳",
+          "丑未",
+          "辰戌"
+        ],
+        "text": "윗사람과 관청 일이 수월한 때예요."
+      },
+      {
+        "id": "bokseong",
+        "korean": "복성귀인",
+        "hanja": "福星貴人",
+        "good": true,
+        "stems": [
+          "寅",
+          "丑亥",
+          "子戌",
+          "酉",
+          "申",
+          "未",
+          "午",
+          "巳",
+          "辰",
+          "卯"
+        ],
+        "text": "작은 복이 따라붙는 때예요."
+      },
+      {
+        "id": "huisin",
+        "korean": "희신",
+        "hanja": "喜神",
+        "good": true,
+        "stems": [
+          "寅",
+          "戌",
+          "申",
+          "午",
+          "辰",
+          "寅",
+          "戌",
+          "申",
+          "午",
+          "辰"
+        ],
+        "text": "기쁜 소식이 도는 때예요."
+      },
+      {
+        "id": "dayUnion",
+        "korean": "일합",
+        "hanja": "日合",
+        "good": true,
+        "branches": [
+          "丑",
+          "子",
+          "亥",
+          "戌",
+          "酉",
+          "申",
+          "未",
+          "午",
+          "巳",
+          "辰",
+          "卯",
+          "寅"
+        ],
+        "text": "그날의 기운과 짝이 맞는 때예요."
+      },
+      {
+        "id": "dayHorse",
+        "korean": "일마",
+        "hanja": "日馬",
+        "good": true,
+        "only": [
+          "moving",
+          "travel"
+        ],
+        "branches": [
+          "寅",
+          "亥",
+          "申",
+          "巳",
+          "寅",
+          "亥",
+          "申",
+          "巳",
+          "寅",
+          "亥",
+          "申",
+          "巳"
+        ],
+        "text": "발걸음이 가벼운 때예요."
+      },
+      {
+        "id": "dayClash",
+        "korean": "일파",
+        "hanja": "日破",
+        "good": false,
+        "branches": [
+          "午",
+          "未",
+          "申",
+          "酉",
+          "戌",
+          "亥",
+          "子",
+          "丑",
+          "寅",
+          "卯",
+          "辰",
+          "巳"
+        ],
+        "text": "그날과 정면으로 부딪치는 때예요."
+      },
+      {
+        "id": "dayPunish",
+        "korean": "일형",
+        "hanja": "日刑",
+        "good": false,
+        "branches": [
+          "卯",
+          "戌",
+          "巳",
+          "子",
+          "辰",
+          "申",
+          "午",
+          "丑",
+          "寅",
+          "酉",
+          "未",
+          "亥"
+        ],
+        "text": "말에 가시가 돋기 쉬운 때예요."
+      },
+      {
+        "id": "dayHarm",
+        "korean": "일해",
+        "hanja": "日害",
+        "good": false,
+        "branches": [
+          "未",
+          "午",
+          "巳",
+          "辰",
+          "卯",
+          "寅",
+          "丑",
+          "子",
+          "亥",
+          "戌",
+          "酉",
+          "申"
+        ],
+        "text": "손발이 엇갈리기 쉬운 때예요."
+      },
+      {
+        "id": "misfit",
+        "korean": "오불우",
+        "hanja": "五不遇",
+        "good": false,
+        "stems": [
+          "午",
+          "巳",
+          "辰",
+          "卯",
+          "寅",
+          "丑亥",
+          "子戌",
+          "酉",
+          "申",
+          "未"
+        ],
+        "text": "뜻대로 풀리지 않기 쉬운 때예요."
+      },
+      {
+        "id": "roadVoid",
+        "korean": "노공",
+        "hanja": "路空",
+        "good": false,
+        "only": [
+          "moving",
+          "travel"
+        ],
+        "stems": [
+          "申酉",
+          "午未",
+          "辰巳",
+          "寅卯",
+          "子丑戌亥",
+          "申酉",
+          "午未",
+          "辰巳",
+          "寅卯",
+          "子丑戌亥"
+        ],
+        "text": "가는 길이 막히기 쉬운 때예요."
+      },
+      {
+        "id": "decadeVoid",
+        "korean": "순공",
+        "hanja": "旬空",
+        "good": false,
+        "only": [
+          "moving",
+          "travel"
+        ],
+        "decades": [
+          "戌亥",
+          "申酉",
+          "午未",
+          "辰巳",
+          "寅卯",
+          "子丑"
+        ],
+        "text": "헛걸음하기 쉬운 때예요."
+      }
+    ],
+    "sources": [
+      {
+        "id": "DV-D66",
+        "locator": "卷七 時의 神煞 · 卷三十二 「六十日時辰定局」 · 卷三十四 「用時法」"
       }
     ],
     "references": []

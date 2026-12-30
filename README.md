@@ -438,7 +438,7 @@ yeoksul/
 - [x] T12.5 효사 풀이와 점수 — 384효의 풀이, 글에 나온 길흉의 말로 셈한 점수 ([기록](docs/tasks/T12.5-iching-lines.md))
 - [x] T13.1~T13.4 날 고르기 — 혼인·이사·개업·계약·먼 길에 옛 택일 책이 좋다고 본 날과 꺼린 날을 까닭과 함께 보여 줌 ([계획](docs/proposal-daypick.md), [기록](docs/tasks/T13.4-daypick-screen.md))
 - [x] T13.5 날 고르기 풀이 — 점수, 권하는 날, 왜 좋은지의 구어체 풀이, 출산 ([기록](docs/tasks/T13.5-daypick-explain.md))
-- [ ] T13.6 날 고르기의 시각과 방향 — 보류. 근거를 더 읽어야 함
+- [x] T13.6 날 고르기의 시각과 방향 — 날마다 좋은 때와 비울 때, 이사 가는 쪽에 걸리는 것 ([기록](docs/tasks/T13.6-daypick-hours.md))
 - [x] T14.1~T14.4 자미두수 — 음력 생일과 태어난 시로 열두 자리에 별을 놓고 나를 보는 자리를 풀이함 ([계획](docs/proposal-ziwei.md), [기록](docs/tasks/T14.4-ziwei-screen.md))
 - [x] T14.5 자미두수 대조와 점수 — 다른 프로그램의 명반 120개와 대조, 재물·일·바깥 활동 풀이 ([기록](docs/tasks/T14.5-ziwei-score.md))
 - [ ] T14.6 자미두수의 때의 운과 남은 별 — 보류. 근거를 찾아야 함

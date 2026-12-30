@@ -6,6 +6,7 @@ import type { DayActivity, DayActivityRow, DayItem, DayWordRow } from '@yeoksul/
 
 import { FORTUNE_GRADE_FLOORS } from '../fortune/score';
 import { activityRowOf, type DaypickTables, type PickedDay } from './days';
+import { guestDirections } from './directions';
 
 /** 하루의 제목과 풀이 */
 export interface DayExplanation {
@@ -71,11 +72,16 @@ function headlineOf(day: PickedDay, score: number, tables: DaypickTables): strin
 }
 
 /** 달력에서 오는 말: 그날의 별, 손 없는 날, 주말 */
-function calendarSentences(day: PickedDay, activity: DayActivityRow): (string | undefined)[] {
+function calendarSentences(
+  day: PickedDay,
+  activity: DayActivityRow,
+  tables: DaypickTables,
+): (string | undefined)[] {
   const isWeekend = day.weekday === SUNDAY || day.weekday === SATURDAY;
   return [
     day.god.text,
     day.sonless ? activity.sonless : undefined,
+    day.guestInWay ? guestDirections(day, tables).row.text : undefined,
     isWeekend ? activity.weekend : undefined,
   ];
 }
@@ -102,7 +108,7 @@ export function explainDay(
 ): DayExplanation {
   const activity = activityRowOf(activityId, tables);
   const caution = avoidSentences(day, tables);
-  const calendar = calendarSentences(day, activity);
+  const calendar = calendarSentences(day, activity, tables);
   const sentences = [
     ...goodSentences(day, activityId, tables),
     ...plainSentences(day),

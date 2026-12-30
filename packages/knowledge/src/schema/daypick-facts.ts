@@ -101,6 +101,35 @@ export const DAY_GODS = [
 ] as const;
 export type DayGod = (typeof DAY_GODS)[number];
 
+/** 시각의 까닭 (day-hours 표의 차례, T13.6) */
+export const DAY_HOURS = [
+  'cheoneul',
+  'hourLok',
+  'cheongwan',
+  'bokseong',
+  'huisin',
+  'dayUnion',
+  'dayHorse',
+  'dayClash',
+  'dayPunish',
+  'dayHarm',
+  'misfit',
+  'roadVoid',
+  'decadeVoid',
+] as const;
+export type DayHour = (typeof DAY_HOURS)[number];
+
+/** 해와 날의 방향 (day-directions 표의 차례, T13.6). 크게 꺼리는 것부터 */
+export const DAY_DIRECTIONS = [
+  'yearFacing',
+  'yearSeat',
+  'threeSal',
+  'general',
+  'guest',
+  'joy',
+] as const;
+export type DayDirection = (typeof DAY_DIRECTIONS)[number];
+
 /** 참고 칸에 적는 설명 (T13.5) */
 export const DAY_NOTES = ['weigh', 'free', 'gods', 'birth', 'sonless'] as const;
 export type DayNote = (typeof DAY_NOTES)[number];

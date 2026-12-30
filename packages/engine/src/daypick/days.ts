@@ -7,12 +7,15 @@ import {
   type Branch,
   type DayActivity,
   type DayActivityRow,
+  type DayDirectionRow,
   type DayGodRow,
+  type DayHourRow,
   type DayItem,
   type DayOfficerRow,
   type DayStarRow,
   type DayWishRow,
   type DayWordRow,
+  type HouseDirection,
 } from '@yeoksul/knowledge';
 
 import { calendarDateOf, epochDayOf } from '../calendar/gregorian';
@@ -22,6 +25,7 @@ import type { Ganji } from '../ganji/sexagenary';
 import { dayPillarOf } from '../pillars/four-pillars';
 import type { CalendarDate, LunarDate } from '../types/calendar';
 import { itemAt, positiveModulo } from '../util/math';
+import { guestDirections } from './directions';
 
 /** 날 고르기에 쓰는 표 */
 export interface DaypickTables {
@@ -31,6 +35,8 @@ export interface DaypickTables {
   readonly gods: readonly DayGodRow[];
   readonly words: readonly DayWordRow[];
   readonly wishes: readonly DayWishRow[];
+  readonly hours: readonly DayHourRow[];
+  readonly directions: readonly DayDirectionRow[];
 }
 
 /** 하루의 달력 정보: 할 일과 상관없는 것 */
@@ -54,6 +60,8 @@ export interface CalendarDay {
 export interface PickedDay extends CalendarDay {
   readonly good: readonly DayItem[];
   readonly avoid: readonly DayItem[];
+  /** 고른 쪽에 손이 와 있는지. 쪽을 고르지 않으면 false (T13.6) */
+  readonly guestInWay: boolean;
 }
 
 const HOUR_MS = 3_600_000;
@@ -88,8 +96,8 @@ function officerOf(month: Branch, day: Branch, tables: DaypickTables): DayOffice
 const FIRST_GOD_BRANCH_INDEX = BRANCHES.indexOf('申');
 const GOD_STEP_PER_MONTH = 2;
 
-/** 월건과 일지로 황도·흑도의 신을 찾는다 */
-function godOf(month: Branch, day: Branch, tables: DaypickTables): DayGodRow {
+/** 황도·흑도의 신을 찾는다. 날은 월건과 일지로, 시는 일지와 시지로 같은 규칙을 쓴다 (T13.6) */
+export function dayGodOf(month: Branch, day: Branch, tables: DaypickTables): DayGodRow {
   const start = FIRST_GOD_BRANCH_INDEX + BRANCHES.indexOf(month) * GOD_STEP_PER_MONTH;
   return itemAt(tables.gods, positiveModulo(BRANCHES.indexOf(day) - start, BRANCHES.length));
 }
@@ -105,7 +113,7 @@ export function calendarDayOf(date: CalendarDate, tables: DaypickTables): Calend
     ganji,
     monthBranch,
     officer: officerOf(monthBranch, ganji.branch, tables),
-    god: godOf(monthBranch, ganji.branch, tables),
+    god: dayGodOf(monthBranch, ganji.branch, tables),
     lunar: lunar.ok ? lunar.value : null,
     sonless: lunar.ok && (lunar.value.day - 1) % SON_CYCLE_DAYS >= SON_ACTIVE_DAYS,
   };
@@ -144,6 +152,7 @@ export function pickDay(
   day: CalendarDay,
   activityId: DayActivity,
   tables: DaypickTables,
+  target: HouseDirection | null = null,
 ): PickedDay {
   const activity = activityRowOf(activityId, tables);
   const items = new Set<DayItem>([
@@ -154,7 +163,8 @@ export function pickDay(
   ]);
   const good = activity.good.filter((item) => items.has(item));
   const avoid = activity.avoid.filter((item) => items.has(item));
-  return { ...day, good, avoid };
+  const guestInWay = target !== null && guestDirections(day, tables).directions.includes(target);
+  return { ...day, good, avoid, guestInWay };
 }
 
 /** 양력 한 달의 모든 날 (FR-DP-01) */
@@ -162,10 +172,11 @@ export function pickDaysOfMonth(
   { year, month }: Pick<CalendarDate, 'year' | 'month'>,
   activityId: DayActivity,
   tables: DaypickTables,
+  target: HouseDirection | null = null,
 ): PickedDay[] {
   const first = epochDayOf({ year, month, day: 1 });
   const next = epochDayOf({ year, month: month + 1, day: 1 });
   return Array.from({ length: next - first }, (_, index) =>
-    pickDay(calendarDayOf(calendarDateOf(first + index), tables), activityId, tables),
+    pickDay(calendarDayOf(calendarDateOf(first + index), tables), activityId, tables, target),
   );
 }

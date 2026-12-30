@@ -88,6 +88,29 @@ test('까닭의 이름과 책은 보이지 않고, 새로 고치면 고른 것�
   await expect(page.getByRole('heading', { name: '2026년 12월' })).toBeVisible();
 });
 
+test('권하는 날마다 좋은 시각이 있고, 이사에서 가는 쪽을 고르면 까닭과 손이 겹치는 날이 나온다 (T13.6)', async ({
+  page,
+}) => {
+  await openDaypick(page);
+  await page.getByRole('button', { name: '다음 달' }).click();
+  const firstPick = page.locator('[data-day-picks] [data-day]').first();
+  await expect(firstPick.locator('[data-day-plan]')).toContainText('예식을 올리는 때');
+  await expect(firstPick.locator('[data-hour="best"]').first()).toContainText(
+    /오[전후] \d+시 30분~/,
+  );
+  await expect(page.locator('[data-moving-way]')).toHaveCount(0);
+  await page.getByText('이사', { exact: true }).click();
+  const advice = page.locator('[data-way-advice]');
+  await expect(advice).toContainText('이사를 조심하는 쪽은');
+  await page.locator('[data-moving-way]').getByText('북쪽', { exact: true }).click();
+  await expect(advice).toContainText('북쪽은 입춘 전까지 조심하는 쪽이에요');
+  await openAllDetails(page);
+  await expect(page.locator('main')).toContainText('가시는 쪽에 손이 와 있어요');
+  expect(await pageOverflow(page)).toBeLessThanOrEqual(0);
+  await page.getByText('출산', { exact: true }).click();
+  await expect(page.locator('[data-day-plan]')).toHaveCount(0);
+});
+
 test('내 사주를 본 뒤에도 열리고, 돌아가면 내 사주가 그대로 있다', async ({ page }) => {
   await openResult(page);
   await page.getByRole('button', { name: '날 고르기 보기' }).click();

@@ -14,7 +14,6 @@ import {
   scoreDay,
   type CalendarDate,
   type DayScorePart,
-  type DaypickTables,
   type FortuneGrade,
   type FortuneScore,
   type PickedDay,
@@ -26,8 +25,9 @@ import {
   type DayActivity,
   type DayItem,
   type DayNote,
+  type HouseDirection,
 } from '@yeoksul/knowledge';
-import { getDaypickRows, listDaypickCards } from '@yeoksul/knowledge/daypick';
+import { listDaypickCards } from '@yeoksul/knowledge/daypick';
 
 import {
   referenceCardsOf,
@@ -35,16 +35,11 @@ import {
   type ReferenceNote,
 } from '@/features/fortune/reference-view';
 
+import { dayPlanOf, wayAdviceOf, type DayPlan, type WayAdvice } from './day-plan';
+import { DAYPICK_TABLES as TABLES } from './daypick-tables';
+
 const CARDS = listDaypickCards();
 const CARD_BY_ID = new Map(CARDS.map((card) => [card.id, card]));
-const TABLES: DaypickTables = {
-  officers: getDaypickRows('day-officers'),
-  stars: getDaypickRows('day-stars'),
-  activities: getDaypickRows('day-activities'),
-  gods: getDaypickRows('day-gods'),
-  words: getDaypickRows('day-words'),
-  wishes: getDaypickRows('day-wishes'),
-};
 
 /** 천간과 지지의 한글 이름 */
 const KOREAN_NAMES: ReadonlyMap<string, string> = new Map([
@@ -91,6 +86,8 @@ export interface DayView {
   readonly headline: string;
   readonly text: string;
   readonly extras: readonly DayScorePart[];
+  /** 시각과 방향 (T13.6) */
+  readonly plan: DayPlan;
 }
 
 /** 등급 하나의 날들 */
@@ -105,6 +102,8 @@ export interface MonthView {
   readonly picks: readonly DayView[];
   /** 나머지 날. 날짜의 차례 */
   readonly others: readonly DayGradeGroup[];
+  /** 이사 가는 쪽의 풀이. 이사에만 있다 (T13.6) */
+  readonly ways: readonly WayAdvice[];
 }
 
 /** 앞에 꼽는 날의 수 */
@@ -113,13 +112,19 @@ const PICK_COUNT = 3;
 const BIRTH_GRADES: readonly FortuneGrade[] = ['great', 'good', 'even'];
 
 /** 그달의 모든 날. 이번 달은 오늘부터 */
-function dayViewsOf(activity: DayActivity, month: YearMonth, today: CalendarDate): DayView[] {
+function dayViewsOf(
+  activity: DayActivity,
+  month: YearMonth,
+  today: CalendarDate,
+  target: HouseDirection | null,
+): DayView[] {
   const isThisMonth = month.year === today.year && month.month === today.month;
-  return pickDaysOfMonth(month, activity, TABLES)
+  return pickDaysOfMonth(month, activity, TABLES, target)
     .filter(({ date }) => !isThisMonth || date.day >= today.day)
     .map((day) => {
       const { result, extras } = scoreDay(day, activity, TABLES);
-      return { day, result, extras, ...explainDay(day, activity, result.score, TABLES) };
+      const plan = dayPlanOf(day, activity, target);
+      return { day, result, extras, plan, ...explainDay(day, activity, result.score, TABLES) };
     })
     .filter(({ result }) => activity !== 'birth' || BIRTH_GRADES.includes(result.grade));
 }
@@ -129,15 +134,19 @@ export function monthViewOf(
   activity: DayActivity,
   month: YearMonth,
   today: CalendarDate,
+  way: HouseDirection | null = null,
 ): MonthView {
-  const days = dayViewsOf(activity, month, today);
+  const target = activity === 'moving' ? way : null;
+  const days = dayViewsOf(activity, month, today, target);
   const picks = days
     .filter(({ result }) => result.score >= FORTUNE_GRADE_FLOORS.good)
     .sort((a, b) => b.result.score - a.result.score)
     .slice(0, PICK_COUNT);
   const rest = days.filter((view) => !picks.includes(view));
+  const shown = days.map(({ day }) => day);
   return {
     picks,
+    ways: activity === 'moving' ? wayAdviceOf(shown, target) : [],
     others: FORTUNE_GRADES.map((grade) => ({
       grade,
       days: rest.filter(({ result }) => result.grade === grade),
@@ -170,6 +179,7 @@ const EXTRA_LABELS: Readonly<Record<DayScorePart, string>> = {
   sonless: '손 없는 날',
   virtue: '덕이 덜어 줌',
   clash: '월파',
+  guest: '손이 있는 쪽',
   onlyAvoid: '꺼리는 까닭만 겹침',
 };
 /** 셈하는 법 */
@@ -182,7 +192,11 @@ const METHOD_NOTES: readonly ReferenceNote[] = [
   },
   {
     title: '내 사주와는 견주지 않아요',
-    text: '이 책은 태어난 해의 띠 하나로 날을 고르는 규칙은 없다고 해요. 그래서 누가 골라도 같은 날이 나와요. 시각도 보지 않아요.',
+    text: '이 책은 태어난 해의 띠 하나로 날을 고르는 규칙은 없다고 해요. 그래서 누가 골라도 같은 날이 나와요.',
+  },
+  {
+    title: '시각과 방향도 함께 봐요',
+    text: '시마다의 귀인과 녹, 황도, 날과 부딪치는 때를 같은 책의 60일 표로 셈하고, 몇 점씩 셀지는 이 서비스가 정했어요. 시는 서울의 해에 맞춰 30분 늦춰 적어요. 이사 가는 쪽은 해마다 꺼리는 네 자리와 날마다 옮겨 다니는 손을 봐요.',
   },
 ];
 
