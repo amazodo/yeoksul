@@ -5,7 +5,7 @@
  */
 import { readFile } from 'node:fs/promises';
 
-import type { Download, Page } from '@playwright/test';
+import type { Download, Page, Request } from '@playwright/test';
 
 import { CHAT_PATH } from '../src/features/chat/contract';
 import { FEATURES } from '../src/lib/feature-flags';
@@ -20,6 +20,29 @@ const NOW = new Date('2026-12-29T12:00:00+09:00');
 const INPUT_VALUES = /1990|5월 15일|14:30|14시|오후 2시|종로|서울/;
 
 test.use({ viewport: { width: 360, height: 740 } });
+
+/** 요청이 모두 끝난 뒤 새 요청 없이 이만큼 지나면 잠잠하다고 본다 (밀리초) */
+const QUIET_MS = 500;
+
+/**
+ * 요청이 잠잠해질 때까지 기다리는 함수를 돌려준다. 화면을 열기 전에 불러, 다음에 열 화면의 코드를
+ * 미리 받는 일(T10.5)까지 센다. networkidle은 미리 받기 전에 지나갈 수 있다 (deploy-swap.spec.ts)
+ */
+function watchRequests(page: Page) {
+  const waiting = new Set<Request>();
+  let lastAt = Date.now();
+  const finish = (request: Request) => {
+    waiting.delete(request);
+    lastAt = Date.now();
+  };
+  page.on('request', (request) => {
+    waiting.add(request);
+    lastAt = Date.now();
+  });
+  page.on('requestfinished', finish);
+  page.on('requestfailed', finish);
+  return () => expect.poll(() => waiting.size === 0 && Date.now() - lastAt > QUIET_MS).toBe(true);
+}
 
 /** 단추를 눌러 받은 파일 */
 async function downloadBy(page: Page, place: 'top' | 'bottom', name: string): Promise<Download> {
@@ -72,10 +95,12 @@ test('내려받기: 위와 아래 단추가 같은 글 파일을 주고, 화면�
   page,
 }) => {
   await page.clock.setFixedTime(NOW);
+  const quiet = watchRequests(page);
   await openResult(page);
-  // AI 다듬기를 켰으면 그 요청이 끝난 뒤부터 센다
+  // AI 다듬기 요청(켰을 때)과 다른 화면의 코드를 미리 받는 일이 끝난 뒤부터 센다
   const reading = page.getByRole('region', { name: '주제별 풀이' });
   await expect(reading).toHaveAttribute('data-refine', REFINE_ON ? 'disabled' : 'off');
+  await quiet();
   const requests: string[] = [];
   page.on('request', (request) => requests.push(request.url()));
   const top = await downloadBy(page, 'top', '풀이 내려받기');
