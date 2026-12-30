@@ -17,6 +17,7 @@
  * - naming: 이름의 소리 오행 — 첫소리 배속 두 가지, 이웃한 소리의 관계 (T11.2)
  * - house: 집 살펴보기 — 여덟 방향과 팔택의 짝, 본명괘, 공간마다의 풀이와 점수 (T15.2·T15.5)
  * - ziwei: 자미두수 — 명궁·신궁, 오행국, 열두 궁의 별과 사화 (T14.2)
+ * - qimen: 방향 고르기 — 기문둔갑의 국과 판, 할 일마다 좋은 쪽과 때 (T19.1)
  * - saju: 사주 계산 진입점 calculateSaju — 옵션 풀기, 지원 범위 확인, 계산 과정(trace) 기록 (T1.10)
  */
 export const ENGINE_PACKAGE_NAME = '@yeoksul/engine';
@@ -32,6 +33,7 @@ export * from './iching';
 export * from './interpret';
 export * from './pillars';
 export * from './place';
+export * from './qimen';
 export * from './luck';
 export * from './naming';
 export * from './saju';

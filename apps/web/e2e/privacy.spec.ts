@@ -29,6 +29,7 @@ import {
   openGunghap,
   openIching,
   openHouse,
+  openWays,
   openNaming,
   openNamingFromHome,
   openZiwei,
@@ -508,6 +509,25 @@ test('날 고르기: 고른 할 일과 달이 요청·주소·저장소에 없�
   await page.getByRole('button', { name: '다음 달' }).click();
   await expect(page.locator('[data-activity="moving"] [data-day-picks]')).toBeAttached();
   await expect(page).toHaveURL(/\/days$/);
+  expect(traffic.urls.length).toBe(visited);
+  expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);
+  expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);
+  expect(JSON.stringify(await storedState(page))).toBe(before);
+});
+
+test('방향 고르기: 고른 할 일과 가는 쪽이 요청·주소·저장소에 없다 (T19.1, FR-QM-06)', async ({
+  page,
+}) => {
+  const traffic = recordTraffic(page);
+  await openWays(page);
+  const before = JSON.stringify(await storedState(page));
+  const visited = traffic.urls.length;
+  await page.getByText('먼 길', { exact: true }).click();
+  const target = page.getByRole('radiogroup', { name: '가려는 쪽' });
+  await target.getByText('서쪽', { exact: true }).click();
+  await page.getByRole('button', { name: '다음 날' }).click();
+  await expect(page.locator('[data-way-answer="west"]')).toBeAttached();
+  await expect(page).toHaveURL(/\/ways$/);
   expect(traffic.urls.length).toBe(visited);
   expect(traffic.requests.filter((request) => request.method() !== 'GET')).toEqual([]);
   expect(foreignOrigins(traffic.requests, new URL(page.url()).origin)).toEqual([]);

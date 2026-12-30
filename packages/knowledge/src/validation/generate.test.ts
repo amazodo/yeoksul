@@ -32,6 +32,7 @@ describe('renderKnowledgeModules', () => {
       'daypick-tables.ts',
       'ziwei-tables.ts',
       'house-tables.ts',
+      'qimen-tables.ts',
       'naming-tables.ts',
       'luck-tables.ts',
       'topic-tables.ts',

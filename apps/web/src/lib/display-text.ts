@@ -10,6 +10,7 @@ import {
   ICHING_TITLE,
   NAMING_TITLE,
   RESULT_TITLE,
+  WAYS_TITLE,
   ZIWEI_TITLE,
 } from '@/features/navigation/paths';
 
@@ -31,6 +32,7 @@ export const HANGUL_DISPLAY_TEXTS: readonly string[] = [
   NAMING_TITLE,
   ICHING_TITLE,
   DAYPICK_TITLE,
+  WAYS_TITLE,
   HOUSE_TITLE,
   GUNGHAP_TITLE,
   ZIWEI_TITLE,
@@ -63,6 +65,7 @@ export const SECTION_DISPLAY_TEXTS: readonly string[] = [
   '때의 흐름 올해 다음 해 집의 내력 이사 온 길로 본 집 지은 때로 본 집',
   '올해와 이번 달 년에 반기는 쪽 년에 조용히 두는 쪽',
   '대길 길 보통 흉 대흉 점 동서남북쪽',
+  '으로 나서 보세요 그나마 나아요 가려는 이 아주 좋아요 잘 맞아요 은 무난해요 힘이 덜 실리는 때예요 다른 쪽',
 ];
 
 /** 노토 세리프로 그리는 한자: 간지 22자, 오행, 천간합 그림의 合 */

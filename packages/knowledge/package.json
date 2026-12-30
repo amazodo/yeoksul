@@ -21,7 +21,8 @@
     "./topics": "./src/topics.ts",
     "./validation": "./src/validation/index.ts",
     "./ziwei": "./src/ziwei.ts",
-    "./house": "./src/house.ts"
+    "./house": "./src/house.ts",
+    "./qimen": "./src/qimen.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",

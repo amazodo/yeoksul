@@ -88,6 +88,38 @@ export function HousePlate() {
   );
 }
 
+/** 나침반이 나눈 쪽의 수와 한쪽의 각도 */
+const COMPASS_WAYS = 8;
+const WAY_ANGLE = 45;
+/** 여덟 쪽을 나누는 줄의 각도 */
+const COMPASS_ANGLES = Array.from(
+  { length: COMPASS_WAYS },
+  (_, index) => (index + HALF) * WAY_ANGLE,
+);
+
+/** 방향: 여덟 쪽으로 나눈 나침반과 한쪽을 가리키는 바늘 */
+export function WaysPlate() {
+  const middle = String(SIZE * HALF);
+  return (
+    <Plate>
+      <circle cx={middle} cy={middle} r="54" strokeWidth="3" />
+      <circle cx={middle} cy={middle} r="22" strokeWidth="1.5" />
+      {COMPASS_ANGLES.map((angle) => (
+        <path
+          key={angle}
+          d="M60 6V38"
+          strokeWidth="1.5"
+          transform={`rotate(${String(angle)} ${middle} ${middle})`}
+        />
+      ))}
+      <g transform={`rotate(${String(WAY_ANGLE)} ${middle} ${middle})`}>
+        <path d="M60 14L68 60H52Z" fill="currentColor" stroke="none" />
+        <path d="M60 106L68 60H52Z" strokeWidth="1.5" />
+      </g>
+    </Plate>
+  );
+}
+
 /** 천간합 그림의 자리: 글자 밑줄과 크기, 짝을 잇는 줄의 바깥 끝, 가운데 동그라미의 반지름 */
 const PAIR_RING = { baseline: 16, size: 17, lineFrom: 25, hub: 17, hubSize: 20 } as const;
 /** 가운데 글자의 밑줄 */

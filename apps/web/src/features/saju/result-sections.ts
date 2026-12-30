@@ -26,6 +26,7 @@ export type ResultSectionId =
   | 'ziwei'
   | 'iching'
   | 'daypick'
+  | 'ways'
   | 'house'
   | 'share'
   | 'chat'
@@ -33,7 +34,15 @@ export type ResultSectionId =
   | 'save';
 
 /** 다른 화면으로 이어지는 칸 */
-const LINKED_SECTION_IDS = ['gunghap', 'ziwei', 'naming', 'iching', 'daypick', 'house'] as const;
+const LINKED_SECTION_IDS = [
+  'gunghap',
+  'ziwei',
+  'naming',
+  'iching',
+  'daypick',
+  'ways',
+  'house',
+] as const;
 export type LinkedSectionId = (typeof LINKED_SECTION_IDS)[number];
 
 /** 이어 보기 판의 첫 칸인지 (여기서 여섯 칸을 한꺼번에 그린다) */
@@ -68,6 +77,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'naming',
     'iching',
     'daypick',
+    'ways',
     'house',
     'share',
     'chat',
@@ -86,6 +96,7 @@ const SECTION_ORDER: Readonly<Record<ViewMode, readonly ResultSectionId[]>> = {
     'naming',
     'iching',
     'daypick',
+    'ways',
     'house',
     'share',
     'chat',
@@ -109,6 +120,7 @@ const SECTION_LINKS: Readonly<Record<ResultSectionId, ResultSectionLink>> = {
   ziwei: { label: '자미두수', anchor: 'ziwei-title' },
   iching: { label: '주역 점', anchor: 'iching-title' },
   daypick: { label: '날 고르기', anchor: 'daypick-title' },
+  ways: { label: '방향 고르기', anchor: 'ways-title' },
   house: { label: '집', anchor: 'house-title' },
   share: { label: '이미지 공유', anchor: 'share-title' },
   chat: { label: 'AI 상담', anchor: 'chat-title' },

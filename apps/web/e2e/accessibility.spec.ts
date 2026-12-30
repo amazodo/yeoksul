@@ -10,6 +10,7 @@ import {
   openDaypick,
   openGunghap,
   openHouse,
+  openWays,
   openIching,
   openNaming,
   openNamingFromHome,
@@ -452,6 +453,21 @@ test('집 살펴보기 화면: 대비·구조·320px 넘침 위반 0건 (고르�
   await switchMode(page, '전문가 모드');
   const expert = await problemsOf(page);
   expect({ before, easy, expert }).toEqual({ before: CLEAN, easy: CLEAN, expert: CLEAN });
+});
+
+test('방향 고르기 화면: 대비·구조·320px 넘침 위반 0건 (지금, 가려는 쪽을 고른 뒤, T19.1)', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 800 });
+  await openWays(page);
+  const now = await problemsOf(page);
+  const target = page.getByRole('radiogroup', { name: '가려는 쪽' });
+  await target.getByText('남동쪽', { exact: true }).click();
+  await page.getByRole('button', { name: '다음 날' }).click();
+  const planned = await problemsOf(page);
+  await switchMode(page, '전문가 모드');
+  const expert = await problemsOf(page);
+  expect({ now, planned, expert }).toEqual({ now: CLEAN, planned: CLEAN, expert: CLEAN });
 });
 
 test('자미두수 화면: 대비·구조·320px 넘침 위반 0건 (접힌 칸 펼침, 두 모드, T14.4)', async ({

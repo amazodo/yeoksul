@@ -1,0 +1,102 @@
+# 하늘 판과 땅 판의 천간이 겹치는 모양 (T19.1)
+kind: table
+id: qimen-pairs
+title: 겹친 천간의 모양
+description: 'sky는 하늘 판의 천간, ground는 땅 판의 천간이다. 甲은 甲子를 숨긴 戊로 보았다. 좋은 모양 둘과 막히는 모양 여덟을 골랐고, 병과 죽음의 말은 옮기지 않았다. 점수와 문장은 이 서비스가 정한 것이다.'
+sources:
+  - {
+      id: DV-D60,
+      locator: '『奇門遁甲統宗』 卷一 「奇門秘訣總賦」 甲加丙·丙加甲·乙遇辛·辛遇乙·癸見丁·丁見癸 · 庚加癸兮為大格 · 六庚愼勿加三奇',
+    }
+  - { id: DV-D103, locator: '朱雀投江·白虎猖狂·庚加癸 풀이' }
+rows:
+  - {
+      id: return,
+      sky: 戊,
+      ground: [丙],
+      korean: 청룡반수,
+      hanja: 靑龍返首,
+      score: 10,
+      text: '하는 말이 밝게 통해서 부탁과 제안이 잘 받아들여져요.',
+    }
+  - {
+      id: nest,
+      sky: 丙,
+      ground: [戊],
+      korean: 비조질혈,
+      hanja: 飛鳥跌穴,
+      score: 10,
+      text: '애쓴 것보다 쉽게 이루어지고, 바라던 답이 저절로 찾아와요.',
+    }
+  - {
+      id: flee,
+      sky: 乙,
+      ground: [辛],
+      korean: 청룡도주,
+      hanja: 靑龍逃走,
+      score: -8,
+      text: '공들인 것이 빠져나가기 쉬우니 돈과 계약은 다음으로 미루세요.',
+    }
+  - {
+      id: wild,
+      sky: 辛,
+      ground: [乙],
+      korean: 백호창광,
+      hanja: 白虎猖狂,
+      score: -8,
+      text: '서두르다 돈과 물건을 잃기 쉬우니 큰 지출은 참으세요.',
+    }
+  - {
+      id: twist,
+      sky: 癸,
+      ground: [丁],
+      korean: 등사요교,
+      hanja: 螣蛇夭矯,
+      score: -6,
+      text: '일이 꼬이고 답이 늦어지기 쉬우니 넉넉히 기다리세요.',
+    }
+  - {
+      id: sink,
+      sky: 丁,
+      ground: [癸],
+      korean: 주작투강,
+      hanja: 朱雀投江,
+      score: -6,
+      text: '보낸 글과 연락이 닿지 않기 쉬우니 받았는지 꼭 확인하세요.',
+    }
+  - {
+      id: wall,
+      sky: 庚,
+      ground: [癸],
+      korean: 대격,
+      hanja: 大格,
+      score: -8,
+      text: '큰 벽을 만난 듯 막히기 쉬우니 다른 길을 하나 더 준비하세요.',
+    }
+  - {
+      id: scold,
+      sky: 庚,
+      ground: [己],
+      korean: 형격,
+      hanja: 刑格,
+      score: -8,
+      text: '맞서면 다치기 쉬우니 따지는 말은 접어 두세요.',
+    }
+  - {
+      id: narrow,
+      sky: 庚,
+      ground: [壬],
+      korean: 소격,
+      hanja: 小格,
+      score: -6,
+      text: '잔걸림이 이어지기 쉬우니 시간을 넉넉히 잡으세요.',
+    }
+  - {
+      id: press,
+      sky: 庚,
+      ground: [乙, 丙, 丁],
+      korean: 경가삼기,
+      hanja: 庚加三奇,
+      score: -6,
+      text: '도와주려던 손길이 막히기 쉬우니 남의 말만 믿고 움직이지 마세요.',
+    }

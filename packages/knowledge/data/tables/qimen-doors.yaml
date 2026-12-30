@@ -1,0 +1,99 @@
+# 여덟 문 (T19.1)
+kind: table
+id: qimen-doors
+title: 여덟 문
+description: 'palace는 본디 자리(낙서의 수), good은 세 길문(開·休·生)인지다. 문마다 맞는 일은 책의 「八門所主」를 따랐고 죽음과 형벌, 싸움의 말은 살림의 말로 바꾸거나 옮기지 않았다. plain은 이 서비스가 붙인 쉬운 이름이다. 점수와 문장은 이 서비스가 정한 것이다.'
+sources:
+  - {
+      id: DV-D60,
+      locator: '『奇門遁甲統宗』 八門所主 · 『遁甲演義』 卷一 「烟波釣叟賦」 八門若遇開休生',
+    }
+rows:
+  - {
+      id: rest,
+      korean: 휴문,
+      hanja: 休門,
+      palace: 1,
+      element: water,
+      plain: '쉬는 문',
+      good: true,
+      score: 80,
+      text: '사람 사이가 부드러워지는 쪽이에요. 인사와 부탁이 편하게 풀려요.',
+    }
+  - {
+      id: life,
+      korean: 생문,
+      hanja: 生門,
+      palace: 8,
+      element: earth,
+      plain: '살리는 문',
+      good: true,
+      score: 80,
+      text: '무엇이든 자라나는 쪽이에요. 들인 힘이 눈에 보이게 돌아와요.',
+    }
+  - {
+      id: harm,
+      korean: 상문,
+      hanja: 傷門,
+      palace: 3,
+      element: wood,
+      plain: '맞붙는 문',
+      good: false,
+      score: 42,
+      text: '서로 세게 맞붙는 쪽이에요. 말이 거칠어지기 쉬우니 꼭 가야 한다면 용건만 짧게 전하세요.',
+    }
+  - {
+      id: block,
+      korean: 두문,
+      hanja: 杜門,
+      palace: 4,
+      element: wood,
+      plain: '가리는 문',
+      good: false,
+      score: 52,
+      text: '조용히 가려지는 쪽이에요. 드러내야 하는 일에는 답답하고, 눈에 띄지 않는 일에는 편해요.',
+    }
+  - {
+      id: light,
+      korean: 경문,
+      hanja: 景門,
+      palace: 9,
+      element: fire,
+      plain: '빛나는 문',
+      good: false,
+      score: 64,
+      text: '환하게 드러나는 쪽이에요. 글과 말에는 좋고, 실속을 챙기는 일에는 들뜨기 쉬워요.',
+    }
+  - {
+      id: still,
+      korean: 사문,
+      hanja: 死門,
+      palace: 2,
+      element: earth,
+      plain: '멈춘 문',
+      good: false,
+      score: 28,
+      text: '움직임이 멎는 쪽이에요. 마무리하고 정리하는 일이 아니면 다른 쪽이 나아요.',
+    }
+  - {
+      id: fright,
+      korean: 경문,
+      hanja: 驚門,
+      palace: 7,
+      element: metal,
+      plain: '놀라는 문',
+      good: false,
+      score: 36,
+      text: '뜻밖의 말에 놀라기 쉬운 쪽이에요. 약속과 서류를 한 번 더 확인하고 나서세요.',
+    }
+  - {
+      id: open,
+      korean: 개문,
+      hanja: 開門,
+      palace: 6,
+      element: metal,
+      plain: '열린 문',
+      good: true,
+      score: 82,
+      text: '길이 시원하게 열리는 쪽이에요. 새로 시작하고 멀리 나가는 일에 힘을 받아요.',
+    }

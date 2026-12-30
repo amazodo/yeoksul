@@ -82,7 +82,7 @@ test('입력 고치기가 첫 화면에 보인다', async ({ page }) => {
   await expect(page.getByRole('link', { name: '입력 고치기' }).first()).toBeInViewport();
 });
 
-for (const path of ['/', '/naming', '/iching', '/days', '/house'] as const) {
+for (const path of ['/', '/naming', '/iching', '/days', '/ways', '/house'] as const) {
   test(`누르는 넓이가 40px 이상이다: ${path}`, async ({ page }) => {
     await page.goto(path);
     if (path === '/') await waitForHydration(page);

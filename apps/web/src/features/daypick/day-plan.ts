@@ -11,36 +11,12 @@ import {
   type HourPick,
   type PickedDay,
 } from '@yeoksul/engine';
-import {
-  BRANCHES,
-  HOUSE_DIRECTIONS,
-  type Branch,
-  type DayActivity,
-  type HouseDirection,
-} from '@yeoksul/knowledge';
+import { HOUSE_DIRECTIONS, type DayActivity, type HouseDirection } from '@yeoksul/knowledge';
 
-import { spokenClock } from '@/features/saju/time-format';
+import { DIRECTION_NAMES, hourRangeLabel } from '@/features/fortune/hour-and-way';
 
 import { DAYPICK_TABLES } from './daypick-tables';
 
-const HOURS_PER_BRANCH = 2;
-const HOURS_PER_DAY = 24;
-const NOON_HOUR = 12;
-/** 子시는 밤 11시 30분에 든다. 서울의 해는 표준시보다 30분쯤 늦다 */
-const FIRST_HOUR = 23;
-const LATE_MINUTES = 30;
-
-/** 여덟 방향의 이름 */
-export const DIRECTION_NAMES: Readonly<Record<HouseDirection, string>> = {
-  north: '북쪽',
-  northeast: '북동쪽',
-  east: '동쪽',
-  southeast: '남동쪽',
-  south: '남쪽',
-  southwest: '남서쪽',
-  west: '서쪽',
-  northwest: '북서쪽',
-};
 /** 이사 가는 쪽: 아직 모르거나 여덟 방향 가운데 하나 */
 export type MovingWay = HouseDirection | 'unknown';
 /** 이사 가는 쪽의 단추 */
@@ -52,15 +28,6 @@ export const WAY_CHOICES: readonly { readonly value: MovingWay; readonly label: 
 export const WAY_HINT = '지금 집에서 새집을 바라본 쪽이에요. 지도에서 위쪽이 북쪽이에요.';
 /** 뚜렷이 좋은 때가 없는 날의 말 */
 export const NO_HOUR_NOTE = '크게 가릴 때가 없는 날이에요. 모두가 편한 때로 잡으세요.';
-
-/** 시의 시계 시각: '오전 9시 30분~11시 30분', '오전 11시 30분~오후 1시 30분' */
-export function hourRangeLabel(branch: Branch): string {
-  const start = (FIRST_HOUR + BRANCHES.indexOf(branch) * HOURS_PER_BRANCH) % HOURS_PER_DAY;
-  const end = (start + HOURS_PER_BRANCH) % HOURS_PER_DAY;
-  const [from, to] = [start, end].map((hour) => spokenClock({ hour, minute: LATE_MINUTES }));
-  const sameHalf = start < NOON_HOUR === end < NOON_HOUR && start < end;
-  return `${from ?? ''}~${sameHalf ? (to ?? '').replace(/^오[전후] /u, '') : (to ?? '')}`;
-}
 
 /** 화면에 내는 시각 하나 */
 export interface HourLine {

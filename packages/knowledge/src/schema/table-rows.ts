@@ -55,6 +55,16 @@ import {
   houseYearStarRowSchema,
 } from './rows/house';
 import {
+  qimenDoorRowSchema,
+  qimenHourRowSchema,
+  qimenPairRowSchema,
+  qimenPurposeRowSchema,
+  qimenSpiritRowSchema,
+  qimenStarRowSchema,
+  qimenTermRowSchema,
+  qimenWonderRowSchema,
+} from './rows/qimen';
+import {
   luckAreaRowSchema,
   luckDayTipRowSchema,
   luckGodRowSchema,
@@ -179,6 +189,14 @@ export const TABLE_ROW_SCHEMAS = {
   'house-star-times': houseStarTimeRowSchema,
   'house-star-shapes': houseStarShapeRowSchema,
   'house-year-stars': houseYearStarRowSchema,
+  'qimen-terms': qimenTermRowSchema,
+  'qimen-doors': qimenDoorRowSchema,
+  'qimen-stars': qimenStarRowSchema,
+  'qimen-spirits': qimenSpiritRowSchema,
+  'qimen-wonders': qimenWonderRowSchema,
+  'qimen-pairs': qimenPairRowSchema,
+  'qimen-hours': qimenHourRowSchema,
+  'qimen-purposes': qimenPurposeRowSchema,
   'name-numbers': nameNumberRowSchema,
   'name-flows': nameFlowRowSchema,
   'name-elements': nameElementRowSchema,
@@ -287,6 +305,20 @@ export const HOUSE_TABLE_IDS = [
 
 export type HouseTableId = (typeof HOUSE_TABLE_IDS)[number];
 
+/** 방향 고르기 표 (T19.1). 그 화면에서만 쓰므로 '@yeoksul/knowledge/qimen'의 getQimenRows로 읽는다 */
+export const QIMEN_TABLE_IDS = [
+  'qimen-terms',
+  'qimen-doors',
+  'qimen-stars',
+  'qimen-spirits',
+  'qimen-wonders',
+  'qimen-pairs',
+  'qimen-hours',
+  'qimen-purposes',
+] as const satisfies readonly TableId[];
+
+export type QimenTableId = (typeof QIMEN_TABLE_IDS)[number];
+
 /** 이름 풀이 표 (T11.5~T11.7). 이름 화면에서만 쓰므로 '@yeoksul/knowledge/naming'의 getNamingRows로 읽는다 */
 export const NAMING_TABLE_IDS = [
   'name-numbers',
@@ -355,6 +387,7 @@ export const SEPARATE_TABLE_SETS: readonly {
   { file: 'daypick-tables.ts', constant: 'DAYPICK_TABLES', ids: DAYPICK_TABLE_IDS },
   { file: 'ziwei-tables.ts', constant: 'ZIWEI_TABLES', ids: ZIWEI_TABLE_IDS },
   { file: 'house-tables.ts', constant: 'HOUSE_TABLES', ids: HOUSE_TABLE_IDS },
+  { file: 'qimen-tables.ts', constant: 'QIMEN_TABLES', ids: QIMEN_TABLE_IDS },
   { file: 'naming-tables.ts', constant: 'NAMING_TABLES', ids: NAMING_TABLE_IDS },
   { file: 'luck-tables.ts', constant: 'LUCK_TABLES', ids: LUCK_TABLE_IDS },
   { file: 'topic-tables.ts', constant: 'TOPIC_TABLES', ids: TOPIC_TABLE_IDS },

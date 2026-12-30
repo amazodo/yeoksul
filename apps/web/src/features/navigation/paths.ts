@@ -35,6 +35,11 @@ export const HOUSE_PATH = '/house';
 /** 집 살펴보기 화면 이름 */
 export const HOUSE_TITLE = '집 살펴보기';
 
+/** 방향 고르기 화면 주소 (T19.1) */
+export const WAYS_PATH = '/ways';
+/** 방향 고르기 화면 이름 */
+export const WAYS_TITLE = '방향 고르기';
+
 /** 첫 화면이 아닌 화면의 이름 */
 const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
   [RESULT_PATH, RESULT_TITLE],
@@ -44,6 +49,7 @@ const SCREEN_TITLES: ReadonlyMap<string, string> = new Map([
   [DAYPICK_PATH, DAYPICK_TITLE],
   [ZIWEI_PATH, ZIWEI_TITLE],
   [HOUSE_PATH, HOUSE_TITLE],
+  [WAYS_PATH, WAYS_TITLE],
 ]);
 
 /** 주소에 맞는 문서 제목 (layout.tsx의 metadata와 같은 꼴) */

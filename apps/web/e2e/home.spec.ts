@@ -46,7 +46,7 @@ test('움직임을 줄이는 설정이면 돌지 않고 바로 오늘을 가리�
   expect(await placeOf(page, '丙')).toEqual({ offCenter: 0, upper: true });
 });
 
-test('메뉴에 여섯 화면이 다 있고, 궁합과 자미두수는 사주를 먼저 넣게 입력 칸으로 데려간다', async ({
+test('메뉴에 일곱 화면이 다 있고, 궁합과 자미두수는 사주를 먼저 넣게 입력 칸으로 데려간다', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -57,6 +57,7 @@ test('메뉴에 여섯 화면이 다 있고, 궁합과 자미두수는 사주를
     '작명·이름 풀이',
     '주역 점',
     '날 고르기',
+    '방향 고르기',
     '집 살펴보기',
     '궁합',
     '자미두수',

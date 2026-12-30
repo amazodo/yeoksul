@@ -1,0 +1,33 @@
+# 절기마다의 국수 (T19.1)
+kind: table
+id: qimen-terms
+title: 절기마다의 국수
+description: 'forward는 양둔(동지~망종)인지, upper·middle·lower는 상원·중원·하원의 국수다. 두 책의 표가 스물네 절기 모두 같다. 원은 다섯 날마다 바뀌고, 甲이나 己로 시작하는 첫날의 지지가 子午卯酉면 상원, 寅申巳亥면 중원, 辰戌丑未면 하원이다.'
+sources:
+  - { id: DV-D60, locator: '『奇門遁甲統宗』 陰陽二遁順逆起例' }
+  - { id: DV-D103, locator: '절기마다의 국수' }
+rows:
+  - { id: ipchun, korean: 입춘, forward: true, upper: 8, middle: 5, lower: 2 }
+  - { id: usu, korean: 우수, forward: true, upper: 9, middle: 6, lower: 3 }
+  - { id: gyeongchip, korean: 경칩, forward: true, upper: 1, middle: 7, lower: 4 }
+  - { id: chunbun, korean: 춘분, forward: true, upper: 3, middle: 9, lower: 6 }
+  - { id: cheongmyeong, korean: 청명, forward: true, upper: 4, middle: 1, lower: 7 }
+  - { id: gogu, korean: 곡우, forward: true, upper: 5, middle: 2, lower: 8 }
+  - { id: ipha, korean: 입하, forward: true, upper: 4, middle: 1, lower: 7 }
+  - { id: soman, korean: 소만, forward: true, upper: 5, middle: 2, lower: 8 }
+  - { id: mangjong, korean: 망종, forward: true, upper: 6, middle: 3, lower: 9 }
+  - { id: haji, korean: 하지, forward: false, upper: 9, middle: 3, lower: 6 }
+  - { id: soseo, korean: 소서, forward: false, upper: 8, middle: 2, lower: 5 }
+  - { id: daeseo, korean: 대서, forward: false, upper: 7, middle: 1, lower: 4 }
+  - { id: ipchu, korean: 입추, forward: false, upper: 2, middle: 5, lower: 8 }
+  - { id: cheoseo, korean: 처서, forward: false, upper: 1, middle: 4, lower: 7 }
+  - { id: baengno, korean: 백로, forward: false, upper: 9, middle: 3, lower: 6 }
+  - { id: chubun, korean: 추분, forward: false, upper: 7, middle: 1, lower: 4 }
+  - { id: hallo, korean: 한로, forward: false, upper: 6, middle: 9, lower: 3 }
+  - { id: sanggang, korean: 상강, forward: false, upper: 5, middle: 8, lower: 2 }
+  - { id: ipdong, korean: 입동, forward: false, upper: 6, middle: 9, lower: 3 }
+  - { id: soseol, korean: 소설, forward: false, upper: 5, middle: 8, lower: 2 }
+  - { id: daeseol, korean: 대설, forward: false, upper: 4, middle: 7, lower: 1 }
+  - { id: dongji, korean: 동지, forward: true, upper: 1, middle: 7, lower: 4 }
+  - { id: sohan, korean: 소한, forward: true, upper: 2, middle: 8, lower: 5 }
+  - { id: daehan, korean: 대한, forward: true, upper: 3, middle: 9, lower: 6 }

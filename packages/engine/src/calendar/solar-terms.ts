@@ -126,6 +126,11 @@ export function solarTermsOfYear(year: number): SolarTermMoment[] {
   );
 }
 
+/** 순간과 같거나 그 앞의 마지막 절입 (절과 중기를 가리지 않는다) */
+export function termOnOrBefore(instant: UtcInstant): SolarTermMoment {
+  return momentAt(lastIndexAtOrBefore(instant));
+}
+
 /**
  * 순간과 같거나 그 앞의 가장 가까운 '절'(입춘·경칩·…·소한): 월주의 경계 (D8).
  * 출생 순간이 절입 순간과 같으면 새 절에 든 것으로 본다.

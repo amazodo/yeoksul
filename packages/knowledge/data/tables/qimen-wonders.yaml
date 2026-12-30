@@ -1,0 +1,35 @@
+# 세 기 (T19.1)
+kind: table
+id: qimen-wonders
+title: 세 기(三奇)
+description: '하늘 판에서 이 천간이 놓인 쪽에 힘이 실린다. tombs는 힘을 쓰지 못하는 자리(三奇入墓)다. 乙은 책에 따라 坤이라고도 하고 乾이라고도 해서 둘 다 넣었다. 점수와 문장은 이 서비스가 정한 것이다.'
+sources:
+  - { id: DV-D60, locator: '『遁甲演義』 卷一 三奇倘合開休生 · 卷二 三奇入墓' }
+rows:
+  - {
+      id: sun,
+      stem: 乙,
+      korean: 일기,
+      hanja: 日奇,
+      tombs: [2, 6],
+      score: 8,
+      text: '볕이 따라와 하는 일이 환하게 보여요.',
+    }
+  - {
+      id: moon,
+      stem: 丙,
+      korean: 월기,
+      hanja: 月奇,
+      tombs: [6],
+      score: 8,
+      text: '달빛이 따라와 어려운 고비를 수월하게 넘겨요.',
+    }
+  - {
+      id: star,
+      stem: 丁,
+      korean: 성기,
+      hanja: 星奇,
+      tombs: [8],
+      score: 8,
+      text: '별빛이 따라와 뜻밖의 도움이 생겨요.',
+    }

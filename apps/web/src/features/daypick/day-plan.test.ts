@@ -5,7 +5,9 @@ import { BRANCHES, DAY_ACTIVITIES, HOUSE_DIRECTIONS } from '@yeoksul/knowledge';
 import { checkSentence } from '@yeoksul/knowledge/expression';
 import { describe, expect, it } from 'vitest';
 
-import { hourRangeLabel, NO_HOUR_NOTE, WAY_CHOICES, WAY_HINT } from './day-plan';
+import { hourRangeLabel } from '@/features/fortune/hour-and-way';
+
+import { NO_HOUR_NOTE, WAY_CHOICES, WAY_HINT } from './day-plan';
 import { monthViewOf, type MonthView } from './daypick-view';
 
 const TODAY = { year: 2026, month: 12, day: 28 };

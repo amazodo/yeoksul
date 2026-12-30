@@ -8,7 +8,7 @@ import { useOpenScreen } from '@/features/navigation/use-open-screen';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
 
 /** 사주를 넣지 않아도 바로 여는 화면. 궁합과 자미두수는 첫 화면 메뉴에서 까닭과 함께 보인다 */
-const NAV_IDS: readonly LinkedSectionId[] = ['naming', 'iching', 'daypick', 'house'];
+const NAV_IDS: readonly LinkedSectionId[] = ['naming', 'iching', 'daypick', 'ways', 'house'];
 
 /** 새 탭으로 여는 누르기인지 (브라우저에 맡긴다) */
 function opensNewTab(event: MouseEvent): boolean {

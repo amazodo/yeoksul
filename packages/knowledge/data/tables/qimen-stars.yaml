@@ -1,0 +1,17 @@
+# 아홉 별 (T19.1)
+kind: table
+id: qimen-stars
+title: 아홉 별
+description: 'palace는 본디 자리다. 輔·禽·心을 대길, 沖·任을 소길, 蓬·芮를 대흉, 英·柱를 소흉이라 한 차례를 더하고 빼는 점수로 옮겼다. 가운데의 天禽은 언제나 天芮와 함께 움직인다. 점수의 크기는 이 서비스가 정한 것이다.'
+sources:
+  - { id: DV-D60, locator: '『奇門遁甲統宗』 輔禽心星為大吉 · 『遁甲演義』 卷一 「烟波釣叟賦」' }
+rows:
+  - { id: bong, korean: 천봉, hanja: 天蓬, palace: 1, score: -4 }
+  - { id: ye, korean: 천예, hanja: 天芮, palace: 2, score: -4 }
+  - { id: chung, korean: 천충, hanja: 天沖, palace: 3, score: 2 }
+  - { id: bo, korean: 천보, hanja: 天輔, palace: 4, score: 4 }
+  - { id: geum, korean: 천금, hanja: 天禽, palace: 5, score: 4 }
+  - { id: sim, korean: 천심, hanja: 天心, palace: 6, score: 4 }
+  - { id: ju, korean: 천주, hanja: 天柱, palace: 7, score: -2 }
+  - { id: im, korean: 천임, hanja: 天任, palace: 8, score: 2 }
+  - { id: yeong, korean: 천영, hanja: 天英, palace: 9, score: -2 }

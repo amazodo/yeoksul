@@ -13,6 +13,7 @@ import {
   openDaypick,
   openGunghap,
   openHouse,
+  openWays,
   openIching,
   openNamingFromHome,
   openResult,
@@ -26,7 +27,7 @@ test.skip(FEATURES.evidence, '근거를 다시 보이게 했다');
 
 /** 근거라는 말, 책 이름과 인용 부호, 자료 ID, 작업 번호, 카드 ID */
 const EVIDENCE =
-  /근거|셈법|[『「]|\b[A-Z]{2}-[A-Z]\d+|\bT\d+\.\d|\b(?:naming|gunghap|daypick|house|iching|ziwei|luck|relationship)-[a-z]+/u;
+  /근거|셈법|[『「]|\b[A-Z]{2}-[A-Z]\d+|\bT\d+\.\d|\b(?:naming|gunghap|daypick|house|qimen|iching|ziwei|luck|relationship)-[a-z]+/u;
 
 /** 두 모드에서 접힌 칸까지 편 화면의 글에 근거가 없다 */
 async function expectNoEvidence(page: Page) {
@@ -52,7 +53,9 @@ test('첫 화면과 사주 결과, 궁합, 자미두수에 근거가 보이지 �
   await expectNoEvidence(page);
 });
 
-test('작명, 주역 점, 날 고르기, 집 살펴보기에 근거가 보이지 않는다', async ({ page }) => {
+test('작명, 주역 점, 날 고르기, 방향 고르기, 집 살펴보기에 근거가 보이지 않는다', async ({
+  page,
+}) => {
   await openNamingFromHome(page);
   await addNamingPerson(page, '이름 주인', SAMPLE_ENTRY);
   await readName(page, '김', '서연');
@@ -63,6 +66,9 @@ test('작명, 주역 점, 날 고르기, 집 살펴보기에 근거가 보이지
   await expect(page.locator('[data-iching-result]')).toBeVisible();
   await expectNoEvidence(page);
   await openDaypick(page);
+  await expectNoEvidence(page);
+  await openWays(page);
+  await expect(page.locator('[data-way-answer]')).toBeVisible();
   await expectNoEvidence(page);
   await openHouse(page);
   await page.getByLabel('태어난 해').selectOption('1984년');

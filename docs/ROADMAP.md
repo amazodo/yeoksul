@@ -207,7 +207,8 @@ v1.0은 사람 검수와 베타 없이 나갔다. 그래서 용신 기본값과 
 | **v2** | 날 고르기(택일) | 만듦 ([계획](proposal-daypick.md), [T13.6](tasks/T13.6-daypick-hours.md)) |
 | **v2** | 자미두수 | 만듦 ([계획](proposal-ziwei.md), [T14.6](tasks/T14.6-ziwei-limits.md)) |
 | **v2** | 집 살펴보기(풍수) | 만듦 ([계획](proposal-house.md), [T15.5](tasks/T15.5-house-directions.md), [T15.4](tasks/T15.4-house-history.md)) |
-| **후보** | 기문둔갑, 풍수의 방향 | [확장 분야 제안서](proposal-expansion.md)의 E1·E2 결정. 불교 경전 공부와 월하노인 점괘는 넣지 않는 안 |
+| **v2** | 방향 고르기(기문둔갑) | 만듦 ([T19.1](tasks/T19.1-ways.md)) |
+| **후보** | 없음 | [확장 분야 제안서](proposal-expansion.md)의 E1·E2 결정. 불교 경전 공부와 월하노인 점괘는 넣지 않는 안 |
 
 ---
 

@@ -12,6 +12,7 @@ import {
   openDaypick,
   openGunghap,
   openHouse,
+  openWays,
   openIching,
   openNamingFromHome,
   openPartnerForm,
@@ -58,7 +59,9 @@ test('첫 화면과 사주 결과(두 모드), 궁합, 자미두수의 제목 �
   expect(await missingGlyphs(page)).toEqual([]);
 });
 
-test('작명, 주역 점, 날 고르기, 집 살펴보기의 제목 글자가 글꼴에 다 있다', async ({ page }) => {
+test('작명, 주역 점, 날 고르기, 방향 고르기, 집 살펴보기의 제목 글자가 글꼴에 다 있다', async ({
+  page,
+}) => {
   await openNamingFromHome(page);
   await addNamingPerson(page, '이름 주인', SAMPLE_ENTRY);
   await readName(page, '남궁', '슬기');
@@ -71,6 +74,13 @@ test('작명, 주역 점, 날 고르기, 집 살펴보기의 제목 글자가 �
   await openDaypick(page);
   await expect(page.locator('[data-day-picks]')).toBeVisible();
   expect(await missingGlyphs(page)).toEqual([]);
+  await openWays(page);
+  expect(await missingGlyphs(page)).toEqual([]);
+  const target = page.getByRole('radiogroup', { name: '가려는 쪽' });
+  for (const name of ['북쪽', '남서쪽']) {
+    await target.getByText(name, { exact: true }).click();
+    expect(await missingGlyphs(page)).toEqual([]);
+  }
   await openHouse(page);
   await page.getByLabel('거실의 큰 창이 보는 쪽').selectOption('남쪽');
   await page.getByLabel('현관문이 있는 쪽').selectOption('북쪽');

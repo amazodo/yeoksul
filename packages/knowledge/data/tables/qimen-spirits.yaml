@@ -1,0 +1,67 @@
+# 여덟 신 (T19.1)
+kind: table
+id: qimen-spirits
+title: 여덟 신
+description: '차례는 直符에서 시작해 양둔은 시계 방향, 음둔은 거꾸로 돈다. 군사의 말(적을 치고 숨는 법)은 오늘의 말로 바꾸었다. 점수와 문장은 이 서비스가 정한 것이다.'
+sources:
+  - {
+      id: DV-D60,
+      locator: '『遁甲演義』 卷三 天乙直符吉凶神說 · 卷二 陽遁一局과 陰遁九局의 丙寅時',
+    }
+rows:
+  - {
+      id: chief,
+      korean: 직부,
+      hanja: 直符,
+      score: 6,
+      text: '가장 높은 기운이 지켜 주는 쪽이라 급한 일에도 든든해요.',
+    }
+  - {
+      id: snake,
+      korean: 등사,
+      hanja: 螣蛇,
+      score: -4,
+      text: '말이 부풀거나 엇갈리기 쉬우니 들은 말은 한 번 더 확인하세요.',
+    }
+  - {
+      id: moon,
+      korean: 태음,
+      hanja: 太陰,
+      score: 4,
+      text: '조용히 도와주는 사람이 있어요. 속마음은 작은 목소리로 꺼내세요.',
+    }
+  - {
+      id: union,
+      korean: 육합,
+      hanja: 六合,
+      score: 4,
+      text: '사람을 이어 주는 기운이 있어서 소개와 약속에 힘을 받아요.',
+    }
+  - {
+      id: tiger,
+      korean: 백호,
+      hanja: 白虎,
+      score: -6,
+      text: '서두르다 부딪히기 쉬우니 걸음과 말을 한 박자 늦추세요.',
+    }
+  - {
+      id: dark,
+      korean: 현무,
+      hanja: 玄武,
+      score: -5,
+      text: '놓치거나 잃어버리는 것이 생기기 쉬우니 지갑과 서류를 챙기세요.',
+    }
+  - {
+      id: ground,
+      korean: 구지,
+      hanja: 九地,
+      score: 3,
+      text: '서두르지 않고 천천히 다지는 일에 힘이 붙어요.',
+    }
+  - {
+      id: sky,
+      korean: 구천,
+      hanja: 九天,
+      score: 4,
+      text: '크게 알리고 먼저 나서는 일에 힘이 붙어요.',
+    }

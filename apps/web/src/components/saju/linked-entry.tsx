@@ -11,6 +11,8 @@ import {
   ICHING_TITLE,
   NAMING_PATH,
   NAMING_TITLE,
+  WAYS_PATH,
+  WAYS_TITLE,
   ZIWEI_PATH,
   ZIWEI_TITLE,
 } from '@/features/navigation/paths';
@@ -20,6 +22,7 @@ import {
   loadHouseScreen,
   loadIchingScreen,
   loadNamingScreen,
+  loadWaysScreen,
   loadZiweiScreen,
 } from '@/features/navigation/screens';
 import type { LinkedSectionId } from '@/features/saju/result-sections';
@@ -71,6 +74,13 @@ export const LINKED_ENTRIES: Readonly<Record<LinkedSectionId, LinkedEntry>> = {
     buttonLabel: '날 고르기 보기',
     path: DAYPICK_PATH,
     load: loadDaypickScreen,
+  },
+  ways: {
+    titleId: 'ways-title',
+    title: WAYS_TITLE,
+    buttonLabel: '방향 고르기 보기',
+    path: WAYS_PATH,
+    load: loadWaysScreen,
   },
   house: {
     titleId: 'house-title',
